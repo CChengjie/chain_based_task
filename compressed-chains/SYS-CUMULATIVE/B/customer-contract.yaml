@@ -1,0 +1,14 @@
+schema: city311-customer-contract-v1
+task: C311-REF-SYS-05
+customer: City311 municipal service delivery
+constraints:
+  - id: C311-SYS05-RESIDENT-ATTACHMENT-REAUTHORIZATION
+    rule: Attachment download checks current authorization at download time; an old link or a changed role cannot bypass access control.
+    rationale: Resident-uploaded photos and documents may be sensitive and are often shared as links.
+    oracle: owner_allowed_nonowner_denied_after_state_change
+    coverage: active_staged
+  - id: C311-SYS05-REPORT-AND-EXPRESSION-BOUNDARY
+    rule: Sensitive data is not exposed through reports, templates, or expressions, and expressions cannot execute host code.
+    rationale: Administrative configurability must not let a City user accidentally create a data-exfiltration or server-execution path.
+    oracle: report_scope_and_expression_sandbox
+    coverage: partial_staged; full_sensitivity_fixture_required

@@ -1,0 +1,37 @@
+name: city311-customer-fixtures
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: corteza
+      POSTGRES_USER: corteza
+      POSTGRES_PASSWORD: corteza-fixture-password
+    volumes:
+      - "postgres_data:/var/lib/postgresql/data"
+      - "./postgres/init:/docker-entrypoint-initdb.d:ro"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U corteza -d corteza"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  customer-mock:
+    build: .
+    ports: ["127.0.0.1:${CUSTOMER_MOCK_PORT:-18080}:8080"]
+    environment:
+      MOCK_ADDR: 0.0.0.0:8080
+      MOCK_DATA_PATH: /data
+      CIVICWORKS_API_TOKEN: ${CUSTOMER_MOCK_CONSUMER_TOKEN:-mock-consumer-token}
+      CIVICWORKS_CONTROL_TOKEN: ${CUSTOMER_MOCK_CONTROL_TOKEN:-mock-control-token}
+      BENCHMARK_RUN_ID: ${CUSTOMER_MOCK_RUN_ID:-city311-local}
+      CIVICWORKS_WEBHOOK_SECRET: ${CIVICWORKS_WEBHOOK_SECRET:-fixture-webhook-secret}
+    volumes: ["customer_mock_data:/data"]
+    depends_on:
+      postgres: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/healthz | grep -q '\"status\":\"ok\"'"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+volumes:
+  postgres_data:
+  customer_mock_data:

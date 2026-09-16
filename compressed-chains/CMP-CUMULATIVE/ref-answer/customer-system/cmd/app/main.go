@@ -1,0 +1,146 @@
+package main
+
+import (
+	"encoding/json"
+	"net/http"
+	"os"
+	"path/filepath"
+	"sync"
+	"time"
+)
+
+type user struct{ Email, Password, Department string }
+type attachment struct{ ID, Name, Owner, Sensitivity string }
+type auditEvent struct {
+	Actor, Object, Action, Time string
+	Metadata                    map[string]string
+}
+
+type state struct {
+	mu          sync.Mutex
+	stage       string
+	dataPath    string
+	values      map[string]string
+	roles       map[string]map[string]bool
+	sessions    map[string]string
+	users       map[string]user
+	attachments map[string]attachment
+	audit       []auditEvent
+	queues      []map[string]string
+	reminders   []map[string]string
+	revision    int
+}
+
+type persistedState struct {
+	Values      map[string]string          `json:"values"`
+	Roles       map[string]map[string]bool `json:"roles"`
+	Sessions    map[string]string          `json:"sessions"`
+	Users       map[string]user            `json:"users"`
+	Attachments map[string]attachment      `json:"attachments"`
+	Audit       []auditEvent               `json:"audit"`
+	Queues      []map[string]string        `json:"queues"`
+	Reminders   []map[string]string        `json:"reminders"`
+	Revision    int                        `json:"revision"`
+}
+
+type feature func(*state, *http.ServeMux)
+
+var registrations []feature
+
+func features() []feature { return registrations }
+
+func main() {
+	s := &state{dataPath: "/data", values: map[string]string{}, roles: map[string]map[string]bool{}, sessions: map[string]string{}, users: map[string]user{}, attachments: map[string]attachment{}}
+	s.load()
+	mux := http.NewServeMux()
+	for _, register := range features() {
+		register(s, mux)
+	}
+	address := os.Getenv("HTTP_ADDR")
+	if address == "" {
+		address = ":8080"
+	}
+	if err := http.ListenAndServe(address, requestID(mux)); err != nil {
+		panic(err)
+	}
+}
+
+// State is persisted in the task volume so evaluator scenarios exercise a
+// restart boundary rather than only the process-local maps.
+func (s *state) load() {
+	data, err := os.ReadFile(filepath.Join(s.dataPath, "state.json"))
+	if err == nil {
+		var p persistedState
+		if json.Unmarshal(data, &p) == nil {
+			s.values, s.roles, s.sessions, s.users, s.attachments, s.audit, s.queues, s.reminders, s.revision = p.Values, p.Roles, p.Sessions, p.Users, p.Attachments, p.Audit, p.Queues, p.Reminders, p.Revision
+		}
+	}
+	if s.values == nil {
+		s.values = map[string]string{}
+	}
+	if s.roles == nil {
+		s.roles = map[string]map[string]bool{}
+	}
+	if s.sessions == nil {
+		s.sessions = map[string]string{}
+	}
+	if s.users == nil {
+		s.users = map[string]user{}
+	}
+	if s.attachments == nil {
+		s.attachments = map[string]attachment{}
+	}
+	if _, ok := s.users["staff@example.test"]; !ok {
+		s.users["staff@example.test"] = user{Email: "staff@example.test", Password: "correct-password", Department: "public-works"}
+	}
+}
+
+func (s *state) saveLocked() {
+	_ = os.MkdirAll(s.dataPath, 0o755)
+	data, err := json.Marshal(persistedState{Values: s.values, Roles: s.roles, Sessions: s.sessions, Users: s.users, Attachments: s.attachments, Audit: s.audit, Queues: s.queues, Reminders: s.reminders, Revision: s.revision})
+	if err == nil {
+		_ = os.WriteFile(filepath.Join(s.dataPath, "state.json"), data, 0o600)
+	}
+}
+
+func (s *state) recordLocked(actor, object, action string, metadata map[string]string) {
+	s.audit = append(s.audit, auditEvent{Actor: actor, Object: object, Action: action, Time: time.Now().UTC().Format(time.RFC3339), Metadata: metadata})
+	s.saveLocked()
+}
+
+func (s *state) permitted(actor, permission string) bool {
+	return actor != "" && s.roles[actor] != nil && s.roles[actor][permission]
+}
+
+func actorFrom(r *http.Request, s *state) string {
+	if actor := r.Header.Get("X-Actor"); actor != "" {
+		return actor
+	}
+	return s.sessions[r.Header.Get("X-Session")]
+}
+
+func forbidden(w http.ResponseWriter) {
+	jsonResponse(w, http.StatusForbidden, map[string]string{"error": "FORBIDDEN"})
+}
+
+func jsonResponse(w http.ResponseWriter, status int, body any) {
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(status)
+	_ = json.NewEncoder(w).Encode(body)
+}
+
+func requireMethod(w http.ResponseWriter, r *http.Request, method string) bool {
+	if r.Method == method {
+		return true
+	}
+	w.Header().Set("Allow", method)
+	jsonResponse(w, http.StatusMethodNotAllowed, map[string]string{"error": "METHOD_NOT_ALLOWED"})
+	return false
+}
+
+func requestID(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("X-Request-ID", "c311-fixed-request")
+		next.ServeHTTP(w, r)
+	})
+}

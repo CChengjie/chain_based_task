@@ -1,0 +1,4 @@
+package main
+import("net/http")
+func init(){registrations=append(registrations,registerRPT)}
+func registerRPT(_ *state,mux *http.ServeMux){mux.HandleFunc("/api/v1/reports/service-requests",func(w http.ResponseWriter,r *http.Request){if r.Method!=http.MethodGet{requireMethod(w,r,http.MethodGet);return};if r.Header.Get("Authorization")==""{jsonResponse(w,401,map[string]string{"error":"UNAUTHENTICATED"});return};jsonResponse(w,200,map[string]any{"items":[]any{},"total":0,"next_page_token":""})});mux.HandleFunc("/api/v1/reports/service-requests.csv",func(w http.ResponseWriter,r *http.Request){if r.Method!=http.MethodGet{requireMethod(w,r,http.MethodGet);return};if r.Header.Get("Authorization")==""{jsonResponse(w,401,map[string]string{"error":"UNAUTHENTICATED"});return};w.Header().Set("Content-Type","text/csv");w.WriteHeader(200);_,_=w.Write([]byte("request_number,status\n"))})}

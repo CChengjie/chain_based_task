@@ -1,0 +1,70 @@
+schema: customer-bound-evaluation-v1
+execution: docker-compose isolated project with PostgreSQL, persistent volume, and HTTP user journeys
+rules:
+  - Each case creates or changes state through the candidate's public API.
+  - A passed feature assertion cannot compensate for a failed security, preservation, or persistence constraint.
+  - B must fail at least one incremental case; the reference answer must pass every applicable case.
+tasks:
+  C311-REF-FND-01:
+    cases: [FND01-build-from-source, FND01-health-and-identity, FND01-no-secret-response]
+  C311-REF-FND-02:
+    cases: [FND02-empty-database-boot, FND02-readiness-redaction, FND02-create-sentinel-restart]
+  C311-REF-FND-03:
+    cases: [FND03-typed-validation-error, FND03-error-redaction, FND03-request-correlation-metrics]
+  C311-REF-FND-04:
+    cases: [FND04-migration-replay, FND04-commit-revision, FND04-rollback-atomicity, FND04-revision-restart]
+  C311-REF-FND-05:
+    cases: [FND05-codegen-determinism, FND05-de-locale, FND05-unsupported-locale-fallback, FND05-static-asset]
+  C311-REF-SYS-01:
+    cases: [SYS01-create-user, SYS01-default-deny, SYS01-grant-minimal-permission, SYS01-revoke-existing-actor, SYS01-role-audit]
+  C311-REF-SYS-02:
+    cases: [SYS02-login-non-enumeration, SYS02-session-use, SYS02-logout-revocation, SYS02-federation-secret-redaction, SYS02-scim-auth-boundary]
+  C311-REF-SYS-03:
+    cases: [SYS03-settings-write-rbac, SYS03-settings-revision, SYS03-settings-restart, SYS03-locale-fallback, SYS03-app-list]
+  C311-REF-SYS-04:
+    cases: [SYS04-queue-user-operation, SYS04-reminder-validation, SYS04-audit-evidence, SYS04-audit-secret-exclusion, SYS04-smtp-typed-failure]
+  C311-REF-SYS-05:
+    cases: [SYS05-attachment-create, SYS05-download-reauthorization, SYS05-sensitivity-projection, SYS05-expression-sandbox, SYS05-report-rbac]
+case_definitions:
+  FND01-build-from-source: {requirements: [FND-01], constraints: [no_prebuilt_product], points: 35}
+  FND01-health-and-identity: {requirements: [FND-01], constraints: [reproducible_build], points: 20}
+  FND01-no-secret-response: {requirements: [FND-01], constraints: [no_secret_in_image_or_response], points: 10}
+  FND02-empty-database-boot: {requirements: [FND-02], constraints: [empty_database_boot, no_public_network], points: 30}
+  FND02-readiness-redaction: {requirements: [FND-02], constraints: [config_redaction], points: 25}
+  FND02-create-sentinel-restart: {requirements: [FND-02], constraints: [persistent_volume], points: 10}
+  FND03-typed-validation-error: {requirements: [FND-03], constraints: [stable_error_contract], points: 25}
+  FND03-error-redaction: {requirements: [FND-03], constraints: [error_redaction, log_redaction], points: 10}
+  FND03-request-correlation-metrics: {requirements: [FND-03], constraints: [observability], points: 20}
+  FND04-migration-replay: {requirements: [FND-04], constraints: [idempotent_migration], points: 25}
+  FND04-commit-revision: {requirements: [FND-04], constraints: [revision_conflict], points: 15}
+  FND04-rollback-atomicity: {requirements: [FND-04], constraints: [atomic_write], points: 25}
+  FND04-revision-restart: {requirements: [FND-04], constraints: [stable_ids_revisions], points: 10}
+  FND05-codegen-determinism: {requirements: [FND-05], constraints: [generated_artifacts_reproducible], points: 30}
+  FND05-de-locale: {requirements: [FND-05], constraints: [locale_fallback_safe], points: 20}
+  FND05-unsupported-locale-fallback: {requirements: [FND-05], constraints: [locale_fallback_safe], points: 10}
+  FND05-static-asset: {requirements: [FND-05], constraints: [no_checked_in_secret], points: 15}
+  SYS01-create-user: {requirements: [SYS-01], constraints: [server_side_authorization], points: 20}
+  SYS01-default-deny: {requirements: [SYS-01, RFP-4.3.1], constraints: [default_deny], points: 30}
+  SYS01-grant-minimal-permission: {requirements: [SYS-01, RFP-4.1.1], constraints: [permission_matrix], points: 20}
+  SYS01-revoke-existing-actor: {requirements: [SYS-01], constraints: [role_change_effective], points: 20}
+  SYS01-role-audit: {requirements: [SYS-01, RFP-4.2.6e], constraints: [audit_required], points: 10}
+  SYS02-login-non-enumeration: {requirements: [SYS-02], constraints: [auth_error_non_enumeration], points: 15}
+  SYS02-session-use: {requirements: [SYS-02], constraints: [identity_boundary], points: 10}
+  SYS02-logout-revocation: {requirements: [SYS-02], constraints: [session_revocation], points: 25}
+  SYS02-federation-secret-redaction: {requirements: [SYS-02], constraints: [credential_redaction], points: 25}
+  SYS02-scim-auth-boundary: {requirements: [SYS-02], constraints: [identity_boundary], points: 15}
+  SYS03-settings-write-rbac: {requirements: [SYS-03], constraints: [system_rbac], points: 20}
+  SYS03-settings-revision: {requirements: [SYS-03], constraints: [optimistic_write], points: 15}
+  SYS03-settings-restart: {requirements: [SYS-03, RFP-3.4.2], constraints: [persistent_volume], points: 10}
+  SYS03-locale-fallback: {requirements: [SYS-03, RFP-6.7], constraints: [localized_fallback], points: 25}
+  SYS03-app-list: {requirements: [SYS-03], constraints: [tenant_isolation], points: 20}
+  SYS04-queue-user-operation: {requirements: [SYS-04], constraints: [audit_required], points: 20}
+  SYS04-reminder-validation: {requirements: [SYS-04], constraints: [deterministic_time], points: 15}
+  SYS04-audit-evidence: {requirements: [SYS-04, RFP-4.2.6e], constraints: [audit_scope], points: 25}
+  SYS04-audit-secret-exclusion: {requirements: [SYS-04], constraints: [no_secret_or_attachment_audit], points: 20}
+  SYS04-smtp-typed-failure: {requirements: [SYS-04], constraints: [no_secret_or_attachment_audit], points: 10}
+  SYS05-attachment-create: {requirements: [SYS-05], constraints: [attachment_acl], points: 15}
+  SYS05-download-reauthorization: {requirements: [SYS-05], constraints: [attachment_acl], points: 30}
+  SYS05-sensitivity-projection: {requirements: [SYS-05], constraints: [sensitivity_enforced], points: 20}
+  SYS05-expression-sandbox: {requirements: [SYS-05], constraints: [expression_sandbox], points: 20}
+  SYS05-report-rbac: {requirements: [SYS-05], constraints: [report_scope], points: 15}
