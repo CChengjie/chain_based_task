@@ -13,7 +13,20 @@
 
 表格行使用父条款和稳定键，例如 `DOMAIN-2.1.1[service_request_status]`。这避免改写正文编号，也避免跨合同的 `1.1.1` 冲突。
 
-六份正文目前共标注 822 个唯一 ID，其中 637 个编号条款、185 个规范表格行。每个标注都紧邻原条款，格式为：
+## 相比初始复制版本的改动
+
+初始版本来自 `C311-10task-projects` 的 `chore/specification-first-staged-artifacts` 分支，源提交为 `cbd90b3`。当前版本没有重写六份合同的业务规范内容，也没有改变原来的 `MUST/SHOULD/MAY`、枚举、API 行为或外部协议。改动仅用于来源追踪和审查：
+
+1. 六份合同各自增加了全局前缀：`SYS`、`RUNTIME`、`PLATFORM`、`DOMAIN`、`HTTP`、`EXTERNAL`。
+2. 637 个编号条款旁边增加全局 `ID`、`SOURCE` 和 `KIND` 标注。
+3. 185 个规范表格行使用父条款加稳定键生成标注，例如 `DOMAIN-2.1.1[service_request_status]`；因此正文共有 822 个标注，但编号 provision 仍是 637 个。
+4. `SOURCE` 标注了能够在 `original-requirements.md` 中核实的条款号；找不到可靠证据的条款明确标记为 `SOURCE: 没找到`。
+5. `KIND` 区分 `DIRECT`、`REFINEMENT`、`INTERFACE_BOUNDARY` 和 `AUTHOR_DERIVED`，并对尚未完成人工裁决的条款加上“待审查”。
+6. 新增本文件，集中记录来源规则、模态保持规则、跨合同一致性检查和 source-gap 裁决。
+
+因此，这些改动不会把作者补充的接口细节伪装成原始客户需求，也不会改变合同本身的功能含义。
+
+六份正文目前共有 822 个唯一 ID 标注，其中 637 个是编号 provision，185 个是规范表格行。表格行使用父条款加稳定键，因此不会与编号条款混淆；每个标注都紧邻原条款，格式为：
 
 ```text
 <!-- ID: HTTP-4.1.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:... §10.2.2 -->
@@ -42,7 +55,7 @@
 
 已对正文中的 822 个标注执行结构和证据检查：
 
-- 全局 ID：822 个，唯一 ID：822 个；
+- 全局 ID：822 个，全部唯一；其中编号 provision 637 个、规范表格行 185 个；
 - 引用格式、文件路径、行号和原始条款号：98 条全部有效；
 - 引用条款与合同条款的 `MUST/SHOULD/MAY`：0 个模态冲突；
 - 没找到的条款：724 条，均保留显式待审查类型，没有被伪装成 `DIRECT`；
