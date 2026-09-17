@@ -15,12 +15,12 @@
 
 ## 需求细则总表
 
-| 节点/责任范围 | 实施规格条款编号 | 需求细则 | RFP 对应条目 | 处理属性 |
+| 节点/责任范围 | 实施规格条款编号 | 需求细则 | RFP 对应条目 | Chain Relation |
 | --- | --- | --- | --- | --- |
-| AUT-01 | 6.5.1, 7.3, 10.2, 11.4 | 事件、触发器、脚本和工作流动作受调用者权限约束 | 4.1.16, 4.2.3-4.2.4 | DELTA |
-| AUT-02 | 7.3, 10.1-10.3 | 工作流定义、图校验、执行/session、状态和持久化 | 4.2.3-4.2.4, 4.2.36-4.2.43 | DELTA |
-| AUT-03 | 10.4, 10.7, 13.4 | JavaScript/表达式运行时、调度、延迟任务、重试边界和确定性时间 | 4.2.42-4.2.43, 4.2.58 | DELTA |
-| AUT-04 | 7.3, 11.4, 12.2, 14.1 | 工作流 REST、管理和执行结果受权限控制且可观察 | 4.1.16, 4.2.4, 4.2.40-4.2.43 | DELTA |
+| AUT-01 | 6.5.1, 7.3, 10.2, 11.4 | 事件、触发器、脚本和工作流动作受调用者权限约束 | 4.1.16, 4.2.3-4.2.4 | INTRODUCES |
+| AUT-02 | 7.3, 10.1-10.3 | 工作流定义、图校验、执行/session、状态和持久化 | 4.2.3-4.2.4, 4.2.36-4.2.43 | INTRODUCES |
+| AUT-03 | 10.4, 10.7, 13.4 | JavaScript/表达式运行时、调度、延迟任务、重试边界和确定性时间 | 4.2.42-4.2.43, 4.2.58 | INTRODUCES |
+| AUT-04 | 7.3, 11.4, 12.2, 14.1 | 工作流 REST、管理和执行结果受权限控制且可观察 | 4.1.16, 4.2.4, 4.2.40-4.2.43 | INTRODUCES |
 
 ## RFP 对应条目原文
 
@@ -52,40 +52,36 @@
 
 ### AUT-01
 
-| Source ID | 适用性 | 规范强度 | 实施规格原文 | 行为与验收映射 |
+| Source ID | Chain Relation | 规范强度 | 实施规格原文 | 行为与验收映射 |
 | --- | --- | --- | --- | --- |
-| 7.3.1 | DELTA only if exposed as City311 workflow behavior | MUST | 7.3.1	A workflow designer MUST be able to create workflows triggered by service-request creation or status change. | A workflow designer can create a workflow triggered by service-request creation or status change; the corresponding workflow action occurs only for the specified event. |
-| 7.3.2(a)-(b) | MAY, not scored as a MUST | MAY | 7.3.2	A workflow MAY:<br>	(a)	use field-value and actor-role conditions; and<br>	(b)	perform assignment, notification, field-update, or authenticated HTTP actions. | Conditions and assignment/notification/field-update/authenticated-HTTP actions are optional. If present, test their declared externally visible result. |
-| 4.3.3, 6.5.1 | INHERITED security constraint | MUST | 4.3.3	The role and record-scope permission model in Table 4.1.1-A MUST govern both UI routes and the corresponding service operations, with a user-readable access-denied state for out-of-scope attempts.<br><br>6.5.1	Every server operation MUST enforce authentication and authorisation independently of the client interface. | UI visibility does not substitute for server-side authorization; unauthorized service operations are denied. |
-| Event registry, script loading, generic script permission model | PREREQUISITE / NO DIRECT SOURCE CLAUSE | 未直接规定 | 无直接实施规格条款；该项属于实现前置、作者派生或 source gap。 | The City311 spec does not require these internal platform mechanisms or prescribe a script API. |
+| 7.3.1 | INTRODUCES | MUST | 7.3.1	A workflow designer MUST be able to create workflows triggered by service-request creation or status change. | A workflow designer can create a workflow triggered by service-request creation or status change; the corresponding workflow action occurs only for the specified event. |
+| 7.3.2(a)-(b) | INTRODUCES | INTRODUCES | 7.3.2	A workflow MAY:<br>	(a)	use field-value and actor-role conditions; and<br>	(b)	perform assignment, notification, field-update, or authenticated HTTP actions. | Conditions and assignment/notification/field-update/authenticated-HTTP actions are optional. If present, test their declared externally visible result. |
+| 4.3.3, 6.5.1 | INHERITS | MUST | 4.3.3	The role and record-scope permission model in Table 4.1.1-A MUST govern both UI routes and the corresponding service operations, with a user-readable access-denied state for out-of-scope attempts.<br><br>6.5.1	Every server operation MUST enforce authentication and authorisation independently of the client interface. | UI visibility does not substitute for server-side authorization; unauthorized service operations are denied. |
 
 ### AUT-02
 
-| Source ID | 适用性 | 规范强度 | 实施规格原文 | 行为与验收映射 |
+| Source ID | Chain Relation | 规范强度 | 实施规格原文 | 行为与验收映射 |
 | --- | --- | --- | --- | --- |
-| 7.3.1, 7.3.3(a)-(c) | DELTA | MUST | 7.3.1	A workflow designer MUST be able to create workflows triggered by service-request creation or status change.<br><br>7.3.3	A workflow definition MUST:<br>	(a)	be explicitly activated before it affects records;<br>	(b)	support later deactivation; and<br>	(c)	preserve its execution history after deactivation. | Designer can create request-created/status-changed workflows; definition has no effect before explicit activation, can later be deactivated, and execution history remains after deactivation. |
-| 7.3.4 | DELTA | MUST | 7.3.4	Every execution MUST record workflow version, trigger, evaluated outcome, actions attempted, success or failure, time, and error details visible to authorised workflow designers. | Each execution exposes workflow version, trigger, evaluated outcome, attempted actions, success/failure, time and error detail to authorized designers. |
-| 7.3.2(a)-(b) | MAY | MAY | 7.3.2	A workflow MAY:<br>	(a)	use field-value and actor-role conditions; and<br>	(b)	perform assignment, notification, field-update, or authenticated HTTP actions. | Conditions/action families are optional; if provided, only their public effect is testable. |
-| 3.4.2, 13.3.2 | INHERITED when definitions/history are introduced | MUST | 3.4.2	Server-saved changes MUST persist across browser refresh and application-container restart when the database and persistent volume are retained.<br><br>13.3.2	Restarting only the application container MUST preserve accounts, requests, drafts, workflow definitions, audit entries, file metadata, and integration recovery state. | Server-saved workflow definitions and audit/execution state persist across refresh and app-only restart. |
-| Workflow graph representation, sessions/engine internals | PREREQUISITE / NO DIRECT SOURCE CLAUSE | 未直接规定 | 无直接实施规格条款；该项属于实现前置、作者派生或 source gap。 | No source-defined graph schema, session protocol, or validation error code. |
+| 7.3.1, 7.3.3(a)-(c) | INTRODUCES | MUST | 7.3.1	A workflow designer MUST be able to create workflows triggered by service-request creation or status change.<br><br>7.3.3	A workflow definition MUST:<br>	(a)	be explicitly activated before it affects records;<br>	(b)	support later deactivation; and<br>	(c)	preserve its execution history after deactivation. | Designer can create request-created/status-changed workflows; definition has no effect before explicit activation, can later be deactivated, and execution history remains after deactivation. |
+| 7.3.4 | INTRODUCES | MUST | 7.3.4	Every execution MUST record workflow version, trigger, evaluated outcome, actions attempted, success or failure, time, and error details visible to authorised workflow designers. | Each execution exposes workflow version, trigger, evaluated outcome, attempted actions, success/failure, time and error detail to authorized designers. |
+| 7.3.2(a)-(b) | INTRODUCES | INTRODUCES | 7.3.2	A workflow MAY:<br>	(a)	use field-value and actor-role conditions; and<br>	(b)	perform assignment, notification, field-update, or authenticated HTTP actions. | Conditions/action families are optional; if provided, only their public effect is testable. |
+| 3.4.2, 13.3.2 | INHERITS | MUST | 3.4.2	Server-saved changes MUST persist across browser refresh and application-container restart when the database and persistent volume are retained.<br><br>13.3.2	Restarting only the application container MUST preserve accounts, requests, drafts, workflow definitions, audit entries, file metadata, and integration recovery state. | Server-saved workflow definitions and audit/execution state persist across refresh and app-only restart. |
 
 ### AUT-03
 
-| Source ID | 适用性 | 规范强度 | 实施规格原文 | 行为与验收映射 |
+| Source ID | Chain Relation | 规范强度 | 实施规格原文 | 行为与验收映射 |
 | --- | --- | --- | --- | --- |
-| 10.4.1(a)-(d), 10.4.2(a)-(b) | DELTA where reminder scheduling is first delivered | MUST | 10.4.1	The reminder creation and snooze transitions are as follows:<br>	(a)	a new reminder enters SCHEDULED;<br>	(b)	snooze MUST replace due_at with a later instant;<br>	(c)	snooze MUST preserve the previous due time in history; and<br>	(d)	snooze MUST set status SNOOZED until the new due time.<br><br>10.4.2	Reminder completion and cancellation are governed as follows:<br>	(a)	complete and cancel are terminal transitions; and<br>	(b)	repeating either transition MUST be idempotent. | New reminders start SCHEDULED; snooze moves due time later while preserving old due time/history; SNOOZED remains until the new due time; complete/cancel are terminal and repeated transitions are idempotent. |
-| 10.4.3(a)-(b), 13.4.1(a)-(b) | DELTA for scheduled effects | MUST | 10.4.3	Across the original attempt and any retries:<br>	(a)	each due EMAIL reminder MUST produce exactly one mail delivery; and<br>	(b)	each due IN_APP reminder MUST produce exactly one visible notification.<br><br>13.4.1	Scheduled behavior and its presentation are governed as follows:<br>	(a)	scheduled behavior MUST use BENCHMARK_NOW when supplied by the runtime; and<br>	(b)	user-visible conversion follows America/New_York. | Due EMAIL/IN_APP reminders produce exactly one respective effect, including retry; scheduling uses `BENCHMARK_NOW` and user display uses America/New_York. |
-| 10.6.1-10.6.3 | DELTA only if mail retry worker is introduced here | MUST | 10.6.1	Application mail delivery MUST attempt immediately, then one second and five seconds after retryable failures, up to a total of three attempts.<br><br>10.6.2	Mail retry termination is determined as follows:<br>	(a)	a successful fixture acceptance terminates retries;<br>	(b)	a permanent 4xx rejection terminates retries immediately; and<br>	(c)	exhausted retries MUST create a visible terminal-failure delivery record.<br><br>10.6.3	Re-running a user action after an uncertain response MUST reuse the delivery idempotency key and result in exactly one captured message. | Immediate attempt, retries at 1s and 5s after retryable failure, max three; termination and one captured message rules. |
-| JS runtime, expression library, generic delayed-job engine | PREREQUISITE / NO DIRECT SOURCE CLAUSE | 未直接规定 | 无直接实施规格条款；该项属于实现前置、作者派生或 source gap。 | Source specifies outcomes, not engine/language/functions. |
+| 10.4.1(a)-(d), 10.4.2(a)-(b) | INTRODUCES | MUST | 10.4.1	The reminder creation and snooze transitions are as follows:<br>	(a)	a new reminder enters SCHEDULED;<br>	(b)	snooze MUST replace due_at with a later instant;<br>	(c)	snooze MUST preserve the previous due time in history; and<br>	(d)	snooze MUST set status SNOOZED until the new due time.<br><br>10.4.2	Reminder completion and cancellation are governed as follows:<br>	(a)	complete and cancel are terminal transitions; and<br>	(b)	repeating either transition MUST be idempotent. | New reminders start SCHEDULED; snooze moves due time later while preserving old due time/history; SNOOZED remains until the new due time; complete/cancel are terminal and repeated transitions are idempotent. |
+| 10.4.3(a)-(b), 13.4.1(a)-(b) | INTRODUCES | MUST | 10.4.3	Across the original attempt and any retries:<br>	(a)	each due EMAIL reminder MUST produce exactly one mail delivery; and<br>	(b)	each due IN_APP reminder MUST produce exactly one visible notification.<br><br>13.4.1	Scheduled behavior and its presentation are governed as follows:<br>	(a)	scheduled behavior MUST use BENCHMARK_NOW when supplied by the runtime; and<br>	(b)	user-visible conversion follows America/New_York. | Due EMAIL/IN_APP reminders produce exactly one respective effect, including retry; scheduling uses `BENCHMARK_NOW` and user display uses America/New_York. |
+| 10.6.1-10.6.3 | INTRODUCES | MUST | 10.6.1	Application mail delivery MUST attempt immediately, then one second and five seconds after retryable failures, up to a total of three attempts.<br><br>10.6.2	Mail retry termination is determined as follows:<br>	(a)	a successful fixture acceptance terminates retries;<br>	(b)	a permanent 4xx rejection terminates retries immediately; and<br>	(c)	exhausted retries MUST create a visible terminal-failure delivery record.<br><br>10.6.3	Re-running a user action after an uncertain response MUST reuse the delivery idempotency key and result in exactly one captured message. | Immediate attempt, retries at 1s and 5s after retryable failure, max three; termination and one captured message rules. |
 
 ### AUT-04
 
-| Source ID | 适用性 | 规范强度 | 实施规格原文 | 行为与验收映射 |
+| Source ID | Chain Relation | 规范强度 | 实施规格原文 | 行为与验收映射 |
 | --- | --- | --- | --- | --- |
-| 7.3.3-7.3.5 | DELTA | MUST | 7.3.3	A workflow definition MUST:<br>	(a)	be explicitly activated before it affects records;<br>	(b)	support later deactivation; and<br>	(c)	preserve its execution history after deactivation.<br><br>7.3.4	Every execution MUST record workflow version, trigger, evaluated outcome, actions attempted, success or failure, time, and error details visible to authorised workflow designers.<br><br>7.3.5	An authenticated HTTP workflow action MUST:<br>	(a)	use an administrator-configured OAuth 2.0 client-credentials connection; and<br>	(b)	expose the response status or connection failure in the execution log. | Workflow definitions activate/deactivate with history retained; every execution exposes the required version/trigger/evaluation/actions/outcome/time/error to authorized designer; authenticated HTTP action uses configured OAuth client credentials and reports target status/failure. |
-| 12.2.1 | DELTA | MUST | 12.2.1	The staff application MUST provide request queue, request detail, constituent search/detail, workflow definitions/executions, report catalogue/builder, and administration views for branding, content, help, categories, custom fields, identity, and integrations. | Staff app provides workflow definition/execution views. |
-| 4.3.1-4.3.3, 6.5.1 | INHERITED | MUST | 4.3.1	An authenticated API request lacking permission MUST receive HTTP 403 with error code FORBIDDEN.<br><br>4.3.2	An unauthenticated protected API request MUST receive HTTP 401 with error code UNAUTHENTICATED.<br><br>4.3.3	The role and record-scope permission model in Table 4.1.1-A MUST govern both UI routes and the corresponding service operations, with a user-readable access-denied state for out-of-scope attempts.<br><br>6.5.1	Every server operation MUST enforce authentication and authorisation independently of the client interface. | Service operations and UI routes enforce role/scope; API error codes for missing auth/permission are fixed. |
-| Generic workflow REST route schema, automation management endpoint names | NO DIRECT SOURCE CLAUSE | 未直接规定 | 无直接实施规格条款；该项属于实现前置、作者派生或 source gap。 | City311 spec specifies public target contract in 11.4, not Corteza internal workflow CRUD API routes. |
+| 7.3.3-7.3.5 | INTRODUCES | MUST | 7.3.3	A workflow definition MUST:<br>	(a)	be explicitly activated before it affects records;<br>	(b)	support later deactivation; and<br>	(c)	preserve its execution history after deactivation.<br><br>7.3.4	Every execution MUST record workflow version, trigger, evaluated outcome, actions attempted, success or failure, time, and error details visible to authorised workflow designers.<br><br>7.3.5	An authenticated HTTP workflow action MUST:<br>	(a)	use an administrator-configured OAuth 2.0 client-credentials connection; and<br>	(b)	expose the response status or connection failure in the execution log. | Workflow definitions activate/deactivate with history retained; every execution exposes the required version/trigger/evaluation/actions/outcome/time/error to authorized designer; authenticated HTTP action uses configured OAuth client credentials and reports target status/failure. |
+| 12.2.1 | INTRODUCES | MUST | 12.2.1	The staff application MUST provide request queue, request detail, constituent search/detail, workflow definitions/executions, report catalogue/builder, and administration views for branding, content, help, categories, custom fields, identity, and integrations. | Staff app provides workflow definition/execution views. |
+| 4.3.1-4.3.3, 6.5.1 | INHERITS | MUST | 4.3.1	An authenticated API request lacking permission MUST receive HTTP 403 with error code FORBIDDEN.<br><br>4.3.2	An unauthenticated protected API request MUST receive HTTP 401 with error code UNAUTHENTICATED.<br><br>4.3.3	The role and record-scope permission model in Table 4.1.1-A MUST govern both UI routes and the corresponding service operations, with a user-readable access-denied state for out-of-scope attempts.<br><br>6.5.1	Every server operation MUST enforce authentication and authorisation independently of the client interface. | Service operations and UI routes enforce role/scope; API error codes for missing auth/permission are fixed. |
 
 ## RFP 与实施规格映射
 
@@ -93,15 +89,15 @@
 
 | 映射层级 | RFP 条目 | 实施规格条款 | 关系说明 |
 | --- | --- | --- | --- |
-| AUT-01 | 4.1.16, 4.2.3-4.2.4 | 6.5.1, 7.3, 10.2, 11.4 | 事件、触发器、脚本和工作流动作受调用者权限约束；处理属性：DELTA |
-| AUT-02 | 4.2.3-4.2.4, 4.2.36-4.2.43 | 7.3, 10.1-10.3 | 工作流定义、图校验、执行/session、状态和持久化；处理属性：DELTA |
-| AUT-03 | 4.2.42-4.2.43, 4.2.58 | 10.4, 10.7, 13.4 | JavaScript/表达式运行时、调度、延迟任务、重试边界和确定性时间；处理属性：DELTA |
-| AUT-04 | 4.1.16, 4.2.4, 4.2.40-4.2.43 | 7.3, 11.4, 12.2, 14.1 | 工作流 REST、管理和执行结果受权限控制且可观察；处理属性：DELTA |
+| AUT-01 | 4.1.16, 4.2.3-4.2.4 | 6.5.1, 7.3, 10.2, 11.4 | 事件、触发器、脚本和工作流动作受调用者权限约束；Chain Relation：INTRODUCES |
+| AUT-02 | 4.2.3-4.2.4, 4.2.36-4.2.43 | 7.3, 10.1-10.3 | 工作流定义、图校验、执行/session、状态和持久化；Chain Relation：INTRODUCES |
+| AUT-03 | 4.2.42-4.2.43, 4.2.58 | 10.4, 10.7, 13.4 | JavaScript/表达式运行时、调度、延迟任务、重试边界和确定性时间；Chain Relation：INTRODUCES |
+| AUT-04 | 4.1.16, 4.2.4, 4.2.40-4.2.43 | 7.3, 11.4, 12.2, 14.1 | 工作流 REST、管理和执行结果受权限控制且可观察；Chain Relation：INTRODUCES |
 
 ## 来源与边界
 
 - RFP 原文与判定：`CRM-Software-RFP-requirements.docx`；Requirement 列为 RFP 条目原文，Y/Z/M/N/T 是既有分析判断。
 - 实施规格原文：`implementer-specification-draft-2026-08-23.docx`，通过本链 `original-requirements.md` 的原始规格部分整理；`MUST/SHOULD/MAY` 原样保留。
 - `source-clauses.md` 只作为节点范围、适用性和行为映射索引；其摘要不替代实施规格原文。
-- `DELTA`、`INHERITED`、`PREREQUISITE`、`AUTHOR-DERIVED` 等是链条处理属性，不是 RFP 原文中的规范强度。
+- `INTRODUCES`、`INHERITS`、`EXTENDS`、`SUPERSEDES`、`DEPENDS_ON`、`INTEGRATES`、`REGRESSION_GATE`、`FINAL_GATE` 是 chain relation，不是 RFP 原文中的规范强度。
 - 本文是需求整理与来源追踪文档，不代表对应链已经完成实现或通过验收。
