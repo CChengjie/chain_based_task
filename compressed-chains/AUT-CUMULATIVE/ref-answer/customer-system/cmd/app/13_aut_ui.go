@@ -31,7 +31,10 @@ $('status').onclick=()=>call('/api/v1/automation/workflows/'+encodeURIComponent(
 $('reminder-form').addEventListener('submit',e=>{e.preventDefault();call('/api/v1/automation/reminders','POST',{id:$('reminder-id').value,due_at:$('due-at').value,channel:$('channel').value})});
 </script></body></html>`
 	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
-		if r.URL.Path != "/" { http.NotFound(w, r); return }
+		if r.URL.Path != "/" {
+			http.NotFound(w, r)
+			return
+		}
 		w.Header().Set("Content-Type", "text/html; charset=utf-8")
 		_, _ = w.Write([]byte(page))
 	})

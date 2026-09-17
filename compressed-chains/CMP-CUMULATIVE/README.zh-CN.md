@@ -6,6 +6,9 @@
 
 ```bash
 node evaluation/run-playwright.mjs
+node evaluation/run-external-integration.mjs
 ```
+
+外部集成验证会启动独立客户 Mock，并通过 `OBJECT_API_BASE_URL` 验证产品实际调用对象存储边界；未配置该变量时，保留 staged adapter 的本地行为。
 
 完整条款和场景见 `evaluation/source-clauses.md`、`playwright.md`、`expected-results.md`。

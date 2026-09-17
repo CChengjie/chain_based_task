@@ -1,5 +1,7 @@
 # compressed-chains Ref-answer 外部 Mock 对接总审计
 
+> 历史审计说明：本文记录修复前状态。2026-09-17 已完成第一轮真实外部对接修复；最新结果、可执行证据和剩余缺口见 [`external-mock-remediation-report.zh-CN.md`](external-mock-remediation-report.zh-CN.md)。请勿再把本文中的“0 个外部调用”当作当前工作树结论。
+
 审计对象：`compressed-chains/` 目录下 11 个累计链的 `ref-answer/customer-system`。
 
 对照依据：

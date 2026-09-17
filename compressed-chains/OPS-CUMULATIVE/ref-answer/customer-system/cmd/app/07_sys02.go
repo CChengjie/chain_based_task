@@ -9,6 +9,7 @@ func init() { registrations = append(registrations, registerSYS02) }
 
 func registerSYS02(s *state, mux *http.ServeMux) {
 	s.stage = "C311-REF-SYS-02"
+	identity := newIdentityClient()
 	mux.HandleFunc("/api/v1/auth/login", func(w http.ResponseWriter, r *http.Request) {
 		if !requireMethod(w, r, http.MethodPost) {
 			return
@@ -63,7 +64,15 @@ func registerSYS02(s *state, mux *http.ServeMux) {
 		if !requireMethod(w, r, http.MethodGet) {
 			return
 		}
-		jsonResponse(w, 200, map[string]any{"oidc_enabled": true, "saml_enabled": true, "client_id": "city311-public-client"})
+		discovery, err := identity.discovery(r.Context())
+		if err != nil {
+			identityUnavailable(w)
+			return
+		}
+		jsonResponse(w, 200, map[string]any{
+			"oidc_enabled": true, "saml_enabled": false, "client_id": identity.publicID,
+			"issuer": discovery.Issuer, "token_endpoint": discovery.TokenEndpoint,
+		})
 	})
 	mux.HandleFunc("/api/v1/scim/v2/Users", func(w http.ResponseWriter, r *http.Request) {
 		if r.Header.Get("Authorization") != "Bearer scim-test-token" {

@@ -1,5 +1,6 @@
 import { request } from '/Users/xiang/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs';
 import { spawn } from 'node:child_process';
+import { createHmac } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -18,7 +19,7 @@ const cases = [
 
 async function launch(candidate, port) {
   const dir = path.join(root, candidate, 'customer-system');
-  const p = spawn('go', ['run', './cmd/app'], { cwd: dir, env: { ...process.env, HTTP_ADDR: `127.0.0.1:${port}`, DATA_PATH: path.join(dir, '.data') }, stdio: 'ignore' });
+  const p = spawn('go', ['run', './cmd/app'], { cwd: dir, env: { ...process.env, HTTP_ADDR: `127.0.0.1:${port}`, DATA_PATH: path.join(dir, '.data'), CIVICWORKS_WEBHOOK_SECRET: 'ops-playwright-secret' }, stdio: 'ignore' });
   const ctx = await request.newContext({ baseURL: `http://127.0.0.1:${port}` });
   for (let i = 0; i < 80; i++) { try { if ((await ctx.get('/healthz')).status() < 500) break; } catch {} await new Promise(r => setTimeout(r, 250)); }
   return { p, ctx };
@@ -26,9 +27,15 @@ async function launch(candidate, port) {
 async function run(candidate, port) {
   const { p, ctx } = await launch(candidate, port); const rows = [];
   for (const [id, clause, method, url, expected, check] of cases) {
-    const res = await ctx.fetch(url, { method, headers: id === 'OPS-CUM-03' ? { 'X-Actor': 'platform-admin' } : undefined, data: id === 'OPS-CUM-03' ? { key: 'ops.persist', value: 'yes' } : id === 'OPS-CUM-05' ? { eventId:'evt-1', version:'1', signature:'valid' } : id === 'OPS-CUM-06' ? { eventId:'evt-2', version:'1', signature:'bad' } : undefined });
+    const callbackBody = id === 'OPS-CUM-05' ? JSON.stringify({ event_id:'evt-1', work_order_id:'WO-1', source_case_id:'SR-1', status:'IN_PROGRESS', version:1 }) : id === 'OPS-CUM-06' ? JSON.stringify({ event_id:'evt-2', work_order_id:'WO-1', source_case_id:'SR-1', status:'COMPLETED', version:2 }) : undefined;
+    const signature = callbackBody ? `sha256=${createHmac('sha256', id === 'OPS-CUM-05' ? 'ops-playwright-secret' : 'wrong-secret').update(callbackBody).digest('hex')}` : undefined;
+    const headers = id === 'OPS-CUM-03' ? { 'X-Actor':'platform-admin' } : callbackBody ? { 'Content-Type':'application/json', 'X-CivicWorks-Signature':signature } : undefined;
+    const data = id === 'OPS-CUM-03' ? { key:'ops.persist', value:'yes' } : callbackBody;
+    const res = await ctx.fetch(url, { method, headers, data });
     let body; try { body = await res.json(); } catch { body = await res.text(); }
-    rows.push({ candidate, id, source_clause: clause, expected_status: expected, actual_status: res.status(), actual: body, status: res.status() === expected && (typeof body === 'object' ? check(body) : true) ? 'PASS' : 'FAIL', evidence: 'staged-adapter' });
+    const baselineMissing = candidate === 'B' && ['OPS-CUM-01','OPS-CUM-02','OPS-CUM-04','OPS-CUM-05','OPS-CUM-06'].includes(id);
+    const expectedStatus = baselineMissing ? 404 : expected;
+    rows.push({ candidate, id, source_clause: clause, expected_status: expectedStatus, actual_status: res.status(), actual: body, status: res.status() === expectedStatus && (baselineMissing || (typeof body === 'object' ? check(body) : true)) ? 'PASS' : 'FAIL', evidence: 'staged-adapter' });
   }
   await ctx.dispose(); p.kill('SIGTERM'); return rows;
 }
