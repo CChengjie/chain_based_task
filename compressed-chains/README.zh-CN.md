@@ -39,3 +39,50 @@
 这里的轻量 UI 是压缩链条的可运行验收面，不冒充完整 Corteza Vue 产品。若论文要求证明完整 ref-repo 的视觉和响应式一致性，仍需按依赖闭包物化 `client/web`、`lib/vue`、`lib/js`，单独构建 compose/admin/workflow/reporter，并增加真实前端部署矩阵。
 
 所有链条共用的独立外部客户 Mock 已物化在 `external-customer-mock/`。它包含 PostgreSQL、CivicWorks、地图、邮件、身份、工作流、日历和对象存储边界，以及隔离的 reset/fault/snapshot 控制面。映射和启动说明见 `external-customer-mock/README.zh-CN.md` 与 `external-customer-mock/CHAIN-INTEGRATION-MATRIX.zh-CN.md`。FND-GF 可以启动该栈但不要求业务调用；后续链条按矩阵逐步启用。
+
+## 统一验收规则
+
+每条 Brownfield 链的定义为：`B(L)=前一累计检查点`，`ref-answer(L)=B(L)+本链需求增量`。唯一的 Greenfield 起点是 `01_FND-CUMULATIVE`。每个链目录都包含 `B/`、`ref-answer/`、条款溯源、检查流程、预期结果和可执行脚本。
+
+“外部已对接”必须同时有：运行时 URL/凭据读取、真实 HTTP consumer 请求、Mock 响应改变产品状态，以及产品状态与 Mock snapshot/delivery/callback 的关联证据。单独的 `go test`、固定 JSON、环境变量声明或 Mock 自身 contract PASS 均不构成对接通过。
+
+## 当前修复结果
+
+2026-09-17 已完成第一轮真实外部集成修复：
+
+- SYS/FED：OIDC discovery、token endpoint、issuer 校验；Mock 不提供 SAML，因此不虚构 SAML 通过。
+- DATA/C311：CivicWorks 创建、Bearer/run-id、幂等、409/503、HMAC callback、事件去重和版本控制。
+- CMP：对象存储附件上传及数量/大小/MIME/Base64 校验。
+- AUT：workflow OAuth/action 和 mail capture。
+- RPT：外部工单驱动报告、RFC4180 CSV、object 存储和 mail 分发。
+- WEB：真实请求提交 UI、登录、语言切换、状态查询。
+- OPS：callback 重放与 delivery 观测。
+- FIN：identity → request → CivicWorks → callback → workflow → mail → report → snapshot 闭环。
+- 所有 02–11 Compose 默认接入同网络 `customer-mock`，不再依赖 `*.example.invalid`。
+
+已验证：10 个 ref-answer `go test ./...` 全部通过；DATA 3/3、C311 4/4、OPS 4/4、RPT 2/2、FIN 6/6 外部脚本通过；CMP/AUT 外部集成通过；legacy PostgreSQL seed、迁移重放、回写和重启保持 `3/3 PASS`；WEB Chromium UI `5/5 PASS`。
+
+## 运行入口
+
+在仓库根目录执行：
+
+```bash
+# 单链 API/行为回归
+node compressed-chains/03_DATA-CUMULATIVE/evaluation/run-playwright.mjs
+
+# 真实 external-customer-mock 双进程验证
+node compressed-chains/09_C311-CUMULATIVE/evaluation/run-external-integration.mjs
+node compressed-chains/11_FIN-CUMULATIVE/evaluation/run-external-integration.mjs
+
+# 浏览器 UI
+node compressed-chains/08_WEB-CUMULATIVE/evaluation/run-ui-playwright.mjs
+
+# PostgreSQL legacy
+node external-customer-mock/evaluation/legacy-postgres.mjs
+```
+
+脚本结果写入对应链的 `evaluation/artifacts/`。链级 `README.zh-CN.md` 和 `evaluation/` 文档只描述该链的条款与执行细节；本文件是压缩链总入口。
+
+## 尚未完成的最终门禁
+
+以下不能由当前 API/双进程结果替代：FIN clean-install 与 already-migrated-baseline 全量回归、所有指定浏览器家族矩阵、人工 WCAG 复核，以及最终条款 coverage ledger（继承回归只能计分一次）。
