@@ -31,6 +31,7 @@ node evaluation/contract.mjs
 node evaluation/callback-contract.mjs
 node evaluation/legacy-contract.mjs
 node evaluation/legacy-stateful.mjs
+node evaluation/legacy-postgres.mjs
 node evaluation/channel-contract.mjs
 MOCK_URL=http://127.0.0.1:18080 node evaluation/integration-contract.mjs
 ```
@@ -38,3 +39,5 @@ MOCK_URL=http://127.0.0.1:18080 node evaluation/integration-contract.mjs
 各 Node 脚本输出 JSON 结果到 `evaluation/artifacts/`，并以非零退出码表示失败。`integration-contract.mjs` 需要先启动 Mock。
 
 `evaluation/legacy-contract.mjs` 额外验证 RFP 中 IPS、Treekeeper、User Fee、MUNIS 的最小方向性接口。当前 Go Mock 不连接 PostgreSQL；`postgres/init/001_legacy.sql` 是供产品迁移验收使用的独立 legacy 输入，不能视为 Mock 已完成迁移或双向回写。
+
+`evaluation/legacy-postgres.mjs` 使用隔离 Compose 项目直接验证该输入：clean seed、重复迁移、写入后仅重启 PostgreSQL，以及重启后的记录/回写保持。结果写入 `evaluation/artifacts/legacy-postgres-results.json` 和中文证据文件；脚本结束时只删除本次隔离项目及其 volume。
