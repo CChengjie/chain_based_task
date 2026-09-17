@@ -7,16 +7,16 @@
 | 链条 | 压缩包 | B/ref 代码 | 当前状态 |
 |---|---|---|---|
 | FND | `01_FND-CUMULATIVE` | 说明入口 | 真实 FND-01..05 仍位于 `benchmark/nodes/`，当前未单独物化累计代码包 |
-| SYS | `02_SYS-CUMULATIVE` | 有 | `SYS-CUMULATIVE` 的有序入口 |
-| DATA | `03_DATA-CUMULATIVE` | 有 | `DATA-CUMULATIVE` 的有序入口 |
-| CMP | `04_CMP-CUMULATIVE` | 有 | `CMP-CUMULATIVE` 的有序入口 |
-| AUT | `05_AUT-CUMULATIVE` | 有 | `AUT-CUMULATIVE` 的有序入口 |
-| FED | `06_FED-CUMULATIVE` | 有 | `FED-CUMULATIVE` 的有序入口 |
-| RPT | `07_RPT-CUMULATIVE` | 有 | `RPT-CUMULATIVE` 的有序入口 |
-| WEB | `08_WEB-CUMULATIVE` | 有 | `WEB-CUMULATIVE` 的有序入口 |
-| C311 | `09_C311-CUMULATIVE` | 有 | `C311-CUMULATIVE` 的有序入口 |
-| OPS | `10_OPS-CUMULATIVE` | 有 | `OPS-CUMULATIVE` 的有序入口 |
-| FIN | `11_FIN-CUMULATIVE` | 有 | `FIN-CUMULATIVE` 的有序入口 |
+| SYS | `02_SYS-CUMULATIVE` | 有 | 统一实体目录 |
+| DATA | `03_DATA-CUMULATIVE` | 有 | 统一实体目录 |
+| CMP | `04_CMP-CUMULATIVE` | 有 | 统一实体目录 |
+| AUT | `05_AUT-CUMULATIVE` | 有 | 统一实体目录 |
+| FED | `06_FED-CUMULATIVE` | 有 | 统一实体目录 |
+| RPT | `07_RPT-CUMULATIVE` | 有 | 统一实体目录 |
+| WEB | `08_WEB-CUMULATIVE` | 有 | 统一实体目录 |
+| C311 | `09_C311-CUMULATIVE` | 有 | 统一实体目录 |
+| OPS | `10_OPS-CUMULATIVE` | 有 | 统一实体目录 |
+| FIN | `11_FIN-CUMULATIVE` | 有 | 统一实体目录 |
 
 ## 物化规则
 
@@ -28,13 +28,13 @@
 01_FND-CUMULATIVE -> 02_SYS-CUMULATIVE -> 03_DATA-CUMULATIVE -> 04_CMP-CUMULATIVE -> 05_AUT-CUMULATIVE -> 06_FED-CUMULATIVE -> 07_RPT-CUMULATIVE -> 08_WEB-CUMULATIVE -> 09_C311-CUMULATIVE -> 10_OPS-CUMULATIVE -> 11_FIN-CUMULATIVE
 ```
 
-数字前缀是方案文档中的展示/阅读序号，不改变各包 `provenance.yaml` 中声明的真实依赖关系；该关系是 DAG，不能将目录排序解释成唯一的 B 继承链。原无前缀目录保留为兼容入口。
+数字前缀是方案文档中的展示/阅读序号，不改变各包 `provenance.yaml` 中声明的真实依赖关系；该关系是 DAG，不能将目录排序解释成唯一的 B 继承链。目录已统一为编号命名，不再保留重复的无前缀实体目录或符号链接。
 
 顺序必须服从权限、数据、认证、状态和集成依赖；不能把不存在的后续代码复制成 ref-answer。
 
 ## UI 实现状态
 
-当前已将可直接验收的浏览器界面加入 `AUT-CUMULATIVE`、`CMP-CUMULATIVE`、`C311-CUMULATIVE`、`RPT-CUMULATIVE` 和 `WEB-CUMULATIVE`：这些包的 B/ref-answer 均可启动，页面通过 `page.goto` 操作表单，并对照同包 API 断言结果。其余链条仍以 API/运行时验证为主，不能把 `UI_NOT_AVAILABLE` 当作通过。
+当前已将可直接验收的浏览器界面加入 `05_AUT-CUMULATIVE`、`04_CMP-CUMULATIVE`、`09_C311-CUMULATIVE`、`07_RPT-CUMULATIVE` 和 `08_WEB-CUMULATIVE`：这些包的 B/ref-answer 均可启动，页面通过 `page.goto` 操作表单，并对照同包 API 断言结果。其余链条仍以 API/运行时验证为主，不能把 `UI_NOT_AVAILABLE` 当作通过。
 
 这里的轻量 UI 是压缩链条的可运行验收面，不冒充完整 Corteza Vue 产品。若论文要求证明完整 ref-repo 的视觉和响应式一致性，仍需按依赖闭包物化 `client/web`、`lib/vue`、`lib/js`，单独构建 compose/admin/workflow/reporter，并增加真实前端部署矩阵。
 
