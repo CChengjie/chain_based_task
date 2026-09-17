@@ -1,0 +1,33 @@
+{
+  "project": "city311-legacy-72532",
+  "rows": [
+    {
+      "id": "LEGACY-PG-01-clean-seed",
+      "expected": "one legacy request, one user, migration 001",
+      "actual": {
+        "before": "legacy-request-001|C311-LEGACY-0001|SUBMITTED|legacy-city311|NORMAL",
+        "users": "1",
+        "version": "001_legacy_city311"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "LEGACY-PG-02-migration-replay",
+      "expected": "1|1 rows after second migration",
+      "actual": "1|1",
+      "status": "PASS"
+    },
+    {
+      "id": "LEGACY-PG-03-restart-retention",
+      "expected": "COMPLETED|HIGH",
+      "actual": "COMPLETED|HIGH",
+      "status": "PASS"
+    }
+  ],
+  "migration": "/Users/xiang/WORK/phd_work/se-e2e-benchmark/benchmark/corteza_city311_fde/external-customer-mock/postgres/init/001_legacy.sql",
+  "source_clauses": [
+    "OPS-03 §3.2.2-3.3.1",
+    "OPS-02 §13.3.1-13.3.2",
+    "FIN-03 §13.1.1-13.3.3"
+  ]
+}
