@@ -32,6 +32,44 @@
 
 顺序必须服从权限、数据、认证、状态和集成依赖；不能把不存在的后续代码复制成 ref-answer。
 
+## 来源类型与链关系
+
+`derivation_kind` 和 `chain_relation` 是两个不同的字段，不能混用。
+
+`derivation_kind` 说明一条 Project Contract 条款是怎样从需求形成的：
+
+```text
+DIRECT              原始需求基本就是这条行为
+REFINEMENT          原始需求有这个意思，但合同写得更具体
+INTERFACE_BOUNDARY  为统一 API、外部服务或评测接口补充的边界
+AUTHOR_DERIVED      原始需求中没有找到，属于作者推导
+```
+
+`chain_relation` 说明这项能力和 chain 之间是什么关系：
+
+```text
+INTRODUCES       当前 chain 首次引入能力
+INHERITS         当前 chain 继承前序能力
+EXTENDS          当前 chain 扩展已有能力
+SUPERSEDES       当前 chain 替换旧规则
+DEPENDS_ON       当前 chain 依赖其他 chain 或外部合同
+INTEGRATES       当前 chain 建立外部或跨系统集成
+REGRESSION_GATE  当前 chain 对已有能力做回归验证
+FINAL_GATE       当前 chain 做最终覆盖或发布门禁
+```
+
+例如：
+
+```yaml
+contract_id: EXTERNAL-3.2.1
+derivation_kind: REFINEMENT
+chain_relation: INTRODUCES
+```
+
+含义是：这条 contract 是对原始需求的具体化，并且由当前 chain 首次引入。`REFINEMENT` 不能替代 `INTRODUCES`，`INTRODUCES` 也不能说明条款来自哪里。前者属于来源和推导信息，后者属于 chain 之间的依赖和交付关系。
+
+需求表、Project Contract、行为合同和 evaluator 必须沿用同一组字段语义；如果条款没有原始需求依据，应标记为 `AUTHOR_DERIVED`，不能因为 ref-answer 已经实现就把它改成客户需求。
+
 ## UI 实现状态
 
 当前已将可直接验收的浏览器界面加入 `05_AUT-CUMULATIVE`、`04_CMP-CUMULATIVE`、`09_C311-CUMULATIVE`、`07_RPT-CUMULATIVE` 和 `08_WEB-CUMULATIVE`：这些包的 B/ref-answer 均可启动，页面通过 `page.goto` 操作表单，并对照同包 API 断言结果。其余链条仍以 API/运行时验证为主，不能把 `UI_NOT_AVAILABLE` 当作通过。
