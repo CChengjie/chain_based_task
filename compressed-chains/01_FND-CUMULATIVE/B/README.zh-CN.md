@@ -1,7 +1,5 @@
-# FND Greenfield B
+# FND 累计 B
 
-FND 是 Greenfield 起点，没有上一条链可以作为 B，也没有客户现成代码可复制到这里。
+本目录是 FND-CUMULATIVE 的累计基线，来源为 `C311-REF-FND-01/B/`。它是 FND 链的 greenfield 起点，不包含 FND-01..05 的新增实现。
 
-本目录只作为累计包的结构占位。FND-01..05 的输入是需求和验收文档，不是一个已经存在的客户系统，因此当前没有 `customer-system/`、Docker Compose 或可启动程序。
-
-状态：`CODE_NOT_MATERIALIZED`。不能把本目录当作可运行的 B 系统，也不能据此判定需求通过。
+当前包包含 `customer-system/`、`runtime/` 和 `fixtures/`，但仍属于 staged reference runtime；不能据此判定 FND-01..05 的完整节点验收已经通过。

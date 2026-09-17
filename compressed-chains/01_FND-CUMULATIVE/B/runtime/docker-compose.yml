@@ -1,0 +1,31 @@
+name: c311-ref-first-ten
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: corteza
+      POSTGRES_USER: corteza
+      POSTGRES_PASSWORD: c311-ref-task-password
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U corteza -d corteza"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+  app:
+    build:
+      context: ${CANDIDATE_ROOT:?CANDIDATE_ROOT is required}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "${APP_PORT:-18300}:8080"
+    environment:
+      HTTP_ADDR: :8080
+      DATABASE_URL: postgres://corteza:c311-ref-task-password@postgres:5432/corteza?sslmode=disable
+    volumes:
+      - app_data:/data
+
+volumes:
+  app_data:
