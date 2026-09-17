@@ -5,7 +5,7 @@
 
 - 主规范：`corteza_document/implementer-specification-2dev-fe-be-zh.docx`（中文原文）
 - 原始 RFP：`corteza_document/2021 311 CRM Software RFP.pdf`（用于背景和兼容性核对；当前节点以主规范的收窄条款为准）
-- 节点追溯：`benchmark/nodes/C311-REF-FND-05/source-clauses.md`（仅用于定位条款和标注来源缺口）
+- 节点追溯：`compressed-chains/01_FND-CUMULATIVE/evaluation/nodes/C311-REF-FND-05/source-clauses.md`（仅用于定位条款和标注来源缺口）
 
 ## 主规范原文摘录
 

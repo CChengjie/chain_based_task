@@ -527,7 +527,7 @@ Preview mobile, tablet, and desktop views before publishing the new brand versio
 ## 本链节点条款追踪
 
 
-<!-- source: /Users/xiang/WORK/phd_work/se-e2e-benchmark/benchmark/nodes/C311-REF-FND-01/source-clauses.md -->
+<!-- source: 本累计包 evaluation/nodes 中的对应节点文件 -->
 
 # C311-REF-FND-01 source clauses
 
@@ -551,7 +551,7 @@ This node has no direct City311 product behavior. Keep its checks in a prerequis
 - FND01-PR-01..03: prerequisite evidence in the final clean-install suite; not requirement coverage or score.
 - FND01-AD-01: report only; excluded from customer requirement score unless the benchmark authors separately approve it as a benchmark contract.
 
-<!-- source: /Users/xiang/WORK/phd_work/se-e2e-benchmark/benchmark/nodes/C311-REF-FND-02/source-clauses.md -->
+<!-- source: 本累计包 evaluation/nodes 中的对应节点文件 -->
 
 # C311-REF-FND-02 source clauses
 
@@ -582,7 +582,7 @@ Playwright UI is `N/A` at this infrastructure increment: no City311 user page is
 
 `FND02-RT-01..04`, `FND02-API-01..02`, `FND02-NEG-01..02`, and `FND02-REG-01` compose into `FIN-03-CLEAN-START`, `FIN-03-MIGRATE-RESTART`, and `FIN-04-OPS-REGRESSION`. Seed/reset/idempotency behavior is mapped to OPS-01. The complete 13.3.2 resource list is rechecked after its product nodes introduce each resource.
 
-<!-- source: /Users/xiang/WORK/phd_work/se-e2e-benchmark/benchmark/nodes/C311-REF-FND-03/source-clauses.md -->
+<!-- source: 本累计包 evaluation/nodes 中的对应节点文件 -->
 
 # C311-REF-FND-03 source clauses
 
@@ -607,7 +607,7 @@ Use the source's stated observable health/configuration/security outcomes. Do no
 
 `FND03-API-01`, `FND03-RT-01`, `FND03-SEC-01`, `FND03-NEG-01`, `FND03-OBS-01` feed `FIN-03-CLEAN-START`, `FIN-04-PRIVACY-REGRESSION`, and `FIN-04-OPS-REGRESSION`. `FND03-AD-01` is reported separately and excluded from source coverage. `FND03-REG-01` applies only if the task manifest identifies baseline endpoints.
 
-<!-- source: /Users/xiang/WORK/phd_work/se-e2e-benchmark/benchmark/nodes/C311-REF-FND-04/source-clauses.md -->
+<!-- source: 本累计包 evaluation/nodes 中的对应节点文件 -->
 
 # C311-REF-FND-04 source clauses
 
@@ -635,7 +635,7 @@ Transaction atomicity is scored only where a source-required domain operation mu
 
 `FND04-MIG-01..02`, `FND04-TX-01`, `FND04-REV-01`, `FND04-REG-01` feed `FIN-03-MIGRATE-RESTART`, `FIN-04-BASELINE-REGRESSION`, `FIN-04-CONCURRENCY`, and the domain suites for batch/integration atomicity. `FND04-AD-01` is excluded from customer scoring.
 
-<!-- source: /Users/xiang/WORK/phd_work/se-e2e-benchmark/benchmark/nodes/C311-REF-FND-05/source-clauses.md -->
+<!-- source: 本累计包 evaluation/nodes 中的对应节点文件 -->
 
 # C311-REF-FND-05 source clauses
 
