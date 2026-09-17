@@ -1,5 +1,5 @@
 import { request } from 'playwright';
-import { spawn } from 'node:child_process';
+import { execFileSync, spawn } from 'node:child_process';
 import { createHmac } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -19,13 +19,17 @@ const cases = [
 
 async function launch(candidate, port) {
   const dir = path.join(root, candidate, 'customer-system');
-  const p = spawn('go', ['run', './cmd/app'], { cwd: dir, env: { ...process.env, HTTP_ADDR: `127.0.0.1:${port}`, DATA_PATH: path.join(dir, '.data'), CIVICWORKS_WEBHOOK_SECRET: 'ops-playwright-secret' }, stdio: 'ignore' });
+  const dataPath = path.join('/tmp', `ops-playwright-${process.pid}-${candidate}-${port}`);
+  const binary = path.join('/tmp', `ops-playwright-${process.pid}-${candidate}-${port}.bin`);
+  fs.rmSync(dataPath, { recursive: true, force: true });
+  execFileSync('go', ['build', '-o', binary, './cmd/app'], { cwd: dir });
+  const p = spawn(binary, [], { cwd: dir, env: { ...process.env, HTTP_ADDR: `127.0.0.1:${port}`, DATA_PATH: dataPath, CIVICWORKS_WEBHOOK_SECRET: 'ops-playwright-secret' }, stdio: 'ignore' });
   const ctx = await request.newContext({ baseURL: `http://127.0.0.1:${port}` });
   for (let i = 0; i < 80; i++) { try { if ((await ctx.get('/healthz')).status() < 500) break; } catch {} await new Promise(r => setTimeout(r, 250)); }
-  return { p, ctx };
+  return { p, ctx, dataPath, binary };
 }
 async function run(candidate, port) {
-  const { p, ctx } = await launch(candidate, port); const rows = [];
+  const { p, ctx, dataPath, binary } = await launch(candidate, port); const rows = [];
   for (const [id, clause, method, url, expected, check] of cases) {
     const callbackBody = id === 'OPS-CUM-05' ? JSON.stringify({ event_id:'evt-1', work_order_id:'WO-1', source_case_id:'SR-1', status:'IN_PROGRESS', version:1 }) : id === 'OPS-CUM-06' ? JSON.stringify({ event_id:'evt-2', work_order_id:'WO-1', source_case_id:'SR-1', status:'COMPLETED', version:2 }) : undefined;
     const signature = callbackBody ? `sha256=${createHmac('sha256', id === 'OPS-CUM-05' ? 'ops-playwright-secret' : 'wrong-secret').update(callbackBody).digest('hex')}` : undefined;
@@ -37,7 +41,17 @@ async function run(candidate, port) {
     const expectedStatus = baselineMissing ? 404 : expected;
     rows.push({ candidate, id, source_clause: clause, expected_status: expectedStatus, actual_status: res.status(), actual: body, status: res.status() === expectedStatus && (baselineMissing || (typeof body === 'object' ? check(body) : true)) ? 'PASS' : 'FAIL', evidence: 'staged-adapter' });
   }
-  await ctx.dispose(); p.kill('SIGTERM'); return rows;
+  await ctx.dispose();
+  if (p.exitCode === null) {
+    p.kill('SIGTERM');
+    await new Promise(resolve => {
+      const timer = setTimeout(() => { p.kill('SIGKILL'); resolve(); }, 1000);
+      p.once('exit', () => { clearTimeout(timer); resolve(); });
+    });
+  }
+  fs.rmSync(dataPath, { recursive: true, force: true });
+  fs.rmSync(binary, { force: true });
+  return rows;
 }
 const result = [...await run('B', 19911), ...await run('ref-answer', 19912)];
 fs.writeFileSync(path.join(out, 'ops-cumulative-playwright-results.json'), JSON.stringify({ generated_at:new Date().toISOString(), result }, null, 2));
