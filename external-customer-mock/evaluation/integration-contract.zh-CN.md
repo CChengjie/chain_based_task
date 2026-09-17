@@ -4,7 +4,7 @@
 
 ## 统一前置条件
 
-除 SOAP 外，调用必须携带 `Authorization: Bearer mock-consumer-token` 和 `X-Benchmark-Run-Id: city311-local`。错误使用 token 返回 `401 UNAUTHORIZED`，run id 不匹配返回 `403 RUN_SCOPE_MISMATCH`。控制面（备份）使用 `mock-control-token`。
+所有消费者调用（包括 SOAP）必须携带 `Authorization: Bearer mock-consumer-token` 和 `X-Benchmark-Run-Id: city311-local`。错误使用 token 返回 `401 UNAUTHORIZED`，run id 不匹配返回 `403 RUN_SCOPE_MISMATCH`。SOAP 只是在请求体和 `Content-Type` 上使用 XML。控制面（备份）使用 `mock-control-token`，并同样校验 run id。
 
 ## 行为条目
 
@@ -23,4 +23,3 @@
 ```bash
 node evaluation/integration-contract.mjs
 ```
-

@@ -2,6 +2,10 @@
 
 这是评测器提供的独立外部依赖，不属于 B/ref-answer 产品代码。它从 FND-GF 到 FIN 共用同一组确定性边界，并通过环境变量注入给候选系统。
 
+## 需求来源
+
+[`requirements-detail-table.md`](requirements-detail-table.md) 逐条记录与本 Mock 相关的 Buffalo 311 RFP 原文、CivicWorks 公共消费者合同、Mock 观察面和 Eval 证据。该文档明确区分客户需求、公共外部协议、二次分析和仅供评测使用的控制面；Mock 自测通过不代表候选 CRM 已满足对应产品需求。
+
 ## 启动
 
 ```bash

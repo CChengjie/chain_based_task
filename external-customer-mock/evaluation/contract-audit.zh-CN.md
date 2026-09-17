@@ -23,7 +23,7 @@
 node evaluation/callback-contract.mjs
 ```
 
-结果写入 `evaluation/artifacts/civicworks-callback-results.json`，当前为 `3/3 PASS`。
+结果写入 `evaluation/artifacts/civicworks-callback-results.json`，当前为 `4/4 PASS`。除 HTTP 非 `2xx` 重试外，还验证连接失败同样执行三次尝试。
 
 ## 已知边界
 
@@ -45,16 +45,22 @@ node evaluation/contract.mjs
 
 | 验证集 | 预期 | 实际 | 结论 |
 |---|---|---|---|
-| `go test ./...` | 编译及 Go 测试通过 | `? city311-external-customer-mock/cmd/mock [no test files]` | PASS |
-| `node evaluation/contract.mjs` | 15 项全部 PASS | 15/15 PASS | PASS |
-| `node evaluation/callback-contract.mjs` | 3 项全部 PASS | 3/3 PASS | PASS |
+| `go test -race ./...` | 14 组深度/恢复回归及并发竞争检测通过 | PASS | PASS |
+| `node evaluation/contract.mjs` | 28 项全部 PASS | 28/28 PASS | PASS |
+| `node evaluation/callback-contract.mjs` | 4 项全部 PASS | 4/4 PASS | PASS |
 | `node evaluation/legacy-stateful.mjs` | Treekeeper 回写/User Fee 持久化 | 5/5 PASS | PASS |
-| `node evaluation/channel-contract.mjs` | SMS/CTI/IVR/聊天/社交/通知 | 14/14 PASS | PASS |
-| `node evaluation/integration-contract.mjs` | ArcGIS/Open311/SOAP/附件/导出/备份 | 10/10 PASS | PASS |
+| `node evaluation/channel-contract.mjs` | SMS/CTI/IVR/聊天/chatbot/社交/通知 | 16/16 PASS | PASS |
+| `node evaluation/integration-contract.mjs` | ArcGIS/Open311/SOAP/附件/导出/备份 | 13/13 PASS | PASS |
 
 基础契约脚本的实际 HTTP 结果为：health/reset/create/read/idempotency/authentication/lifecycle/content-type/outage 均符合规范；创建后的首次工单为 `WO-000001`、首次事件为 `EVT-000031`。callback 脚本的接收端实际观察到 3 次请求：前两次 HTTP 500、第三次 HTTP 204；三次的事件 ID、原始 body 和 HMAC 签名一致；重投接口再次以同一事件 body 成功收到 204。
 
 ## 与 2021 Buffalo 311 RFP 的边界核查
+
+第三轮新增 `recovery_contract_test.go` 的 6 组检查。修复前已实际观察到 outage 无效输入、reset 后回调污染、损坏快照部分加载三个回归失败；修复后新增持久化失败回滚/恢复重试、失败状态迁移及 reset、计数器与 callback 重启恢复检查。普通变更保存失败返回 retryable 503；已发送回调的记录保存失败单独报告 `persistence_error`。这些是 fixture 的隔离和恢复证据，不代表生产灾备保证。
+
+第二轮审计新增 `cmd/mock/deep_contract_test.go`：覆盖控制面错误方法不改变状态、确定性必填校验/媒体类型、20 个并发幂等请求与重启重放、全部 16 个状态组合、302 回调不跳转而重试、chatbot 默认渠道/CTI 方法、Open311 缺字段/null/类型错误及 CSV 特殊字符往返。回调单次超时为作者选择的 5 秒，不是客户原始需求。`go vet ./...` 同时通过。
+
+并行复测发现旧默认端口互相占用：callback receiver 与 legacy 均用 28183，channel 与 stateful 均用 28184。callback 默认改为 28282（接收端 28283，连接失败目标 28284），stateful 默认改为 28185，并支持 `LEGACY_STATEFUL_PORT`。这些设置属于 `EVALUATION_ONLY`；自定义端口仍需预留整个区间。调整后重新运行各脚本，避免把端口串扰记录成产品行为。
 
 RFP 第 1 页现状明确列出 MUNIS ERP、Infor Public Sector（IPS，单向 lookup）、Treekeeper（批量导出并在完成后回写 CRM）和 User Fee（双向账单）。这些不是 CivicWorks 契约的替代名称。为使依赖这些边界的链条可以进行独立验收，本次增加了确定性 adapter：
 
@@ -74,8 +80,8 @@ RFP 4.1.15、4.1.32-40 以及 4.2.7-22、4.2.40-47、4.3.27-39 中适合由外�
 
 已补齐可观察的协议等价 API：SMS `/sms/v1/messages`、CTI `/cti/v1/calls`、IVR `/ivr/v1/sessions`、聊天 `/chat/v1/sessions`、社交 `/social/v1/requests`、通知模板 `/notifications/v1/templates` 和投递 `/notifications/v1/deliveries`。这些接口均要求消费者 token 和 run id；缺字段返回 `422 VALIDATION_ERROR`，配置相应故障（`sms`、`cti`、`ivr`、`chat`、`social`、`notifications`）返回 `503 TEMPORARILY_UNAVAILABLE` 且 `retryable=true`。通知使用确定性 `status-update` 模板并在响应中返回渲染后的 body，未知模板返回 `404 TEMPLATE_NOT_FOUND`。
 
-运行 `node evaluation/channel-contract.mjs` 可重复执行 14 项行为检查，结果写入 `evaluation/artifacts/channel-contract-results.json`。该 fixture 只证明 benchmark 的输入/输出和错误边界，不代表真实短信网关、电话交换机、社交平台或通知供应商的生产能力。
+运行 `node evaluation/channel-contract.mjs` 可重复执行 16 项行为检查，结果写入 `evaluation/artifacts/channel-contract-results.json`。该 fixture 只证明 benchmark 的输入/输出和错误边界，不代表真实短信网关、电话交换机、社交平台或通知供应商的生产能力。
 
 ## GIS、标准协议、附件与数据边界
 
-`evaluation/integration-contract.mjs` 覆盖 10 项检查：ArcGIS FeatureServer 查询、Open311 JSON/form 创建和查询、SOAP 成功与 fault、工单附件 JSON 创建/列表、JSON/CSV 导出、备份控制面、鉴权边界和 ArcGIS 故障注入。最近一次实际结果为 `10/10 PASS`，中文条款见 `evaluation/integration-contract.zh-CN.md`。附件和备份均为 fixture 元数据/快照，不提供病毒扫描、对象存储合规或生产灾备保证。
+`evaluation/integration-contract.mjs` 覆盖 13 项检查：ArcGIS FeatureServer 查询、Open311 form 创建和查询、SOAP 成功与 fault、工单附件 JSON 创建/列表、JSON/CSV 导出、备份控制面的成功/错误凭据/run-scope、消费者鉴权边界和 ArcGIS 故障注入。最近一次实际结果为 `13/13 PASS`，并写入 `evaluation/artifacts/integration-contract-results.json`；中文条款见 `evaluation/integration-contract.zh-CN.md`。附件和备份均为 fixture 元数据/快照，不提供病毒扫描、对象存储合规或生产灾备保证。

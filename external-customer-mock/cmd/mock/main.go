@@ -4,16 +4,20 @@ import (
 	"bytes"
 	"crypto/hmac"
 	"crypto/sha256"
+	"encoding/csv"
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
 	"io"
+	"log"
+	"mime"
 	"mime/multipart"
 	"net/http"
 	"net/url"
 	"os"
 	"path/filepath"
 	"sort"
+	"strconv"
 	"strings"
 	"sync"
 	"time"
@@ -62,9 +66,10 @@ type delivery struct {
 	AttemptedAt  string `json:"attempted_at"`
 }
 type deliverySummary struct {
-	Acknowledged bool `json:"acknowledged"`
-	Attempts     int  `json:"attempts"`
-	Status       int  `json:"status,omitempty"`
+	PersistenceError bool `json:"persistence_error,omitempty"`
+	Acknowledged     bool `json:"acknowledged"`
+	Attempts         int  `json:"attempts"`
+	Status           int  `json:"status,omitempty"`
 }
 type billingRecord struct {
 	Balance  float64 `json:"balance"`
@@ -80,8 +85,12 @@ type attachment struct {
 	CreatedAt   string `json:"created_at"`
 }
 type message struct {
-	ID, To, Subject, Body, Status string
-	CreatedAt                     string `json:"created_at"`
+	ID        string `json:"id"`
+	To        string `json:"to"`
+	Subject   string `json:"subject"`
+	Body      string `json:"body"`
+	Status    string `json:"status"`
+	CreatedAt string `json:"created_at"`
 }
 type channelMessage struct {
 	ID        string `json:"id"`
@@ -116,6 +125,12 @@ type notificationTemplate struct {
 }
 type state struct {
 	sync.Mutex
+	generation uint64
+	committed  []byte
+	stateData
+}
+
+type stateData struct {
 	Orders             map[string]workOrder   `json:"orders"`
 	Idempotency        map[string]idemRecord  `json:"idempotency"`
 	Messages           []message              `json:"messages"`
@@ -150,8 +165,10 @@ func env(k, d string) string {
 }
 
 func main() {
-	s := &state{Orders: map[string]workOrder{}, Idempotency: map[string]idemRecord{}, Messages: []message{}, Faults: map[string]bool{}, Events: map[string]statusEvent{}, Deliveries: []delivery{}, SourceFingerprints: map[string]string{}, CallbackURLs: map[string]string{}, Billing: map[string]billingRecord{}, Attachments: map[string][]attachment{}, Open311: map[string]map[string]any{}, ChannelMessages: []channelMessage{}, Calls: map[string]callSession{}, Chats: map[string]chatSession{}, Templates: map[string]notificationTemplate{"status-update": {ID: "status-update", Locale: "en-US", Subject: "311 status update", Body: "Your request {{case_id}} is now {{status}}."}}, Next: 1, NextEvent: 31}
-	s.load()
+	s := &state{}
+	if err := s.load(); err != nil {
+		log.Fatal(err)
+	}
 	mux := http.NewServeMux()
 	mux.HandleFunc("/healthz", func(w http.ResponseWriter, _ *http.Request) { jsonOut(w, 200, map[string]string{"status": "ok"}) })
 	mux.HandleFunc("/api/v1/work-orders", s.workOrders)
@@ -202,7 +219,7 @@ func main() {
 	if addr == "" {
 		addr = ":8080"
 	}
-	_ = http.ListenAndServe(addr, requestID(mux))
+	log.Fatal(http.ListenAndServe(addr, requestID(mux)))
 }
 
 func base(r *http.Request) string {
@@ -255,14 +272,40 @@ func requireControl(w http.ResponseWriter, r *http.Request) bool {
 		errorOut(w, code, e, "control authorization failed", false)
 		return false
 	}
-	if !requireJSON(r) {
+	// Read-only control observations have no request body. Requiring a JSON
+	// Content-Type on GET made the documented snapshot endpoints fail for a
+	// conventional authenticated GET request.
+	if r.Method != http.MethodGet && r.Method != http.MethodHead && !requireJSON(r) {
 		errorOut(w, 422, "VALIDATION_ERROR", "Content-Type must be application/json", false)
 		return false
 	}
 	return true
 }
 func requireJSON(r *http.Request) bool {
-	return strings.HasPrefix(strings.ToLower(r.Header.Get("Content-Type")), "application/json")
+	media, _, err := mime.ParseMediaType(r.Header.Get("Content-Type"))
+	return err == nil && media == "application/json"
+}
+
+func decodeSingleJSON(r *http.Request, v any) error {
+	d := json.NewDecoder(r.Body)
+	d.DisallowUnknownFields()
+	if err := d.Decode(v); err != nil {
+		return err
+	}
+	var extra any
+	if err := d.Decode(&extra); err != io.EOF {
+		return fmt.Errorf("expected one JSON value")
+	}
+	return nil
+}
+
+func requireMethod(w http.ResponseWriter, r *http.Request, method string) bool {
+	if r.Method == method {
+		return true
+	}
+	w.Header().Set("Allow", method)
+	errorOut(w, 405, "METHOD_NOT_ALLOWED", "method not allowed", false)
+	return false
 }
 func (s *state) unavailable(w http.ResponseWriter, service string) bool {
 	s.Lock()
@@ -306,7 +349,12 @@ func (s *state) workOrders(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if r.Method != "POST" {
-		jsonOut(w, 405, map[string]string{"error": "METHOD_NOT_ALLOWED"})
+		errorOut(w, 405, "METHOD_NOT_ALLOWED", "method not allowed", false)
+		return
+	}
+	key := strings.TrimSpace(r.Header.Get("Idempotency-Key"))
+	if key == "" {
+		errorOut(w, 422, "VALIDATION_ERROR", "Idempotency-Key is required", false)
 		return
 	}
 	var in struct {
@@ -319,13 +367,20 @@ func (s *state) workOrders(w http.ResponseWriter, r *http.Request) {
 		CallbackURL          string    `json:"callback_url"`
 	}
 	body, _ := io.ReadAll(r.Body)
-	if json.Unmarshal(body, &in) != nil {
+	decoder := json.NewDecoder(bytes.NewReader(body))
+	decoder.DisallowUnknownFields()
+	if decoder.Decode(&in) != nil {
 		errorOut(w, 422, "VALIDATION_ERROR", "invalid JSON", false)
 		return
 	}
-	for k, v := range map[string]string{"source_case_id": in.SourceCaseID, "service_request_number": in.ServiceRequestNumber, "service_type": in.ServiceType, "summary": in.Summary, "department_code": in.DepartmentCode} {
-		if v == "" {
-			errorOut(w, 422, "VALIDATION_ERROR", k+" is required", false)
+	var trailing any
+	if decoder.Decode(&trailing) != io.EOF {
+		errorOut(w, 422, "VALIDATION_ERROR", "invalid JSON", false)
+		return
+	}
+	for _, field := range []struct{ name, value string }{{"source_case_id", in.SourceCaseID}, {"service_request_number", in.ServiceRequestNumber}, {"service_type", in.ServiceType}, {"summary", in.Summary}, {"department_code", in.DepartmentCode}} {
+		if strings.TrimSpace(field.value) == "" {
+			errorOut(w, 422, "VALIDATION_ERROR", field.name+" is required", false)
 			return
 		}
 	}
@@ -336,28 +391,31 @@ func (s *state) workOrders(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 	}
-	key := r.Header.Get("Idempotency-Key")
-	var canonical any
-	_ = json.Unmarshal(body, &canonical)
-	cb, _ := json.Marshal(canonical)
+	// Hash the decoded public contract rather than raw JSON. This treats member
+	// ordering and insignificant whitespace as equivalent and excludes no
+	// undeclared input because unknown fields are rejected above.
+	cb, _ := json.Marshal(in)
 	fp := fingerprint(cb)
 	s.Lock()
-	if key != "" {
-		if rec, ok := s.Idempotency[key]; ok {
-			if rec.Fingerprint != fp {
-				s.Unlock()
-				errorOut(w, 409, "IDEMPOTENCY_CONFLICT", "The idempotency key has already been used with different content.", false)
-				return
-			}
-			o := s.Orders[rec.ID]
+	if rec, ok := s.Idempotency[key]; ok {
+		if rec.Fingerprint != fp {
 			s.Unlock()
-			jsonOut(w, 200, o)
+			errorOut(w, 409, "IDEMPOTENCY_CONFLICT", "The idempotency key has already been used with different content.", false)
 			return
 		}
+		o := s.Orders[rec.ID]
+		s.Unlock()
+		jsonOut(w, 200, o)
+		return
 	}
 	for _, existing := range s.Orders {
 		if existing.SourceCaseID == in.SourceCaseID {
 			if s.SourceFingerprints[existing.SourceCaseID] == fp {
+				s.Idempotency[key] = idemRecord{ID: existing.ID, Fingerprint: fp}
+				if !s.persistLocked(w) {
+					s.Unlock()
+					return
+				}
 				s.Unlock()
 				jsonOut(w, 200, existing)
 				return
@@ -377,10 +435,11 @@ func (s *state) workOrders(w http.ResponseWriter, r *http.Request) {
 	s.Orders[id] = o
 	s.SourceFingerprints[in.SourceCaseID] = fp
 	s.CallbackURLs[id] = in.CallbackURL
-	if key != "" {
-		s.Idempotency[key] = idemRecord{ID: id, Fingerprint: fp}
+	s.Idempotency[key] = idemRecord{ID: id, Fingerprint: fp}
+	if !s.persistLocked(w) {
+		s.Unlock()
+		return
 	}
-	s.saveLocked()
 	s.Unlock()
 	jsonOut(w, 201, o)
 }
@@ -437,6 +496,9 @@ func (s *state) advance(w http.ResponseWriter, r *http.Request) {
 	if !requireControl(w, r) {
 		return
 	}
+	if !requireMethod(w, r, http.MethodPost) {
+		return
+	}
 	id := strings.TrimPrefix(r.URL.Path, "/__fixture/v1/work-orders/")
 	id = strings.TrimSuffix(id, "/advance")
 	id = strings.TrimSuffix(id, "/status")
@@ -468,21 +530,32 @@ func (s *state) advance(w http.ResponseWriter, r *http.Request) {
 		o.UpdatedAt = clock
 	}
 	s.Orders[id] = o
-	s.saveLocked()
 	// Allocate and persist the event before delivery so redelivery can reuse exact bytes.
 	eid := fmt.Sprintf("EVT-%06d", s.NextEvent)
 	s.NextEvent++
 	ev := statusEvent{EventID: eid, EventType: "work_order.status_changed", WorkOrderID: o.ID, SourceCaseID: o.SourceCaseID, PreviousStatus: previous, Status: in.Status, Version: o.Version, OccurredAt: o.UpdatedAt}
 	s.Events[eid] = ev
-	s.saveLocked()
+	if !s.persistLocked(w) {
+		s.Unlock()
+		return
+	}
+	generation := s.generation
 	s.Unlock()
 	sum := deliverySummary{}
 	if o.CallbackURL != "" {
-		sum = s.deliver(ev, o.CallbackURL)
+		sum = s.deliver(ev, o.CallbackURL, generation)
 	}
 	jsonOut(w, 200, map[string]any{"work_order": o, "event": ev, "delivery": sum})
 }
-func (s *state) deliver(ev statusEvent, callbackURL string) deliverySummary {
+func (s *state) deliver(ev statusEvent, callbackURL string, expectedGeneration ...uint64) deliverySummary {
+	s.Lock()
+	generation := s.generation
+	if len(expectedGeneration) > 0 {
+		generation = expectedGeneration[0]
+	}
+	s.Unlock()
+	// A redirect is a non-2xx failure at the configured destination, not an ACK.
+	client := &http.Client{Timeout: 5 * time.Second, CheckRedirect: func(_ *http.Request, _ []*http.Request) error { return http.ErrUseLastResponse }}
 	b, _ := json.Marshal(ev)
 	mac := hmac.New(sha256.New, []byte(webhookSecret))
 	mac.Write(b)
@@ -492,20 +565,43 @@ func (s *state) deliver(ev statusEvent, callbackURL string) deliverySummary {
 		if d > 0 {
 			time.Sleep(d)
 		}
+		s.Lock()
+		stale := generation != s.generation
+		s.Unlock()
+		if stale {
+			return sum
+		}
 		sum.Attempts = i + 1
-		req, _ := http.NewRequest("POST", callbackURL, bytes.NewReader(b))
+		req, err := http.NewRequest("POST", callbackURL, bytes.NewReader(b))
+		if err != nil {
+			return sum
+		}
 		req.Header.Set("Content-Type", "application/json")
 		req.Header.Set("X-CivicWorks-Event-Id", ev.EventID)
 		req.Header.Set("X-CivicWorks-Signature", sig)
-		resp, e := http.DefaultClient.Do(req)
+		resp, e := client.Do(req)
 		status := 0
 		if resp != nil {
 			status = resp.StatusCode
 		}
 		ack := e == nil && status >= 200 && status < 300
 		s.Lock()
+		if generation != s.generation {
+			s.Unlock()
+			if resp != nil {
+				resp.Body.Close()
+			}
+			return sum
+		}
 		s.Deliveries = append(s.Deliveries, delivery{EventID: ev.EventID, Attempt: i + 1, Acknowledged: ack, Status: status, AttemptedAt: ev.OccurredAt})
-		s.saveLocked()
+		if err := s.saveLocked(); err != nil {
+			s.Unlock()
+			if resp != nil {
+				resp.Body.Close()
+			}
+			sum.PersistenceError = true
+			return sum
+		}
 		s.Unlock()
 		sum.Status = status
 		if ack {
@@ -525,6 +621,10 @@ func (s *state) geocode(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if s.unavailable(w, "map") {
+		return
+	}
+	if r.Method != http.MethodGet {
+		errorOut(w, 405, "METHOD_NOT_ALLOWED", "method not allowed", false)
 		return
 	}
 	q := r.URL.Query().Get("q")
@@ -550,15 +650,26 @@ func (s *state) mail(w http.ResponseWriter, r *http.Request) {
 		jsonOut(w, 200, map[string]any{"items": m})
 		return
 	}
+	if r.Method != http.MethodPost {
+		errorOut(w, 405, "METHOD_NOT_ALLOWED", "method not allowed", false)
+		return
+	}
+	if !requireJSON(r) {
+		errorOut(w, 422, "VALIDATION_ERROR", "Content-Type must be application/json", false)
+		return
+	}
 	var in struct{ To, Subject, Body string }
 	if json.NewDecoder(r.Body).Decode(&in) != nil || in.To == "" {
 		jsonOut(w, 422, map[string]string{"error": "VALIDATION_ERROR"})
 		return
 	}
 	s.Lock()
-	m := message{ID: fmt.Sprintf("MSG-%03d", len(s.Messages)+1), To: in.To, Subject: in.Subject, Body: in.Body, Status: "DELIVERED", CreatedAt: time.Now().UTC().Format(time.RFC3339)}
+	m := message{ID: fmt.Sprintf("MSG-%03d", len(s.Messages)+1), To: in.To, Subject: in.Subject, Body: in.Body, Status: "DELIVERED", CreatedAt: clock}
 	s.Messages = append(s.Messages, m)
-	s.saveLocked()
+	if !s.persistLocked(w) {
+		s.Unlock()
+		return
+	}
 	s.Unlock()
 	jsonOut(w, 201, m)
 }
@@ -579,7 +690,7 @@ func (s *state) channelAuth(w http.ResponseWriter, r *http.Request, service stri
 		errorOut(w, c, e, "authentication failed", false)
 		return false
 	}
-	if !requireJSON(r) {
+	if r.Method != http.MethodGet && r.Method != http.MethodHead && !requireJSON(r) {
 		errorOut(w, 422, "VALIDATION_ERROR", "Content-Type must be application/json", false)
 		return false
 	}
@@ -616,7 +727,10 @@ func (s *state) sms(w http.ResponseWriter, r *http.Request) {
 	id := fmt.Sprintf("SMS-%06d", len(s.ChannelMessages)+1)
 	m := channelMessage{ID: id, Channel: "sms", To: to, Body: body, Template: tpl, Status: "SENT", CreatedAt: clock}
 	s.ChannelMessages = append(s.ChannelMessages, m)
-	s.saveLocked()
+	if !s.persistLocked(w) {
+		s.Unlock()
+		return
+	}
 	s.Unlock()
 	jsonOut(w, 201, m)
 }
@@ -626,6 +740,9 @@ func (s *state) cti(w http.ResponseWriter, r *http.Request) {
 	}
 	path := strings.TrimPrefix(r.URL.Path, "/cti/v1/calls/")
 	if path != "" && path != "/cti/v1/calls" {
+		if !requireMethod(w, r, http.MethodGet) {
+			return
+		}
 		id := strings.TrimSuffix(path, "/")
 		s.Lock()
 		c, ok := s.Calls[id]
@@ -652,7 +769,10 @@ func (s *state) cti(w http.ResponseWriter, r *http.Request) {
 	id := fmt.Sprintf("CALL-%06d", len(s.Calls)+1)
 	c := callSession{ID: id, Phone: in.Phone, Status: "RINGING", CreatedAt: clock}
 	s.Calls[id] = c
-	s.saveLocked()
+	if !s.persistLocked(w) {
+		s.Unlock()
+		return
+	}
 	s.Unlock()
 	jsonOut(w, 201, c)
 }
@@ -683,7 +803,10 @@ func (s *state) ivr(w http.ResponseWriter, r *http.Request) {
 	id := fmt.Sprintf("IVR-%06d", len(s.Calls)+1)
 	c := callSession{ID: id, Phone: in.Phone, Digits: in.Digits, Status: "COMPLETED", CreatedAt: clock}
 	s.Calls[id] = c
-	s.saveLocked()
+	if !s.persistLocked(w) {
+		s.Unlock()
+		return
+	}
 	s.Unlock()
 	jsonOut(w, 201, map[string]any{"session": c, "menu": "main", "selection": in.Digits})
 }
@@ -721,7 +844,10 @@ func (s *state) chat(w http.ResponseWriter, r *http.Request) {
 		m := channelMessage{ID: fmt.Sprintf("CHATMSG-%06d", len(c.Messages)+1), Channel: "chat", Body: in.Body, Status: "RECEIVED", CreatedAt: clock}
 		c.Messages = append(c.Messages, m)
 		s.Chats[id] = c
-		s.saveLocked()
+		if !s.persistLocked(w) {
+			s.Unlock()
+			return
+		}
 		s.Unlock()
 		jsonOut(w, 201, m)
 		return
@@ -740,12 +866,18 @@ func (s *state) chat(w http.ResponseWriter, r *http.Request) {
 	}
 	if in.Channel == "" {
 		in.Channel = "web-chat"
+		if strings.HasPrefix(r.URL.Path, "/chatbot/") {
+			in.Channel = "chatbot"
+		}
 	}
 	s.Lock()
 	id := fmt.Sprintf("CHAT-%06d", len(s.Chats)+1)
 	c := chatSession{ID: id, Customer: in.Customer, Channel: in.Channel, Status: "OPEN", Messages: []channelMessage{}, CreatedAt: clock}
 	s.Chats[id] = c
-	s.saveLocked()
+	if !s.persistLocked(w) {
+		s.Unlock()
+		return
+	}
 	s.Unlock()
 	jsonOut(w, 201, c)
 }
@@ -864,10 +996,6 @@ func (s *state) ips(w http.ResponseWriter, r *http.Request) {
 		errorOut(w, code, e, "authentication failed", false)
 		return
 	}
-	if !requireJSON(r) {
-		errorOut(w, 422, "VALIDATION_ERROR", "Content-Type must be application/json", false)
-		return
-	}
 	if r.Method != "GET" {
 		errorOut(w, 405, "METHOD_NOT_ALLOWED", "method not allowed", false)
 		return
@@ -886,10 +1014,6 @@ func (s *state) treekeeperOpen(w http.ResponseWriter, r *http.Request) {
 			code = 403
 		}
 		errorOut(w, code, e, "authentication failed", false)
-		return
-	}
-	if !requireJSON(r) {
-		errorOut(w, 422, "VALIDATION_ERROR", "Content-Type must be application/json", false)
 		return
 	}
 	if r.Method != "GET" {
@@ -972,10 +1096,14 @@ func (s *state) treekeeperComplete(w http.ResponseWriter, r *http.Request) {
 			ev = statusEvent{EventID: eid, EventType: "work_order.status_changed", WorkOrderID: closed.ID, SourceCaseID: closed.SourceCaseID, PreviousStatus: previousStatus, Status: "COMPLETED", Version: closed.Version, OccurredAt: closed.UpdatedAt}
 			s.Events[eid] = ev
 		}
-		s.saveLocked()
+		if !s.persistLocked(w) {
+			s.Unlock()
+			return
+		}
+		generation := s.generation
 		s.Unlock()
 		if callback != "" && !alreadyCompleted {
-			_ = s.deliver(ev, callback)
+			_ = s.deliver(ev, callback, generation)
 		}
 	} else {
 		s.Unlock()
@@ -989,10 +1117,6 @@ func (s *state) userFee(w http.ResponseWriter, r *http.Request) {
 			code = 403
 		}
 		errorOut(w, code, e, "authentication failed", false)
-		return
-	}
-	if !requireJSON(r) {
-		errorOut(w, 422, "VALIDATION_ERROR", "Content-Type must be application/json", false)
 		return
 	}
 	caseID := strings.TrimPrefix(r.URL.Path, "/user-fee/v1/billing/")
@@ -1011,6 +1135,10 @@ func (s *state) userFee(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if r.Method == "PUT" {
+		if !requireJSON(r) {
+			errorOut(w, 422, "VALIDATION_ERROR", "Content-Type must be application/json", false)
+			return
+		}
 		var in struct {
 			Balance *float64 `json:"balance"`
 		}
@@ -1020,7 +1148,10 @@ func (s *state) userFee(w http.ResponseWriter, r *http.Request) {
 		}
 		s.Lock()
 		s.Billing[caseID] = billingRecord{Balance: *in.Balance, Currency: "USD"}
-		s.saveLocked()
+		if !s.persistLocked(w) {
+			s.Unlock()
+			return
+		}
 		s.Unlock()
 		jsonOut(w, 200, map[string]any{"case_id": caseID, "balance": *in.Balance, "currency": "USD", "status": "UPDATED"})
 		return
@@ -1034,10 +1165,6 @@ func (s *state) munis(w http.ResponseWriter, r *http.Request) {
 			code = 403
 		}
 		errorOut(w, code, e, "authentication failed", false)
-		return
-	}
-	if !requireJSON(r) {
-		errorOut(w, 422, "VALIDATION_ERROR", "Content-Type must be application/json", false)
 		return
 	}
 	if r.Method != "GET" {
@@ -1145,7 +1272,8 @@ func (s *state) open311Requests(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 	for _, k := range []string{"service_code", "description"} {
-		if strings.TrimSpace(fmt.Sprint(in[k])) == "" {
+		value, ok := in[k].(string)
+		if !ok || strings.TrimSpace(value) == "" {
 			errorOut(w, 422, "VALIDATION_ERROR", k+" is required", false)
 			return
 		}
@@ -1156,7 +1284,10 @@ func (s *state) open311Requests(w http.ResponseWriter, r *http.Request) {
 	in["status"] = "open"
 	in["service_notice"] = "Request accepted"
 	s.Open311[id] = in
-	s.saveLocked()
+	if !s.persistLocked(w) {
+		s.Unlock()
+		return
+	}
 	s.Unlock()
 	jsonOut(w, 201, []map[string]any{in})
 }
@@ -1226,6 +1357,7 @@ func (s *state) attachments(w http.ResponseWriter, r *http.Request) {
 			errorOut(w, 422, "VALIDATION_ERROR", "invalid multipart body", false)
 			return
 		}
+		defer r.MultipartForm.RemoveAll()
 		var f *multipart.FileHeader
 		for _, fs := range r.MultipartForm.File {
 			if len(fs) > 0 {
@@ -1260,7 +1392,10 @@ func (s *state) attachments(w http.ResponseWriter, r *http.Request) {
 	s.Lock()
 	a := attachment{ID: fmt.Sprintf("ATT-%06d", len(s.Attachments[id])+1), WorkOrderID: id, Filename: filename, ContentType: ctype, Size: size, Content: content, CreatedAt: clock}
 	s.Attachments[id] = append(s.Attachments[id], a)
-	s.saveLocked()
+	if !s.persistLocked(w) {
+		s.Unlock()
+		return
+	}
 	s.Unlock()
 	jsonOut(w, 201, a)
 }
@@ -1290,10 +1425,12 @@ func (s *state) exportWorkOrders(w http.ResponseWriter, r *http.Request) {
 	sort.Slice(items, func(i, j int) bool { return items[i].ID < items[j].ID })
 	if strings.EqualFold(r.URL.Query().Get("format"), "csv") {
 		w.Header().Set("Content-Type", "text/csv")
-		_, _ = io.WriteString(w, "work_order_id,source_case_id,status\n")
+		writer := csv.NewWriter(w)
+		_ = writer.Write([]string{"work_order_id", "source_case_id", "status"})
 		for _, o := range items {
-			fmt.Fprintf(w, "%s,%s,%s\n", o.ID, o.SourceCaseID, o.Status)
+			_ = writer.Write([]string{o.ID, o.SourceCaseID, o.Status})
 		}
+		writer.Flush()
 		return
 	}
 	jsonOut(w, 200, map[string]any{"items": items})
@@ -1315,6 +1452,9 @@ func (s *state) reset(w http.ResponseWriter, r *http.Request) {
 	if !requireControl(w, r) {
 		return
 	}
+	if !requireMethod(w, r, http.MethodPost) {
+		return
+	}
 	s.Lock()
 	s.Orders = map[string]workOrder{}
 	s.Idempotency = map[string]idemRecord{}
@@ -1333,7 +1473,11 @@ func (s *state) reset(w http.ResponseWriter, r *http.Request) {
 	s.Open311 = map[string]map[string]any{}
 	s.Next = 1
 	s.NextEvent = 31
-	s.saveLocked()
+	if !s.persistLocked(w) {
+		s.Unlock()
+		return
+	}
+	s.generation++
 	s.Unlock()
 	jsonOut(w, 200, map[string]string{"status": "reset", "next_work_order_id": "WO-000001", "next_event_id": "EVT-000031"})
 }
@@ -1355,20 +1499,20 @@ func (s *state) eventsControl(w http.ResponseWriter, r *http.Request) {
 	id := strings.TrimSuffix(path, "/redeliver")
 	s.Lock()
 	ev, ok := s.Events[id]
-	s.Unlock()
 	if !ok {
+		s.Unlock()
 		errorOut(w, 404, "EVENT_NOT_FOUND", "event not found", false)
 		return
 	}
-	s.Lock()
 	var callback string
 	if o, exists := s.Orders[ev.WorkOrderID]; exists {
 		callback = o.CallbackURL
 	}
+	generation := s.generation
 	s.Unlock()
 	sum := deliverySummary{}
 	if callback != "" {
-		sum = s.deliver(ev, callback)
+		sum = s.deliver(ev, callback, generation)
 	}
 	jsonOut(w, 200, sum)
 }
@@ -1390,6 +1534,9 @@ func (s *state) faults(w http.ResponseWriter, r *http.Request) {
 	if !requireControl(w, r) {
 		return
 	}
+	if !requireMethod(w, r, http.MethodPost) {
+		return
+	}
 	var in map[string]bool
 	if json.NewDecoder(r.Body).Decode(&in) != nil {
 		errorOut(w, 422, "VALIDATION_ERROR", "invalid JSON", false)
@@ -1400,7 +1547,10 @@ func (s *state) faults(w http.ResponseWriter, r *http.Request) {
 	}
 	s.Lock()
 	s.Faults = in
-	s.saveLocked()
+	if !s.persistLocked(w) {
+		s.Unlock()
+		return
+	}
 	s.Unlock()
 	jsonOut(w, 200, in)
 }
@@ -1408,35 +1558,55 @@ func (s *state) outage(w http.ResponseWriter, r *http.Request) {
 	if !requireControl(w, r) {
 		return
 	}
-	var in struct {
-		Enabled bool `json:"enabled"`
+	if !requireMethod(w, r, http.MethodPut) {
+		return
 	}
-	if json.NewDecoder(r.Body).Decode(&in) != nil {
+	var in struct {
+		Enabled *bool `json:"enabled"`
+	}
+	if decodeSingleJSON(r, &in) != nil || in.Enabled == nil {
 		errorOut(w, 422, "VALIDATION_ERROR", "invalid JSON", false)
 		return
 	}
 	s.Lock()
-	s.Faults["civicworks"] = in.Enabled
-	s.saveLocked()
+	s.Faults["civicworks"] = *in.Enabled
+	if !s.persistLocked(w) {
+		s.Unlock()
+		return
+	}
 	s.Unlock()
-	jsonOut(w, 200, map[string]any{"enabled": in.Enabled})
+	jsonOut(w, 200, map[string]any{"enabled": *in.Enabled})
 }
 func (s *state) snapshot(w http.ResponseWriter, r *http.Request) {
 	if !requireControl(w, r) {
+		return
+	}
+	if !requireMethod(w, r, http.MethodGet) {
 		return
 	}
 	s.Lock()
 	defer s.Unlock()
 	jsonOut(w, 200, s)
 }
-func (s *state) load() {
+func (s *state) load() error {
 	p := os.Getenv("MOCK_DATA_PATH")
 	if p == "" {
 		p = "/data"
 	}
 	b, e := os.ReadFile(filepath.Join(p, "state.json"))
+	if e != nil && !os.IsNotExist(e) {
+		return fmt.Errorf("read state: %w", e)
+	}
 	if e == nil {
-		_ = json.Unmarshal(b, s)
+		var candidate *state
+		if err := json.Unmarshal(b, &candidate); err != nil {
+			return fmt.Errorf("decode state: %w", err)
+		}
+		if candidate == nil {
+			return fmt.Errorf("state must be an object")
+		}
+		// Validate the complete snapshot before touching live state.
+		s.stateData = candidate.stateData
 	}
 	if s.Orders == nil {
 		s.Orders = map[string]workOrder{}
@@ -1492,21 +1662,64 @@ func (s *state) load() {
 	if s.NextEvent == 0 {
 		s.NextEvent = 31
 	}
+	// Older snapshots may omit counters; never reuse an existing identity.
+	for id := range s.Orders {
+		if n, err := strconv.Atoi(strings.TrimPrefix(id, "WO-")); err == nil && n >= s.Next {
+			s.Next = n + 1
+		}
+	}
+	for id := range s.Events {
+		if n, err := strconv.Atoi(strings.TrimPrefix(id, "EVT-")); err == nil && n >= s.NextEvent {
+			s.NextEvent = n + 1
+		}
+	}
+	s.committed, _ = json.Marshal(s.stateData)
+	return nil
 }
-func (s *state) saveLocked() {
-	p := os.Getenv("MOCK_DATA_PATH")
-	if p == "" {
-		p = "/data"
+
+// saveLocked commits the entire mutation or restores the last successful state.
+// The caller holds s.Mutex. The disk format remains unchanged.
+func (s *state) saveLocked() (err error) {
+	defer func() {
+		if err == nil {
+			return
+		}
+		var previous stateData
+		if decodeErr := json.Unmarshal(s.committed, &previous); decodeErr != nil {
+			panic("invalid in-memory committed state: " + decodeErr.Error())
+		}
+		s.stateData = previous
+		for id, callback := range s.CallbackURLs {
+			if order, ok := s.Orders[id]; ok {
+				order.CallbackURL = callback
+				s.Orders[id] = order
+			}
+		}
+	}()
+	p := env("MOCK_DATA_PATH", "/data")
+	if err = os.MkdirAll(p, 0755); err != nil {
+		return err
 	}
-	_ = os.MkdirAll(p, 0755)
-	b, err := json.Marshal(s)
+	b, err := json.Marshal(s.stateData)
 	if err != nil {
-		return
+		return err
 	}
-	// Write and rename so a process interruption cannot leave a partial state file.
 	tmp := filepath.Join(p, "state.json.tmp")
-	if err := os.WriteFile(tmp, b, 0600); err != nil {
-		return
+	if err = os.WriteFile(tmp, b, 0600); err != nil {
+		return err
 	}
-	_ = os.Rename(tmp, filepath.Join(p, "state.json"))
+	if err = os.Rename(tmp, filepath.Join(p, "state.json")); err != nil {
+		return err
+	}
+	s.committed = b
+	return nil
+}
+
+func (s *state) persistLocked(w http.ResponseWriter) bool {
+	if err := s.saveLocked(); err != nil {
+		log.Printf("persist fixture state: %v", err)
+		errorOut(w, 503, "TEMPORARILY_UNAVAILABLE", "fixture persistence unavailable", true)
+		return false
+	}
+	return true
 }

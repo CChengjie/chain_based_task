@@ -1,10 +1,12 @@
 #!/usr/bin/env node
 // Behaviour contract for external integration fixtures. Start the mock first.
+import {mkdirSync,writeFileSync} from 'node:fs';
+import {resolve} from 'node:path';
 const base=process.env.MOCK_URL||'http://127.0.0.1:18080';
 const token=process.env.CIVICWORKS_API_TOKEN||'mock-consumer-token', run=process.env.BENCHMARK_RUN_ID||'city311-local';
 const h={'Authorization':`Bearer ${token}`,'X-Benchmark-Run-Id':run};
-let n=0, pass=0;
-async function check(name, fn){n++;try{await fn();console.log(`PASS ${name}`);pass++}catch(e){console.log(`FAIL ${name}: ${e.message}`)}}
+const results=[];let n=0, pass=0;
+async function check(name, fn){n++;try{await fn();console.log(`PASS ${name}`);pass++;results.push({id:name,status:'PASS'})}catch(e){console.log(`FAIL ${name}: ${e.message}`);results.push({id:name,status:'FAIL',error:e.message})}}
 async function req(path,opt={}){let r=await fetch(base+path,{...opt,headers:{...h,...(opt.headers||{})}});let t=await r.text();let j;try{j=JSON.parse(t)}catch{};return {r,t,j}}
 await check('ArcGIS query deterministic feature set',async()=>{let x=await req('/arcgis/rest/services/311/FeatureServer/0/query?where=1%3D1&f=json');if(x.r.status!==200||!Array.isArray(x.j.features))throw Error('expected 200 features[]')});
 await check('ArcGIS missing where validation',async()=>{let x=await req('/arcgis/rest/services/311/FeatureServer/0/query');if(x.r.status!==422||x.j.error!=='VALIDATION_ERROR')throw Error('expected 422 VALIDATION_ERROR')});
@@ -16,4 +18,8 @@ await check('Attachments metadata create/list',async()=>{let reset=await req('/_
 await check('Export JSON and CSV',async()=>{let j=await req('/export/v1/work-orders');let c=await req('/export/v1/work-orders?format=csv');if(j.r.status!==200||!Array.isArray(j.j.items)||c.r.status!==200||!c.t.startsWith('work_order_id,'))throw Error('expected JSON and CSV')});
 await check('New integration auth boundary',async()=>{let x=await fetch(base+'/open311/v2/requests');let j=await x.json();if(x.status!==401||j.error!=='UNAUTHORIZED')throw Error('expected 401 UNAUTHORIZED')});
 await check('Fault switch makes ArcGIS unavailable',async()=>{let ctl={'Authorization':`Bearer ${process.env.CIVICWORKS_CONTROL_TOKEN||'mock-control-token'}`,'X-Benchmark-Run-Id':run,'Content-Type':'application/json'};await fetch(base+'/__fixture/v1/faults',{method:'POST',headers:ctl,body:JSON.stringify({arcgis:true})});let x=await req('/arcgis/rest/services/311/FeatureServer/0/query?where=1%3D1');await fetch(base+'/__fixture/v1/faults',{method:'POST',headers:ctl,body:'{}'});if(x.r.status!==503||x.j.error!=='TEMPORARILY_UNAVAILABLE')throw Error('expected 503 outage')});
+await check('Backup snapshot is a read-only control observation',async()=>{let x=await fetch(base+'/backup/v1/snapshot',{headers:{Authorization:`Bearer ${process.env.CIVICWORKS_CONTROL_TOKEN||'mock-control-token'}`,'X-Benchmark-Run-Id':run}});let j=await x.json();if(x.status!==200||j.format!=='civicworks-fixture-v1'||!j.state)throw Error('expected authenticated fixture snapshot')});
+await check('Backup snapshot rejects consumer credential',async()=>{let x=await req('/backup/v1/snapshot');if(x.r.status!==401||x.j.error!=='UNAUTHORIZED')throw Error('expected 401 UNAUTHORIZED')});
+await check('Backup snapshot enforces run scope',async()=>{let x=await fetch(base+'/backup/v1/snapshot',{headers:{Authorization:`Bearer ${process.env.CIVICWORKS_CONTROL_TOKEN||'mock-control-token'}`,'X-Benchmark-Run-Id':'wrong-run'}});let j=await x.json();if(x.status!==403||j.error!=='RUN_SCOPE_MISMATCH')throw Error('expected 403 RUN_SCOPE_MISMATCH')});
+const artifact=resolve(import.meta.dirname,'artifacts/integration-contract-results.json');mkdirSync(resolve(import.meta.dirname,'artifacts'),{recursive:true});writeFileSync(artifact,JSON.stringify(results,null,2));
 console.log(`${pass}/${n} PASS`);process.exitCode=pass===n?0:1;
