@@ -50,7 +50,7 @@ Numbered provisions are independently addressable. A keyed table row can be cite
 
 **3.2.1** The effective access decision MUST govern list membership, direct reads, mutations, attachments, reports, exports, discovery results, and automation execution. <!-- ID: PLATFORM-3.2.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:146 §4.2.2; KIND: REFINEMENT -->
 
-**3.2.2** A frontend capability list MAY control navigation and presentation. <!-- ID: PLATFORM-3.2.2; SOURCE: 没找到; KIND: AUTHOR_DERIVED (待审查) -->
+**3.2.2** A frontend capability list MAY control navigation and presentation. <!-- ID: PLATFORM-3.2.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:863 §12.2.3; KIND: INTERFACE_BOUNDARY -->
 
 **3.2.3** The server MUST repeat the access decision when an operation is attempted. <!-- ID: PLATFORM-3.2.3; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:146 §4.2.2; KIND: REFINEMENT -->
 
@@ -68,15 +68,15 @@ Numbered provisions are independently addressable. A keyed table row can be cite
 
 **4.1.6** A successful state-changing transaction MUST advance its exposed revision relative to the preceding committed revision. <!-- ID: PLATFORM-4.1.6; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:730 §10.7.1; KIND: REFINEMENT -->
 
-**4.2.1** A list MUST use deterministic sorting. <!-- ID: PLATFORM-4.2.1; SOURCE: 没找到; KIND: AUTHOR_DERIVED (待审查) -->
+**4.2.1** A list MUST use deterministic sorting. <!-- ID: PLATFORM-4.2.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:838 §11.7.2; KIND: INTERFACE_BOUNDARY -->
 
-**4.2.2** A list MUST enforce its published page-size bound. <!-- ID: PLATFORM-4.2.2; SOURCE: 没找到; KIND: AUTHOR_DERIVED (待审查) -->
+**4.2.2** A list MUST enforce its published page-size bound. <!-- ID: PLATFORM-4.2.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:838 §11.7.2; KIND: INTERFACE_BOUNDARY -->
 
-**4.2.3** A continuation token MUST be opaque to its client. <!-- ID: PLATFORM-4.2.3; SOURCE: 没找到; KIND: AUTHOR_DERIVED (待审查) -->
+**4.2.3** A continuation token MUST be opaque to its client. <!-- ID: PLATFORM-4.2.3; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:838 §11.7.2; KIND: INTERFACE_BOUNDARY -->
 
-**4.2.4** A list MUST echo applied filters when its subsystem contract requires that field. <!-- ID: PLATFORM-4.2.4; SOURCE: 没找到; KIND: AUTHOR_DERIVED (待审查) -->
+**4.2.4** A list MUST echo applied filters when its subsystem contract requires that field. <!-- ID: PLATFORM-4.2.4; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:448 §8.2.4; KIND: INTERFACE_BOUNDARY -->
 
-**4.2.5** A malformed filter MUST be distinguishable from an empty result. <!-- ID: PLATFORM-4.2.5; SOURCE: 没找到; KIND: AUTHOR_DERIVED (待审查) -->
+**4.2.5** A malformed filter MUST be distinguishable from an empty result. <!-- ID: PLATFORM-4.2.5; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:844 §11.7.4; KIND: INTERFACE_BOUNDARY -->
 
 **4.3.1** Schema change, import, bulk work, privacy processing, and provisioning MUST report their completed outcome. <!-- ID: PLATFORM-4.3.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:440 §8.2.1; KIND: REFINEMENT -->
 
@@ -90,11 +90,11 @@ Numbered provisions are independently addressable. A keyed table row can be cite
 
 **5.1.3** An asynchronous operation MUST expose `PENDING`, `RUNNING`, `SUCCEEDED`, `FAILED`, or `CANCELLED` as applicable. <!-- ID: PLATFORM-5.1.3; SOURCE: 没找到; KIND: AUTHOR_DERIVED (待审查) -->
 
-**5.2.1** An automation definition MUST be versioned. <!-- ID: PLATFORM-5.2.1; SOURCE: 没找到; KIND: AUTHOR_DERIVED (待审查) -->
+**5.2.1** An automation definition MUST be versioned. <!-- ID: PLATFORM-5.2.1; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 
-**5.2.2** Activation MUST select a version for live triggers. <!-- ID: PLATFORM-5.2.2; SOURCE: 没找到; KIND: AUTHOR_DERIVED (待审查) -->
+**5.2.2** Activation MUST select a version for live triggers. <!-- ID: PLATFORM-5.2.2; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 
-**5.2.3** An execution record MUST retain trigger, selected version, evaluated conditions, attempted actions, result, timing, and sanitised error. <!-- ID: PLATFORM-5.2.3; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:336 §7.3.4; KIND: AUTHOR_DERIVED (待审查) -->
+**5.2.3** An execution record MUST retain trigger, selected version, evaluated conditions, attempted actions, result, timing, and sanitised error. <!-- ID: PLATFORM-5.2.3; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:336 §7.3.4; KIND: REFINEMENT -->
 
 **5.2.4** Script and expression execution MUST remain within configured permission and resource limits. <!-- ID: PLATFORM-5.2.4; SOURCE: 没找到; KIND: AUTHOR_DERIVED (待审查) -->
 
@@ -110,7 +110,7 @@ Numbered provisions are independently addressable. A keyed table row can be cite
 
 **6.1.4** Attachment metadata MUST contain the attachment identifier and its applicable sensitivity classification. <!-- ID: PLATFORM-6.1.4; SOURCE: 没找到; KIND: AUTHOR_DERIVED (待审查) -->
 
-**6.2.1** A CSV export MUST use UTF-8 with a header row, comma delimiter, RFC 4180 quoting, CRLF line endings, and ISO 8601 timestamps. <!-- ID: PLATFORM-6.2.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:621 §9.8.5; KIND: AUTHOR_DERIVED (待审查) -->
+**6.2.1** A CSV export MUST use UTF-8 with a header row, comma delimiter, RFC 4180 quoting, CRLF line endings, and ISO 8601 timestamps. <!-- ID: PLATFORM-6.2.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:621 §9.8.5; KIND: REFINEMENT -->
 
 **6.2.2** An export MUST apply the requesting actor's effective record scope at generation time. <!-- ID: PLATFORM-6.2.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:838 §11.7.2; KIND: REFINEMENT -->
 

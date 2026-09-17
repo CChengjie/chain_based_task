@@ -94,9 +94,9 @@ Numbered provisions are independently addressable. A keyed table row can be cite
 
 **3.2.2** Replacement of a verified email MUST complete only after verification of the new address. <!-- ID: DOMAIN-3.2.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:491 §9.1.2; KIND: REFINEMENT -->
 
-**3.2.3** A historical request snapshot MUST retain contact values recorded for that event. <!-- ID: DOMAIN-3.2.3; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:494 §9.1.3; KIND: AUTHOR_DERIVED (待审查) -->
+**3.2.3** A historical request snapshot MUST retain contact values recorded for that event. <!-- ID: DOMAIN-3.2.3; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:494 §9.1.3; KIND: REFINEMENT -->
 
-**3.2.4** An audit event MUST retain contact values required to explain its historical change. <!-- ID: DOMAIN-3.2.4; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:494 §9.1.3; KIND: AUTHOR_DERIVED (待审查) -->
+**3.2.4** An audit event MUST retain contact values required to explain its historical change. <!-- ID: DOMAIN-3.2.4; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:494 §9.1.3; KIND: REFINEMENT -->
 
 ## 4. Service request and location
 
@@ -123,23 +123,23 @@ Numbered provisions are independently addressable. A keyed table row can be cite
 
 **4.2.1** A portal or integration submission MUST default `origin_class` to `EXTERNAL`. <!-- ID: DOMAIN-4.2.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:531 §9.2.3; KIND: REFINEMENT -->
 
-**4.2.2** A staff in-person submission MUST default `origin_class` to `INTERNAL`. <!-- ID: DOMAIN-4.2.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:531 §9.2.3; KIND: AUTHOR_DERIVED (待审查) -->
+**4.2.2** A staff in-person submission MUST default `origin_class` to `INTERNAL`. <!-- ID: DOMAIN-4.2.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:531 §9.2.3; KIND: REFINEMENT -->
 
 **4.2.3** A department manager or platform administrator MAY override origin when supplying a non-empty reason. <!-- ID: DOMAIN-4.2.3; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:532 §9.2.4; KIND: REFINEMENT -->
 
-**4.2.4** An origin override MUST audit previous value, new value, actor, reason, and time. <!-- ID: DOMAIN-4.2.4; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:676 §10.2.6; KIND: AUTHOR_DERIVED (待审查) -->
+**4.2.4** An origin override MUST audit previous value, new value, actor, reason, and time. <!-- ID: DOMAIN-4.2.4; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:532 §9.2.4; KIND: REFINEMENT -->
 
 **4.3.1** A structured address MUST contain line 1, city, region, postal code, and country. <!-- ID: DOMAIN-4.3.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:567 §9.5.1; KIND: REFINEMENT -->
 
 **4.3.2** A structured address MAY contain line 2. <!-- ID: DOMAIN-4.3.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:567 §9.5.1; KIND: REFINEMENT -->
 
-**4.3.3** Coordinates MUST use WGS84 decimal degrees. <!-- ID: DOMAIN-4.3.3; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:567 §9.5.1; KIND: AUTHOR_DERIVED (待审查) -->
+**4.3.3** Coordinates MUST use WGS84 decimal degrees. <!-- ID: DOMAIN-4.3.3; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:567 §9.5.1; KIND: REFINEMENT -->
 
 **4.3.4** Latitude MUST be between −90 and 90 inclusive. <!-- ID: DOMAIN-4.3.4; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:567 §9.5.1; KIND: REFINEMENT -->
 
 **4.3.5** Longitude MUST be between −180 and 180 inclusive. <!-- ID: DOMAIN-4.3.5; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:567 §9.5.1; KIND: REFINEMENT -->
 
-**4.3.6** Coordinates returned by the mapping fixture MUST be stored to four decimal places. <!-- ID: DOMAIN-4.3.6; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:567 §9.5.1; KIND: AUTHOR_DERIVED (待审查) -->
+**4.3.6** Coordinates returned by the mapping fixture MUST be stored to four decimal places. <!-- ID: DOMAIN-4.3.6; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:567 §9.5.1; KIND: REFINEMENT -->
 
 **4.3.7** User-confirmed moved coordinates MUST become authoritative for the request. <!-- ID: DOMAIN-4.3.7; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:568 §9.5.2; KIND: REFINEMENT -->
 
@@ -151,7 +151,7 @@ Numbered provisions are independently addressable. A keyed table row can be cite
 
 **5.1.2** A request, constituent, and relationship-type combination MUST be unique. <!-- ID: DOMAIN-5.1.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:540 §9.3.2; KIND: REFINEMENT -->
 
-**5.1.3** `PRIMARY_REQUESTER`, `AFFECTED_RESIDENT`, and `REPORTER` MAY grant portal viewing when `portal_visible` is true. <!-- ID: DOMAIN-5.1.3; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:543 §9.3.3; KIND: AUTHOR_DERIVED (待审查) -->
+**5.1.3** `PRIMARY_REQUESTER`, `AFFECTED_RESIDENT`, and `REPORTER` MAY grant portal viewing when `portal_visible` is true. <!-- ID: DOMAIN-5.1.3; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:543 §9.3.3; KIND: REFINEMENT -->
 
 **5.1.4** The primary requester MUST receive submission and lifecycle notifications. <!-- ID: DOMAIN-5.1.4; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:544 §9.3.4; KIND: REFINEMENT -->
 
@@ -159,13 +159,13 @@ Numbered provisions are independently addressable. A keyed table row can be cite
 
 **5.2.1** A constituent note MUST be append-only. <!-- ID: DOMAIN-5.2.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:548 §9.3.5; KIND: REFINEMENT -->
 
-**5.2.2** A constituent note MUST contain note identifier, request identifier, author constituent, body, UTC creation time, and portal visibility. <!-- ID: DOMAIN-5.2.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:548 §9.3.5; KIND: AUTHOR_DERIVED (待审查) -->
+**5.2.2** A constituent note MUST contain note identifier, request identifier, author constituent, body, UTC creation time, and portal visibility. <!-- ID: DOMAIN-5.2.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:548 §9.3.5; KIND: REFINEMENT -->
 
 **5.2.3** A constituent-note body MUST contain 1–2000 characters. <!-- ID: DOMAIN-5.2.3; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:548 §9.3.5; KIND: REFINEMENT -->
 
 **5.2.4** A staff note MUST identify its staff actor and visibility. <!-- ID: DOMAIN-5.2.4; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:389 §7.8.3; KIND: REFINEMENT -->
 
-**5.3.1** A reminder MUST contain stable identifier, request, title, due instant, timezone, one recipient, one channel, status, and completion metadata. <!-- ID: DOMAIN-5.3.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:549 §9.3.6; KIND: AUTHOR_DERIVED (待审查) -->
+**5.3.1** A reminder MUST contain stable identifier, request, title, due instant, timezone, one recipient, one channel, status, and completion metadata. <!-- ID: DOMAIN-5.3.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:549 §9.3.6; KIND: REFINEMENT -->
 
 **5.3.2** Snooze MUST replace the due instant with a later instant. <!-- ID: DOMAIN-5.3.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:692 §10.4.1; KIND: REFINEMENT -->
 
@@ -181,7 +181,7 @@ Numbered provisions are independently addressable. A keyed table row can be cite
 
 **5.4.2** One request attachment MUST be no larger than 10 MiB. <!-- ID: DOMAIN-5.4.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:554 §9.4.1; KIND: REFINEMENT -->
 
-**5.4.3** Accepted request-attachment media types MUST be `image/jpeg`, `image/png`, `application/pdf`, `text/plain`, and `application/vnd.openxmlformats-officedocument.wordprocessingml.document`. <!-- ID: DOMAIN-5.4.3; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:557 §9.4.2; KIND: AUTHOR_DERIVED (待审查) -->
+**5.4.3** Accepted request-attachment media types MUST be `image/jpeg`, `image/png`, `application/pdf`, `text/plain`, and `application/vnd.openxmlformats-officedocument.wordprocessingml.document`. <!-- ID: DOMAIN-5.4.3; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:557 §9.4.2; KIND: REFINEMENT -->
 
 **5.4.4** An attachment basename MUST contain 1–120 characters. <!-- ID: DOMAIN-5.4.4; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:554 §9.4.1; KIND: REFINEMENT -->
 
@@ -234,7 +234,7 @@ Numbered provisions are independently addressable. A keyed table row can be cite
 
 ## 7. Same-issue and bulk rules
 
-**7.1.1** Automatic same-issue candidacy MUST require the same service type, coordinates within 50 metres, and submission within 24 hours. <!-- ID: DOMAIN-7.1.1; SOURCE: 没找到; KIND: AUTHOR_DERIVED (待审查) -->
+**7.1.1** Automatic same-issue candidacy MUST require the same service type, coordinates within 50 metres, and submission within 24 hours. <!-- ID: DOMAIN-7.1.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:679 §10.3.1; KIND: REFINEMENT -->
 
 **7.1.2** A supervisor MAY confirm or remove candidate group membership. <!-- ID: DOMAIN-7.1.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:679 §10.3.1; KIND: REFINEMENT -->
 
@@ -248,9 +248,9 @@ Numbered provisions are independently addressable. A keyed table row can be cite
 
 **7.2.5** Every bulk item MUST carry its expected version. <!-- ID: DOMAIN-7.2.5; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:682 §10.3.2; KIND: REFINEMENT -->
 
-**7.2.6** A bulk validation or concurrency failure MUST identify the failing request. <!-- ID: DOMAIN-7.2.6; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:689 §10.3.5; KIND: AUTHOR_DERIVED (待审查) -->
+**7.2.6** A bulk validation or concurrency failure MUST identify the failing request. <!-- ID: DOMAIN-7.2.6; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:689 §10.3.5; KIND: REFINEMENT -->
 
-**7.2.7** A failed bulk operation MUST leave every selected request unchanged. <!-- ID: DOMAIN-7.2.7; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:689 §10.3.5; KIND: AUTHOR_DERIVED (待审查) -->
+**7.2.7** A failed bulk operation MUST leave every selected request unchanged. <!-- ID: DOMAIN-7.2.7; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:689 §10.3.5; KIND: REFINEMENT -->
 
 ## 8. Credentials and sessions
 
@@ -268,13 +268,13 @@ Numbered provisions are independently addressable. A keyed table row can be cite
 
 **8.2.3** A reset token MUST be single-use. <!-- ID: DOMAIN-8.2.3; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:710 §10.5.3; KIND: REFINEMENT -->
 
-**8.2.4** A reset token MUST expire 15 minutes after issue. <!-- ID: DOMAIN-8.2.4; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:710 §10.5.3; KIND: AUTHOR_DERIVED (待审查) -->
+**8.2.4** A reset token MUST expire 15 minutes after issue. <!-- ID: DOMAIN-8.2.4; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:710 §10.5.3; KIND: REFINEMENT -->
 
-**8.2.5** A reset token MUST become invalid after successful use or issue of a newer token. <!-- ID: DOMAIN-8.2.5; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:710 §10.5.3; KIND: AUTHOR_DERIVED (待审查) -->
+**8.2.5** A reset token MUST become invalid after successful use or issue of a newer token. <!-- ID: DOMAIN-8.2.5; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:710 §10.5.3; KIND: REFINEMENT -->
 
-**8.2.6** Successful password reset MUST revoke all sessions. <!-- ID: DOMAIN-8.2.6; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:715 §10.5.5; KIND: AUTHOR_DERIVED (待审查) -->
+**8.2.6** Successful password reset MUST revoke all sessions. <!-- ID: DOMAIN-8.2.6; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:715 §10.5.5; KIND: REFINEMENT -->
 
-**8.2.7** Successful password reset MUST send a security notification. <!-- ID: DOMAIN-8.2.7; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:715 §10.5.5; KIND: AUTHOR_DERIVED (待审查) -->
+**8.2.7** Successful password reset MUST send a security notification. <!-- ID: DOMAIN-8.2.7; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:715 §10.5.5; KIND: REFINEMENT -->
 
 **8.3.1** Login-identifier change MUST require re-authentication. <!-- ID: DOMAIN-8.3.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:419 §7.11.1; KIND: REFINEMENT -->
 
@@ -288,7 +288,7 @@ Numbered provisions are independently addressable. A keyed table row can be cite
 
 ## 9. Audit and retention
 
-**9.1.1** An audit event MUST contain stable identity, entity type and identifier, event type, actor type and identifier, UTC time, source channel, and applicable before and after values. <!-- ID: DOMAIN-9.1.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:588 §9.7.2; KIND: AUTHOR_DERIVED (待审查) -->
+**9.1.1** An audit event MUST contain stable identity, entity type and identifier, event type, actor type and identifier, UTC time, source channel, and applicable before and after values. <!-- ID: DOMAIN-9.1.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:588 §9.7.2; KIND: REFINEMENT -->
 
 **9.1.2** An audit event MAY contain a correlation identifier or external event identifier. <!-- ID: DOMAIN-9.1.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:588 §9.7.2; KIND: REFINEMENT -->
 
@@ -296,9 +296,9 @@ Numbered provisions are independently addressable. A keyed table row can be cite
 
 **9.2.1** A service request, its audit events, and related public history MUST carry retention metadata for seven years after closure. <!-- ID: DOMAIN-9.2.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:594 §9.7.4; KIND: REFINEMENT -->
 
-**9.2.2** Account deletion MUST remove usable credentials and current profile values. <!-- ID: DOMAIN-9.2.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:597 §9.7.5; KIND: AUTHOR_DERIVED (待审查) -->
+**9.2.2** Account deletion MUST remove usable credentials and current profile values. <!-- ID: DOMAIN-9.2.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:597 §9.7.5; KIND: REFINEMENT -->
 
-**9.2.3** Account deletion MUST preserve retained business references through a non-identifying tombstone. <!-- ID: DOMAIN-9.2.3; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:597 §9.7.5; KIND: AUTHOR_DERIVED (待审查) -->
+**9.2.3** Account deletion MUST preserve retained business references through a non-identifying tombstone. <!-- ID: DOMAIN-9.2.3; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:597 §9.7.5; KIND: REFINEMENT -->
 
 ## 10. Reports and export
 
@@ -312,17 +312,17 @@ Numbered provisions are independently addressable. A keyed table row can be cite
 | `resolution_performance` | Request number, service type, submission and resolution time, elapsed duration, and reopened indicator. | <!-- ID: DOMAIN-10.1.1[resolution_performance]; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:601 §9.8.1; KIND: REFINEMENT -->
 | `follow_up_activity` | Request number, action type, actor, time, visibility, and department. | <!-- ID: DOMAIN-10.1.1[follow_up_activity]; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:601 §9.8.1; KIND: REFINEMENT -->
 
-**10.2.1** A report MUST support relevant date and vocabulary filters. <!-- ID: DOMAIN-10.2.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:616 §9.8.2; KIND: AUTHOR_DERIVED (待审查) -->
+**10.2.1** A report MUST support relevant date and vocabulary filters. <!-- ID: DOMAIN-10.2.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:616 §9.8.2; KIND: REFINEMENT -->
 
-**10.2.2** A report MUST support one grouping dimension. <!-- ID: DOMAIN-10.2.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:616 §9.8.2; KIND: AUTHOR_DERIVED (待审查) -->
+**10.2.2** A report MUST support one grouping dimension. <!-- ID: DOMAIN-10.2.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:616 §9.8.2; KIND: REFINEMENT -->
 
-**10.2.3** A report MUST support up to three sort fields. <!-- ID: DOMAIN-10.2.3; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:622 §9.8.6; KIND: AUTHOR_DERIVED (待审查) -->
+**10.2.3** A report MUST support up to three sort fields. <!-- ID: DOMAIN-10.2.3; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:622 §9.8.6; KIND: REFINEMENT -->
 
 **10.2.4** A report definition MUST be saveable. <!-- ID: DOMAIN-10.2.4; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:617 §9.8.3; KIND: REFINEMENT -->
 
-**10.2.5** A saved report MAY be shared only to a role whose effective scope is no wider than the creator's current scope. <!-- ID: DOMAIN-10.2.5; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:617 §9.8.3; KIND: AUTHOR_DERIVED (待审查) -->
+**10.2.5** A saved report MAY be shared only to a role whose effective scope is no wider than the creator's current scope. <!-- ID: DOMAIN-10.2.5; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:617 §9.8.3; KIND: REFINEMENT -->
 
-**10.2.6** The report builder MUST support constituents, service requests, follow-up actions, active custom fields, and up to 20 output columns. <!-- ID: DOMAIN-10.2.6; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:622 §9.8.6; KIND: AUTHOR_DERIVED (待审查) -->
+**10.2.6** The report builder MUST support constituents, service requests, follow-up actions, active custom fields, and up to 20 output columns. <!-- ID: DOMAIN-10.2.6; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:622 §9.8.6; KIND: REFINEMENT -->
 
 **10.3.1** Contact-email export MUST include verified contacts whose `email_opt_out` is false. <!-- ID: DOMAIN-10.3.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:618 §9.8.4; KIND: REFINEMENT -->
 
@@ -330,7 +330,7 @@ Numbered provisions are independently addressable. A keyed table row can be cite
 
 ## 11. Stable content and help keys
 
-**11.1.1** Public content keys MUST be `HOME`, `SERVICE_CATALOGUE`, `HELP`, `FOOTER`, and `TERMS`. <!-- ID: DOMAIN-11.1.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:309 §7.1.5; KIND: AUTHOR_DERIVED (待审查) -->
+**11.1.1** Public content keys MUST be `HOME`, `SERVICE_CATALOGUE`, `HELP`, `FOOTER`, and `TERMS`. <!-- ID: DOMAIN-11.1.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:309 §7.1.5; KIND: REFINEMENT -->
 
 **11.2.1** Stable contextual-help mappings MUST follow this table. Each row is independently addressable by context key. <!-- ID: DOMAIN-11.2.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:428 §7.13.1; KIND: REFINEMENT -->
 

@@ -32,7 +32,7 @@ Numbered provisions are independently addressable. A lettered list under one pro
 
 ## 2. Launch boundary
 
-**2.1.1** From the delivery that introduces the composed runtime, the repository root MUST support `docker compose up --build -d`. <!-- ID: RUNTIME-2.1.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:894 §13.1.1; KIND: INTERFACE_BOUNDARY (待审查) -->
+**2.1.1** From the delivery that introduces the composed runtime, the repository root MUST support `docker compose up --build -d`. <!-- ID: RUNTIME-2.1.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:894 §13.1.1; KIND: INTERFACE_BOUNDARY -->
 
 **2.1.2** The completed composed deployment MUST declare: <!-- ID: RUNTIME-2.1.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:951 §13.5.1; KIND: REFINEMENT -->
 
@@ -174,9 +174,9 @@ Numbered provisions are independently addressable. A lettered list under one pro
 
 **5.1.1** Application records MUST be persisted in PostgreSQL. <!-- ID: RUNTIME-5.1.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:937 §13.3.1; KIND: REFINEMENT -->
 
-**5.1.2** Uploaded attachment bytes MUST use declared persistent storage. <!-- ID: RUNTIME-5.1.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:937 §13.3.1; KIND: INTERFACE_BOUNDARY (待审查) -->
+**5.1.2** Uploaded attachment bytes MUST use declared persistent storage. <!-- ID: RUNTIME-5.1.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:937 §13.3.1; KIND: INTERFACE_BOUNDARY -->
 
-**5.1.3** Restarting the application container with its declared storage retained MUST preserve accounts, requests, drafts, workflows, audit entries, attachments, reminders, queued recovery state, and integration mappings already delivered. <!-- ID: RUNTIME-5.1.3; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:938 §13.3.2; KIND: INTERFACE_BOUNDARY (待审查) -->
+**5.1.3** Restarting the application container with its declared storage retained MUST preserve accounts, requests, drafts, workflows, audit entries, attachments, reminders, queued recovery state, and integration mappings already delivered. <!-- ID: RUNTIME-5.1.3; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:938 §13.3.2; KIND: INTERFACE_BOUNDARY -->
 
 **5.1.4** A fresh composed deployment MUST initialise an empty PostgreSQL database to the usable state required by the current delivery. <!-- ID: RUNTIME-5.1.4; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:937 §13.3.1; KIND: REFINEMENT -->
 
@@ -226,7 +226,7 @@ Numbered provisions are independently addressable. A lettered list under one pro
 
 **6.2.4** Request-number allocation MUST begin after the greatest number reserved by the active seed. <!-- ID: RUNTIME-6.2.4; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:946 §13.4.2; KIND: REFINEMENT -->
 
-**6.2.5** An allocated request number MUST NOT be reused after a successful, failed-after-allocation, or deleted submission. <!-- ID: RUNTIME-6.2.5; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:451 §8.3.2; KIND: INTERFACE_BOUNDARY (待审查) -->
+**6.2.5** An allocated request number MUST NOT be reused after a successful, failed-after-allocation, or deleted submission. <!-- ID: RUNTIME-6.2.5; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:530 §9.2.2; KIND: REFINEMENT -->
 
 **6.3.1** An external host used during deterministic product operation MUST come from declared runtime configuration. <!-- ID: RUNTIME-6.3.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:952 §13.5.2; KIND: REFINEMENT -->
 

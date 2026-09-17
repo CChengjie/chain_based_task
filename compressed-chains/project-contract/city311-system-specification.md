@@ -38,11 +38,11 @@ City311 is a municipal customer-relationship and non-emergency service-request s
 
 **2.1.2** The product MUST support residents, organisations, contact-centre staff, operational departments, council districts, administrators, workflow designers, and approved integration clients according to their authority. <!-- ID: SYS-2.1.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:59 §2.1.1; KIND: REFINEMENT -->
 
-**2.2.1** Public and staff experiences MUST be delivered through responsive browser applications. <!-- ID: SYS-2.2.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:64 §2.2.1; KIND: AUTHOR_DERIVED (待审查) -->
+**2.2.1** Public and staff experiences MUST be delivered through responsive browser applications. <!-- ID: SYS-2.2.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:64 §2.2.1; KIND: REFINEMENT -->
 
 **2.2.2** Server-saved information MUST remain available after browser refresh. <!-- ID: SYS-2.2.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:219 §6.2.4; KIND: REFINEMENT -->
 
-**2.2.3** Server-saved information associated with an account MUST remain available after later sign-in from another supported device. <!-- ID: SYS-2.2.3; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:219 §6.2.4; KIND: AUTHOR_DERIVED (待审查) -->
+**2.2.3** Server-saved information associated with an account MUST remain available after later sign-in from another supported device. <!-- ID: SYS-2.2.3; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:219 §6.2.4; KIND: REFINEMENT -->
 
 **2.3.1** The City MUST receive the source required to build every delivered product component. <!-- ID: SYS-2.3.1; SOURCE: 没找到; KIND: AUTHOR_DERIVED (待审查) -->
 
@@ -99,7 +99,7 @@ City311 is a municipal customer-relationship and non-emergency service-request s
 
 **4.2.2** A submitted service request MAY have one council district. <!-- ID: SYS-4.2.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:143 §4.2.1; KIND: REFINEMENT -->
 
-**4.2.3** A staff user's department membership MUST constrain the service requests that user can access. <!-- ID: SYS-4.2.3; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:146 §4.2.2; KIND: AUTHOR_DERIVED (待审查) -->
+**4.2.3** A staff user's department membership MUST constrain the service requests that user can access. <!-- ID: SYS-4.2.3; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:146 §4.2.2; KIND: REFINEMENT -->
 
 **4.2.4** A staff user's district membership MUST constrain the service requests that user can access within the user's role. <!-- ID: SYS-4.2.4; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:146 §4.2.2; KIND: REFINEMENT -->
 
@@ -113,9 +113,9 @@ City311 is a municipal customer-relationship and non-emergency service-request s
 
 **4.3.3** A supervisor, department manager, or platform administrator MAY reassign a request within that actor's authority. <!-- ID: SYS-4.3.3; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:153 §4.2.5; KIND: REFINEMENT -->
 
-**4.3.4** Assignment MUST notify the new primary assignee and each newly added collaborator. <!-- ID: SYS-4.3.4; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:676 §10.2.6; KIND: AUTHOR_DERIVED (待审查) -->
+**4.3.4** Assignment MUST notify the new primary assignee and each newly added collaborator. <!-- ID: SYS-4.3.4; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:676 §10.2.6; KIND: REFINEMENT -->
 
-**4.3.5** Reassignment MUST notify the former primary assignee and the new primary assignee. <!-- ID: SYS-4.3.5; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:676 §10.2.6; KIND: AUTHOR_DERIVED (待审查) -->
+**4.3.5** Reassignment MUST notify the former primary assignee and the new primary assignee. <!-- ID: SYS-4.3.5; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:676 §10.2.6; KIND: REFINEMENT -->
 
 **4.3.6** Reassignment MUST create an audit event. <!-- ID: SYS-4.3.6; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:153 §4.2.5; KIND: REFINEMENT -->
 
@@ -143,10 +143,9 @@ City311 is a municipal customer-relationship and non-emergency service-request s
 
 **5.1.3** Revocation MUST affect the next authorisation check, including a check made through an existing browser session. <!-- ID: SYS-5.1.3; SOURCE: 没找到; KIND: AUTHOR_DERIVED (待审查) -->
 
-**5.1.4** Local authentication MUST be available when enabled by the current delivery. <!-- ID: SYS-5.1.4; SOURCE: 没找到; KIND: AUTHOR_DERIVED (待审查) -->
+**5.1.4** Local authentication MUST be available when enabled by the current delivery. <!-- ID: SYS-5.1.4; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:92 §3.3.2; KIND: REFINEMENT -->
 
-**5.1.5** OIDC, SAML, OAuth client credentials, and SCIM MUST use the configured boundaries when their integrations are enabled. <!-- ID: SYS-5.1.5; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:69 §2.2.6; KIND: REFINEMENT -->
-
+**5.1.5** OIDC, SAML, OAuth client credentials, and SCIM MUST use the configured boundaries when their integrations are enabled. <!-- ID: SYS-5.1.5; SOURCE: 没找到; KIND: AUTHOR_DERIVED (待审查) -->
 **5.1.6** An account-existence-sensitive public operation MUST use the privacy response defined by its API contract. <!-- ID: SYS-5.1.6; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:857 §12.1.3; KIND: REFINEMENT -->
 
 **5.1.7** An administration read MUST omit a stored secret value. <!-- ID: SYS-5.1.7; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:771 §11.3.6; KIND: REFINEMENT -->
@@ -184,7 +183,6 @@ City311 is a municipal customer-relationship and non-emergency service-request s
 ### 5.4 Automation
 
 **5.4.1** Automation MUST manage event types, triggers, workflow definitions, graph validation, script loading, schedules, delayed work, execution sessions, expressions, and execution history as those capabilities are introduced. <!-- ID: SYS-5.4.1; SOURCE: 没找到; KIND: AUTHOR_DERIVED (待审查) -->
-
 **5.4.2** A workflow MUST be activated explicitly before processing live events. <!-- ID: SYS-5.4.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:332 §7.3.3; KIND: REFINEMENT -->
 
 **5.4.3** Deactivation MUST preserve the workflow definition and execution history. <!-- ID: SYS-5.4.3; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:332 §7.3.3; KIND: REFINEMENT -->
@@ -229,11 +227,11 @@ City311 is a municipal customer-relationship and non-emergency service-request s
 
 ## 6. City311 public service
 
-**6.1.1** The public portal MUST provide Home, Service Catalogue, Submit a request, Check request status, Help, Sign in, Register, Forgot password, Reset password, Account, and My requests views. <!-- ID: SYS-6.1.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:855 §12.1.1; KIND: AUTHOR_DERIVED (待审查) -->
+**6.1.1** The public portal MUST provide Home, Service Catalogue, Submit a request, Check request status, Help, Sign in, Register, Forgot password, Reset password, Account, and My requests views. <!-- ID: SYS-6.1.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:855 §12.1.1; KIND: REFINEMENT -->
 
-**6.2.1** An anonymous visitor MUST be able to submit a service request. <!-- ID: SYS-6.2.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:364 §7.6.1; KIND: AUTHOR_DERIVED (待审查) -->
+**6.2.1** An anonymous visitor MUST be able to submit a service request. <!-- ID: SYS-6.2.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:364 §7.6.1; KIND: REFINEMENT -->
 
-**6.2.2** An authenticated constituent MUST be able to submit a service request. <!-- ID: SYS-6.2.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:364 §7.6.1; KIND: AUTHOR_DERIVED (待审查) -->
+**6.2.2** An authenticated constituent MUST be able to submit a service request. <!-- ID: SYS-6.2.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:364 §7.6.1; KIND: REFINEMENT -->
 
 **6.2.3** A valid public submission MUST commit one logical submission containing these effects: <!-- ID: SYS-6.2.3; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:451 §8.3.2; KIND: REFINEMENT -->
 
@@ -249,13 +247,13 @@ City311 is a municipal customer-relationship and non-emergency service-request s
 
   **(f)** a confirmation containing the request number is sent to the submitted email address.
 
-**6.3.1** An authenticated constituent MUST be able to save an incomplete request as a server-side draft. <!-- ID: SYS-6.3.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:856 §12.1.2; KIND: AUTHOR_DERIVED (待审查) -->
+**6.3.1** An authenticated constituent MUST be able to save an incomplete request as a server-side draft. <!-- ID: SYS-6.3.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:856 §12.1.2; KIND: REFINEMENT -->
 
 **6.3.2** The draft owner MUST be able to edit, submit, or delete that draft. <!-- ID: SYS-6.3.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:403 §7.9.2; KIND: REFINEMENT -->
 
-**6.3.3** A draft MUST survive browser refresh and application-container restart when persistent state is retained. <!-- ID: SYS-6.3.3; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:101 §3.4.2; KIND: AUTHOR_DERIVED (待审查) -->
+**6.3.3** A draft MUST survive browser refresh and application-container restart when persistent state is retained. <!-- ID: SYS-6.3.3; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:101 §3.4.2; KIND: REFINEMENT -->
 
-**6.4.1** Anonymous status lookup MUST require the exact request number and submitted email. <!-- ID: SYS-6.4.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:366 §7.6.3; KIND: AUTHOR_DERIVED (待审查) -->
+**6.4.1** Anonymous status lookup MUST require the exact request number and submitted email. <!-- ID: SYS-6.4.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:366 §7.6.3; KIND: REFINEMENT -->
 
 **6.4.2** A matching pair MUST return the public request projection. <!-- ID: SYS-6.4.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:857 §12.1.3; KIND: REFINEMENT -->
 
@@ -265,7 +263,7 @@ City311 is a municipal customer-relationship and non-emergency service-request s
 
 **6.4.5** An authenticated constituent MUST be able to link an earlier anonymous request after proving the same request-number and email pair. <!-- ID: SYS-6.4.5; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:857 §12.1.3; KIND: REFINEMENT -->
 
-**6.5.1** The submission journey MUST support service type, summary, description, requester details, consent, and active custom fields. <!-- ID: SYS-6.5.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:856 §12.1.2; KIND: AUTHOR_DERIVED (待审查) -->
+**6.5.1** The submission journey MUST support service type, summary, description, requester details, consent, and active custom fields. <!-- ID: SYS-6.5.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:856 §12.1.2; KIND: REFINEMENT -->
 
 **6.5.2** The submission journey MUST support location for a service type that requires or permits it. <!-- ID: SYS-6.5.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:375 §7.7.2; KIND: REFINEMENT -->
 
@@ -275,11 +273,11 @@ City311 is a municipal customer-relationship and non-emergency service-request s
 
 **6.5.5** The user MUST be able to move the proposed point before submission. <!-- ID: SYS-6.5.5; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:375 §7.7.2; KIND: REFINEMENT -->
 
-**6.5.6** A recoverable geocoding or submission failure MUST preserve valid entered values. <!-- ID: SYS-6.5.6; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:454 §8.4.1; KIND: AUTHOR_DERIVED (待审查) -->
+**6.5.6** A recoverable geocoding or submission failure MUST preserve valid entered values. <!-- ID: SYS-6.5.6; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:454 §8.4.1; KIND: REFINEMENT -->
 
 ## 7. City311 staff service
 
-**7.1.1** The staff application MUST provide request queues, request detail, constituent search and detail, workflow definitions and executions, reports, audit history, and authorised administration views. <!-- ID: SYS-7.1.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:861 §12.2.1; KIND: AUTHOR_DERIVED (待审查) -->
+**7.1.1** The staff application MUST provide request queues, request detail, constituent search and detail, workflow definitions and executions, reports, audit history, and authorised administration views. <!-- ID: SYS-7.1.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:861 §12.2.1; KIND: REFINEMENT -->
 
 **7.2.1** A service agent MUST be able to create a request for an existing constituent. <!-- ID: SYS-7.2.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:412 §7.9.5; KIND: REFINEMENT -->
 
@@ -289,13 +287,13 @@ City311 is a municipal customer-relationship and non-emergency service-request s
 
 **7.2.4** Authorised staff MUST be able to assign an eligible request to CivicWorks under the external-systems contract. <!-- ID: SYS-7.2.4; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:412 §7.9.5; KIND: REFINEMENT -->
 
-**7.2.5** Reopening MUST follow the role and approval rules in the domain contract. <!-- ID: SYS-7.2.5; SOURCE: 没找到; KIND: AUTHOR_DERIVED (待审查) -->
+**7.2.5** Reopening MUST follow the role and approval rules in the domain contract. <!-- ID: SYS-7.2.5; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:443 §8.2.2; KIND: REFINEMENT -->
 
-**7.3.1** The request queue MUST support filters for status, service type, department, district, origin class, source channel, assignee, collaborator, category, creation range, and duplicate group. <!-- ID: SYS-7.3.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:862 §12.2.2; KIND: AUTHOR_DERIVED (待审查) -->
+**7.3.1** The request queue MUST support filters for status, service type, department, district, origin class, source channel, assignee, collaborator, category, creation range, and duplicate group. <!-- ID: SYS-7.3.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:862 §12.2.2; KIND: REFINEMENT -->
 
-**7.3.2** Request detail MUST present request number, summary, status, owning department, and location when present. <!-- ID: SYS-7.3.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:438 §8.1.3; KIND: AUTHOR_DERIVED (待审查) -->
+**7.3.2** Request detail MUST present request number, summary, status, owning department, and location when present. <!-- ID: SYS-7.3.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:438 §8.1.3; KIND: REFINEMENT -->
 
-**7.3.3** Request detail MUST present the primary requester, primary assignee, collaborators, reminders, attachments, and chronological history according to permission. <!-- ID: SYS-7.3.3; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:438 §8.1.3; KIND: AUTHOR_DERIVED (待审查) -->
+**7.3.3** Request detail MUST present the primary requester, primary assignee, collaborators, reminders, attachments, and chronological history according to permission. <!-- ID: SYS-7.3.3; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:438 §8.1.3; KIND: REFINEMENT -->
 
 **7.4.1** Automatic same-issue candidacy MUST require: <!-- ID: SYS-7.4.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:412 §7.9.5; KIND: REFINEMENT -->
 
@@ -307,11 +305,11 @@ City311 is a municipal customer-relationship and non-emergency service-request s
 
 **7.4.2** A supervisor MUST be able to confirm or remove same-issue group membership. <!-- ID: SYS-7.4.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:679 §10.3.1; KIND: REFINEMENT -->
 
-**7.4.3** A bulk selection MUST contain requests from one owning department. <!-- ID: SYS-7.4.3; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:682 §10.3.2; KIND: AUTHOR_DERIVED (待审查) -->
+**7.4.3** A bulk selection MUST contain requests from one owning department. <!-- ID: SYS-7.4.3; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:682 §10.3.2; KIND: REFINEMENT -->
 
 **7.4.4** A bulk selection MUST contain requests from one duplicate group. <!-- ID: SYS-7.4.4; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:412 §7.9.5; KIND: REFINEMENT -->
 
-**7.4.5** A bulk operation MUST update all selected eligible requests in one transaction or change none. <!-- ID: SYS-7.4.5; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:682 §10.3.2; KIND: AUTHOR_DERIVED (待审查) -->
+**7.4.5** A bulk operation MUST update all selected eligible requests in one transaction or change none. <!-- ID: SYS-7.4.5; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:682 §10.3.2; KIND: REFINEMENT -->
 
 ## 8. Lifecycle, communication, and follow-up
 
@@ -333,7 +331,7 @@ City311 is a municipal customer-relationship and non-emergency service-request s
 
 **8.2.2** A supervisor or department manager MUST approve the return to active handling. <!-- ID: SYS-8.2.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:408 §7.9.3; KIND: REFINEMENT -->
 
-**8.3.1** Staff reminders MUST support scheduled, snoozed, completed, and cancelled states. <!-- ID: SYS-8.3.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:549 §9.3.6; KIND: AUTHOR_DERIVED (待审查) -->
+**8.3.1** Staff reminders MUST support scheduled, snoozed, completed, and cancelled states. <!-- ID: SYS-8.3.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:549 §9.3.6; KIND: REFINEMENT -->
 
 **8.3.2** A reminder MUST have one recipient and one channel. <!-- ID: SYS-8.3.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:343 §7.4.2; KIND: REFINEMENT -->
 
@@ -343,9 +341,9 @@ City311 is a municipal customer-relationship and non-emergency service-request s
 
 **8.3.5** Cancellation of a known event MUST cancel the corresponding reminder. <!-- ID: SYS-8.3.5; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:343 §7.4.2; KIND: REFINEMENT -->
 
-**8.4.1** Authorised staff MUST be able to compose or select an email template. <!-- ID: SYS-8.4.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:416 §7.10.3; KIND: AUTHOR_DERIVED (待审查) -->
+**8.4.1** Authorised staff MUST be able to compose or select an email template. <!-- ID: SYS-8.4.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:416 §7.10.3; KIND: REFINEMENT -->
 
-**8.4.2** Authorised staff MUST be able to preview the sanitised message. <!-- ID: SYS-8.4.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:416 §7.10.3; KIND: AUTHOR_DERIVED (待审查) -->
+**8.4.2** Authorised staff MUST be able to preview the sanitised message. <!-- ID: SYS-8.4.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:416 §7.10.3; KIND: REFINEMENT -->
 
 **8.4.3** A send operation MUST use the configured City mail service. <!-- ID: SYS-8.4.3; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:804 §11.5.3; KIND: REFINEMENT -->
 
@@ -355,31 +353,31 @@ City311 is a municipal customer-relationship and non-emergency service-request s
 
 ## 9. Administration and extensibility
 
-**9.1.1** A platform administrator MUST be able to configure organisation name, logo, favicon, public wallpaper, login header, public header, public footer, primary colour, accent colour, and font family. <!-- ID: SYS-9.1.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:301 §7.1.1; KIND: AUTHOR_DERIVED (待审查) -->
+**9.1.1** A platform administrator MUST be able to configure organisation name, logo, favicon, public wallpaper, login header, public header, public footer, primary colour, accent colour, and font family. <!-- ID: SYS-9.1.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:301 §7.1.1; KIND: REFINEMENT -->
 
-**9.1.2** The supported public font catalogue MUST contain System Sans, Inter, and Source Sans 3. <!-- ID: SYS-9.1.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:302 §7.1.2; KIND: AUTHOR_DERIVED (待审查) -->
+**9.1.2** The supported public font catalogue MUST contain System Sans, Inter, and Source Sans 3. <!-- ID: SYS-9.1.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:302 §7.1.2; KIND: REFINEMENT -->
 
 **9.2.1** Branding, public content, and contextual help MUST support draft, preview, explicit publication, version history, and rollback. <!-- ID: SYS-9.2.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:303 §7.1.3; KIND: REFINEMENT -->
 
 **9.2.2** Preview MUST leave the live published version unchanged. <!-- ID: SYS-9.2.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:303 §7.1.3; KIND: REFINEMENT -->
 
-**9.2.3** Public content MUST include `HOME`, `SERVICE_CATALOGUE`, `HELP`, `FOOTER`, and `TERMS`. <!-- ID: SYS-9.2.3; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:309 §7.1.5; KIND: AUTHOR_DERIVED (待审查) -->
+**9.2.3** Public content MUST include `HOME`, `SERVICE_CATALOGUE`, `HELP`, `FOOTER`, and `TERMS`. <!-- ID: SYS-9.2.3; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:309 §7.1.5; KIND: REFINEMENT -->
 
-**9.2.4** Contextual help MUST support public submission, status lookup, staff triage, reassignment, bulk update, workflow authoring, report creation, and branding publication. <!-- ID: SYS-9.2.4; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:428 §7.13.1; KIND: AUTHOR_DERIVED (待审查) -->
+**9.2.4** Contextual help MUST support public submission, status lookup, staff triage, reassignment, bulk update, workflow authoring, report creation, and branding publication. <!-- ID: SYS-9.2.4; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:428 §7.13.1; KIND: REFINEMENT -->
 
 **9.3.1** A platform administrator MUST be able to define a custom field for a constituent or service request. <!-- ID: SYS-9.3.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:424 §7.12.2; KIND: REFINEMENT -->
 
-**9.3.2** An active custom field MUST participate in authorised forms, detail, search, reports, and exports. <!-- ID: SYS-9.3.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:583 §9.6.4; KIND: AUTHOR_DERIVED (待审查) -->
+**9.3.2** An active custom field MUST participate in authorised forms, detail, search, reports, and exports. <!-- ID: SYS-9.3.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:583 §9.6.4; KIND: REFINEMENT -->
 
-**9.3.3** Deactivating a custom field MUST preserve stored values. <!-- ID: SYS-9.3.3; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:584 §9.6.5; KIND: AUTHOR_DERIVED (待审查) -->
+**9.3.3** Deactivating a custom field MUST preserve stored values. <!-- ID: SYS-9.3.3; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:584 §9.6.5; KIND: REFINEMENT -->
 
-**9.3.4** Deactivating a custom field MUST preserve its audit history. <!-- ID: SYS-9.3.4; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:584 §9.6.5; KIND: AUTHOR_DERIVED (待审查) -->
+**9.3.4** Deactivating a custom field MUST preserve its audit history. <!-- ID: SYS-9.3.4; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:584 §9.6.5; KIND: REFINEMENT -->
 
 ## 10. Audit, reporting, retention, and privacy
 
-**10.1.1** City311 MUST audit create and update activity, status transition, assignment, collaborator change, note, attachment, reminder, vocabulary and custom-field administration, workflow activation and execution, identity linking, credential change, origin override, mail, report export, and data export. <!-- ID: SYS-10.1.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:587 §9.7.1; KIND: AUTHOR_DERIVED (待审查) -->
+**10.1.1** City311 MUST audit create and update activity, status transition, assignment, collaborator change, note, attachment, reminder, vocabulary and custom-field administration, workflow activation and execution, identity linking, credential change, origin override, mail, report export, and data export. <!-- ID: SYS-10.1.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:587 §9.7.1; KIND: REFINEMENT -->
 
-**10.1.2** An audit entry MUST contain the entity, event, actor type, actor identifier, UTC time, source channel, and changed-field values applicable to that event. <!-- ID: SYS-10.1.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:588 §9.7.2; KIND: AUTHOR_DERIVED (待审查) -->
+**10.1.2** An audit entry MUST contain the entity, event, actor type, actor identifier, UTC time, source channel, and changed-field values applicable to that event. <!-- ID: SYS-10.1.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:588 §9.7.2; KIND: REFINEMENT -->
 
 **10.1.3** An audit entry MUST be immutable through product APIs. <!-- ID: SYS-10.1.3; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:589 §9.7.3; KIND: REFINEMENT -->
 
@@ -389,15 +387,15 @@ City311 is a municipal customer-relationship and non-emergency service-request s
 
 **10.2.1** A service request, its audit events, and its public history MUST be retained for seven years after closure. <!-- ID: SYS-10.2.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:594 §9.7.4; KIND: REFINEMENT -->
 
-**10.2.2** Account deletion MUST remove usable login credentials. <!-- ID: SYS-10.2.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:597 §9.7.5; KIND: AUTHOR_DERIVED (待审查) -->
+**10.2.2** Account deletion MUST remove usable login credentials. <!-- ID: SYS-10.2.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:597 §9.7.5; KIND: REFINEMENT -->
 
-**10.2.3** Account deletion MUST anonymise current profile values. <!-- ID: SYS-10.2.3; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:597 §9.7.5; KIND: AUTHOR_DERIVED (待审查) -->
+**10.2.3** Account deletion MUST anonymise current profile values. <!-- ID: SYS-10.2.3; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:597 §9.7.5; KIND: REFINEMENT -->
 
-**10.2.4** Account deletion MUST preserve non-identifying references required for request history, audit, and retention. <!-- ID: SYS-10.2.4; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:597 §9.7.5; KIND: AUTHOR_DERIVED (待审查) -->
+**10.2.4** Account deletion MUST preserve non-identifying references required for request history, audit, and retention. <!-- ID: SYS-10.2.4; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:597 §9.7.5; KIND: REFINEMENT -->
 
 **10.3.1** The minimum report catalogue MUST contain request volume, request status and age, assignment workload, resolution performance, and follow-up activity. <!-- ID: SYS-10.3.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:601 §9.8.1; KIND: REFINEMENT -->
 
-**10.3.2** Reports MUST support relevant filters, grouping, sorting, saved definitions, controlled sharing, and UTF-8 CSV export. <!-- ID: SYS-10.3.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:616 §9.8.2; KIND: AUTHOR_DERIVED (待审查) -->
+**10.3.2** Reports MUST support relevant filters, grouping, sorting, saved definitions, controlled sharing, and UTF-8 CSV export. <!-- ID: SYS-10.3.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:616 §9.8.2; KIND: REFINEMENT -->
 
 **10.3.3** The data-export API MUST provide scoped, paged access to constituents, service requests, audit events, and follow-up actions. <!-- ID: SYS-10.3.3; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:837 §11.7.1; KIND: REFINEMENT -->
 
@@ -433,13 +431,13 @@ City311 is a municipal customer-relationship and non-emergency service-request s
 
 **12.2.1** Supported layout classes MUST be mobile 360–767, tablet 768–1023, and desktop 1024–1920 CSS pixels. <!-- ID: SYS-12.2.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:202 §6.2.1; KIND: REFINEMENT -->
 
-**12.2.2** Required navigation, fields, errors, data, and primary actions MUST remain usable at each supported width. <!-- ID: SYS-12.2.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:218 §6.2.3; KIND: AUTHOR_DERIVED (待审查) -->
+**12.2.2** Required navigation, fields, errors, data, and primary actions MUST remain usable at each supported width. <!-- ID: SYS-12.2.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:218 §6.2.3; KIND: REFINEMENT -->
 
 **12.2.3** A required journey MUST avoid document-level horizontal overflow. <!-- ID: SYS-12.2.3; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:202 §6.2.1; KIND: REFINEMENT -->
 
 **12.2.4** Wide staff data MAY use responsive cards, a controlled data-region scroll, or a reduced column set linked to detail. <!-- ID: SYS-12.2.4; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:202 §6.2.1; KIND: REFINEMENT -->
 
-**12.3.1** Login, public submission, public status lookup, and staff request update MUST conform to WCAG 2.2 Level AA. <!-- ID: SYS-12.3.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:428 §7.13.1; KIND: AUTHOR_DERIVED (待审查) -->
+**12.3.1** Login, public submission, public status lookup, and staff request update MUST conform to WCAG 2.2 Level AA. <!-- ID: SYS-12.3.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:253 §6.4.1; KIND: REFINEMENT -->
 
 **12.3.2** An interactive control in those journeys MUST have a programmatic name. <!-- ID: SYS-12.3.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:254 §6.4.2; KIND: REFINEMENT -->
 
@@ -455,7 +453,7 @@ City311 is a municipal customer-relationship and non-emergency service-request s
 
 **12.4.1** Minimum supported clients are Edge 128 and Chrome 128 on Windows 10, Firefox 128 on Windows 10 or macOS 13, Safari 17 on macOS 13 and iOS/iPadOS, and Chrome 128 on Android. <!-- ID: SYS-12.4.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:225 §6.3.1; KIND: REFINEMENT -->
 
-**12.4.2** Newer versions in each supported browser family SHOULD remain compatible. <!-- ID: SYS-12.4.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:250 §6.3.3; KIND: AUTHOR_DERIVED (待审查) -->
+**12.4.2** Newer versions in each supported browser family SHOULD remain compatible. <!-- ID: SYS-12.4.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:250 §6.3.3; KIND: REFINEMENT -->
 
 ## 13. Security and resilience
 
@@ -463,7 +461,7 @@ City311 is a municipal customer-relationship and non-emergency service-request s
 
 **13.1.2** Every protected server operation MUST authorise its request independently of browser presentation. <!-- ID: SYS-13.1.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:263 §6.5.1; KIND: REFINEMENT -->
 
-**13.1.3** A protected session API without a valid actor MUST return HTTP 401 `UNAUTHENTICATED`. <!-- ID: SYS-13.1.3; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:164 §4.3.2; KIND: AUTHOR_DERIVED (待审查) -->
+**13.1.3** A protected session API without a valid actor MUST return HTTP 401 `UNAUTHENTICATED`. <!-- ID: SYS-13.1.3; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:164 §4.3.2; KIND: REFINEMENT -->
 
 **13.1.4** A protected session API used by an actor without authority MUST return HTTP 403 `FORBIDDEN`. <!-- ID: SYS-13.1.4; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:263 §6.5.1; KIND: REFINEMENT -->
 
@@ -475,7 +473,7 @@ City311 is a municipal customer-relationship and non-emergency service-request s
 
 **13.2.3** A production session cookie MUST be `Secure`. <!-- ID: SYS-13.2.3; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:264 §6.5.2; KIND: REFINEMENT -->
 
-**13.2.4** Administrator-authored rich HTML MUST be sanitised before storage or display. <!-- ID: SYS-13.2.4; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:267 §6.5.3; KIND: AUTHOR_DERIVED (待审查) -->
+**13.2.4** Administrator-authored rich HTML MUST be sanitised before storage or display. <!-- ID: SYS-13.2.4; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:267 §6.5.3; KIND: REFINEMENT -->
 
 **13.2.5** Public errors, audit payloads, generated browser assets, and ordinary logs MUST exclude passwords, tokens, connection strings, raw attachment content, and unnecessary personal data. <!-- ID: SYS-13.2.5; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:264 §6.5.2; KIND: REFINEMENT -->
 
