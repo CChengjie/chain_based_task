@@ -50,7 +50,11 @@ var registrations []feature
 func features() []feature { return registrations }
 
 func main() {
-	s := &state{dataPath: "/data", values: map[string]string{}, roles: map[string]map[string]bool{}, sessions: map[string]string{}, users: map[string]user{}, attachments: map[string]attachment{}}
+	dataPath := os.Getenv("DATA_PATH")
+	if dataPath == "" {
+		dataPath = "/data"
+	}
+	s := &state{dataPath: dataPath, values: map[string]string{}, roles: map[string]map[string]bool{}, sessions: map[string]string{}, users: map[string]user{}, attachments: map[string]attachment{}}
 	s.load()
 	mux := http.NewServeMux()
 	for _, register := range features() {

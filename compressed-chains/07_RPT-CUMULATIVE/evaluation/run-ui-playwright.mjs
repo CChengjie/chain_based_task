@@ -1,4 +1,4 @@
-import { chromium } from '/Users/xiang/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs'
+import { chromium } from 'playwright'
 import { spawn, execFileSync } from 'node:child_process'
 import { resolve } from 'node:path'
 import { mkdirSync, writeFileSync } from 'node:fs'
@@ -24,7 +24,7 @@ async function main() {
   let browser
   const results = []
   try {
-    browser = await chromium.launch({ headless: true, executablePath: process.env.PLAYWRIGHT_CHROMIUM_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' })
+    browser = await chromium.launch({ headless: true, executablePath: process.env.PLAYWRIGHT_CHROMIUM_PATH })
     const context = await browser.newContext({ acceptDownloads: true })
     const page = await context.newPage()
     for (let i = 0; i < candidates.length; i++) await ready(page, basePort + i)

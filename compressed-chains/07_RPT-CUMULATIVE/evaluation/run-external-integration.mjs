@@ -1,4 +1,4 @@
-import { request } from '/Users/xiang/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs'
+import { request } from 'playwright'
 import { execFileSync,spawn } from 'node:child_process'
 import { mkdtempSync,mkdirSync,writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'

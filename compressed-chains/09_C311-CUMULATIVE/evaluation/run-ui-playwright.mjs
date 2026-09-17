@@ -1,11 +1,11 @@
-import { chromium } from '/Users/xiang/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs';
+import { chromium } from 'playwright';
 import { spawn, execFileSync } from 'node:child_process';
 import { resolve } from 'node:path';
 import { mkdirSync, writeFileSync } from 'node:fs';
 const root=resolve(import.meta.dirname,'..'), port=Number(process.env.C311_UI_PORT||19981);
 function start(kind,p){const dir=resolve(root,kind,'customer-system'),bin=`/tmp/c311-ui-${kind}`;execFileSync('go',['build','-o',bin,'./cmd/app'],{cwd:dir});return spawn(bin,{env:{...process.env,HTTP_ADDR:`127.0.0.1:${p}`},stdio:'ignore'})}
 const wait=async p=>{for(let i=0;i<60;i++){try{if((await fetch(`http://127.0.0.1:${p}/`)).ok)return}catch{} await new Promise(r=>setTimeout(r,100))}throw Error('server not ready')};
-const b=start('B',port), ref=start('ref-answer',port+1), browser=await chromium.launch({headless:true,executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'}), out=[];
+const b=start('B',port), ref=start('ref-answer',port+1), browser=await chromium.launch({headless:true,executablePath:process.env.PLAYWRIGHT_CHROMIUM_PATH}), out=[];
 try {
  await wait(port); await wait(port+1);
  async function step(id,fn){try{await fn();out.push({id,status:'PASS'})}catch(e){out.push({id,status:'FAIL',error:String(e)});throw e}}

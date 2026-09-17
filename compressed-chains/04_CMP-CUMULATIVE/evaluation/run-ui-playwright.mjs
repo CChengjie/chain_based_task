@@ -1,11 +1,11 @@
-import { chromium } from '/Users/xiang/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs';
+import { chromium } from 'playwright';
 import { spawn, execFileSync } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 const root=resolve(import.meta.dirname,'..'), port=Number(process.env.CMP_UI_PORT||19991);
 function start(kind,p){const dir=resolve(root,kind,'customer-system'),bin=`/tmp/c311-cmp-ui-${kind}`;execFileSync('go',['build','-o',bin,'./cmd/app'],{cwd:dir});return spawn(bin,{env:{...process.env,HTTP_ADDR:`127.0.0.1:${p}`,DATA_PATH:`/tmp/c311-cmp-ui-data-${kind}`},stdio:'ignore'});}
 const wait=async p=>{for(let i=0;i<60;i++){try{const r=await fetch(`http://127.0.0.1:${p}/`);if(r.status < 500)return}catch{} await new Promise(r=>setTimeout(r,100))}throw Error('server not ready')};
-const b=start('B',port), ref=start('ref-answer',port+1), browser=await chromium.launch({headless:true,executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'}), out=[];
+const b=start('B',port), ref=start('ref-answer',port+1), browser=await chromium.launch({headless:true,executablePath:process.env.PLAYWRIGHT_CHROMIUM_PATH}), out=[];
 try { await wait(port); await wait(port+1); const step=async(id,fn)=>{try{await fn();out.push({id,status:'PASS'})}catch(e){out.push({id,status:'FAIL',error:String(e)})}};
  const bp=await browser.newPage(); await step('CMP-B-UI-01',async()=>{await bp.goto(`http://127.0.0.1:${port}/`);if(await bp.locator('[data-cmp-page="workspace"]').count()!==1)throw Error('workspace missing');const res=await bp.request.post(`http://127.0.0.1:${port}/api/v1/service-requests`,{data:{}});if(res.status()!==404)throw Error('B increment available')});
  const p=await browser.newPage(); await step('CMP-UI-01',async()=>{await p.goto(`http://127.0.0.1:${port+1}/`);for(const id of ['cmp-namespace','cmp-service-type','cmp-summary','cmp-description','cmp-email'])if(await p.locator('#'+id).count()!==1)throw Error(id+' missing')});

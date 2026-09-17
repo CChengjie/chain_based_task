@@ -1,4 +1,4 @@
-import { chromium } from '/Users/xiang/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs';
+import { chromium } from 'playwright';
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -18,7 +18,7 @@ async function start(candidate, port) {
 }
 
 async function check(candidate, port) {
-  const browser = await chromium.launch({ headless: true, executablePath: process.env.PLAYWRIGHT_CHROMIUM_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' });
+  const browser = await chromium.launch({ headless: true, executablePath: process.env.PLAYWRIGHT_CHROMIUM_PATH });
   const page = await browser.newPage({ viewport: { width: 1024, height: 768 } });
   const rows = [];
   const add = (id, clause, expected, actual, status) => rows.push({ candidate, id, source_clause: clause, expected, actual, status, evidence: 'page.goto/browser-dom' });

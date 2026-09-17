@@ -1,4 +1,4 @@
-import { request } from '/Users/xiang/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs';
+import { request } from 'playwright';
 import { spawn,execFileSync } from 'node:child_process'; import {resolve} from 'node:path'; import {mkdirSync,writeFileSync} from 'node:fs';
 const root=resolve(import.meta.dirname,'..'), port=Number(process.env.CHAIN_EVAL_PORT||19961);
 function run(c,p){const d=resolve(root,c,'customer-system'),b=`/tmp/aut-${c}-${p}`;execFileSync('go',['build','-o',b,'./cmd/app'],{cwd:d});return spawn(b,{env:{...process.env,HTTP_ADDR:`127.0.0.1:${p}`},stdio:'ignore'})}
