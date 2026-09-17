@@ -8,7 +8,7 @@
 - `external-customer-mock/`：PostgreSQL、CivicWorks、legacy adapters、GIS/Open311/SOAP、通信渠道、附件、导出和备份等确定性外部边界。
 - `compressed-chains/chain-order.yaml`：机器可读的链条展示顺序。
 
-编号是阅读顺序，不替代各包 `provenance.yaml` 中声明的真实依赖关系。原 55 个节点的需求与验收材料现已全部收录到各累计包的 `evaluation/nodes/`；FND 的 Greenfield 实现仍按 `01_FND-CUMULATIVE/MATERIALIZATION-BLOCKED.md` 标记为未物化。
+编号是阅读顺序，不替代各包 `provenance.yaml` 中声明的真实依赖关系。原 55 个节点已压缩进各累计包的需求条款、验证流程和预期结果汇总；FND 的 Greenfield 实现仍按 `01_FND-CUMULATIVE/MATERIALIZATION-BLOCKED.md` 标记为未物化。
 
 ## 外部 Mock 验证
 
