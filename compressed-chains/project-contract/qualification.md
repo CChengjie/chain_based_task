@@ -32,7 +32,7 @@
 <!-- ID: HTTP-4.1.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:... §10.2.2 -->
 ```
 
-`SOURCE` 只有在原始需求正文的规范模态和足够的语义片段都能对应时才写具体条款；其余条款写 `SOURCE: 没找到`。这表示当前证据不足，不能把合同条款冒充为原始客户要求。当前标注统计为：`DIRECT` 1 条、`REFINEMENT` 97 条、`AUTHOR_DERIVED (待审查)` 362 条、`INTERFACE_BOUNDARY (待审查)` 362 条。
+`SOURCE` 只有在原始需求正文的规范模态和足够的语义片段都能对应时才写具体条款；其余条款写 `SOURCE: 没找到`。这表示当前证据不足，不能把合同条款冒充为原始客户要求。第三轮语义核对后，当前标注统计为：`DIRECT` 0 条、`REFINEMENT` 349 条、`INTERFACE_BOUNDARY` 156 条、`AUTHOR_DERIVED (待审查)` 136 条、`INTERFACE_BOUNDARY (待审查)` 181 条。已找到的来源都是经过合同重新组织或具体化的内容，因此暂不标为 `DIRECT`。
 
 ## 来源和派生规则
 
@@ -49,20 +49,24 @@
 <GLOBAL-ID> -> <original-requirements 条款或 RFP 条目> ; <DIRECT|REFINEMENT|INTERFACE_BOUNDARY|AUTHOR_DERIVED>
 ```
 
-当前 source mapping 的状态是 `PARTIALLY_VERIFIED`。已标具体 `SOURCE` 的条款完成了原文定位；`没找到` 的条款仍需人工查阅 RFP、implementer specification 和相关 chain 的 `source-clauses.md`。只有能回到不可变原文定位且文字保持一致的条款才可标 `DIRECT`；对原文的可执行精化标 `REFINEMENT`；为统一开发/评测边界新增的路径、字段、错误码和 fixture 协议标 `INTERFACE_BOUNDARY`；没有上游授权的作者决定暂标 `AUTHOR_DERIVED (待审查)`，不能直接进入客户需求评分。
+当前 source mapping 的状态是 `PARTIALLY_VERIFIED`。第三轮语义核对后，已有 603 个条款或表格行能回到原始需求条款；之前因编号不同而误判为“没找到”的时间、状态、角色、领域字段、身份声明、附件、工作流、日历、部署和导出规则已经补上引用。对原始规格明确声明“由 CivicWorks companion contract 规定”的协议细节，本轮没有用该委托条款冒充具体协议证据，仍保留 source gap。剩余 219 个 `没找到` 条款仍需人工查阅 RFP、implementer specification 和相关 chain 的 `source-clauses.md`。只有能回到不可变原文定位且文字保持一致的条款才可标 `DIRECT`；对原文的可执行精化标 `REFINEMENT`；为统一开发/评测边界新增的路径、字段、错误码和 fixture 协议标 `INTERFACE_BOUNDARY`；没有上游授权的作者决定暂标 `AUTHOR_DERIVED (待审查)`，不能直接进入客户需求评分。
 
 ## 第二轮核实结果
 
 已对正文中的 822 个标注执行结构和证据检查：
 
 - 全局 ID：822 个，全部唯一；其中编号 provision 637 个、规范表格行 185 个；
-- 引用格式、文件路径、行号和原始条款号：98 条全部有效；
+- 引用格式、文件路径、行号和原始条款号：603 条全部有效；
 - 引用条款与合同条款的 `MUST/SHOULD/MAY`：0 个模态冲突；
-- 没找到的条款：724 条，均保留显式待审查类型，没有被伪装成 `DIRECT`；
+- 没找到的条款：219 条，均保留显式待审查类型，没有被伪装成 `DIRECT`；
 - 时间格式、状态枚举、HTTP 错误、权限、幂等和重试：未发现合同文本之间的直接矛盾；
 - CivicWorks、附件生命周期和 SCIM：仍保持 source gap，不计入已证明的客户需求。
 
-因此，当前可以确认合同文件的 ID、引用格式和模态标注没有结构性错误；不能把 724 条待审查条款称为已经由原始需求证明的规范。
+因此，当前可以确认合同文件的 ID、引用格式和已补来源的模态标注没有结构性错误；不能把 219 条待审查条款称为已经由原始需求证明的规范。
+
+## 第三轮语义核实及 source-gap 复核
+
+本轮先按关键字定位，再回到原始条款核对主体、触发条件、结果和规范模态。随后对外部协议做反向复核：原文只说“由 CivicWorks companion contract 规定”、但没有给出具体协议内容时，不把这句委托关系当成字段、签名、错误码或重试规则的证据。仅仅“同一章节”或“代码已经实现”也不作为来源。父条款有可靠来源时，规范表格行继承同一来源并保留其稳定键。未能满足这些条件的条款继续保留 `SOURCE: 没找到`，避免把作者设计的内部平台能力误报成客户要求。
 
 ## 模态保持
 

@@ -36,37 +36,37 @@ Numbered provisions are independently addressable. A keyed table row can be cite
 
 ## 3. Identity, access, and tenancy
 
-**3.1.1** A user MUST have a stable identifier and active state. <!-- ID: PLATFORM-3.1.1; SOURCE: 没找到; KIND: AUTHOR_DERIVED (待审查) -->
+**3.1.1** A user MUST have a stable identifier and active state. <!-- ID: PLATFORM-3.1.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:108 §4.1.1; KIND: REFINEMENT -->
 
-**3.1.2** An authenticated user MUST be associated with credentials or an immutable provider subject. <!-- ID: PLATFORM-3.1.2; SOURCE: 没找到; KIND: AUTHOR_DERIVED (待审查) -->
+**3.1.2** An authenticated user MUST be associated with credentials or an immutable provider subject. <!-- ID: PLATFORM-3.1.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:108 §4.1.1; KIND: REFINEMENT -->
 
-**3.1.3** A role MUST collect named permissions. <!-- ID: PLATFORM-3.1.3; SOURCE: 没找到; KIND: AUTHOR_DERIVED (待审查) -->
+**3.1.3** A role MUST collect named permissions. <!-- ID: PLATFORM-3.1.3; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:108 §4.1.1; KIND: REFINEMENT -->
 
-**3.1.4** Department, district, ownership, or explicit relationship MAY further narrow a granted operation. <!-- ID: PLATFORM-3.1.4; SOURCE: 没找到; KIND: AUTHOR_DERIVED (待审查) -->
+**3.1.4** Department, district, ownership, or explicit relationship MAY further narrow a granted operation. <!-- ID: PLATFORM-3.1.4; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:108 §4.1.1; KIND: REFINEMENT -->
 
-**3.1.5** A protected operation MUST begin with no authority until an applicable grant is established. <!-- ID: PLATFORM-3.1.5; SOURCE: 没找到; KIND: AUTHOR_DERIVED (待审查) -->
+**3.1.5** A protected operation MUST begin with no authority until an applicable grant is established. <!-- ID: PLATFORM-3.1.5; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:165 §4.3.3; KIND: REFINEMENT -->
 
-**3.1.6** Role removal, suspension, session revocation, or integration-client revocation MUST affect the next request. <!-- ID: PLATFORM-3.1.6; SOURCE: 没找到; KIND: AUTHOR_DERIVED (待审查) -->
+**3.1.6** Role removal, suspension, session revocation, or integration-client revocation MUST affect the next request. <!-- ID: PLATFORM-3.1.6; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:165 §4.3.3; KIND: REFINEMENT -->
 
-**3.2.1** The effective access decision MUST govern list membership, direct reads, mutations, attachments, reports, exports, discovery results, and automation execution. <!-- ID: PLATFORM-3.2.1; SOURCE: 没找到; KIND: AUTHOR_DERIVED (待审查) -->
+**3.2.1** The effective access decision MUST govern list membership, direct reads, mutations, attachments, reports, exports, discovery results, and automation execution. <!-- ID: PLATFORM-3.2.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:146 §4.2.2; KIND: REFINEMENT -->
 
 **3.2.2** A frontend capability list MAY control navigation and presentation. <!-- ID: PLATFORM-3.2.2; SOURCE: 没找到; KIND: AUTHOR_DERIVED (待审查) -->
 
-**3.2.3** The server MUST repeat the access decision when an operation is attempted. <!-- ID: PLATFORM-3.2.3; SOURCE: 没找到; KIND: AUTHOR_DERIVED (待审查) -->
+**3.2.3** The server MUST repeat the access decision when an operation is attempted. <!-- ID: PLATFORM-3.2.3; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:146 §4.2.2; KIND: REFINEMENT -->
 
 ## 4. Records, revisions, and lists
 
-**4.1.1** A persisted resource MUST have a stable identifier. <!-- ID: PLATFORM-4.1.1; SOURCE: 没找到; KIND: AUTHOR_DERIVED (待审查) -->
+**4.1.1** A persisted resource MUST have a stable identifier. <!-- ID: PLATFORM-4.1.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:946 §13.4.2; KIND: REFINEMENT -->
 
-**4.1.2** A persisted resource MUST have server-maintained creation and update times where its contract exposes them. <!-- ID: PLATFORM-4.1.2; SOURCE: 没找到; KIND: AUTHOR_DERIVED (待审查) -->
+**4.1.2** A persisted resource MUST have server-maintained creation and update times where its contract exposes them. <!-- ID: PLATFORM-4.1.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:275 §6.6.3; KIND: REFINEMENT -->
 
-**4.1.3** A concurrently mutable resource MUST expose a revision or version. <!-- ID: PLATFORM-4.1.3; SOURCE: 没找到; KIND: AUTHOR_DERIVED (待审查) -->
+**4.1.3** A concurrently mutable resource MUST expose a revision or version. <!-- ID: PLATFORM-4.1.3; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:730 §10.7.1; KIND: REFINEMENT -->
 
-**4.1.4** A client mutation subject to optimistic concurrency MUST present the expected revision or version. <!-- ID: PLATFORM-4.1.4; SOURCE: 没找到; KIND: AUTHOR_DERIVED (待审查) -->
+**4.1.4** A client mutation subject to optimistic concurrency MUST present the expected revision or version. <!-- ID: PLATFORM-4.1.4; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:730 §10.7.1; KIND: REFINEMENT -->
 
-**4.1.5** A stale mutation MUST be rejected without changing the current committed resource. <!-- ID: PLATFORM-4.1.5; SOURCE: 没找到; KIND: AUTHOR_DERIVED (待审查) -->
+**4.1.5** A stale mutation MUST be rejected without changing the current committed resource. <!-- ID: PLATFORM-4.1.5; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:730 §10.7.1; KIND: REFINEMENT -->
 
-**4.1.6** A successful state-changing transaction MUST advance its exposed revision relative to the preceding committed revision. <!-- ID: PLATFORM-4.1.6; SOURCE: 没找到; KIND: AUTHOR_DERIVED (待审查) -->
+**4.1.6** A successful state-changing transaction MUST advance its exposed revision relative to the preceding committed revision. <!-- ID: PLATFORM-4.1.6; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:730 §10.7.1; KIND: REFINEMENT -->
 
 **4.2.1** A list MUST use deterministic sorting. <!-- ID: PLATFORM-4.2.1; SOURCE: 没找到; KIND: AUTHOR_DERIVED (待审查) -->
 
@@ -78,9 +78,9 @@ Numbered provisions are independently addressable. A keyed table row can be cite
 
 **4.2.5** A malformed filter MUST be distinguishable from an empty result. <!-- ID: PLATFORM-4.2.5; SOURCE: 没找到; KIND: AUTHOR_DERIVED (待审查) -->
 
-**4.3.1** Schema change, import, bulk work, privacy processing, and provisioning MUST report their completed outcome. <!-- ID: PLATFORM-4.3.1; SOURCE: 没找到; KIND: AUTHOR_DERIVED (待审查) -->
+**4.3.1** Schema change, import, bulk work, privacy processing, and provisioning MUST report their completed outcome. <!-- ID: PLATFORM-4.3.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:440 §8.2.1; KIND: REFINEMENT -->
 
-**4.3.2** An operation declared atomic MUST expose either its complete result or its prior committed state. <!-- ID: PLATFORM-4.3.2; SOURCE: 没找到; KIND: AUTHOR_DERIVED (待审查) -->
+**4.3.2** An operation declared atomic MUST expose either its complete result or its prior committed state. <!-- ID: PLATFORM-4.3.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:1010 §14.2.4; KIND: REFINEMENT -->
 
 ## 5. Events, queued work, and automation
 
@@ -94,7 +94,7 @@ Numbered provisions are independently addressable. A keyed table row can be cite
 
 **5.2.2** Activation MUST select a version for live triggers. <!-- ID: PLATFORM-5.2.2; SOURCE: 没找到; KIND: AUTHOR_DERIVED (待审查) -->
 
-**5.2.3** An execution record MUST retain trigger, selected version, evaluated conditions, attempted actions, result, timing, and sanitised error. <!-- ID: PLATFORM-5.2.3; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:336 §7.3.4; KIND: REFINEMENT -->
+**5.2.3** An execution record MUST retain trigger, selected version, evaluated conditions, attempted actions, result, timing, and sanitised error. <!-- ID: PLATFORM-5.2.3; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:336 §7.3.4; KIND: AUTHOR_DERIVED (待审查) -->
 
 **5.2.4** Script and expression execution MUST remain within configured permission and resource limits. <!-- ID: PLATFORM-5.2.4; SOURCE: 没找到; KIND: AUTHOR_DERIVED (待审查) -->
 
@@ -104,23 +104,23 @@ Numbered provisions are independently addressable. A keyed table row can be cite
 
 **6.1.1** Attachment metadata and attachment bytes MUST have separate identifiers. <!-- ID: PLATFORM-6.1.1; SOURCE: 没找到; KIND: AUTHOR_DERIVED (待审查) -->
 
-**6.1.2** An attachment read or download MUST apply the current permission of its parent resource. <!-- ID: PLATFORM-6.1.2; SOURCE: 没找到; KIND: AUTHOR_DERIVED (待审查) -->
+**6.1.2** An attachment read or download MUST apply the current permission of its parent resource. <!-- ID: PLATFORM-6.1.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:562 §9.4.4; KIND: REFINEMENT -->
 
-**6.1.3** Attachment validation MUST cover filename, media type, size, and count before the parent transaction commits. <!-- ID: PLATFORM-6.1.3; SOURCE: 没找到; KIND: AUTHOR_DERIVED (待审查) -->
+**6.1.3** Attachment validation MUST cover filename, media type, size, and count before the parent transaction commits. <!-- ID: PLATFORM-6.1.3; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:562 §9.4.4; KIND: REFINEMENT -->
 
 **6.1.4** Attachment metadata MUST contain the attachment identifier and its applicable sensitivity classification. <!-- ID: PLATFORM-6.1.4; SOURCE: 没找到; KIND: AUTHOR_DERIVED (待审查) -->
 
-**6.2.1** A CSV export MUST use UTF-8 with a header row, comma delimiter, RFC 4180 quoting, CRLF line endings, and ISO 8601 timestamps. <!-- ID: PLATFORM-6.2.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:621 §9.8.5; KIND: REFINEMENT -->
+**6.2.1** A CSV export MUST use UTF-8 with a header row, comma delimiter, RFC 4180 quoting, CRLF line endings, and ISO 8601 timestamps. <!-- ID: PLATFORM-6.2.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:621 §9.8.5; KIND: AUTHOR_DERIVED (待审查) -->
 
-**6.2.2** An export MUST apply the requesting actor's effective record scope at generation time. <!-- ID: PLATFORM-6.2.2; SOURCE: 没找到; KIND: AUTHOR_DERIVED (待审查) -->
+**6.2.2** An export MUST apply the requesting actor's effective record scope at generation time. <!-- ID: PLATFORM-6.2.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:838 §11.7.2; KIND: REFINEMENT -->
 
 ## 7. Contract evolution
 
-**7.1.1** An existing documented client MUST continue to receive a representation it can process for the lifetime of the applicable contract version. <!-- ID: PLATFORM-7.1.1; SOURCE: 没找到; KIND: AUTHOR_DERIVED (待审查) -->
+**7.1.1** An existing documented client MUST continue to receive a representation it can process for the lifetime of the applicable contract version. <!-- ID: PLATFORM-7.1.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:95 §3.3.5; KIND: REFINEMENT -->
 
-**7.1.2** An additive optional response field MAY be introduced compatibly. <!-- ID: PLATFORM-7.1.2; SOURCE: 没找到; KIND: AUTHOR_DERIVED (待审查) -->
+**7.1.2** An additive optional response field MAY be introduced compatibly. <!-- ID: PLATFORM-7.1.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:95 §3.3.5; KIND: REFINEMENT -->
 
-**7.1.3** Removing or renaming an operation, changing a required field, narrowing an accepted value, or changing an established access or error semantic MUST require an express contract amendment. <!-- ID: PLATFORM-7.1.3; SOURCE: 没找到; KIND: AUTHOR_DERIVED (待审查) -->
+**7.1.3** Removing or renaming an operation, changing a required field, narrowing an accepted value, or changing an established access or error semantic MUST require an express contract amendment. <!-- ID: PLATFORM-7.1.3; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:95 §3.3.5; KIND: REFINEMENT -->
 
 **7.2.1** Generated server documents and generated client types MUST be projections of the same public definition. <!-- ID: PLATFORM-7.2.1; SOURCE: 没找到; KIND: AUTHOR_DERIVED (待审查) -->
 
