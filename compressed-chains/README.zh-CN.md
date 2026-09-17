@@ -6,7 +6,7 @@
 
 | 链条 | 压缩包 | B/ref 代码 | 当前状态 |
 |---|---|---|---|
-| FND | `01_FND-CUMULATIVE` | 说明入口 | 真实 FND-01..05 仍位于 `benchmark/nodes/`，当前未单独物化累计代码包 |
+| FND | `01_FND-CUMULATIVE` | B/ref 占位 + 五节点 evaluation | 需求和验收材料已整理进包内；FND-01..05 代码仍未物化，B/ref 仅为明确状态的 Greenfield 占位 |
 | SYS | `02_SYS-CUMULATIVE` | 有 | 统一实体目录 |
 | DATA | `03_DATA-CUMULATIVE` | 有 | 统一实体目录 |
 | CMP | `04_CMP-CUMULATIVE` | 有 | 统一实体目录 |
