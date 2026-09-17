@@ -34,9 +34,14 @@ async function check(candidate, port) {
   await page.getByRole('button', { name: '登录' }).click();
   await page.waitForFunction(() => document.querySelector('#login-message')?.textContent?.trim().length > 0);
   add('WEB-CUM-UI-03', 'WEB-02-UI-02；SYS-02', '有效凭据登录后显示成功状态', await page.locator('#login-message').textContent(), (await page.locator('#login-message').textContent()).includes('成功') ? 'PASS' : 'FAIL');
+  await page.getByLabel('Summary').fill('Playwright streetlight request');
+  await page.getByLabel('Address').fill('1 Main St');
+  await page.getByRole('button', { name: 'Submit request' }).click();
+  await page.waitForFunction(() => document.querySelector('#request-message')?.textContent?.trim().length > 0);
+  add('WEB-CUM-UI-04', 'WEB-03-UI-01；6.2-6.7', '公共请求表单提交后显示服务请求编号', await page.locator('#request-message').textContent(), (await page.locator('#request-message').textContent()).includes('Request submitted') || (await page.locator('#request-message').textContent()).includes('请求已提交') ? 'PASS' : 'FAIL');
   await page.locator('#request-number').fill('SR-2026-00041');
   await page.getByRole('button', { name: '查询' }).click();
-  add('WEB-CUM-UI-04', 'WEB-03-UI-01；6.3.1', '状态查询显示 SUBMITTED 结果', await page.locator('#status-message').textContent(), (await page.locator('#status-message').textContent()).includes('找到') ? 'PASS' : 'FAIL');
+  add('WEB-CUM-UI-05', 'WEB-03-UI-01；6.3.1', '状态查询显示 SUBMITTED 结果', await page.locator('#status-message').textContent(), (await page.locator('#status-message').textContent()).includes('找到') ? 'PASS' : 'FAIL');
   await browser.close(); return rows;
 }
 

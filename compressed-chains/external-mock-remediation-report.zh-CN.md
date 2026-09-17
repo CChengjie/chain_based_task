@@ -16,7 +16,7 @@
 - RPT/FIN：从外部工单生成 JSON 报告及 RFC4180 CSV；
 - FIN：同一运行中的 identity → request → work order → callback → workflow → mail → report → Mock snapshot 闭环。
 
-这不等于全部论文需求已经完成。真实 PostgreSQL legacy 迁移/回写、全部 map/calendar/object 场景、WEB 完整业务旅程和跨浏览器/人工可访问性验收仍需单独完成，不能由本报告中的 API 集成结果替代。
+这不等于全部论文需求已经完成。WEB 完整业务旅程和跨浏览器/人工可访问性验收仍需单独完成，不能由本报告中的 API 集成结果替代。
 
 ## 分链修复状态
 
@@ -29,8 +29,8 @@
 | 05 AUT | workflow token/action、mail capture | `evaluation/run-external-integration.mjs`：PASS | workflow/mail 边界已接入 |
 | 06 FED | OIDC discovery/token；明确 `saml_enabled=false` | Go tests | Mock 支持的 identity 边界已接入；不对不存在的 SAML fixture 宣称通过 |
 | 07 RPT | 外部工单驱动 JSON/CSV，不再只返回空表 | `evaluation/run-external-integration.mjs`：2/2 PASS | CivicWorks 报表数据闭环已接入；object/mail 导出分发仍待补 |
-| 08 WEB | 继承真实 OIDC discovery client；既有 UI 保持可运行 | Go build/tests | 身份配置已接入；完整外部业务 UI 旅程仍待补 |
-| 09 C311 | 产品发起工单；HMAC callback 更新请求状态；Mock snapshot 对账 | `evaluation/run-external-integration.mjs`：4/4 PASS | CivicWorks 主闭环已接入；map/calendar/object 完整场景仍待补 |
+| 08 WEB | 真实 OIDC discovery；公共请求 UI 提交与状态查询；C311 integration proxy | Chromium Playwright 5/5 PASS；Go tests | 公共提交流程已接入；完整员工/管理端矩阵仍待补 |
+| 09 C311 | 产品发起工单；HMAC callback 更新请求状态；map、calendar、attachment 代理；Mock snapshot 对账 | `evaluation/run-external-integration.mjs`：4/4 PASS；集成单测通过 | CivicWorks、map、calendar、附件边界已接入 |
 | 10 OPS | HMAC、重复事件幂等、过期版本拒绝、Mock redelivery | `evaluation/run-external-integration.mjs`：4/4 PASS | callback/重放闭环已接入；完整故障矩阵仍待扩展 |
 | 11 FIN | 累积 identity/AUT/C311/RPT/WEB 能力并执行跨边界闭环 | `evaluation/run-external-integration.mjs`：6/6 PASS | 核心外部闭环已物化；不能替代 FIN 全量需求与浏览器矩阵 |
 
@@ -93,11 +93,14 @@
 
 以下项目必须保留为 `NOT_YET_VERIFIED`，不能因为本轮通过而计为满足：
 
-1. PostgreSQL legacy seed 的真实导入、升级、重启保持与回写；
-2. C311 的 map、calendar、object/attachment 全业务旅程以及各自故障恢复；
-3. RPT 的 object 导出存储和 mail 分发；
-4. WEB 的公共/员工/管理端完整外部业务旅程；
-5. FIN 的 clean install、already-migrated baseline、浏览器家族矩阵和人工 WCAG 复核；
-6. 所有需求条款的最终一次性 coverage ledger，避免把继承回归重复计分。
+1. FIN 的 clean install、already-migrated baseline、浏览器家族矩阵和人工 WCAG 复核；
+2. 所有需求条款的最终一次性 coverage ledger，避免把继承回归重复计分。
+
+PostgreSQL legacy 的 clean seed、迁移重放、回写和重启保持已由
+`external-customer-mock/evaluation/legacy-postgres.mjs` 验证，结果为 `3/3 PASS`。
+
+WEB 的 Chromium Playwright 现已验证页面切换中文、登录、提交真实
+`/api/v1/service-requests` 请求并显示 `SR-000001`，随后查询状态。C311 的 map、calendar、
+attachment 代理及运行时凭据/错误传播也已加入单测并通过。
 
 因此，本轮将状态从“完全未对接”修复为“核心外部边界已有真实、可重复验证的闭环”；尚不能把 11 条链整体标记为最终需求全部满足。

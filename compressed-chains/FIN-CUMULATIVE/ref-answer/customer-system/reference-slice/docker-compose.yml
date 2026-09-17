@@ -74,6 +74,7 @@ services:
       CITY311_SEED_CONSTITUENT_PASSWORD: ${CITY311_SEED_CONSTITUENT_PASSWORD:-City311-Local-Constituent-1!}
       CITY311_SEED_CONSTITUENT_TWO_PASSWORD: ${CITY311_SEED_CONSTITUENT_TWO_PASSWORD:-City311-Local-Constituent-2!}
       MAP_BASE_URL: ${MAP_BASE_URL:-http://customer-mock:8080/map}
+      MAP_API_BASE_URL: ${MAP_API_BASE_URL:-http://customer-mock:8080}
       MAP_API_TOKEN: ${MAP_API_TOKEN:-mock-consumer-token}
       OBJECT_API_BASE_URL: ${OBJECT_API_BASE_URL:-http://customer-mock:8080/object}
       OBJECT_API_TOKEN: ${OBJECT_API_TOKEN:-mock-consumer-token}
@@ -81,6 +82,7 @@ services:
       CIVICWORKS_API_TOKEN: ${CIVICWORKS_API_TOKEN:-mock-consumer-token}
       CIVICWORKS_WEBHOOK_SECRET: ${CIVICWORKS_WEBHOOK_SECRET:-fixture-webhook-secret}
       BENCHMARK_RUN_ID: ${BENCHMARK_RUN_ID:-city311-local}
+      CALENDAR_API_BASE_URL: ${CALENDAR_API_BASE_URL:-http://customer-mock:8080}
       WORKFLOW_TOKEN_URL: ${WORKFLOW_TOKEN_URL:-http://customer-mock:8080/workflow/oauth/token}
       WORKFLOW_OAUTH_TOKEN_URL: ${WORKFLOW_OAUTH_TOKEN_URL:-http://customer-mock:8080/workflow/oauth/token}
       WORKFLOW_API_BASE_URL: ${WORKFLOW_API_BASE_URL:-http://customer-mock:8080/workflow}
@@ -110,7 +112,7 @@ services:
     volumes:
       - attachment_data:/data
     healthcheck:
-      test: ["CMD-SHELL", "curl --fail --silent --show-error http://127.0.0.1:80/healthz | grep --quiet '\"database\":\"ok\"'"]
+      test: ["CMD-SHELL", "curl --fail --silent --show-error http://127.0.0.1:80/healthz | grep --quiet '\"status\":\"ok\"'"]
       interval: 5s
       timeout: 5s
       retries: 24

@@ -1,6 +1,6 @@
 # Legacy PostgreSQL 验证
 
-项目 `city311-legacy-72532`：clean seed、迁移重放、仅重启 PostgreSQL。
+项目 `city311-legacy-74412`：clean seed、迁移重放、仅重启 PostgreSQL。
 
 | 场景 | 结果 |
 |---|---|

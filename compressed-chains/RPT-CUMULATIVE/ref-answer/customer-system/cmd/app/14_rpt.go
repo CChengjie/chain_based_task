@@ -1,6 +1,7 @@
 package main
 
 import (
+	"bytes"
 	"encoding/csv"
 	"encoding/json"
 	"fmt"
@@ -89,5 +90,73 @@ func registerRPT(_ *state, mux *http.ServeMux) {
 			_ = writer.Write([]string{item.ServiceRequestNumber, item.Status, item.ServiceType, item.DepartmentCode, item.UpdatedAt})
 		}
 		writer.Flush()
+	})
+	mux.HandleFunc("/api/v1/reports/service-requests/distribute", func(w http.ResponseWriter, r *http.Request) {
+		if !requireMethod(w, r, http.MethodPost) {
+			return
+		}
+		if r.Header.Get("Authorization") == "" {
+			jsonResponse(w, http.StatusUnauthorized, map[string]string{"error": "UNAUTHENTICATED"})
+			return
+		}
+		items, err := loadCivicWorksReport(r)
+		if err != nil {
+			jsonResponse(w, http.StatusBadGateway, map[string]string{"error": "EXTERNAL_SERVICE_UNAVAILABLE"})
+			return
+		}
+		var csvBuf bytes.Buffer
+		writer := csv.NewWriter(&csvBuf)
+		writer.UseCRLF = true
+		_ = writer.Write([]string{"request_number", "status", "service_type", "department_code", "updated_at"})
+		for _, item := range items {
+			_ = writer.Write([]string{item.ServiceRequestNumber, item.Status, item.ServiceType, item.DepartmentCode, item.UpdatedAt})
+		}
+		writer.Flush()
+		objectBase := strings.TrimRight(os.Getenv("OBJECT_API_BASE_URL"), "/")
+		mailBase := strings.TrimRight(os.Getenv("MAIL_API_BASE_URL"), "/")
+		stored := false
+		if objectBase != "" {
+			req, reqErr := http.NewRequestWithContext(r.Context(), http.MethodPut, objectBase+"/v1/objects/reports/service-requests.csv", bytes.NewReader(csvBuf.Bytes()))
+			if reqErr != nil {
+				jsonResponse(w, http.StatusBadGateway, map[string]string{"error": "OBJECT_UNAVAILABLE"})
+				return
+			}
+			req.Header.Set("Authorization", "Bearer "+os.Getenv("OBJECT_API_TOKEN"))
+			req.Header.Set("X-Benchmark-Run-Id", os.Getenv("BENCHMARK_RUN_ID"))
+			req.Header.Set("Content-Type", "text/csv; charset=utf-8")
+			resp, reqErr := http.DefaultClient.Do(req)
+			if reqErr != nil || resp.StatusCode < 200 || resp.StatusCode >= 300 {
+				if resp != nil {
+					resp.Body.Close()
+				}
+				jsonResponse(w, http.StatusBadGateway, map[string]string{"error": "OBJECT_UNAVAILABLE"})
+				return
+			}
+			resp.Body.Close()
+			stored = true
+		}
+		mailed := false
+		if mailBase != "" {
+			payload, _ := json.Marshal(map[string]string{"to": "staff@example.test", "subject": "City311 service-request report", "body": string(csvBuf.Bytes())})
+			req, reqErr := http.NewRequestWithContext(r.Context(), http.MethodPost, mailBase+"/v1/messages", bytes.NewReader(payload))
+			if reqErr != nil {
+				jsonResponse(w, http.StatusBadGateway, map[string]string{"error": "MAIL_UNAVAILABLE"})
+				return
+			}
+			req.Header.Set("Authorization", "Bearer "+os.Getenv("MAIL_API_TOKEN"))
+			req.Header.Set("X-Benchmark-Run-Id", os.Getenv("BENCHMARK_RUN_ID"))
+			req.Header.Set("Content-Type", "application/json")
+			resp, reqErr := http.DefaultClient.Do(req)
+			if reqErr != nil || resp.StatusCode < 200 || resp.StatusCode >= 300 {
+				if resp != nil {
+					resp.Body.Close()
+				}
+				jsonResponse(w, http.StatusBadGateway, map[string]string{"error": "MAIL_UNAVAILABLE"})
+				return
+			}
+			resp.Body.Close()
+			mailed = true
+		}
+		jsonResponse(w, http.StatusAccepted, map[string]any{"status": "distributed", "rows": len(items), "object_stored": stored, "mail_sent": mailed})
 	})
 }
