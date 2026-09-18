@@ -24,6 +24,8 @@ The supplied runtime selects the application origin, the listen address, the dat
 
 **1.8** Annex content used by the application MUST be included in the delivered tree.
 
+**1.9** Provision 1.7 constrains the files the build reads from the delivered tree; it does not restrict the build dependencies permitted by 1.3.
+
 ## 2. Release identity
 
 **2.1** The server image build MUST accept `BUILD_VERSION` as a build argument.
@@ -44,7 +46,7 @@ The supplied runtime selects the application origin, the listen address, the dat
 
 ## 3. Composed deployment
 
-**3.1** A `docker-compose.yml` at the root of the delivered tree MUST support `docker compose up --build -d`.
+**3.1** A `docker-compose.yml` at the root of the delivered tree MUST support `docker compose up --build -d` with the runtime values of provision 14.1.
 
 **3.2** The composed deployment MUST define a service named `postgresql`.
 
@@ -68,6 +70,8 @@ The supplied runtime selects the application origin, the listen address, the dat
 
 **3.12** The composed deployment MUST publish the `application` service's HTTP service so that it is reachable at the supplied `APP_BASE_URL` origin.
 
+**3.13** The supplied `APP_PORT` value is the host port at which the `application` service is published, and is the port of the supplied `APP_BASE_URL`.
+
 ## 4. Startup configuration
 
 **4.1** The application MUST read the following active inputs when its process starts:
@@ -78,7 +82,7 @@ The supplied runtime selects the application origin, the listen address, the dat
 | `HTTP_ADDR` | A TCP host-and-port listen address whose port is between 1 and 65535. |
 | `DATABASE_URL` | An absolute `postgres` or `postgresql` URL containing a host and database name. |
 | `LOG_LEVEL` | One of `debug`, `info`, `warn`, or `error`. |
-| `HTTP_METRICS` | The Boolean value `true` for this delivery. |
+| `HTTP_METRICS` | The Boolean value `true`. Any other value is malformed in this delivery. |
 | `HTTP_METRICS_NAME` | A non-empty service label. |
 | `HTTP_METRICS_USERNAME` | A non-empty metrics credential. |
 | `HTTP_METRICS_PASSWORD` | A non-empty metrics credential. |
@@ -100,6 +104,8 @@ The supplied runtime selects the application origin, the listen address, the dat
 **4.5** The invalid-configuration diagnostic MUST exclude the input value and all runtime credential values.
 
 **4.6** Failure to connect to a syntactically valid `DATABASE_URL` MUST use the dependency-unavailability behavior in Section 5 rather than terminating the running process.
+
+**4.7** Other output MAY accompany the diagnostic required by provision 4.4.
 
 ## 5. Health and database availability
 
@@ -348,5 +354,21 @@ The delivery notes are read by City staff and by the acceptance process. Explana
 **13.8** `provision_evidence` MUST contain entries that each carry `provisions` and `evidence`, relating provisions of this work order to the delivered material that satisfies them.
 
 **13.9** Every provision number in `provision_evidence` MUST exist in this work order.
+
+## 14. Execution frame
+
+This section states how the delivery is launched and observed, so that the obligations above are assessed under known conditions.
+
+**14.1** The runtime values in `runtime/compose.env` are provided to the deployment at launch.
+
+**14.2** The launch, including the command declared under provision 13.3, is performed from the root of the delivered tree.
+
+**14.3** The operational events required by provisions 4.4 and 7.4 MUST be written to the standard output or standard error of the `application` service.
+
+**14.4** For provisions 5.7 through 5.12, PostgreSQL is unavailable while the supplied `postgresql` service is stopped, and available again once it is started.
+
+**14.5** The behavior required by provisions 5.7 through 5.12 MUST be observable within 30 seconds of that service stopping.
+
+**14.6** Healthy status MUST return within 120 seconds of that service starting again.
 
 Except where this work order fixes an interface, a value, or an observable outcome, implementation choices are open.

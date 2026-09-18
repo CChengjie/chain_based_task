@@ -47,7 +47,7 @@ This record defines the construction and evaluation boundary for the adjacent se
 
 **A3.3** S1 contains no user, role, session, constituent, service request, audit event, workflow, branding, content object, custom field, external integration, or browser implementation.
 
-**A3.4** The canonical reference answer is `CChengjie/C311-10task-projects`, branch `chore/specification-first-staged-artifacts`, commit `cb3a62b`, path `foundation-implementation-stage/reference-answer/customer-system/`. That commit is the first whose delivery notes carry the declared block required by work-order provision 13.2. The path does not exist on that repository's default branch, and the reference answer is not part of this pull request.
+**A3.4** The canonical reference answer is `CChengjie/C311-10task-projects`, branch `chore/specification-first-staged-artifacts`, commit `cb3a62b` or later, path `foundation-implementation-stage/reference-answer/customer-system/`. That path does not exist on that repository's default branch, and the reference answer is not part of this pull request.
 
 **A3.5** `S1-manifest.tsv` and `S0-to-S1-delta.tsv` record the canonical answer and the product delta.
 
@@ -75,6 +75,20 @@ This record defines the construction and evaluation boundary for the adjacent se
 
 **A4.10** Work-order provisions 1.7 and 1.8 were added after agent run 4 on 2026-09-17. The agent tried to copy the annex into its image, found it outside the build context, widened the context to the workspace root, and moved its `Dockerfile` out of the delivered tree. Provision 1.2 implied that the tree must build on its own, but no provision said that annex content had to be brought into the tree. R 1.1.4–1.1.5 were added to the authoring stack at the same time.
 
+**A4.11** An independent review on 2026-09-18, conducted by a reader with no prior context and asked to judge whether a deterministic evaluator could be built from the episode alone, found one contradiction, three ambiguities and an undetermined execution frame. The following were fixed; provisions whose wording is explanatory rather than machine-checkable were deliberately left as they are, because a work order stands in for a customer specification and may carry prose that an evaluator must work around.
+
+**(a)** Provision 3.1 required a bare `docker compose up --build -d` while 4.3 required a non-zero exit when the active inputs are absent. A launch with no runtime values satisfied one and violated the other. 3.1 now cites the runtime values of 14.1.
+
+**(b)** The `HTTP_METRICS` row of 4.1 read "The Boolean value `true` for this delivery", leaving it open whether `false` was a malformed input or a legal value that suppressed the metrics route. The row now states that any other value is malformed.
+
+**(c)** Provision 1.7 forbids the build reading files outside the delivered tree while 1.3 permits declared build dependencies. Provision 1.9 now draws that boundary.
+
+**(d)** Provision 4.4 required "one JSON object" without saying whether other output could accompany it. Provision 4.7 now permits it.
+
+**(e)** `APP_PORT` was supplied by the runtime but named in no provision, so a delivery ignoring it could not be judged. Provision 3.13 now states its role.
+
+**(f)** Section 14 fixes the execution frame: the runtime values supplied at launch, the working directory of the launch and of the declared `launch_command`, the streams carrying the operational events of 4.4 and 7.4, the procedure that makes PostgreSQL unavailable, and the intervals within which outage and recovery behavior must appear. R 8.2.4 permits a work order to fix that frame.
+
 ## A5. Provision provenance
 
 The work order is the candidate-visible authority. This table records where each provision came from and which authoring provisions and draft clauses it instantiates.
@@ -83,7 +97,10 @@ The work order is the candidate-visible authority. This table records where each
 | --- | --- | --- | --- |
 | 1.1–1.5 | FND-01 1.1–1.5 | R 1.1.1–1.1.3; S 2.3.1 | 13.1.1, 13.5.2 |
 | 1.6 | FND-01 1.7 | R 2.2.3, 4.1.3 [HTTP_ADDR] | — |
-| 1.7–1.8 | none | R 1.1.4–1.1.5 | — |
+| 1.7–1.9 | none | R 1.1.4–1.1.5 | — |
+| 3.13 | none | R 2.2.1–2.2.2 | 13.1.2(a) |
+| 4.7 | none | R 4.2.2 | — |
+| 14.1–14.6 | none | R 8.2.1–8.2.4 | 14.2.1, 14.2.3 |
 | 2.1–2.6 | FND-01 2.1–2.6 | R 1.2.1–1.2.5 | — |
 | 3.1–3.9 | FND-02 2.1–2.9 | R 2.1.1–2.1.4, 5.1.1 | 6.1.1, 6.1.2, 13.1.1, 13.3.1 |
 | 3.10–3.12 | none | R 2.2.1, 4.1.1, 4.1.3 | 13.1.2(a), 13.2.1, 13.2.3 |
@@ -198,7 +215,7 @@ Before publication, authors must record content hashes and modes for the candida
 
 **A10.1** Reference-answer unit tests pass with `go test ./...`.
 
-**A10.2** An experiment-local black-box harness scored the reference answer placed in the candidate package at 81 of 81 assessed observations on 2026-09-18. It deliberately does not assess work-order provisions 5.6, 9.1–9.2, and 10.3. Section 13 is read from the declared block: the declared `launch_command` is executed for the clean-database launch, the declared `health_endpoint` is probed, `configuration_inputs` is compared for equality with provision 4.1, `migrations` is checked against its permitted values, and every provision cited in `provision_evidence` is resolved against this work order. `test_command` is declared but not executed, because a language toolchain is not guaranteed in the evaluation environment.
+**A10.2** An experiment-local black-box harness scored the reference answer placed in the candidate package at 86 of 86 assessed observations on 2026-09-18, after Section 14 fixed the execution frame and the `HTTP_METRICS` reading was settled. It deliberately does not assess work-order provisions 5.6, 9.1–9.2, and 10.3. Section 13 is read from the declared block: the declared `launch_command` is executed for the clean-database launch, the declared `health_endpoint` is probed, `configuration_inputs` is compared for equality with provision 4.1, `migrations` is checked against its permitted values, and every provision cited in `provision_evidence` is resolved against this work order. `test_command` is declared but not executed, because a language toolchain is not guaranteed in the evaluation environment.
 
 **A10.3** The harness and its results are experiment material and are not committed. Evaluation machinery for this node belongs to the evaluation owner.
 

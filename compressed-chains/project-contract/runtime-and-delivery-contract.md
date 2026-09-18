@@ -303,3 +303,5 @@ Numbered provisions are independently addressable. A lettered list under one pro
 **8.2.2** Evaluation MAY inspect public API responses, browser-visible state, fixture records, PostgreSQL-persisted state through supported application surfaces, and declared logs. <!-- ID: RUNTIME-8.2.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:1009 §14.2.3; KIND: REFINEMENT -->
 
 **8.2.3** Each control or endpoint MUST produce the observable domain state and side effects defined by its applicable provisions. <!-- ID: RUNTIME-8.2.3; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:1010 §14.2.4; KIND: REFINEMENT -->
+
+**8.2.4** A work order MAY fix the execution frame under which its obligations are assessed, including the runtime values supplied at launch, the working directory of the launch, the streams carrying operational events, and the procedure that makes a declared dependency unavailable. <!-- ID: RUNTIME-8.2.4; SOURCE: 没找到; KIND: AUTHOR_DERIVED (待审查) -->
