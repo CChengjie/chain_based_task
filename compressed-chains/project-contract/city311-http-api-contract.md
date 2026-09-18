@@ -4,9 +4,7 @@ Status: proposed authoring companion contract
 
 Distribution: excluded from implementation-agent input
 
-Contract version: 3.0.0
-
-Global provision prefix: `HTTP` (for example, `HTTP-4.1.1`).
+Contract version: 3.1.0
 
 Base path: `/api/v1`, except `/healthz` and `/integrations/civicworks/events`
 
@@ -207,6 +205,7 @@ Example:
 | `GET /api/v1/public/branding` | Public | Return current published branding. | <!-- ID: HTTP-7.1.1[GET /api/v1/public/branding]; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 | `GET /api/v1/public/content/{content_key}` | Public | Return current published localised content. | <!-- ID: HTTP-7.1.1[GET /api/v1/public/content/{content_key}]; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 | `GET /api/v1/public/help/{help_key}` | Public | Return current published localised help. | <!-- ID: HTTP-7.1.1[GET /api/v1/public/help/{help_key}]; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
+| `GET /api/v1/public/vocabularies` | Public | Return the public vocabulary summary with localised status labels. |
 | `POST /api/v1/geocode` | Optional session | Proxy the mapping contract while retaining its token on the server. | <!-- ID: HTTP-7.1.1[POST /api/v1/geocode]; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 
 **7.2.1** A public-submit body MUST contain `summary`, `description`, `service_type`, and `requester`. <!-- ID: HTTP-7.2.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:817 §11.6.2; KIND: REFINEMENT -->
@@ -218,6 +217,40 @@ Example:
 **7.2.4** `requester` MAY contain phone. <!-- ID: HTTP-7.2.4; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 
 **7.2.5** Successful submission MUST return `request_id`, `request_number`, `status`, `version`, `created_at`, `links.self`, and applicable attachment metadata. <!-- ID: HTTP-7.2.5; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
+
+**7.3.1** A localised public read MUST accept an optional `language` query parameter. <!-- ID: HTTP-7.3.1; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
+
+**7.3.2** A `language` value of `EN`, `ES`, or `VI` MUST select that language. <!-- ID: HTTP-7.3.2; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
+
+**7.3.3** Without a supported `language` value, a localised public read MUST use the browser-session language preference, or `EN` when no preference is set. <!-- ID: HTTP-7.3.3; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
+
+**7.3.4** A localised public read MUST report the selected language as `language`. <!-- ID: HTTP-7.3.4; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
+
+**7.3.5** A text missing from the selected language MUST be returned in English. <!-- ID: HTTP-7.3.5; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:288 §6.7.3; KIND: REFINEMENT -->
+
+**7.3.6** A localised help representation MUST contain `help_key`, `context_key`, `language`, `content_language`, `content`, `version`, and `updated_at`. <!-- ID: HTTP-7.3.6; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
+
+**7.3.7** `content_language` MUST identify the language of the returned `content`. <!-- ID: HTTP-7.3.7; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
+
+**7.3.8** An unknown help key MUST return HTTP 404 `NOT_FOUND`. <!-- ID: HTTP-7.3.8; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
+
+**7.3.9** A public vocabulary representation MUST contain `language` and `vocabularies`. <!-- ID: HTTP-7.3.9; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
+
+**7.3.10** `vocabularies` MUST contain one member for each vocabulary in the Domain Contract's public vocabulary summary, keyed by vocabulary key, with its values in contract order. <!-- ID: HTTP-7.3.10; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
+
+**7.3.11** A `service_request_status` item MUST contain `value`, `label`, and `label_language`. <!-- ID: HTTP-7.3.11; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
+
+**7.3.12** Every other public vocabulary item MUST contain `value`. <!-- ID: HTTP-7.3.12; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
+
+**7.4.1** `PATCH /api/v1/preferences/language` MUST accept a JSON body containing `language`. <!-- ID: HTTP-7.4.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:284 §6.7.2; KIND: REFINEMENT -->
+
+**7.4.2** A supported `language` value MUST set the browser-session language preference and return HTTP 200 with `language`. <!-- ID: HTTP-7.4.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:284 §6.7.2; KIND: REFINEMENT -->
+
+**7.4.3** The browser-session language preference MUST use the `city311_language` cookie with `Path=/`, `HttpOnly`, `SameSite=Lax`, and no expiry attribute. <!-- ID: HTTP-7.4.3; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:284 §6.7.2; KIND: REFINEMENT -->
+
+**7.4.4** A missing `language` value MUST return HTTP 422 `VALIDATION_ERROR` with field `/language` and code `REQUIRED`. <!-- ID: HTTP-7.4.4; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:284 §6.7.2; KIND: REFINEMENT -->
+
+**7.4.5** An unsupported `language` value MUST return HTTP 422 `VALIDATION_ERROR` with field `/language` and code `INVALID_VALUE`. <!-- ID: HTTP-7.4.5; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:284 §6.7.2; KIND: REFINEMENT -->
 
 ## 8. Staff service-request operations
 
@@ -309,6 +342,14 @@ Example:
 
 **11.1.4** Equivalent replay MUST use HTTP 200 with the original body. <!-- ID: HTTP-11.1.4; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 
+**11.1.5** The request body MUST contain `summary`, `description`, `service_type`, and `requester`. <!-- ID: HTTP-11.1.5; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:371 §7.6.5; KIND: REFINEMENT -->
+
+**11.1.6** The request body MAY contain `location`, inline `attachments`, and `custom_fields`. <!-- ID: HTTP-11.1.6; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:371 §7.6.5; KIND: REFINEMENT -->
+
+**11.1.7** `custom_fields` MUST be an object keyed by active custom-field key. <!-- ID: HTTP-11.1.7; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:371 §7.6.5; KIND: REFINEMENT -->
+
+**11.1.8** Initial success MUST return `request_id`, `request_number`, `status` with value `SUBMITTED`, `version`, `created_at`, and `links.self`. <!-- ID: HTTP-11.1.8; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:371 §7.6.5; KIND: REFINEMENT -->
+
 **11.2.1** `GET /api/v1/export/{entity}` MUST require bearer scope `crm.export`. <!-- ID: HTTP-11.2.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:837 §11.7.1; KIND: REFINEMENT -->
 
 **11.2.2** Entity MUST be `constituents`, `service-requests`, `audit-events`, or `follow-up-actions`. <!-- ID: HTTP-11.2.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:837 §11.7.1; KIND: REFINEMENT -->
@@ -320,6 +361,14 @@ Example:
 **11.2.5** Export MUST enforce 60 requests per client per minute. <!-- ID: HTTP-11.2.5; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 
 **11.2.6** HTTP 429 `RATE_LIMITED` MUST include `Retry-After` in whole seconds. <!-- ID: HTTP-11.2.6; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
+
+**11.2.7** A successful export response MUST contain `items`, `next_page_token` or null, and `generated_at`. <!-- ID: HTTP-11.2.7; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:841 §11.7.3; KIND: REFINEMENT -->
+
+**11.2.8** Export items MUST use the Domain Contract fields, including active custom fields. <!-- ID: HTTP-11.2.8; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:841 §11.7.3; KIND: REFINEMENT -->
+
+**11.2.9** An invalid export filter MUST return HTTP 422 `INVALID_FILTER`. <!-- ID: HTTP-11.2.9; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:844 §11.7.4; KIND: REFINEMENT -->
+
+**11.2.10** An invalid export page token MUST return HTTP 400 `INVALID_PAGE_TOKEN`. <!-- ID: HTTP-11.2.10; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:844 §11.7.4; KIND: REFINEMENT -->
 
 **11.3.1** `POST /integrations/civicworks/events` MUST receive the signed CivicWorks event from the External-Systems Contract. <!-- ID: HTTP-11.3.1; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 

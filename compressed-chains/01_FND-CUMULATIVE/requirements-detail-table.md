@@ -114,6 +114,47 @@
 | FND-04 | 4.2.57, 4.3.19, 4.3.31 | 3.2-3.4, 9.7, 10.7 | 可重复迁移、稳定标识、事务/并发、审计和持久化；Chain Relation：INTRODUCES |
 | FND-05 | 4.1.54-4.1.59 | 1.1.5, 6.7, 15.1, 15.4 | 生成结果稳定，多语言/帮助词汇可回退，固定公共词汇和帮助键可追踪；Chain Relation：INTRODUCES |
 
+## 合并节点 C311-REF-FND 的条款落位
+
+> `specification-first/episodes/C311-REF-FND/` 把 FND-01..05 合并为一个候选节点。下表说明本链每条实施规格条款在该节点中的落位：`已落实` 指由该节点的工作指令条款承担；`延后` 指依赖的产品面在该节点尚不存在，条款仍由 `project-contract/` 保持生效，等待引入该产品面的交付。工作指令条款号见 `specification-first/episodes/C311-REF-FND/R/work-order.md`。
+
+| 链节点 | 实施规格条款 | 落位 | 工作指令条款或延后理由 |
+| --- | --- | --- | --- |
+| FND-01 | 13.1.1 | 已落实 | 3.1–3.4 |
+| FND-01 | 13.5.2 | 已落实 | 1.3, 3.1–3.4, 10.3 |
+| FND-01 | 14.3.2 | 已落实 | 13.1–13.2 |
+| FND-01 | 1.1–1.2, 3.1–3.4 (range) | 按适用范围落实 | 1.1–1.5 and 13.3; 3.x regression clauses as rows below |
+| FND-02 | 6.1.1 | 已落实 | 3.1–3.9 |
+| FND-02 | 6.1.2(a)–(b) | 已落实 | 11.1; 3.4, 10.3 |
+| FND-02 | 13.1.2 | 已落实 | 3.12, 5.1 |
+| FND-02 | 13.1.3 | 已落实 | 5.2–5.5, 5.8, 11.8 |
+| FND-02 | 13.1.4 | 已落实 | 11.3 |
+| FND-02 | 13.2.1–13.2.3 | 部分落实 | 4.1–4.5 for inputs active at FND; later inputs follow R 4.1.3 activation points and 5.6 |
+| FND-02 | 13.3.1 | 部分落实 | 3.5 for PostgreSQL; attachment volume deferred to the first attachment delivery |
+| FND-02 | 13.3.2 | 部分落实 | 10.1, 11.7; accounts, requests, drafts, workflows, and audit deferred to their deliveries |
+| FND-02 | 13.5.1–13.5.2 | 已落实 | 3.4 selects the permitted subset |
+| FND-02 | 3.4.2 | 已落实 | 10.1, 11.7 |
+| FND-02 | 14.2.1 | 仅观察 | Evaluation relaunch, restart, and clean start |
+| FND-03 | 6.5.4 | 已落实 | 2.6, 4.5, 6.4, 7.6, 8.9, 10.2 |
+| FND-03 | 14.2.3–14.2.4 | 仅观察 | — |
+| FND-03 | 3.3.5 | 延后 | No API client or authenticated endpoint exists at FND |
+| FND-04 | 3.1.3 | 延后 | Seeded organisations, users, roles, constituents, requests, workflows, and audit arrive with SYS and later chains; S 3.3.2 applies then |
+| FND-04 | 3.2.2 | 已落实 | 11.1–11.2 |
+| FND-04 | 3.2.3 | 已落实 | 11.4 |
+| FND-04 | 3.3.1 | 已落实 | 11.5 |
+| FND-04 | 3.3.4 | 延后 | Attachments, history, ownership, and memberships do not exist at FND; R 5.2.3 applies then |
+| FND-04 | 9.7.2 | 延后 | No audited business event or audit read surface exists at FND; D 9.1.1 applies then |
+| FND-04 | 10.7.1 | 已落实（帮助内容） | 12.5(f)–(g) expose `version` and `updated_at` on the first versioned resource |
+| FND-04 | 10.7.2 | 延后 | No public mutation of a versioned resource exists at FND; H 3.2.3–3.2.5 applies with administrative help and later resources |
+| FND-05 | 5.3.1 | 已落实（作为唯一来源） | 12.10–12.13 publish the shared vocabulary |
+| FND-05 | 6.7.1 | 已落实 | 12.2–12.3 |
+| FND-05 | 6.7.2 | 部分落实 | 12.19–12.21 cover pre-sign-in availability and browser-session persistence; account persistence is deferred to accounts |
+| FND-05 | 6.7.3 | 已落实 | 12.1, 12.6, 12.13, 12.18 |
+| FND-05 | 7.13.2 | 部分落实 | 12.4–12.7 cover stable keys, localisation, and versioned published help; administrator management and version history are deferred to administration |
+| FND-05 | 15.1.1 | 已落实 | 12.10 |
+| FND-05 | 15.4.1 | 已落实 | 12.4, 12.6, 11.6 |
+| FND-05 | 7.1.2 | 延后 | Font catalogue belongs to branding |
+
 ## 来源与边界
 
 - RFP 原文与判定：`CRM-Software-RFP-requirements.docx`；Requirement 列为 RFP 条目原文，Y/Z/M/N/T 是既有分析判断。

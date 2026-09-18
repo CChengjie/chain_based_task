@@ -4,9 +4,7 @@ Status: proposed authoring companion contract
 
 Distribution: excluded from implementation-agent input
 
-Contract version: 3.0.0
-
-Global provision prefix: `DOMAIN` (for example, `DOMAIN-2.1.1[service_request_status]`).
+Contract version: 3.1.0
 
 Numbered provisions are independently addressable. A keyed table row can be cited as `section [key]`. A table cell that states several field properties defines one field contract; its properties can be cited by name.
 
@@ -44,6 +42,7 @@ Numbered provisions are independently addressable. A keyed table row can be cite
 | `relationship_type` | `PRIMARY_REQUESTER`, `AFFECTED_RESIDENT`, `PROPERTY_OWNER`, `REPORTER`, `ORGANISATION_CONTACT` | <!-- ID: DOMAIN-2.1.1[relationship_type]; SOURCE: 没找到; KIND: AUTHOR_DERIVED (待审查) -->
 | `reminder_status` | `SCHEDULED`, `SNOOZED`, `COMPLETED`, `CANCELLED` | <!-- ID: DOMAIN-2.1.1[reminder_status]; SOURCE: 没找到; KIND: AUTHOR_DERIVED (待审查) -->
 | `reminder_channel` | `EMAIL`, `IN_APP` | <!-- ID: DOMAIN-2.1.1[reminder_channel]; SOURCE: 没找到; KIND: AUTHOR_DERIVED (待审查) -->
+| `language` | `EN`, `ES`, `VI` |
 | `phone_label` | `MOBILE`, `HOME`, `WORK` | <!-- ID: DOMAIN-2.1.1[phone_label]; SOURCE: 没找到; KIND: AUTHOR_DERIVED (待审查) -->
 | `custom_field_type` | `TEXT`, `INTEGER`, `DECIMAL`, `DATE`, `DATETIME`, `BOOLEAN`, `SINGLE_CHOICE`, `MULTI_CHOICE` | <!-- ID: DOMAIN-2.1.1[custom_field_type]; SOURCE: 没找到; KIND: AUTHOR_DERIVED (待审查) -->
 | `contact_category` | `RESIDENT`, `BUSINESS`, `BUSINESS_OWNER`, `VETERAN`, `NEIGHBORHOOD_ASSOCIATION`, `GOVERNMENT`, `OTHER` | <!-- ID: DOMAIN-2.1.1[contact_category]; SOURCE: 没找到; KIND: AUTHOR_DERIVED (待审查) -->
@@ -64,6 +63,36 @@ Numbered provisions are independently addressable. A keyed table row can be cite
 | `operation_status` | `PENDING`, `RUNNING`, `SUCCEEDED`, `FAILED`, `CANCELLED` | <!-- ID: DOMAIN-2.1.1[operation_status]; SOURCE: 没找到; KIND: AUTHOR_DERIVED (待审查) -->
 | `export_entity` | `constituents`, `service-requests`, `audit-events`, `follow-up-actions` | <!-- ID: DOMAIN-2.1.1[export_entity]; SOURCE: 没找到; KIND: AUTHOR_DERIVED (待审查) -->
 
+**2.1.2** English service-request status display labels MUST follow this table. Each row is independently addressable by status value. <!-- ID: DOMAIN-2.1.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:871 §12.3.3; KIND: REFINEMENT -->
+
+| Status value | English display label |
+| --- | --- |
+| `DRAFT` | Draft |
+| `SUBMITTED` | Submitted |
+| `TRIAGED` | Triaged |
+| `ASSIGNED` | Assigned |
+| `IN_PROGRESS` | In progress |
+| `RESOLVED` | Resolved |
+| `CLOSED` | Closed |
+| `REOPENED` | Reopened |
+
+**2.1.3** An API representation MUST use the uppercase vocabulary value rather than its display label. <!-- ID: DOMAIN-2.1.3; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:871 §12.3.3; KIND: REFINEMENT -->
+
+**2.1.4** Service-request states MUST carry the meanings in this table. Each row is independently addressable by status value. <!-- ID: DOMAIN-2.1.4; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:630 §10.1.1; KIND: REFINEMENT -->
+
+| Status value | Meaning |
+| --- | --- |
+| `DRAFT` | Server-saved pre-submission record; a public request number is assigned on submission. |
+| `SUBMITTED` | Accepted from a portal, staff, or API channel. |
+| `TRIAGED` | Service type, ownership, priority, and location reviewed. |
+| `ASSIGNED` | A primary staff assignee or external fulfilment owner exists. |
+| `IN_PROGRESS` | Fulfilment work is active. |
+| `RESOLVED` | Work is reported complete but may still be reviewed or reopened. |
+| `CLOSED` | The request is administratively complete. |
+| `REOPENED` | A resolved or closed request has been returned to active handling. |
+
+**2.1.5** The public vocabulary summary MUST comprise `service_request_status`, `source_channel`, `origin_class`, `relationship_type`, `reminder_status`, `reminder_channel`, `language`, and `custom_field_type`, in that order. <!-- ID: DOMAIN-2.1.5; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:1020 §15.1.1; KIND: REFINEMENT -->
+
 **2.2.1** Initial service-type routing and location rules MUST follow this table. Each row is independently addressable by service-type key. <!-- ID: DOMAIN-2.2.1; SOURCE: 没找到; KIND: AUTHOR_DERIVED (待审查) -->
 
 | Service-type key | Owning department | Canonical address | Confirmed coordinates |
@@ -72,6 +101,14 @@ Numbered provisions are independently addressable. A keyed table row can be cite
 | `POTHOLE` | `STREETS` | Required | Required | <!-- ID: DOMAIN-2.2.1[POTHOLE]; SOURCE: 没找到; KIND: AUTHOR_DERIVED (待审查) -->
 | `MISSED_TRASH` | `SANITATION` | Required | Required | <!-- ID: DOMAIN-2.2.1[MISSED_TRASH]; SOURCE: 没找到; KIND: AUTHOR_DERIVED (待审查) -->
 | `GENERAL_INQUIRY` | `GENERAL_SERVICES` | Optional | Optional | <!-- ID: DOMAIN-2.2.1[GENERAL_INQUIRY]; SOURCE: 没找到; KIND: AUTHOR_DERIVED (待审查) -->
+
+**2.3.1** Council-district display names MUST follow this table. Each row is independently addressable by district code. <!-- ID: DOMAIN-2.3.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:1042 §15.2.1; KIND: REFINEMENT -->
+
+| District code | Display name |
+| --- | --- |
+| `NORTH` | North District |
+| `CENTRAL` | Central District |
+| `SOUTH` | South District |
 
 ## 3. Constituent
 
@@ -97,6 +134,12 @@ Numbered provisions are independently addressable. A keyed table row can be cite
 **3.2.3** A historical request snapshot MUST retain contact values recorded for that event. <!-- ID: DOMAIN-3.2.3; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:494 §9.1.3; KIND: REFINEMENT -->
 
 **3.2.4** An audit event MUST retain contact values required to explain its historical change. <!-- ID: DOMAIN-3.2.4; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:494 §9.1.3; KIND: REFINEMENT -->
+
+**3.3.1** An administrator MUST be able to add a contact category. <!-- ID: DOMAIN-3.3.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:394 §7.8.5; KIND: REFINEMENT -->
+
+**3.3.2** An administrator MUST be able to rename a contact category. <!-- ID: DOMAIN-3.3.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:394 §7.8.5; KIND: REFINEMENT -->
+
+**3.3.3** A contact category in use MUST remain active until its contacts are reassigned. <!-- ID: DOMAIN-3.3.3; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:394 §7.8.5; KIND: REFINEMENT -->
 
 ## 4. Service request and location
 
@@ -151,11 +194,13 @@ Numbered provisions are independently addressable. A keyed table row can be cite
 
 **5.1.2** A request, constituent, and relationship-type combination MUST be unique. <!-- ID: DOMAIN-5.1.2; SOURCE: 没找到; KIND: AUTHOR_DERIVED (待审查) -->
 
-**5.1.3** `PRIMARY_REQUESTER`, `AFFECTED_RESIDENT`, and `REPORTER` MAY grant portal viewing when `portal_visible` is true. <!-- ID: DOMAIN-5.1.3; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:543 §9.3.3; KIND: REFINEMENT -->
+**5.1.3** A `PRIMARY_REQUESTER`, `AFFECTED_RESIDENT`, or `REPORTER` relationship MUST grant portal viewing when `portal_visible` is true. <!-- ID: DOMAIN-5.1.3; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:543 §9.3.3; KIND: REFINEMENT -->
 
 **5.1.4** The primary requester MUST receive submission and lifecycle notifications. <!-- ID: DOMAIN-5.1.4; SOURCE: 没找到; KIND: AUTHOR_DERIVED (待审查) -->
 
 **5.1.5** A portal-visible affected resident or reporter MUST receive status notifications when `notify_status` is true. <!-- ID: DOMAIN-5.1.5; SOURCE: 没找到; KIND: AUTHOR_DERIVED (待审查) -->
+
+**5.1.6** `PROPERTY_OWNER` and `ORGANISATION_CONTACT` relationships MUST have notifications disabled by default. <!-- ID: DOMAIN-5.1.6; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:544 §9.3.4; KIND: REFINEMENT -->
 
 **5.2.1** A constituent note MUST be append-only. <!-- ID: DOMAIN-5.2.1; SOURCE: 没找到; KIND: AUTHOR_DERIVED (待审查) -->
 
@@ -188,6 +233,12 @@ Numbered provisions are independently addressable. A keyed table row can be cite
 **5.4.5** Attachment validation MUST complete before request creation. <!-- ID: DOMAIN-5.4.5; SOURCE: 没找到; KIND: AUTHOR_DERIVED (待审查) -->
 
 **5.4.6** Attachment download authority MUST follow current request-view authority. <!-- ID: DOMAIN-5.4.6; SOURCE: 没找到; KIND: AUTHOR_DERIVED (待审查) -->
+
+**5.4.7** A failed attachment validation MUST leave the request count unchanged. <!-- ID: DOMAIN-5.4.7; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:558 §9.4.3; KIND: REFINEMENT -->
+
+**5.5.1** Every follow-up action MUST produce an append-only follow-up record. <!-- ID: DOMAIN-5.5.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:550 §9.3.7; KIND: REFINEMENT -->
+
+**5.5.2** A follow-up record MUST contain action type, actor, UTC timestamp, local display time, request, visibility, and reportable payload. <!-- ID: DOMAIN-5.5.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:550 §9.3.7; KIND: REFINEMENT -->
 
 ## 6. Service-request lifecycle
 
@@ -276,6 +327,8 @@ Numbered provisions are independently addressable. A keyed table row can be cite
 
 **8.2.7** Successful password reset MUST send a security notification. <!-- ID: DOMAIN-8.2.7; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:715 §10.5.5; KIND: REFINEMENT -->
 
+**8.2.8** A password-reset confirmation MUST distinguish `INVALID_RESET_TOKEN` from `EXPIRED_RESET_TOKEN`. <!-- ID: DOMAIN-8.2.8; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:711 §10.5.4; KIND: REFINEMENT -->
+
 **8.3.1** Login-identifier change MUST require re-authentication. <!-- ID: DOMAIN-8.3.1; SOURCE: 没找到; KIND: AUTHOR_DERIVED (待审查) -->
 
 **8.3.2** Successful login-identifier change MUST preserve the current session and revoke all other sessions. <!-- ID: DOMAIN-8.3.2; SOURCE: 没找到; KIND: AUTHOR_DERIVED (待审查) -->
@@ -344,3 +397,42 @@ Numbered provisions are independently addressable. A keyed table row can be cite
 | `admin.workflow.author` | `workflow_authoring` | <!-- ID: DOMAIN-11.2.1[admin.workflow.author]; SOURCE: 没找到; KIND: AUTHOR_DERIVED (待审查) -->
 | `staff.report.create` | `report_creation` | <!-- ID: DOMAIN-11.2.1[staff.report.create]; SOURCE: 没找到; KIND: AUTHOR_DERIVED (待审查) -->
 | `admin.branding.publish` | `branding_publication` | <!-- ID: DOMAIN-11.2.1[admin.branding.publish]; SOURCE: 没找到; KIND: AUTHOR_DERIVED (待审查) -->
+
+**11.2.2** Initial English help content MUST follow this table. Each row is independently addressable by context key. <!-- ID: DOMAIN-11.2.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:429 §7.13.2; KIND: REFINEMENT -->
+
+| Context key | Surface | Initial English content |
+| --- | --- | --- |
+| `public.request.submit` | Public request submission | Describe the issue, choose its type, and provide the location where City service is needed. |
+| `public.request.lookup` | Anonymous status lookup | Enter the request number and the email used when the request was submitted. |
+| `staff.request.triage` | Staff triage | Confirm the service type, owning department, location, priority, and possible duplicate group. |
+| `staff.request.reassign` | Reassignment | Choose an authorised primary assignee and explain why responsibility is changing. |
+| `staff.request.bulk-update` | Bulk update | Review the selected requests and confirm that the same change should apply to every eligible record. |
+| `admin.workflow.author` | Workflow authoring | Choose a trigger, add conditions and actions, test the workflow, then activate it. |
+| `staff.report.create` | Report creation | Choose a report, apply filters, grouping, and sorting, then save or export the result. |
+| `admin.branding.publish` | Branding publication | Preview mobile, tablet, and desktop views before publishing the new brand version. |
+
+## 12. Custom-field definitions
+
+**12.1.1** A custom-field definition MUST contain a stable key, localised label, entity, type, required flag, optional default, active flag, and type-appropriate validation. <!-- ID: DOMAIN-12.1.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:580 §9.6.3; KIND: REFINEMENT -->
+
+**12.1.2** A choice custom field MUST define an ordered value vocabulary. <!-- ID: DOMAIN-12.1.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:580 §9.6.3; KIND: REFINEMENT -->
+
+## 13. Public seed dataset
+
+**13.1.1** A clean seed MUST contain the departments, service types, and council districts in section 2. <!-- ID: DOMAIN-13.1.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:1042 §15.2.1; KIND: REFINEMENT -->
+
+**13.1.2** A clean seed MUST contain at least one active account for each `actor_role` value. <!-- ID: DOMAIN-13.1.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:1070 §15.2.2; KIND: REFINEMENT -->
+
+**13.1.3** A clean seed MUST contain two constituents. <!-- ID: DOMAIN-13.1.3; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:1070 §15.2.2; KIND: REFINEMENT -->
+
+**13.1.4** A clean seed MUST contain one request in each non-draft status required for regression observation. <!-- ID: DOMAIN-13.1.4; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:1070 §15.2.2; KIND: REFINEMENT -->
+
+**13.1.5** A clean seed MUST contain one server-saved draft. <!-- ID: DOMAIN-13.1.5; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:1070 §15.2.2; KIND: REFINEMENT -->
+
+**13.1.6** A clean seed MUST contain one historical audit trail. <!-- ID: DOMAIN-13.1.6; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:1070 §15.2.2; KIND: REFINEMENT -->
+
+**13.1.7** A clean seed MUST contain the initial published help content in 11.2.2. <!-- ID: DOMAIN-13.1.7; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:1094 §15.4.1; KIND: REFINEMENT -->
+
+**13.1.8** Seed-account credentials MUST be supplied by the runtime. <!-- ID: DOMAIN-13.1.8; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:1070 §15.2.2; KIND: REFINEMENT -->
+
+**13.1.9** Under a 2026 `BENCHMARK_NOW` value, the first newly allocated request number MUST be `SR-2026-00041`. <!-- ID: DOMAIN-13.1.9; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:1071 §15.2.3; KIND: REFINEMENT -->

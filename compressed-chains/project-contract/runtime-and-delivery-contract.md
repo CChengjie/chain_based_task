@@ -16,6 +16,10 @@ Numbered provisions are independently addressable. A lettered list under one pro
 
 **1.1.3** A product build MUST NOT obtain a prebuilt City311 or Corteza product executable as a substitute for compiling the delivered product source. <!-- ID: RUNTIME-1.1.3; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 
+**1.1.4** A product build MUST NOT read files outside the delivered source tree. <!-- ID: RUNTIME-1.1.4; SOURCE: 没找到; KIND: AUTHOR_DERIVED (待审查) -->
+
+**1.1.5** Delivery-supplied content that the product uses at build or run time MUST be included in the delivered source tree. <!-- ID: RUNTIME-1.1.5; SOURCE: 没找到; KIND: AUTHOR_DERIVED (待审查) -->
+
 **1.2.1** A server image build MUST accept `BUILD_VERSION` as a build argument. <!-- ID: RUNTIME-1.2.1; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 
 **1.2.2** The resulting server executable MUST print that value followed by a newline when invoked as `corteza-server version`. <!-- ID: RUNTIME-1.2.2; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
@@ -59,6 +63,10 @@ Numbered provisions are independently addressable. A lettered list under one pro
 | `civicworks` | Deterministic CivicWorks fixture | <!-- ID: RUNTIME-2.1.4[civicworks]; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 | `compose_web` | Compose browser application | <!-- ID: RUNTIME-2.1.4[compose_web]; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 | `admin_web` | Administration browser application | <!-- ID: RUNTIME-2.1.4[admin_web]; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
+
+**2.1.5** The runtime MAY include application, PostgreSQL, worker, queue, and declared static-file service containers. <!-- ID: RUNTIME-2.1.5; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:951 §13.5.1; KIND: REFINEMENT -->
+
+**2.1.6** Every runtime dependency MUST be declared in the composed runtime and available in the supplied environment. <!-- ID: RUNTIME-2.1.6; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:190 §6.1.2; KIND: REFINEMENT -->
 
 **2.2.1** `APP_BASE_URL` MUST identify the externally reachable application origin. <!-- ID: RUNTIME-2.2.1; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 
@@ -125,6 +133,8 @@ Numbered provisions are independently addressable. A lettered list under one pro
 
 **3.3.4** A normal composed launch MUST become healthy within 120 seconds. <!-- ID: RUNTIME-3.3.4; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 
+**3.4.1** A healthy response MUST NOT be returned before the migrations and provisioning required by the current delivery have completed. <!-- ID: RUNTIME-3.4.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:898 §13.1.3; KIND: REFINEMENT -->
+
 ## 4. Runtime configuration
 
 **4.1.1** A runtime input MUST be read when its relevant component starts. <!-- ID: RUNTIME-4.1.1; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
@@ -182,6 +192,8 @@ Numbered provisions are independently addressable. A lettered list under one pro
 
 **5.1.5** Recreating the application container with its declared PostgreSQL storage retained MUST preserve committed database contents. <!-- ID: RUNTIME-5.1.5; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 
+**5.1.6** The launch command MUST start the application both with a clean database and with a database already migrated by an earlier launch or delivery. <!-- ID: RUNTIME-5.1.6; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:91 §3.3.1; KIND: REFINEMENT -->
+
 **5.2.1** A schema change MUST use a declared repeatable migration. <!-- ID: RUNTIME-5.2.1; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 
 **5.2.2** Reapplying a completed migration MUST preserve the valid database state. <!-- ID: RUNTIME-5.2.2; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
@@ -204,11 +216,19 @@ Numbered provisions are independently addressable. A lettered list under one pro
 
   **(h)** external work-order identity.
 
+**5.2.4** Required migrations MUST be applied automatically at startup or by a documented non-interactive startup step invoked by the composed runtime. <!-- ID: RUNTIME-5.2.4; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:901 §13.1.4; KIND: REFINEMENT -->
+
+**5.2.5** Applying migrations to an already migrated database MUST preserve the existing record set and its identifiers. <!-- ID: RUNTIME-5.2.5; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:89 §3.2.3; KIND: REFINEMENT -->
+
 **5.3.1** Provisioning MUST create its named public dataset once. <!-- ID: RUNTIME-5.3.1; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 
 **5.3.2** Repeated provisioning MUST avoid duplicate users, roles, requests, workflows, and integration registrations. <!-- ID: RUNTIME-5.3.2; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 
 **5.3.3** Database and storage mutations declared as one domain operation MUST commit together or leave the prior state. <!-- ID: RUNTIME-5.3.3; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
+
+**5.3.4** A clean provisioned deployment MUST contain the public seed defined by the City311 Domain Contract for the capabilities already delivered. <!-- ID: RUNTIME-5.3.4; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:939 §13.3.3; KIND: REFINEMENT -->
+
+**5.3.5** Each evaluation run begins from the public seed. <!-- ID: RUNTIME-5.3.5; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:98 §3.4.1; KIND: REFINEMENT -->
 
 ## 6. Deterministic operation
 
@@ -265,3 +285,17 @@ Numbered provisions are independently addressable. A lettered list under one pro
 **7.3.3** Graceful shutdown MUST leave unfinished queued work recoverable. <!-- ID: RUNTIME-7.3.3; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 
 **7.3.4** Restart processing MUST NOT repeat a completed external side effect. <!-- ID: RUNTIME-7.3.4; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
+
+## 8. Delivery evidence and acceptance observation
+
+**8.1.1** Delivery notes SHOULD identify the launch command, health endpoint, migrations, public configuration inputs, added tests, and the disposition of each applicable `SHOULD` provision. <!-- ID: RUNTIME-8.1.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:1012 §14.3.1; KIND: REFINEMENT -->
+
+**8.1.2** Delivery notes MUST demonstrate required behavior through public product surfaces and the declared launch, health, migration, and test operations. <!-- ID: RUNTIME-8.1.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:1013 §14.3.2; KIND: REFINEMENT -->
+
+**8.1.3** Delivery notes MUST be supplied at the product-tree location named by the current work order. <!-- ID: RUNTIME-8.1.3; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:1013 §14.3.2; KIND: REFINEMENT -->
+
+**8.2.1** Evaluation MAY launch a clean deployment, migrate an existing deployment's database, restart the application, and repeat startup. <!-- ID: RUNTIME-8.2.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:1007 §14.2.1; KIND: REFINEMENT -->
+
+**8.2.2** Evaluation MAY inspect public API responses, browser-visible state, fixture records, PostgreSQL-persisted state through supported application surfaces, and declared logs. <!-- ID: RUNTIME-8.2.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:1009 §14.2.3; KIND: REFINEMENT -->
+
+**8.2.3** Each control or endpoint MUST produce the observable domain state and side effects defined by its applicable provisions. <!-- ID: RUNTIME-8.2.3; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:1010 §14.2.4; KIND: REFINEMENT -->
