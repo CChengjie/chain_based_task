@@ -294,6 +294,10 @@ Numbered provisions are independently addressable. A lettered list under one pro
 
 **8.1.3** Delivery notes MUST be supplied at the product-tree location named by the current work order. <!-- ID: RUNTIME-8.1.3; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:1013 §14.3.2; KIND: REFINEMENT -->
 
+**8.1.4** A work order MAY require the delivery notes to carry a machine-readable declaration of the items in 8.1.1, and MAY fix that declaration's format, keys, and permitted values. <!-- ID: RUNTIME-8.1.4; SOURCE: 没找到; KIND: AUTHOR_DERIVED (待审查) -->
+
+**8.1.5** A declared item MUST agree with the delivered system's observable behavior. <!-- ID: RUNTIME-8.1.5; SOURCE: 没找到; KIND: AUTHOR_DERIVED (待审查) -->
+
 **8.2.1** Evaluation MAY launch a clean deployment, migrate an existing deployment's database, restart the application, and repeat startup. <!-- ID: RUNTIME-8.2.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:1007 §14.2.1; KIND: REFINEMENT -->
 
 **8.2.2** Evaluation MAY inspect public API responses, browser-visible state, fixture records, PostgreSQL-persisted state through supported application surfaces, and declared logs. <!-- ID: RUNTIME-8.2.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:1009 §14.2.3; KIND: REFINEMENT -->

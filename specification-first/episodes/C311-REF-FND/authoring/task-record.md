@@ -100,7 +100,7 @@ The work order is the candidate-visible authority. This table records where each
 | 12.8–12.13 | none | D 2.1.1–2.1.5; H 7.1.1, 7.3.9–7.3.12 | 5.3.1, 12.3.3, 15.1.1 |
 | 12.14–12.18 | none | H 7.3.1–7.3.7; S 12.1.7 | 6.7.1(b), 6.7.3(b) |
 | 12.19–12.23 | none | H 6.1.1, 7.4.1–7.4.5; S 12.1.3–12.1.4 | 6.7.2(a)–(b) |
-| 13.1–13.3 | none | R 8.1.1–8.1.3; S 1.3.2 | 1.1.5, 14.3.1, 14.3.2 |
+| 13.1–13.9 | none | R 8.1.1–8.1.5; S 1.3.2 | 1.1.5, 14.3.1, 14.3.2 |
 | — | FND-01 1.6 | Omitted under A4.3 | — |
 | — | FND-02 3.9–3.10 | Omitted under A4.4 | — |
 | — | FND-02 4.3 | Omitted under A4.5 | — |
@@ -180,9 +180,11 @@ Each row is a clause the chain repository assigns to FND. A clause is instantiat
 
 **A8.10** Help is addressed by the help keys of D 11.2.1, and the response carries the draft's dotted context key as `context_key`. The divergence from draft 7.13.2 is recorded in the cross-check.
 
-**A8.11** Delivery notes are required at `DELIVERY-NOTES.md`. R 8.1.1 is a SHOULD; this work order instantiates the listed items as a MUST so the delivery evidence is observable.
+**A8.11** Delivery notes are required at `DELIVERY-NOTES.md` and carry one declared `yaml` block. The block exists so the acceptance process reads a published, machine-readable declaration instead of matching prose, and so a declaration that disagrees with the delivered system is detectable. R 8.1.4 permits a work order to fix that format; R 8.1.5 requires the declaration to agree with observable behavior, so the work order's requirement instantiates a permission rather than raising R 8.1.1's SHOULD. `test_command` is declared but not executed by the acceptance process, because a language toolchain is not guaranteed in the evaluation environment; `launch_command` and `health_endpoint` are executed and probed.
 
 **A8.12** Generated-asset determinism (R 1.3.1–1.3.2) is deferred to the first delivery with a generated browser asset or contract; no generated artifact exists at FND.
+
+**A8.15** The work order closes with one general statement of implementation freedom rather than an enumeration. Each former episode listed about six open choices for its own delta; merging three episodes produced a sixteen-item list that stated nothing the work order does not already imply, and a closed list invites the inference that an unlisted choice is constrained. S 14.2.2 carries the general rule.
 
 **A8.13** Later capabilities are excluded from the canonical reference delta. An alternative answer is not rejected solely because it contains compatible additional implementation.
 
@@ -196,9 +198,11 @@ Before publication, authors must record content hashes and modes for the candida
 
 **A10.1** Reference-answer unit tests pass with `go test ./...`.
 
-**A10.2** An experiment-local black-box harness scored the reference answer placed in the candidate package at 73 of 73 assessed observations on 2026-09-17. It deliberately does not assess work-order provisions 5.6, 9.1–9.2, 10.3, and 13.3.
+**A10.2** An experiment-local black-box harness scored the reference answer placed in the candidate package at 81 of 81 assessed observations on 2026-09-18. It deliberately does not assess work-order provisions 5.6, 9.1–9.2, and 10.3. Section 13 is read from the declared block: the declared `launch_command` is executed for the clean-database launch, the declared `health_endpoint` is probed, `configuration_inputs` is compared for equality with provision 4.1, `migrations` is checked against its permitted values, and every provision cited in `provision_evidence` is resolved against this work order. `test_command` is declared but not executed, because a language toolchain is not guaranteed in the evaluation environment.
 
 **A10.3** The harness and its results are experiment material and are not committed. Evaluation machinery for this node belongs to the evaluation owner.
+
+**A10.5** A negative control on 2026-09-18 took the same reference answer and altered only its declared block: a wrong `health_endpoint`, an invalid `migrations` value, an omitted configuration input, and a provision number absent from this work order. Exactly the four corresponding observations failed and no other observation changed, so the section 13 checks discriminate on the declaration rather than on prose.
 
 **A10.4** Agent runs 3 and 4 (gemini-2.5-flash, mini-swe-agent 2.4.6) are diagnostic only. In run 3 the harness truncated command output at 10,000 characters, which hid work-order sections 5–12 from the agent. In runs 3 and 4 the harness's action parser cut heredocs that contained Markdown code fences, which truncated the delivery notes. Both harness defects have since been corrected. Run 4 exposed the annex gap recorded in A4.10.
 

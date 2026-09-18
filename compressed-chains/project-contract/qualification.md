@@ -25,11 +25,11 @@
 
 本次合并把 `CChengjie/C311-10task-projects` 提交 `ce44a56` 的合同增量并入六份正文。增量来自对实施规格草案 300 条编号条款的逐条核对，核对结果见同目录的 `implementer-specification-crosscheck.md`。
 
-1. 新增 159 条编号条款：`SYS` 91、`RUNTIME` 16、`DOMAIN` 25、`HTTP` 25、`EXTERNAL` 2、`PLATFORM` 0。每条都带 `ID`、`SOURCE` 和 `KIND` 标注，格式与既有条款一致。
-2. 其中 148 条能定位到原始需求条款，标为 `REFINEMENT`；11 条本地化读取接口标为 `INTERFACE_BOUNDARY (待审查)`；2 条构建边界条款标为 `AUTHOR_DERIVED (待审查)`。
+1. 新增 161 条编号条款：`SYS` 91、`RUNTIME` 18、`DOMAIN` 25、`HTTP` 25、`EXTERNAL` 2、`PLATFORM` 0。每条都带 `ID`、`SOURCE` 和 `KIND` 标注，格式与既有条款一致。
+2. 其中 148 条能定位到原始需求条款，标为 `REFINEMENT`；11 条本地化读取接口标为 `INTERFACE_BOUNDARY (待审查)`；2 条构建边界条款与 2 条交付声明条款标为 `AUTHOR_DERIVED (待审查)`。
 3. 两条既有条款按其来源条款收紧模态：`DOMAIN-5.1.3`（原始需求 9.3.3）与 `EXTERNAL-7.1.3`（原始需求 7.4.2）由 `MAY` 改为 `MUST`。这两处是向来源对齐，不是把 `SHOULD` 升为 `MUST`。
 4. `DOMAIN-2.1.1` 增加 `language` 词汇行（原始需求 15.1.1）。
-5. 既有 822 条标注全部保留，未改写任何既有条款正文、模态、枚举或外部协议。标注总数由 822 增至 981。
+5. 既有 822 条标注全部保留，未改写任何既有条款正文、模态、枚举或外部协议。标注总数由 822 增至 983。
 
 `DIRECT` 计数不变：本次新增条款同样是对原始需求的重新组织或具体化，因此最高只标 `REFINEMENT`。
 

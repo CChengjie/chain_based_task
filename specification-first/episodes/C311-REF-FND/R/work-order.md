@@ -329,10 +329,24 @@ The supplied runtime selects the application origin, the listen address, the dat
 
 ## 13. Delivery notes
 
+The delivery notes are read by City staff and by the acceptance process. Explanatory prose is welcome around the declared block; the block itself is what the acceptance process reads.
+
 **13.1** The delivered tree MUST contain `DELIVERY-NOTES.md` at its root.
 
-**13.2** The delivery notes MUST identify the launch command, the health endpoint, how migrations are applied, each runtime configuration input the application reads, and the command that runs the product tests.
+**13.2** The delivery notes MUST contain exactly one fenced `yaml` block whose top-level keys are `launch_command`, `health_endpoint`, `migrations`, `configuration_inputs`, `test_command`, and `provision_evidence`.
 
-**13.3** A delivery note or product test that identifies the requirement it addresses MUST cite the provision number from this work order.
+**13.3** `launch_command` MUST be the command that starts the deployment from the delivered tree.
 
-Programming language, source layout, package boundaries, HTTP library, supporting build commands, container base images, database library, connection-pool design, schema layout, migration tooling, catalogue-loading technique, volume name, PostgreSQL version, logging and metrics libraries, correlation-identifier generation, and internal error types remain implementation choices.
+**13.4** `health_endpoint` MUST be the path of the public health endpoint.
+
+**13.5** `migrations` MUST be `automatic_at_startup` or `documented_startup_step`.
+
+**13.6** `configuration_inputs` MUST list exactly the active inputs named in provision 4.1.
+
+**13.7** `test_command` MUST be the command that runs the delivered product tests.
+
+**13.8** `provision_evidence` MUST contain entries that each carry `provisions` and `evidence`, relating provisions of this work order to the delivered material that satisfies them.
+
+**13.9** Every provision number in `provision_evidence` MUST exist in this work order.
+
+Except where this work order fixes an interface, a value, or an observable outcome, implementation choices are open.
