@@ -47,7 +47,7 @@ This record defines the construction and evaluation boundary for the adjacent se
 
 **A3.3** S1 contains no user, role, session, constituent, service request, audit event, workflow, branding, content object, custom field, external integration, or browser implementation.
 
-**A3.4** The canonical reference answer is maintained in `CChengjie/C311-10task-projects` under `foundation-implementation-stage/reference-answer/customer-system/`. It is not part of this pull request.
+**A3.4** The canonical reference answer is `CChengjie/C311-10task-projects`, branch `chore/specification-first-staged-artifacts`, commit `cb3a62b`, path `foundation-implementation-stage/reference-answer/customer-system/`. That commit is the first whose delivery notes carry the declared block required by work-order provision 13.2. The path does not exist on that repository's default branch, and the reference answer is not part of this pull request.
 
 **A3.5** `S1-manifest.tsv` and `S0-to-S1-delta.tsv` record the canonical answer and the product delta.
 
@@ -113,7 +113,7 @@ Each row is a clause the chain repository assigns to FND. A clause is instantiat
 | --- | --- | --- | --- |
 | FND-01 | 13.1.1 | Instantiated | 3.1–3.4 |
 | FND-01 | 13.5.2 | Instantiated | 1.3, 3.1–3.4, 10.3 |
-| FND-01 | 14.3.2 | Instantiated | 13.1–13.2 |
+| FND-01 | 14.3.2 | Instantiated | 13.1–13.9 |
 | FND-01 | 1.1–1.2, 3.1–3.4 (range) | Instantiated where applicable | 1.1–1.5 and 13.3; 3.x regression clauses as rows below |
 | FND-02 | 6.1.1 | Instantiated | 3.1–3.9 |
 | FND-02 | 6.1.2(a)–(b) | Instantiated | 11.1; 3.4, 10.3 |
@@ -184,11 +184,11 @@ Each row is a clause the chain repository assigns to FND. A clause is instantiat
 
 **A8.12** Generated-asset determinism (R 1.3.1–1.3.2) is deferred to the first delivery with a generated browser asset or contract; no generated artifact exists at FND.
 
-**A8.15** The work order closes with one general statement of implementation freedom rather than an enumeration. Each former episode listed about six open choices for its own delta; merging three episodes produced a sixteen-item list that stated nothing the work order does not already imply, and a closed list invites the inference that an unlisted choice is constrained. S 14.2.2 carries the general rule.
-
 **A8.13** Later capabilities are excluded from the canonical reference delta. An alternative answer is not rejected solely because it contains compatible additional implementation.
 
 **A8.14** The candidate receives no contract-rationale table, evaluator identifier, reference-source map, or hidden-test description.
+
+**A8.15** The work order closes with one general statement of implementation freedom rather than an enumeration. Each former episode listed about six open choices for its own delta; merging three episodes produced a sixteen-item list that stated nothing the work order does not already imply, and a closed list invites the inference that an unlisted choice is constrained. S 14.2.2 carries the general rule.
 
 ## A9. Freeze checks
 
@@ -202,9 +202,9 @@ Before publication, authors must record content hashes and modes for the candida
 
 **A10.3** The harness and its results are experiment material and are not committed. Evaluation machinery for this node belongs to the evaluation owner.
 
-**A10.5** A negative control on 2026-09-18 took the same reference answer and altered only its declared block: a wrong `health_endpoint`, an invalid `migrations` value, an omitted configuration input, and a provision number absent from this work order. Exactly the four corresponding observations failed and no other observation changed, so the section 13 checks discriminate on the declaration rather than on prose.
-
 **A10.4** Agent runs 3 and 4 (gemini-2.5-flash, mini-swe-agent 2.4.6) are diagnostic only. In run 3 the harness truncated command output at 10,000 characters, which hid work-order sections 5–12 from the agent. In runs 3 and 4 the harness's action parser cut heredocs that contained Markdown code fences, which truncated the delivery notes. Both harness defects have since been corrected. Run 4 exposed the annex gap recorded in A4.10.
+
+**A10.5** A negative control on 2026-09-18 took the same reference answer and altered only its declared block: a wrong `health_endpoint`, an invalid `migrations` value, an omitted configuration input, and a provision number absent from this work order. Exactly the four corresponding observations failed and no other observation changed, so the section 13 checks discriminate on the declaration rather than on prose.
 
 ## A11. Open items
 

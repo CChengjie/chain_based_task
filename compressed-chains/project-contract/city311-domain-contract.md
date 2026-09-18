@@ -42,7 +42,7 @@ Numbered provisions are independently addressable. A keyed table row can be cite
 | `relationship_type` | `PRIMARY_REQUESTER`, `AFFECTED_RESIDENT`, `PROPERTY_OWNER`, `REPORTER`, `ORGANISATION_CONTACT` | <!-- ID: DOMAIN-2.1.1[relationship_type]; SOURCE: 没找到; KIND: AUTHOR_DERIVED (待审查) -->
 | `reminder_status` | `SCHEDULED`, `SNOOZED`, `COMPLETED`, `CANCELLED` | <!-- ID: DOMAIN-2.1.1[reminder_status]; SOURCE: 没找到; KIND: AUTHOR_DERIVED (待审查) -->
 | `reminder_channel` | `EMAIL`, `IN_APP` | <!-- ID: DOMAIN-2.1.1[reminder_channel]; SOURCE: 没找到; KIND: AUTHOR_DERIVED (待审查) -->
-| `language` | `EN`, `ES`, `VI` |
+| `language` | `EN`, `ES`, `VI` | <!-- ID: DOMAIN-2.1.1[language]; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:1011 §15.1.1; KIND: REFINEMENT -->
 | `phone_label` | `MOBILE`, `HOME`, `WORK` | <!-- ID: DOMAIN-2.1.1[phone_label]; SOURCE: 没找到; KIND: AUTHOR_DERIVED (待审查) -->
 | `custom_field_type` | `TEXT`, `INTEGER`, `DECIMAL`, `DATE`, `DATETIME`, `BOOLEAN`, `SINGLE_CHOICE`, `MULTI_CHOICE` | <!-- ID: DOMAIN-2.1.1[custom_field_type]; SOURCE: 没找到; KIND: AUTHOR_DERIVED (待审查) -->
 | `contact_category` | `RESIDENT`, `BUSINESS`, `BUSINESS_OWNER`, `VETERAN`, `NEIGHBORHOOD_ASSOCIATION`, `GOVERNMENT`, `OTHER` | <!-- ID: DOMAIN-2.1.1[contact_category]; SOURCE: 没找到; KIND: AUTHOR_DERIVED (待审查) -->

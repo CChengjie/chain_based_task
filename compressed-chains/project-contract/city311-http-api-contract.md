@@ -205,7 +205,7 @@ Example:
 | `GET /api/v1/public/branding` | Public | Return current published branding. | <!-- ID: HTTP-7.1.1[GET /api/v1/public/branding]; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 | `GET /api/v1/public/content/{content_key}` | Public | Return current published localised content. | <!-- ID: HTTP-7.1.1[GET /api/v1/public/content/{content_key}]; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 | `GET /api/v1/public/help/{help_key}` | Public | Return current published localised help. | <!-- ID: HTTP-7.1.1[GET /api/v1/public/help/{help_key}]; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
-| `GET /api/v1/public/vocabularies` | Public | Return the public vocabulary summary with localised status labels. |
+| `GET /api/v1/public/vocabularies` | Public | Return the public vocabulary summary with localised status labels. | <!-- ID: HTTP-7.1.1[GET /api/v1/public/vocabularies]; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 | `POST /api/v1/geocode` | Optional session | Proxy the mapping contract while retaining its token on the server. | <!-- ID: HTTP-7.1.1[POST /api/v1/geocode]; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 
 **7.2.1** A public-submit body MUST contain `summary`, `description`, `service_type`, and `requester`. <!-- ID: HTTP-7.2.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:817 §11.6.2; KIND: REFINEMENT -->
