@@ -4,9 +4,7 @@ Status: proposed authoring companion contract
 
 Distribution: excluded from implementation-agent input
 
-Contract version: 3.0.0
-
-Global provision prefix: `HTTP` (for example, `HTTP-4.1.1`).
+Contract version: 3.1.0
 
 Base path: `/api/v1`, except `/healthz` and `/integrations/civicworks/events`
 
@@ -14,11 +12,11 @@ Numbered provisions are independently addressable. Every endpoint-table row is o
 
 ## 1. Representation and authentication
 
-**1.1.1** A request or response MUST use UTF-8 JSON unless its operation identifies another media type. <!-- ID: HTTP-1.1.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:816 §11.6.1; KIND: INTERFACE_BOUNDARY -->
+**1.1.1** A request or response MUST use UTF-8 JSON unless its operation identifies another media type. <!-- ID: HTTP-1.1.1; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 
-**1.1.2** A JSON field name MUST use `snake_case`. <!-- ID: HTTP-1.1.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:816 §11.6.1; KIND: INTERFACE_BOUNDARY -->
+**1.1.2** A JSON field name MUST use `snake_case`. <!-- ID: HTTP-1.1.2; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 
-**1.1.3** A timestamp MUST follow the City311 Domain Contract. <!-- ID: HTTP-1.1.3; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:275 §6.6.3; KIND: REFINEMENT -->
+**1.1.3** A timestamp MUST follow the City311 Domain Contract. <!-- ID: HTTP-1.1.3; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 
 **1.1.4** A client MUST ignore an unknown response field. <!-- ID: HTTP-1.1.4; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 
@@ -28,11 +26,11 @@ Numbered provisions are independently addressable. Every endpoint-table row is o
 
 **1.2.3** A protected browser operation MUST require a valid `city311_session` cookie. <!-- ID: HTTP-1.2.3; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 
-**1.2.4** An integration bearer operation MUST require its published OAuth scope. <!-- ID: HTTP-1.2.4; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:816 §11.6.1; KIND: INTERFACE_BOUNDARY -->
+**1.2.4** An integration bearer operation MUST require its published OAuth scope. <!-- ID: HTTP-1.2.4; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 
-**1.2.5** A server-token operation MUST obtain its token from runtime configuration. <!-- ID: HTTP-1.2.5; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:741 §11.1.2; KIND: INTERFACE_BOUNDARY -->
+**1.2.5** A server-token operation MUST obtain its token from runtime configuration. <!-- ID: HTTP-1.2.5; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 
-**1.2.6** A CivicWorks callback MUST authenticate its exact body under the External-Systems Contract. <!-- ID: HTTP-1.2.6; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:740 §11.1.1; KIND: INTERFACE_BOUNDARY -->
+**1.2.6** A CivicWorks callback MUST authenticate its exact body under the External-Systems Contract. <!-- ID: HTTP-1.2.6; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 
 **1.3.1** An authenticated current-actor projection MUST contain `actor_id`, `display_name`, `application_roles`, `department_codes`, `district_codes`, `capabilities`, `scopes`, and `available_routes`. <!-- ID: HTTP-1.3.1; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 
@@ -40,13 +38,13 @@ Numbered provisions are independently addressable. Every endpoint-table row is o
 
 **1.3.3** A capability projection MAY determine client presentation. <!-- ID: HTTP-1.3.3; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 
-**1.3.4** The server MUST perform the authorisation decision when the corresponding operation is attempted. <!-- ID: HTTP-1.3.4; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:263 §6.5.1; KIND: REFINEMENT -->
+**1.3.4** The server MUST perform the authorisation decision when the corresponding operation is attempted. <!-- ID: HTTP-1.3.4; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 
 ## 2. Success, errors, and validation
 
-**2.1.1** An ordinary API error MUST contain `error`, `message`, and `retryable`. <!-- ID: HTTP-2.1.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:832 §11.6.6; KIND: INTERFACE_BOUNDARY -->
+**2.1.1** An ordinary API error MUST contain `error`, `message`, and `retryable`. <!-- ID: HTTP-2.1.1; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 
-**2.1.2** A field-validation error MUST also contain `errors` entries with `field` and `code`. <!-- ID: HTTP-2.1.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:832 §11.6.6; KIND: INTERFACE_BOUNDARY -->
+**2.1.2** A field-validation error MUST also contain `errors` entries with `field` and `code`. <!-- ID: HTTP-2.1.2; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 
 **2.1.3** `current_version`, `failing_request_id`, or `operation_id` MUST be included when required by the applicable operation contract. <!-- ID: HTTP-2.1.3; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 
@@ -67,19 +65,19 @@ Example:
 
 **2.2.3** Field-validation entries MUST follow form order. <!-- ID: HTTP-2.2.3; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 
-**2.3.1** Stable API error codes MUST be `UNAUTHENTICATED`, `FORBIDDEN`, `NOT_FOUND`, `VALIDATION_ERROR`, `INVALID_STATUS_TRANSITION`, `IDEMPOTENCY_CONFLICT`, `VERSION_CONFLICT`, `EXPECTED_VERSION_REQUIRED`, `INVALID_FILTER`, `INVALID_PAGE_TOKEN`, `RATE_LIMITED`, `ADDRESS_NOT_FOUND`, `MAP_UNAUTHENTICATED`, `MAP_TEMPORARILY_UNAVAILABLE`, `INVALID_RESET_TOKEN`, `EXPIRED_RESET_TOKEN`, `INVALID_EMAIL_VERIFICATION_TOKEN`, `EXPIRED_EMAIL_VERIFICATION_TOKEN`, `INSUFFICIENT_SCOPE`, `INVALID_CLIENT`, `INVALID_TOKEN`, `INVALID_SIGNATURE`, `TEMPORARILY_UNAVAILABLE`, and `OPERATION_FAILED`. <!-- ID: HTTP-2.3.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:832 §11.6.6; KIND: INTERFACE_BOUNDARY -->
+**2.3.1** Stable API error codes MUST be `UNAUTHENTICATED`, `FORBIDDEN`, `NOT_FOUND`, `VALIDATION_ERROR`, `INVALID_STATUS_TRANSITION`, `IDEMPOTENCY_CONFLICT`, `VERSION_CONFLICT`, `EXPECTED_VERSION_REQUIRED`, `INVALID_FILTER`, `INVALID_PAGE_TOKEN`, `RATE_LIMITED`, `ADDRESS_NOT_FOUND`, `MAP_UNAUTHENTICATED`, `MAP_TEMPORARILY_UNAVAILABLE`, `INVALID_RESET_TOKEN`, `EXPIRED_RESET_TOKEN`, `INVALID_EMAIL_VERIFICATION_TOKEN`, `EXPIRED_EMAIL_VERIFICATION_TOKEN`, `INSUFFICIENT_SCOPE`, `INVALID_CLIENT`, `INVALID_TOKEN`, `INVALID_SIGNATURE`, `TEMPORARILY_UNAVAILABLE`, and `OPERATION_FAILED`. <!-- ID: HTTP-2.3.1; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 
-**2.3.2** Stable validation codes MUST be `REQUIRED`, `INVALID_FORMAT`, `TOO_SHORT`, `TOO_LONG`, `OUT_OF_RANGE`, `INVALID_VALUE`, `INACTIVE_VALUE`, `TOO_MANY_ITEMS`, `DUPLICATE`, `CONFLICT`, `LOCATION_REQUIRED`, and `COORDINATES_REQUIRED`. <!-- ID: HTTP-2.3.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:832 §11.6.6; KIND: INTERFACE_BOUNDARY -->
+**2.3.2** Stable validation codes MUST be `REQUIRED`, `INVALID_FORMAT`, `TOO_SHORT`, `TOO_LONG`, `OUT_OF_RANGE`, `INVALID_VALUE`, `INACTIVE_VALUE`, `TOO_MANY_ITEMS`, `DUPLICATE`, `CONFLICT`, `LOCATION_REQUIRED`, and `COORDINATES_REQUIRED`. <!-- ID: HTTP-2.3.2; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 
-**2.4.1** An absent credential for a protected operation MUST return HTTP 401 `UNAUTHENTICATED`. <!-- ID: HTTP-2.4.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:164 §4.3.2; KIND: INTERFACE_BOUNDARY -->
+**2.4.1** An absent credential for a protected operation MUST return HTTP 401 `UNAUTHENTICATED`. <!-- ID: HTTP-2.4.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:164 §4.3.2; KIND: REFINEMENT -->
 
-**2.4.2** An authenticated actor without authority MUST receive HTTP 403 `FORBIDDEN`. <!-- ID: HTTP-2.4.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:163 §4.3.1; KIND: INTERFACE_BOUNDARY -->
+**2.4.2** An authenticated actor without authority MUST receive HTTP 403 `FORBIDDEN`. <!-- ID: HTTP-2.4.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:163 §4.3.1; KIND: REFINEMENT -->
 
-**2.4.3** An authenticated lookup of an absent resource MUST receive HTTP 404 `NOT_FOUND`. <!-- ID: HTTP-2.4.3; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:832 §11.6.6; KIND: INTERFACE_BOUNDARY -->
+**2.4.3** An authenticated lookup of an absent resource MUST receive HTTP 404 `NOT_FOUND`. <!-- ID: HTTP-2.4.3; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 
-**2.4.4** Anonymous status and account-existence-sensitive operations MUST use their published privacy response. <!-- ID: HTTP-2.4.4; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:832 §11.6.6; KIND: INTERFACE_BOUNDARY -->
+**2.4.4** Anonymous status and account-existence-sensitive operations MUST use their published privacy response. <!-- ID: HTTP-2.4.4; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 
-**2.4.5** Declared retryable service unavailability MUST use HTTP 503. <!-- ID: HTTP-2.4.5; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:832 §11.6.6; KIND: INTERFACE_BOUNDARY -->
+**2.4.5** Declared retryable service unavailability MUST use HTTP 503. <!-- ID: HTTP-2.4.5; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 
 **2.4.6** Undeclared HTTP 500, 502, or 504 MUST be treated as a transport failure without a stable City311 domain meaning. <!-- ID: HTTP-2.4.6; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 
@@ -87,23 +85,23 @@ Example:
 
 **3.1.1** A list response MUST contain `items`, `next_page_token`, `total_count`, `applied_filters`, and `sort`. <!-- ID: HTTP-3.1.1; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 
-**3.1.2** An empty list MUST use `items:[]`, `next_page_token:null`, and `total_count:0`. <!-- ID: HTTP-3.1.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:448 §8.2.4; KIND: REFINEMENT -->
+**3.1.2** An empty list MUST use `items:[]`, `next_page_token:null`, and `total_count:0`. <!-- ID: HTTP-3.1.2; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 
-**3.1.3** `page_size` MUST accept 1–100 and default to 50. <!-- ID: HTTP-3.1.3; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:838 §11.7.2; KIND: INTERFACE_BOUNDARY -->
+**3.1.3** `page_size` MUST accept 1–100 and default to 50. <!-- ID: HTTP-3.1.3; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 
-**3.1.4** `page_token` MUST be opaque. <!-- ID: HTTP-3.1.4; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:838 §11.7.2; KIND: INTERFACE_BOUNDARY -->
+**3.1.4** `page_token` MUST be opaque. <!-- ID: HTTP-3.1.4; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 
-**3.1.5** Sort syntax MUST be a comma-separated list of at most three field names, with `-` prefixing a descending field. <!-- ID: HTTP-3.1.5; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:622 §9.8.6; KIND: INTERFACE_BOUNDARY -->
+**3.1.5** Sort syntax MUST be a comma-separated list of at most three field names, with `-` prefixing a descending field. <!-- ID: HTTP-3.1.5; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 
-**3.2.1** A mutable service request, workflow, branding object, content object, help object, category, or custom field MUST support optimistic concurrency. <!-- ID: HTTP-3.2.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:730 §10.7.1; KIND: INTERFACE_BOUNDARY -->
+**3.2.1** A mutable service request, workflow, branding object, content object, help object, category, or custom field MUST support optimistic concurrency. <!-- ID: HTTP-3.2.1; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 
 **3.2.2** `If-Match` MUST contain a quoted decimal version such as `"7"`. <!-- ID: HTTP-3.2.2; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 
-**3.2.3** A missing expected version MUST return HTTP 428 `EXPECTED_VERSION_REQUIRED`. <!-- ID: HTTP-3.2.3; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:730 §10.7.1; KIND: INTERFACE_BOUNDARY -->
+**3.2.3** A missing expected version MUST return HTTP 428 `EXPECTED_VERSION_REQUIRED`. <!-- ID: HTTP-3.2.3; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 
-**3.2.4** A stale expected version MUST return HTTP 409 `VERSION_CONFLICT` with `current_version`. <!-- ID: HTTP-3.2.4; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:730 §10.7.1; KIND: INTERFACE_BOUNDARY -->
+**3.2.4** A stale expected version MUST return HTTP 409 `VERSION_CONFLICT` with `current_version`. <!-- ID: HTTP-3.2.4; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 
-**3.2.5** A stale mutation MUST leave the stored resource unchanged. <!-- ID: HTTP-3.2.5; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:730 §10.7.1; KIND: INTERFACE_BOUNDARY -->
+**3.2.5** A stale mutation MUST leave the stored resource unchanged. <!-- ID: HTTP-3.2.5; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 
 **3.3.1** An accepted asynchronous operation MUST use HTTP 202. <!-- ID: HTTP-3.3.1; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 
@@ -115,51 +113,51 @@ Example:
 
 ## 4. Idempotency and bulk behavior
 
-**4.1.1** `Idempotency-Key` MUST be required for public portal submission, integration-client service-request creation, staff bulk work, mail send, workflow HTTP action, and CivicWorks work-order creation. <!-- ID: HTTP-4.1.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:372 §7.6.6; KIND: INTERFACE_BOUNDARY -->
+**4.1.1** `Idempotency-Key` MUST be required for public portal submission, integration-client service-request creation, staff bulk work, mail send, workflow HTTP action, and CivicWorks work-order creation. <!-- ID: HTTP-4.1.1; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 
-**4.1.2** Equivalent replay by the same actor MUST return the original logical result. <!-- ID: HTTP-4.1.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:372 §7.6.6; KIND: INTERFACE_BOUNDARY -->
+**4.1.2** Equivalent replay by the same actor MUST return the original logical result. <!-- ID: HTTP-4.1.2; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 
-**4.1.3** Equivalent replay MUST NOT create a second request, work order, message, or workflow action. <!-- ID: HTTP-4.1.3; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:372 §7.6.6; KIND: INTERFACE_BOUNDARY -->
+**4.1.3** Equivalent replay MUST NOT create a second request, work order, message, or workflow action. <!-- ID: HTTP-4.1.3; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 
-**4.1.4** Reuse by another actor or with materially different content MUST return HTTP 409 `IDEMPOTENCY_CONFLICT`. <!-- ID: HTTP-4.1.4; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:728 §10.6.3; KIND: INTERFACE_BOUNDARY -->
+**4.1.4** Reuse by another actor or with materially different content MUST return HTTP 409 `IDEMPOTENCY_CONFLICT`. <!-- ID: HTTP-4.1.4; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 
-**4.2.1** A staff bulk item MUST contain `request_id` and `expected_version`. <!-- ID: HTTP-4.2.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:682 §10.3.2; KIND: INTERFACE_BOUNDARY -->
+**4.2.1** A staff bulk item MUST contain `request_id` and `expected_version`. <!-- ID: HTTP-4.2.1; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 
-**4.2.2** A staff bulk action MUST be `UPDATE` or `CLOSE`. <!-- ID: HTTP-4.2.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:412 §7.9.5; KIND: INTERFACE_BOUNDARY -->
+**4.2.2** A staff bulk action MUST be `UPDATE` or `CLOSE`. <!-- ID: HTTP-4.2.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:412 §7.9.5; KIND: REFINEMENT -->
 
-**4.2.3** Bulk success MUST return `updated_request_ids` and `updated_count`. <!-- ID: HTTP-4.2.3; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:682 §10.3.2; KIND: INTERFACE_BOUNDARY -->
+**4.2.3** Bulk success MUST return `updated_request_ids` and `updated_count`. <!-- ID: HTTP-4.2.3; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 
-**4.2.4** Bulk validation or concurrency failure MUST return `failing_request_id`. <!-- ID: HTTP-4.2.4; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:682 §10.3.2; KIND: INTERFACE_BOUNDARY -->
+**4.2.4** Bulk validation or concurrency failure MUST return `failing_request_id`. <!-- ID: HTTP-4.2.4; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 
-**4.2.5** A failed bulk operation MUST change no selected request. <!-- ID: HTTP-4.2.5; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:682 §10.3.2; KIND: INTERFACE_BOUNDARY -->
+**4.2.5** A failed bulk operation MUST change no selected request. <!-- ID: HTTP-4.2.5; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 
 ## 5. Attachment transport
 
-**5.1.1** `POST /api/v1/portal/attachments` MUST stage one attachment. <!-- ID: HTTP-5.1.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:374 §7.7.1; KIND: INTERFACE_BOUNDARY -->
+**5.1.1** `POST /api/v1/portal/attachments` MUST stage one attachment. <!-- ID: HTTP-5.1.1; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 
-**5.1.2** A successful stage MUST return `attachment_token`, `filename`, `media_type`, `size`, and `expires_at`. <!-- ID: HTTP-5.1.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:374 §7.7.1; KIND: INTERFACE_BOUNDARY -->
+**5.1.2** A successful stage MUST return `attachment_token`, `filename`, `media_type`, `size`, and `expires_at`. <!-- ID: HTTP-5.1.2; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 
-**5.1.3** A staged attachment token MUST expire after 3,600 seconds. <!-- ID: HTTP-5.1.3; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:374 §7.7.1; KIND: INTERFACE_BOUNDARY -->
+**5.1.3** A staged attachment token MUST expire after 3,600 seconds. <!-- ID: HTTP-5.1.3; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 
-**5.1.4** An anonymous attachment token MUST operate as a bearer receipt. <!-- ID: HTTP-5.1.4; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:374 §7.7.1; KIND: INTERFACE_BOUNDARY -->
+**5.1.4** An anonymous attachment token MUST operate as a bearer receipt. <!-- ID: HTTP-5.1.4; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 
-**5.1.5** An authenticated attachment token MUST also be bound to its uploader. <!-- ID: HTTP-5.1.5; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:374 §7.7.1; KIND: INTERFACE_BOUNDARY -->
+**5.1.5** An authenticated attachment token MUST also be bound to its uploader. <!-- ID: HTTP-5.1.5; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 
-**5.2.1** Portal submission MUST carry staged attachment tokens. <!-- ID: HTTP-5.2.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:374 §7.7.1; KIND: INTERFACE_BOUNDARY -->
+**5.2.1** Portal submission MUST carry staged attachment tokens. <!-- ID: HTTP-5.2.1; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 
-**5.2.2** All supplied tokens MUST be validated and consumed atomically with request submission. <!-- ID: HTTP-5.2.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:374 §7.7.1; KIND: INTERFACE_BOUNDARY -->
+**5.2.2** All supplied tokens MUST be validated and consumed atomically with request submission. <!-- ID: HTTP-5.2.2; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 
-**5.2.3** An invalid, expired, foreign, duplicate, or consumed token MUST return HTTP 422 at `/attachment_tokens/{index}` or the staff equivalent `/request/attachment_tokens/{index}`. <!-- ID: HTTP-5.2.3; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:374 §7.7.1; KIND: INTERFACE_BOUNDARY -->
+**5.2.3** An invalid, expired, foreign, duplicate, or consumed token MUST return HTTP 422 at `/attachment_tokens/{index}` or the staff equivalent `/request/attachment_tokens/{index}`. <!-- ID: HTTP-5.2.3; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 
-**5.2.4** A failed submission MUST leave each otherwise valid stage reusable. <!-- ID: HTTP-5.2.4; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:374 §7.7.1; KIND: INTERFACE_BOUNDARY -->
+**5.2.4** A failed submission MUST leave each otherwise valid stage reusable. <!-- ID: HTTP-5.2.4; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 
-**5.3.1** Integration-client request creation MUST carry an inline attachment as `filename`, `media_type`, and RFC 4648 `content_base64`. <!-- ID: HTTP-5.3.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:817 §11.6.2; KIND: INTERFACE_BOUNDARY -->
+**5.3.1** Integration-client request creation MUST carry an inline attachment as `filename`, `media_type`, and RFC 4648 `content_base64`. <!-- ID: HTTP-5.3.1; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 
-**5.4.1** Authorised attachment download MUST return `content_type`, `content_disposition`, `body`, and `body_encoding:"base64"`. <!-- ID: HTTP-5.4.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:562 §9.4.4; KIND: INTERFACE_BOUNDARY -->
+**5.4.1** Authorised attachment download MUST return `content_type`, `content_disposition`, `body`, and `body_encoding:"base64"`. <!-- ID: HTTP-5.4.1; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 
-**5.4.2** A client MUST base64-decode `body` before constructing attachment bytes. <!-- ID: HTTP-5.4.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:562 §9.4.4; KIND: INTERFACE_BOUNDARY -->
+**5.4.2** A client MUST base64-decode `body` before constructing attachment bytes. <!-- ID: HTTP-5.4.2; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 
-**5.4.3** An attachment token MUST NOT be accepted as a download identifier. <!-- ID: HTTP-5.4.3; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:562 §9.4.4; KIND: INTERFACE_BOUNDARY -->
+**5.4.3** An attachment token MUST NOT be accepted as a download identifier. <!-- ID: HTTP-5.4.3; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 
 ## 6. Public, session, and account operations
 
@@ -207,17 +205,52 @@ Example:
 | `GET /api/v1/public/branding` | Public | Return current published branding. | <!-- ID: HTTP-7.1.1[GET /api/v1/public/branding]; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 | `GET /api/v1/public/content/{content_key}` | Public | Return current published localised content. | <!-- ID: HTTP-7.1.1[GET /api/v1/public/content/{content_key}]; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 | `GET /api/v1/public/help/{help_key}` | Public | Return current published localised help. | <!-- ID: HTTP-7.1.1[GET /api/v1/public/help/{help_key}]; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
+| `GET /api/v1/public/vocabularies` | Public | Return the public vocabulary summary with localised status labels. | <!-- ID: HTTP-7.1.1[GET /api/v1/public/vocabularies]; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 | `POST /api/v1/geocode` | Optional session | Proxy the mapping contract while retaining its token on the server. | <!-- ID: HTTP-7.1.1[POST /api/v1/geocode]; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 
-**7.2.1** A public-submit body MUST contain `summary`, `description`, `service_type`, and `requester`. <!-- ID: HTTP-7.2.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:817 §11.6.2; KIND: INTERFACE_BOUNDARY -->
+**7.2.1** A public-submit body MUST contain `summary`, `description`, `service_type`, and `requester`. <!-- ID: HTTP-7.2.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:817 §11.6.2; KIND: REFINEMENT -->
 
-**7.2.2** A public-submit body MAY contain `location`, `custom_fields`, and `attachment_tokens`. <!-- ID: HTTP-7.2.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:817 §11.6.2; KIND: INTERFACE_BOUNDARY -->
+**7.2.2** A public-submit body MAY contain `location`, `custom_fields`, and `attachment_tokens`. <!-- ID: HTTP-7.2.2; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 
-**7.2.3** `requester` MUST contain display name and email. <!-- ID: HTTP-7.2.3; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:817 §11.6.2; KIND: INTERFACE_BOUNDARY -->
+**7.2.3** `requester` MUST contain display name and email. <!-- ID: HTTP-7.2.3; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 
-**7.2.4** `requester` MAY contain phone. <!-- ID: HTTP-7.2.4; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:817 §11.6.2; KIND: INTERFACE_BOUNDARY -->
+**7.2.4** `requester` MAY contain phone. <!-- ID: HTTP-7.2.4; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 
-**7.2.5** Successful submission MUST return `request_id`, `request_number`, `status`, `version`, `created_at`, `links.self`, and applicable attachment metadata. <!-- ID: HTTP-7.2.5; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:817 §11.6.2; KIND: INTERFACE_BOUNDARY -->
+**7.2.5** Successful submission MUST return `request_id`, `request_number`, `status`, `version`, `created_at`, `links.self`, and applicable attachment metadata. <!-- ID: HTTP-7.2.5; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
+
+**7.3.1** A localised public read MUST accept an optional `language` query parameter. <!-- ID: HTTP-7.3.1; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
+
+**7.3.2** A `language` value of `EN`, `ES`, or `VI` MUST select that language. <!-- ID: HTTP-7.3.2; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
+
+**7.3.3** Without a supported `language` value, a localised public read MUST use the browser-session language preference, or `EN` when no preference is set. <!-- ID: HTTP-7.3.3; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
+
+**7.3.4** A localised public read MUST report the selected language as `language`. <!-- ID: HTTP-7.3.4; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
+
+**7.3.5** A text missing from the selected language MUST be returned in English. <!-- ID: HTTP-7.3.5; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:288 §6.7.3; KIND: REFINEMENT -->
+
+**7.3.6** A localised help representation MUST contain `help_key`, `context_key`, `language`, `content_language`, `content`, `version`, and `updated_at`. <!-- ID: HTTP-7.3.6; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
+
+**7.3.7** `content_language` MUST identify the language of the returned `content`. <!-- ID: HTTP-7.3.7; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
+
+**7.3.8** An unknown help key MUST return HTTP 404 `NOT_FOUND`. <!-- ID: HTTP-7.3.8; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
+
+**7.3.9** A public vocabulary representation MUST contain `language` and `vocabularies`. <!-- ID: HTTP-7.3.9; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
+
+**7.3.10** `vocabularies` MUST contain one member for each vocabulary in the Domain Contract's public vocabulary summary, keyed by vocabulary key, with its values in contract order. <!-- ID: HTTP-7.3.10; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
+
+**7.3.11** A `service_request_status` item MUST contain `value`, `label`, and `label_language`. <!-- ID: HTTP-7.3.11; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
+
+**7.3.12** Every other public vocabulary item MUST contain `value`. <!-- ID: HTTP-7.3.12; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
+
+**7.4.1** `PATCH /api/v1/preferences/language` MUST accept a JSON body containing `language`. <!-- ID: HTTP-7.4.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:284 §6.7.2; KIND: REFINEMENT -->
+
+**7.4.2** A supported `language` value MUST set the browser-session language preference and return HTTP 200 with `language`. <!-- ID: HTTP-7.4.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:284 §6.7.2; KIND: REFINEMENT -->
+
+**7.4.3** The browser-session language preference MUST use the `city311_language` cookie with `Path=/`, `HttpOnly`, `SameSite=Lax`, and no expiry attribute. <!-- ID: HTTP-7.4.3; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:284 §6.7.2; KIND: REFINEMENT -->
+
+**7.4.4** A missing `language` value MUST return HTTP 422 `VALIDATION_ERROR` with field `/language` and code `REQUIRED`. <!-- ID: HTTP-7.4.4; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:284 §6.7.2; KIND: REFINEMENT -->
+
+**7.4.5** An unsupported `language` value MUST return HTTP 422 `VALIDATION_ERROR` with field `/language` and code `INVALID_VALUE`. <!-- ID: HTTP-7.4.5; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:284 §6.7.2; KIND: REFINEMENT -->
 
 ## 8. Staff service-request operations
 
@@ -247,9 +280,9 @@ Example:
 | `GET /api/v1/staff/constituents/{constituent_id}` | Return scoped constituent detail. | <!-- ID: HTTP-8.1.1[GET /api/v1/staff/constituents/{constituent_id}]; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 | `GET /api/v1/attachments/{attachment_id}` | Return an authorised attachment. | <!-- ID: HTTP-8.1.1[GET /api/v1/attachments/{attachment_id}]; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 
-**8.2.1** Each protected operation MUST publish a stable capability name. <!-- ID: HTTP-8.2.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:108 §4.1.1; KIND: INTERFACE_BOUNDARY -->
+**8.2.1** Each protected operation MUST publish a stable capability name. <!-- ID: HTTP-8.2.1; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 
-**8.2.2** Request detail MUST publish available actions derived from current role, department, district, assignment, relationship, status, and version. <!-- ID: HTTP-8.2.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:108 §4.1.1; KIND: INTERFACE_BOUNDARY -->
+**8.2.2** Request detail MUST publish available actions derived from current role, department, district, assignment, relationship, status, and version. <!-- ID: HTTP-8.2.2; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 
 ## 9. Workflow, audit, report, mail, and calendar operations
 
@@ -265,11 +298,11 @@ Example:
 | `calendar` | `POST /api/v1/staff/calendar/import`; `GET /api/v1/staff/calendar/export`. | <!-- ID: HTTP-9.1.1[calendar]; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 | `operations` | `GET /api/v1/operations/{operation_id}`. | <!-- ID: HTTP-9.1.1[operations]; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 
-**9.2.1** A workflow write MUST use optimistic concurrency. <!-- ID: HTTP-9.2.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:332 §7.3.3; KIND: INTERFACE_BOUNDARY -->
+**9.2.1** A workflow write MUST use optimistic concurrency. <!-- ID: HTTP-9.2.1; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 
-**9.2.2** A workflow definition MUST contain identifier, name, trigger, active state, conditions, actions, version, and update time. <!-- ID: HTTP-9.2.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:332 §7.3.3; KIND: INTERFACE_BOUNDARY -->
+**9.2.2** A workflow definition MUST contain identifier, name, trigger, active state, conditions, actions, version, and update time. <!-- ID: HTTP-9.2.2; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 
-**9.2.3** Workflow execution history MUST contain version, trigger, outcome, attempted actions, success, time, and applicable response status and sanitised error. <!-- ID: HTTP-9.2.3; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:336 §7.3.4; KIND: INTERFACE_BOUNDARY -->
+**9.2.3** Workflow execution history MUST contain version, trigger, outcome, attempted actions, success, time, and applicable response status and sanitised error. <!-- ID: HTTP-9.2.3; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:336 §7.3.4; KIND: REFINEMENT -->
 
 ## 10. Administration operations
 
@@ -286,35 +319,56 @@ Example:
 | `integrations` | `GET /api/v1/admin/integrations`; `GET /api/v1/admin/integrations/{integration_id}`; `PATCH /api/v1/admin/integrations/{integration_id}`; `POST /api/v1/admin/integrations/{integration_id}/rotate`; `POST /api/v1/admin/integrations/{integration_id}/revoke`. | <!-- ID: HTTP-10.1.1[integrations]; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 
 **10.2.1** Identity-configuration read MUST contain effective OIDC and SAML endpoints and public client identifiers. <!-- ID: HTTP-10.2.1; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
+
 **10.2.2** Identity-configuration read MUST contain enabled states, actor-role mappings, version, and a secret-configured indicator. <!-- ID: HTTP-10.2.2; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
+
 **10.2.3** Identity-configuration read MUST NOT return a client secret. <!-- ID: HTTP-10.2.3; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
+
 **10.2.4** Identity-configuration update MUST use optimistic concurrency. <!-- ID: HTTP-10.2.4; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
-**10.3.1** Integration kind MUST be `CIVICWORKS`, `MAPPING`, `WORKFLOW_OAUTH`, `MAIL`, or `IDENTITY`. <!-- ID: HTTP-10.3.1; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
+
+**10.3.1** Integration kind MUST be `CIVICWORKS`, `MAPPING`, `WORKFLOW_OAUTH`, `MAIL`, or `IDENTITY`. <!-- ID: HTTP-10.3.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:69 §2.2.6; KIND: REFINEMENT -->
+
 **10.3.2** Integration read MUST expose status and non-secret configuration. <!-- ID: HTTP-10.3.2; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 
 **10.3.3** Credential rotation MAY return a newly created credential once. <!-- ID: HTTP-10.3.3; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 
 ## 11. Integration-client and callback operations
 
-**11.1.1** `POST /api/v1/service-requests` MUST require bearer scope `service_requests.write`. <!-- ID: HTTP-11.1.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:816 §11.6.1; KIND: INTERFACE_BOUNDARY -->
+**11.1.1** `POST /api/v1/service-requests` MUST require bearer scope `service_requests.write`. <!-- ID: HTTP-11.1.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:816 §11.6.1; KIND: REFINEMENT -->
 
-**11.1.2** It MUST require JSON content and `Idempotency-Key`. <!-- ID: HTTP-11.1.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:816 §11.6.1; KIND: INTERFACE_BOUNDARY -->
+**11.1.2** It MUST require JSON content and `Idempotency-Key`. <!-- ID: HTTP-11.1.2; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 
-**11.1.3** Initial success MUST use HTTP 201. <!-- ID: HTTP-11.1.3; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:816 §11.6.1; KIND: INTERFACE_BOUNDARY -->
+**11.1.3** Initial success MUST use HTTP 201. <!-- ID: HTTP-11.1.3; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 
-**11.1.4** Equivalent replay MUST use HTTP 200 with the original body. <!-- ID: HTTP-11.1.4; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:818 §11.6.3; KIND: REFINEMENT -->
+**11.1.4** Equivalent replay MUST use HTTP 200 with the original body. <!-- ID: HTTP-11.1.4; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 
-**11.2.1** `GET /api/v1/export/{entity}` MUST require bearer scope `crm.export`. <!-- ID: HTTP-11.2.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:837 §11.7.1; KIND: INTERFACE_BOUNDARY -->
+**11.1.5** The request body MUST contain `summary`, `description`, `service_type`, and `requester`. <!-- ID: HTTP-11.1.5; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:371 §7.6.5; KIND: REFINEMENT -->
 
-**11.2.2** Entity MUST be `constituents`, `service-requests`, `audit-events`, or `follow-up-actions`. <!-- ID: HTTP-11.2.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:837 §11.7.1; KIND: INTERFACE_BOUNDARY -->
+**11.1.6** The request body MAY contain `location`, inline `attachments`, and `custom_fields`. <!-- ID: HTTP-11.1.6; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:371 §7.6.5; KIND: REFINEMENT -->
 
-**11.2.3** Export MUST accept `page_size`, `page_token`, `updated_since`, and entity-relevant filters. <!-- ID: HTTP-11.2.3; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:838 §11.7.2; KIND: REFINEMENT -->
+**11.1.7** `custom_fields` MUST be an object keyed by active custom-field key. <!-- ID: HTTP-11.1.7; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:371 §7.6.5; KIND: REFINEMENT -->
 
-**11.2.4** Export MUST use stable ascending identifier order. <!-- ID: HTTP-11.2.4; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:838 §11.7.2; KIND: REFINEMENT -->
+**11.1.8** Initial success MUST return `request_id`, `request_number`, `status` with value `SUBMITTED`, `version`, `created_at`, and `links.self`. <!-- ID: HTTP-11.1.8; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:371 §7.6.5; KIND: REFINEMENT -->
 
-**11.2.5** Export MUST enforce 60 requests per client per minute. <!-- ID: HTTP-11.2.5; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:844 §11.7.4; KIND: INTERFACE_BOUNDARY -->
+**11.2.1** `GET /api/v1/export/{entity}` MUST require bearer scope `crm.export`. <!-- ID: HTTP-11.2.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:837 §11.7.1; KIND: REFINEMENT -->
 
-**11.2.6** HTTP 429 `RATE_LIMITED` MUST include `Retry-After` in whole seconds. <!-- ID: HTTP-11.2.6; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:844 §11.7.4; KIND: INTERFACE_BOUNDARY -->
+**11.2.2** Entity MUST be `constituents`, `service-requests`, `audit-events`, or `follow-up-actions`. <!-- ID: HTTP-11.2.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:837 §11.7.1; KIND: REFINEMENT -->
+
+**11.2.3** Export MUST accept `page_size`, `page_token`, `updated_since`, and entity-relevant filters. <!-- ID: HTTP-11.2.3; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
+
+**11.2.4** Export MUST use stable ascending identifier order. <!-- ID: HTTP-11.2.4; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
+
+**11.2.5** Export MUST enforce 60 requests per client per minute. <!-- ID: HTTP-11.2.5; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
+
+**11.2.6** HTTP 429 `RATE_LIMITED` MUST include `Retry-After` in whole seconds. <!-- ID: HTTP-11.2.6; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
+
+**11.2.7** A successful export response MUST contain `items`, `next_page_token` or null, and `generated_at`. <!-- ID: HTTP-11.2.7; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:841 §11.7.3; KIND: REFINEMENT -->
+
+**11.2.8** Export items MUST use the Domain Contract fields, including active custom fields. <!-- ID: HTTP-11.2.8; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:841 §11.7.3; KIND: REFINEMENT -->
+
+**11.2.9** An invalid export filter MUST return HTTP 422 `INVALID_FILTER`. <!-- ID: HTTP-11.2.9; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:844 §11.7.4; KIND: REFINEMENT -->
+
+**11.2.10** An invalid export page token MUST return HTTP 400 `INVALID_PAGE_TOKEN`. <!-- ID: HTTP-11.2.10; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:844 §11.7.4; KIND: REFINEMENT -->
 
 **11.3.1** `POST /integrations/civicworks/events` MUST receive the signed CivicWorks event from the External-Systems Contract. <!-- ID: HTTP-11.3.1; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 
@@ -322,4 +376,4 @@ Example:
 
 **11.4.1** The CRM mapping client MUST consume `POST /internal/integrations/mapping/geocode`. <!-- ID: HTTP-11.4.1; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 
-**11.4.2** The CRM workflow-target client MUST consume `POST /api/v1/actions` with scope `workflow.execute`. <!-- ID: HTTP-11.4.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:788 §11.4.3; KIND: INTERFACE_BOUNDARY -->
+**11.4.2** The CRM workflow-target client MUST consume `POST /api/v1/actions` with scope `workflow.execute`. <!-- ID: HTTP-11.4.2; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
