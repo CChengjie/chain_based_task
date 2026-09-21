@@ -11,6 +11,8 @@ func init() { registrations = append(registrations, registerSYS05) }
 func registerSYS05(s *state, mux *http.ServeMux) {
 	s.stage = "C311-REF-SYS-05"
 	mux.HandleFunc("/api/v1/system/attachments", func(w http.ResponseWriter, r *http.Request) {
+		// Work-order SYS-05 (7.7.1, 9.4.1-9.4.4): attachment metadata is validated
+		// before it is associated, and downloads are checked at request time.
 		if !requireMethod(w, r, http.MethodPost) {
 			return
 		}
@@ -41,6 +43,7 @@ func registerSYS05(s *state, mux *http.ServeMux) {
 		jsonResponse(w, 200, map[string]string{"attachment_id": item.ID, "name": item.Name, "sensitivity": item.Sensitivity})
 	})
 	mux.HandleFunc("/api/v1/system/expressions/evaluate", func(w http.ResponseWriter, r *http.Request) {
+		// Work-order SYS-05 (6.5.3): reject host/network escape expressions before evaluation.
 		if !requireMethod(w, r, http.MethodPost) {
 			return
 		}

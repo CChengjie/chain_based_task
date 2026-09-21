@@ -116,6 +116,13 @@ func (s *state) permitted(actor, permission string) bool {
 	return actor != "" && s.roles[actor] != nil && s.roles[actor][permission]
 }
 
+// Work-order SYS-01 (4.3.1-4.3.2, 6.5.1): protected operations must first
+// distinguish an absent identity (401) from an authenticated denial (403).
+func authenticatedActor(r *http.Request, s *state) (string, bool) {
+	actor := actorFrom(r, s)
+	return actor, actor != ""
+}
+
 func actorFrom(r *http.Request, s *state) string {
 	if actor := r.Header.Get("X-Actor"); actor != "" {
 		return actor

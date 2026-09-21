@@ -11,6 +11,8 @@ func registerSYS02(s *state, mux *http.ServeMux) {
 	s.stage = "C311-REF-SYS-02"
 	identity := newIdentityClient()
 	mux.HandleFunc("/api/v1/auth/login", func(w http.ResponseWriter, r *http.Request) {
+		// Work-order SYS-02 (3.3.2, 10.5): local login creates a session only after
+		// credential verification; failed login has no session side effect.
 		if !requireMethod(w, r, http.MethodPost) {
 			return
 		}
@@ -44,6 +46,7 @@ func registerSYS02(s *state, mux *http.ServeMux) {
 		jsonResponse(w, 200, map[string]string{"actor": actor})
 	})
 	mux.HandleFunc("/api/v1/auth/logout", func(w http.ResponseWriter, r *http.Request) {
+		// Work-order SYS-02 (7.5.4): logout revokes the local session server-side.
 		if !requireMethod(w, r, http.MethodPost) {
 			return
 		}
@@ -61,6 +64,8 @@ func registerSYS02(s *state, mux *http.ServeMux) {
 		jsonResponse(w, 200, map[string]string{"status": "revoked"})
 	})
 	mux.HandleFunc("/api/v1/auth/federation/config", func(w http.ResponseWriter, r *http.Request) {
+		// Work-order SYS-02 (7.5.1-7.5.2): provider metadata comes from the configured
+		// discovery document; unavailable or malformed providers fail closed.
 		if !requireMethod(w, r, http.MethodGet) {
 			return
 		}

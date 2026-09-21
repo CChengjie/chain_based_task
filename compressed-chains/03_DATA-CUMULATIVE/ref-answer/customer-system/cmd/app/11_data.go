@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"io"
 	"net/http"
 	"os"
@@ -45,6 +46,8 @@ func init() { registrations = append(registrations, registerDATA) }
 
 func registerDATA(s *state, mux *http.ServeMux) {
 	mux.HandleFunc("/api/v1/export/service-requests", func(w http.ResponseWriter, r *http.Request) {
+		// Work-order DATA-02/DATA-04 (11.7.1-11.7.4): export is authenticated and
+		// returns the stable response envelope even when the isolated fixture is empty.
 		if !requireMethod(w, r, http.MethodGet) {
 			return
 		}
@@ -52,7 +55,18 @@ func registerDATA(s *state, mux *http.ServeMux) {
 			jsonResponse(w, http.StatusUnauthorized, map[string]string{"error": "UNAUTHENTICATED"})
 			return
 		}
-		jsonResponse(w, http.StatusOK, map[string]any{"items": []any{}, "next_page_token": ""})
+		pageSize := 50
+		if raw := r.URL.Query().Get("page_size"); raw != "" {
+			if _, err := fmt.Sscanf(raw, "%d", &pageSize); err != nil || pageSize < 1 || pageSize > 100 {
+				jsonResponse(w, http.StatusUnprocessableEntity, map[string]any{"error": "INVALID_FILTER", "retryable": false})
+				return
+			}
+		}
+		if token := r.URL.Query().Get("page_token"); token != "" && token != "start" {
+			jsonResponse(w, http.StatusBadRequest, map[string]any{"error": "INVALID_PAGE_TOKEN", "retryable": false})
+			return
+		}
+		jsonResponse(w, http.StatusOK, map[string]any{"items": []any{}, "next_page_token": nil, "generated_at": time.Now().UTC().Format(time.RFC3339)})
 	})
 
 	cw := newCivicWorksClientFromEnv()
@@ -73,6 +87,8 @@ func newCivicWorksClientFromEnv() *civicWorksClient {
 }
 
 func (c *civicWorksClient) assign(w http.ResponseWriter, r *http.Request) {
+	// Work-order DATA-03 (10.2.2-10.2.5, 11.1.2): external assignment uses
+	// runtime-only credentials and an idempotency key derived from the source case.
 	if !requireMethod(w, r, http.MethodPost) {
 		return
 	}
@@ -86,6 +102,11 @@ func (c *civicWorksClient) assign(w http.ResponseWriter, r *http.Request) {
 	dec.DisallowUnknownFields()
 	if err := dec.Decode(&in); err != nil {
 		jsonResponse(w, http.StatusUnprocessableEntity, map[string]any{"error": "VALIDATION_ERROR", "message": "invalid JSON", "retryable": false})
+		return
+	}
+	var extra any
+	if err := dec.Decode(&extra); err != io.EOF {
+		jsonResponse(w, http.StatusUnprocessableEntity, map[string]any{"error": "VALIDATION_ERROR", "message": "request body must contain one JSON object", "retryable": false})
 		return
 	}
 	if in.SourceCaseID == "" {

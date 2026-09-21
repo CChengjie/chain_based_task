@@ -11,6 +11,8 @@ func registerSYS03(s *state, mux *http.ServeMux) {
 	s.stage = "C311-REF-SYS-03"
 	mux.HandleFunc("/api/v1/system/settings", func(w http.ResponseWriter, r *http.Request) {
 		if r.Method == http.MethodPut {
+			// Work-order SYS-03 (7.1, 10.7): settings writes are server-authorized;
+			// versioning is exposed so callers can detect stale writes.
 			input := struct{ Key, Value string }{}
 			if json.NewDecoder(r.Body).Decode(&input) != nil || input.Key == "" {
 				jsonResponse(w, 422, map[string]string{"error": "VALIDATION_ERROR"})
@@ -47,6 +49,7 @@ func registerSYS03(s *state, mux *http.ServeMux) {
 		jsonResponse(w, 200, map[string]any{"applications": []string{"one", "admin"}})
 	})
 	mux.HandleFunc("/api/v1/system/labels", func(w http.ResponseWriter, r *http.Request) {
+		// Work-order SYS-03 (6.7.1-6.7.3): locale selection has an explicit English fallback.
 		if !requireMethod(w, r, http.MethodGet) {
 			return
 		}

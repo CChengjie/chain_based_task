@@ -26,6 +26,8 @@ func registerSYS04(s *state, mux *http.ServeMux) {
 		jsonResponse(w, 201, map[string]string{"status": "queued"})
 	})
 	mux.HandleFunc("/api/v1/system/reminders", func(w http.ResponseWriter, r *http.Request) {
+		// Work-order SYS-04 (7.8.4, 9.3.6-9.3.7): reminder creation records an
+		// append-only audit event and exposes the resulting reminder state.
 		if r.Method == http.MethodPost {
 			input := map[string]string{}
 			_ = json.NewDecoder(r.Body).Decode(&input)
@@ -49,6 +51,8 @@ func registerSYS04(s *state, mux *http.ServeMux) {
 		jsonResponse(w, 200, map[string]any{"reminders": out})
 	})
 	mux.HandleFunc("/api/v1/system/actionlog", func(w http.ResponseWriter, r *http.Request) {
+		// Work-order SYS-04 (9.7.1-9.7.4): audit reads are observable, while the
+		// append-only state has no mutation route.
 		if !requireMethod(w, r, http.MethodGet) {
 			return
 		}
