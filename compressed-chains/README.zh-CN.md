@@ -38,6 +38,14 @@
 
 ## 来源类型与链关系
 
+Project Contract 的跨 chain 切片由两个机器可读文件定义：
+
+- `project-contract/chain-relations.yaml` 是唯一的关系边清单，包含 `from_chain`、`to_chain`、`relation`、条款选择器和验证义务；
+- `project-contract/effective-requirement-slices.yaml` 是每条 chain 的有效条款切片，按 `introduced + inherited_closure + extended - superseded` 计算；
+- `tools/verify-contract-slices.mjs` 检查条款选择器、关系类型、chain 端点和合同 ID 标注是否有效。
+
+因此，需求表中的 `Chain Relation` 只是人类可读的关系类型；不得把它当成完整的依赖边。真正的目标 chain 和条款集合必须回到上述两个文件核对。
+
 `derivation_kind` 和 `chain_relation` 是两个不同的字段，不能混用。
 
 `derivation_kind` 说明一条 Project Contract 条款是怎样从需求形成的：
