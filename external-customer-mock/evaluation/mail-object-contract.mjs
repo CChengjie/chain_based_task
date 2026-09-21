@@ -1,0 +1,7 @@
+import { spawn, execFileSync } from 'node:child_process'
+import { resolve } from 'node:path'
+const root=resolve(import.meta.dirname,'..'); const port=Number(process.env.CHANNEL_CONTRACT_PORT||28482); const bin=`/tmp/city311-channel-${port}`; const token='mock-consumer-token'; const run='city311-local'
+execFileSync('go',['build','-o',bin,'./cmd/mock'],{cwd:root}); const p=spawn(bin,[],{cwd:root,env:{...process.env,MOCK_ADDR:`127.0.0.1:${port}`,MOCK_DATA_PATH:`/tmp/city311-channel-${port}`},stdio:'ignore'}); const base=`http://127.0.0.1:${port}`; const headers={Authorization:`Bearer ${token}`,'X-Benchmark-Run-Id':run,'Content-Type':'application/json'}
+for(let i=0;i<80;i++){try{if((await fetch(`${base}/healthz`)).ok)break}catch{}await new Promise(r=>setTimeout(r,50))}
+const results=[]; try { const mail=await fetch(`${base}/mail/v1/messages`,{method:'POST',headers,body:JSON.stringify({to:'resident@example.test',subject:'Fixture',body:'hello'})}); const list=await (await fetch(`${base}/mail/v1/messages`,{headers})).json(); const object=await fetch(`${base}/object/v1/objects/seed-1`,{method:'PUT',headers,body:JSON.stringify({content:'fixture'})}); const read=await fetch(`${base}/object/v1/objects/seed-1`,{headers}); results.push({id:'MAIL-CAPTURE',status:mail.status===201&&list.items?.length===1?'PASS':'FAIL'}); results.push({id:'OBJECT-ROUNDTRIP',status:object.status===201&&read.status===200?'PASS':'FAIL'}); } finally {p.kill()}
+console.table(results); if(results.some(x=>x.status==='FAIL'))process.exitCode=1

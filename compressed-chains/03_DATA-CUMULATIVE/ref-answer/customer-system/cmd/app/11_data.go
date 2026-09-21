@@ -201,7 +201,7 @@ func registerDATA(s *state, mux *http.ServeMux) {
 
 	cw := newCivicWorksClientFromEnv(s)
 	mux.HandleFunc("/api/v1/civicworks/assign", cw.assign)
-	mux.HandleFunc("/api/v1/civicworks/events", func(w http.ResponseWriter, r *http.Request) {
+	eventHandler := func(w http.ResponseWriter, r *http.Request) {
 		// Work-order DATA-03 (10.2.4): signed events are idempotent and monotonic.
 		if !requireMethod(w, r, http.MethodPost) {
 			return
@@ -217,10 +217,14 @@ func registerDATA(s *state, mux *http.ServeMux) {
 			return
 		}
 		var event struct {
-			EventID      string `json:"event_id"`
-			SourceCaseID string `json:"source_case_id"`
-			Status       string `json:"status"`
-			Version      int    `json:"version"`
+			EventID        string `json:"event_id"`
+			WorkOrderID    string `json:"work_order_id"`
+			EventType      string `json:"event_type"`
+			SourceCaseID   string `json:"source_case_id"`
+			PreviousStatus string `json:"previous_status"`
+			Status         string `json:"status"`
+			Version        int    `json:"version"`
+			OccurredAt     string `json:"occurred_at"`
 		}
 		if json.Unmarshal(body, &event) != nil || event.EventID == "" || event.SourceCaseID == "" || event.Version < 1 {
 			jsonResponse(w, http.StatusUnprocessableEntity, map[string]any{"error": "VALIDATION_ERROR", "retryable": false})
@@ -241,7 +245,7 @@ func registerDATA(s *state, mux *http.ServeMux) {
 		s.eventVersions[event.EventID] = event.Version
 		s.eventVersions[event.SourceCaseID] = event.Version
 		if item, ok := s.serviceRequests[event.SourceCaseID]; ok {
-			item.Status = event.Status
+			item.Status = mapCivicWorksStatus(event.Status)
 			item.Version = event.Version
 			item.UpdatedAt = time.Now().UTC().Format(time.RFC3339)
 			s.serviceRequests[event.SourceCaseID] = item
@@ -249,7 +253,23 @@ func registerDATA(s *state, mux *http.ServeMux) {
 		}
 		s.mu.Unlock()
 		jsonResponse(w, http.StatusOK, map[string]any{"status": "accepted"})
-	})
+	}
+	mux.HandleFunc("/integrations/civicworks/events", eventHandler)
+	// Compatibility alias retained for the earlier adapter smoke route.
+	mux.HandleFunc("/api/v1/civicworks/events", eventHandler)
+}
+
+func mapCivicWorksStatus(status string) string {
+	switch status {
+	case "ASSIGNED":
+		return "ASSIGNED"
+	case "IN_PROGRESS", "PARTIALLY_COMPLETED":
+		return "IN_PROGRESS"
+	case "COMPLETED":
+		return "RESOLVED"
+	default:
+		return status
+	}
 }
 
 func newCivicWorksClientFromEnv(s *state) *civicWorksClient {
@@ -352,14 +372,19 @@ func (c *civicWorksClient) assign(w http.ResponseWriter, r *http.Request) {
 	}
 	if resp.StatusCode >= 200 && resp.StatusCode < 300 {
 		var external struct {
-			WorkOrderID string `json:"work_order_id"`
-			Status      string `json:"status"`
+			WorkOrderID       string `json:"work_order_id"`
+			Status            string `json:"status"`
+			ExternalStatusURL string `json:"external_status_url"`
+			Version           int    `json:"version"`
 		}
 		if json.Unmarshal(body, &external) == nil && external.WorkOrderID != "" {
 			if c.state != nil {
 				c.state.mu.Lock()
 				if item, ok := c.state.serviceRequests[in.SourceCaseID]; ok {
 					item.Status = "ASSIGNED"
+					item.ExternalWorkOrderID = external.WorkOrderID
+					item.ExternalStatusURL = external.ExternalStatusURL
+					item.ExternalVersion = external.Version
 					item.UpdatedAt = time.Now().UTC().Format(time.RFC3339)
 					c.state.serviceRequests[in.SourceCaseID] = item
 					c.state.recordLocked("integration-client", in.SourceCaseID, "service-request.assigned", map[string]string{"work_order_id": external.WorkOrderID})
