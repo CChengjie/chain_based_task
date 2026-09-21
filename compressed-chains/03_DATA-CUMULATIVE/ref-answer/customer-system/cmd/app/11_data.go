@@ -2,12 +2,16 @@ package main
 
 import (
 	"bytes"
+	"crypto/hmac"
+	"crypto/sha256"
+	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"fmt"
 	"io"
 	"net/http"
 	"os"
+	"sort"
 	"strings"
 	"time"
 )
@@ -19,6 +23,7 @@ type civicWorksClient struct {
 	token   string
 	runID   string
 	client  *http.Client
+	state   *state
 }
 
 type civicWorksAssignment struct {
@@ -45,6 +50,109 @@ type civicWorksCreate struct {
 func init() { registrations = append(registrations, registerDATA) }
 
 func registerDATA(s *state, mux *http.ServeMux) {
+	// Work-order DATA-02 (11.6.1-11.6.6): service-request writes are persisted,
+	// replay-safe, and expose typed validation/version errors.
+	mux.HandleFunc("/api/v1/service-requests", func(w http.ResponseWriter, r *http.Request) {
+		if r.Method == http.MethodPost {
+			if r.Header.Get("Authorization") == "" {
+				jsonResponse(w, http.StatusUnauthorized, map[string]any{"error": "UNAUTHENTICATED", "retryable": false})
+				return
+			}
+			key := r.Header.Get("Idempotency-Key")
+			if key == "" {
+				jsonResponse(w, http.StatusUnprocessableEntity, map[string]any{"error": "VALIDATION_ERROR", "retryable": false, "errors": []map[string]string{{"field": "Idempotency-Key", "code": "REQUIRED"}}})
+				return
+			}
+			body, err := io.ReadAll(io.LimitReader(r.Body, civicWorksResponseLimit+1))
+			if err != nil || len(body) > civicWorksResponseLimit {
+				jsonResponse(w, http.StatusUnprocessableEntity, map[string]any{"error": "VALIDATION_ERROR", "retryable": false})
+				return
+			}
+			var in struct {
+				Requester    map[string]any `json:"requester"`
+				ServiceType  string         `json:"service_type"`
+				Summary      string         `json:"summary"`
+				CustomFields map[string]any `json:"custom_fields"`
+			}
+			dec := json.NewDecoder(bytes.NewReader(body))
+			dec.DisallowUnknownFields()
+			if dec.Decode(&in) != nil || in.Requester == nil || in.ServiceType == "" || in.Summary == "" {
+				jsonResponse(w, http.StatusUnprocessableEntity, map[string]any{"error": "VALIDATION_ERROR", "retryable": false, "errors": []map[string]string{{"field": "body", "code": "REQUIRED"}}})
+				return
+			}
+			fingerprint := requestFingerprint(body)
+			s.mu.Lock()
+			if prior, ok := s.idempotency[key]; ok {
+				if prior.Fingerprint != fingerprint {
+					s.mu.Unlock()
+					jsonResponse(w, http.StatusConflict, map[string]any{"error": "IDEMPOTENCY_CONFLICT", "retryable": false})
+					return
+				}
+				priorRequest := s.serviceRequests[prior.RequestID]
+				s.mu.Unlock()
+				jsonResponse(w, http.StatusOK, priorRequest)
+				return
+			}
+			s.nextRequest++
+			id := fmt.Sprintf("SR-%06d", s.nextRequest)
+			record := serviceRequest{ID: id, Requester: in.Requester, ServiceType: in.ServiceType, Summary: in.Summary, Status: "SUBMITTED", Version: 1, UpdatedAt: time.Now().UTC().Format(time.RFC3339), CustomFields: in.CustomFields}
+			s.serviceRequests[id] = record
+			s.idempotency[key] = idempotencyRecord{Fingerprint: fingerprint, RequestID: id}
+			s.recordLocked("integration-client", id, "service-request.created", nil)
+			s.mu.Unlock()
+			w.Header().Set("Location", "/api/v1/service-requests/"+id)
+			jsonResponse(w, http.StatusCreated, record)
+			return
+		}
+		if !requireMethod(w, r, http.MethodPost) {
+			return
+		}
+	})
+	mux.HandleFunc("/api/v1/service-requests/", func(w http.ResponseWriter, r *http.Request) {
+		if r.Header.Get("Authorization") == "" {
+			jsonResponse(w, http.StatusUnauthorized, map[string]any{"error": "UNAUTHENTICATED", "retryable": false})
+			return
+		}
+		id := strings.TrimPrefix(r.URL.Path, "/api/v1/service-requests/")
+		s.mu.Lock()
+		record, ok := s.serviceRequests[id]
+		s.mu.Unlock()
+		if !ok {
+			jsonResponse(w, http.StatusNotFound, map[string]any{"error": "NOT_FOUND", "retryable": false})
+			return
+		}
+		if r.Method == http.MethodGet {
+			jsonResponse(w, http.StatusOK, record)
+			return
+		}
+		if r.Method != http.MethodPatch {
+			requireMethod(w, r, http.MethodPatch)
+			return
+		}
+		var in struct {
+			Summary *string `json:"summary"`
+			Version int     `json:"version"`
+		}
+		if json.NewDecoder(r.Body).Decode(&in) != nil || in.Version < 1 {
+			jsonResponse(w, http.StatusUnprocessableEntity, map[string]any{"error": "VALIDATION_ERROR", "retryable": false})
+			return
+		}
+		s.mu.Lock()
+		defer s.mu.Unlock()
+		if in.Version != record.Version {
+			jsonResponse(w, http.StatusConflict, map[string]any{"error": "VERSION_CONFLICT", "retryable": false, "current_version": record.Version})
+			return
+		}
+		if in.Summary != nil {
+			record.Summary = *in.Summary
+		}
+		record.Version++
+		record.UpdatedAt = time.Now().UTC().Format(time.RFC3339)
+		s.serviceRequests[id] = record
+		s.recordLocked("integration-client", id, "service-request.updated", nil)
+		jsonResponse(w, http.StatusOK, record)
+	})
+
 	mux.HandleFunc("/api/v1/export/service-requests", func(w http.ResponseWriter, r *http.Request) {
 		// Work-order DATA-02/DATA-04 (11.7.1-11.7.4): export is authenticated and
 		// returns the stable response envelope even when the isolated fixture is empty.
@@ -66,14 +174,85 @@ func registerDATA(s *state, mux *http.ServeMux) {
 			jsonResponse(w, http.StatusBadRequest, map[string]any{"error": "INVALID_PAGE_TOKEN", "retryable": false})
 			return
 		}
-		jsonResponse(w, http.StatusOK, map[string]any{"items": []any{}, "next_page_token": nil, "generated_at": time.Now().UTC().Format(time.RFC3339)})
+		offset := 0
+		if raw := r.URL.Query().Get("page_token"); raw != "" && raw != "start" {
+			if _, err := fmt.Sscanf(raw, "%d", &offset); err != nil || offset < 0 {
+				jsonResponse(w, http.StatusBadRequest, map[string]any{"error": "INVALID_PAGE_TOKEN", "retryable": false})
+				return
+			}
+		}
+		s.mu.Lock()
+		ids := make([]string, 0, len(s.serviceRequests))
+		for id := range s.serviceRequests {
+			ids = append(ids, id)
+		}
+		sort.Strings(ids)
+		items := make([]serviceRequest, 0, pageSize)
+		for i := offset; i < len(ids) && len(items) < pageSize; i++ {
+			items = append(items, s.serviceRequests[ids[i]])
+		}
+		s.mu.Unlock()
+		next := any(nil)
+		if offset+len(items) < len(ids) {
+			next = fmt.Sprintf("%d", offset+len(items))
+		}
+		jsonResponse(w, http.StatusOK, map[string]any{"items": items, "next_page_token": next, "generated_at": time.Now().UTC().Format(time.RFC3339)})
 	})
 
-	cw := newCivicWorksClientFromEnv()
+	cw := newCivicWorksClientFromEnv(s)
 	mux.HandleFunc("/api/v1/civicworks/assign", cw.assign)
+	mux.HandleFunc("/api/v1/civicworks/events", func(w http.ResponseWriter, r *http.Request) {
+		// Work-order DATA-03 (10.2.4): signed events are idempotent and monotonic.
+		if !requireMethod(w, r, http.MethodPost) {
+			return
+		}
+		body, _ := io.ReadAll(io.LimitReader(r.Body, civicWorksResponseLimit+1))
+		secret := os.Getenv("CIVICWORKS_WEBHOOK_SECRET")
+		mac := hmac.New(sha256.New, []byte(secret))
+		_, _ = mac.Write(body)
+		expected := hex.EncodeToString(mac.Sum(nil))
+		supplied := strings.TrimPrefix(r.Header.Get("X-CivicWorks-Signature"), "sha256=")
+		if secret == "" || !hmac.Equal([]byte(expected), []byte(supplied)) {
+			jsonResponse(w, http.StatusUnauthorized, map[string]any{"error": "INVALID_SIGNATURE", "retryable": false})
+			return
+		}
+		var event struct {
+			EventID      string `json:"event_id"`
+			SourceCaseID string `json:"source_case_id"`
+			Status       string `json:"status"`
+			Version      int    `json:"version"`
+		}
+		if json.Unmarshal(body, &event) != nil || event.EventID == "" || event.SourceCaseID == "" || event.Version < 1 {
+			jsonResponse(w, http.StatusUnprocessableEntity, map[string]any{"error": "VALIDATION_ERROR", "retryable": false})
+			return
+		}
+		s.mu.Lock()
+		prior := s.eventVersions[event.EventID]
+		if prior > 0 {
+			s.mu.Unlock()
+			jsonResponse(w, http.StatusOK, map[string]any{"status": "duplicate"})
+			return
+		}
+		if event.Version <= s.eventVersions[event.SourceCaseID] {
+			s.mu.Unlock()
+			jsonResponse(w, http.StatusOK, map[string]any{"status": "stale"})
+			return
+		}
+		s.eventVersions[event.EventID] = event.Version
+		s.eventVersions[event.SourceCaseID] = event.Version
+		if item, ok := s.serviceRequests[event.SourceCaseID]; ok {
+			item.Status = event.Status
+			item.Version = event.Version
+			item.UpdatedAt = time.Now().UTC().Format(time.RFC3339)
+			s.serviceRequests[event.SourceCaseID] = item
+			s.recordLocked("civicworks", event.SourceCaseID, "service-request.status-updated", map[string]string{"status": event.Status})
+		}
+		s.mu.Unlock()
+		jsonResponse(w, http.StatusOK, map[string]any{"status": "accepted"})
+	})
 }
 
-func newCivicWorksClientFromEnv() *civicWorksClient {
+func newCivicWorksClientFromEnv(s *state) *civicWorksClient {
 	runID := os.Getenv("CUSTOMER_MOCK_RUN_ID")
 	if runID == "" {
 		runID = os.Getenv("BENCHMARK_RUN_ID")
@@ -83,6 +262,7 @@ func newCivicWorksClientFromEnv() *civicWorksClient {
 		token:   os.Getenv("CIVICWORKS_API_TOKEN"),
 		runID:   runID,
 		client:  &http.Client{Timeout: 10 * time.Second},
+		state:   s,
 	}
 }
 
@@ -169,6 +349,24 @@ func (c *civicWorksClient) assign(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "application/json")
 	if requestID := resp.Header.Get("X-Request-ID"); requestID != "" {
 		w.Header().Set("X-CivicWorks-Request-ID", requestID)
+	}
+	if resp.StatusCode >= 200 && resp.StatusCode < 300 {
+		var external struct {
+			WorkOrderID string `json:"work_order_id"`
+			Status      string `json:"status"`
+		}
+		if json.Unmarshal(body, &external) == nil && external.WorkOrderID != "" {
+			if c.state != nil {
+				c.state.mu.Lock()
+				if item, ok := c.state.serviceRequests[in.SourceCaseID]; ok {
+					item.Status = "ASSIGNED"
+					item.UpdatedAt = time.Now().UTC().Format(time.RFC3339)
+					c.state.serviceRequests[in.SourceCaseID] = item
+					c.state.recordLocked("integration-client", in.SourceCaseID, "service-request.assigned", map[string]string{"work_order_id": external.WorkOrderID})
+				}
+				c.state.mu.Unlock()
+			}
+		}
 	}
 	w.WriteHeader(resp.StatusCode)
 	_, _ = w.Write(body)

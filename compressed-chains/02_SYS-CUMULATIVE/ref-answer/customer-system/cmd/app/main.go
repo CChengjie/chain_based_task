@@ -10,7 +10,19 @@ import (
 )
 
 type user struct{ Email, Password, Department string }
-type attachment struct{ ID, Name, Owner, Sensitivity string }
+type resetToken struct {
+	Email     string    `json:"email"`
+	ExpiresAt time.Time `json:"expires_at"`
+	Used      bool      `json:"used"`
+}
+type attachment struct {
+	ID            string `json:"id"`
+	Name          string `json:"name"`
+	Owner         string `json:"owner"`
+	Sensitivity   string `json:"sensitivity"`
+	MediaType     string `json:"media_type,omitempty"`
+	ContentBase64 string `json:"content_base64,omitempty"`
+}
 type auditEvent struct {
 	Actor, Object, Action, Time string
 	Metadata                    map[string]string
@@ -24,6 +36,7 @@ type state struct {
 	roles       map[string]map[string]bool
 	sessions    map[string]string
 	users       map[string]user
+	resetTokens map[string]resetToken
 	attachments map[string]attachment
 	audit       []auditEvent
 	queues      []map[string]string
@@ -36,6 +49,7 @@ type persistedState struct {
 	Roles       map[string]map[string]bool `json:"roles"`
 	Sessions    map[string]string          `json:"sessions"`
 	Users       map[string]user            `json:"users"`
+	ResetTokens map[string]resetToken      `json:"reset_tokens"`
 	Attachments map[string]attachment      `json:"attachments"`
 	Audit       []auditEvent               `json:"audit"`
 	Queues      []map[string]string        `json:"queues"`
@@ -54,7 +68,7 @@ func main() {
 	if dataPath == "" {
 		dataPath = "/data"
 	}
-	s := &state{dataPath: dataPath, values: map[string]string{}, roles: map[string]map[string]bool{}, sessions: map[string]string{}, users: map[string]user{}, attachments: map[string]attachment{}}
+	s := &state{dataPath: dataPath, values: map[string]string{}, roles: map[string]map[string]bool{}, sessions: map[string]string{}, users: map[string]user{}, attachments: map[string]attachment{}, resetTokens: map[string]resetToken{}}
 	s.load()
 	mux := http.NewServeMux()
 	for _, register := range features() {
@@ -77,6 +91,7 @@ func (s *state) load() {
 		var p persistedState
 		if json.Unmarshal(data, &p) == nil {
 			s.values, s.roles, s.sessions, s.users, s.attachments, s.audit, s.queues, s.reminders, s.revision = p.Values, p.Roles, p.Sessions, p.Users, p.Attachments, p.Audit, p.Queues, p.Reminders, p.Revision
+			s.resetTokens = p.ResetTokens
 		}
 	}
 	if s.values == nil {
@@ -91,6 +106,9 @@ func (s *state) load() {
 	if s.users == nil {
 		s.users = map[string]user{}
 	}
+	if s.resetTokens == nil {
+		s.resetTokens = map[string]resetToken{}
+	}
 	if s.attachments == nil {
 		s.attachments = map[string]attachment{}
 	}
@@ -101,7 +119,7 @@ func (s *state) load() {
 
 func (s *state) saveLocked() {
 	_ = os.MkdirAll(s.dataPath, 0o755)
-	data, err := json.Marshal(persistedState{Values: s.values, Roles: s.roles, Sessions: s.sessions, Users: s.users, Attachments: s.attachments, Audit: s.audit, Queues: s.queues, Reminders: s.reminders, Revision: s.revision})
+	data, err := json.Marshal(persistedState{Values: s.values, Roles: s.roles, Sessions: s.sessions, Users: s.users, ResetTokens: s.resetTokens, Attachments: s.attachments, Audit: s.audit, Queues: s.queues, Reminders: s.reminders, Revision: s.revision})
 	if err == nil {
 		_ = os.WriteFile(filepath.Join(s.dataPath, "state.json"), data, 0o600)
 	}
@@ -127,7 +145,13 @@ func actorFrom(r *http.Request, s *state) string {
 	if actor := r.Header.Get("X-Actor"); actor != "" {
 		return actor
 	}
-	return s.sessions[r.Header.Get("X-Session")]
+	token := r.Header.Get("X-Session")
+	if token == "" {
+		if cookie, err := r.Cookie("c311_session"); err == nil {
+			token = cookie.Value
+		}
+	}
+	return s.sessions[token]
 }
 
 func forbidden(w http.ResponseWriter) {

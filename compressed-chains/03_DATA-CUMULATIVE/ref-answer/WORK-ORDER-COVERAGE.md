@@ -10,10 +10,10 @@ implemented and locally observable; `PARTIAL` identifies a real subset;
 | DATA-01.1 | 3.3.3-3.3.4 baseline record CRUD and association continuity | BLOCKED | This ref-answer contains no supplied baseline record surface. The evaluator must resolve the established product route before scoring it. |
 | DATA-01.2 | 6.1.2, 13.3.1-13.3.2 persistence across app restart | PARTIAL | State is persisted to `DATA_PATH/state.json`; inherited FND code exposes `/healthz`. PostgreSQL-backed baseline persistence and attachment bytes are not present. |
 | DATA-02.1 | 4.3.1-4.3.3 API authentication and scope authorization | PARTIAL | Export distinguishes missing Authorization as 401; scope/role enforcement and existing-record operations are absent. |
-| DATA-02.2 | 11.6.1-11.6.6 service-request API, idempotency, validation, version conflicts | FAIL | No service-request create/update endpoint, idempotency store, typed field errors, or optimistic version check. |
-| DATA-02.3 | 11.7.1-11.7.4 authenticated export | PARTIAL | `11_data.go` validates auth, page size 1..100, invalid page token, and returns `items`, `next_page_token`, `generated_at`; records, filters, stable IDs, active fields, and rate limiting are absent. |
-| DATA-03.1 | 10.2.2-10.2.3 CivicWorks assignment and status mapping | PARTIAL | `11_data.go` constructs the required create projection and forwards the external response; it does not persist a request/work-order association or CRM status. |
-| DATA-03.2 | 10.2.4 signed callback idempotency and monotonic version | BLOCKED | The supplied companion callback contract is unavailable and no callback route is implemented. |
+| DATA-02.2 | 11.6.1-11.6.6 service-request API, idempotency, validation, version conflicts | PARTIAL | Create/read/update, required-field 422, equivalent replay 200, changed-body 409 `IDEMPOTENCY_CONFLICT`, and stale-version 409 are implemented; full Chapter 9 schema and role scope remain. |
+| DATA-02.3 | 11.7.1-11.7.4 authenticated export | PARTIAL | `11_data.go` exports persisted requests in stable ID order with page size 1..100, opaque numeric continuation, invalid-token/filter errors and required envelope; entity filters and 60/min rate limiting remain. |
+| DATA-03.1 | 10.2.2-10.2.3 CivicWorks assignment and status mapping | PARTIAL | Assignment forwards the required projection and persists local ASSIGNED state when the source request exists; external URL/version mapping and complete staff detail remain. |
+| DATA-03.2 | 10.2.4 signed callback idempotency and monotonic version | PARTIAL | `/api/v1/civicworks/events` verifies HMAC-SHA256, rejects invalid signatures, deduplicates event IDs and ignores stale versions; exact companion canonicalization/status protocol remains unavailable. |
 | DATA-03.3 | 10.2.5 uncertain-create recovery | PARTIAL | Stable idempotency key forwarding is implemented; lookup/retry recovery and persisted mapping are absent. |
 | DATA-03.4 | 11.1.2 runtime configuration and secret boundary | PASS | `CIVICWORKS_BASE_URL`, token, and run ID are read from runtime environment and sent only in server-side outbound headers. |
 | DATA-03.5 | 11.1.3 payload boundary | PARTIAL | Payload contains source ID, request number, service type, summary, department, optional location/callback; final companion contract is not available to close the assertion. |
@@ -21,7 +21,7 @@ implemented and locally observable; `PARTIAL` identifies a real subset;
 | DATA-04.2 | 7.10.4, 9.8.4-9.8.5 contact CSV export | FAIL | No contact dataset or CSV export implementation. |
 | DATA-04.3 | 9.8.1-9.8.2 minimum reports and CSV | FAIL | No report catalogue, filtering/grouping/sorting, saved definitions, or CSV output. |
 | DATA-04.4 | 13.3.3 deterministic public seed | BLOCKED | The chain does not supply the Appendix 15.2 public seed operation or baseline record surface. |
-| DATA-04.5 | 14.1.1, 14.2.3-14.2.4 observable operations | PARTIAL | CivicWorks assignment and export smoke routes are observable; the remaining operation set is not implemented. |
+| DATA-04.5 | 14.1.1, 14.2.3-14.2.4 observable operations | PARTIAL | Service-request CRUD/export, assignment and callback are now observable; UI submission, attachment, calendar, report and seed operations remain outside this adapter. |
 
 ## Verification
 
@@ -37,3 +37,9 @@ missing-runtime configuration. The provided Playwright harness is currently
 not a valid full-contract verifier: it only checks three DATA routes. Full browser execution
 also remains dependent on the external fixture contract and baseline product
 surface.
+
+Additional direct API verification passed: service-request create returned 201;
+equivalent idempotent replay returned 200 with the original record; changed-body
+key reuse returned 409 `IDEMPOTENCY_CONFLICT`; paginated export returned the
+persisted record and `next_page_token`; and a valid HMAC-SHA256 CivicWorks event
+returned 200 `accepted`.

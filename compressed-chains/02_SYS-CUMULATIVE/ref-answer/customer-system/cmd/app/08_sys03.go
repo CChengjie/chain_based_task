@@ -13,7 +13,10 @@ func registerSYS03(s *state, mux *http.ServeMux) {
 		if r.Method == http.MethodPut {
 			// Work-order SYS-03 (7.1, 10.7): settings writes are server-authorized;
 			// versioning is exposed so callers can detect stale writes.
-			input := struct{ Key, Value string }{}
+			input := struct {
+				Key, Value string
+				Version    *int
+			}{}
 			if json.NewDecoder(r.Body).Decode(&input) != nil || input.Key == "" {
 				jsonResponse(w, 422, map[string]string{"error": "VALIDATION_ERROR"})
 				return
@@ -23,6 +26,12 @@ func registerSYS03(s *state, mux *http.ServeMux) {
 			if actor != "platform-admin" && !s.permitted(actor, "system.settings.write") {
 				s.mu.Unlock()
 				forbidden(w)
+				return
+			}
+			if input.Version != nil && *input.Version != s.revision {
+				current := s.revision
+				s.mu.Unlock()
+				jsonResponse(w, http.StatusConflict, map[string]any{"error": "VERSION_CONFLICT", "current_version": current, "retryable": false})
 				return
 			}
 			s.values[input.Key] = input.Value
@@ -40,7 +49,10 @@ func registerSYS03(s *state, mux *http.ServeMux) {
 		s.mu.Lock()
 		value := s.values[key]
 		s.mu.Unlock()
-		jsonResponse(w, 200, map[string]string{"key": key, "value": value})
+		s.mu.Lock()
+		revision := s.revision
+		s.mu.Unlock()
+		jsonResponse(w, 200, map[string]any{"key": key, "value": value, "version": revision})
 	})
 	mux.HandleFunc("/api/v1/system/applications", func(w http.ResponseWriter, r *http.Request) {
 		if !requireMethod(w, r, http.MethodGet) {
@@ -54,6 +66,14 @@ func registerSYS03(s *state, mux *http.ServeMux) {
 			return
 		}
 		locale := r.URL.Query().Get("locale")
+		if locale == "es" {
+			jsonResponse(w, 200, map[string]string{"label": "Administracion del sistema", "locale": "es"})
+			return
+		}
+		if locale == "vi" {
+			jsonResponse(w, 200, map[string]string{"label": "Quan tri he thong", "locale": "vi"})
+			return
+		}
 		if locale == "de" {
 			jsonResponse(w, 200, map[string]string{"label": "Systemverwaltung", "locale": "de"})
 			return
