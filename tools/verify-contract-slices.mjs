@@ -14,6 +14,16 @@ const annotatedIds = contractFiles.flatMap((name) =>
   [...read(name).matchAll(/ID: ([A-Z]+-[0-9.]+(?:\[[^\]]+\])?)/g)].map((match) => match[1]),
 );
 const contractIds = new Set(annotatedIds);
+const expandSelector = (selector) => {
+  const result = new Set();
+  if (selector.endsWith("*")) {
+    const prefix = selector.slice(0, -1);
+    for (const id of contractIds) if (id.startsWith(prefix)) result.add(id);
+  } else if (contractIds.has(selector)) {
+    result.add(selector);
+  }
+  return result;
+};
 const relationText = read("chain-relations.yaml");
 const sliceText = read("effective-requirement-slices.yaml");
 const chains = [...sliceText.matchAll(/^  - id: ([A-Z0-9-]+)$/gm)].map((m) => m[1]);
@@ -61,9 +71,7 @@ for (const line of sliceText.split(/\r?\n/)) {
   const selectorList = line.match(/^    selectors: \[(.*)\]$/);
   if (!selectorList || !currentOwner) continue;
   for (const selector of selectorList[1].split(", ")) {
-    const prefix = selector.trim().slice(0, -1);
-    for (const id of contractIds) {
-      if (!id.startsWith(prefix)) continue;
+    for (const id of expandSelector(selector.trim())) {
       const owners = ownerMatches.get(id) ?? [];
       owners.push(currentOwner);
       ownerMatches.set(id, owners);
@@ -72,8 +80,7 @@ for (const line of sliceText.split(/\r?\n/)) {
 }
 
 for (const selector of selectors) {
-  const prefix = selector.slice(0, -1);
-  if (![...contractIds].some((id) => id.startsWith(prefix))) {
+  if (!expandSelector(selector).size) {
     errors.push(`selector matches no provision: ${selector}`);
   }
 }
@@ -114,8 +121,7 @@ const chainSection = sliceText.split("\nchains:\n")[1] ?? "";
 const expandSelectors = (values) => {
   const result = new Set();
   for (const selector of values.split(",").map((value) => value.trim()).filter(Boolean)) {
-    const prefix = selector.endsWith("*") ? selector.slice(0, -1) : selector;
-    for (const id of contractIds) if (id.startsWith(prefix)) result.add(id);
+    for (const id of expandSelector(selector)) result.add(id);
   }
   return result;
 };
@@ -170,9 +176,9 @@ for (const match of relationText.matchAll(/^    (?:from_chain|to_chain): ([A-Z0-
   if (!chains.includes(match[1])) errors.push(`relation references unknown chain: ${match[1]}`);
 }
 
-if (annotatedIds.length !== 822 || contractIds.size !== 822) {
+if (annotatedIds.length !== 986 || contractIds.size !== 986) {
   errors.push(
-    `expected 822 annotations and 822 unique provision IDs, found ${annotatedIds.length} annotations and ${contractIds.size} unique IDs`,
+    `expected 986 annotations and 986 unique provision IDs, found ${annotatedIds.length} annotations and ${contractIds.size} unique IDs`,
   );
 }
 
