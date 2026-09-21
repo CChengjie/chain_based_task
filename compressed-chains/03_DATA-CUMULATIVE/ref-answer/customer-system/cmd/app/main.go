@@ -18,14 +18,17 @@ type auditEvent struct {
 	Metadata                    map[string]string
 }
 type serviceRequest struct {
-	ID           string         `json:"id"`
-	Requester    map[string]any `json:"requester"`
-	ServiceType  string         `json:"service_type"`
-	Summary      string         `json:"summary"`
-	Status       string         `json:"status"`
-	Version      int            `json:"version"`
-	UpdatedAt    string         `json:"updated_at"`
-	CustomFields map[string]any `json:"custom_fields,omitempty"`
+	ID                  string         `json:"id"`
+	Requester           map[string]any `json:"requester"`
+	ServiceType         string         `json:"service_type"`
+	Summary             string         `json:"summary"`
+	Status              string         `json:"status"`
+	ExternalWorkOrderID string         `json:"external_work_order_id,omitempty"`
+	ExternalStatusURL   string         `json:"external_status_url,omitempty"`
+	ExternalVersion     int            `json:"external_version,omitempty"`
+	Version             int            `json:"version"`
+	UpdatedAt           string         `json:"updated_at"`
+	CustomFields        map[string]any `json:"custom_fields,omitempty"`
 }
 type idempotencyRecord struct {
 	Fingerprint string `json:"fingerprint"`

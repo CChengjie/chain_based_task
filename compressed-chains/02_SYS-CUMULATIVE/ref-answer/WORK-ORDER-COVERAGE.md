@@ -15,7 +15,7 @@ this chain.
 | SYS-01.4 | 4.3.3 and 6.5.1 UI and service enforce the same decision | PARTIAL | Direct API gate is present; no actual City311 UI route or record operation is supplied. |
 | SYS-01.5 | management writes require independent authorization | PASS | Role grant/revoke and user creation now require an authenticated platform admin or explicit write permission. |
 | SYS-02.1 | 3.3.2 seeded staff login/logout | PASS | `07_sys02.go` verifies seeded credentials and removes the session on logout; local route smoke passes. |
-| SYS-02.2 | 7.5.1-7.5.4 OIDC/SAML, claim validation, linking, federated logout/errors | PARTIAL | OIDC discovery/token plumbing exists in `identity.go`; SAML, claim provisioning, consented linking, and callback logout are absent. |
+| SYS-02.2 | 7.5.1-7.5.4 OIDC/SAML, claim validation, linking, federated logout/errors | PARTIAL | OIDC discovery/token plumbing exists in `identity.go`; the external mock now provides deterministic SAML metadata/assertion, but product claim provisioning, consented linking, and callback logout are absent. |
 | SYS-02.3 | 6.5.2 secure auth-cookie attributes | PASS | `07_sys02.go` sets and clears an HttpOnly, SameSite=Lax cookie; Secure is enabled for `APP_ENV=production`. |
 | SYS-02.4 | 6.5.4 secret redaction | PARTIAL | Provider errors are generic and runtime secrets are not returned; complete browser/readback verification is unavailable. |
 | SYS-02.5 | 10.5.1-10.5.6 password and identifier lifecycle | PARTIAL | Current-password change, 12..128/three-class strength checks, 15-minute one-time reset tokens, and session revocation are implemented; identifier collision, audit notification delivery, and public mail parity remain. |
