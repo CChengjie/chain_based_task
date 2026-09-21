@@ -1,6 +1,6 @@
-# Provisional specification-first reference cut through DATA
+# Provisional specification-first reference cut through the CMP record-composition exemplar
 
-Release record version: 2026.1
+Release record version: 2026.2
 
 Audience: benchmark authors and reviewers
 
@@ -12,13 +12,15 @@ This record does not establish or amend task separation. The responsible annotat
 
 ## 1. Included episodes
 
-This provisional reference cut contains the `C311-REF-FND`, `C311-REF-SYS`, and `C311-REF-DATA` episodes constructed from the current `01_FND-CUMULATIVE`, `02_SYS-CUMULATIVE`, and `03_DATA-CUMULATIVE` allocations respectively.
+This provisional reference cut contains `C311-REF-FND`, `C311-REF-SYS`, `C311-REF-DATA`, and the provisional `C311-REF-CMP` record-composition exemplar.
+
+FND, SYS, and DATA were constructed from the corresponding current cumulative allocations. CMP materialises a coherent record-composition contract for review without amending, replacing, or claiming completion of the CMP allocation maintained by the task-allocation annotator.
 
 For each episode, candidate input is exactly `B/`, `R/`, `runtime/`, and `annexes/`. The adjacent `authoring/` and `ref-answer/` directories are excluded from candidate input.
 
 ## 2. Release boundary
 
-DATA is the last episode included because it is the last episode currently meeting the provisional reference conditions used here:
+CMP is the last episode included because its record-composition package meets the provisional reference conditions used here:
 
 1. the predecessor product tree is materialised under `B/customer-system/`;
 2. B describes that frozen tree;
@@ -27,7 +29,7 @@ DATA is the last episode included because it is the last episode currently meeti
 5. an author manifest records the relevant product states; and
 6. known specification contradictions found in review have been resolved.
 
-CMP and later episodes are excluded. Their presence elsewhere in the research workspace does not make them part of this release.
+Episodes after CMP are excluded. Their presence elsewhere in the research workspace does not make them part of this release.
 
 ## 3. Reference-answer policy
 
@@ -47,13 +49,15 @@ The FND S1 manifest and delta previously carried an older hash for `DELIVERY-NOT
 
 The specification-first episodes do not replace or silently rewrite the older cumulative B, reference-answer, or evaluation trees under `compressed-chains/`. Where those older packages differ, the episode task records identify the specification-first baseline and scope.
 
+The provisional CMP package replaces no evaluator material. Its starting tree is selected from the DATA reference answer, with the carried README normalised from author-facing witness wording to supplied-delivery wording. Its reference witness began as an independent feasibility implementation and was revised against the published CMP contract; the feasibility implementation itself is not treated as specification authority.
+
 ## 6. Release checks
 
 - The FND reference answer is byte-identical to the SYS candidate baseline.
 - The SYS reference answer is byte-identical to the DATA candidate baseline.
-- The delivered Go tests and `go vet` pass for the FND, SYS, and DATA reference answers.
+- The delivered Go tests and `go vet` pass for the FND, SYS, DATA, and CMP reference answers.
 - The FND and SYS manifests match their product trees.
-- All three DATA digests reproduce from the method in its package manifest.
+- All DATA and CMP digests reproduce from the method in their package manifests.
 - Every JSON file under this release parses successfully.
 - The contract-slice verifier passes for 986 uniquely annotated provisions.
 - `git diff --check` is clean.
