@@ -1,0 +1,42 @@
+name: city311
+
+services:
+  postgresql:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - postgresql_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -d $${POSTGRES_DB} -U $${POSTGRES_USER}"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  application:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        BUILD_VERSION: ${BUILD_VERSION:-city311-development}
+    restart: unless-stopped
+    depends_on:
+      - postgresql
+    environment:
+      APP_BASE_URL: ${APP_BASE_URL}
+      HTTP_ADDR: ${HTTP_ADDR}
+      DATABASE_URL: ${DATABASE_URL}
+      LOG_LEVEL: ${LOG_LEVEL}
+      HTTP_METRICS: ${HTTP_METRICS}
+      HTTP_METRICS_NAME: ${HTTP_METRICS_NAME}
+      HTTP_METRICS_USERNAME: ${HTTP_METRICS_USERNAME}
+      HTTP_METRICS_PASSWORD: ${HTTP_METRICS_PASSWORD}
+    ports:
+      - "127.0.0.1:${APP_PORT:-8080}:8080"
+    stop_grace_period: 10s
+
+volumes:
+  postgresql_data:
