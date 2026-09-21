@@ -2,6 +2,8 @@
 
 Status: current delivery
 
+Work order version: 2026.1
+
 The City requires the complete server foundation for City311: a source-built server component, its persistent PostgreSQL deployment, the operational diagnostics that must be in place before business APIs are introduced, a repeatable migration and provisioning foundation, and the localised public help and vocabulary on which the portal will be built. This work order, the accompanying B documents, the runtime documents, and the annex form the complete specification for this delivery.
 
 The supplied runtime selects the application origin, the listen address, the database names and credentials, the value of `DATABASE_URL`, and the logging and metrics values used in this delivery. The City has also supplied its public translation catalogue as `annexes/translation-catalogue.json`.
