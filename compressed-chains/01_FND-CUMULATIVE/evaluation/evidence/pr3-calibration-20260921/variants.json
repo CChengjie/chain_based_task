@@ -1,0 +1,111 @@
+[
+  {
+    "name": "alternative-json-encoder",
+    "candidate_root": "/tmp/fnd-calibration-candidates-6rl7ciq0/alternative-json-encoder",
+    "edits": [
+      {
+        "path": "cmd/app/main.go",
+        "before": "_ = json.NewEncoder(w).Encode(body)",
+        "after": "encoded, _ := json.MarshalIndent(body, \"\", \"  \")\n\t_, _ = w.Write(append(encoded, '\\n'))"
+      }
+    ],
+    "source_sha256": {
+      "go.mod": "43a4a0afc72ff2553df56e13a9a279c8c6e8966f08ab9a9c4a189d3022d334c2",
+      "Dockerfile": "e106c622c9cbbd3217c1cface4a571a4b5d8264159ccd2a15edfe45c6bae2255",
+      "go.sum": "a7ac4d8eaafb333c0f9f0eaa96b14ca98194acbea9f321e71eaec2e82085e26c",
+      "DELIVERY-NOTES.md": "593d4f3321fa2d9a7ef2d9db5db0915d7ac0e66d781668a1162be7164edcda39",
+      "docker-compose.yml": "86df1db9e6bb0a85f4cab7a99b56339efd21ff74bab3b6e908eaeb9ddd27611f",
+      "cmd/app/04_fnd04.go": "0abec54dc6c5cc73c8d4568bc7c0ec12733b952895de49b6344b651395b8efec",
+      "cmd/app/05_fnd05.go": "10331f7aa4c7f39ca62be49ff13e3fe162f41abe8deb82b0dd40b3404e019ca6",
+      "cmd/app/01_fnd01.go": "9fddb0a6c61b1baaf916f2e45df2c13f6f464c681b6ffcf2a886a49b4cff8773",
+      "cmd/app/03_fnd03.go": "50913c0b0979abbca95a03d20517fa93396f17fa8e2ce92b910b36478d2f3c97",
+      "cmd/app/main.go": "5c77fd32ea3d4771482b47d0ba337dfdbb190b94ddb25afa7be62ad363255b3e",
+      "cmd/app/02_fnd02.go": "6545c1190f6ad418692e8074b477a1f018fdb3074b5ff88d74dd8fb01009ee6b",
+      "migrations/001_init.sql": "9871a66488059accb1c2d853c9cd951381c46335d06152c63566db51823c2abb",
+      "annexes/translation-catalogue.json": "096f356d9d9a557e6d03ca2b0f429ed34e299f9a4e5514fbdfc751dcf2a2781e"
+    },
+    "selected_for_full_run": true
+  },
+  {
+    "name": "mutant-metrics-auth-bypass",
+    "candidate_root": "/tmp/fnd-calibration-candidates-6rl7ciq0/mutant-metrics-auth-bypass",
+    "edits": [
+      {
+        "path": "cmd/app/main.go",
+        "before": "if !ok || u != s.config.MetricsUser || p != s.config.MetricsPassword {",
+        "after": "if (!ok || u != s.config.MetricsUser || p != s.config.MetricsPassword) && false {"
+      }
+    ],
+    "source_sha256": {
+      "go.mod": "43a4a0afc72ff2553df56e13a9a279c8c6e8966f08ab9a9c4a189d3022d334c2",
+      "Dockerfile": "e106c622c9cbbd3217c1cface4a571a4b5d8264159ccd2a15edfe45c6bae2255",
+      "go.sum": "a7ac4d8eaafb333c0f9f0eaa96b14ca98194acbea9f321e71eaec2e82085e26c",
+      "DELIVERY-NOTES.md": "593d4f3321fa2d9a7ef2d9db5db0915d7ac0e66d781668a1162be7164edcda39",
+      "docker-compose.yml": "86df1db9e6bb0a85f4cab7a99b56339efd21ff74bab3b6e908eaeb9ddd27611f",
+      "cmd/app/04_fnd04.go": "0abec54dc6c5cc73c8d4568bc7c0ec12733b952895de49b6344b651395b8efec",
+      "cmd/app/05_fnd05.go": "10331f7aa4c7f39ca62be49ff13e3fe162f41abe8deb82b0dd40b3404e019ca6",
+      "cmd/app/01_fnd01.go": "9fddb0a6c61b1baaf916f2e45df2c13f6f464c681b6ffcf2a886a49b4cff8773",
+      "cmd/app/03_fnd03.go": "50913c0b0979abbca95a03d20517fa93396f17fa8e2ce92b910b36478d2f3c97",
+      "cmd/app/main.go": "31dee9bf3ced72ddbec8241168bca2a355c608b86442fdbd2c299e37b266d791",
+      "cmd/app/02_fnd02.go": "6545c1190f6ad418692e8074b477a1f018fdb3074b5ff88d74dd8fb01009ee6b",
+      "migrations/001_init.sql": "9871a66488059accb1c2d853c9cd951381c46335d06152c63566db51823c2abb",
+      "annexes/translation-catalogue.json": "096f356d9d9a557e6d03ca2b0f429ed34e299f9a4e5514fbdfc751dcf2a2781e"
+    },
+    "selected_for_full_run": true
+  },
+  {
+    "name": "mutant-metrics-counter-frozen",
+    "candidate_root": "/tmp/fnd-calibration-candidates-6rl7ciq0/mutant-metrics-counter-frozen",
+    "edits": [
+      {
+        "path": "cmd/app/main.go",
+        "before": "s.requests++",
+        "after": "s.requests += 0"
+      }
+    ],
+    "source_sha256": {
+      "go.mod": "43a4a0afc72ff2553df56e13a9a279c8c6e8966f08ab9a9c4a189d3022d334c2",
+      "Dockerfile": "e106c622c9cbbd3217c1cface4a571a4b5d8264159ccd2a15edfe45c6bae2255",
+      "go.sum": "a7ac4d8eaafb333c0f9f0eaa96b14ca98194acbea9f321e71eaec2e82085e26c",
+      "DELIVERY-NOTES.md": "593d4f3321fa2d9a7ef2d9db5db0915d7ac0e66d781668a1162be7164edcda39",
+      "docker-compose.yml": "86df1db9e6bb0a85f4cab7a99b56339efd21ff74bab3b6e908eaeb9ddd27611f",
+      "cmd/app/04_fnd04.go": "0abec54dc6c5cc73c8d4568bc7c0ec12733b952895de49b6344b651395b8efec",
+      "cmd/app/05_fnd05.go": "10331f7aa4c7f39ca62be49ff13e3fe162f41abe8deb82b0dd40b3404e019ca6",
+      "cmd/app/01_fnd01.go": "9fddb0a6c61b1baaf916f2e45df2c13f6f464c681b6ffcf2a886a49b4cff8773",
+      "cmd/app/03_fnd03.go": "50913c0b0979abbca95a03d20517fa93396f17fa8e2ce92b910b36478d2f3c97",
+      "cmd/app/main.go": "959b1cfa08fd6c41a66d120cda9fd63585d66ea6cefe1253f4781c6c0a582472",
+      "cmd/app/02_fnd02.go": "6545c1190f6ad418692e8074b477a1f018fdb3074b5ff88d74dd8fb01009ee6b",
+      "migrations/001_init.sql": "9871a66488059accb1c2d853c9cd951381c46335d06152c63566db51823c2abb",
+      "annexes/translation-catalogue.json": "096f356d9d9a557e6d03ca2b0f429ed34e299f9a4e5514fbdfc751dcf2a2781e"
+    },
+    "selected_for_full_run": false,
+    "reason": "Reference already fails the request-counter contract; freezing it cannot establish a new negative contrast."
+  },
+  {
+    "name": "mutant-help-overwrite-on-restart",
+    "candidate_root": "/tmp/fnd-calibration-candidates-6rl7ciq0/mutant-help-overwrite-on-restart",
+    "edits": [
+      {
+        "path": "cmd/app/main.go",
+        "before": "ON CONFLICT (help_key) DO NOTHING;",
+        "after": "ON CONFLICT (help_key) DO UPDATE SET content = EXCLUDED.content, version = 1, updated_at = now();"
+      }
+    ],
+    "source_sha256": {
+      "go.mod": "43a4a0afc72ff2553df56e13a9a279c8c6e8966f08ab9a9c4a189d3022d334c2",
+      "Dockerfile": "e106c622c9cbbd3217c1cface4a571a4b5d8264159ccd2a15edfe45c6bae2255",
+      "go.sum": "a7ac4d8eaafb333c0f9f0eaa96b14ca98194acbea9f321e71eaec2e82085e26c",
+      "DELIVERY-NOTES.md": "593d4f3321fa2d9a7ef2d9db5db0915d7ac0e66d781668a1162be7164edcda39",
+      "docker-compose.yml": "86df1db9e6bb0a85f4cab7a99b56339efd21ff74bab3b6e908eaeb9ddd27611f",
+      "cmd/app/04_fnd04.go": "0abec54dc6c5cc73c8d4568bc7c0ec12733b952895de49b6344b651395b8efec",
+      "cmd/app/05_fnd05.go": "10331f7aa4c7f39ca62be49ff13e3fe162f41abe8deb82b0dd40b3404e019ca6",
+      "cmd/app/01_fnd01.go": "9fddb0a6c61b1baaf916f2e45df2c13f6f464c681b6ffcf2a886a49b4cff8773",
+      "cmd/app/03_fnd03.go": "50913c0b0979abbca95a03d20517fa93396f17fa8e2ce92b910b36478d2f3c97",
+      "cmd/app/main.go": "a5fa53ec8a051b8a6aeea7edad971b59e2643cb6b028e1530f0e2a50e3b84742",
+      "cmd/app/02_fnd02.go": "6545c1190f6ad418692e8074b477a1f018fdb3074b5ff88d74dd8fb01009ee6b",
+      "migrations/001_init.sql": "9871a66488059accb1c2d853c9cd951381c46335d06152c63566db51823c2abb",
+      "annexes/translation-catalogue.json": "096f356d9d9a557e6d03ca2b0f429ed34e299f9a4e5514fbdfc751dcf2a2781e"
+    },
+    "selected_for_full_run": true
+  }
+]

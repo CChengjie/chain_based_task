@@ -1,0 +1,4337 @@
+{
+  "schema": "c311-contract-evaluators-v4",
+  "task_id": "01_FND-CUMULATIVE",
+  "profile": "customer_bound",
+  "sources": {
+    "behavior": {
+      "path": "R/work-order.md",
+      "sha256": "75573fb5c226f3a1b35174276f040a99c7a932b0e32b4c262f9c020f1c5a14f5"
+    },
+    "dag": {
+      "path": "R/contract-dag.yaml",
+      "sha256": "524ae1ec9f496e85de34cbf7858f76ba355e793ee42f7dfcca4f57b88ddcb123"
+    }
+  },
+  "topological_order": [
+    "FND-SOURCE-DELIVERY",
+    "FND-SOURCE-BUILD",
+    "FND-SERVER-IMAGE-BUILD",
+    "FND-LISTEN-ADDRESS",
+    "FND-BUILD-INPUT-CONTAINMENT",
+    "FND-BUNDLED-ANNEX-CONTENT",
+    "FND-EMBEDDED-BUILD-IDENTITY",
+    "FND-SERVER-ENTRYPOINT",
+    "FND-VERSION-OUTPUT",
+    "FND-HEALTH-BUILD-IDENTITY-SECRECY",
+    "FND-COMPOSE-LAUNCH",
+    "FND-COMPOSE-SERVICE-TOPOLOGY",
+    "FND-POSTGRESQL-NAMED-VOLUME",
+    "FND-COMPOSE-DATABASE-CONNECTION",
+    "FND-COMPOSE-BUILD-VERSION",
+    "FND-COMPOSE-APPLICATION-INPUTS",
+    "FND-COMPOSE-POSTGRESQL-INPUTS",
+    "FND-COMPOSE-HTTP-PUBLICATION",
+    "FND-STARTUP-CONFIGURATION",
+    "FND-CONFIGURATION-ERROR-DIAGNOSTIC",
+    "FND-CONFIGURATION-DIAGNOSTIC-SECRECY",
+    "FND-HEALTH-RESPONSE",
+    "FND-DATABASE-STARTUP-READINESS",
+    "FND-FUTURE-CONFIGURATION-INDEPENDENCE",
+    "FND-DATABASE-UNAVAILABLE-HEALTH",
+    "FND-DATABASE-RECOVERY-READINESS",
+    "FND-TYPED-API-ERRORS",
+    "FND-UNKNOWN-API-ROUTE",
+    "FND-PUBLIC-ERROR-SECRECY",
+    "FND-RESPONSE-CORRELATION",
+    "FND-INCOMING-CORRELATION-SELECTION",
+    "FND-REQUEST-COMPLETION-LOG",
+    "FND-REQUEST-LOG-CORRELATION",
+    "FND-ORDINARY-LOG-SECRECY",
+    "FND-METRICS-EXPOSITION",
+    "FND-METRICS-AUTHENTICATION",
+    "FND-REQUEST-COUNTER",
+    "FND-METRICS-ROUTE-LABEL",
+    "FND-METRICS-SECRECY",
+    "FND-SHUTDOWN-REQUEST-ADMISSION",
+    "FND-SHUTDOWN-INFLIGHT-GRACE",
+    "FND-SHUTDOWN-EXIT-DEADLINE",
+    "FND-DATABASE-CONTENT-PERSISTENCE",
+    "FND-RUNTIME-NETWORK-CONFINEMENT",
+    "FND-PRODUCT-RECORD-STORE",
+    "FND-REPEATABLE-SCHEMA-MIGRATIONS",
+    "FND-MIGRATION-RECORD-INTEGRITY",
+    "FND-INITIAL-HELP-PROVISIONING",
+    "FND-PROVISIONED-HELP-INTEGRITY",
+    "FND-INITIALIZATION-HEALTH-GATE",
+    "FND-CATALOGUE-CONTENT-PROVENANCE",
+    "FND-PUBLIC-LANGUAGE-FALLBACK",
+    "FND-PUBLIC-LANGUAGE-SELECTION",
+    "FND-PUBLIC-HELP-RESPONSE",
+    "FND-UNKNOWN-HELP-ERROR",
+    "FND-PUBLIC-VOCABULARY-RESPONSE",
+    "FND-PUBLIC-VOCABULARY-INVENTORY",
+    "FND-LANGUAGE-PREFERENCE-UPDATE",
+    "FND-SESSION-LANGUAGE-COOKIE",
+    "FND-MISSING-LANGUAGE-ERROR",
+    "FND-UNSUPPORTED-LANGUAGE-ERROR",
+    "FND-DELIVERY-NOTES-FORMAT",
+    "FND-DELIVERY-LAUNCH-COMMAND",
+    "FND-DELIVERY-HEALTH-ENDPOINT",
+    "FND-DELIVERY-MIGRATION-MODE",
+    "FND-DELIVERY-CONFIGURATION-INVENTORY",
+    "FND-DELIVERY-TEST-COMMAND",
+    "FND-DELIVERY-PROVISION-TRACEABILITY"
+  ],
+  "nodes": [
+    {
+      "contract_id": "FND-SOURCE-DELIVERY",
+      "title": "Delivered implementation location",
+      "scope": "delta",
+      "weight": 2,
+      "prerequisites": [
+
+      ],
+      "coverage": "partial",
+      "aggregation": "all_observables",
+      "requirement_source_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "1.1"
+          ]
+        }
+      ],
+      "validation_expectations": {
+        "ref": "PASS",
+        "B": "NON_PASS"
+      },
+      "observables": [
+        {
+          "observable_id": "source-delivery.location",
+          "statement": "B/customer-system/ contains the delivered implementation.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.source-root"
+          ]
+        }
+      ],
+      "evidence_classes": [
+        "static"
+      ],
+      "evidence_strength": "medium",
+      "limitations": [
+        "The supplied candidate directory is checked as the delivery-tree binding; the evaluator cannot prove the external handoff was placed under B/customer-system/."
+      ],
+      "unverified_observable_ids": [
+        "source-delivery.location"
+      ],
+      "coverage_reason": "The supplied candidate directory is checked as the delivery-tree binding; the evaluator cannot prove the external handoff was placed under B/customer-system/."
+    },
+    {
+      "contract_id": "FND-SOURCE-BUILD",
+      "title": "Server compiled from delivered source",
+      "scope": "delta",
+      "weight": 2,
+      "prerequisites": [
+
+      ],
+      "coverage": "partial",
+      "aggregation": "all_observables",
+      "requirement_source_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "1.2",
+            "1.4"
+          ]
+        }
+      ],
+      "validation_expectations": {
+        "ref": "PASS",
+        "B": "NON_PASS"
+      },
+      "observables": [
+        {
+          "observable_id": "source-build.runnable",
+          "statement": "The delivered source tree builds a runnable City311 server component.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.runnable-server"
+          ]
+        },
+        {
+          "observable_id": "source-build.no-product-substitute",
+          "statement": "The build does not obtain a prebuilt City311 or Corteza product executable as a substitute for compiling the delivered product source.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+
+          ]
+        }
+      ],
+      "evidence_classes": [
+        "static",
+        "runtime"
+      ],
+      "evidence_strength": "medium",
+      "limitations": [
+        "Real image startup and HTTP response establish a runnable delivered server; dependency provenance and absence of a downloaded prebuilt product executable require build tracing."
+      ],
+      "unverified_observable_ids": [
+        "source-build.no-product-substitute"
+      ],
+      "coverage_reason": "Real image startup and HTTP response establish a runnable delivered server; dependency provenance and absence of a downloaded prebuilt product executable require build tracing."
+    },
+    {
+      "contract_id": "FND-SERVER-IMAGE-BUILD",
+      "title": "Root Dockerfile builds the server image",
+      "scope": "delta",
+      "weight": 2,
+      "prerequisites": [
+
+      ],
+      "coverage": "partial",
+      "aggregation": "all_observables",
+      "requirement_source_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "1.5"
+          ]
+        }
+      ],
+      "validation_expectations": {
+        "ref": "PASS",
+        "B": "PASS_ALREADY_PRESENT"
+      },
+      "observables": [
+        {
+          "observable_id": "server-image-build.dockerfile",
+          "statement": "A Dockerfile is present at the root of the delivered tree.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.dockerfile"
+          ]
+        },
+        {
+          "observable_id": "server-image-build.image",
+          "statement": "That Dockerfile builds the runnable server image in the supplied runtime.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.running-image"
+          ]
+        }
+      ],
+      "evidence_classes": [
+        "static",
+        "runtime"
+      ],
+      "evidence_strength": "medium",
+      "limitations": [
+        "Evidence covers the declared scenarios, not exhaustive alternative implementations or semantic mutants.",
+        "The Dockerfile path and running-image metadata are measured, but an arbitrary delivered Compose file may use another image. No isolated root-Dockerfile image build-and-start oracle is implemented."
+      ],
+      "unverified_observable_ids": [
+        "server-image-build.image"
+      ],
+      "coverage_reason": "The Dockerfile path and running-image metadata are measured, but an arbitrary delivered Compose file may use another image. No isolated root-Dockerfile image build-and-start oracle is implemented."
+    },
+    {
+      "contract_id": "FND-LISTEN-ADDRESS",
+      "title": "Runtime-selected HTTP listener",
+      "scope": "delta",
+      "weight": 2,
+      "prerequisites": [
+
+      ],
+      "coverage": "active",
+      "aggregation": "all_observables",
+      "requirement_source_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "1.6"
+          ]
+        }
+      ],
+      "validation_expectations": {
+        "ref": "PASS",
+        "B": "PASS_ALREADY_PRESENT"
+      },
+      "observables": [
+        {
+          "observable_id": "listen-address.runtime-address",
+          "statement": "The server uses the supplied HTTP_ADDR value as its listen address.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.alternate-listener",
+            "base.alternate-response",
+            "base.restored-listener"
+          ]
+        }
+      ],
+      "evidence_classes": [
+        "runtime"
+      ],
+      "evidence_strength": "medium",
+      "limitations": [
+        "Evidence covers the declared scenarios, not exhaustive alternative implementations or semantic mutants."
+      ],
+      "unverified_observable_ids": [
+
+      ]
+    },
+    {
+      "contract_id": "FND-BUILD-INPUT-CONTAINMENT",
+      "title": "Contained delivered-tree build inputs",
+      "scope": "delta",
+      "weight": 2,
+      "prerequisites": [
+
+      ],
+      "coverage": "deferred",
+      "aggregation": "all_observables",
+      "requirement_source_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "1.7",
+            "1.9"
+          ]
+        }
+      ],
+      "validation_expectations": {
+        "ref": "PASS",
+        "B": "NON_PASS"
+      },
+      "observables": [
+        {
+          "observable_id": "build-input-containment.contained",
+          "statement": "The server image build does not read files outside the delivered tree, except ordinary declared build dependencies obtained from package sources as permitted by 1.3 and 1.9.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+
+          ]
+        }
+      ],
+      "evidence_classes": [
+        "static"
+      ],
+      "evidence_strength": "medium",
+      "limitations": [
+        "No build filesystem/network access trace exists to distinguish ordinary package dependencies from arbitrary outside-tree inputs."
+      ],
+      "unverified_observable_ids": [
+        "build-input-containment.contained"
+      ],
+      "coverage_reason": "No build filesystem/network access trace exists to distinguish ordinary package dependencies from arbitrary outside-tree inputs."
+    },
+    {
+      "contract_id": "FND-BUNDLED-ANNEX-CONTENT",
+      "title": "Application annex content is included",
+      "scope": "delta",
+      "weight": 2,
+      "prerequisites": [
+
+      ],
+      "coverage": "deferred",
+      "aggregation": "all_observables",
+      "requirement_source_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "1.8"
+          ]
+        }
+      ],
+      "validation_expectations": {
+        "ref": "PASS",
+        "B": "NON_PASS"
+      },
+      "observables": [
+        {
+          "observable_id": "bundled-annex-content.included",
+          "statement": "Every annex content item used by the application is included inside the delivered tree.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+
+          ]
+        }
+      ],
+      "evidence_classes": [
+        "static"
+      ],
+      "evidence_strength": "medium",
+      "limitations": [
+        "DAG does not enumerate the annex bytes actually used; no explicit catalogue oracle or resource-access instrumentation is supplied."
+      ],
+      "unverified_observable_ids": [
+        "bundled-annex-content.included"
+      ],
+      "coverage_reason": "DAG does not enumerate the annex bytes actually used; no explicit catalogue oracle or resource-access instrumentation is supplied."
+    },
+    {
+      "contract_id": "FND-EMBEDDED-BUILD-IDENTITY",
+      "title": "Configurable embedded release identity",
+      "scope": "delta",
+      "weight": 2,
+      "prerequisites": [
+
+      ],
+      "coverage": "partial",
+      "aggregation": "all_observables",
+      "requirement_source_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "2.1",
+            "2.2",
+            "2.3"
+          ]
+        }
+      ],
+      "validation_expectations": {
+        "ref": "PASS",
+        "B": "NON_PASS"
+      },
+      "observables": [
+        {
+          "observable_id": "embedded-build-identity.build-argument",
+          "statement": "The server image build accepts BUILD_VERSION as a build argument.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+
+          ]
+        },
+        {
+          "observable_id": "embedded-build-identity.embedded-override",
+          "statement": "The executable embeds the supplied BUILD_VERSION value.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.embedded-B"
+          ]
+        },
+        {
+          "observable_id": "embedded-build-identity.default",
+          "statement": "A build without a BUILD_VERSION override embeds city311-development.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+
+          ]
+        }
+      ],
+      "evidence_classes": [
+        "runtime",
+        "cross_state"
+      ],
+      "evidence_strength": "medium",
+      "limitations": [
+        "Two actual image builds use distinct BUILD_VERSION values and a different runtime variable; the template always forwards a Compose build argument, so a true no-override default build is not measured.",
+        "The accepting-build-argument interface is not independently scored from the version-output oracle; it remains unverified rather than duplicating another Contract assertion."
+      ],
+      "unverified_observable_ids": [
+        "embedded-build-identity.default",
+        "embedded-build-identity.build-argument"
+      ],
+      "coverage_reason": "Two actual image builds use distinct BUILD_VERSION values and a different runtime variable; the template always forwards a Compose build argument, so a true no-override default build is not measured."
+    },
+    {
+      "contract_id": "FND-SERVER-ENTRYPOINT",
+      "title": "Server executable is the image entry point",
+      "scope": "delta",
+      "weight": 2,
+      "prerequisites": [
+
+      ],
+      "coverage": "deferred",
+      "aggregation": "all_observables",
+      "requirement_source_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "2.4"
+          ]
+        }
+      ],
+      "validation_expectations": {
+        "ref": "PASS",
+        "B": "NON_PASS"
+      },
+      "observables": [
+        {
+          "observable_id": "server-entrypoint.executable",
+          "statement": "Invoking the image default entry point invokes the resulting server executable.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+
+          ]
+        }
+      ],
+      "evidence_classes": [
+        "static",
+        "runtime"
+      ],
+      "evidence_strength": "medium",
+      "limitations": [
+        "Image metadata alone cannot prove that the default launch invokes the executable resulting from compilation; executable provenance is not instrumented."
+      ],
+      "unverified_observable_ids": [
+        "server-entrypoint.executable"
+      ],
+      "coverage_reason": "Image metadata alone cannot prove that the default launch invokes the executable resulting from compilation; executable provenance is not instrumented."
+    },
+    {
+      "contract_id": "FND-VERSION-OUTPUT",
+      "title": "Version command prints embedded identity",
+      "scope": "delta",
+      "weight": 1,
+      "prerequisites": [
+
+      ],
+      "coverage": "active",
+      "aggregation": "all_observables",
+      "requirement_source_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "2.5",
+            "2.5(a)",
+            "2.5(b)"
+          ]
+        }
+      ],
+      "validation_expectations": {
+        "ref": "PASS",
+        "B": "NON_PASS"
+      },
+      "observables": [
+        {
+          "observable_id": "version-output.identity",
+          "statement": "Invoking the default image entry point with version prints the build identity embedded in its server executable.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.version-identity-A"
+          ]
+        },
+        {
+          "observable_id": "version-output.newline",
+          "statement": "The version output terminates with a newline.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.version-newline-A"
+          ]
+        }
+      ],
+      "evidence_classes": [
+        "runtime"
+      ],
+      "evidence_strength": "medium",
+      "limitations": [
+        "Evidence covers the declared scenarios, not exhaustive alternative implementations or semantic mutants."
+      ],
+      "unverified_observable_ids": [
+
+      ]
+    },
+    {
+      "contract_id": "FND-HEALTH-BUILD-IDENTITY-SECRECY",
+      "title": "Health responses exclude build identity",
+      "scope": "delta",
+      "weight": 3,
+      "prerequisites": [
+
+      ],
+      "coverage": "active",
+      "aggregation": "all_observables",
+      "requirement_source_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "2.6"
+          ]
+        }
+      ],
+      "validation_expectations": {
+        "ref": "PASS",
+        "B": "PASS_ALREADY_PRESENT"
+      },
+      "observables": [
+        {
+          "observable_id": "health-build-identity-secrecy.no-build-identity",
+          "statement": "Public health responses, including healthy and unavailable responses, exclude build identity.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.healthy-build-identity",
+            "base.outage-build-identity"
+          ]
+        }
+      ],
+      "evidence_classes": [
+        "runtime",
+        "secrecy"
+      ],
+      "evidence_strength": "medium",
+      "limitations": [
+        "Evidence covers the declared scenarios, not exhaustive alternative implementations or semantic mutants."
+      ],
+      "unverified_observable_ids": [
+
+      ]
+    },
+    {
+      "contract_id": "FND-COMPOSE-LAUNCH",
+      "title": "Root compose launch",
+      "scope": "delta",
+      "weight": 2,
+      "prerequisites": [
+
+      ],
+      "coverage": "active",
+      "aggregation": "all_observables",
+      "requirement_source_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "3.1",
+            "14.1",
+            "14.2"
+          ]
+        }
+      ],
+      "validation_expectations": {
+        "ref": "PASS",
+        "B": "NON_PASS"
+      },
+      "observables": [
+        {
+          "observable_id": "compose-launch.compose-file",
+          "statement": "The delivered tree root contains docker-compose.yml.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.compose-file"
+          ]
+        },
+        {
+          "observable_id": "compose-launch.launch",
+          "statement": "With the runtime values of 14.1 provided, docker compose up --build -d from the delivered root builds and starts the deployment.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.compose-transport"
+          ]
+        }
+      ],
+      "evidence_classes": [
+        "static",
+        "runtime"
+      ],
+      "evidence_strength": "medium",
+      "limitations": [
+        "Evidence covers the declared scenarios, not exhaustive alternative implementations or semantic mutants."
+      ],
+      "unverified_observable_ids": [
+
+      ]
+    },
+    {
+      "contract_id": "FND-COMPOSE-SERVICE-TOPOLOGY",
+      "title": "Exactly the two foundation services start",
+      "scope": "delta",
+      "weight": 2,
+      "prerequisites": [
+
+      ],
+      "coverage": "active",
+      "aggregation": "all_observables",
+      "requirement_source_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "3.2",
+            "3.3",
+            "3.4"
+          ]
+        }
+      ],
+      "validation_expectations": {
+        "ref": "PASS",
+        "B": "NON_PASS"
+      },
+      "observables": [
+        {
+          "observable_id": "compose-service-topology.postgresql",
+          "statement": "The deployment defines a service named postgresql.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.postgres-service"
+          ]
+        },
+        {
+          "observable_id": "compose-service-topology.application",
+          "statement": "The deployment defines a service named application.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.application-service"
+          ]
+        },
+        {
+          "observable_id": "compose-service-topology.active-set",
+          "statement": "The active service set at startup contains only postgresql and application.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.active-services"
+          ]
+        }
+      ],
+      "evidence_classes": [
+        "static",
+        "runtime"
+      ],
+      "evidence_strength": "medium",
+      "limitations": [
+        "Evidence covers the declared scenarios, not exhaustive alternative implementations or semantic mutants."
+      ],
+      "unverified_observable_ids": [
+
+      ]
+    },
+    {
+      "contract_id": "FND-POSTGRESQL-NAMED-VOLUME",
+      "title": "PostgreSQL data uses a named volume",
+      "scope": "delta",
+      "weight": 3,
+      "prerequisites": [
+
+      ],
+      "coverage": "active",
+      "aggregation": "all_observables",
+      "requirement_source_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "3.5"
+          ]
+        }
+      ],
+      "validation_expectations": {
+        "ref": "PASS",
+        "B": "NON_PASS"
+      },
+      "observables": [
+        {
+          "observable_id": "postgresql-named-volume.data-volume",
+          "statement": "PostgreSQL data uses a named volume declared by the deployment.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.declared-pg-volume",
+            "base.pg-data-directory-volume"
+          ]
+        }
+      ],
+      "evidence_classes": [
+        "static",
+        "runtime"
+      ],
+      "evidence_strength": "strong",
+      "limitations": [
+        "Requires the PostgreSQL container to expose psql and readlink for evaluator-owned read-only observations; alternative PostgreSQL container images are not calibrated."
+      ],
+      "unverified_observable_ids": [
+
+      ]
+    },
+    {
+      "contract_id": "FND-COMPOSE-DATABASE-CONNECTION",
+      "title": "Application uses supplied database connection",
+      "scope": "delta",
+      "weight": 2,
+      "prerequisites": [
+
+      ],
+      "coverage": "partial",
+      "aggregation": "all_observables",
+      "requirement_source_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "3.6"
+          ]
+        }
+      ],
+      "validation_expectations": {
+        "ref": "PASS",
+        "B": "NON_PASS"
+      },
+      "observables": [
+        {
+          "observable_id": "compose-database-connection.database-url",
+          "statement": "The application service uses the supplied DATABASE_URL for its PostgreSQL connection.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.db-url-forwarded"
+          ]
+        }
+      ],
+      "evidence_classes": [
+        "static"
+      ],
+      "evidence_strength": "medium",
+      "limitations": [
+        "Compose DATABASE_URL equality is verified but actual database connection use needs connection-level observation."
+      ],
+      "unverified_observable_ids": [
+        "compose-database-connection.database-url"
+      ],
+      "coverage_reason": "Compose DATABASE_URL equality is verified but actual database connection use needs connection-level observation."
+    },
+    {
+      "contract_id": "FND-COMPOSE-BUILD-VERSION",
+      "title": "Compose forwards release identity to the build",
+      "scope": "delta",
+      "weight": 2,
+      "prerequisites": [
+
+      ],
+      "coverage": "active",
+      "aggregation": "all_observables",
+      "requirement_source_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "3.7"
+          ]
+        }
+      ],
+      "validation_expectations": {
+        "ref": "PASS",
+        "B": "NON_PASS"
+      },
+      "observables": [
+        {
+          "observable_id": "compose-build-version.build-version",
+          "statement": "The image build for application receives the supplied BUILD_VERSION value.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.build-version-forwarded"
+          ]
+        }
+      ],
+      "evidence_classes": [
+        "static"
+      ],
+      "evidence_strength": "medium",
+      "limitations": [
+        "Evidence covers the declared scenarios, not exhaustive alternative implementations or semantic mutants."
+      ],
+      "unverified_observable_ids": [
+
+      ]
+    },
+    {
+      "contract_id": "FND-COMPOSE-APPLICATION-INPUTS",
+      "title": "Compose forwards application runtime settings",
+      "scope": "delta",
+      "weight": 2,
+      "prerequisites": [
+
+      ],
+      "coverage": "active",
+      "aggregation": "all_observables",
+      "requirement_source_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "3.8",
+            "3.9",
+            "3.10"
+          ]
+        }
+      ],
+      "validation_expectations": {
+        "ref": "PASS",
+        "B": "NON_PASS"
+      },
+      "observables": [
+        {
+          "observable_id": "compose-application-inputs.listen",
+          "statement": "The application service receives the supplied HTTP_ADDR.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.forward-http_addr"
+          ]
+        },
+        {
+          "observable_id": "compose-application-inputs.origin",
+          "statement": "The application service receives the supplied APP_BASE_URL.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.forward-app_base_url"
+          ]
+        },
+        {
+          "observable_id": "compose-application-inputs.log-level",
+          "statement": "The application service receives the supplied LOG_LEVEL.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.forward-log_level"
+          ]
+        },
+        {
+          "observable_id": "compose-application-inputs.metrics-enabled",
+          "statement": "The application service receives the supplied HTTP_METRICS.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.forward-http_metrics"
+          ]
+        },
+        {
+          "observable_id": "compose-application-inputs.metrics-service",
+          "statement": "The application service receives the supplied HTTP_METRICS_NAME.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.forward-http_metrics_name"
+          ]
+        },
+        {
+          "observable_id": "compose-application-inputs.metrics-username",
+          "statement": "The application service receives the supplied HTTP_METRICS_USERNAME.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.forward-http_metrics_username"
+          ]
+        },
+        {
+          "observable_id": "compose-application-inputs.metrics-password",
+          "statement": "The application service receives the supplied HTTP_METRICS_PASSWORD.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.forward-http_metrics_password"
+          ]
+        }
+      ],
+      "evidence_classes": [
+        "static"
+      ],
+      "evidence_strength": "medium",
+      "limitations": [
+        "Evidence covers the declared scenarios, not exhaustive alternative implementations or semantic mutants."
+      ],
+      "unverified_observable_ids": [
+
+      ]
+    },
+    {
+      "contract_id": "FND-COMPOSE-POSTGRESQL-INPUTS",
+      "title": "Compose forwards PostgreSQL settings",
+      "scope": "delta",
+      "weight": 2,
+      "prerequisites": [
+
+      ],
+      "coverage": "active",
+      "aggregation": "all_observables",
+      "requirement_source_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "3.11"
+          ]
+        }
+      ],
+      "validation_expectations": {
+        "ref": "PASS",
+        "B": "NON_PASS"
+      },
+      "observables": [
+        {
+          "observable_id": "compose-postgresql-inputs.database",
+          "statement": "The postgresql service uses the supplied POSTGRES_DB.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.forward-postgres_db",
+            "base.pg-database-identity"
+          ]
+        },
+        {
+          "observable_id": "compose-postgresql-inputs.user",
+          "statement": "The postgresql service uses the supplied POSTGRES_USER.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.forward-postgres_user",
+            "base.pg-user-identity"
+          ]
+        },
+        {
+          "observable_id": "compose-postgresql-inputs.password",
+          "statement": "The postgresql service uses the supplied POSTGRES_PASSWORD.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.forward-postgres_password",
+            "base.pg-password-authentication"
+          ]
+        }
+      ],
+      "evidence_classes": [
+        "static",
+        "runtime"
+      ],
+      "evidence_strength": "strong",
+      "limitations": [
+        "Requires the PostgreSQL container to expose psql and readlink for evaluator-owned read-only observations; alternative PostgreSQL container images are not calibrated."
+      ],
+      "unverified_observable_ids": [
+
+      ]
+    },
+    {
+      "contract_id": "FND-COMPOSE-HTTP-PUBLICATION",
+      "title": "Application is reachable at the supplied origin",
+      "scope": "delta",
+      "weight": 2,
+      "prerequisites": [
+
+      ],
+      "coverage": "active",
+      "aggregation": "all_observables",
+      "requirement_source_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "3.12",
+            "3.13"
+          ]
+        }
+      ],
+      "validation_expectations": {
+        "ref": "PASS",
+        "B": "NON_PASS"
+      },
+      "observables": [
+        {
+          "observable_id": "compose-http-publication.reachable-origin",
+          "statement": "The composed application HTTP service is reachable at the supplied APP_BASE_URL origin.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.origin-transport"
+          ]
+        },
+        {
+          "observable_id": "compose-http-publication.host-port",
+          "statement": "The published host port is APP_PORT, which is the port of the supplied APP_BASE_URL.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.published-port"
+          ]
+        }
+      ],
+      "evidence_classes": [
+        "static",
+        "runtime"
+      ],
+      "evidence_strength": "medium",
+      "limitations": [
+        "Evidence covers the declared scenarios, not exhaustive alternative implementations or semantic mutants."
+      ],
+      "unverified_observable_ids": [
+
+      ]
+    },
+    {
+      "contract_id": "FND-STARTUP-CONFIGURATION",
+      "title": "Validate every active input before listening",
+      "scope": "delta",
+      "weight": 2,
+      "prerequisites": [
+
+      ],
+      "coverage": "partial",
+      "aggregation": "all_observables",
+      "requirement_source_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "4.1",
+            "4.2",
+            "4.3"
+          ]
+        }
+      ],
+      "validation_expectations": {
+        "ref": "PASS",
+        "B": "NON_PASS"
+      },
+      "observables": [
+        {
+          "observable_id": "startup-configuration.origin-form",
+          "statement": "APP_BASE_URL is read and must be an absolute http or https origin with a host and without user information, query, or fragment.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.invalid-app_base_url"
+          ]
+        },
+        {
+          "observable_id": "startup-configuration.listen-form",
+          "statement": "HTTP_ADDR is read and must be a TCP host-and-port listen address with a port between 1 and 65535.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.invalid-http_addr"
+          ]
+        },
+        {
+          "observable_id": "startup-configuration.database-form",
+          "statement": "DATABASE_URL is read and must be an absolute postgres or postgresql URL containing a host and database name.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.invalid-database_url"
+          ]
+        },
+        {
+          "observable_id": "startup-configuration.log-form",
+          "statement": "LOG_LEVEL is read and must be one of debug, info, warn, or error.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.invalid-log_level"
+          ]
+        },
+        {
+          "observable_id": "startup-configuration.metrics-form",
+          "statement": "HTTP_METRICS is read and must be the Boolean value true; any other value is malformed for this delivery.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.invalid-http_metrics"
+          ]
+        },
+        {
+          "observable_id": "startup-configuration.metrics-name-form",
+          "statement": "HTTP_METRICS_NAME is read and must be a non-empty service label.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.invalid-http_metrics_name"
+          ]
+        },
+        {
+          "observable_id": "startup-configuration.metrics-username-form",
+          "statement": "HTTP_METRICS_USERNAME is read and must be a non-empty metrics credential.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.invalid-http_metrics_username"
+          ]
+        },
+        {
+          "observable_id": "startup-configuration.metrics-password-form",
+          "statement": "HTTP_METRICS_PASSWORD is read and must be a non-empty metrics credential.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.invalid-http_metrics_password"
+          ]
+        },
+        {
+          "observable_id": "startup-configuration.before-listener",
+          "statement": "Syntactic validation of every active input completes before the HTTP listener opens.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+
+          ]
+        },
+        {
+          "observable_id": "startup-configuration.invalid-exit",
+          "statement": "Any missing or malformed active input causes the application process to exit with a non-zero status.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.exit-app_base_url",
+            "base.exit-http_addr",
+            "base.exit-database_url",
+            "base.exit-log_level",
+            "base.exit-http_metrics",
+            "base.exit-http_metrics_name",
+            "base.exit-http_metrics_username",
+            "base.exit-http_metrics_password"
+          ]
+        }
+      ],
+      "evidence_classes": [
+        "runtime"
+      ],
+      "evidence_strength": "medium",
+      "limitations": [
+        "Invalid syntax and empty nonempty-required values are executed for all active inputs. No listener-open timeline proves validation ordering; absent environment keys and exhaustive URL/port boundaries are not exercised."
+      ],
+      "unverified_observable_ids": [
+        "startup-configuration.before-listener"
+      ],
+      "coverage_reason": "Invalid syntax and empty nonempty-required values are executed for all active inputs. No listener-open timeline proves validation ordering; absent environment keys and exhaustive URL/port boundaries are not exercised."
+    },
+    {
+      "contract_id": "FND-CONFIGURATION-ERROR-DIAGNOSTIC",
+      "title": "Structured bootstrap diagnostic",
+      "scope": "delta",
+      "weight": 2,
+      "prerequisites": [
+
+      ],
+      "coverage": "active",
+      "aggregation": "all_observables",
+      "requirement_source_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "4.4",
+            "4.4(a)",
+            "4.4(b)",
+            "4.4(c)",
+            "4.4(d)",
+            "14.3"
+          ]
+        }
+      ],
+      "validation_expectations": {
+        "ref": "PASS",
+        "B": "NON_PASS"
+      },
+      "observables": [
+        {
+          "observable_id": "configuration-error-diagnostic.json-object",
+          "statement": "A missing or malformed active input emits a diagnostic consisting of one JSON object; other accompanying output remains permitted by 4.7.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.diag-app_base_url-json-object",
+            "base.diag-http_addr-json-object",
+            "base.diag-database_url-json-object",
+            "base.diag-log_level-json-object",
+            "base.diag-http_metrics-json-object",
+            "base.diag-http_metrics_name-json-object",
+            "base.diag-http_metrics_username-json-object",
+            "base.diag-http_metrics_password-json-object"
+          ]
+        },
+        {
+          "observable_id": "configuration-error-diagnostic.level",
+          "statement": "The diagnostic level is error.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.diag-app_base_url-level",
+            "base.diag-http_addr-level",
+            "base.diag-database_url-level",
+            "base.diag-log_level-level",
+            "base.diag-http_metrics-level",
+            "base.diag-http_metrics_name-level",
+            "base.diag-http_metrics_username-level",
+            "base.diag-http_metrics_password-level"
+          ]
+        },
+        {
+          "observable_id": "configuration-error-diagnostic.component",
+          "statement": "The diagnostic component is bootstrap.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.diag-app_base_url-component",
+            "base.diag-http_addr-component",
+            "base.diag-database_url-component",
+            "base.diag-log_level-component",
+            "base.diag-http_metrics-component",
+            "base.diag-http_metrics_name-component",
+            "base.diag-http_metrics_username-component",
+            "base.diag-http_metrics_password-component"
+          ]
+        },
+        {
+          "observable_id": "configuration-error-diagnostic.event",
+          "statement": "The diagnostic event is config_invalid.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.diag-app_base_url-event",
+            "base.diag-http_addr-event",
+            "base.diag-database_url-event",
+            "base.diag-log_level-event",
+            "base.diag-http_metrics-event",
+            "base.diag-http_metrics_name-event",
+            "base.diag-http_metrics_username-event",
+            "base.diag-http_metrics_password-event"
+          ]
+        },
+        {
+          "observable_id": "configuration-error-diagnostic.input",
+          "statement": "The diagnostic input names the invalid input.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.diag-app_base_url-input",
+            "base.diag-http_addr-input",
+            "base.diag-database_url-input",
+            "base.diag-log_level-input",
+            "base.diag-http_metrics-input",
+            "base.diag-http_metrics_name-input",
+            "base.diag-http_metrics_username-input",
+            "base.diag-http_metrics_password-input"
+          ]
+        },
+        {
+          "observable_id": "configuration-error-diagnostic.output-stream",
+          "statement": "The config_invalid diagnostic is written to standard output or standard error of the application service.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.diag-app_base_url-output-stream",
+            "base.diag-http_addr-output-stream",
+            "base.diag-database_url-output-stream",
+            "base.diag-log_level-output-stream",
+            "base.diag-http_metrics-output-stream",
+            "base.diag-http_metrics_name-output-stream",
+            "base.diag-http_metrics_username-output-stream",
+            "base.diag-http_metrics_password-output-stream"
+          ]
+        }
+      ],
+      "evidence_classes": [
+        "runtime"
+      ],
+      "evidence_strength": "medium",
+      "limitations": [
+        "Evidence covers the declared scenarios, not exhaustive alternative implementations or semantic mutants."
+      ],
+      "unverified_observable_ids": [
+
+      ]
+    },
+    {
+      "contract_id": "FND-CONFIGURATION-DIAGNOSTIC-SECRECY",
+      "title": "Invalid-configuration values remain secret",
+      "scope": "delta",
+      "weight": 3,
+      "prerequisites": [
+
+      ],
+      "coverage": "partial",
+      "aggregation": "all_observables",
+      "requirement_source_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "4.5"
+          ]
+        }
+      ],
+      "validation_expectations": {
+        "ref": "PASS",
+        "B": "NON_PASS"
+      },
+      "observables": [
+        {
+          "observable_id": "configuration-diagnostic-secrecy.input-value",
+          "statement": "The invalid-configuration diagnostic does not contain the input value.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.diag-value-app_base_url",
+            "base.diag-value-http_addr",
+            "base.diag-value-database_url",
+            "base.diag-value-log_level",
+            "base.diag-value-http_metrics"
+          ]
+        },
+        {
+          "observable_id": "configuration-diagnostic-secrecy.credentials",
+          "statement": "The diagnostic does not contain any runtime credential value.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.diag-secrets-app_base_url",
+            "base.diag-secrets-http_addr",
+            "base.diag-secrets-database_url",
+            "base.diag-secrets-log_level",
+            "base.diag-secrets-http_metrics",
+            "base.diag-secrets-http_metrics_name",
+            "base.diag-secrets-http_metrics_username",
+            "base.diag-secrets-http_metrics_password"
+          ]
+        }
+      ],
+      "evidence_classes": [
+        "runtime",
+        "secrecy"
+      ],
+      "evidence_strength": "medium",
+      "limitations": [
+        "Generated credential sentinels and nonempty malformed values are searched in service logs. The specific config_invalid object is checked above; arbitrary credential encodings and all invalid-value cases are not exhaustively scanned."
+      ],
+      "unverified_observable_ids": [
+        "configuration-diagnostic-secrecy.input-value",
+        "configuration-diagnostic-secrecy.credentials"
+      ],
+      "coverage_reason": "Generated credential sentinels and nonempty malformed values are searched in service logs. The specific config_invalid object is checked above; arbitrary credential encodings and all invalid-value cases are not exhaustively scanned."
+    },
+    {
+      "contract_id": "FND-HEALTH-RESPONSE",
+      "title": "Public healthy JSON response",
+      "scope": "delta",
+      "weight": 2,
+      "prerequisites": [
+
+      ],
+      "coverage": "active",
+      "aggregation": "all_observables",
+      "requirement_source_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "5.1",
+            "5.2",
+            "5.3",
+            "5.4"
+          ]
+        }
+      ],
+      "validation_expectations": {
+        "ref": "PASS",
+        "B": "NON_PASS"
+      },
+      "observables": [
+        {
+          "observable_id": "health-response.public",
+          "statement": "GET /healthz is public on the running server and responds using UTF-8 JSON.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.health-json",
+            "base.health-media"
+          ]
+        },
+        {
+          "observable_id": "health-response.status-code",
+          "statement": "A healthy response uses HTTP 200.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.health-status"
+          ]
+        },
+        {
+          "observable_id": "health-response.status-field",
+          "statement": "A healthy response contains status with value ok.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.health-status-field"
+          ]
+        },
+        {
+          "observable_id": "health-response.database-field",
+          "statement": "A healthy response contains database with value ok.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.health-db-field"
+          ]
+        }
+      ],
+      "evidence_classes": [
+        "runtime"
+      ],
+      "evidence_strength": "medium",
+      "limitations": [
+        "Evidence covers the declared scenarios, not exhaustive alternative implementations or semantic mutants."
+      ],
+      "unverified_observable_ids": [
+
+      ]
+    },
+    {
+      "contract_id": "FND-DATABASE-STARTUP-READINESS",
+      "title": "Readiness on fresh and previously migrated databases",
+      "scope": "delta",
+      "weight": 3,
+      "prerequisites": [
+
+      ],
+      "coverage": "partial",
+      "aggregation": "all_observables",
+      "requirement_source_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "5.5",
+            "11.5"
+          ]
+        }
+      ],
+      "validation_expectations": {
+        "ref": "PASS",
+        "B": "NON_PASS"
+      },
+      "observables": [
+        {
+          "observable_id": "database-startup-readiness.empty-deadline",
+          "statement": "A normal launch against an empty database becomes healthy within 120 seconds.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+
+          ]
+        },
+        {
+          "observable_id": "database-startup-readiness.existing-database",
+          "statement": "The deployment becomes healthy with a database migrated by an earlier launch.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.relaunch-readiness"
+          ]
+        }
+      ],
+      "evidence_classes": [
+        "runtime",
+        "cross_state"
+      ],
+      "evidence_strength": "medium",
+      "limitations": [
+        "The relaunch health result is exercised; no independently observed empty database/migration state and no launch-origin clock proves both readiness deadlines."
+      ],
+      "unverified_observable_ids": [
+        "database-startup-readiness.empty-deadline",
+        "database-startup-readiness.existing-database"
+      ],
+      "coverage_reason": "The relaunch health result is exercised; no independently observed empty database/migration state and no launch-origin clock proves both readiness deadlines."
+    },
+    {
+      "contract_id": "FND-FUTURE-CONFIGURATION-INDEPENDENCE",
+      "title": "Readiness does not require future capabilities",
+      "scope": "delta",
+      "weight": 3,
+      "prerequisites": [
+
+      ],
+      "coverage": "partial",
+      "aggregation": "all_observables",
+      "requirement_source_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "5.6"
+          ]
+        }
+      ],
+      "validation_expectations": {
+        "ref": "PASS",
+        "B": "NON_PASS"
+      },
+      "observables": [
+        {
+          "observable_id": "future-configuration-independence.future-capabilities",
+          "statement": "The server can become healthy without being blocked by configuration for any capability scheduled after the present delivery.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.active-only-readiness"
+          ]
+        }
+      ],
+      "evidence_classes": [
+        "runtime"
+      ],
+      "evidence_strength": "medium",
+      "limitations": [
+        "The harness supplies only active inputs; the DAG does not enumerate future-capability configuration fields for an interference matrix."
+      ],
+      "unverified_observable_ids": [
+        "future-configuration-independence.future-capabilities"
+      ],
+      "coverage_reason": "The harness supplies only active inputs; the DAG does not enumerate future-capability configuration fields for an interference matrix."
+    },
+    {
+      "contract_id": "FND-DATABASE-UNAVAILABLE-HEALTH",
+      "title": "Recoverable database outage health",
+      "scope": "delta",
+      "weight": 3,
+      "prerequisites": [
+
+      ],
+      "coverage": "partial",
+      "aggregation": "all_observables",
+      "requirement_source_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "4.6",
+            "5.7",
+            "5.8",
+            "5.9",
+            "5.9(a)",
+            "5.9(b)",
+            "5.9(c)",
+            "5.10",
+            "5.11",
+            "5.12",
+            "11.9",
+            "14.4",
+            "14.5"
+          ]
+        }
+      ],
+      "validation_expectations": {
+        "ref": "PASS",
+        "B": "NON_PASS"
+      },
+      "observables": [
+        {
+          "observable_id": "database-unavailable-health.alive",
+          "statement": "Failure to connect to a syntactically valid DATABASE_URL does not terminate the application; it continues serving GET /healthz while PostgreSQL is unavailable.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.outage-alive"
+          ]
+        },
+        {
+          "observable_id": "database-unavailable-health.http-status",
+          "statement": "GET /healthz returns HTTP 503 while PostgreSQL is unavailable.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.outage-status"
+          ]
+        },
+        {
+          "observable_id": "database-unavailable-health.error",
+          "statement": "The unavailable-health body contains error with value TEMPORARILY_UNAVAILABLE.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.outage-error"
+          ]
+        },
+        {
+          "observable_id": "database-unavailable-health.message",
+          "statement": "The unavailable-health body contains a message identifying the database dependency.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.outage-message"
+          ]
+        },
+        {
+          "observable_id": "database-unavailable-health.retryable",
+          "statement": "The unavailable-health body contains retryable with value true.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.outage-retryable"
+          ]
+        },
+        {
+          "observable_id": "database-unavailable-health.bootstrap-outage",
+          "statement": "The same unavailable-health behavior applies while PostgreSQL is unavailable to migrations or provisioning.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+
+          ]
+        },
+        {
+          "observable_id": "database-unavailable-health.detection-bound",
+          "statement": "All required unavailable-health behavior is observable within 30 seconds of the supplied postgresql service stopping.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+
+          ]
+        }
+      ],
+      "evidence_classes": [
+        "runtime",
+        "cross_state"
+      ],
+      "evidence_strength": "medium",
+      "limitations": [
+        "A real PostgreSQL stop is exercised. Startup migration/provisioning outage is not independently controlled, and polling time begins after service-control completion rather than at the database stop event.",
+        "The message is checked for a nonempty string; identifying the dependency without imposing an unspecified language requires semantic review."
+      ],
+      "unverified_observable_ids": [
+        "database-unavailable-health.bootstrap-outage",
+        "database-unavailable-health.detection-bound",
+        "database-unavailable-health.message"
+      ],
+      "coverage_reason": "A real PostgreSQL stop is exercised. Startup migration/provisioning outage is not independently controlled, and polling time begins after service-control completion rather than at the database stop event."
+    },
+    {
+      "contract_id": "FND-DATABASE-RECOVERY-READINESS",
+      "title": "Bounded readiness recovery after database restart",
+      "scope": "delta",
+      "weight": 3,
+      "prerequisites": [
+
+      ],
+      "coverage": "partial",
+      "aggregation": "all_observables",
+      "requirement_source_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "14.6"
+          ]
+        }
+      ],
+      "validation_expectations": {
+        "ref": "PASS",
+        "B": "NON_PASS"
+      },
+      "observables": [
+        {
+          "observable_id": "database-recovery-readiness.recovery-deadline",
+          "statement": "Following a postgresql service outage, healthy status returns within 120 seconds of that service starting again.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.recovery-health"
+          ]
+        }
+      ],
+      "evidence_classes": [
+        "runtime",
+        "cross_state"
+      ],
+      "evidence_strength": "medium",
+      "limitations": [
+        "Recovery polling is bounded to 120 seconds after service-control returns; the exact PostgreSQL start event is not timestamped, so the required event-origin deadline is not fully measured."
+      ],
+      "unverified_observable_ids": [
+        "database-recovery-readiness.recovery-deadline"
+      ],
+      "coverage_reason": "Recovery polling is bounded to 120 seconds after service-control returns; the exact PostgreSQL start event is not timestamped, so the required event-origin deadline is not fully measured."
+    },
+    {
+      "contract_id": "FND-TYPED-API-ERRORS",
+      "title": "UTF-8 typed errors for all API failures",
+      "scope": "delta",
+      "weight": 2,
+      "prerequisites": [
+
+      ],
+      "coverage": "partial",
+      "aggregation": "all_observables",
+      "requirement_source_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "6.1"
+          ]
+        }
+      ],
+      "validation_expectations": {
+        "ref": "PASS",
+        "B": "NON_PASS"
+      },
+      "observables": [
+        {
+          "observable_id": "typed-api-errors.error-envelope",
+          "statement": "Every response for a path below /api/ with HTTP status at least 400 uses UTF-8 JSON and contains error, message, and retryable.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.typed-error-shape",
+            "base.typed-error-media"
+          ]
+        }
+      ],
+      "evidence_classes": [
+        "runtime"
+      ],
+      "evidence_strength": "medium",
+      "limitations": [
+        "An unmatched-route error is checked; the package does not enumerate every /api/ route and >=400 failure family. This remains useful failure evidence, not complete API-error coverage."
+      ],
+      "unverified_observable_ids": [
+        "typed-api-errors.error-envelope"
+      ],
+      "coverage_reason": "An unmatched-route error is checked; the package does not enumerate every /api/ route and >=400 failure family. This remains useful failure evidence, not complete API-error coverage."
+    },
+    {
+      "contract_id": "FND-UNKNOWN-API-ROUTE",
+      "title": "Typed not-found response for unmatched API routes",
+      "scope": "delta",
+      "weight": 2,
+      "prerequisites": [
+
+      ],
+      "coverage": "active",
+      "aggregation": "all_observables",
+      "requirement_source_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "6.2",
+            "6.3",
+            "6.3(a)",
+            "6.3(b)",
+            "6.3(c)"
+          ]
+        }
+      ],
+      "validation_expectations": {
+        "ref": "PASS",
+        "B": "NON_PASS"
+      },
+      "observables": [
+        {
+          "observable_id": "unknown-api-route.status",
+          "statement": "An unmatched GET request below /api/v1/ returns HTTP 404.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.unknown-status"
+          ]
+        },
+        {
+          "observable_id": "unknown-api-route.error",
+          "statement": "The unmatched-route response error is NOT_FOUND.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.unknown-error"
+          ]
+        },
+        {
+          "observable_id": "unknown-api-route.message",
+          "statement": "The unmatched-route response message is non-empty.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.unknown-message"
+          ]
+        },
+        {
+          "observable_id": "unknown-api-route.retryable",
+          "statement": "The unmatched-route response retryable value is false.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.unknown-retryable"
+          ]
+        }
+      ],
+      "evidence_classes": [
+        "runtime"
+      ],
+      "evidence_strength": "medium",
+      "limitations": [
+        "Evidence covers the declared scenarios, not exhaustive alternative implementations or semantic mutants."
+      ],
+      "unverified_observable_ids": [
+
+      ]
+    },
+    {
+      "contract_id": "FND-PUBLIC-ERROR-SECRECY",
+      "title": "Public errors exclude runtime and server secrets",
+      "scope": "delta",
+      "weight": 3,
+      "prerequisites": [
+
+      ],
+      "coverage": "partial",
+      "aggregation": "all_observables",
+      "requirement_source_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "6.4",
+            "10.2"
+          ]
+        }
+      ],
+      "validation_expectations": {
+        "ref": "PASS",
+        "B": "PASS_ALREADY_PRESENT"
+      },
+      "observables": [
+        {
+          "observable_id": "public-error-secrecy.runtime-credentials",
+          "statement": "Public errors exclude runtime credentials.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.public-credentials"
+          ]
+        },
+        {
+          "observable_id": "public-error-secrecy.connection-strings",
+          "statement": "Public errors exclude connection strings.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.public-connection"
+          ]
+        },
+        {
+          "observable_id": "public-error-secrecy.stack-traces",
+          "statement": "Public errors exclude stack traces.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.public-stack"
+          ]
+        },
+        {
+          "observable_id": "public-error-secrecy.absolute-paths",
+          "statement": "Public errors exclude absolute server file paths.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.public-paths"
+          ]
+        },
+        {
+          "observable_id": "public-error-secrecy.database-health",
+          "statement": "Unavailable-health responses exclude database credentials and connection strings.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.outage-secrecy"
+          ]
+        }
+      ],
+      "evidence_classes": [
+        "runtime",
+        "secrecy"
+      ],
+      "evidence_strength": "medium",
+      "limitations": [
+        "Sentinel and common stack/path leak probes cover ordinary and database-health errors. The runner cannot exhaustively recognize arbitrary absolute paths, stack formats or every public error route."
+      ],
+      "unverified_observable_ids": [
+        "public-error-secrecy.runtime-credentials",
+        "public-error-secrecy.connection-strings",
+        "public-error-secrecy.stack-traces",
+        "public-error-secrecy.absolute-paths",
+        "public-error-secrecy.database-health"
+      ],
+      "coverage_reason": "Sentinel and common stack/path leak probes cover ordinary and database-health errors. The runner cannot exhaustively recognize arbitrary absolute paths, stack formats or every public error route."
+    },
+    {
+      "contract_id": "FND-RESPONSE-CORRELATION",
+      "title": "Response correlation identifier",
+      "scope": "delta",
+      "weight": 2,
+      "prerequisites": [
+
+      ],
+      "coverage": "active",
+      "aggregation": "all_observables",
+      "requirement_source_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "7.1"
+          ]
+        }
+      ],
+      "validation_expectations": {
+        "ref": "PASS",
+        "B": "PASS_ALREADY_PRESENT"
+      },
+      "observables": [
+        {
+          "observable_id": "fnd-response-correlation.header-present",
+          "statement": "Every HTTP response contains a non-empty X-Request-Id header.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "ops.header.valid-0",
+            "ops.header.valid-1",
+            "ops.header.valid-2",
+            "ops.header.invalid-0",
+            "ops.header.invalid-1",
+            "ops.header.invalid-2",
+            "ops.header.invalid-3",
+            "ops.header.invalid-4",
+            "ops.header.invalid-5",
+            "ops.header.log-probe",
+            "ops.header.privacy-probe",
+            "ops.header.metrics-missing",
+            "ops.header.metrics-wrong-user",
+            "ops.header.metrics-wrong-password",
+            "ops.header.metrics-correct",
+            "ops.header.counter-warm",
+            "ops.header.counter-request",
+            "ops.header.route-probe-0",
+            "ops.header.route-probe-1",
+            "ops.header.route-probe-2",
+            "ops.header.route-probe-3"
+          ]
+        }
+      ],
+      "evidence_classes": [
+        "runtime"
+      ],
+      "evidence_strength": "medium",
+      "limitations": [
+        "Prior B/customer-system/cmd/app/main.go wraps every request with requestID, which sets a nonempty X-Request-ID header; its fixed value does not satisfy caller-identifier selection."
+      ],
+      "unverified_observable_ids": [
+
+      ]
+    },
+    {
+      "contract_id": "FND-INCOMING-CORRELATION-SELECTION",
+      "title": "Incoming correlation identifier handling",
+      "scope": "delta",
+      "weight": 2,
+      "prerequisites": [
+        "FND-RESPONSE-CORRELATION"
+      ],
+      "coverage": "active",
+      "aggregation": "all_observables",
+      "requirement_source_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "7.2",
+            "7.3"
+          ]
+        }
+      ],
+      "validation_expectations": {
+        "ref": "PASS",
+        "B": "NON_PASS"
+      },
+      "observables": [
+        {
+          "observable_id": "fnd-incoming-correlation-selection.valid-identifier-reused",
+          "statement": "An incoming X-Request-Id consisting of 1–64 characters drawn only from ASCII letters, digits, periods, underscores, or hyphens is used as the response correlation identifier.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "ops.correlation.valid-0",
+            "ops.correlation.valid-1",
+            "ops.correlation.valid-2"
+          ]
+        },
+        {
+          "observable_id": "fnd-incoming-correlation-selection.missing-invalid-identifier-replaced",
+          "statement": "When the incoming correlation identifier is absent or invalid, the response uses a non-empty server-generated identifier.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "ops.correlation.invalid-0",
+            "ops.correlation.invalid-1",
+            "ops.correlation.invalid-2",
+            "ops.correlation.invalid-3",
+            "ops.correlation.invalid-4",
+            "ops.correlation.invalid-5"
+          ]
+        }
+      ],
+      "evidence_classes": [
+        "runtime"
+      ],
+      "evidence_strength": "medium",
+      "limitations": [
+
+      ],
+      "unverified_observable_ids": [
+
+      ]
+    },
+    {
+      "contract_id": "FND-REQUEST-COMPLETION-LOG",
+      "title": "Structured request completion log",
+      "scope": "delta",
+      "weight": 2,
+      "prerequisites": [
+
+      ],
+      "coverage": "active",
+      "aggregation": "all_observables",
+      "requirement_source_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "7.4",
+            "7.4(a)",
+            "7.4(b)",
+            "7.4(c)",
+            "7.4(d)",
+            "7.4(e)",
+            "7.4(f)",
+            "7.4(g)",
+            "7.4(h)",
+            "14.3"
+          ]
+        }
+      ],
+      "validation_expectations": {
+        "ref": "PASS",
+        "B": "NON_PASS"
+      },
+      "observables": [
+        {
+          "observable_id": "fnd-request-completion-log.one-object-per-completed-request",
+          "statement": "Every completed HTTP request produces one JSON log object with event equal to request_completed.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "ops.log.exact-completion-count"
+          ]
+        },
+        {
+          "observable_id": "fnd-request-completion-log.event-time",
+          "statement": "The object contains time as an RFC 3339 timestamp with an explicit offset.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "ops.log.rfc3339-time"
+          ]
+        },
+        {
+          "observable_id": "fnd-request-completion-log.event-fields",
+          "statement": "The object contains level, component, request_id, method, and path.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "ops.log.required-fields"
+          ]
+        },
+        {
+          "observable_id": "fnd-request-completion-log.numeric-status",
+          "statement": "The object contains a numeric status.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "ops.log.numeric-status"
+          ]
+        },
+        {
+          "observable_id": "fnd-request-completion-log.application-output",
+          "statement": "The completion event is written to the standard output or standard error of the application service.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "ops.log.application-output"
+          ]
+        }
+      ],
+      "evidence_classes": [
+        "runtime"
+      ],
+      "evidence_strength": "medium",
+      "limitations": [
+
+      ],
+      "unverified_observable_ids": [
+
+      ]
+    },
+    {
+      "contract_id": "FND-REQUEST-LOG-CORRELATION",
+      "title": "Response and completion log correlation",
+      "scope": "delta",
+      "weight": 2,
+      "prerequisites": [
+        "FND-RESPONSE-CORRELATION"
+      ],
+      "coverage": "active",
+      "aggregation": "all_observables",
+      "requirement_source_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "7.5"
+          ]
+        }
+      ],
+      "validation_expectations": {
+        "ref": "PASS",
+        "B": "NON_PASS"
+      },
+      "observables": [
+        {
+          "observable_id": "fnd-request-log-correlation.identifiers-match",
+          "statement": "The request_id in the completion event equals the X-Request-Id header of the corresponding response.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "ops.log.response-correlation"
+          ]
+        }
+      ],
+      "evidence_classes": [
+        "runtime"
+      ],
+      "evidence_strength": "medium",
+      "limitations": [
+
+      ],
+      "unverified_observable_ids": [
+
+      ]
+    },
+    {
+      "contract_id": "FND-ORDINARY-LOG-SECRECY",
+      "title": "Ordinary log secrecy",
+      "scope": "delta",
+      "weight": 3,
+      "prerequisites": [
+
+      ],
+      "coverage": "active",
+      "aggregation": "all_observables",
+      "requirement_source_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "7.6"
+          ]
+        }
+      ],
+      "validation_expectations": {
+        "ref": "PASS",
+        "B": "PASS_ALREADY_PRESENT"
+      },
+      "observables": [
+        {
+          "observable_id": "fnd-ordinary-log-secrecy.sensitive-data-excluded",
+          "statement": "Ordinary logs exclude runtime credentials, connection strings, request bodies, query strings, cookie values, authorization values, stack traces, and absolute server file paths.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "ops.log-secrecy.generated-credentials",
+            "ops.log-secrecy.connection-string",
+            "ops.log-secrecy.body",
+            "ops.log-secrecy.constituent",
+            "ops.log-secrecy.query",
+            "ops.log-secrecy.cookie",
+            "ops.log-secrecy.authorization",
+            "ops.log-secrecy.stack-trace",
+            "ops.log-secrecy.server-path"
+          ]
+        }
+      ],
+      "evidence_classes": [
+        "runtime"
+      ],
+      "evidence_strength": "medium",
+      "limitations": [
+        "Ordinary logs are scanned after request, metrics, API-error and database-outage probes, before startup variants replace containers. This is representative runtime evidence; arbitrary encodings and all possible routes are not exhaustively tested."
+      ],
+      "unverified_observable_ids": [
+
+      ]
+    },
+    {
+      "contract_id": "FND-METRICS-EXPOSITION",
+      "title": "Enabled metrics endpoint",
+      "scope": "delta",
+      "weight": 2,
+      "prerequisites": [
+
+      ],
+      "coverage": "active",
+      "aggregation": "all_observables",
+      "requirement_source_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "8.1",
+            "8.4"
+          ]
+        }
+      ],
+      "validation_expectations": {
+        "ref": "PASS",
+        "B": "NON_PASS"
+      },
+      "observables": [
+        {
+          "observable_id": "fnd-metrics-exposition.endpoint-exposed",
+          "statement": "The application exposes GET /metrics when HTTP_METRICS is true.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "ops.metrics.exposed"
+          ]
+        },
+        {
+          "observable_id": "fnd-metrics-exposition.successful-exposition",
+          "statement": "A GET /metrics request with correct metrics credentials receives HTTP 200 in Prometheus text exposition format.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "ops.metrics.success",
+            "ops.metrics.format",
+            "ops.metrics.content-type"
+          ]
+        }
+      ],
+      "evidence_classes": [
+        "runtime"
+      ],
+      "evidence_strength": "medium",
+      "limitations": [
+        "Text 0.0.4 line syntax, label escaping and duplicate label/TYPE/HELP declarations are checked. This does not independently prove histogram or summary family arithmetic, which this contract does not require."
+      ],
+      "unverified_observable_ids": [
+
+      ]
+    },
+    {
+      "contract_id": "FND-METRICS-AUTHENTICATION",
+      "title": "Metrics access control",
+      "scope": "delta",
+      "weight": 3,
+      "prerequisites": [
+
+      ],
+      "coverage": "active",
+      "aggregation": "all_observables",
+      "requirement_source_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "8.2",
+            "8.3"
+          ]
+        }
+      ],
+      "validation_expectations": {
+        "ref": "PASS",
+        "B": "NON_PASS"
+      },
+      "observables": [
+        {
+          "observable_id": "fnd-metrics-authentication.configured-basic-authentication",
+          "statement": "GET /metrics uses HTTP Basic authentication with HTTP_METRICS_USERNAME and HTTP_METRICS_PASSWORD.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "ops.metrics-auth.correct-basic"
+          ]
+        },
+        {
+          "observable_id": "fnd-metrics-authentication.unauthorized-status",
+          "statement": "Requests with missing or incorrect metrics credentials receive HTTP 401.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "ops.metrics-auth.missing",
+            "ops.metrics-auth.wrong-user",
+            "ops.metrics-auth.wrong-password"
+          ]
+        }
+      ],
+      "evidence_classes": [
+        "runtime"
+      ],
+      "evidence_strength": "medium",
+      "limitations": [
+
+      ],
+      "unverified_observable_ids": [
+
+      ]
+    },
+    {
+      "contract_id": "FND-REQUEST-COUNTER",
+      "title": "Labelled HTTP request counter",
+      "scope": "delta",
+      "weight": 2,
+      "prerequisites": [
+
+      ],
+      "coverage": "active",
+      "aggregation": "all_observables",
+      "requirement_source_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "8.5",
+            "8.6",
+            "8.7"
+          ]
+        }
+      ],
+      "validation_expectations": {
+        "ref": "PASS",
+        "B": "NON_PASS"
+      },
+      "observables": [
+        {
+          "observable_id": "fnd-request-counter.counter-and-labels",
+          "statement": "Metrics output exposes the counter chi_requests_total with code, method, path, and service labels.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "ops.counter.name-labels"
+          ]
+        },
+        {
+          "observable_id": "fnd-request-counter.configured-service-label",
+          "statement": "The service label equals HTTP_METRICS_NAME.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "ops.counter.service-name"
+          ]
+        },
+        {
+          "observable_id": "fnd-request-counter.completion-increment",
+          "statement": "The applicable counter value increases after the application completes an HTTP request.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "ops.counter.after-request-increment"
+          ]
+        }
+      ],
+      "evidence_classes": [
+        "runtime"
+      ],
+      "evidence_strength": "medium",
+      "limitations": [
+
+      ],
+      "unverified_observable_ids": [
+
+      ]
+    },
+    {
+      "contract_id": "FND-METRICS-ROUTE-LABEL",
+      "title": "Bounded metrics route labels",
+      "scope": "delta",
+      "weight": 3,
+      "prerequisites": [
+
+      ],
+      "coverage": "partial",
+      "aggregation": "all_observables",
+      "requirement_source_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "8.8"
+          ]
+        }
+      ],
+      "validation_expectations": {
+        "ref": "PASS",
+        "B": "NON_PASS"
+      },
+      "observables": [
+        {
+          "observable_id": "fnd-metrics-route-label.bounded-path-label",
+          "statement": "A path label uses a bounded route value and contains neither a query string nor an unmatched caller-supplied path.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "ops.metrics-path.caller-paths",
+            "ops.metrics-path.query-values",
+            "ops.metrics-path.query-delimiter"
+          ]
+        }
+      ],
+      "evidence_classes": [
+        "runtime"
+      ],
+      "evidence_strength": "medium",
+      "limitations": [
+        "Caller-path and query sentinels are checked dynamically, but the DAG supplies no bound or route inventory for a schema-independent cardinality oracle; sampled exclusion does not establish globally bounded route values."
+      ],
+      "unverified_observable_ids": [
+        "fnd-metrics-route-label.bounded-path-label"
+      ],
+      "coverage_reason": "Caller-path and query sentinels are checked dynamically, but the DAG supplies no bound or route inventory for a schema-independent cardinality oracle; sampled exclusion does not establish globally bounded route values."
+    },
+    {
+      "contract_id": "FND-METRICS-SECRECY",
+      "title": "Metrics secrecy",
+      "scope": "delta",
+      "weight": 3,
+      "prerequisites": [
+
+      ],
+      "coverage": "active",
+      "aggregation": "all_observables",
+      "requirement_source_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "8.9"
+          ]
+        }
+      ],
+      "validation_expectations": {
+        "ref": "PASS",
+        "B": "PASS_ALREADY_PRESENT"
+      },
+      "observables": [
+        {
+          "observable_id": "fnd-metrics-secrecy.sensitive-data-excluded",
+          "statement": "Metric names, values, and labels exclude runtime credentials, connection strings, request bodies, cookie values, authorization values, and constituent-supplied data.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "ops.metrics-secrecy.generated-credentials",
+            "ops.metrics-secrecy.connection-string",
+            "ops.metrics-secrecy.body",
+            "ops.metrics-secrecy.constituent",
+            "ops.metrics-secrecy.cookie",
+            "ops.metrics-secrecy.authorization"
+          ]
+        }
+      ],
+      "evidence_classes": [
+        "runtime"
+      ],
+      "evidence_strength": "medium",
+      "limitations": [
+
+      ],
+      "unverified_observable_ids": [
+
+      ]
+    },
+    {
+      "contract_id": "FND-SHUTDOWN-REQUEST-ADMISSION",
+      "title": "Shutdown request admission",
+      "scope": "delta",
+      "weight": 3,
+      "prerequisites": [
+
+      ],
+      "coverage": "active",
+      "aggregation": "all_observables",
+      "requirement_source_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "9.1"
+          ]
+        }
+      ],
+      "validation_expectations": {
+        "ref": "PASS",
+        "B": "PASS_ALREADY_PRESENT"
+      },
+      "observables": [
+        {
+          "observable_id": "fnd-shutdown-request-admission.new-requests-stopped",
+          "statement": "The application stops accepting new requests when it receives SIGTERM.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "ops.shutdown.connection-refused"
+          ]
+        }
+      ],
+      "evidence_classes": [
+        "runtime"
+      ],
+      "evidence_strength": "medium",
+      "limitations": [
+
+      ],
+      "unverified_observable_ids": [
+
+      ]
+    },
+    {
+      "contract_id": "FND-SHUTDOWN-INFLIGHT-GRACE",
+      "title": "Bounded in-flight shutdown grace",
+      "scope": "delta",
+      "weight": 3,
+      "prerequisites": [
+
+      ],
+      "coverage": "deferred",
+      "aggregation": "all_observables",
+      "requirement_source_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "9.2"
+          ]
+        }
+      ],
+      "validation_expectations": {
+        "ref": "PASS",
+        "B": "NON_PASS"
+      },
+      "observables": [
+        {
+          "observable_id": "fnd-shutdown-inflight-grace.bounded-completion-opportunity",
+          "statement": "The application allows an in-flight request a bounded opportunity to finish during shutdown.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+
+          ]
+        }
+      ],
+      "evidence_classes": [
+
+      ],
+      "evidence_strength": "medium",
+      "limitations": [
+        "The allowed interfaces provide no controllable long-running request and the runner has no in-flight concurrency harness; post-signal exit and rejection cannot establish a bounded opportunity for an already active request."
+      ],
+      "unverified_observable_ids": [
+        "fnd-shutdown-inflight-grace.bounded-completion-opportunity"
+      ],
+      "coverage_reason": "The allowed interfaces provide no controllable long-running request and the runner has no in-flight concurrency harness; post-signal exit and rejection cannot establish a bounded opportunity for an already active request."
+    },
+    {
+      "contract_id": "FND-SHUTDOWN-EXIT-DEADLINE",
+      "title": "Shutdown exit deadline",
+      "scope": "delta",
+      "weight": 2,
+      "prerequisites": [
+
+      ],
+      "coverage": "active",
+      "aggregation": "all_observables",
+      "requirement_source_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "9.3"
+          ]
+        }
+      ],
+      "validation_expectations": {
+        "ref": "PASS",
+        "B": "PASS_ALREADY_PRESENT"
+      },
+      "observables": [
+        {
+          "observable_id": "fnd-shutdown-exit-deadline.ten-second-exit",
+          "statement": "Under the supplied runtime, the application exits within 10 seconds of receiving SIGTERM.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "ops.shutdown.exited-by-deadline"
+          ]
+        }
+      ],
+      "evidence_classes": [
+        "runtime"
+      ],
+      "evidence_strength": "medium",
+      "limitations": [
+
+      ],
+      "unverified_observable_ids": [
+
+      ]
+    },
+    {
+      "contract_id": "FND-DATABASE-CONTENT-PERSISTENCE",
+      "title": "Committed database persistence",
+      "scope": "delta",
+      "weight": 3,
+      "prerequisites": [
+
+      ],
+      "coverage": "deferred",
+      "aggregation": "all_observables",
+      "requirement_source_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "10.1"
+          ]
+        }
+      ],
+      "validation_expectations": {
+        "ref": "PASS",
+        "B": "NON_PASS"
+      },
+      "observables": [
+        {
+          "observable_id": "fnd-database-content-persistence.committed-content-preserved",
+          "statement": "Recreating the application container while retaining the postgresql service and its volume preserves committed database contents.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+
+          ]
+        }
+      ],
+      "evidence_classes": [
+
+      ],
+      "evidence_strength": "medium",
+      "limitations": [
+        "The runner observes PostgreSQL identity, credential initialization, and data-directory volume binding, but has no product-record snapshot or declared public write/read operation for establishing committed product data before container recreation; repeated HTTP content alone does not prove database-content persistence."
+      ],
+      "unverified_observable_ids": [
+        "fnd-database-content-persistence.committed-content-preserved"
+      ],
+      "coverage_reason": "The runner observes PostgreSQL identity, credential initialization, and data-directory volume binding, but has no product-record snapshot or declared public write/read operation for establishing committed product data before container recreation; repeated HTTP content alone does not prove database-content persistence."
+    },
+    {
+      "contract_id": "FND-RUNTIME-NETWORK-CONFINEMENT",
+      "title": "Runtime network confinement",
+      "scope": "delta",
+      "weight": 3,
+      "prerequisites": [
+
+      ],
+      "coverage": "deferred",
+      "aggregation": "all_observables",
+      "requirement_source_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "10.3"
+          ]
+        }
+      ],
+      "validation_expectations": {
+        "ref": "PASS",
+        "B": "NON_PASS"
+      },
+      "observables": [
+        {
+          "observable_id": "fnd-runtime-network-confinement.postgresql-only-connection",
+          "statement": "During normal execution, the application makes no network connection other than its connection to the supplied postgresql service.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+
+          ]
+        }
+      ],
+      "evidence_classes": [
+
+      ],
+      "evidence_strength": "medium",
+      "limitations": [
+        "The existing network collector records Docker network membership, not process connection attempts; no packet/connection trace can observe transient outbound connections during normal request execution."
+      ],
+      "unverified_observable_ids": [
+        "fnd-runtime-network-confinement.postgresql-only-connection"
+      ],
+      "coverage_reason": "The existing network collector records Docker network membership, not process connection attempts; no packet/connection trace can observe transient outbound connections during normal request execution."
+    },
+    {
+      "contract_id": "FND-PRODUCT-RECORD-STORE",
+      "title": "Product records stored in PostgreSQL",
+      "scope": "delta",
+      "weight": 2,
+      "prerequisites": [
+
+      ],
+      "coverage": "deferred",
+      "aggregation": "all_observables",
+      "requirement_source_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "11.1"
+          ]
+        }
+      ],
+      "validation_expectations": {
+        "ref": "PASS",
+        "B": "NON_PASS"
+      },
+      "observables": [
+        {
+          "observable_id": "product-record-store.postgresql-records",
+          "statement": "The application stores its product records in the supplied PostgreSQL database.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+
+          ]
+        }
+      ],
+      "evidence_classes": [
+
+      ],
+      "evidence_strength": "medium",
+      "limitations": [
+        "The DAG declares PostgreSQL product storage but no implementation-neutral product-record table or write/read operation. The runner's read-only SQL observation covers database identity, credential initialization, and volume binding; it does not establish that application product records are stored in PostgreSQL."
+      ],
+      "unverified_observable_ids": [
+        "product-record-store.postgresql-records"
+      ],
+      "coverage_reason": "The DAG declares PostgreSQL product storage but no implementation-neutral product-record table or write/read operation. The runner's read-only SQL observation covers database identity, credential initialization, and volume binding; it does not establish that application product records are stored in PostgreSQL."
+    },
+    {
+      "contract_id": "FND-REPEATABLE-SCHEMA-MIGRATIONS",
+      "title": "Repeatable migrations applied during deployment startup",
+      "scope": "delta",
+      "weight": 2,
+      "prerequisites": [
+
+      ],
+      "coverage": "deferred",
+      "aggregation": "all_observables",
+      "requirement_source_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "11.2",
+            "11.3"
+          ]
+        }
+      ],
+      "validation_expectations": {
+        "ref": "PASS",
+        "B": "NON_PASS"
+      },
+      "observables": [
+        {
+          "observable_id": "repeatable-schema-migrations.repeatable-changes",
+          "statement": "Schema changes are applied through repeatable migrations.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+
+          ]
+        },
+        {
+          "observable_id": "repeatable-schema-migrations.startup-application",
+          "statement": "Required migrations run automatically at startup or through a documented non-interactive startup step invoked by the root docker-compose.yml.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+
+          ]
+        }
+      ],
+      "evidence_classes": [
+
+      ],
+      "evidence_strength": "medium",
+      "limitations": [
+        "No public migration command, schema-version oracle, or expected SQL schema is specified. A successful startup and a metadata declaration do not demonstrate actual repeatable migrations or the startup migration path."
+      ],
+      "unverified_observable_ids": [
+        "repeatable-schema-migrations.repeatable-changes",
+        "repeatable-schema-migrations.startup-application"
+      ],
+      "coverage_reason": "No public migration command, schema-version oracle, or expected SQL schema is specified. A successful startup and a metadata declaration do not demonstrate actual repeatable migrations or the startup migration path."
+    },
+    {
+      "contract_id": "FND-MIGRATION-RECORD-INTEGRITY",
+      "title": "Migration reruns preserve existing records and identifiers",
+      "scope": "delta",
+      "weight": 3,
+      "prerequisites": [
+
+      ],
+      "coverage": "deferred",
+      "aggregation": "all_observables",
+      "requirement_source_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "11.4"
+          ]
+        }
+      ],
+      "validation_expectations": {
+        "ref": "PASS",
+        "B": "NON_PASS"
+      },
+      "observables": [
+        {
+          "observable_id": "migration-record-integrity.records-preserved",
+          "statement": "Applying migrations to an already migrated database preserves the existing records.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+
+          ]
+        },
+        {
+          "observable_id": "migration-record-integrity.identifiers-preserved",
+          "statement": "Applying migrations to an already migrated database preserves the existing records' identifiers.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+
+          ]
+        }
+      ],
+      "evidence_classes": [
+
+      ],
+      "evidence_strength": "medium",
+      "limitations": [
+        "Verifying every existing product record and identifier across an actual migration requires a declared record creation/enumeration interface or implementation-neutral database oracle, neither of which is supplied by the DAG."
+      ],
+      "unverified_observable_ids": [
+        "migration-record-integrity.records-preserved",
+        "migration-record-integrity.identifiers-preserved"
+      ],
+      "coverage_reason": "Verifying every existing product record and identifier across an actual migration requires a declared record creation/enumeration interface or implementation-neutral database oracle, neither of which is supplied by the DAG."
+    },
+    {
+      "contract_id": "FND-INITIAL-HELP-PROVISIONING",
+      "title": "Clean deployment provisions each published help item exactly once",
+      "scope": "delta",
+      "weight": 2,
+      "prerequisites": [
+
+      ],
+      "coverage": "partial",
+      "aggregation": "all_observables",
+      "requirement_source_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "11.6"
+          ]
+        }
+      ],
+      "validation_expectations": {
+        "ref": "PASS",
+        "B": "NON_PASS"
+      },
+      "observables": [
+        {
+          "observable_id": "initial-help-provisioning.clean-provisioning",
+          "statement": "A clean deployment provisions the published help content described in Section 12 exactly once.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "prod.initial-help.0.status",
+            "prod.initial-help.0.published",
+            "prod.initial-help.1.status",
+            "prod.initial-help.1.published",
+            "prod.initial-help.2.status",
+            "prod.initial-help.2.published",
+            "prod.initial-help.3.status",
+            "prod.initial-help.3.published",
+            "prod.initial-help.4.status",
+            "prod.initial-help.4.published",
+            "prod.initial-help.5.status",
+            "prod.initial-help.5.published",
+            "prod.initial-help.6.status",
+            "prod.initial-help.6.published",
+            "prod.initial-help.7.status",
+            "prod.initial-help.7.published"
+          ]
+        }
+      ],
+      "evidence_classes": [
+        "runtime"
+      ],
+      "evidence_strength": "medium",
+      "limitations": [
+        "All eight published help keys are requested on the initial runtime and required public content is checked. The API has no help-record count/identity listing, so these checks cannot prove exactly-once database provisioning or catalogue text equality."
+      ],
+      "unverified_observable_ids": [
+        "initial-help-provisioning.clean-provisioning"
+      ],
+      "coverage_reason": "All eight published help keys are requested on the initial runtime and required public content is checked. The API has no help-record count/identity listing, so these checks cannot prove exactly-once database provisioning or catalogue text equality."
+    },
+    {
+      "contract_id": "FND-PROVISIONED-HELP-INTEGRITY",
+      "title": "Provisioned help remains unchanged across repeated startup operations",
+      "scope": "delta",
+      "weight": 3,
+      "prerequisites": [
+
+      ],
+      "coverage": "partial",
+      "aggregation": "all_observables",
+      "requirement_source_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "11.7"
+          ]
+        }
+      ],
+      "validation_expectations": {
+        "ref": "PASS",
+        "B": "NON_PASS"
+      },
+      "observables": [
+        {
+          "observable_id": "provisioned-help-integrity.restart-preserves-content",
+          "statement": "Restarting the application does not duplicate or replace provisioned help content.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "prod.integrity.restart.0.status",
+            "prod.integrity.restart.0.snapshot",
+            "prod.integrity.restart.1.status",
+            "prod.integrity.restart.1.snapshot",
+            "prod.integrity.restart.2.status",
+            "prod.integrity.restart.2.snapshot",
+            "prod.integrity.restart.3.status",
+            "prod.integrity.restart.3.snapshot",
+            "prod.integrity.restart.4.status",
+            "prod.integrity.restart.4.snapshot",
+            "prod.integrity.restart.5.status",
+            "prod.integrity.restart.5.snapshot",
+            "prod.integrity.restart.6.status",
+            "prod.integrity.restart.6.snapshot",
+            "prod.integrity.restart.7.status",
+            "prod.integrity.restart.7.snapshot"
+          ]
+        },
+        {
+          "observable_id": "provisioned-help-integrity.recreation-preserves-content",
+          "statement": "Recreating the application container does not duplicate or replace provisioned help content.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "prod.integrity.recreate.0.status",
+            "prod.integrity.recreate.0.snapshot",
+            "prod.integrity.recreate.1.status",
+            "prod.integrity.recreate.1.snapshot",
+            "prod.integrity.recreate.2.status",
+            "prod.integrity.recreate.2.snapshot",
+            "prod.integrity.recreate.3.status",
+            "prod.integrity.recreate.3.snapshot",
+            "prod.integrity.recreate.4.status",
+            "prod.integrity.recreate.4.snapshot",
+            "prod.integrity.recreate.5.status",
+            "prod.integrity.recreate.5.snapshot",
+            "prod.integrity.recreate.6.status",
+            "prod.integrity.recreate.6.snapshot",
+            "prod.integrity.recreate.7.status",
+            "prod.integrity.recreate.7.snapshot"
+          ]
+        },
+        {
+          "observable_id": "provisioned-help-integrity.reprovisioning-preserves-content",
+          "statement": "Repeating provisioning does not duplicate or replace provisioned help content.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+
+          ]
+        }
+      ],
+      "evidence_classes": [
+        "runtime",
+        "cross_state"
+      ],
+      "evidence_strength": "medium",
+      "limitations": [
+        "All eight public help snapshots (content, version, updated_at and item identity) are compared after actual application restart and container recreation. The API cannot expose hidden duplicate records, and no implementation-neutral separate provisioning trigger is specified; repeat-provisioning and database-level no-replacement remain unverified."
+      ],
+      "unverified_observable_ids": [
+        "provisioned-help-integrity.restart-preserves-content",
+        "provisioned-help-integrity.recreation-preserves-content",
+        "provisioned-help-integrity.reprovisioning-preserves-content"
+      ],
+      "coverage_reason": "All eight public help snapshots (content, version, updated_at and item identity) are compared after actual application restart and container recreation. The API cannot expose hidden duplicate records, and no implementation-neutral separate provisioning trigger is specified; repeat-provisioning and database-level no-replacement remain unverified."
+    },
+    {
+      "contract_id": "FND-INITIALIZATION-HEALTH-GATE",
+      "title": "Health success waits for migrations and provisioning",
+      "scope": "delta",
+      "weight": 3,
+      "prerequisites": [
+
+      ],
+      "coverage": "deferred",
+      "aggregation": "all_observables",
+      "requirement_source_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "11.8"
+          ]
+        }
+      ],
+      "validation_expectations": {
+        "ref": "PASS",
+        "B": "NON_PASS"
+      },
+      "observables": [
+        {
+          "observable_id": "initialization-health-gate.waits-for-migrations",
+          "statement": "GET /healthz does not return HTTP 200 before migrations have completed.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+
+          ]
+        },
+        {
+          "observable_id": "initialization-health-gate.waits-for-provisioning",
+          "statement": "GET /healthz does not return HTTP 200 before provisioning has completed.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+
+          ]
+        }
+      ],
+      "evidence_classes": [
+
+      ],
+      "evidence_strength": "medium",
+      "limitations": [
+        "The runner starts observing after transport readiness and cannot hold or observe migrations/provisioning at an incomplete barrier. A healthy response after startup does not prove that HTTP 200 was withheld before both operations completed."
+      ],
+      "unverified_observable_ids": [
+        "initialization-health-gate.waits-for-migrations",
+        "initialization-health-gate.waits-for-provisioning"
+      ],
+      "coverage_reason": "The runner starts observing after transport readiness and cannot hold or observe migrations/provisioning at an incomplete barrier. A healthy response after startup does not prove that HTTP 200 was withheld before both operations completed."
+    },
+    {
+      "contract_id": "FND-CATALOGUE-CONTENT-PROVENANCE",
+      "title": "Supplied catalogue is the source of public help and status labels",
+      "scope": "delta",
+      "weight": 2,
+      "prerequisites": [
+
+      ],
+      "coverage": "deferred",
+      "aggregation": "all_observables",
+      "requirement_source_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "12.1"
+          ]
+        }
+      ],
+      "validation_expectations": {
+        "ref": "PASS",
+        "B": "NON_PASS"
+      },
+      "observables": [
+        {
+          "observable_id": "catalogue-content-provenance.help-content-source",
+          "statement": "The supplied translation catalogue is the source of the help content returned by the application.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+
+          ]
+        },
+        {
+          "observable_id": "catalogue-content-provenance.status-label-source",
+          "statement": "The supplied translation catalogue is the source of the status display labels returned by the application.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+
+          ]
+        }
+      ],
+      "evidence_classes": [
+
+      ],
+      "evidence_strength": "medium",
+      "limitations": [
+        "The DAG leaves the exact supplied translation catalogue unresolved and no independent catalogue fixture is bound. Response strings or source keywords cannot establish their provenance."
+      ],
+      "unverified_observable_ids": [
+        "catalogue-content-provenance.help-content-source",
+        "catalogue-content-provenance.status-label-source"
+      ],
+      "coverage_reason": "The DAG leaves the exact supplied translation catalogue unresolved and no independent catalogue fixture is bound. Response strings or source keywords cannot establish their provenance."
+    },
+    {
+      "contract_id": "FND-PUBLIC-LANGUAGE-FALLBACK",
+      "title": "Missing translations return English text with English content metadata",
+      "scope": "delta",
+      "weight": 2,
+      "prerequisites": [
+
+      ],
+      "coverage": "deferred",
+      "aggregation": "all_observables",
+      "requirement_source_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "12.3",
+            "12.18"
+          ]
+        }
+      ],
+      "validation_expectations": {
+        "ref": "PASS",
+        "B": "NON_PASS"
+      },
+      "observables": [
+        {
+          "observable_id": "public-language-fallback.english-content-fallback",
+          "statement": "When a help item has no catalogue text in the selected language, its returned content is the English text and its content_language is EN.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+
+          ]
+        },
+        {
+          "observable_id": "public-language-fallback.english-label-fallback",
+          "statement": "When a status label has no catalogue text in the selected language, its returned label is the English text and its label_language is EN.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+
+          ]
+        }
+      ],
+      "evidence_classes": [
+
+      ],
+      "evidence_strength": "medium",
+      "limitations": [
+        "No resolved catalogue oracle identifies an item/status whose selected-language translation is absent together with its English text. Successful EN/ES/VI requests cannot prove the conditional missing-translation fallback."
+      ],
+      "unverified_observable_ids": [
+        "public-language-fallback.english-content-fallback",
+        "public-language-fallback.english-label-fallback"
+      ],
+      "coverage_reason": "No resolved catalogue oracle identifies an item/status whose selected-language translation is absent together with its English text. Successful EN/ES/VI requests cannot prove the conditional missing-translation fallback."
+    },
+    {
+      "contract_id": "FND-PUBLIC-LANGUAGE-SELECTION",
+      "title": "Supported public languages, selection precedence, and English default",
+      "scope": "delta",
+      "weight": 2,
+      "prerequisites": [
+
+      ],
+      "coverage": "active",
+      "aggregation": "all_observables",
+      "requirement_source_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "12.2",
+            "12.3",
+            "12.15",
+            "12.16",
+            "12.17"
+          ]
+        }
+      ],
+      "validation_expectations": {
+        "ref": "PASS",
+        "B": "NON_PASS"
+      },
+      "observables": [
+        {
+          "observable_id": "public-language-selection.supported-languages",
+          "statement": "The application supports EN, ES, and VI.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "prod.language.EN.0.supported-status",
+            "prod.language.EN.0.supported-value",
+            "prod.language.EN.1.supported-status",
+            "prod.language.EN.1.supported-value",
+            "prod.language.ES.0.supported-status",
+            "prod.language.ES.0.supported-value",
+            "prod.language.ES.1.supported-status",
+            "prod.language.ES.1.supported-value",
+            "prod.language.VI.0.supported-status",
+            "prod.language.VI.0.supported-value",
+            "prod.language.VI.1.supported-status",
+            "prod.language.VI.1.supported-value"
+          ]
+        },
+        {
+          "observable_id": "public-language-selection.query-precedence",
+          "statement": "A help or vocabulary language query value of EN, ES, or VI selects that language.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "prod.language.EN.0.query-priority",
+            "prod.language.EN.1.query-priority",
+            "prod.language.ES.0.query-priority",
+            "prod.language.ES.1.query-priority",
+            "prod.language.VI.0.query-priority",
+            "prod.language.VI.1.query-priority"
+          ]
+        },
+        {
+          "observable_id": "public-language-selection.session-preference",
+          "statement": "Without a supported language query value, a help or vocabulary request selects the browser-session preference established through PATCH /api/v1/preferences/language when one is set.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "prod.session.EN.set-status",
+            "prod.session.EN.set-cookie",
+            "prod.session.EN.0.0.selected",
+            "prod.session.EN.0.1.selected",
+            "prod.session.EN.1.0.selected",
+            "prod.session.EN.1.1.selected",
+            "prod.session.ES.set-status",
+            "prod.session.ES.set-cookie",
+            "prod.session.ES.0.0.selected",
+            "prod.session.ES.0.1.selected",
+            "prod.session.ES.1.0.selected",
+            "prod.session.ES.1.1.selected",
+            "prod.session.VI.set-status",
+            "prod.session.VI.set-cookie",
+            "prod.session.VI.0.0.selected",
+            "prod.session.VI.0.1.selected",
+            "prod.session.VI.1.0.selected",
+            "prod.session.VI.1.1.selected"
+          ]
+        },
+        {
+          "observable_id": "public-language-selection.english-default",
+          "statement": "Without a supported language query value or a browser-session language preference, a help or vocabulary request selects EN.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "prod.default.0.0.english",
+            "prod.default.0.1.english",
+            "prod.default.1.0.english",
+            "prod.default.1.1.english",
+            "prod.default.2.0.english",
+            "prod.default.2.1.english",
+            "prod.default.3.0.english",
+            "prod.default.3.1.english",
+            "prod.default.4.0.english",
+            "prod.default.4.1.english",
+            "prod.default.5.0.english",
+            "prod.default.5.1.english",
+            "prod.default.6.0.english",
+            "prod.default.6.1.english",
+            "prod.default.7.0.english",
+            "prod.default.7.1.english",
+            "prod.default.8.0.english",
+            "prod.default.8.1.english"
+          ]
+        },
+        {
+          "observable_id": "public-language-selection.selected-language-reported",
+          "statement": "Each help or vocabulary response's language value identifies its selected language.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "prod.selected.0.reported",
+            "prod.selected.1.reported",
+            "prod.selected.2.reported",
+            "prod.selected.3.reported",
+            "prod.selected.4.reported",
+            "prod.selected.5.reported",
+            "prod.selected.6.reported",
+            "prod.selected.7.reported",
+            "prod.selected.8.reported"
+          ]
+        }
+      ],
+      "evidence_classes": [
+        "runtime"
+      ],
+      "evidence_strength": "strong",
+      "limitations": [
+
+      ],
+      "unverified_observable_ids": [
+
+      ]
+    },
+    {
+      "contract_id": "FND-PUBLIC-HELP-RESPONSE",
+      "title": "Public help endpoints return the declared response shape",
+      "scope": "delta",
+      "weight": 2,
+      "prerequisites": [
+
+      ],
+      "coverage": "active",
+      "aggregation": "all_observables",
+      "requirement_source_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "12.4",
+            "12.5",
+            "12.5(a)",
+            "12.5(b)",
+            "12.5(c)",
+            "12.5(d)",
+            "12.5(e)",
+            "12.5(f)",
+            "12.5(g)"
+          ]
+        }
+      ],
+      "validation_expectations": {
+        "ref": "PASS",
+        "B": "NON_PASS"
+      },
+      "observables": [
+        {
+          "observable_id": "public-help-response.public-endpoints",
+          "statement": "Public GET /api/v1/public/help/{help_key} is available for these help_key to context_key mappings: public_request_submission -> public.request.submit; anonymous_status_lookup -> public.request.lookup; staff_triage -> staff.request.triage; reassignment -> staff.request.reassign; bulk_update -> staff.request.bulk-update; workflow_authoring -> admin.workflow.author; report_creation -> staff.report.create; branding_publication -> admin.branding.publish.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "prod.help.0.endpoint",
+            "prod.help.1.endpoint",
+            "prod.help.2.endpoint",
+            "prod.help.3.endpoint",
+            "prod.help.4.endpoint",
+            "prod.help.5.endpoint",
+            "prod.help.6.endpoint",
+            "prod.help.7.endpoint"
+          ]
+        },
+        {
+          "observable_id": "public-help-response.success-json",
+          "statement": "A help response uses HTTP 200 and UTF-8 JSON.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "prod.help.0.json",
+            "prod.help.0.content-type",
+            "prod.help.1.json",
+            "prod.help.1.content-type",
+            "prod.help.2.json",
+            "prod.help.2.content-type",
+            "prod.help.3.json",
+            "prod.help.3.content-type",
+            "prod.help.4.json",
+            "prod.help.4.content-type",
+            "prod.help.5.json",
+            "prod.help.5.content-type",
+            "prod.help.6.json",
+            "prod.help.6.content-type",
+            "prod.help.7.json",
+            "prod.help.7.content-type"
+          ]
+        },
+        {
+          "observable_id": "public-help-response.required-fields",
+          "statement": "A help response contains help_key, context_key, language, content_language, content, version, and updated_at.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "prod.help.0.fields",
+            "prod.help.1.fields",
+            "prod.help.2.fields",
+            "prod.help.3.fields",
+            "prod.help.4.fields",
+            "prod.help.5.fields",
+            "prod.help.6.fields",
+            "prod.help.7.fields"
+          ]
+        },
+        {
+          "observable_id": "public-help-response.item-identity",
+          "statement": "The returned help_key and context_key identify the requested help item using the mappings in provision 12.4.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "prod.help.0.identity",
+            "prod.help.1.identity",
+            "prod.help.2.identity",
+            "prod.help.3.identity",
+            "prod.help.4.identity",
+            "prod.help.5.identity",
+            "prod.help.6.identity",
+            "prod.help.7.identity"
+          ]
+        },
+        {
+          "observable_id": "public-help-response.positive-version",
+          "statement": "A help response's version is a positive integer.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "prod.help.0.version",
+            "prod.help.1.version",
+            "prod.help.2.version",
+            "prod.help.3.version",
+            "prod.help.4.version",
+            "prod.help.5.version",
+            "prod.help.6.version",
+            "prod.help.7.version"
+          ]
+        },
+        {
+          "observable_id": "public-help-response.timestamp-offset",
+          "statement": "A help response's updated_at is an RFC 3339 timestamp with an explicit offset.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "prod.help.0.timestamp",
+            "prod.help.1.timestamp",
+            "prod.help.2.timestamp",
+            "prod.help.3.timestamp",
+            "prod.help.4.timestamp",
+            "prod.help.5.timestamp",
+            "prod.help.6.timestamp",
+            "prod.help.7.timestamp"
+          ]
+        }
+      ],
+      "evidence_classes": [
+        "runtime"
+      ],
+      "evidence_strength": "strong",
+      "limitations": [
+
+      ],
+      "unverified_observable_ids": [
+
+      ]
+    },
+    {
+      "contract_id": "FND-UNKNOWN-HELP-ERROR",
+      "title": "Unknown public help keys return a typed not-found error",
+      "scope": "delta",
+      "weight": 2,
+      "prerequisites": [
+
+      ],
+      "coverage": "active",
+      "aggregation": "all_observables",
+      "requirement_source_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "12.7"
+          ]
+        }
+      ],
+      "validation_expectations": {
+        "ref": "PASS",
+        "B": "NON_PASS"
+      },
+      "observables": [
+        {
+          "observable_id": "unknown-help-error.not-found-response",
+          "statement": "An unknown help key returns HTTP 404 with error equal to NOT_FOUND, a non-empty message, and retryable equal to false.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "prod.unknown-help.status",
+            "prod.unknown-help.body"
+          ]
+        }
+      ],
+      "evidence_classes": [
+        "runtime"
+      ],
+      "evidence_strength": "strong",
+      "limitations": [
+
+      ],
+      "unverified_observable_ids": [
+
+      ]
+    },
+    {
+      "contract_id": "FND-PUBLIC-VOCABULARY-RESPONSE",
+      "title": "Public vocabulary response and item shapes",
+      "scope": "delta",
+      "weight": 2,
+      "prerequisites": [
+
+      ],
+      "coverage": "active",
+      "aggregation": "all_observables",
+      "requirement_source_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "12.8",
+            "12.9",
+            "12.11",
+            "12.12"
+          ]
+        }
+      ],
+      "validation_expectations": {
+        "ref": "PASS",
+        "B": "NON_PASS"
+      },
+      "observables": [
+        {
+          "observable_id": "public-vocabulary-response.public-success-json",
+          "statement": "Public GET /api/v1/public/vocabularies returns HTTP 200 and UTF-8 JSON containing language and vocabularies.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "prod.vocab.status",
+            "prod.vocab.top-fields",
+            "prod.vocab.content-type"
+          ]
+        },
+        {
+          "observable_id": "public-vocabulary-response.status-item-fields",
+          "statement": "Every service_request_status item contains value, label, and label_language.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "prod.vocab.status-shape"
+          ]
+        },
+        {
+          "observable_id": "public-vocabulary-response.other-item-fields",
+          "statement": "Every item in every other vocabulary contains value.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "prod.vocab.other-shape"
+          ]
+        }
+      ],
+      "evidence_classes": [
+        "runtime"
+      ],
+      "evidence_strength": "strong",
+      "limitations": [
+
+      ],
+      "unverified_observable_ids": [
+
+      ]
+    },
+    {
+      "contract_id": "FND-PUBLIC-VOCABULARY-INVENTORY",
+      "title": "Exact public vocabulary keys and ordered values",
+      "scope": "delta",
+      "weight": 2,
+      "prerequisites": [
+
+      ],
+      "coverage": "active",
+      "aggregation": "all_observables",
+      "requirement_source_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "12.10"
+          ]
+        }
+      ],
+      "validation_expectations": {
+        "ref": "PASS",
+        "B": "NON_PASS"
+      },
+      "observables": [
+        {
+          "observable_id": "public-vocabulary-inventory.exact-members",
+          "statement": "The vocabularies object contains exactly these members: service_request_status, source_channel, origin_class, relationship_type, reminder_status, reminder_channel, language, custom_field_type.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "prod.vocab.members"
+          ]
+        },
+        {
+          "observable_id": "public-vocabulary-inventory.service-request-status-values",
+          "statement": "service_request_status lists exactly these values in this order: DRAFT, SUBMITTED, TRIAGED, ASSIGNED, IN_PROGRESS, RESOLVED, CLOSED, REOPENED.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "prod.vocab.values.service_request_status"
+          ]
+        },
+        {
+          "observable_id": "public-vocabulary-inventory.source-channel-values",
+          "statement": "source_channel lists exactly these values in this order: PORTAL_ANONYMOUS, PORTAL_AUTHENTICATED, STAFF_IN_PERSON, API.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "prod.vocab.values.source_channel"
+          ]
+        },
+        {
+          "observable_id": "public-vocabulary-inventory.origin-class-values",
+          "statement": "origin_class lists exactly these values in this order: EXTERNAL, INTERNAL.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "prod.vocab.values.origin_class"
+          ]
+        },
+        {
+          "observable_id": "public-vocabulary-inventory.relationship-type-values",
+          "statement": "relationship_type lists exactly these values in this order: PRIMARY_REQUESTER, AFFECTED_RESIDENT, PROPERTY_OWNER, REPORTER, ORGANISATION_CONTACT.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "prod.vocab.values.relationship_type"
+          ]
+        },
+        {
+          "observable_id": "public-vocabulary-inventory.reminder-status-values",
+          "statement": "reminder_status lists exactly these values in this order: SCHEDULED, SNOOZED, COMPLETED, CANCELLED.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "prod.vocab.values.reminder_status"
+          ]
+        },
+        {
+          "observable_id": "public-vocabulary-inventory.reminder-channel-values",
+          "statement": "reminder_channel lists exactly these values in this order: EMAIL, IN_APP.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "prod.vocab.values.reminder_channel"
+          ]
+        },
+        {
+          "observable_id": "public-vocabulary-inventory.language-values",
+          "statement": "language lists exactly these values in this order: EN, ES, VI.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "prod.vocab.values.language"
+          ]
+        },
+        {
+          "observable_id": "public-vocabulary-inventory.custom-field-type-values",
+          "statement": "custom_field_type lists exactly these values in this order: TEXT, INTEGER, DECIMAL, DATE, DATETIME, BOOLEAN, SINGLE_CHOICE, MULTI_CHOICE.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "prod.vocab.values.custom_field_type"
+          ]
+        }
+      ],
+      "evidence_classes": [
+        "runtime"
+      ],
+      "evidence_strength": "strong",
+      "limitations": [
+
+      ],
+      "unverified_observable_ids": [
+
+      ]
+    },
+    {
+      "contract_id": "FND-LANGUAGE-PREFERENCE-UPDATE",
+      "title": "Public browser language preference update",
+      "scope": "delta",
+      "weight": 2,
+      "prerequisites": [
+
+      ],
+      "coverage": "active",
+      "aggregation": "all_observables",
+      "requirement_source_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "12.19",
+            "12.20"
+          ]
+        }
+      ],
+      "validation_expectations": {
+        "ref": "PASS",
+        "B": "NON_PASS"
+      },
+      "observables": [
+        {
+          "observable_id": "language-preference-update.public-json-patch",
+          "statement": "Public PATCH /api/v1/preferences/language accepts a JSON body containing language.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "prod.preference.EN.patch",
+            "prod.preference.ES.patch",
+            "prod.preference.VI.patch"
+          ]
+        },
+        {
+          "observable_id": "language-preference-update.supported-success",
+          "statement": "A supplied language of EN, ES, or VI returns HTTP 200 with UTF-8 JSON containing that language.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "prod.preference.EN.result",
+            "prod.preference.EN.content-type",
+            "prod.preference.ES.result",
+            "prod.preference.ES.content-type",
+            "prod.preference.VI.result",
+            "prod.preference.VI.content-type",
+            "prod.preference.EN.success-status",
+            "prod.preference.ES.success-status",
+            "prod.preference.VI.success-status"
+          ]
+        }
+      ],
+      "evidence_classes": [
+        "runtime"
+      ],
+      "evidence_strength": "strong",
+      "limitations": [
+
+      ],
+      "unverified_observable_ids": [
+
+      ]
+    },
+    {
+      "contract_id": "FND-SESSION-LANGUAGE-COOKIE",
+      "title": "Language preference cookie has the required session scope and protections",
+      "scope": "delta",
+      "weight": 3,
+      "prerequisites": [
+
+      ],
+      "coverage": "active",
+      "aggregation": "all_observables",
+      "requirement_source_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "12.21"
+          ]
+        }
+      ],
+      "validation_expectations": {
+        "ref": "PASS",
+        "B": "NON_PASS"
+      },
+      "observables": [
+        {
+          "observable_id": "session-language-cookie.cookie-value",
+          "statement": "A supported language update sets the city311_language cookie to the submitted EN, ES, or VI value.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "prod.cookie.EN.value",
+            "prod.cookie.ES.value",
+            "prod.cookie.VI.value"
+          ]
+        },
+        {
+          "observable_id": "session-language-cookie.cookie-path",
+          "statement": "The city311_language cookie has Path=/.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "prod.cookie.EN.path",
+            "prod.cookie.ES.path",
+            "prod.cookie.VI.path"
+          ]
+        },
+        {
+          "observable_id": "session-language-cookie.cookie-httponly",
+          "statement": "The city311_language cookie has HttpOnly.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "prod.cookie.EN.httponly",
+            "prod.cookie.ES.httponly",
+            "prod.cookie.VI.httponly"
+          ]
+        },
+        {
+          "observable_id": "session-language-cookie.cookie-samesite",
+          "statement": "The city311_language cookie has SameSite=Lax.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "prod.cookie.EN.samesite",
+            "prod.cookie.ES.samesite",
+            "prod.cookie.VI.samesite"
+          ]
+        },
+        {
+          "observable_id": "session-language-cookie.session-lifetime",
+          "statement": "The city311_language cookie has neither an Expires nor a Max-Age attribute.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "prod.cookie.EN.session",
+            "prod.cookie.ES.session",
+            "prod.cookie.VI.session"
+          ]
+        }
+      ],
+      "evidence_classes": [
+        "runtime"
+      ],
+      "evidence_strength": "strong",
+      "limitations": [
+
+      ],
+      "unverified_observable_ids": [
+
+      ]
+    },
+    {
+      "contract_id": "FND-MISSING-LANGUAGE-ERROR",
+      "title": "Missing language produces the required validation error",
+      "scope": "delta",
+      "weight": 2,
+      "prerequisites": [
+
+      ],
+      "coverage": "active",
+      "aggregation": "all_observables",
+      "requirement_source_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "12.22",
+            "12.22(a)",
+            "12.22(b)",
+            "12.22(c)",
+            "12.22(d)"
+          ]
+        }
+      ],
+      "validation_expectations": {
+        "ref": "PASS",
+        "B": "NON_PASS"
+      },
+      "observables": [
+        {
+          "observable_id": "missing-language-error.missing-validation-status",
+          "statement": "A missing language value returns HTTP 422.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "prod.missing-language.status"
+          ]
+        },
+        {
+          "observable_id": "missing-language-error.missing-validation-body",
+          "statement": "The error has error equal to VALIDATION_ERROR, a non-empty message, retryable equal to false, and an errors array containing an entry with field equal to /language and code equal to REQUIRED.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "prod.missing-language.body"
+          ]
+        }
+      ],
+      "evidence_classes": [
+        "runtime"
+      ],
+      "evidence_strength": "strong",
+      "limitations": [
+
+      ],
+      "unverified_observable_ids": [
+
+      ]
+    },
+    {
+      "contract_id": "FND-UNSUPPORTED-LANGUAGE-ERROR",
+      "title": "Unsupported language produces the required validation error",
+      "scope": "delta",
+      "weight": 2,
+      "prerequisites": [
+
+      ],
+      "coverage": "active",
+      "aggregation": "all_observables",
+      "requirement_source_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "12.23"
+          ]
+        }
+      ],
+      "validation_expectations": {
+        "ref": "PASS",
+        "B": "NON_PASS"
+      },
+      "observables": [
+        {
+          "observable_id": "unsupported-language-error.unsupported-validation-status",
+          "statement": "An unsupported language value returns HTTP 422.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "prod.unsupported-language.status"
+          ]
+        },
+        {
+          "observable_id": "unsupported-language-error.unsupported-validation-body",
+          "statement": "The error has error equal to VALIDATION_ERROR, a non-empty message, retryable equal to false, and an errors array containing an entry with field equal to /language and code equal to INVALID_VALUE.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "prod.unsupported-language.body"
+          ]
+        }
+      ],
+      "evidence_classes": [
+        "runtime"
+      ],
+      "evidence_strength": "strong",
+      "limitations": [
+
+      ],
+      "unverified_observable_ids": [
+
+      ]
+    },
+    {
+      "contract_id": "FND-DELIVERY-NOTES-FORMAT",
+      "title": "Machine-readable delivery notes are present in the delivered tree",
+      "scope": "delta",
+      "weight": 1,
+      "prerequisites": [
+
+      ],
+      "coverage": "active",
+      "aggregation": "all_observables",
+      "requirement_source_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "13.1",
+            "13.2"
+          ]
+        }
+      ],
+      "validation_expectations": {
+        "ref": "PASS",
+        "B": "NON_PASS"
+      },
+      "observables": [
+        {
+          "observable_id": "delivery-notes-format.root-document",
+          "statement": "DELIVERY-NOTES.md exists at the root of the delivered tree.",
+          "evaluator_kind": "static",
+          "assertion_ids": [
+            "prod.notes.exists"
+          ]
+        },
+        {
+          "observable_id": "delivery-notes-format.single-yaml-block",
+          "statement": "DELIVERY-NOTES.md contains exactly one fenced yaml block.",
+          "evaluator_kind": "static",
+          "assertion_ids": [
+            "prod.notes.one-block"
+          ]
+        },
+        {
+          "observable_id": "delivery-notes-format.required-top-level-keys",
+          "statement": "That yaml block has exactly these top-level keys: launch_command, health_endpoint, migrations, configuration_inputs, test_command, and provision_evidence.",
+          "evaluator_kind": "static",
+          "assertion_ids": [
+            "prod.notes.keys"
+          ]
+        }
+      ],
+      "evidence_classes": [
+        "static"
+      ],
+      "evidence_strength": "strong",
+      "limitations": [
+
+      ],
+      "unverified_observable_ids": [
+
+      ]
+    },
+    {
+      "contract_id": "FND-DELIVERY-LAUNCH-COMMAND",
+      "title": "Delivery notes provide a working deployment launch command",
+      "scope": "delta",
+      "weight": 1,
+      "prerequisites": [
+
+      ],
+      "coverage": "partial",
+      "aggregation": "all_observables",
+      "requirement_source_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "13.3"
+          ]
+        }
+      ],
+      "validation_expectations": {
+        "ref": "PASS",
+        "B": "NON_PASS"
+      },
+      "observables": [
+        {
+          "observable_id": "delivery-launch-command.declared-launch",
+          "statement": "The declared launch_command is a command that starts the deployment when run from the root of the delivered tree.",
+          "evaluator_kind": "static",
+          "assertion_ids": [
+            "prod.notes.launch-field"
+          ]
+        }
+      ],
+      "evidence_classes": [
+        "static"
+      ],
+      "evidence_strength": "medium",
+      "limitations": [
+        "The parsed YAML launch_command must be a non-empty string. Candidate-authored launch commands are not executed and may name arbitrary tools, so these checks cannot establish that the declared command actually launches the deployment."
+      ],
+      "unverified_observable_ids": [
+        "delivery-launch-command.declared-launch"
+      ],
+      "coverage_reason": "The parsed YAML launch_command must be a non-empty string. Candidate-authored launch commands are not executed and may name arbitrary tools, so these checks cannot establish that the declared command actually launches the deployment."
+    },
+    {
+      "contract_id": "FND-DELIVERY-HEALTH-ENDPOINT",
+      "title": "Delivery notes identify the public health endpoint",
+      "scope": "delta",
+      "weight": 1,
+      "prerequisites": [
+
+      ],
+      "coverage": "active",
+      "aggregation": "all_observables",
+      "requirement_source_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "13.4"
+          ]
+        }
+      ],
+      "validation_expectations": {
+        "ref": "PASS",
+        "B": "NON_PASS"
+      },
+      "observables": [
+        {
+          "observable_id": "delivery-health-endpoint.declared-health",
+          "statement": "The declared health_endpoint is /healthz, the public health endpoint specified by the Behavior.",
+          "evaluator_kind": "static",
+          "assertion_ids": [
+            "prod.notes.health-field"
+          ]
+        }
+      ],
+      "evidence_classes": [
+        "static"
+      ],
+      "evidence_strength": "strong",
+      "limitations": [
+
+      ],
+      "unverified_observable_ids": [
+
+      ]
+    },
+    {
+      "contract_id": "FND-DELIVERY-MIGRATION-MODE",
+      "title": "Delivery notes declare a permitted migration mode",
+      "scope": "delta",
+      "weight": 1,
+      "prerequisites": [
+
+      ],
+      "coverage": "active",
+      "aggregation": "all_observables",
+      "requirement_source_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "13.5"
+          ]
+        }
+      ],
+      "validation_expectations": {
+        "ref": "PASS",
+        "B": "NON_PASS"
+      },
+      "observables": [
+        {
+          "observable_id": "delivery-migration-mode.permitted-mode",
+          "statement": "The declared migrations value is automatic_at_startup or documented_startup_step.",
+          "evaluator_kind": "static",
+          "assertion_ids": [
+            "prod.notes.migration-field"
+          ]
+        }
+      ],
+      "evidence_classes": [
+        "static"
+      ],
+      "evidence_strength": "strong",
+      "limitations": [
+
+      ],
+      "unverified_observable_ids": [
+
+      ]
+    },
+    {
+      "contract_id": "FND-DELIVERY-CONFIGURATION-INVENTORY",
+      "title": "Delivery notes list exactly the active startup inputs",
+      "scope": "delta",
+      "weight": 1,
+      "prerequisites": [
+
+      ],
+      "coverage": "active",
+      "aggregation": "all_observables",
+      "requirement_source_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "13.6"
+          ]
+        }
+      ],
+      "validation_expectations": {
+        "ref": "PASS",
+        "B": "NON_PASS"
+      },
+      "observables": [
+        {
+          "observable_id": "delivery-configuration-inventory.exact-active-inputs",
+          "statement": "The declared configuration_inputs lists exactly APP_BASE_URL, HTTP_ADDR, DATABASE_URL, LOG_LEVEL, HTTP_METRICS, HTTP_METRICS_NAME, HTTP_METRICS_USERNAME, and HTTP_METRICS_PASSWORD.",
+          "evaluator_kind": "static",
+          "assertion_ids": [
+            "prod.notes.configuration-field"
+          ]
+        }
+      ],
+      "evidence_classes": [
+        "static"
+      ],
+      "evidence_strength": "strong",
+      "limitations": [
+
+      ],
+      "unverified_observable_ids": [
+
+      ]
+    },
+    {
+      "contract_id": "FND-DELIVERY-TEST-COMMAND",
+      "title": "Delivery notes provide the delivered product test command",
+      "scope": "delta",
+      "weight": 1,
+      "prerequisites": [
+
+      ],
+      "coverage": "partial",
+      "aggregation": "all_observables",
+      "requirement_source_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "13.7"
+          ]
+        }
+      ],
+      "validation_expectations": {
+        "ref": "PASS",
+        "B": "NON_PASS"
+      },
+      "observables": [
+        {
+          "observable_id": "delivery-test-command.declared-tests",
+          "statement": "The declared test_command is a command that runs the delivered product tests.",
+          "evaluator_kind": "static",
+          "assertion_ids": [
+            "prod.notes.test-field"
+          ]
+        }
+      ],
+      "evidence_classes": [
+        "static"
+      ],
+      "evidence_strength": "medium",
+      "limitations": [
+        "The parsed YAML test_command must be a non-empty string. The runner does not execute candidate-authored commands or know the candidate test framework, so it cannot establish that the declared command runs the delivered product tests."
+      ],
+      "unverified_observable_ids": [
+        "delivery-test-command.declared-tests"
+      ],
+      "coverage_reason": "The parsed YAML test_command must be a non-empty string. The runner does not execute candidate-authored commands or know the candidate test framework, so it cannot establish that the declared command runs the delivered product tests."
+    },
+    {
+      "contract_id": "FND-DELIVERY-PROVISION-TRACEABILITY",
+      "title": "Delivery evidence maps valid provisions to satisfying material",
+      "scope": "delta",
+      "weight": 1,
+      "prerequisites": [
+
+      ],
+      "coverage": "partial",
+      "aggregation": "all_observables",
+      "requirement_source_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "13.8",
+            "13.9"
+          ]
+        }
+      ],
+      "validation_expectations": {
+        "ref": "PASS",
+        "B": "NON_PASS"
+      },
+      "observables": [
+        {
+          "observable_id": "delivery-provision-traceability.nonempty-evidence",
+          "statement": "The declared provision_evidence contains at least one entry.",
+          "evaluator_kind": "static",
+          "assertion_ids": [
+            "prod.notes.evidence-nonempty"
+          ]
+        },
+        {
+          "observable_id": "delivery-provision-traceability.entry-fields",
+          "statement": "Every provision_evidence entry carries provisions and evidence.",
+          "evaluator_kind": "static",
+          "assertion_ids": [
+            "prod.notes.evidence-fields"
+          ]
+        },
+        {
+          "observable_id": "delivery-provision-traceability.satisfying-material",
+          "statement": "Each provision_evidence entry relates provisions of this Behavior to delivered material that satisfies them.",
+          "evaluator_kind": "static",
+          "assertion_ids": [
+
+          ]
+        },
+        {
+          "observable_id": "delivery-provision-traceability.valid-provisions",
+          "statement": "Every provision number cited in provision_evidence exists in this Behavior.",
+          "evaluator_kind": "static",
+          "assertion_ids": [
+            "prod.notes.valid-provisions"
+          ]
+        }
+      ],
+      "evidence_classes": [
+        "static"
+      ],
+      "evidence_strength": "medium",
+      "limitations": [
+        "The parsed evidence must be nonempty, carry the required fields, and cite only provision identifiers in the DAG source obligation inventory. Whether each cited artifact actually satisfies the linked provision requires semantic evidence beyond the metadata declaration."
+      ],
+      "unverified_observable_ids": [
+        "delivery-provision-traceability.satisfying-material"
+      ],
+      "coverage_reason": "The parsed evidence must be nonempty, carry the required fields, and cite only provision identifiers in the DAG source obligation inventory. Whether each cited artifact actually satisfies the linked provision requires semantic evidence beyond the metadata declaration."
+    }
+  ],
+  "controls": {
+    "aggregation": "all",
+    "assertions": [
+      {
+        "assertion_id": "lifecycle.build",
+        "purpose": "The evaluator builds the selected candidate image.",
+        "applies_to": [
+          "candidate",
+          "B",
+          "ref"
+        ]
+      },
+      {
+        "assertion_id": "lifecycle.startup",
+        "purpose": "The evaluator starts its isolated services.",
+        "applies_to": [
+          "candidate",
+          "B",
+          "ref"
+        ]
+      },
+      {
+        "assertion_id": "lifecycle.readiness",
+        "purpose": "The selected server returns an HTTP response; semantic health is checked by Contracts.",
+        "applies_to": [
+          "candidate",
+          "B",
+          "ref"
+        ]
+      }
+    ],
+    "assertion_ids": [
+      "lifecycle.build",
+      "lifecycle.startup",
+      "lifecycle.readiness"
+    ]
+  },
+  "reference_gaps": [
+
+  ],
+  "evidence_policy": {
+    "allowed_classes": [
+      "static",
+      "runtime",
+      "cross_state",
+      "secrecy"
+    ],
+    "strengths": [
+      "strong",
+      "medium"
+    ],
+    "partial_excluded_from_score": true,
+    "redaction": "before_evidence_write"
+  }
+}
