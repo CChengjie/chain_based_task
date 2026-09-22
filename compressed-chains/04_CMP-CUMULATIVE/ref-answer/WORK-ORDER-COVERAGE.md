@@ -10,11 +10,11 @@
 | 4.1-4.13, 5.1-5.23, 6.1-6.14 | PARTIAL | 服务请求与自定义字段适配器已存在；完整 namespace/module schema、字段类型和 RFC6901 validation 尚未全部实现。 |
 | 7.1-7.11, 8.1-8.11 | PARTIAL | 服务请求 POST/GET、幂等键、持久化、附件前置校验已实现；通用 record revisions/If-Match API 尚未实现。 |
 | 9.1-9.11, 10.1-10.21 | PARTIAL | 继承角色基础权限；CMP 专用 record scope、filters、sort/page contract 尚未完整实现。 |
-| 11.1-12.13 | FAIL | page/navigation/chart/report REST surface 尚未实现。 |
+| 11.1-12.13 | PARTIAL | namespace 下的 pages/charts/navigation 路由和持久化定义已提供；完整 module/page/chart validation、reports 与 scope-aware reads 尚未完成。 |
 | 13.1-13.16 | PARTIAL | 附件数量、文件名、媒体类型、大小和对象存储调用已校验；独立 attachment metadata/download authorization 尚未完整实现。 |
-| 14.1-14.10 | FAIL | custom-field categories、privacy requests、comments/reminders/notifications 尚未形成完整契约。 |
-| 15.1-15.11 | FAIL | 完整 Compose REST、导入导出和兼容 API 尚未实现。 |
-| 16.1-16.11 | PARTIAL | 本覆盖文件及集成脚本已补充；交付说明 YAML 尚待补齐。 |
+| 14.1-14.10 | PARTIAL | comments、custom-field admin、contact-category 基础路由已提供并持久化；privacy/reminder/notification 完整语义尚未完成。 |
+| 15.1-15.11 | PARTIAL | `/api/compose`、namespace export/import 基础 envelope 已提供；完整 REST schema、全量导入验证和 generated API description 尚未完成。 |
+| 19.1-19.11 | PASS | `DELIVERY-NOTES.md` 现在包含 work-order 要求的唯一 YAML block、`served_roots`、`provisioned_modules` 和证据。 |
 
 ## 验证
 

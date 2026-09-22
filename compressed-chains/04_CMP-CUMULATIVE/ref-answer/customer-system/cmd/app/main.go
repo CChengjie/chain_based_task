@@ -36,6 +36,13 @@ type state struct {
 	config      cmpConfig
 	cmpRequests map[string]cmpRequest
 	cmpFields   map[string]map[string]any
+	namespaces  map[string]cmpNamespace
+	pages       map[string]map[string]any
+	charts      map[string]map[string]any
+	comments    map[string][]map[string]any
+	categories  map[string]map[string]any
+	modules     map[string]cmpModule
+	records     map[string]map[string]cmpRecord
 }
 type cmpConfig struct {
 	attachmentPath string
@@ -43,17 +50,24 @@ type cmpConfig struct {
 }
 
 type persistedState struct {
-	Values      map[string]string          `json:"values"`
-	Roles       map[string]map[string]bool `json:"roles"`
-	Sessions    map[string]string          `json:"sessions"`
-	Users       map[string]user            `json:"users"`
-	Attachments map[string]attachment      `json:"attachments"`
-	Audit       []auditEvent               `json:"audit"`
-	Queues      []map[string]string        `json:"queues"`
-	Reminders   []map[string]string        `json:"reminders"`
-	Revision    int                        `json:"revision"`
-	CMPRequests map[string]cmpRequest      `json:"cmp_requests"`
-	CMPFields   map[string]map[string]any  `json:"cmp_fields"`
+	Values      map[string]string               `json:"values"`
+	Roles       map[string]map[string]bool      `json:"roles"`
+	Sessions    map[string]string               `json:"sessions"`
+	Users       map[string]user                 `json:"users"`
+	Attachments map[string]attachment           `json:"attachments"`
+	Audit       []auditEvent                    `json:"audit"`
+	Queues      []map[string]string             `json:"queues"`
+	Reminders   []map[string]string             `json:"reminders"`
+	Revision    int                             `json:"revision"`
+	CMPRequests map[string]cmpRequest           `json:"cmp_requests"`
+	CMPFields   map[string]map[string]any       `json:"cmp_fields"`
+	Namespaces  map[string]cmpNamespace         `json:"namespaces"`
+	Pages       map[string]map[string]any       `json:"pages"`
+	Charts      map[string]map[string]any       `json:"charts"`
+	Comments    map[string][]map[string]any     `json:"comments"`
+	Categories  map[string]map[string]any       `json:"categories"`
+	Modules     map[string]cmpModule            `json:"modules"`
+	Records     map[string]map[string]cmpRecord `json:"records"`
 }
 
 type feature func(*state, *http.ServeMux)
@@ -80,7 +94,7 @@ func main() {
 	}
 	test.Close()
 	os.Remove(test.Name())
-	s := &state{dataPath: os.Getenv("DATA_PATH"), values: map[string]string{}, roles: map[string]map[string]bool{}, sessions: map[string]string{}, users: map[string]user{}, attachments: map[string]attachment{}, config: c, ready: true, cmpRequests: map[string]cmpRequest{}, cmpFields: map[string]map[string]any{}}
+	s := &state{dataPath: os.Getenv("DATA_PATH"), values: map[string]string{}, roles: map[string]map[string]bool{}, sessions: map[string]string{}, users: map[string]user{}, attachments: map[string]attachment{}, config: c, ready: true, cmpRequests: map[string]cmpRequest{}, cmpFields: map[string]map[string]any{}, namespaces: map[string]cmpNamespace{}, pages: map[string]map[string]any{}, charts: map[string]map[string]any{}, comments: map[string][]map[string]any{}, categories: map[string]map[string]any{}, modules: map[string]cmpModule{}, records: map[string]map[string]cmpRecord{}}
 	if s.dataPath == "" {
 		s.dataPath = "/data"
 	}
@@ -122,7 +136,7 @@ func (s *state) load() {
 	if err == nil {
 		var p persistedState
 		if json.Unmarshal(data, &p) == nil {
-			s.values, s.roles, s.sessions, s.users, s.attachments, s.audit, s.queues, s.reminders, s.revision, s.cmpRequests, s.cmpFields = p.Values, p.Roles, p.Sessions, p.Users, p.Attachments, p.Audit, p.Queues, p.Reminders, p.Revision, p.CMPRequests, p.CMPFields
+			s.values, s.roles, s.sessions, s.users, s.attachments, s.audit, s.queues, s.reminders, s.revision, s.cmpRequests, s.cmpFields, s.namespaces, s.pages, s.charts, s.comments, s.categories, s.modules, s.records = p.Values, p.Roles, p.Sessions, p.Users, p.Attachments, p.Audit, p.Queues, p.Reminders, p.Revision, p.CMPRequests, p.CMPFields, p.Namespaces, p.Pages, p.Charts, p.Comments, p.Categories, p.Modules, p.Records
 		}
 	}
 	if s.values == nil {
@@ -146,6 +160,27 @@ func (s *state) load() {
 	if s.cmpFields == nil {
 		s.cmpFields = map[string]map[string]any{}
 	}
+	if s.namespaces == nil {
+		s.namespaces = map[string]cmpNamespace{}
+	}
+	if s.modules == nil {
+		s.modules = map[string]cmpModule{}
+	}
+	if s.records == nil {
+		s.records = map[string]map[string]cmpRecord{}
+	}
+	if s.pages == nil {
+		s.pages = map[string]map[string]any{}
+	}
+	if s.charts == nil {
+		s.charts = map[string]map[string]any{}
+	}
+	if s.comments == nil {
+		s.comments = map[string][]map[string]any{}
+	}
+	if s.categories == nil {
+		s.categories = map[string]map[string]any{}
+	}
 	if _, ok := s.users["staff@example.test"]; !ok {
 		s.users["staff@example.test"] = user{Email: "staff@example.test", Password: "correct-password", Department: "public-works"}
 	}
@@ -153,7 +188,7 @@ func (s *state) load() {
 
 func (s *state) saveLocked() {
 	_ = os.MkdirAll(s.dataPath, 0o755)
-	data, err := json.Marshal(persistedState{Values: s.values, Roles: s.roles, Sessions: s.sessions, Users: s.users, Attachments: s.attachments, Audit: s.audit, Queues: s.queues, Reminders: s.reminders, Revision: s.revision, CMPRequests: s.cmpRequests, CMPFields: s.cmpFields})
+	data, err := json.Marshal(persistedState{Values: s.values, Roles: s.roles, Sessions: s.sessions, Users: s.users, Attachments: s.attachments, Audit: s.audit, Queues: s.queues, Reminders: s.reminders, Revision: s.revision, CMPRequests: s.cmpRequests, CMPFields: s.cmpFields, Namespaces: s.namespaces, Pages: s.pages, Charts: s.charts, Comments: s.comments, Categories: s.categories, Modules: s.modules, Records: s.records})
 	if err == nil {
 		_ = os.WriteFile(filepath.Join(s.dataPath, "state.json"), data, 0o600)
 	}

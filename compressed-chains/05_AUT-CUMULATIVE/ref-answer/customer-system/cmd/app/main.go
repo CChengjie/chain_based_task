@@ -35,6 +35,7 @@ type state struct {
 	revision    int
 	ready       bool
 	workflows   map[string]workflowRecord
+	executions  []executionRecord
 }
 
 type persistedState struct {
@@ -48,6 +49,7 @@ type persistedState struct {
 	Reminders   []map[string]string        `json:"reminders"`
 	Revision    int                        `json:"revision"`
 	Workflows   map[string]workflowRecord  `json:"workflows"`
+	Executions  []executionRecord          `json:"executions"`
 }
 
 type feature func(*state, *http.ServeMux)
@@ -113,7 +115,7 @@ func (s *state) load() {
 	if err == nil {
 		var p persistedState
 		if json.Unmarshal(data, &p) == nil {
-			s.values, s.roles, s.sessions, s.users, s.attachments, s.audit, s.queues, s.reminders, s.revision, s.workflows = p.Values, p.Roles, p.Sessions, p.Users, p.Attachments, p.Audit, p.Queues, p.Reminders, p.Revision, p.Workflows
+			s.values, s.roles, s.sessions, s.users, s.attachments, s.audit, s.queues, s.reminders, s.revision, s.workflows, s.executions = p.Values, p.Roles, p.Sessions, p.Users, p.Attachments, p.Audit, p.Queues, p.Reminders, p.Revision, p.Workflows, p.Executions
 		}
 	}
 	if s.values == nil {
@@ -142,7 +144,7 @@ func (s *state) load() {
 func (s *state) saveLocked() {
 	// Work-order 7.8-7.9 and 10.6: workflow definitions/execution counters survive restart.
 	_ = os.MkdirAll(s.dataPath, 0o755)
-	data, err := json.Marshal(persistedState{Values: s.values, Roles: s.roles, Sessions: s.sessions, Users: s.users, Attachments: s.attachments, Audit: s.audit, Queues: s.queues, Reminders: s.reminders, Revision: s.revision, Workflows: s.workflows})
+	data, err := json.Marshal(persistedState{Values: s.values, Roles: s.roles, Sessions: s.sessions, Users: s.users, Attachments: s.attachments, Audit: s.audit, Queues: s.queues, Reminders: s.reminders, Revision: s.revision, Workflows: s.workflows, Executions: s.executions})
 	if err == nil {
 		_ = os.WriteFile(filepath.Join(s.dataPath, "state.json"), data, 0o600)
 	}

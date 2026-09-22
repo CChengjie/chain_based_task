@@ -9,7 +9,7 @@ configuration_inputs:
 test_command: "node ../../evaluation/run-external-integration.mjs"
 served_roots:
   - compose
-action_kinds: []
+provisioned_modules: []
 provision_evidence:
   - provisions: "3.1-3.6"
     evidence: "cmd/app/main.go validates and creates the attachment store before ListenAndServe."
