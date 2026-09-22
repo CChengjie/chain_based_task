@@ -13,7 +13,7 @@ configuration_inputs:
   - HTTP_METRICS_NAME
   - HTTP_METRICS_USERNAME
   - HTTP_METRICS_PASSWORD
-test_command: node ../evaluation/run-api.mjs
+test_command: node ../../evaluation/run-api.mjs
 provision_evidence:
   - provisions: [1.1, 1.5, 2.1, 2.2, 2.3, 2.4, 2.5]
     evidence: Dockerfile and version subcommand
