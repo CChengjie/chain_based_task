@@ -9,7 +9,6 @@ import (
 	"net/url"
 	"os"
 	"strings"
-	"sync"
 	"time"
 )
 
@@ -18,8 +17,6 @@ type workflowRecord struct {
 	Executions int
 }
 
-var autMu sync.Mutex
-var workflows = map[string]workflowRecord{}
 var autHTTPClient = &http.Client{Timeout: 5 * time.Second}
 
 func autRunID() string {
@@ -83,17 +80,22 @@ func autRequest(ctx context.Context, method, endpoint, token string, body any, o
 	return resp.StatusCode, nil
 }
 func workflowAction(ctx context.Context) (int, error) {
+	// Work-order 12.1-12.7: obtain OAuth client-credentials token and call only the configured base.
 	base := strings.TrimRight(os.Getenv("WORKFLOW_API_BASE_URL"), "/")
 	if base == "" {
 		return 0, nil
 	}
-	if tokenURL := os.Getenv("WORKFLOW_TOKEN_URL"); tokenURL != "" {
-		form := url.Values{"grant_type": {"client_credentials"}}
+	token := autToken()
+	if tokenURL := firstEnv("WORKFLOW_OAUTH_TOKEN_URL", "WORKFLOW_TOKEN_URL"); tokenURL != "" {
+		form := url.Values{"grant_type": {"client_credentials"}, "scope": {"workflow.execute"}}
 		req, err := http.NewRequestWithContext(ctx, http.MethodPost, tokenURL, strings.NewReader(form.Encode()))
 		if err != nil {
 			return 0, err
 		}
 		req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+		if id, secret := os.Getenv("WORKFLOW_CLIENT_ID"), os.Getenv("WORKFLOW_CLIENT_SECRET"); id != "" && secret != "" {
+			req.SetBasicAuth(id, secret)
+		}
 		resp, err := autHTTPClient.Do(req)
 		if err != nil {
 			return 0, err
@@ -107,11 +109,28 @@ func workflowAction(ctx context.Context) (int, error) {
 		}
 		if json.NewDecoder(resp.Body).Decode(&tokenResponse) != nil || tokenResponse.AccessToken == "" {
 			return resp.StatusCode, fmt.Errorf("invalid oauth token response")
-		} /* WORKFLOW_API_TOKEN is an explicit fixture compatibility override. */
+		} else {
+			// The explicit fixture token is retained only for the supplied mock;
+			// production deployments use the acquired OAuth bearer token.
+			if configured := os.Getenv("WORKFLOW_API_TOKEN"); configured != "" {
+				token = configured
+			} else {
+				token = tokenResponse.AccessToken
+			}
+		}
 	}
-	return autRequest(ctx, http.MethodPost, base+"/api/v1/actions", autToken(), map[string]string{"action": "service-request.created"}, nil)
+	return autRequest(ctx, http.MethodPost, base+"/api/v1/actions", token, map[string]string{"action": "service-request.created"}, nil)
+}
+func firstEnv(keys ...string) string {
+	for _, key := range keys {
+		if v := os.Getenv(key); v != "" {
+			return v
+		}
+	}
+	return ""
 }
 func sendReminderMail(ctx context.Context, id string) error {
+	// Work-order 8.4, 11.8-11.14: reminder effects use the configured mail boundary.
 	base := strings.TrimRight(os.Getenv("MAIL_API_BASE_URL"), "/")
 	if base == "" {
 		return nil
@@ -120,7 +139,7 @@ func sendReminderMail(ctx context.Context, id string) error {
 	return err
 }
 func init() { registrations = append(registrations, registerAUT) }
-func registerAUT(_ *state, mux *http.ServeMux) {
+func registerAUT(s *state, mux *http.ServeMux) {
 	mux.HandleFunc("/api/v1/automation/workflows", func(w http.ResponseWriter, r *http.Request) {
 		if r.Method != http.MethodPost {
 			requireMethod(w, r, http.MethodPost)
@@ -131,9 +150,15 @@ func registerAUT(_ *state, mux *http.ServeMux) {
 			jsonResponse(w, 422, map[string]string{"error": "VALIDATION_ERROR"})
 			return
 		}
-		autMu.Lock()
-		workflows[in.ID] = workflowRecord{ID: in.ID, Status: "INACTIVE"}
-		autMu.Unlock()
+		s.mu.Lock()
+		if _, exists := s.workflows[in.ID]; exists {
+			s.mu.Unlock()
+			jsonResponse(w, 409, map[string]string{"error": "DUPLICATE"})
+			return
+		}
+		s.workflows[in.ID] = workflowRecord{ID: in.ID, Status: "INACTIVE"}
+		s.saveLocked()
+		s.mu.Unlock()
 		jsonResponse(w, 201, map[string]string{"id": in.ID, "status": "INACTIVE"})
 	})
 	mux.HandleFunc("/api/v1/automation/workflows/", func(w http.ResponseWriter, r *http.Request) {
@@ -146,20 +171,20 @@ func registerAUT(_ *state, mux *http.ServeMux) {
 				break
 			}
 		}
-		autMu.Lock()
-		rec, ok := workflows[id]
+		s.mu.Lock()
+		rec, ok := s.workflows[id]
 		if !ok {
-			autMu.Unlock()
+			s.mu.Unlock()
 			jsonResponse(w, 404, map[string]string{"error": "NOT_FOUND"})
 			return
 		}
 		if r.Method == http.MethodGet {
-			autMu.Unlock()
+			s.mu.Unlock()
 			jsonResponse(w, 200, map[string]any{"id": rec.ID, "status": rec.Status, "executions": rec.Executions, "version": "1", "trigger": "service-request.created"})
 			return
 		}
 		if r.Method != http.MethodPost {
-			autMu.Unlock()
+			s.mu.Unlock()
 			jsonResponse(w, 405, map[string]string{"error": "METHOD_NOT_ALLOWED"})
 			return
 		}
@@ -170,24 +195,26 @@ func registerAUT(_ *state, mux *http.ServeMux) {
 			rec.Status = "INACTIVE"
 		case "trigger":
 			if rec.Status != "ACTIVE" {
-				autMu.Unlock()
+				s.mu.Unlock()
 				jsonResponse(w, 409, map[string]string{"error": "WORKFLOW_INACTIVE"})
 				return
 			}
 		default:
-			autMu.Unlock()
+			s.mu.Unlock()
 			jsonResponse(w, 404, map[string]string{"error": "NOT_FOUND"})
 			return
 		}
-		workflows[id] = rec
-		autMu.Unlock()
+		s.workflows[id] = rec
+		s.saveLocked()
+		s.mu.Unlock()
 		if action == "trigger" {
 			targetStatus, err := workflowAction(r.Context())
-			autMu.Lock()
-			rec = workflows[id]
+			s.mu.Lock()
+			rec = s.workflows[id]
 			rec.Executions++
-			workflows[id] = rec
-			autMu.Unlock()
+			s.workflows[id] = rec
+			s.saveLocked()
+			s.mu.Unlock()
 			if err != nil {
 				jsonResponse(w, 502, map[string]any{"error": "WORKFLOW_TARGET_FAILED", "target_status": targetStatus, "execution_count": rec.Executions})
 				return

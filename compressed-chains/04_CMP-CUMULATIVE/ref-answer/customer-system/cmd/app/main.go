@@ -2,9 +2,12 @@ package main
 
 import (
 	"encoding/json"
+	"errors"
 	"net/http"
 	"os"
 	"path/filepath"
+	"strconv"
+	"strings"
 	"sync"
 	"time"
 )
@@ -29,6 +32,14 @@ type state struct {
 	queues      []map[string]string
 	reminders   []map[string]string
 	revision    int
+	ready       bool
+	config      cmpConfig
+	cmpRequests map[string]cmpRequest
+	cmpFields   map[string]map[string]any
+}
+type cmpConfig struct {
+	attachmentPath string
+	attachmentMax  int64
 }
 
 type persistedState struct {
@@ -41,6 +52,8 @@ type persistedState struct {
 	Queues      []map[string]string        `json:"queues"`
 	Reminders   []map[string]string        `json:"reminders"`
 	Revision    int                        `json:"revision"`
+	CMPRequests map[string]cmpRequest      `json:"cmp_requests"`
+	CMPFields   map[string]map[string]any  `json:"cmp_fields"`
 }
 
 type feature func(*state, *http.ServeMux)
@@ -50,7 +63,27 @@ var registrations []feature
 func features() []feature { return registrations }
 
 func main() {
-	s := &state{dataPath: "/data", values: map[string]string{}, roles: map[string]map[string]bool{}, sessions: map[string]string{}, users: map[string]user{}, attachments: map[string]attachment{}}
+	// Work-order 3.1-3.5: validate and create attachment storage before listen.
+	c, err := loadCMPConfig()
+	if err != nil {
+		json.NewEncoder(os.Stderr).Encode(map[string]any{"level": "error", "component": "bootstrap", "event": "config_invalid", "input": err.Error()})
+		os.Exit(2)
+	}
+	if err := os.MkdirAll(c.attachmentPath, 0o750); err != nil {
+		json.NewEncoder(os.Stderr).Encode(map[string]any{"level": "error", "component": "bootstrap", "event": "config_invalid", "input": "ATTACHMENT_STORE_PATH"})
+		os.Exit(2)
+	}
+	test, err := os.CreateTemp(c.attachmentPath, ".health-")
+	if err != nil {
+		json.NewEncoder(os.Stderr).Encode(map[string]any{"level": "error", "component": "bootstrap", "event": "config_invalid", "input": "ATTACHMENT_STORE_PATH"})
+		os.Exit(2)
+	}
+	test.Close()
+	os.Remove(test.Name())
+	s := &state{dataPath: os.Getenv("DATA_PATH"), values: map[string]string{}, roles: map[string]map[string]bool{}, sessions: map[string]string{}, users: map[string]user{}, attachments: map[string]attachment{}, config: c, ready: true, cmpRequests: map[string]cmpRequest{}, cmpFields: map[string]map[string]any{}}
+	if s.dataPath == "" {
+		s.dataPath = "/data"
+	}
 	s.load()
 	mux := http.NewServeMux()
 	for _, register := range features() {
@@ -65,6 +98,23 @@ func main() {
 	}
 }
 
+// Work-order 3.1-3.6: attachment storage is validated and writable before listen.
+func loadCMPConfig() (cmpConfig, error) {
+	// Work-order 3.1-3.3: both attachment inputs are independently validated.
+	p := os.Getenv("ATTACHMENT_STORE_PATH")
+	if p == "" {
+		return cmpConfig{}, errors.New("ATTACHMENT_STORE_PATH")
+	}
+	if !filepath.IsAbs(p) || !strings.HasPrefix(filepath.Clean(p), string(filepath.Separator)) {
+		return cmpConfig{}, errors.New("ATTACHMENT_STORE_PATH")
+	}
+	n, err := strconv.ParseInt(os.Getenv("ATTACHMENT_MAX_BYTES"), 10, 64)
+	if err != nil || n < 1 || n > 26214400 {
+		return cmpConfig{}, errors.New("ATTACHMENT_MAX_BYTES")
+	}
+	return cmpConfig{attachmentPath: p, attachmentMax: n}, nil
+}
+
 // State is persisted in the task volume so evaluator scenarios exercise a
 // restart boundary rather than only the process-local maps.
 func (s *state) load() {
@@ -72,7 +122,7 @@ func (s *state) load() {
 	if err == nil {
 		var p persistedState
 		if json.Unmarshal(data, &p) == nil {
-			s.values, s.roles, s.sessions, s.users, s.attachments, s.audit, s.queues, s.reminders, s.revision = p.Values, p.Roles, p.Sessions, p.Users, p.Attachments, p.Audit, p.Queues, p.Reminders, p.Revision
+			s.values, s.roles, s.sessions, s.users, s.attachments, s.audit, s.queues, s.reminders, s.revision, s.cmpRequests, s.cmpFields = p.Values, p.Roles, p.Sessions, p.Users, p.Attachments, p.Audit, p.Queues, p.Reminders, p.Revision, p.CMPRequests, p.CMPFields
 		}
 	}
 	if s.values == nil {
@@ -90,6 +140,12 @@ func (s *state) load() {
 	if s.attachments == nil {
 		s.attachments = map[string]attachment{}
 	}
+	if s.cmpRequests == nil {
+		s.cmpRequests = map[string]cmpRequest{}
+	}
+	if s.cmpFields == nil {
+		s.cmpFields = map[string]map[string]any{}
+	}
 	if _, ok := s.users["staff@example.test"]; !ok {
 		s.users["staff@example.test"] = user{Email: "staff@example.test", Password: "correct-password", Department: "public-works"}
 	}
@@ -97,7 +153,7 @@ func (s *state) load() {
 
 func (s *state) saveLocked() {
 	_ = os.MkdirAll(s.dataPath, 0o755)
-	data, err := json.Marshal(persistedState{Values: s.values, Roles: s.roles, Sessions: s.sessions, Users: s.users, Attachments: s.attachments, Audit: s.audit, Queues: s.queues, Reminders: s.reminders, Revision: s.revision})
+	data, err := json.Marshal(persistedState{Values: s.values, Roles: s.roles, Sessions: s.sessions, Users: s.users, Attachments: s.attachments, Audit: s.audit, Queues: s.queues, Reminders: s.reminders, Revision: s.revision, CMPRequests: s.cmpRequests, CMPFields: s.cmpFields})
 	if err == nil {
 		_ = os.WriteFile(filepath.Join(s.dataPath, "state.json"), data, 0o600)
 	}
