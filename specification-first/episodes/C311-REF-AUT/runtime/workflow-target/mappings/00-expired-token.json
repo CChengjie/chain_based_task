@@ -1,0 +1,24 @@
+{
+  "name": "expired token",
+  "priority": 1,
+  "request": {
+    "method": "POST",
+    "urlPath": "/api/v1/actions/invalid-token",
+    "headers": {
+      "Authorization": {
+        "matches": "Bearer .+"
+      }
+    }
+  },
+  "response": {
+    "status": 401,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "error": "INVALID_TOKEN",
+      "message": "The bearer token has expired.",
+      "retryable": false
+    }
+  }
+}
