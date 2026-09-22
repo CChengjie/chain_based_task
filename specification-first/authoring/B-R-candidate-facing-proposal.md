@@ -99,6 +99,14 @@ A useful form is:
 
 Binding effects use stable, episode-local atomic `x.y` provisions. Independently satisfiable effects receive separate provisions or lettered subprovisions. Numbering does not encode task divisions or evaluator cases.
 
+### Atomicity and addressability
+
+Atomicity follows the outcome an assessor can accept or reject independently, not the number of grammatical sentences. A numbered provision may introduce a related group, but each independently falsifiable rule in that group is a lettered subprovision. A normative table is atomic by its declared row key, and the work order says that those rows are independently addressable. A citation to the parent provision means the complete group; a citation to `x.y(a)` or `x.y[key]` selects one assessable rule.
+
+A field list may remain one atom where the only meaningful outcome is whether one representation has the declared shape. It is split where fields carry independent behavior, authority, lifecycle, error, or side-effect rules. Explanatory consequences and examples remain unnumbered so that they do not appear to be additional obligations.
+
+Before release, authors inspect every use of multiple normative verbs, every semicolon joining outcomes, and every normative table. `tools/verify-work-order-atomicity.mjs` enforces the mechanical part of that review: one normative verb per prose atom, contiguous lettered subprovisions, and explicit row addressability for normative tables. This is a drafting check rather than an evaluation change: evaluator authors remain free to combine atoms in a case, but they need not infer how to divide a compound provision.
+
 Where this delivery changes something the accepted system already does, **R states the new rule positively rather than citing a superseded clause.** With the inherited list withdrawn, a citation would point at a document the candidate does not hold. This is also the more natural form: a customer says what it now wants, not which clause of a previous contract it is amending. The author-only register marks the changed provisions so that a required change is not read as a regression.
 
 R states externally significant outcomes and constraints. It does not prescribe directories, packages, functions, tables, algorithms, or reference-implementation structure unless one is a genuine supplied or public interface.

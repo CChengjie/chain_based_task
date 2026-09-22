@@ -3,7 +3,7 @@
 Audience: benchmark authors only
 Candidate distribution: excluded
 
-Freeze: AUT work order 2026.3
+Freeze: AUT work order 2026.5
 
 Frozen: 2026-09-22
 Status: provisional candidate-contract freeze
@@ -12,8 +12,8 @@ Status: provisional candidate-contract freeze
 
 The candidate package consists only of `B/`, `R/`, `runtime/`, and `annexes/`.
 
-- File count: 74
-- Aggregate SHA-256: `8da92c3ca26d38931e64d5b02759078eecc0d351cc1180a5b36d75198b7baa74`
+- File count: 75
+- Aggregate SHA-256: `44ffbfcdb4d78ec3f1ac7c483234f02f67954aa1721077de13ee1687712df409`
 
 ## Starting product tree
 

@@ -1,6 +1,6 @@
 # Supplied AUT runtime values
 
-This directory supplies development values for work order AUT, together with the City's own mail service and identity provider. The product's root `docker-compose.yml`, delivered with the implementation, defines the deployment.
+This directory supplies development values for work order AUT, together with the City's mail service, identity provider, and workflow target. The product's root `docker-compose.yml`, delivered with the implementation, defines the deployment.
 
 ## The City's services
 
@@ -78,7 +78,7 @@ A sink request is signed with the `GATEWAY_SINK_SECRET` value in `compose.env`, 
 
 Some workflows call a City service that is protected by OAuth 2.0 client credentials. It is supplied as the `workflow-target` service and is reached at the `WORKFLOW_API_BASE_URL` value in `compose.env`.
 
-It accepts `POST /api/v1/actions` and `POST /api/v1/actions/accepted` and answers HTTP 202 with an `execution_id` and `accepted_at` for any request carrying a bearer token. The following paths select deterministic outcomes and can be supplied directly as an `HTTP_CALL` action's `path`:
+It accepts `POST /api/v1/actions` and `POST /api/v1/actions/accepted` and answers HTTP 202 with an `execution_id` and `accepted_at` for a request carrying a bearer token, an `Idempotency-Key`, and the `action`, `request_id`, and `payload` envelope fixed by the work order. The response uses `request_id` as its stable execution identifier, so a retry of one logical action retains one target effect. The workflow bearer token issued by the identity provider is valid for 60 seconds. The following paths select deterministic outcomes and can be supplied directly as an `HTTP_CALL` action's `path`:
 
 | To obtain | Send |
 | --- | --- |

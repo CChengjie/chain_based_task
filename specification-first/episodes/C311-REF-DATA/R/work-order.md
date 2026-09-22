@@ -2,7 +2,7 @@
 
 Status: current delivery
 
-Work order version: 2026.4
+Work order version: 2026.5
 
 The City has accepted the server foundation and the people, access, and administration layer. Everything the City311 service will hold — residents, requests, notes, files, reports — has to sit on one data layer that behaves predictably, and everything the City311 service exposes has to pass through one front door that applies the same rules to every caller.
 
@@ -38,7 +38,11 @@ These are standing City rules. The supplied system already observes them, and th
 
 **2.8** Ordinary logs MUST exclude runtime credentials, connection strings, request bodies, query strings, cookie values, authorization values, stack traces, and absolute server file paths.
 
-**2.9** A metrics `path` label MUST use a bounded route value and MUST NOT contain a query string or an unmatched caller-supplied path.
+**2.9** A metrics `path` label:
+
+**(a)** MUST use a bounded route value; and
+
+**(b)** MUST NOT contain a query string or an unmatched caller-supplied path.
 
 **2.10** Metric names, values, and labels MUST exclude runtime credentials, connection strings, request bodies, cookie values, authorization values, and constituent-supplied data.
 
@@ -46,7 +50,15 @@ These are standing City rules. The supplied system already observes them, and th
 
 **2.12** The startup diagnostic MUST exclude the input value and every runtime credential value.
 
-**2.13** A stored secret MUST NOT appear in a response of any product API except where an operation expressly returns a newly issued one-time credential or bearer receipt; it MUST NOT appear in an ordinary log, in a metric, or in an audit record.
+**2.13** A stored secret:
+
+**(a)** MUST NOT appear in a response of any product API except where an operation expressly returns a newly issued one-time credential or bearer receipt;
+
+**(b)** MUST NOT appear in an ordinary log;
+
+**(c)** MUST NOT appear in a metric; and
+
+**(d)** MUST NOT appear in an audit record.
 
 **2.14** In this work order, a stored secret means a password, a password hash, a session-signing secret, a mail credential, an identity client secret, an identity assertion, a reset token, a verification token, an account-link token, an attachment token, a sink signing secret, or an integration-client secret.
 
@@ -66,7 +78,7 @@ These are standing City rules. The supplied system already observes them, and th
 
 ## 3. Startup configuration
 
-**3.1** The application MUST read the active inputs the supplied system already reads, and in addition the following:
+**3.1** The application MUST read the active inputs the supplied system already reads, and in addition the following. Each row is independently addressable by input name.
 
 | Input | Required form |
 | --- | --- |
@@ -193,13 +205,21 @@ The City is not buying one database table per feature. It is buying a layer that
 
 **6.22** Provisions 6.7 to 6.21 and 6.23 to 6.28 MUST apply to exactly the lists named in provision 7.12 of `annexes/integration-boundary.md`, and to no other operation. The export in Section 13 is governed by Section 13, and a read that returns a fixed set or a version history keeps the representation the supplied system already gives it.
 
-**6.23** A list MUST accept filters in the form fixed by provisions 7.1 to 7.14 of `annexes/integration-boundary.md`, and MUST echo them in that form.
+**6.23** A list:
+
+**(a)** MUST accept filters in the form fixed by provisions 7.1 to 7.14 of `annexes/integration-boundary.md`; and
+
+**(b)** MUST echo its applied filters in that form.
 
 **6.24** `next_page_token` MUST be null on the final page of a list, except as provision 10.9 states for the event log.
 
 **6.25** A `page_size` that is not a decimal integer MUST return HTTP 422 with `error` value `VALIDATION_ERROR` and an `errors` entry whose `field` value is `?page_size` and whose `code` value is `INVALID_FORMAT`.
 
-**6.26** A list MUST accept a `sort` naming only the sortable fields provision 7.12 of `annexes/integration-boundary.md` gives it, and MUST use the default sort given there when `sort` is absent.
+**6.26** A list:
+
+**(a)** MUST accept a `sort` naming only the sortable fields provision 7.12 of `annexes/integration-boundary.md` gives it; and
+
+**(b)** MUST use the default sort given there when `sort` is absent.
 
 **6.27** A `sort` that is malformed, names a field the list does not sort by, or names more than three fields MUST return HTTP 422 with `error` value `INVALID_FILTER` and an `errors` entry whose `field` value is `?sort` and whose `code` value is `INVALID_VALUE`, or `TOO_MANY_ITEMS` for more than three fields.
 
@@ -235,7 +255,11 @@ Every caller reaches City311 through one front door. The City wants the rules ap
 
 **8.1** Every HTTP operation the application serves MUST be registered on one request path through the application.
 
-**8.2** That path MUST apply request correlation first, and MUST then apply authentication and authorisation, in that order, inside the typed-error boundary, so that an authentication or authorisation failure takes the representation in provision 8.5.
+**8.2** On that path:
+
+**(a)** request correlation MUST be applied first; and
+
+**(b)** authentication and authorisation MUST then be applied, in that order, inside the typed-error boundary, so that an authentication or authorisation failure takes the representation in provision 8.5.
 
 **8.3** The public roots the application serves MUST follow this table. Each row is independently addressable by its boundary key.
 
@@ -302,27 +326,49 @@ Every caller reaches City311 through one front door. The City wants the rules ap
 
 **9.13** The generic cross-site request forgery token MUST NOT be required of the SAML assertion consumer. The SAML request correlation required by provision 9.14 is its replacement, and the exemption holds only because that correlation is required.
 
-**9.14** A SAML sign-in MUST be correlated to a sign-in this deployment started, and an assertion corresponding to no such sign-in MUST NOT establish a session.
+**9.14** For SAML sign-in:
+
+**(a)** an assertion MUST be correlated to a sign-in this deployment started; and
+
+**(b)** an assertion corresponding to no such sign-in MUST NOT establish a session.
 
 **9.15** For a caller with a valid session, the response of `GET /api/v1/session` MUST contain `csrf_token`, the token for that session.
 
 **9.16** The token MUST be sent in the `X-CSRF-Token` request header.
 
-**9.17** A token MUST be valid only for the session it was issued to, and MUST stop being valid when that session ends.
+**9.17** A token:
+
+**(a)** MUST be valid only for the session it was issued to; and
+
+**(b)** MUST stop being valid when that session ends.
 
 **9.18** Provision 9.1 MUST NOT apply to a request carrying no session.
 
-**9.19** A request carrying no session to local sign-in, registration, password-reset request, password-reset confirmation, account-link confirmation, or account-link decline MUST carry an `Origin` header whose value is the origin of the supplied `APP_BASE_URL` value. A missing or different `Origin` MUST return HTTP 403 with `error` value `FORBIDDEN`.
+**9.19** For a request carrying no session to local sign-in, registration, password-reset request, password-reset confirmation, account-link confirmation, or account-link decline:
+
+**(a)** the request MUST carry an `Origin` header whose value is the origin of the supplied `APP_BASE_URL` value; and
+
+**(b)** a missing or different `Origin` MUST return HTTP 403 with `error` value `FORBIDDEN`.
 
 **9.20** Provision 9.1 MUST NOT apply to a request authenticated by a bearer token.
 
-**9.21** Provision 9.19 MUST NOT apply to an OIDC or SAML callback. An OIDC callback MUST be governed by its OIDC state value, and a SAML callback MUST be governed by provision 9.14.
+**9.21** For identity-provider callbacks:
+
+**(a)** provision 9.19 MUST NOT apply to an OIDC or SAML callback;
+
+**(b)** an OIDC callback MUST be governed by its OIDC state value; and
+
+**(c)** a SAML callback MUST be governed by provision 9.14.
 
 ## 10. Events
 
 **10.1** The application MUST publish a domain event for each committed change to a record of a declared data model, other than a change that creates an audit event or a domain event.
 
-**10.2** Publishing an event MUST append it to a durable domain-event log in the same transaction as the change it records, and the event MUST become readable only after that transaction commits.
+**10.2** Publishing an event:
+
+**(a)** MUST append it to a durable domain-event log in the same transaction as the change it records; and
+
+**(b)** MUST make the event readable only after that transaction commits.
 
 **10.3** A domain event MUST carry a stable logical event identifier, the resource type, the resource identifier, the change kind, the actor, and the instant.
 
@@ -336,7 +382,13 @@ Every caller reaches City311 through one front door. The City wants the rules ap
 
 **10.8** A domain event MUST exclude every stored secret named in provision 2.14.
 
-**10.9** On the event log, `next_page_token` MUST never be null. Presenting the last `next_page_token` a reader received MUST return the events logged after the last event that reader received, each once, in log order, and an empty `items` where there are none; so a reader resuming from its last token neither misses nor repeats an event. This overrides provisions 6.18 and 6.24 for the event log alone.
+**10.9** On the event log:
+
+**(a)** `next_page_token` MUST never be null; and
+
+**(b)** presenting the last `next_page_token` a reader received MUST return the events logged after the last event that reader received, each once, in log order, and an empty `items` where there are none.
+
+Provision 10.9(b) means that a reader resuming from its last token neither misses nor repeats an event. Provision 10.9 overrides provisions 6.18 and 6.24 for the event log alone.
 
 **10.10** The event log MUST survive a restart of the `application` container.
 
@@ -374,7 +426,11 @@ The City's other systems will send City311 signed messages. The City requires th
 
 **11.15** The application MUST expose `GET /api/gateway/sink/{sink_key}/messages` to a platform administrator, listing each retained receipt with a stable `receipt_id`, its `message_id` or null where none was supplied, its receipt instant, and its outcome.
 
-**11.16** That listing MUST exclude the signing secret and MUST exclude the message body.
+**11.16** That listing:
+
+**(a)** MUST exclude the signing secret; and
+
+**(b)** MUST exclude the message body.
 
 ## 12. Integration clients
 
@@ -400,7 +456,11 @@ The City's other systems will send City311 signed messages. The City requires th
 
 **12.11** The application MUST hold a register entry for each integration client it accepts, carrying the client identifier, its granted scopes, its active state, and the instant it was registered.
 
-**12.12** The register on a clean deployment MUST follow provision 9.1 of `annexes/integration-boundary.md`, and a client's identifier MUST be read as provision 9.3 of that annex says.
+**12.12** On a clean deployment:
+
+**(a)** the register MUST follow provision 9.1 of `annexes/integration-boundary.md`; and
+
+**(b)** a client's identifier MUST be read as provision 9.3 of that annex says.
 
 **12.13** A bearer token whose client identifier names no active register entry MUST return the response in provision 12.5, unless the token has also expired, in which case provision 12.6 governs.
 
@@ -444,7 +504,13 @@ The City's records office and its reporting tools read City311 through one paged
 
 **13.15** An absent `page_size` on the export MUST be taken as the supplied `EXPORT_PAGE_SIZE_DEFAULT` value.
 
-**13.16** The first successful request in a paged export MUST fix a snapshot upper bound before the audit event required by provision 13.14 is created. Every `page_token` returned for that export MUST identify the same snapshot and request filters, and later pages MUST include only records within that snapshot.
+**13.16** For a paged export:
+
+**(a)** the first successful request MUST fix a snapshot upper bound before the audit event required by provision 13.14 is created;
+
+**(b)** every `page_token` returned for that export MUST identify the same snapshot and request filters; and
+
+**(c)** later pages MUST include only records within that snapshot.
 
 ## 14. Import and convergence
 

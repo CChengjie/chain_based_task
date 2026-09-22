@@ -14,6 +14,14 @@ const annotatedIds = contractFiles.flatMap((name) =>
   [...read(name).matchAll(/ID: ([A-Z]+-[0-9.]+(?:\[[^\]]+\])?)/g)].map((match) => match[1]),
 );
 const contractIds = new Set(annotatedIds);
+const parseInlineList = (value) => value
+  .split(",")
+  .map((item) => item.trim())
+  .filter(Boolean)
+  .map((item) => {
+    const quoted = item.match(/^(["'])(.*)\1$/);
+    return quoted ? quoted[2] : item;
+  });
 const expandSelector = (selector) => {
   const result = new Set();
   if (selector.endsWith("*")) {
@@ -38,14 +46,14 @@ const allowedRelations = new Set([
   "REGRESSION_GATE",
   "FINAL_GATE",
 ]);
-const selectorFields = /(?:selectors|introduced|extended|superseded|final_gate|source_contract_ids|target_contract_ids): \[(.*?)\]/g;
+const selectorFields = /(?:selectors|introduced|extended|superseded|final_gate|source_contract_ids|target_contract_ids): \[(.*)\]$/gm;
 const selectors = [
   ...new Set(
     [
       ...sliceText.matchAll(selectorFields),
       ...relationText.matchAll(selectorFields),
     ].flatMap((match) =>
-      match[1].split(",").map((value) => value.trim()).filter((value) =>
+      parseInlineList(match[1]).filter((value) =>
         /^(?:SYS|RUNTIME|PLATFORM|DOMAIN|HTTP|EXTERNAL)-/.test(value),
       ),
     ),
@@ -70,8 +78,8 @@ for (const line of sliceText.split(/\r?\n/)) {
   }
   const selectorList = line.match(/^    selectors: \[(.*)\]$/);
   if (!selectorList || !currentOwner) continue;
-  for (const selector of selectorList[1].split(", ")) {
-    for (const id of expandSelector(selector.trim())) {
+  for (const selector of parseInlineList(selectorList[1])) {
+    for (const id of expandSelector(selector)) {
       const owners = ownerMatches.get(id) ?? [];
       owners.push(currentOwner);
       ownerMatches.set(id, owners);
@@ -120,7 +128,7 @@ const hasPath = (from, to) => {
 const chainSection = sliceText.split("\nchains:\n")[1] ?? "";
 const expandSelectors = (values) => {
   const result = new Set();
-  for (const selector of values.split(",").map((value) => value.trim()).filter(Boolean)) {
+  for (const selector of parseInlineList(values)) {
     for (const id of expandSelector(selector)) result.add(id);
   }
   return result;
@@ -140,12 +148,12 @@ for (const block of relationSection.trim().split(/(?:^- id: |\n  - id: )/m).filt
   }
   if (body.includes("    contract_ids:")) errors.push(`legacy contract_ids field: ${id}`);
   for (const [field, expectedChain] of [["source_contract_ids", from], ["target_contract_ids", to]]) {
-    const values = body.match(new RegExp(`    ${field}: \\[(.*?)\\]`))?.[1];
+    const values = body.match(new RegExp(`^    ${field}: \\[(.*)\\]$`, "m"))?.[1];
     if (values === undefined) {
       errors.push(`edge missing ${field}: ${id}`);
       continue;
     }
-    for (const selector of values.split(",").map((value) => value.trim()).filter(Boolean)) {
+    for (const selector of parseInlineList(values)) {
       if (selector === `${selector.split("-")[0]}-*`) errors.push(`namespace-only selector is invalid: ${id} ${selector}`);
       const selected = expandSelectors(selector);
       if (!selected.size) errors.push(`edge selector matches no provision: ${id} ${selector}`);
@@ -159,13 +167,13 @@ for (const block of relationSection.trim().split(/(?:^- id: |\n  - id: )/m).filt
   }
 }
 for (const block of chainSection.matchAll(/  - id: ([A-Z0-9-]+)([\s\S]*?)(?=\n  - id:|$)/g)) {
-  const introduced = block[2].match(/    introduced: \[(.*?)\]/)?.[1] ?? "";
+  const introduced = block[2].match(/^    introduced: \[(.*)\]$/m)?.[1] ?? "";
   const declared = expandSelectors(introduced);
   const owned = new Set([...ownerMatches].filter(([, owners]) => owners.includes(block[1])).map(([id]) => id));
   for (const id of owned) if (!declared.has(id)) errors.push(`owner provision omitted from introduced slice: ${id} (${block[1]})`);
   for (const id of declared) if (!owned.has(id)) errors.push(`introduced slice has non-owner provision: ${id} (${block[1]})`);
-  const inherited = block[2].match(/    inherited_from: \[(.*?)\]/)?.[1] ?? "";
-  for (const predecessor of inherited.split(",").map((value) => value.trim()).filter(Boolean)) {
+  const inherited = block[2].match(/^    inherited_from: \[(.*)\]$/m)?.[1] ?? "";
+  for (const predecessor of parseInlineList(inherited)) {
     if (!hasPath(predecessor, block[1])) {
       errors.push(`inherited_from has no relation path: ${predecessor} -> ${block[1]}`);
     }

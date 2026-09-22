@@ -3,7 +3,7 @@
 Audience: benchmark authors only
 Candidate distribution: excluded
 
-Freeze: CMP work order 2026.4
+Freeze: CMP work order 2026.5
 
 Frozen: 2026-09-21
 Status: provisional
@@ -13,7 +13,7 @@ Status: provisional
 The candidate package consists only of `B/`, `R/`, `runtime/`, and `annexes/`.
 
 - File count: 61
-- Aggregate SHA-256: `ceab973fd9b97ed0789583fa74cd036a9df157c8023a9cc99185508eff5c0616`
+- Aggregate SHA-256: `271ff80809114ec2fbf9bcc4dbd16f5d972e512086c6feb5d7a9a6b6bb13194c`
 
 ## Starting product tree
 

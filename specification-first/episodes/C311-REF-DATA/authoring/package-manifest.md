@@ -3,7 +3,7 @@
 Audience: benchmark authors only
 Candidate distribution: excluded
 
-Freeze: DATA work order 2026.4
+Freeze: DATA work order 2026.5
 Frozen: 2026-09-21
 
 ## Candidate package
@@ -11,7 +11,7 @@ Frozen: 2026-09-21
 The candidate package consists only of `B/`, `R/`, `runtime/`, and `annexes/`.
 
 - File count: 42
-- Aggregate SHA-256: `e8629acabc88b04be8e49b05157287faa92ef357e7edf3ef39050fa9bbb4a3c2`
+- Aggregate SHA-256: `41601c7b75d0c3b1f9c29f21aaf26612662abe8a0a3129dc0590731fe14f883e`
 
 ## Starting product tree
 

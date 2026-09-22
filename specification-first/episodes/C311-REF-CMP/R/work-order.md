@@ -2,7 +2,7 @@
 
 Status: current delivery
 
-Work order version: 2026.4
+Work order version: 2026.5
 
 The City has accepted the server foundation, the people and administration layer, and the data services beneath them. What the City does not yet have is a way for its own staff to shape the records City311 keeps.
 
@@ -40,7 +40,11 @@ These are standing City rules. The supplied system already observes them, and th
 
 **2.8** Ordinary logs MUST exclude runtime credentials, connection strings, request bodies, query strings, cookie values, authorization values, stack traces, and absolute server file paths.
 
-**2.9** A metrics `path` label MUST use a bounded route value and MUST NOT contain a query string or an unmatched caller-supplied path.
+**2.9** A metrics `path` label:
+
+**(a)** MUST use a bounded route value; and
+
+**(b)** MUST NOT contain a query string or an unmatched caller-supplied path.
 
 **2.10** Metric names, values, and labels MUST exclude runtime credentials, connection strings, request bodies, cookie values, authorization values, and constituent-supplied data.
 
@@ -48,7 +52,15 @@ These are standing City rules. The supplied system already observes them, and th
 
 **2.12** The startup diagnostic MUST exclude the input value and every runtime credential value.
 
-**2.13** A stored secret MUST NOT appear in a response of any product API except where an operation expressly returns a newly issued one-time credential or bearer receipt; it MUST NOT appear in an ordinary log, in a metric, or in an audit record.
+**2.13** A stored secret:
+
+**(a)** MUST NOT appear in a response of any product API except where an operation expressly returns a newly issued one-time credential or bearer receipt;
+
+**(b)** MUST NOT appear in an ordinary log;
+
+**(c)** MUST NOT appear in a metric; and
+
+**(d)** MUST NOT appear in an audit record.
 
 **2.14** In this work order, a stored secret means a password, a password hash, a session-signing secret, a mail credential, an identity client secret, an identity assertion, a reset token, a verification token, an account-link token, an attachment token, a sink signing secret, or an integration-client secret.
 
@@ -76,7 +88,7 @@ These are standing City rules. The supplied system already observes them, and th
 
 ## 3. Startup configuration
 
-**3.1** The application MUST read the active inputs the supplied system already reads, and in addition the following:
+**3.1** The application MUST read the active inputs the supplied system already reads, and in addition the following. Each row is independently addressable by input name.
 
 | Input | Required form |
 | --- | --- |
@@ -165,9 +177,17 @@ These are standing City rules. The supplied system already observes them, and th
 
 **5.21** A field MAY declare `labels`, ordered `options`, a referenced module, minimum and maximum length, minimum and maximum numeric value, a default value, and a maximum item count where those constraints apply to its type.
 
-**5.22** A string below a declared minimum length MUST return an `errors` entry whose `code` is `TOO_SHORT`; a string above a declared maximum length MUST return `TOO_LONG`.
+**5.22** For a declared string length:
 
-**5.23** A supplied value for a deactivated field MUST be ignored, and a previously stored value for that field MUST be retained.
+**(a)** a value below the minimum MUST return an `errors` entry whose `code` is `TOO_SHORT`; and
+
+**(b)** a value above the maximum MUST return an `errors` entry whose `code` is `TOO_LONG`.
+
+**5.23** For a deactivated field:
+
+**(a)** a supplied value MUST be ignored; and
+
+**(b)** a previously stored value MUST be retained.
 
 ## 6. Field validation
 
@@ -521,7 +541,11 @@ The City has not yet bought automation. It has bought the places automation will
 
 **18.9** Importing a document exported from a namespace MUST produce a namespace whose modules, fields, pages, charts, and permission rules are equivalent.
 
-**18.10** Repeating an equivalent document against the namespace the first import populated MUST return the unchanged outcome in provision 7.11 of `annexes/compose-api.md`; a non-equivalent document against a non-empty namespace MUST return the conflict outcome in provision 7.12.
+**18.10** When an import is repeated against the namespace the first import populated:
+
+**(a)** an equivalent document MUST return the unchanged outcome in provision 7.11 of `annexes/compose-api.md`; and
+
+**(b)** a non-equivalent document against a non-empty namespace MUST return the conflict outcome in provision 7.12.
 
 **18.11** The generated API description MUST cover the operations this work order introduces.
 
@@ -567,7 +591,11 @@ The delivery notes are read by City staff and by the acceptance process. Explana
 
 **20.5** A provisioned module MUST have the same identifier after a restart.
 
-**20.6** An administrator's later deletion of a provisioned item MUST be retained; repeating provisioning MUST NOT recreate that item.
+**20.6** After an administrator deletes a provisioned item:
+
+**(a)** the deletion MUST be retained; and
+
+**(b)** repeating provisioning MUST NOT recreate that item.
 
 ## 21. Execution frame
 

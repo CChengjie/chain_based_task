@@ -17,7 +17,7 @@ Candidate distribution: excluded
 
 **A2.1** The semantic AUT-01..04 allocation governs this reconstruction. AUT delivers generic automation over the accepted CMP record and event surface: event triggers, workflow definitions, activation, constrained expressions, actions, schedules, execution history, and their administration API.
 
-**A2.2** C311 later supplies the service-request domain and instantiates the sourced workflows for request creation and status change. Those outcomes are a downstream integration obligation; they are not silently omitted from the benchmark.
+**A2.2** C311 later supplies the service-request and reminder domain and instantiates the sourced workflows for request creation, status change, and due-reminder effects. Those outcomes are downstream integration obligations; they are not silently omitted from the benchmark. AUT supplies the generic event, schedule, retry, mail-action, and execution machinery on which they depend.
 
 **A2.3** WEB owns browser presentation of workflow definitions and executions. AUT owns the server operations those views consume.
 
@@ -26,6 +26,8 @@ Candidate distribution: excluded
 **A2.5** A constrained expression language satisfies the AUT reference to scripts. A general host-language script runtime is not required.
 
 **A2.6** The durable AUT selectors are provisionally `SYS-5.4.*`, `PLATFORM-5.*`, `HTTP-9.1.1[workflows]`, and `HTTP-9.2.*`. The machine-readable relation and slice files are corrected in this task commit to encode that interpretation.
+
+**A2.7** The OAuth connection in this episode is configured by the deployment administrator through the supplied runtime inputs. In-product integration-configuration lifecycle operations remain with their separately allocated administration delivery; AUT nevertheless fixes replacement and revocation behavior needed by the HTTP action.
 
 ## A3. Starting state
 
@@ -37,7 +39,7 @@ Candidate distribution: excluded
 
 ## A4. Workflow and activation decisions
 
-**A4.1** A workflow definition has a mutable `version` and, while active, an `active_version`. Editing an active workflow does not change the selected definition; activation, including repeated activation, selects the current version.
+**A4.1** A workflow has a mutable `version` and, while active, an `active_version`. Editing an active workflow does not change the selected definition. Activation, including repeated activation, selects the version named by the accepted `If-Match` value and then advances `version`; deactivation also advances `version`. This keeps activation state under genuine optimistic concurrency.
 
 **A4.2** The current trigger `enabled` value is an immediate operational gate. Other trigger members, conditions, actions, run-as identity, and schedule come from `active_version`.
 
@@ -46,6 +48,12 @@ Candidate distribution: excluded
 **A4.4** An unresolved trigger can be disabled or its workflow deactivated. A namespace rename that strands a slug-based trigger makes it unresolved until updated.
 
 **A4.5** Record events acquire their automation value snapshot in the source transaction. Delete events carry the values immediately before deletion.
+
+**A4.6** Definition writes validate the current-definition graph. Activation, and enabling the current gate of an active workflow, separately validate the graph of selected live versions. This closes the case where an older `active_version` could otherwise form a cycle with a newer workflow.
+
+**A4.7** For a record trigger, the configured `run_as` identity must currently be able to read the triggering record before automation may evaluate its snapshot. Action-specific permission is checked again when each action is attempted. The triggering actor contributes context and values but lends no authority. Workflow-designer execution reads retain the accepted record-scope boundary.
+
+**A4.8** Schedule events carry only their event type and due instant. Resource, change-kind, actor, and record fields belong only to record events.
 
 ## A5. Expression and action decisions
 
@@ -57,7 +65,9 @@ Candidate distribution: excluded
 
 **A5.4** `SEND_MAIL` uses a plain-text body and succeeds when the existing durable mail operation accepts a `PENDING` delivery. SMTP delivery remains the mail path's responsibility.
 
-**A5.5** `HTTP_CALL` succeeds on 2xx, has one token-refresh request outside the ordinary retry budget after `INVALID_TOKEN`, and reuses one idempotency key across target requests. `attempts` and `token_acquisition` now have fixed public meanings.
+**A5.5** `HTTP_CALL` succeeds on 2xx, has one token-refresh request outside the ordinary retry budget after `INVALID_TOKEN`, and reuses one request identifier and idempotency key across target requests. Its target path is origin-local, and its wire body is the fixed `action`, `request_id`, and `payload` envelope. `attempts` and `token_acquisition` have fixed public meanings.
+
+**A5.6** `add_seconds` accepts only bounded whole seconds so that two implementations cannot differ in fractional-instant rounding.
 
 ## A6. Scheduling and time decisions
 
@@ -67,7 +77,7 @@ Candidate distribution: excluded
 
 **A6.3** A durable claim prevents overlapping scheduler evaluations from duplicating an occurrence.
 
-**A6.4** `BENCHMARK_NOW` governs product business instants and advances with real time. External security validity uses the host wall clock. Empty is absent, and a supplied value earlier than persisted product time is refused at startup.
+**A6.4** `BENCHMARK_NOW` governs server-generated product business instants and advances with real time. External security validity uses the host wall clock. Empty is absent, and a supplied value earlier than persisted clock-generated product time is refused at startup. User-supplied future business dates do not trigger that refusal.
 
 ## A7. Interface decisions
 
@@ -83,11 +93,13 @@ Candidate distribution: excluded
 
 ## A8. Runtime decisions
 
-**A8.1** Every named workflow-target outcome is selected by a request path available to the `HTTP_CALL` action. No candidate or assessor needs an undisclosed header, token substitution, or fixture-administration call.
+**A8.1** Every named workflow-target outcome is selected by a request path available to the `HTTP_CALL` action. The accepted path requires the bearer, idempotency header, and fixed envelope, and returns the stable request identifier as its execution identifier. No candidate or assessor needs an undisclosed header, token substitution, or fixture-administration call.
 
 **A8.2** The workflow-target image's inapplicable built-in health check is disabled because the supplied service listens on port 18090 rather than the image default.
 
 **A8.3** The target request journal remains a City-supplied observation surface and is not a product API.
+
+**A8.4** The supplied identity realm issues 60-second bearer tokens, matching the workflow-target contract rather than the inherited realm's earlier general token lifetime.
 
 ## A9. Evaluation and answer boundaries
 

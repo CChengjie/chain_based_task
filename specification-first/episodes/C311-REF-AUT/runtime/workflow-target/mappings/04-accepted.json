@@ -7,8 +7,38 @@
     "headers": {
       "Authorization": {
         "matches": "Bearer .+"
+      },
+      "Idempotency-Key": {
+        "matches": ".+"
       }
-    }
+    },
+    "bodyPatterns": [
+      {
+        "matchesJsonSchema": {
+          "type": "object",
+          "required": [
+            "action",
+            "request_id",
+            "payload"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "type": "string",
+              "minLength": 1
+            },
+            "request_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "payload": {
+              "type": "object"
+            }
+          }
+        },
+        "schemaVersion": "V202012"
+      }
+    ]
   },
   "response": {
     "status": 202,
@@ -16,7 +46,7 @@
       "Content-Type": "application/json"
     },
     "jsonBody": {
-      "execution_id": "{{randomValue type='UUID'}}",
+      "execution_id": "{{jsonPath request.body '$.request_id'}}",
       "accepted_at": "{{now}}"
     },
     "transformers": [

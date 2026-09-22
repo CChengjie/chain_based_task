@@ -1,6 +1,6 @@
 # City of Rivermont — City311 workflow expressions
 
-Expression language version: 2026.2
+Expression language version: 2026.3
 
 City staff write the values and comparisons in a workflow as short expressions. The City keeps one small language, so that a workflow written today can still be read, tested, and moved to a later delivery, and so that a workflow can compute values without being able to do anything else.
 
@@ -69,7 +69,7 @@ Numbered provisions are independently addressable. Each table row is one atomic 
 | `upper` | one string | ASCII `a` to `z` changed to `A` to `Z`; every other Unicode code point unchanged |
 | `concat` | one or more values of any type | the strings of each value joined, a number in the form fixed by 2.8, a boolean as `true` or `false`, an instant in the form fixed by 5.7, and null as the empty string |
 | `instant` | one string | the RFC 3339 instant the string denotes |
-| `add_seconds` | one instant and one number | the instant moved by that many seconds |
+| `add_seconds` | one instant and one number | the instant moved by that many whole seconds |
 | `coalesce` | two values of one type | the first value unless it is null, otherwise the second |
 
 **4.3** A function name not in provision 4.2, or a call with the wrong number or types of arguments, MUST be rejected when the workflow is validated.
@@ -77,6 +77,8 @@ Numbered provisions are independently addressable. Each table row is one atomic 
 **4.4** Where a type cannot be known when the workflow is validated because a value may be null, a null reaching an operator or a function other than `concat` and `coalesce` MUST fail the evaluation. `coalesce` MAY combine null with one typed value; where both arguments are non-null, they MUST have the same type.
 
 **4.5** For the work order's condition operators, null MUST be handled only by `IS_SET` and `IS_NOT_SET`. A null reaching `EQ`, `NEQ`, `LT`, `LTE`, `GT`, `GTE`, `IN`, or `CONTAINS` MUST fail with `NULL_VALUE`, and that condition does not hold.
+
+**4.6** The numeric argument to `add_seconds` MUST be a whole number from -3,155,760,000 through 3,155,760,000. A non-whole or out-of-range value MUST fail with `TYPE_MISMATCH`.
 
 ## 5. Evaluation
 

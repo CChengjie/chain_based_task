@@ -2,7 +2,7 @@
 
 Status: current delivery
 
-Work order version: 2026.1
+Work order version: 2026.2
 
 The City has accepted the server foundation and now requires the layer on which every later City311 capability depends: the City's staff and the residents who hold accounts, the roles and scopes that decide who may do what, the ways people sign in and look after their credentials, the administrative control of the public brand, content, and help, the record of who changed what, the City's outbound mail, and the handling of files people attach.
 
@@ -38,7 +38,11 @@ These are standing City rules. The supplied system already observes them, and th
 
 **2.8** Ordinary logs MUST exclude runtime credentials, connection strings, request bodies, query strings, cookie values, authorization values, stack traces, and absolute server file paths.
 
-**2.9** A metrics `path` label MUST use a bounded route value and MUST NOT contain a query string or an unmatched caller-supplied path.
+**2.9** A metrics `path` label:
+
+**(a)** MUST use a bounded route value; and
+
+**(b)** MUST NOT contain a query string or an unmatched caller-supplied path.
 
 **2.10** Metric names, values, and labels MUST exclude runtime credentials, connection strings, request bodies, cookie values, authorization values, and constituent-supplied data.
 
@@ -64,7 +68,7 @@ The City's mail service and identity provider run outside the product. The City 
 
 ## 4. Startup configuration
 
-**4.1** The application MUST read the following active inputs when its process starts:
+**4.1** The application MUST read the following active inputs when its process starts. Each row is independently addressable by input name.
 
 | Input | Required form |
 | --- | --- |
@@ -226,7 +230,11 @@ The City requires the server to make every authorisation decision when the opera
 
 **9.1** The application MUST expose public `POST /api/v1/session` accepting a JSON body containing `login_identifier` and `password`.
 
-**9.2** The `login_identifier` value MAY be either the account's local login identifier or its verified email, and valid credentials for an active account MUST establish an authenticated session and return HTTP 200 with the projection in provision 8.7.
+**9.2** For local sign-in:
+
+**(a)** the `login_identifier` value MAY be either the account's local login identifier or its verified email; and
+
+**(b)** valid credentials for an active account MUST establish an authenticated session and return HTTP 200 with the projection in provision 8.7.
 
 **9.3** An unknown login identifier and an incorrect password for a known account MUST produce the same public response.
 
@@ -366,7 +374,11 @@ The City's identity provider is the City's own. It is supplied with this deliver
 
 **11.24** A failure at the identity provider MUST leave the set of accounts unchanged.
 
-**11.25** The callback for a sign-in described in provision 11.17 MUST NOT establish a session, and MUST return HTTP 200 containing `link_pending` with value `true`, an opaque `link_token`, and the display name of the matched account.
+**11.25** The callback for a sign-in described in provision 11.17:
+
+**(a)** MUST NOT establish a session; and
+
+**(b)** MUST return HTTP 200 containing `link_pending` with value `true`, an opaque `link_token`, and the display name of the matched account.
 
 **11.26** A `link_token` MUST be usable once.
 
@@ -424,7 +436,7 @@ The City's communications team maintains the public face of City311. They prepar
 
 **13.5** Each record in provision 13.1 MUST carry a draft state, a published state, a `version` as a positive integer, and the instant it was last updated.
 
-**13.6** The application MUST expose the following operations to a platform administrator.
+**13.6** The application MUST expose the following operations to a platform administrator. Each row is independently addressable by family.
 
 | Family | Operations |
 | --- | --- |
@@ -474,7 +486,13 @@ The City's communications team maintains the public face of City311. They prepar
 
 **13.27** Public content and contextual help MUST be held in `EN`, `ES`, and `VI`.
 
-**13.28** A public read of content or help MUST select its language under Section 14, and MUST return the English text and identify `EN` as its `content_language` where the selected language has no text.
+**13.28** A public read of content or help:
+
+**(a)** MUST select its language under Section 14;
+
+**(b)** MUST return the English text where the selected language has no text; and
+
+**(c)** MUST identify `EN` as its `content_language` where the selected language has no text.
 
 **13.29** The help content the supplied system provisions MUST be the published state of each help record, at `version` 1.
 
@@ -488,7 +506,11 @@ The City's communications team maintains the public face of City311. They prepar
 
 **13.34** `kind` MUST be `BRANDING`, `CONTENT`, or `HELP`.
 
-**13.35** `key` MUST be the content key or help key, and MUST be null for the brand record.
+**13.35** In the administration representation:
+
+**(a)** `key` MUST be the content key or help key for a content or help record; and
+
+**(b)** `key` MUST be null for the brand record.
 
 **13.36** `published` MUST be null where the record has no published state.
 
@@ -594,7 +616,11 @@ The City must be able to say who changed what, and when. An audit record is evid
 
 **15.13** An audit read MUST return `items`, `next_page_token`, `total_count`, `applied_filters`, and `sort`.
 
-**15.14** An audit read MUST accept `page_size` between 1 and 100 and MUST default it to 50.
+**15.14** For an audit read:
+
+**(a)** `page_size` MUST accept values between 1 and 100; and
+
+**(b)** `page_size` MUST default to 50.
 
 **15.15** An audit read MUST accept an opaque `page_token`.
 
@@ -662,7 +688,11 @@ The City must be able to say who changed what, and when. An audit record is evid
 
 **16.30** A mail failure MUST NOT lose the delivery record.
 
-**16.31** While the mail service is unreachable, a send MUST still be accepted and recorded, and its delivery state MUST become `FAILED` once the attempts in provision 16.23 are exhausted.
+**16.31** While the mail service is unreachable:
+
+**(a)** a send MUST still be accepted and recorded; and
+
+**(b)** its delivery state MUST become `FAILED` once the attempts in provision 16.23 are exhausted.
 
 **16.32** A `FAILED` delivery MUST remain readable under provision 16.28 after the mail service becomes reachable again.
 
@@ -670,7 +700,11 @@ The City must be able to say who changed what, and when. An audit record is evid
 
 **16.34** A preview required by provision 16.14 MUST use HTTP 200 and contain `subject`, `sender`, `recipients`, `text_body`, `html_body`, and `template_key`.
 
-**16.35** `html_body` MUST be the sanitised HTML required by provisions 16.6 to 16.9, and MUST be null where the request carries no HTML body.
+**16.35** In a mail preview:
+
+**(a)** `html_body` MUST be the sanitised HTML required by provisions 16.6 to 16.9 where the request carries an HTML body; and
+
+**(b)** `html_body` MUST be null where the request carries no HTML body.
 
 **16.36** `template_key` MUST be null where the request selects no template.
 
@@ -760,7 +794,7 @@ The City's departments, council districts, and staff are supplied in `annexes/ci
 
 **19.3** A clean deployment MUST provision the two constituent accounts in the supplied directory exactly once.
 
-**19.4** The vocabularies used by this delivery MUST be exactly these, each admitting the values shown.
+**19.4** The vocabularies used by this delivery MUST be exactly these, each admitting the values shown. Each row is independently addressable by vocabulary key.
 
 | Vocabulary key | Values |
 | --- | --- |
