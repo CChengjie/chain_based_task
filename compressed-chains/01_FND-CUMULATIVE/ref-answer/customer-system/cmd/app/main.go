@@ -36,9 +36,14 @@ type state struct {
 	audit           []map[string]string
 	config          config
 	ready           bool
-	requests        uint64
+	requests        map[metricKey]uint64
 	db              *sql.DB
 	dbErr           error
+	stop            chan struct{}
+}
+type metricKey struct {
+	method, path, service string
+	status                int
 }
 type feature func(*state, *http.ServeMux)
 
@@ -49,17 +54,9 @@ func features() []feature { return registrations }
 
 func loadConfig() (config, []string) {
 	c := config{Addr: os.Getenv("HTTP_ADDR"), BaseURL: os.Getenv("APP_BASE_URL"), DatabaseURL: os.Getenv("DATABASE_URL"), SessionSecret: os.Getenv("SESSION_SECRET"), Timezone: os.Getenv("BENCHMARK_TIMEZONE"), Seed: os.Getenv("BENCHMARK_SEED"), Build: os.Getenv("BUILD_VERSION"), LogLevel: os.Getenv("LOG_LEVEL"), MetricsName: os.Getenv("HTTP_METRICS_NAME"), MetricsUser: os.Getenv("HTTP_METRICS_USERNAME"), MetricsPassword: os.Getenv("HTTP_METRICS_PASSWORD")}
-	if c.Build == "" {
-		c.Build = buildVersion
-	}
-	if c.LogLevel == "" {
-		c.LogLevel = "info"
-	}
-	if c.MetricsName == "" {
-		c.MetricsName = "city311"
-	}
 	c.Metrics = os.Getenv("HTTP_METRICS") == "true"
 	var bad []string
+	// Work-order 4.1-4.3: every active input is required/validated before listen.
 	if c.BaseURL == "" {
 		bad = append(bad, "APP_BASE_URL")
 	} else if u, e := url.Parse(c.BaseURL); e != nil || u.Host == "" || (u.Scheme != "http" && u.Scheme != "https") || u.User != nil || u.RawQuery != "" || u.Fragment != "" {
@@ -97,14 +94,21 @@ func main() {
 		fmt.Println(buildVersion)
 		return
 	}
+	slog.SetDefault(slog.New(slog.NewJSONHandler(os.Stderr, &slog.HandlerOptions{ReplaceAttr: func(_ []string, a slog.Attr) slog.Attr {
+		if a.Key == slog.LevelKey {
+			a.Value = slog.StringValue(strings.ToLower(a.Value.String()))
+		}
+		return a
+	}})))
 	c, bad := loadConfig()
 	dataPath := os.Getenv("DATA_PATH")
 	if dataPath == "" {
 		dataPath = "/data"
 	}
-	s := &state{dataPath: dataPath, values: map[string]string{}, roles: map[string]map[string]bool{}, sessions: map[string]string{}, config: c}
+	s := &state{dataPath: dataPath, values: map[string]string{}, roles: map[string]map[string]bool{}, sessions: map[string]string{}, config: c, requests: map[metricKey]uint64{}, stop: make(chan struct{})}
 	for _, input := range bad {
-		slog.Error("configuration_invalid", "level", "error", "component", "bootstrap", "event", "config_invalid", "input", input)
+		// Work-order 4.4-4.5: JSON diagnostic names only the invalid input.
+		slog.Error("configuration_invalid", "component", "bootstrap", "event", "config_invalid", "input", input)
 	}
 	if len(bad) > 0 {
 		os.Exit(2)
@@ -142,6 +146,10 @@ func main() {
 	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 	defer cancel()
 	_ = server.Shutdown(ctx)
+	close(s.stop)
+	if s.db != nil {
+		_ = s.db.Close()
+	}
 }
 func jsonResponse(w http.ResponseWriter, status int, body any) {
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
@@ -174,7 +182,8 @@ func requestID(next http.Handler) http.Handler {
 		if rw.status == 0 {
 			rw.status = 200
 		}
-		slog.Info("request_completed", "time", time.Now().Format(time.RFC3339), "level", "info", "component", "http", "event", "request_completed", "request_id", id, "method", r.Method, "path", r.URL.Path, "status", rw.status)
+		// Work-order 7.1-7.5: one structured completion event per request.
+		slog.Info("request_completed", "time", time.Now().Format(time.RFC3339), "component", "http", "event", "request_completed", "request_id", id, "method", r.Method, "path", r.URL.Path, "status", rw.status)
 	})
 }
 func metrics(s *state, next http.Handler) http.Handler {
@@ -186,23 +195,30 @@ func metrics(s *state, next http.Handler) http.Handler {
 				apiError(w, 401, "UNAUTHORIZED", "metrics authentication required", false)
 				return
 			}
-			s.mu.Lock()
-			n := s.requests
-			s.mu.Unlock()
 			w.Header().Set("Content-Type", "text/plain; version=0.0.4")
-			fmt.Fprintf(w, "chi_requests_total{code=\"200\",method=\"%s\",path=\"/metrics\",service=\"%s\"} %d\n", r.Method, s.config.MetricsName, n)
+			// Work-order 8.5-8.7: emit counters for each completed request label.
+			s.mu.Lock()
+			defer s.mu.Unlock()
+			for key, n := range s.requests {
+				fmt.Fprintf(w, "chi_requests_total{code=\"%d\",method=\"%s\",path=\"%s\",service=\"%s\"} %d\n", key.status, key.method, key.path, key.service, n)
+			}
 			return
 		}
+		rw := &statusWriter{ResponseWriter: w}
+		next.ServeHTTP(rw, r)
+		if rw.status == 0 {
+			rw.status = http.StatusOK
+		}
 		s.mu.Lock()
-		s.requests++
+		s.requests[metricKey{method: r.Method, path: r.URL.Path, service: s.config.MetricsName, status: rw.status}]++
 		s.mu.Unlock()
-		next.ServeHTTP(w, r)
 	})
 }
 func portNumber(s string) int { n, _ := strconv.Atoi(s); return n }
 
 func initializeDatabase(s *state) {
-	for attempt := 0; attempt < 60; attempt++ {
+	// Work-order 5.7-5.12 and 14.6: keep retrying until the dependency recovers.
+	for {
 		if err := s.db.Ping(); err == nil {
 			_, err = s.db.Exec(`CREATE TABLE IF NOT EXISTS schema_migrations (version TEXT PRIMARY KEY, applied_at TIMESTAMPTZ NOT NULL DEFAULT now());
 CREATE TABLE IF NOT EXISTS runtime_sentinel (id INTEGER PRIMARY KEY CHECK (id = 1), value TEXT NOT NULL, created_at TIMESTAMPTZ NOT NULL DEFAULT now());
@@ -229,7 +245,11 @@ INSERT INTO help_content(help_key, context_key, content) VALUES
 		} else {
 			s.dbErr = err
 		}
-		time.Sleep(500 * time.Millisecond)
+		select {
+		case <-time.After(500 * time.Millisecond):
+		case <-s.stop:
+			return
+		}
 	}
 }
 
