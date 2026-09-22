@@ -1,0 +1,155 @@
+version: 1
+kind: chain-relation-graph
+authority: project-contract/chain-relations.yaml
+meaning: >-
+  These are explicit cross-chain edges. The Chain Relation value in a human
+  requirement table is only the edge type; this file supplies its endpoints
+  and the provisions carried by the edge.
+edge_direction: >-
+  Edges point from a prerequisite/source chain to the chain being delivered.
+  Therefore `to_chain` inherits from, depends on, integrates with, or is gated
+  by `from_chain`, according to the relation type. `DEPENDS_ON` is read as
+  "to_chain depends on from_chain".
+relation_types:
+  - INTRODUCES
+  - INHERITS
+  - EXTENDS
+  - SUPERSEDES
+  - DEPENDS_ON
+  - INTEGRATES
+  - REGRESSION_GATE
+  - FINAL_GATE
+chains:
+  - id: FND-CUMULATIVE
+    order: 1
+    role: foundation
+  - id: SYS-CUMULATIVE
+    order: 2
+    role: identity-and-platform
+  - id: DATA-CUMULATIVE
+    order: 3
+    role: data-and-api
+  - id: CMP-CUMULATIVE
+    order: 4
+    role: compose-and-records
+  - id: AUT-CUMULATIVE
+    order: 5
+    role: automation
+  - id: FED-CUMULATIVE
+    order: 6
+    role: federation-and-discovery
+  - id: RPT-CUMULATIVE
+    order: 7
+    role: reporting-and-export
+  - id: WEB-CUMULATIVE
+    order: 8
+    role: browser-experience
+  - id: C311-CUMULATIVE
+    order: 9
+    role: city311-and-external-integrations
+  - id: OPS-CUMULATIVE
+    order: 10
+    role: operations-and-recovery
+  - id: FIN-CUMULATIVE
+    order: 11
+    role: final-composition-and-release
+edges:
+  - id: edge-fnd-runtime
+    from_chain: FND-CUMULATIVE
+    to_chain: SYS-CUMULATIVE
+    relation: INHERITS
+    source_contract_ids: [RUNTIME-1.*, RUNTIME-2.*, RUNTIME-3.*]
+    target_contract_ids: []
+    verification_obligation: FND-RUNTIME-REGRESSION
+  - id: edge-sys-data
+    from_chain: SYS-CUMULATIVE
+    to_chain: DATA-CUMULATIVE
+    relation: DEPENDS_ON
+    source_contract_ids: [PLATFORM-3.*, DOMAIN-1.*, HTTP-1.*, HTTP-2.*]
+    target_contract_ids: []
+    verification_obligation: SYS-AUTH-DATA-SCOPE
+  - id: edge-data-cmp
+    from_chain: DATA-CUMULATIVE
+    to_chain: CMP-CUMULATIVE
+    relation: INHERITS
+    source_contract_ids: [DOMAIN-4.*, DOMAIN-5.*, HTTP-3.*, HTTP-4.*]
+    target_contract_ids: []
+    verification_obligation: DATA-RESOURCE-REGRESSION
+  - id: edge-cmp-aut
+    from_chain: CMP-CUMULATIVE
+    to_chain: AUT-CUMULATIVE
+    relation: DEPENDS_ON
+    source_contract_ids: [PLATFORM-2.*, HTTP-7.*]
+    target_contract_ids: []
+    verification_obligation: CMP-AUTOMATION-HOOKS
+  - id: edge-aut-fed
+    from_chain: AUT-CUMULATIVE
+    to_chain: FED-CUMULATIVE
+    relation: DEPENDS_ON
+    source_contract_ids: [DOMAIN-8.*, HTTP-8.*]
+    target_contract_ids: []
+    verification_obligation: AUT-EXTERNAL-ACTION-BOUNDARY
+  - id: edge-fed-rpt
+    from_chain: FED-CUMULATIVE
+    to_chain: RPT-CUMULATIVE
+    relation: DEPENDS_ON
+    source_contract_ids: [DOMAIN-9.*, HTTP-9.*]
+    target_contract_ids: []
+    verification_obligation: FED-DISCOVERY-REGRESSION
+  - id: edge-rpt-web
+    from_chain: RPT-CUMULATIVE
+    to_chain: WEB-CUMULATIVE
+    relation: INHERITS
+    source_contract_ids: [DOMAIN-10.*, HTTP-10.*]
+    target_contract_ids: []
+    verification_obligation: RPT-SCOPE-AND-EXPORT-REGRESSION
+  - id: edge-web-c311
+    from_chain: WEB-CUMULATIVE
+    to_chain: C311-CUMULATIVE
+    relation: INHERITS
+    source_contract_ids: [SYS-2.2.*, HTTP-5.*]
+    target_contract_ids: []
+    verification_obligation: WEB-PUBLIC-JOURNEY-REGRESSION
+  - id: edge-c311-external
+    from_chain: C311-CUMULATIVE
+    to_chain: OPS-CUMULATIVE
+    relation: INTEGRATES
+    source_contract_ids: [EXTERNAL-1.*, EXTERNAL-2.*, EXTERNAL-3.*, EXTERNAL-4.*, HTTP-11.*]
+    target_contract_ids: []
+    verification_obligation: C311-EXTERNAL-IDEMPOTENCY-AND-CALLBACKS
+  - id: edge-ops-fin
+    from_chain: OPS-CUMULATIVE
+    to_chain: FIN-CUMULATIVE
+    relation: FINAL_GATE
+    source_contract_ids: [RUNTIME-4.*, RUNTIME-5.*]
+    target_contract_ids: []
+    verification_obligation: OPS-RECOVERY-REGRESSION
+  - id: edge-final-composition
+    from_chain: FIN-CUMULATIVE
+    to_chain: FIN-CUMULATIVE
+    relation: FINAL_GATE
+    source_contract_ids: [SYS-1.*, SYS-3.*, SYS-4.*, RUNTIME-6.*]
+    target_contract_ids: []
+    verification_obligation: FIN-SYSTEM-COMPOSITION
+  - id: edge-c311-domain
+    from_chain: DATA-CUMULATIVE
+    to_chain: C311-CUMULATIVE
+    relation: EXTENDS
+    source_contract_ids: []
+    target_contract_ids: [DOMAIN-2.*, DOMAIN-6.*, DOMAIN-7.*, HTTP-6.*]
+    verification_obligation: C311-DOMAIN-LIFECYCLE
+  - id: edge-c311-external-contract
+    from_chain: C311-CUMULATIVE
+    to_chain: C311-CUMULATIVE
+    relation: INTEGRATES
+    source_contract_ids: []
+    target_contract_ids: [EXTERNAL-2.*, EXTERNAL-3.*, EXTERNAL-4.*, EXTERNAL-5.*]
+    verification_obligation: C311-FIXTURE-OBSERVABILITY
+notes:
+  - A self-edge is permitted only for an explicit final or integration gate.
+  - A wildcard selects provision IDs in the named contract namespace; it does
+    not grant authority to invent an unlisted provision. A namespace wildcard
+    without a section, such as `RUNTIME-*`, is invalid.
+  - "source_contract_ids must be owned by from_chain; target_contract_ids must be owned by to_chain. Empty lists are valid for a pure regression edge."
+  - Edges are not inferred from directory order. A chain may have multiple
+    predecessors, and every inherited provision must be checked for conflicts.

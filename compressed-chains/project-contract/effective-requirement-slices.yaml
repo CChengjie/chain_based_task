@@ -1,0 +1,113 @@
+version: 1
+kind: effective-requirement-slices
+authority: project-contract/chain-relations.yaml
+formula:
+  effective: introduced + inherited_closure + extended - superseded
+  introduced: provisions whose owner_chain is the current chain
+  inherited_closure: transitive INHERITS/DEPENDS_ON/INTEGRATES predecessors
+  extended: provisions on EXTENDS edges targeting the current chain
+  superseded: only provisions named by an explicit SUPERSEDES edge
+  final_gate: provisions checked by FINAL_GATE but not re-owned or re-scored
+selection:
+  contract_id: global ID from the inline ID annotation in each project-contract file
+  selector: exact ID, namespace prefix, or section wildcard such as DOMAIN-6.*
+  precedence: superseded > extended > introduced > inherited > final_gate
+  unresolved: any selector matching zero provisions is a slicing error
+owner_rules:
+  - owner_chain: FND-CUMULATIVE
+    selectors: [RUNTIME-1.*, RUNTIME-2.*, RUNTIME-3.*]
+  - owner_chain: SYS-CUMULATIVE
+    selectors: [SYS-2.1.*, SYS-2.3.*, SYS-5.*, PLATFORM-1.*, PLATFORM-3.*, DOMAIN-1.*, HTTP-1.*, HTTP-2.*]
+  - owner_chain: DATA-CUMULATIVE
+    selectors: [DOMAIN-3.*, DOMAIN-4.*, DOMAIN-5.*, HTTP-3.*, HTTP-4.*]
+  - owner_chain: CMP-CUMULATIVE
+    selectors: [PLATFORM-2.*, PLATFORM-4.*, HTTP-7.*]
+  - owner_chain: AUT-CUMULATIVE
+    selectors: [PLATFORM-5.*, DOMAIN-8.*, HTTP-8.*]
+  - owner_chain: FED-CUMULATIVE
+    selectors: [PLATFORM-6.*, DOMAIN-9.*, HTTP-9.*]
+  - owner_chain: RPT-CUMULATIVE
+    selectors: [SYS-10.*, DOMAIN-10.*, HTTP-10.*]
+  - owner_chain: WEB-CUMULATIVE
+    selectors: [SYS-2.2.*, HTTP-5.*]
+  - owner_chain: C311-CUMULATIVE
+    selectors: [SYS-6.*, SYS-7.*, SYS-8.*, SYS-9.*, SYS-11.*, SYS-12.*, DOMAIN-2.*, DOMAIN-6.*, DOMAIN-7.*, DOMAIN-11.*, EXTERNAL-1.*, EXTERNAL-2.*, EXTERNAL-3.*, EXTERNAL-4.*, EXTERNAL-5.*, EXTERNAL-6.*, EXTERNAL-7.*, HTTP-6.*, HTTP-11.*]
+  - owner_chain: OPS-CUMULATIVE
+    selectors: [SYS-13.*, RUNTIME-4.*, RUNTIME-5.*, RUNTIME-7.*, PLATFORM-7.*]
+  - owner_chain: FIN-CUMULATIVE
+    selectors: [SYS-1.*, SYS-3.*, SYS-4.*, SYS-14.*, RUNTIME-6.*]
+chains:
+  - id: FND-CUMULATIVE
+    introduced: [RUNTIME-1.*, RUNTIME-2.*, RUNTIME-3.*]
+    inherited_from: []
+    extended: []
+    superseded: []
+    final_gate: []
+  - id: SYS-CUMULATIVE
+    introduced: [SYS-2.1.*, SYS-2.3.*, SYS-5.*, PLATFORM-1.*, PLATFORM-3.*, DOMAIN-1.*, HTTP-1.*, HTTP-2.*]
+    inherited_from: [FND-CUMULATIVE]
+    extended: []
+    superseded: []
+    final_gate: []
+  - id: DATA-CUMULATIVE
+    introduced: [DOMAIN-3.*, DOMAIN-4.*, DOMAIN-5.*, HTTP-3.*, HTTP-4.*]
+    inherited_from: [SYS-CUMULATIVE]
+    extended: []
+    superseded: []
+    final_gate: []
+  - id: CMP-CUMULATIVE
+    introduced: [PLATFORM-2.*, PLATFORM-4.*, HTTP-7.*]
+    inherited_from: [DATA-CUMULATIVE]
+    extended: []
+    superseded: []
+    final_gate: []
+  - id: AUT-CUMULATIVE
+    introduced: [PLATFORM-5.*, DOMAIN-8.*, HTTP-8.*]
+    inherited_from: [CMP-CUMULATIVE]
+    extended: []
+    superseded: []
+    final_gate: []
+  - id: FED-CUMULATIVE
+    introduced: [PLATFORM-6.*, DOMAIN-9.*, HTTP-9.*]
+    inherited_from: [AUT-CUMULATIVE]
+    extended: []
+    superseded: []
+    final_gate: []
+  - id: RPT-CUMULATIVE
+    introduced: [SYS-10.*, DOMAIN-10.*, HTTP-10.*]
+    inherited_from: [FED-CUMULATIVE]
+    extended: []
+    superseded: []
+    final_gate: []
+  - id: WEB-CUMULATIVE
+    introduced: [SYS-2.2.*, HTTP-5.*]
+    inherited_from: [RPT-CUMULATIVE]
+    extended: []
+    superseded: []
+    final_gate: []
+  - id: C311-CUMULATIVE
+    introduced: [SYS-6.*, SYS-7.*, SYS-8.*, SYS-9.*, SYS-11.*, SYS-12.*, DOMAIN-2.*, DOMAIN-6.*, DOMAIN-7.*, DOMAIN-11.*, EXTERNAL-1.*, EXTERNAL-2.*, EXTERNAL-3.*, EXTERNAL-4.*, EXTERNAL-5.*, EXTERNAL-6.*, EXTERNAL-7.*, HTTP-6.*, HTTP-11.*]
+    inherited_from: [WEB-CUMULATIVE]
+    extended: [DATA-CUMULATIVE]
+    superseded: []
+    final_gate: []
+  - id: OPS-CUMULATIVE
+    introduced: [SYS-13.*, RUNTIME-4.*, RUNTIME-5.*, RUNTIME-7.*, PLATFORM-7.*]
+    inherited_from: [C311-CUMULATIVE]
+    extended: []
+    superseded: []
+    final_gate: []
+  - id: FIN-CUMULATIVE
+    introduced: [SYS-1.*, SYS-3.*, SYS-4.*, SYS-14.*, RUNTIME-6.*]
+    inherited_from: [OPS-CUMULATIVE]
+    extended: []
+    superseded: []
+    final_gate: [SYS-1.*, SYS-3.*, SYS-4.*, RUNTIME-6.*]
+audit_requirements:
+  - Every selector must match at least one annotated provision ID.
+  - Every provision ID must have exactly one owner_chain unless an explicit
+    EXTENDS or SUPERSEDES edge records the additional relationship.
+  - Every chain's effective set must be reproducible from owner_rules and the
+    relation graph; hand-edited membership is non-authoritative.
+  - A requirement table row is a human view and must cite this slice by chain
+    and relation type; it is not allowed to create a new provision implicitly.

@@ -11,6 +11,14 @@
 | `compressed-chains/project-contract/external-systems-contract.md` | 跨 chain 的长期外部系统 authoring contract | `proposed authoring companion contract`；二次精化，不是客户原文，也不在 implementation-agent 输入中 | `c2830f850e55e791459b3d0216239ae4974ea91da9027674e93a00b4dde0e7a1` |
 | `CRM-Software-RFP-requirements-embedded-comments.docx` | RFP 条目、Corteza 代码分析、Y/Z/M/N/T 判定和中文评审意见 | 二次分析证据；不是新的客户需求 | `22f44ed6823da50b802b0258228a524a65a798ba1d5433e3e6fdc64f39beca42` |
 
+可审计性说明：`civicworks-consumer-system.implementer-input.md` 当前不随本仓库（包括
+`external-customer-mock/`）分发，工作树中也没有该原始文件。因此表格中的 SHA-256
+目前无法从仓库内容重新计算或独立复核。下方 CivicWorks 合同段落是依据该 companion
+contract 保存的嵌入式转录/归档副本；外部 Mock 实现和 evaluation 脚本可以作为行为证据，
+但不能替代缺失的原始权威输入文件。若要恢复可独立审计的来源，应将原始文件以同一路径
+加入仓库，并重新确认此处记录的 SHA-256；在此之前，不应把该引用理解为仓库内可直接打开
+的文件路径。
+
 解释规则：
 
 - 下方 `RFP 原文` 按 PDF 可见文字转录；只合并版面断行，不修正源文件中的 `Ersi`、`0365`、`state updates` 等拼写或措辞。表格项目若是父项下的项目符号，会同时标出父项上下文。
@@ -134,7 +142,10 @@
 
 ## CivicWorks 公共消费者合同原文
 
-以下内容来自 `civicworks-consumer-system.implementer-input.md`。它是 CivicWorks 外部协议的直接来源，而不是从 reference code 反推的行为。
+以下内容是根据 `civicworks-consumer-system.implementer-input.md` 保存的嵌入式转录。该原始
+companion contract 当前不在本仓库工作树中，因此这里的正文和 SHA-256 记录不能替代对原始
+文件的独立校验；它仍被保留为 CivicWorks 外部协议的来源归档，而不是从 reference code
+反推的行为。
 
 ### Purpose and scope
 

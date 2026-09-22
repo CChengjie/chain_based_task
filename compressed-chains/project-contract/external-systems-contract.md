@@ -56,6 +56,8 @@ Numbered provisions are independently addressable. A lettered list identifies se
 | `200 Example Avenue, Buffalo, NY 14202` | 42.9010 | -78.8810 | <!-- ID: EXTERNAL-2.2.4[200 Example Avenue, Buffalo, NY 14202]; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 | `300 Sample Road, Buffalo, NY 14203` | 42.8995 | -78.8775 | <!-- ID: EXTERNAL-2.2.4[300 Sample Road, Buffalo, NY 14203]; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 
+**2.2.5** Successful matching MUST return the canonical address. <!-- ID: EXTERNAL-2.2.5; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:1088 §15.3.2; KIND: REFINEMENT -->
+
 **2.3.1** An unknown address MUST return HTTP 404 `ADDRESS_NOT_FOUND` with `retryable:false`. <!-- ID: EXTERNAL-2.3.1; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 
 **2.3.2** Missing or invalid mapping authentication MUST return HTTP 401 `MAP_UNAUTHENTICATED`. <!-- ID: EXTERNAL-2.3.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:775 §11.3.7; KIND: REFINEMENT -->
@@ -258,13 +260,15 @@ Numbered provisions are independently addressable. A lettered list identifies se
 
 **6.4.3** A product API or ordinary log MUST NOT expose the observation token or a full message belonging to another actor. <!-- ID: EXTERNAL-6.4.3; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 
+**6.4.4** Fixture-side inbound mail submission MUST NOT form part of CRM mail behavior. <!-- ID: EXTERNAL-6.4.4; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:808 §11.5.5; KIND: REFINEMENT -->
+
 ## 7. Calendar exchange
 
 **7.1.1** Staff reminders MUST support ICS import and export. <!-- ID: EXTERNAL-7.1.1; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:342 §7.4.1; KIND: REFINEMENT -->
 
 **7.1.2** An ICS event MUST contain `UID`, `SUMMARY`, `DTSTART`, `DTEND`, `DESCRIPTION`, `STATUS`, and `LAST-MODIFIED`. <!-- ID: EXTERNAL-7.1.2; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:343 §7.4.2; KIND: REFINEMENT -->
 
-**7.1.3** A recurring event MAY contain `RRULE`. <!-- ID: EXTERNAL-7.1.3; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
+**7.1.3** A recurring event MUST contain `RRULE`. <!-- ID: EXTERNAL-7.1.3; SOURCE: 09_C311-CUMULATIVE/original-requirements.md:343 §7.4.2; KIND: REFINEMENT -->
 
 **7.1.4** A UTC event MUST use a `Z` timestamp. <!-- ID: EXTERNAL-7.1.4; SOURCE: 没找到; KIND: INTERFACE_BOUNDARY (待审查) -->
 

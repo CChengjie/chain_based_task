@@ -18,6 +18,10 @@
 | OPS | `10_OPS-CUMULATIVE` | 有 | 统一实体目录 |
 | FIN | `11_FIN-CUMULATIVE` | 有 | 统一实体目录 |
 
+## Specification-first 候选包
+
+`../specification-first/` 按 specification-first 方式提供自包含的候选 episode，当前包含把 FND-01..05 合并为单节点的 `C311-REF-FND`。该目录只有候选输入与作者记录，不包含参考答案或评测脚本；本目录的 `B/`、`ref-answer/` 和 `evaluation/` 不受影响。
+
 ## 物化规则
 
 每个完整压缩包必须包含：累计 `B/`、累计 `ref-answer/`、`evaluation/source-traceability.md`、`evaluation/playwright.md`、`evaluation/check-flow.md`、`evaluation/expected-results.md`、可执行验证脚本及中文报告。没有候选代码时只能建立规范包，不能报告 PASS/FAIL。
@@ -33,6 +37,14 @@
 顺序必须服从权限、数据、认证、状态和集成依赖；不能把不存在的后续代码复制成 ref-answer。
 
 ## 来源类型与链关系
+
+Project Contract 的跨 chain 切片由两个机器可读文件定义：
+
+- `project-contract/chain-relations.yaml` 是唯一的关系边清单，包含 `from_chain`、`to_chain`、`relation`、条款选择器和验证义务；
+- `project-contract/effective-requirement-slices.yaml` 是每条 chain 的有效条款切片，按 `introduced + inherited_closure + extended - superseded` 计算；
+- `tools/verify-contract-slices.mjs` 检查条款选择器、关系类型、chain 端点和合同 ID 标注是否有效。
+
+因此，需求表中的 `Chain Relation` 只是人类可读的关系类型；不得把它当成完整的依赖边。真正的目标 chain 和条款集合必须回到上述两个文件核对。
 
 `derivation_kind` 和 `chain_relation` 是两个不同的字段，不能混用。
 
