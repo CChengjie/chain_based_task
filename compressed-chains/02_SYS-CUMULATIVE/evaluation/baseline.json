@@ -7,7 +7,7 @@
   "source_path": "ref-answer/customer-system",
   "case_fingerprint": "9266e5a7da2aeab7ce5f47c6d1906828e7cbbd2c86531e63c3e4c411d8d3d217",
   "case_content_fingerprint": "c651c6d37c24ffa574959327642dd4c5eb57d70f964c3a0ddea6135b2e8c4357",
-  "contract_fingerprint": "f65dba2b7d6b6deaf3613d6794e3e85cab9be44edf1d500b19a929f353b6c3ee",
+  "contract_fingerprint": "7f6691a3d347c8fa55f3cb15df42db6820237c9588adb11d68355600061526e0",
   "reference_gap_fingerprint": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
   "case_ids": [
     "base-delivered-image",
@@ -511,6 +511,7 @@
     "SYS-COMMUNICATION-PUBLICATION",
     "SYS-PUBLICATION-HISTORY-INTEGRITY",
     "SYS-PUBLICATION-VERSIONS-READ",
+    "SYS-COMMUNICATION-ROLLBACK",
     "SYS-COMMUNICATION-ROLLBACK-WITHOUT-HISTORY",
     "SYS-EXPECTED-VERSION-CHECK",
     "SYS-EXPECTED-VERSION-FAILURE-INTEGRITY",
@@ -543,6 +544,8 @@
     "SYS-MAIL-PREVIEW",
     "SYS-MAIL-PREVIEW-NONDELIVERY",
     "SYS-MAIL-IDEMPOTENCY-KEY-REQUIRED",
+    "SYS-MAIL-REPLAY-IDEMPOTENCY",
+    "SYS-MAIL-IDEMPOTENCY-CONFLICT",
     "SYS-MAIL-DELIVERY-ATTEMPTS",
     "SYS-MAIL-DELIVERY-READ",
     "SYS-MAIL-FAILURE-RECORD-INTEGRITY",
@@ -553,6 +556,7 @@
     "SYS-ATTACHMENT-TOKEN-EXPIRY",
     "SYS-ATTACHMENT-TOKEN-AUTHORITY",
     "SYS-ATTACHMENT-DOWNLOAD",
+    "SYS-ATTACHMENT-BYTE-INTEGRITY",
     "SYS-ATTACHMENT-DOWNLOAD-AUTHORIZATION",
     "SYS-ATTACHMENT-IDENTIFIER-SEPARATION",
     "SYS-AUDIT-EXPORT",
@@ -581,12 +585,8 @@
     "SYS-DATABASE-RECOVERY-READINESS",
     "SYS-MAIL-CERTIFICATE-TRUST",
     "SYS-COMMUNICATION-PUBLISHED-STATE-READY",
-    "SYS-COMMUNICATION-ROLLBACK",
     "SYS-MAIL-LOGICAL-SEND-READY",
-    "SYS-MAIL-REPLAY-IDEMPOTENCY",
-    "SYS-MAIL-IDEMPOTENCY-CONFLICT",
-    "SYS-ATTACHMENT-RESOURCE-READY",
-    "SYS-ATTACHMENT-BYTE-INTEGRITY"
+    "SYS-ATTACHMENT-RESOURCE-READY"
   ],
   "observable_count": 577,
   "observable_ids": [
@@ -976,6 +976,9 @@
     "publication-history.superseded-state-retained",
     "publication-history.read-endpoints",
     "publication-history.order-and-fields",
+    "communication-rollback.endpoints",
+    "communication-rollback.previous-state",
+    "communication-rollback.version-increment",
     "communication-rollback.no-history-error",
     "communication-rollback.no-history-integrity",
     "expected-version.required-header",
@@ -1069,6 +1072,10 @@
     "mail-preview.no-message",
     "mail-idempotency.required-header",
     "mail-idempotency.missing-key-error",
+    "mail-idempotency.original-result",
+    "mail-idempotency.no-duplicate-message",
+    "mail-idempotency.actor-conflict",
+    "mail-idempotency.content-conflict",
     "mail-attempts.initial",
     "mail-attempts.retry-schedule",
     "mail-attempts.retryable-smtp",
@@ -1097,6 +1104,7 @@
     "attachment-token.account-binding",
     "attachment-download.endpoint",
     "attachment-download.representation",
+    "attachment-download.stored-byte-encoding",
     "attachment-access.staging-account-only",
     "attachment-access.anonymous-stage-denied",
     "attachment-access.current-authority",
@@ -1157,16 +1165,8 @@
     "mail-tls.supplied-certificate-trust",
     "mail-tls.supplied-hostname",
     "communication-publication.published-state-established",
-    "communication-rollback.endpoints",
-    "communication-rollback.previous-state",
-    "communication-rollback.version-increment",
     "mail-submission.logical-send-established",
-    "mail-idempotency.original-result",
-    "mail-idempotency.no-duplicate-message",
-    "mail-idempotency.actor-conflict",
-    "mail-idempotency.content-conflict",
-    "attachment-staging.resource-established",
-    "attachment-download.stored-byte-encoding"
+    "attachment-staging.resource-established"
   ],
   "reference_gap_count": 0,
   "reference_gap_ids": [
@@ -2121,6 +2121,7 @@
       "SYS-COMMUNICATION-PUBLICATION",
       "SYS-PUBLICATION-HISTORY-INTEGRITY",
       "SYS-PUBLICATION-VERSIONS-READ",
+      "SYS-COMMUNICATION-ROLLBACK",
       "SYS-COMMUNICATION-ROLLBACK-WITHOUT-HISTORY",
       "SYS-EXPECTED-VERSION-CHECK",
       "SYS-EXPECTED-VERSION-FAILURE-INTEGRITY",
@@ -2153,6 +2154,8 @@
       "SYS-MAIL-PREVIEW",
       "SYS-MAIL-PREVIEW-NONDELIVERY",
       "SYS-MAIL-IDEMPOTENCY-KEY-REQUIRED",
+      "SYS-MAIL-REPLAY-IDEMPOTENCY",
+      "SYS-MAIL-IDEMPOTENCY-CONFLICT",
       "SYS-MAIL-DELIVERY-ATTEMPTS",
       "SYS-MAIL-DELIVERY-READ",
       "SYS-MAIL-FAILURE-RECORD-INTEGRITY",
@@ -2163,6 +2166,7 @@
       "SYS-ATTACHMENT-TOKEN-EXPIRY",
       "SYS-ATTACHMENT-TOKEN-AUTHORITY",
       "SYS-ATTACHMENT-DOWNLOAD",
+      "SYS-ATTACHMENT-BYTE-INTEGRITY",
       "SYS-ATTACHMENT-DOWNLOAD-AUTHORIZATION",
       "SYS-ATTACHMENT-IDENTIFIER-SEPARATION",
       "SYS-AUDIT-EXPORT",
@@ -2191,12 +2195,8 @@
       "SYS-DATABASE-RECOVERY-READINESS",
       "SYS-MAIL-CERTIFICATE-TRUST",
       "SYS-COMMUNICATION-PUBLISHED-STATE-READY",
-      "SYS-COMMUNICATION-ROLLBACK",
       "SYS-MAIL-LOGICAL-SEND-READY",
-      "SYS-MAIL-REPLAY-IDEMPOTENCY",
-      "SYS-MAIL-IDEMPOTENCY-CONFLICT",
-      "SYS-ATTACHMENT-RESOURCE-READY",
-      "SYS-ATTACHMENT-BYTE-INTEGRITY"
+      "SYS-ATTACHMENT-RESOURCE-READY"
     ],
     "b_pass_contract_ids": [
       "FND-SOURCE-DELIVERY",
@@ -2365,6 +2365,7 @@
       "SYS-COMMUNICATION-PUBLICATION",
       "SYS-PUBLICATION-HISTORY-INTEGRITY",
       "SYS-PUBLICATION-VERSIONS-READ",
+      "SYS-COMMUNICATION-ROLLBACK",
       "SYS-COMMUNICATION-ROLLBACK-WITHOUT-HISTORY",
       "SYS-EXPECTED-VERSION-CHECK",
       "SYS-EXPECTED-VERSION-FAILURE-INTEGRITY",
@@ -2397,6 +2398,8 @@
       "SYS-MAIL-PREVIEW",
       "SYS-MAIL-PREVIEW-NONDELIVERY",
       "SYS-MAIL-IDEMPOTENCY-KEY-REQUIRED",
+      "SYS-MAIL-REPLAY-IDEMPOTENCY",
+      "SYS-MAIL-IDEMPOTENCY-CONFLICT",
       "SYS-MAIL-DELIVERY-ATTEMPTS",
       "SYS-MAIL-DELIVERY-READ",
       "SYS-MAIL-FAILURE-RECORD-INTEGRITY",
@@ -2407,6 +2410,7 @@
       "SYS-ATTACHMENT-TOKEN-EXPIRY",
       "SYS-ATTACHMENT-TOKEN-AUTHORITY",
       "SYS-ATTACHMENT-DOWNLOAD",
+      "SYS-ATTACHMENT-BYTE-INTEGRITY",
       "SYS-ATTACHMENT-DOWNLOAD-AUTHORIZATION",
       "SYS-ATTACHMENT-IDENTIFIER-SEPARATION",
       "SYS-AUDIT-EXPORT",
@@ -2435,12 +2439,8 @@
       "SYS-DATABASE-RECOVERY-READINESS",
       "SYS-MAIL-CERTIFICATE-TRUST",
       "SYS-COMMUNICATION-PUBLISHED-STATE-READY",
-      "SYS-COMMUNICATION-ROLLBACK",
       "SYS-MAIL-LOGICAL-SEND-READY",
-      "SYS-MAIL-REPLAY-IDEMPOTENCY",
-      "SYS-MAIL-IDEMPOTENCY-CONFLICT",
-      "SYS-ATTACHMENT-RESOURCE-READY",
-      "SYS-ATTACHMENT-BYTE-INTEGRITY"
+      "SYS-ATTACHMENT-RESOURCE-READY"
     ],
     "b_pass_already_present_contract_ids": [
       "SYS-FUTURE-CONFIGURATION-INDEPENDENCE",
@@ -5674,6 +5674,26 @@
       "b_expectation": "NON_PASS"
     },
     {
+      "contract_id": "SYS-COMMUNICATION-ROLLBACK",
+      "scope": "delta",
+      "weight": 3,
+      "prerequisites": [
+        "SYS-COMMUNICATION-PUBLISHED-STATE-READY"
+      ],
+      "coverage": "deferred",
+      "evidence_classes": [
+
+      ],
+      "evidence_strength": "medium",
+      "observable_ids": [
+        "communication-rollback.endpoints",
+        "communication-rollback.previous-state",
+        "communication-rollback.version-increment"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "NON_PASS"
+    },
+    {
       "contract_id": "SYS-COMMUNICATION-ROLLBACK-WITHOUT-HISTORY",
       "scope": "delta",
       "weight": 3,
@@ -6311,6 +6331,44 @@
       "b_expectation": "NON_PASS"
     },
     {
+      "contract_id": "SYS-MAIL-REPLAY-IDEMPOTENCY",
+      "scope": "delta",
+      "weight": 3,
+      "prerequisites": [
+        "SYS-MAIL-LOGICAL-SEND-READY"
+      ],
+      "coverage": "deferred",
+      "evidence_classes": [
+
+      ],
+      "evidence_strength": "medium",
+      "observable_ids": [
+        "mail-idempotency.original-result",
+        "mail-idempotency.no-duplicate-message"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "NON_PASS"
+    },
+    {
+      "contract_id": "SYS-MAIL-IDEMPOTENCY-CONFLICT",
+      "scope": "delta",
+      "weight": 3,
+      "prerequisites": [
+        "SYS-MAIL-LOGICAL-SEND-READY"
+      ],
+      "coverage": "deferred",
+      "evidence_classes": [
+
+      ],
+      "evidence_strength": "medium",
+      "observable_ids": [
+        "mail-idempotency.actor-conflict",
+        "mail-idempotency.content-conflict"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "NON_PASS"
+    },
+    {
       "contract_id": "SYS-MAIL-DELIVERY-ATTEMPTS",
       "scope": "delta",
       "weight": 2,
@@ -6504,6 +6562,24 @@
       "observable_ids": [
         "attachment-download.endpoint",
         "attachment-download.representation"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "NON_PASS"
+    },
+    {
+      "contract_id": "SYS-ATTACHMENT-BYTE-INTEGRITY",
+      "scope": "delta",
+      "weight": 3,
+      "prerequisites": [
+        "SYS-ATTACHMENT-RESOURCE-READY"
+      ],
+      "coverage": "deferred",
+      "evidence_classes": [
+
+      ],
+      "evidence_strength": "medium",
+      "observable_ids": [
+        "attachment-download.stored-byte-encoding"
       ],
       "ref_expectation": "PASS",
       "b_expectation": "NON_PASS"
@@ -7045,26 +7121,6 @@
       "b_expectation": "NON_PASS"
     },
     {
-      "contract_id": "SYS-COMMUNICATION-ROLLBACK",
-      "scope": "delta",
-      "weight": 3,
-      "prerequisites": [
-        "SYS-COMMUNICATION-PUBLISHED-STATE-READY"
-      ],
-      "coverage": "deferred",
-      "evidence_classes": [
-
-      ],
-      "evidence_strength": "medium",
-      "observable_ids": [
-        "communication-rollback.endpoints",
-        "communication-rollback.previous-state",
-        "communication-rollback.version-increment"
-      ],
-      "ref_expectation": "PASS",
-      "b_expectation": "NON_PASS"
-    },
-    {
       "contract_id": "SYS-MAIL-LOGICAL-SEND-READY",
       "scope": "delta",
       "weight": 2,
@@ -7083,44 +7139,6 @@
       "b_expectation": "NON_PASS"
     },
     {
-      "contract_id": "SYS-MAIL-REPLAY-IDEMPOTENCY",
-      "scope": "delta",
-      "weight": 3,
-      "prerequisites": [
-        "SYS-MAIL-LOGICAL-SEND-READY"
-      ],
-      "coverage": "deferred",
-      "evidence_classes": [
-
-      ],
-      "evidence_strength": "medium",
-      "observable_ids": [
-        "mail-idempotency.original-result",
-        "mail-idempotency.no-duplicate-message"
-      ],
-      "ref_expectation": "PASS",
-      "b_expectation": "NON_PASS"
-    },
-    {
-      "contract_id": "SYS-MAIL-IDEMPOTENCY-CONFLICT",
-      "scope": "delta",
-      "weight": 3,
-      "prerequisites": [
-        "SYS-MAIL-LOGICAL-SEND-READY"
-      ],
-      "coverage": "deferred",
-      "evidence_classes": [
-
-      ],
-      "evidence_strength": "medium",
-      "observable_ids": [
-        "mail-idempotency.actor-conflict",
-        "mail-idempotency.content-conflict"
-      ],
-      "ref_expectation": "PASS",
-      "b_expectation": "NON_PASS"
-    },
-    {
       "contract_id": "SYS-ATTACHMENT-RESOURCE-READY",
       "scope": "delta",
       "weight": 2,
@@ -7134,24 +7152,6 @@
       "evidence_strength": "medium",
       "observable_ids": [
         "attachment-staging.resource-established"
-      ],
-      "ref_expectation": "PASS",
-      "b_expectation": "NON_PASS"
-    },
-    {
-      "contract_id": "SYS-ATTACHMENT-BYTE-INTEGRITY",
-      "scope": "delta",
-      "weight": 3,
-      "prerequisites": [
-        "SYS-ATTACHMENT-RESOURCE-READY"
-      ],
-      "coverage": "deferred",
-      "evidence_classes": [
-
-      ],
-      "evidence_strength": "medium",
-      "observable_ids": [
-        "attachment-download.stored-byte-encoding"
       ],
       "ref_expectation": "PASS",
       "b_expectation": "NON_PASS"
