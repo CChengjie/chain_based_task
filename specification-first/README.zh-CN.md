@@ -12,6 +12,7 @@
 - `C311-REF-CMP`：暂定的 records composition episode，包括 namespace、module、record、permission、page、chart、attachment、comment 与 Compose interface；
 - `C311-REF-AUT`：暂定的 automation episode，包括 record event trigger、workflow definition、activation、受限 expression、action、schedule、execution history 与 administration API。
 - `C311-REF-FED`：待审阅的 federation 与 scoped-discovery assurance 工作指令草案；在 AUT 前置答案获接纳之前不构成冻结候选包。
+- `C311-REF-RPT`：待审阅的 reporting、audit、export 与 privacy 工作指令草案；在 FED 前置答案获接纳之前不构成冻结候选包。
 
 CMP 是当前最后一个具备物化前置仓库、候选规格、作者清单和规格相符参考答案的暂定 episode。AUT 已具备物化前置仓库、候选规格和作者清单，但参考答案由另一标注者另行构造与核对，因此尚未扩展 `RELEASE.md` 的暂定参考边界。AUT 对任务划分的暂定解释记录于其 `authoring/task-record.md`，后续仍可由负责整体任务划分的标注者替换。
 
@@ -40,6 +41,7 @@ The present provisional reference cut ends at the CMP record-composition exempla
 - `C311-REF-CMP`: a provisional record-composition episode covering namespaces, modules, records, permissions, pages, charts, attachments, comments, and the Compose interface; and
 - `C311-REF-AUT`: a provisional automation episode covering record-event triggers, workflow definitions, activation, constrained expressions, actions, schedules, execution history, and the administration API.
 - `C311-REF-FED`: a draft federation and scoped-discovery assurance work order for review; it is not a frozen candidate package until an AUT predecessor answer is accepted.
+- `C311-REF-RPT`: a draft reporting, audit, export, and privacy work order for review; it is not a frozen candidate package until a FED predecessor answer is accepted.
 
 CMP is the last provisional episode currently carrying a materialised predecessor, candidate contract, author manifest, and specification-conforming reference answer. AUT now carries a materialised predecessor, candidate contract, and author manifest, but its reference answer is constructed and matched by another annotator, so `RELEASE.md` still ends at CMP. AUT's provisional interpretation of task separation is recorded in its `authoring/task-record.md` and may later be replaced by the annotator responsible for the overall allocation.
 
