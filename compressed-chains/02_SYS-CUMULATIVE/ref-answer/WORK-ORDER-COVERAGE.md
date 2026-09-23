@@ -63,3 +63,11 @@ An additional inherited FND API boundary now gives unknown `/api/` paths a
 typed JSON `NOT_FOUND` response instead of Go's plain-text default 404.
 `sys_api_boundary_test.go` covers the status and envelope; this is not a claim
 that the other inherited FND failures are resolved.
+
+The third SYS release evaluation, after delivery notes and configured seed
+credentials, reached 79.88/100 while remaining `RELEASE_FAIL`: current active
+contracts 12/13, inherited active contracts 19/37, current assertions 236/341,
+and inherited assertions 212/429. The only failing current active contract is
+`SYS-DELIVERY-MIGRATION-MODE`, accurately reflecting the missing PostgreSQL
+migration. The typed unknown-route change was committed after this run and
+requires its own release verification.
