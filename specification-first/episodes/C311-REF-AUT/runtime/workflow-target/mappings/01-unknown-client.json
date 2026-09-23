@@ -1,0 +1,24 @@
+{
+  "name": "unknown client",
+  "priority": 1,
+  "request": {
+    "method": "POST",
+    "urlPath": "/api/v1/actions/invalid-client",
+    "headers": {
+      "Authorization": {
+        "matches": "Bearer .+"
+      }
+    }
+  },
+  "response": {
+    "status": 401,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "error": "INVALID_CLIENT",
+      "message": "The client is unknown or revoked.",
+      "retryable": false
+    }
+  }
+}

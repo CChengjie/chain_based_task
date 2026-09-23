@@ -9,9 +9,10 @@
 - `C311-REF-FND`：FND-01..05 的单一 product-greenfield episode；
 - `C311-REF-SYS`：SYS-01..05 的单一人员、访问与管理 episode；
 - `C311-REF-DATA`：DATA-01..04 的单一数据服务与 API gateway episode；
-- `C311-REF-CMP`：暂定的 records composition episode，包括 namespace、module、record、permission、page、chart、attachment、comment 与 Compose interface。
+- `C311-REF-CMP`：暂定的 records composition episode，包括 namespace、module、record、permission、page、chart、attachment、comment 与 Compose interface；
+- `C311-REF-AUT`：暂定的 automation episode，包括 record event trigger、workflow definition、activation、受限 expression、action、schedule、execution history 与 administration API。
 
-CMP 是当前最后一个具备物化前置仓库、候选规格、作者清单和规格相符参考答案的暂定 episode。其存在不代表改变或完成 chain table 中由任务划分标注者维护的 CMP 分配；CMP 之后的 episode 不在当前暂定参考边界内。
+CMP 是当前最后一个具备物化前置仓库、候选规格、作者清单和规格相符参考答案的暂定 episode。AUT 已具备物化前置仓库、候选规格和作者清单，但参考答案由另一标注者另行构造与核对，因此尚未扩展 `RELEASE.md` 的暂定参考边界。AUT 对任务划分的暂定解释记录于其 `authoring/task-record.md`，后续仍可由负责整体任务划分的标注者替换。
 
 每个 episode 的候选输入只有：
 
@@ -33,11 +34,12 @@ This directory contains self-contained specification-first episodes alongside `c
 The present provisional reference cut ends at the CMP record-composition exemplar. These episodes and reference answers support review of the specification method; they do not decide task separation, which remains controlled by the chain tables maintained by the responsible annotator. Each task commit is self-contained and does not require another task commit to be checked out:
 
 - `C311-REF-FND`: one product-greenfield episode consolidating FND-01..05;
-- `C311-REF-SYS`: one people, access, and administration episode consolidating SYS-01..05; and
-- `C311-REF-DATA`: one data-services and API-gateway episode consolidating DATA-01..04; and
-- `C311-REF-CMP`: a provisional record-composition episode covering namespaces, modules, records, permissions, pages, charts, attachments, comments, and the Compose interface.
+- `C311-REF-SYS`: one people, access, and administration episode consolidating SYS-01..05;
+- `C311-REF-DATA`: one data-services and API-gateway episode consolidating DATA-01..04;
+- `C311-REF-CMP`: a provisional record-composition episode covering namespaces, modules, records, permissions, pages, charts, attachments, comments, and the Compose interface; and
+- `C311-REF-AUT`: a provisional automation episode covering record-event triggers, workflow definitions, activation, constrained expressions, actions, schedules, execution history, and the administration API.
 
-CMP is the last provisional episode currently carrying a materialised predecessor, candidate contract, author manifest, and specification-conforming reference answer. Its presence neither changes nor claims completion of the CMP allocation maintained by the task-allocation annotator. Episodes after CMP remain outside this provisional reference cut.
+CMP is the last provisional episode currently carrying a materialised predecessor, candidate contract, author manifest, and specification-conforming reference answer. AUT now carries a materialised predecessor, candidate contract, and author manifest, but its reference answer is constructed and matched by another annotator, so `RELEASE.md` still ends at CMP. AUT's provisional interpretation of task separation is recorded in its `authoring/task-record.md` and may later be replaced by the annotator responsible for the overall allocation.
 
 Candidate input consists only of:
 

@@ -79,21 +79,21 @@ edges:
     from_chain: CMP-CUMULATIVE
     to_chain: AUT-CUMULATIVE
     relation: DEPENDS_ON
-    source_contract_ids: [PLATFORM-2.*, HTTP-7.*]
-    target_contract_ids: []
+    source_contract_ids: [PLATFORM-4.*]
+    target_contract_ids: [SYS-5.4.*, PLATFORM-5.*, "HTTP-9.1.1[workflows]", HTTP-9.2.*]
     verification_obligation: CMP-AUTOMATION-HOOKS
   - id: edge-aut-fed
     from_chain: AUT-CUMULATIVE
     to_chain: FED-CUMULATIVE
     relation: DEPENDS_ON
-    source_contract_ids: [DOMAIN-8.*, HTTP-8.*]
+    source_contract_ids: [PLATFORM-5.*, "HTTP-9.1.1[workflows]", HTTP-9.2.*]
     target_contract_ids: []
     verification_obligation: AUT-EXTERNAL-ACTION-BOUNDARY
   - id: edge-fed-rpt
     from_chain: FED-CUMULATIVE
     to_chain: RPT-CUMULATIVE
     relation: DEPENDS_ON
-    source_contract_ids: [DOMAIN-9.*, HTTP-9.*]
+    source_contract_ids: [DOMAIN-9.*, HTTP-9.1.1, "HTTP-9.1.1[audit]", "HTTP-9.1.1[reports]", "HTTP-9.1.1[contact_export]", "HTTP-9.1.1[mail]", "HTTP-9.1.1[calendar]", "HTTP-9.1.1[operations]"]
     target_contract_ids: []
     verification_obligation: FED-DISCOVERY-REGRESSION
   - id: edge-rpt-web
