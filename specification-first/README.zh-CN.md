@@ -4,7 +4,12 @@
 
 本目录提供按 specification-first 方式组织的自包含 episode，并与 `compressed-chains/` 并存。链表决定任务划分；`compressed-chains/project-contract/` 是作者侧长期规格，不交给实现方。每个 episode 将当前交付需要的内容写入候选方可读的 B、R、runtime 与 annexes，并在 authoring 记录中保留来源、取舍、冻结状态和参考答案关系。
 
-当前栈的首个 episode 是 `C311-REF-FND`：FND-01..05 的单一 product-greenfield episode。它包含物化起点、候选规格、作者记录和规格相符参考答案。该 episode 用于审阅规格方法，不决定任务划分。
+当前栈包含两个自包含 episode：
+
+- `C311-REF-FND`：FND-01..05 的单一 product-greenfield episode；
+- `C311-REF-SYS`：SYS-01..05 的单一人员、访问与管理 episode。
+
+两者均包含物化起点、候选规格、作者记录和规格相符参考答案。它们用于审阅规格方法，不决定任务划分。
 
 候选输入只有：
 
@@ -23,7 +28,12 @@ annexes/           当前交付引用的规范附件
 
 This directory contains self-contained specification-first episodes alongside `compressed-chains/`. The chain tables control task allocation. Durable contracts under `compressed-chains/project-contract/` are author-side construction sources and are not supplied to implementers. Each episode presents its current delivery through candidate-facing B, R, runtime, and annex material, while authoring records preserve provenance, dispositions, freeze state, and reference-answer correspondence.
 
-The first episode in the current stack is `C311-REF-FND`: one product-greenfield episode consolidating FND-01..05. It contains a materialised starting state, candidate contract, author records, and a specification-conforming reference answer. The episode supports review of the specification method and does not decide task allocation.
+The current stack contains two self-contained episodes:
+
+- `C311-REF-FND`: one product-greenfield episode consolidating FND-01..05; and
+- `C311-REF-SYS`: one people, access, and administration episode consolidating SYS-01..05.
+
+Both contain a materialised starting state, candidate contract, author records, and a specification-conforming reference answer. They support review of the specification method and do not decide task allocation.
 
 Candidate input consists only of:
 
