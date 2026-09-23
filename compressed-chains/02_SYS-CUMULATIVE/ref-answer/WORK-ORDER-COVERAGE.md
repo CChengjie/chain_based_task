@@ -36,13 +36,16 @@ The following checks pass after the repair:
 
 ```text
 (cd ref-answer/customer-system && go test ./...)
-node evaluation/run-unified.mjs ref-answer
+(cd ref-answer/customer-system && go test -race ./cmd/app)
+(cd ref-answer/customer-system && go vet ./cmd/app)
 git diff --check
 ```
 
-The SYS smoke result is 5/5 PASS: health 200, invalid login 401, missing
-credentials on protected API 401, attachment create 201, and authorized read
-200. The smoke result is deliberately narrower than the contract table above.
+An earlier SYS smoke run reported 5/5 PASS (health, invalid login, missing
+credentials, attachment create and authorized read). This turn's local smoke
+could not start because Playwright was not installed in that worktree; the
+Docker-based `bash ./run.sh --release` evaluations below did run to completion.
+The smoke result is deliberately narrower than the contract table above.
 
 The newly added API boundaries also compile and are covered by the Go suite:
 cookie issuance/revocation, password change/reset validation, settings stale
