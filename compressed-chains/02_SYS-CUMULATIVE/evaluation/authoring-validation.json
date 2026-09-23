@@ -1,0 +1,427 @@
+{
+  "schema": "sys-evaluator-authoring-validation-v1",
+  "scope": "Evaluator operation and predicate calibration; not product acceptance.",
+  "runner_additions": {
+    "schema": "sys-runner-additions-calibration-v1",
+    "runner_sha256": "0e7936b60d988eb5a27b9a410c0bc8db710cfc2456fd8f8c2e2f88883692a1d9",
+    "scope": "Actual extracted functions with real local curl HTTP; no Docker or full application evaluation. parse_fenced_yaml and actual request-validator fragment independently replayed. Redact helper is an identity test fixture.",
+    "checks": 34,
+    "passed": 34,
+    "failed": [],
+    "results": [
+      {
+        "test": "actual-http-functions-execute",
+        "pass": true
+      },
+      {
+        "test": "quoted-language-and-extra-cookie-preserved",
+        "pass": true,
+        "detail": {
+          "language": "EN",
+          "opaque": "session-v1"
+        }
+      },
+      {
+        "test": "different-session-isolated",
+        "pass": true,
+        "detail": {
+          "language": null,
+          "opaque": null
+        }
+      },
+      {
+        "test": "no-session-isolated",
+        "pass": true,
+        "detail": {
+          "language": null,
+          "opaque": null
+        }
+      },
+      {
+        "test": "second-session-persists",
+        "pass": true,
+        "detail": {
+          "language": "VI",
+          "opaque": "session-v1"
+        }
+      },
+      {
+        "test": "first-session-remains-unchanged",
+        "pass": true,
+        "detail": {
+          "language": "EN",
+          "opaque": "session-v1"
+        }
+      },
+      {
+        "test": "response-cookie-update-persists",
+        "pass": true,
+        "detail": {
+          "language": "EN",
+          "opaque": "session-v2"
+        }
+      },
+      {
+        "test": "response-cookie-deletion-persists",
+        "pass": true,
+        "detail": {
+          "language": null,
+          "opaque": "session-v2"
+        }
+      },
+      {
+        "test": "deletion-does-not-cross-sessions",
+        "pass": true,
+        "detail": {
+          "language": "VI",
+          "opaque": "session-v1"
+        }
+      },
+      {
+        "test": "default-header-capture-remains-first",
+        "pass": true
+      },
+      {
+        "test": "all-header-capture-preserves-mixed-case-and-order",
+        "pass": true
+      },
+      {
+        "test": "missing-all-header-is-empty-array",
+        "pass": true
+      },
+      {
+        "test": "session-validator-normal",
+        "pass": true
+      },
+      {
+        "test": "session-validator-traversal",
+        "pass": true
+      },
+      {
+        "test": "session-validator-empty",
+        "pass": true
+      },
+      {
+        "test": "session-validator-boolean",
+        "pass": true
+      },
+      {
+        "test": "session-validator-null",
+        "pass": true
+      },
+      {
+        "test": "all-validator-header-bool",
+        "pass": true
+      },
+      {
+        "test": "all-validator-header-string",
+        "pass": true
+      },
+      {
+        "test": "all-validator-wrong-source",
+        "pass": true
+      },
+      {
+        "test": "yaml-plain",
+        "pass": true,
+        "detail": {
+          "expected_accept": true,
+          "actual_accept": true,
+          "value": {
+            "a": "one",
+            "b": [
+              "x",
+              "y"
+            ]
+          },
+          "stderr": ""
+        }
+      },
+      {
+        "test": "yaml-tilde",
+        "pass": true,
+        "detail": {
+          "expected_accept": true,
+          "actual_accept": true,
+          "value": {
+            "a": "one"
+          },
+          "stderr": ""
+        }
+      },
+      {
+        "test": "yaml-crlf",
+        "pass": true,
+        "detail": {
+          "expected_accept": true,
+          "actual_accept": true,
+          "value": {
+            "a": "one"
+          },
+          "stderr": ""
+        }
+      },
+      {
+        "test": "yaml-block-scalar",
+        "pass": true,
+        "detail": {
+          "expected_accept": true,
+          "actual_accept": true,
+          "value": {
+            "launch_command": "docker compose up --build\n",
+            "health_endpoint": "/healthz"
+          },
+          "stderr": ""
+        }
+      },
+      {
+        "test": "yaml-two-blocks",
+        "pass": true,
+        "detail": {
+          "expected_accept": false,
+          "actual_accept": false,
+          "value": null,
+          "stderr": "expected one YAML block\n"
+        }
+      },
+      {
+        "test": "yaml-no-block",
+        "pass": true,
+        "detail": {
+          "expected_accept": false,
+          "actual_accept": false,
+          "value": null,
+          "stderr": "expected one YAML block\n"
+        }
+      },
+      {
+        "test": "yaml-sequence-not-mapping",
+        "pass": true,
+        "detail": {
+          "expected_accept": false,
+          "actual_accept": false,
+          "value": null,
+          "stderr": "declaration must be a mapping\n"
+        }
+      },
+      {
+        "test": "yaml-object-tag",
+        "pass": true,
+        "detail": {
+          "expected_accept": false,
+          "actual_accept": false,
+          "value": null,
+          "stderr": "y/2.6.0/psych/visitors/to_ruby.rb:32:in `accept'\n\tfrom /System/Library/Frameworks/Ruby.framework/Versions/2.6/usr/lib/ruby/2.6.0/psych.rb:360:in `safe_load'\n\tfrom -:24:in `<main>'\n"
+        }
+      },
+      {
+        "test": "yaml-alias",
+        "pass": true,
+        "detail": {
+          "expected_accept": false,
+          "actual_accept": false,
+          "value": null,
+          "stderr": "y/2.6.0/psych/visitors/to_ruby.rb:32:in `accept'\n\tfrom /System/Library/Frameworks/Ruby.framework/Versions/2.6/usr/lib/ruby/2.6.0/psych.rb:360:in `safe_load'\n\tfrom -:24:in `<main>'\n"
+        }
+      },
+      {
+        "test": "yaml-malformed",
+        "pass": true,
+        "detail": {
+          "expected_accept": false,
+          "actual_accept": false,
+          "value": null,
+          "stderr": "uence at line 1 column 4 (Psych::SyntaxError)\n\tfrom /System/Library/Frameworks/Ruby.framework/Versions/2.6/usr/lib/ruby/2.6.0/psych.rb:459:in `parse_stream'\n\tfrom -:22:in `<main>'\n"
+        }
+      },
+      {
+        "test": "yaml-longer-closing-fence",
+        "pass": true,
+        "detail": {
+          "expected_accept": true,
+          "actual_accept": true,
+          "value": {
+            "a": "one"
+          },
+          "stderr": ""
+        }
+      },
+      {
+        "test": "yaml-nested-outer-code",
+        "pass": true,
+        "detail": {
+          "expected_accept": false,
+          "actual_accept": false,
+          "value": null,
+          "stderr": "expected one YAML block\n"
+        }
+      },
+      {
+        "test": "yaml-two-yaml-documents",
+        "pass": true,
+        "detail": {
+          "expected_accept": false,
+          "actual_accept": false,
+          "value": null,
+          "stderr": "expected one YAML document\n"
+        }
+      },
+      {
+        "test": "yaml-duplicate-yaml-key",
+        "pass": true,
+        "detail": {
+          "expected_accept": false,
+          "actual_accept": false,
+          "value": null,
+          "stderr": "duplicate YAML mapping key\n"
+        }
+      }
+    ]
+  },
+  "communications_predicates": {
+    "schema": "sys-communications-predicate-calibration-v1",
+    "scope": "Offline replay of authored jq predicates only; not a runtime, reference, B, release, or browser verdict.",
+    "samples": 109,
+    "passed": 109,
+    "failed": []
+  },
+  "identity_predicates": {
+    "bundled_runner_actual_case_schema": true,
+    "predicate_compile_count": 12,
+    "predicate_positive_negative_pairs": 12,
+    "assertion_unique_ownership": true,
+    "no_captures_or_saved_value_dependencies": true,
+    "assertions": 175
+  },
+  "delivery_predicates": {
+    "docker_used": false,
+    "checks": [
+      {
+        "assertion_id": "delivery.notes-yaml-declaration",
+        "valid_declaration": true,
+        "missing_field_rejected": true
+      },
+      {
+        "assertion_id": "delivery.launch-command-declared",
+        "valid_declaration": true,
+        "missing_field_rejected": true
+      },
+      {
+        "assertion_id": "delivery.health-path-declared",
+        "valid_declaration": true,
+        "missing_field_rejected": true
+      },
+      {
+        "assertion_id": "delivery.migration-mode",
+        "valid_declaration": true,
+        "missing_field_rejected": true
+      },
+      {
+        "assertion_id": "delivery.configuration-inputs",
+        "valid_declaration": true,
+        "missing_field_rejected": true
+      },
+      {
+        "assertion_id": "delivery.test-command-declared",
+        "valid_declaration": true,
+        "missing_field_rejected": true
+      },
+      {
+        "assertion_id": "delivery.seed-accounts-declared",
+        "valid_declaration": true,
+        "missing_field_rejected": true
+      },
+      {
+        "assertion_id": "delivery.provision-evidence-fields",
+        "valid_declaration": true,
+        "missing_field_rejected": true
+      },
+      {
+        "assertion_id": "delivery.provision-reference-membership",
+        "valid_declaration": true,
+        "missing_field_rejected": true
+      }
+    ],
+    "reference_notation_boundaries": 3,
+    "result": "PASS"
+  },
+  "startup_listener_docker_calibration": {
+    "status": "PASS",
+    "runner_sha256": "0e7936b60d988eb5a27b9a410c0bc8db710cfc2456fd8f8c2e2f88883692a1d9",
+    "current_runner_sha256": "0e7936b60d988eb5a27b9a410c0bc8db710cfc2456fd8f8c2e2f88883692a1d9",
+    "runner_unchanged": true,
+    "function_sha256": "e58a441b5a6636057202f9e21c0635a14dec06a0c526beb598fdbe2cb1db877d",
+    "calibrated_cases": [
+      {
+        "variant": "slow-reject",
+        "process_state": "exited",
+        "process_exit": 1,
+        "elapsed_seconds": 5,
+        "function_return": 1,
+        "listener_evidence": false,
+        "assertions": [
+          {
+            "assertion_id": "calibration.slow-reject",
+            "status": "PASS",
+            "expected": "{\"exit\":\"nonzero\",\"listener\":\"closed\"}",
+            "actual": "state=exited,exit=1",
+            "reason": ""
+          }
+        ],
+        "remaining_containers": [],
+        "remaining_networks": [],
+        "project": "sys-listener-cal-1790047418-0",
+        "image": "alpine:3.20"
+      },
+      {
+        "variant": "opens-http-python",
+        "process_state": "running",
+        "process_exit": 0,
+        "elapsed_seconds": 3,
+        "function_return": 1,
+        "listener_evidence": true,
+        "assertions": [
+          {
+            "assertion_id": "calibration.opens-http-python",
+            "status": "FAIL",
+            "expected": "{\"exit\":\"nonzero\",\"listener\":\"closed\"}",
+            "actual": "state=running,exit=0",
+            "reason": "listener process is still running"
+          }
+        ],
+        "remaining_containers": [],
+        "remaining_networks": [],
+        "project": "sys-listener-cal-1790047530-2",
+        "image": "python:3.12-slim"
+      }
+    ],
+    "discarded_fixture_attempt": {
+      "result": {
+        "variant": "opens-http",
+        "process_state": "exited",
+        "process_exit": 127,
+        "elapsed_seconds": 1,
+        "function_return": 1,
+        "listener_evidence": false,
+        "assertions": [
+          {
+            "assertion_id": "calibration.opens-http",
+            "status": "PASS",
+            "expected": "{\"exit\":\"nonzero\",\"listener\":\"closed\"}",
+            "actual": "state=exited,exit=127",
+            "reason": ""
+          }
+        ],
+        "remaining_containers": [],
+        "remaining_networks": [],
+        "project": "sys-listener-cal-1790047418-1",
+        "image": "alpine:3.20"
+      },
+      "reason": "alpine:3.20 lacked httpd; executable exited 127; not a semantic calibration result"
+    },
+    "scope": "Extracted exact run_startup_variant and assert_process functions; Docker only in dedicated synthetic projects; repository files unmodified. Container TEST_INVALID baseline value and host value differ from explicitly injected step value, checked by both fixtures before exercising behavior.",
+    "limits": [
+      "Two bounded fixtures validate startup failure classification; they do not prove all networking variants or transient listeners."
+    ]
+  }
+}

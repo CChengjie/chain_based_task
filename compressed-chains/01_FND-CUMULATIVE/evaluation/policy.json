@@ -1,0 +1,89 @@
+{
+  "schema": "c311-evaluation-policy-v6",
+  "runner_version": "c311-eval-v6",
+  "evaluator_version": "c311-eval-v6",
+  "score": {
+    "algorithm": "weighted_contract_nodes",
+    "scale": 100,
+    "round_digits": 2,
+    "groups": [
+      "inherited",
+      "current"
+    ],
+    "group_aggregation": "weighted_mean",
+    "overall_group_weights": {
+      "inherited": 0.4,
+      "current": 0.6
+    },
+    "empty_group": "renormalize_present_groups",
+    "blocked_aggregate_contribution": "zero",
+    "hard_failure_group": "zero_owning_group",
+    "invalid_run_group": "not_evaluated",
+    "diagnostic_assertion_algorithm": "equal_atomic_assertions",
+    "reference_gaps": "excluded",
+    "partial_contracts": "excluded_from_weighted_score",
+    "deferred_contracts": "excluded_from_weighted_score",
+    "coverage_basis": "active_contracts_only"
+  },
+  "contract_evaluation": {
+    "coverage": "active",
+    "aggregation": "all_observables",
+    "pass_score": 100,
+    "fail_score": 0,
+    "prerequisite_mode": "all",
+    "unmet_status": "BLOCKED",
+    "blocked_score": null,
+    "partial_status": "NOT_EVALUATED",
+    "partial_score": null,
+    "deferred_status": "NOT_EVALUATED"
+  },
+  "reference_gaps": {
+    "execute": false,
+    "score": false,
+    "hard_failure": false,
+    "report_requirement_coverage": true
+  },
+  "hard_failure_categories": [
+    "BUILD",
+    "SECURITY",
+    "AUTHORIZATION",
+    "PERSISTENCE",
+    "EXPRESSION_ESCAPE"
+  ],
+  "exit_codes": {
+    "PASS": 0,
+    "CANDIDATE_FAIL": 10,
+    "HARD_FAIL": 11,
+    "INFRA_ERROR": 20,
+    "CONFIG_ERROR": 30,
+    "UNSUPPORTED": 31,
+    "RELEASE_FAIL": 40
+  },
+  "release": {
+    "b_role": "B",
+    "ref_role": "ref",
+    "require_b_build": true,
+    "require_b_transport": true,
+    "require_b_inherited_pass": true,
+    "require_all_non_pass_delta_non_pass": true,
+    "require_delta_direct_failure_when_targeted": true,
+    "allow_no_delta": true,
+    "require_ref_pass": true,
+    "require_ref_controls_pass": true,
+    "ref_score": 100,
+    "blocked_satisfies_non_pass": true,
+    "blocked_satisfies_direct_negative": false,
+    "invalid_run_satisfies_negative": false,
+    "require_ref_partial_pass": true,
+    "require_b_inherited_partial_pass": true,
+    "partial_satisfies_direct_negative": false
+  },
+  "evidence": {
+    "build_provenance": false,
+    "database_matrix": true,
+    "network_inspection": false,
+    "dynamic_sentinels": true,
+    "shutdown_timeline": true,
+    "redaction": "before_evidence_write"
+  }
+}

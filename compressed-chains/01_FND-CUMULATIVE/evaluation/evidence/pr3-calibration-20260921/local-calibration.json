@@ -1,0 +1,600 @@
+{
+  "schema": "fde-local-evaluator-calibration-v1",
+  "evaluation": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/01_FND-CUMULATIVE/evaluation",
+  "source_hashes": {
+    "cases.json": "e61511c14a3afa5c7b6da2b5cc4770d0fb8e6663cf96d296b549e3ca0092da4b",
+    "run.sh": "3a0d182fef9fb99792786f3f110914221728b72c6075922488ade7fc528e5ccf",
+    "function:database_snapshot_verify_password": "27d17de039ef0eff0c6f13eb9a57f40f33febc063437df09a2b5a6a2328833ee"
+  },
+  "scope": "Selected actual predicates, HTTP/cookie primitives and extracted PostgreSQL credential verifier; local fixtures only.",
+  "full_reference_validation": false,
+  "docker_used": false,
+  "limitations": [
+    "No full candidate, reference or release run.",
+    "Only the named matcher boundaries, session behaviors and offline PostgreSQL credential verifier are calibrated.",
+    "The local HTTP fixture is not a browser E2E test; runtime placeholder expansion and evidence redaction are stubbed for these secret-free fixture requests.",
+    "Credential fixtures do not exercise Docker, pg_authid access or authentication routing. Non-ASCII SCRAM intentionally remains measurement-unsupported."
+  ],
+  "status": "PASS",
+  "summary": {
+    "checks": 63,
+    "passed": 63,
+    "failed": 0
+  },
+  "checks": [
+    {
+      "id": "metrics.plain",
+      "kind": "actual_case_predicate",
+      "assertion_id": "ops.metrics.format",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "id": "metrics.label_decimal",
+      "kind": "actual_case_predicate",
+      "assertion_id": "ops.metrics.format",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "id": "metrics.trailing_comma",
+      "kind": "actual_case_predicate",
+      "assertion_id": "ops.metrics.format",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "id": "metrics.whitespace",
+      "kind": "actual_case_predicate",
+      "assertion_id": "ops.metrics.format",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "id": "metrics.negative_timestamp",
+      "kind": "actual_case_predicate",
+      "assertion_id": "ops.metrics.format",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "id": "metrics.valid_type",
+      "kind": "actual_case_predicate",
+      "assertion_id": "ops.metrics.format",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "id": "metrics.escaped_newline",
+      "kind": "actual_case_predicate",
+      "assertion_id": "ops.metrics.format",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "id": "metrics.empty_exposition",
+      "kind": "actual_case_predicate",
+      "assertion_id": "ops.metrics.format",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "id": "metrics.invalid_type",
+      "kind": "actual_case_predicate",
+      "assertion_id": "ops.metrics.format",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "id": "metrics.invalid_escape",
+      "kind": "actual_case_predicate",
+      "assertion_id": "ops.metrics.format",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "id": "metrics.missing_final_newline",
+      "kind": "actual_case_predicate",
+      "assertion_id": "ops.metrics.format",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "id": "metrics.duplicate_label",
+      "kind": "actual_case_predicate",
+      "assertion_id": "ops.metrics.format",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "id": "metrics.duplicate_type",
+      "kind": "actual_case_predicate",
+      "assertion_id": "ops.metrics.format",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "id": "metrics.malformed_sample",
+      "kind": "actual_case_predicate",
+      "assertion_id": "ops.metrics.format",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "id": "prod.cookie.EN.value.plain",
+      "kind": "actual_case_predicate",
+      "assertion_id": "prod.cookie.EN.value",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "id": "prod.cookie.EN.value.quoted",
+      "kind": "actual_case_predicate",
+      "assertion_id": "prod.cookie.EN.value",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "id": "prod.cookie.EN.value.wrong",
+      "kind": "actual_case_predicate",
+      "assertion_id": "prod.cookie.EN.value",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "id": "prod.cookie.EN.value.suffix",
+      "kind": "actual_case_predicate",
+      "assertion_id": "prod.cookie.EN.value",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "id": "prod.cookie.EN.value.unclosed",
+      "kind": "actual_case_predicate",
+      "assertion_id": "prod.cookie.EN.value",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "id": "prod.session.EN.set-cookie.plain",
+      "kind": "actual_case_predicate",
+      "assertion_id": "prod.session.EN.set-cookie",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "id": "prod.session.EN.set-cookie.quoted",
+      "kind": "actual_case_predicate",
+      "assertion_id": "prod.session.EN.set-cookie",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "id": "prod.session.EN.set-cookie.wrong",
+      "kind": "actual_case_predicate",
+      "assertion_id": "prod.session.EN.set-cookie",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "id": "prod.session.EN.set-cookie.suffix",
+      "kind": "actual_case_predicate",
+      "assertion_id": "prod.session.EN.set-cookie",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "id": "prod.session.EN.set-cookie.unclosed",
+      "kind": "actual_case_predicate",
+      "assertion_id": "prod.session.EN.set-cookie",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "id": "prod.cookie.ES.value.plain",
+      "kind": "actual_case_predicate",
+      "assertion_id": "prod.cookie.ES.value",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "id": "prod.cookie.ES.value.quoted",
+      "kind": "actual_case_predicate",
+      "assertion_id": "prod.cookie.ES.value",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "id": "prod.cookie.ES.value.wrong",
+      "kind": "actual_case_predicate",
+      "assertion_id": "prod.cookie.ES.value",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "id": "prod.cookie.ES.value.suffix",
+      "kind": "actual_case_predicate",
+      "assertion_id": "prod.cookie.ES.value",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "id": "prod.cookie.ES.value.unclosed",
+      "kind": "actual_case_predicate",
+      "assertion_id": "prod.cookie.ES.value",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "id": "prod.session.ES.set-cookie.plain",
+      "kind": "actual_case_predicate",
+      "assertion_id": "prod.session.ES.set-cookie",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "id": "prod.session.ES.set-cookie.quoted",
+      "kind": "actual_case_predicate",
+      "assertion_id": "prod.session.ES.set-cookie",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "id": "prod.session.ES.set-cookie.wrong",
+      "kind": "actual_case_predicate",
+      "assertion_id": "prod.session.ES.set-cookie",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "id": "prod.session.ES.set-cookie.suffix",
+      "kind": "actual_case_predicate",
+      "assertion_id": "prod.session.ES.set-cookie",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "id": "prod.session.ES.set-cookie.unclosed",
+      "kind": "actual_case_predicate",
+      "assertion_id": "prod.session.ES.set-cookie",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "id": "prod.cookie.VI.value.plain",
+      "kind": "actual_case_predicate",
+      "assertion_id": "prod.cookie.VI.value",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "id": "prod.cookie.VI.value.quoted",
+      "kind": "actual_case_predicate",
+      "assertion_id": "prod.cookie.VI.value",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "id": "prod.cookie.VI.value.wrong",
+      "kind": "actual_case_predicate",
+      "assertion_id": "prod.cookie.VI.value",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "id": "prod.cookie.VI.value.suffix",
+      "kind": "actual_case_predicate",
+      "assertion_id": "prod.cookie.VI.value",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "id": "prod.cookie.VI.value.unclosed",
+      "kind": "actual_case_predicate",
+      "assertion_id": "prod.cookie.VI.value",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "id": "prod.session.VI.set-cookie.plain",
+      "kind": "actual_case_predicate",
+      "assertion_id": "prod.session.VI.set-cookie",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "id": "prod.session.VI.set-cookie.quoted",
+      "kind": "actual_case_predicate",
+      "assertion_id": "prod.session.VI.set-cookie",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "id": "prod.session.VI.set-cookie.wrong",
+      "kind": "actual_case_predicate",
+      "assertion_id": "prod.session.VI.set-cookie",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "id": "prod.session.VI.set-cookie.suffix",
+      "kind": "actual_case_predicate",
+      "assertion_id": "prod.session.VI.set-cookie",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "id": "prod.session.VI.set-cookie.unclosed",
+      "kind": "actual_case_predicate",
+      "assertion_id": "prod.session.VI.set-cookie",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "id": "path.query.spaced_label",
+      "kind": "actual_case_predicate",
+      "assertion_id": "ops.metrics-path.query-delimiter",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "id": "path.query.comment_only",
+      "kind": "actual_case_predicate",
+      "assertion_id": "ops.metrics-path.query-delimiter",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "id": "path.query.clean",
+      "kind": "actual_case_predicate",
+      "assertion_id": "ops.metrics-path.query-delimiter",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "id": "path.caller_path.spaced_label",
+      "kind": "actual_case_predicate",
+      "assertion_id": "ops.metrics-path.caller-paths",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "id": "path.caller_path.comment_only",
+      "kind": "actual_case_predicate",
+      "assertion_id": "ops.metrics-path.caller-paths",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "id": "path.caller_path.clean",
+      "kind": "actual_case_predicate",
+      "assertion_id": "ops.metrics-path.caller-paths",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "id": "path.query_value.spaced_label",
+      "kind": "actual_case_predicate",
+      "assertion_id": "ops.metrics-path.query-values",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "id": "path.query_value.comment_only",
+      "kind": "actual_case_predicate",
+      "assertion_id": "ops.metrics-path.query-values",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "id": "path.query_value.clean",
+      "kind": "actual_case_predicate",
+      "assertion_id": "ops.metrics-path.query-values",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "id": "session.opaque_quoted_equivalent",
+      "kind": "local_http_actual_runner_functions",
+      "expected": "all_assertions_pass",
+      "passed": true,
+      "requests": 57,
+      "assertions": 90,
+      "failed_assertion_ids": [],
+      "both_cookies_observed": true,
+      "fresh_request_observed": true,
+      "session_values_absent_from_evidence": true
+    },
+    {
+      "id": "session.simple_cookie_equivalent",
+      "kind": "local_http_actual_runner_functions",
+      "expected": "all_assertions_pass",
+      "passed": true,
+      "requests": 57,
+      "assertions": 90,
+      "failed_assertion_ids": [],
+      "both_cookies_observed": false,
+      "fresh_request_observed": true,
+      "session_values_absent_from_evidence": true
+    },
+    {
+      "id": "session.ignore_session_mutant",
+      "kind": "local_http_actual_runner_functions",
+      "expected": "semantic_session_failure",
+      "passed": true,
+      "requests": 57,
+      "assertions": 90,
+      "failed_assertion_ids": [
+        "prod.session.ES.0.0.selected",
+        "prod.session.ES.0.1.selected",
+        "prod.session.ES.1.0.selected",
+        "prod.session.ES.1.1.selected",
+        "prod.session.VI.0.0.selected",
+        "prod.session.VI.0.1.selected",
+        "prod.session.VI.1.0.selected",
+        "prod.session.VI.1.1.selected"
+      ],
+      "both_cookies_observed": true,
+      "fresh_request_observed": true,
+      "session_values_absent_from_evidence": true
+    },
+    {
+      "id": "postgres_credential.md5_correct",
+      "kind": "actual_runner_extracted_ruby",
+      "runner_function": "database_snapshot_verify_password",
+      "expected": {
+        "supported": true,
+        "matches": true
+      },
+      "actual": {
+        "supported": true,
+        "matches": true
+      },
+      "verifier_not_emitted": true,
+      "passed": true
+    },
+    {
+      "id": "postgres_credential.md5_wrong",
+      "kind": "actual_runner_extracted_ruby",
+      "runner_function": "database_snapshot_verify_password",
+      "expected": {
+        "supported": true,
+        "matches": false
+      },
+      "actual": {
+        "supported": true,
+        "matches": false
+      },
+      "verifier_not_emitted": true,
+      "passed": true
+    },
+    {
+      "id": "postgres_credential.scram_correct",
+      "kind": "actual_runner_extracted_ruby",
+      "runner_function": "database_snapshot_verify_password",
+      "expected": {
+        "supported": true,
+        "matches": true
+      },
+      "actual": {
+        "supported": true,
+        "matches": true
+      },
+      "verifier_not_emitted": true,
+      "passed": true
+    },
+    {
+      "id": "postgres_credential.scram_wrong",
+      "kind": "actual_runner_extracted_ruby",
+      "runner_function": "database_snapshot_verify_password",
+      "expected": {
+        "supported": true,
+        "matches": false
+      },
+      "actual": {
+        "supported": true,
+        "matches": false
+      },
+      "verifier_not_emitted": true,
+      "passed": true
+    },
+    {
+      "id": "postgres_credential.unset_verifier",
+      "kind": "actual_runner_extracted_ruby",
+      "runner_function": "database_snapshot_verify_password",
+      "expected": {
+        "supported": true,
+        "matches": false
+      },
+      "actual": {
+        "supported": true,
+        "matches": false
+      },
+      "verifier_not_emitted": true,
+      "passed": true
+    },
+    {
+      "id": "postgres_credential.unknown_algorithm",
+      "kind": "actual_runner_extracted_ruby",
+      "runner_function": "database_snapshot_verify_password",
+      "expected": {
+        "supported": false,
+        "matches": null
+      },
+      "actual": {
+        "supported": false,
+        "matches": null
+      },
+      "verifier_not_emitted": true,
+      "passed": true
+    },
+    {
+      "id": "postgres_credential.non_ascii_scram",
+      "kind": "actual_runner_extracted_ruby",
+      "runner_function": "database_snapshot_verify_password",
+      "expected": {
+        "supported": false,
+        "matches": null
+      },
+      "actual": {
+        "supported": false,
+        "matches": null
+      },
+      "verifier_not_emitted": true,
+      "passed": true
+    }
+  ]
+}
