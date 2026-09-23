@@ -2,6 +2,7 @@ package main
 
 import (
 	"encoding/json"
+	"mime"
 	"net/http"
 	"net/http/httptest"
 	"testing"
@@ -12,7 +13,8 @@ func TestUnknownAPIRouteUsesTypedJSONError(t *testing.T) {
 	registerSYSUnknownAPI(mux)
 	w := httptest.NewRecorder()
 	mux.ServeHTTP(w, httptest.NewRequest(http.MethodGet, "/api/not-present", nil))
-	if w.Code != http.StatusNotFound || w.Header().Get("Content-Type") != "application/json" {
+	mediaType, _, err := mime.ParseMediaType(w.Header().Get("Content-Type"))
+	if w.Code != http.StatusNotFound || err != nil || mediaType != "application/json" {
 		t.Fatalf("status=%d content-type=%q", w.Code, w.Header().Get("Content-Type"))
 	}
 	var body struct {

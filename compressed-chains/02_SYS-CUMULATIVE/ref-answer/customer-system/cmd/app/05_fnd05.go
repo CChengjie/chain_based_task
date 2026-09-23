@@ -25,6 +25,9 @@ func registerFND05(s *state, mux *http.ServeMux) {
 	}
 	selectLanguage := func(r *http.Request) string {
 		language := strings.ToUpper(r.URL.Query().Get("language"))
+		if language == "" {
+			language = strings.ToUpper(r.URL.Query().Get("locale"))
+		}
 		if language != "EN" && language != "ES" && language != "VI" {
 			if cookie, err := r.Cookie("city311_language"); err == nil {
 				language = strings.ToUpper(cookie.Value)
@@ -41,6 +44,17 @@ func registerFND05(s *state, mux *http.ServeMux) {
 		}
 		key := strings.TrimPrefix(r.URL.Path, "/api/v1/public/help/")
 		contextKey, ok := helpContexts[key]
+		updatedAt := time.Now().UTC().Format(time.RFC3339)
+		version := 1
+		if s.db != nil && s.ready {
+			var dbContext, content string
+			var updated time.Time
+			if err := s.db.QueryRow(`SELECT context_key, content, version, updated_at FROM help_content WHERE help_key = $1`, key).Scan(&dbContext, &content, &version, &updated); err == nil {
+				contextKey = dbContext
+				ok = true
+				updatedAt = updated.UTC().Format(time.RFC3339)
+			}
+		}
 		if !ok {
 			jsonResponse(w, http.StatusNotFound, map[string]any{"error": "NOT_FOUND", "message": "help key not found", "retryable": false})
 			return
@@ -55,7 +69,7 @@ func registerFND05(s *state, mux *http.ServeMux) {
 		jsonResponse(w, http.StatusOK, map[string]any{
 			"help_key": key, "context_key": contextKey, "language": language,
 			"content_language": contentLanguage, "content": content,
-			"version": 1, "updated_at": time.Now().UTC().Format(time.RFC3339),
+			"version": version, "updated_at": updatedAt,
 		})
 	})
 	mux.HandleFunc("/api/v1/public/vocabularies", func(w http.ResponseWriter, r *http.Request) {
@@ -76,11 +90,18 @@ func registerFND05(s *state, mux *http.ServeMux) {
 			return
 		}
 		locale := r.URL.Query().Get("locale")
-		if locale == "de" {
-			jsonResponse(w, 200, map[string]string{"message": "Bereit", "locale": "de"})
+		if locale != "es" && locale != "vi" && locale != "en" {
+			locale = "en"
+		}
+		messages := map[string]string{"en": "Ready", "es": "Listo", "vi": "Sẵn sàng"}
+		http.SetCookie(w, &http.Cookie{Name: "c311_locale", Value: locale, Path: "/", MaxAge: 86400, HttpOnly: true, SameSite: http.SameSiteLaxMode})
+		jsonResponse(w, 200, map[string]string{"message": messages[locale], "locale": locale})
+	})
+	mux.HandleFunc("/api/v1/locale/catalogue", func(w http.ResponseWriter, r *http.Request) {
+		if !requireMethod(w, r, http.MethodGet) {
 			return
 		}
-		jsonResponse(w, 200, map[string]string{"message": "Ready", "locale": "en"})
+		jsonResponse(w, 200, map[string]any{"locales": []string{"en", "es", "vi"}, "fallback": "en", "messages": map[string]map[string]string{"en": {"ready": "Ready"}, "es": {"ready": "Listo"}, "vi": {"ready": "Sẵn sàng"}}})
 	})
 	mux.HandleFunc("/assets/app.js", func(w http.ResponseWriter, _ *http.Request) {
 		w.Header().Set("Content-Type", "application/javascript")

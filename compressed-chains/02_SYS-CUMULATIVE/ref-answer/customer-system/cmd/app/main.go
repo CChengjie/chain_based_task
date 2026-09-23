@@ -1,16 +1,24 @@
 package main
 
 import (
+	"context"
 	"crypto/rand"
+	"database/sql"
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
+	"log/slog"
 	"net/http"
 	"os"
+	"os/signal"
 	"path/filepath"
 	"regexp"
+	"strings"
 	"sync"
+	"syscall"
 	"time"
+
+	_ "github.com/jackc/pgx/v5/stdlib"
 )
 
 type user struct {
@@ -51,6 +59,13 @@ type state struct {
 	queues      []map[string]string
 	reminders   []map[string]string
 	revision    int
+	// FND state remains active alongside the SYS product state.
+	config   config
+	ready    bool
+	requests map[metricKey]uint64
+	db       *sql.DB
+	dbErr    error
+	stop     chan struct{}
 }
 
 type persistedState struct {
@@ -83,23 +98,56 @@ func main() {
 		_ = json.NewEncoder(os.Stderr).Encode(map[string]string{"level": "error", "component": "bootstrap", "event": "config_invalid", "input": invalid})
 		os.Exit(2)
 	}
+	slog.SetDefault(slog.New(slog.NewJSONHandler(os.Stderr, &slog.HandlerOptions{ReplaceAttr: func(_ []string, attr slog.Attr) slog.Attr {
+		if attr.Key == slog.LevelKey {
+			attr.Value = slog.StringValue(strings.ToLower(attr.Value.String()))
+		}
+		return attr
+	}})))
+	configuration, bad := loadFNDConfig()
+	for _, input := range bad {
+		slog.Error("configuration_invalid", "component", "bootstrap", "event", "config_invalid", "input", input)
+	}
+	if len(bad) != 0 {
+		os.Exit(2)
+	}
 	dataPath := os.Getenv("DATA_PATH")
 	if dataPath == "" {
 		dataPath = "/data"
 	}
-	s := &state{dataPath: dataPath, values: map[string]string{}, roles: map[string]map[string]bool{}, sessions: map[string]string{}, users: map[string]user{}, attachments: map[string]attachment{}, resetTokens: map[string]resetToken{}}
+	s := &state{dataPath: dataPath, values: map[string]string{}, roles: map[string]map[string]bool{}, sessions: map[string]string{}, users: map[string]user{}, attachments: map[string]attachment{}, resetTokens: map[string]resetToken{}, config: configuration, requests: map[metricKey]uint64{}, stop: make(chan struct{})}
 	s.load()
+	s.db, _ = sql.Open("pgx", configuration.DatabaseURL)
+	go initializeDatabase(s)
 	mux := http.NewServeMux()
 	for _, register := range features() {
 		register(s, mux)
 	}
 	registerSYSUnknownAPI(mux)
-	address := os.Getenv("HTTP_ADDR")
-	if address == "" {
-		address = ":8080"
-	}
-	if err := http.ListenAndServe(address, requestID(mux)); err != nil {
-		panic(err)
+	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path != "/" {
+			http.NotFound(w, r)
+			return
+		}
+		w.Header().Set("Content-Type", "text/html; charset=utf-8")
+		_, _ = w.Write([]byte(`<!doctype html><html><body><main><h1>City311</h1><form><label>Language <select name="language"><option>EN</option><option>ES</option><option>VI</option></select></label><input aria-label="Request description"><button type="submit">Submit</button></form></main></body></html>`))
+	})
+	server := &http.Server{Addr: configuration.Addr, Handler: requestID(metrics(s, mux)), ReadHeaderTimeout: 5 * time.Second}
+	go func() {
+		if err := server.ListenAndServe(); err != nil && err != http.ErrServerClosed {
+			slog.Error("server_failed", "error", err)
+			os.Exit(1)
+		}
+	}()
+	sig := make(chan os.Signal, 1)
+	signal.Notify(sig, syscall.SIGTERM, syscall.SIGINT)
+	<-sig
+	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	defer cancel()
+	_ = server.Shutdown(ctx)
+	close(s.stop)
+	if s.db != nil {
+		_ = s.db.Close()
 	}
 }
 
@@ -195,9 +243,13 @@ func forbidden(w http.ResponseWriter) {
 }
 
 func jsonResponse(w http.ResponseWriter, status int, body any) {
-	w.Header().Set("Content-Type", "application/json")
+	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(status)
 	_ = json.NewEncoder(w).Encode(body)
+}
+
+func apiError(w http.ResponseWriter, status int, code, message string, retryable bool) {
+	jsonResponse(w, status, map[string]any{"error": code, "message": message, "retryable": retryable})
 }
 
 func requireMethod(w http.ResponseWriter, r *http.Request, method string) bool {
@@ -221,8 +273,14 @@ func requestID(next http.Handler) http.Handler {
 			}
 			id = hex.EncodeToString(bytes)
 		}
-		w.Header().Set("X-Request-Id", id)
-		next.ServeHTTP(w, r)
+		rw := &statusWriter{ResponseWriter: w}
+		rw.Header().Set("X-Request-Id", id)
+		next.ServeHTTP(rw, r)
+		if rw.status == 0 {
+			rw.status = http.StatusOK
+		}
+		// FND work-order 7.1-7.5: one correlated completion event per request.
+		slog.Info("request_completed", "time", time.Now().Format(time.RFC3339), "component", "http", "event", "request_completed", "request_id", id, "method", r.Method, "path", r.URL.Path, "status", rw.status)
 	})
 }
 
