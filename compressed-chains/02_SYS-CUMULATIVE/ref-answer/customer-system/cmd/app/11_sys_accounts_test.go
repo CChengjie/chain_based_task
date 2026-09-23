@@ -6,11 +6,12 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"testing"
+	"time"
 )
 
 func sysTestState(t *testing.T) *state {
 	t.Helper()
-	return &state{dataPath: t.TempDir(), values: map[string]string{}, roles: map[string]map[string]bool{}, sessions: map[string]string{}, users: map[string]user{}, resetTokens: map[string]resetToken{}, attachments: map[string]attachment{}}
+	return &state{dataPath: t.TempDir(), values: map[string]string{}, roles: map[string]map[string]bool{}, sessions: map[string]string{}, sessionTimes: map[string]sessionLifetime{}, users: map[string]user{}, resetTokens: map[string]resetToken{}, attachments: map[string]attachment{}}
 }
 
 func sysCall(mux *http.ServeMux, method, path, body string) *httptest.ResponseRecorder {
@@ -60,8 +61,9 @@ func TestRegistrationValidatesAndHashesPassword(t *testing.T) {
 
 func TestLanguagePreferenceUpdatesOnlyValidSession(t *testing.T) {
 	s := sysTestState(t)
-	s.users["resident@example.test"] = user{Email: "resident@example.test", PreferredLanguage: "EN"}
+	s.users["resident@example.test"] = user{Email: "resident@example.test", PreferredLanguage: "EN", Active: true}
 	s.sessions["session"] = "resident@example.test"
+	s.sessionTimes["session"] = sessionLifetime{CreatedAt: time.Now(), LastUsed: time.Now()}
 	mux := http.NewServeMux()
 	registerSYSAccounts(s, mux)
 	r := httptest.NewRequest(http.MethodPatch, "/api/v1/preferences/language", bytes.NewBufferString(`{"language":"ES"}`))

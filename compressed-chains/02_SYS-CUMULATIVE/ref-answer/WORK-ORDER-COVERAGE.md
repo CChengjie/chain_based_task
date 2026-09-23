@@ -17,7 +17,7 @@ this chain.
 | SYS-01.5 | management writes require independent authorization | PASS | Role grant/revoke and user creation now require an authenticated platform admin or explicit write permission. |
 | SYS-02.1 | 3.3.2 seeded staff login/logout | PASS | `main.go` now seeds an active staff account from `SEED_STAFF_PASSWORD` with a bcrypt password hash; `07_sys02.go` verifies credentials and removes the session on logout. `sys_seed_test.go` rejects the former hard-coded password. |
 | SYS-02.2 | 7.5.1-7.5.4 OIDC/SAML, claim validation, linking, federated logout/errors | PARTIAL | OIDC discovery/token plumbing exists in `identity.go`; the external mock now provides deterministic SAML metadata/assertion, but product claim provisioning, consented linking, and callback logout are absent. |
-| SYS-02.3 | 6.5.2 secure auth-cookie attributes | PASS | `07_sys02.go` sets and clears an HttpOnly, SameSite=Lax cookie; Secure is enabled for `APP_ENV=production`. |
+| SYS-02.3 | 6.5.2 secure auth-cookie attributes | PASS | `sys_session.go` sets and clears the canonical `city311_session` HttpOnly, SameSite=Lax cookie; Secure is enabled for HTTPS `APP_BASE_URL`. The legacy `07_sys02.go` route remains for compatibility. |
 | SYS-02.4 | 6.5.4 secret redaction | PARTIAL | Provider errors are generic and runtime secrets are not returned; complete browser/readback verification is unavailable. |
 | SYS-02.5 | 10.5.1-10.5.6 password and identifier lifecycle | PARTIAL | Current-password change, 12..128/three-class strength checks, 15-minute one-time reset tokens, and session revocation are implemented; identifier collision, audit notification delivery, and public mail parity remain. |
 | SYS-03.1 | 7.1 admin brand/content preview, publish, history, rollback | FAIL | Settings and labels are simple key/value adapters; no draft/version/public lifecycle. |
@@ -173,3 +173,29 @@ different exact YAML key sets, so this SYS delivery cannot satisfy both
 literal exact-key checks in one block. The evaluator still classifies 21 SYS
 contracts as PARTIAL and 140 as DEFERRED; 100/100 for the 13 active current
 contracts does not close them.
+
+## Canonical session and authority repair, 2026-09-23
+
+| Work-order sequence | Provisions | Result | Implementation and verification |
+| --- | --- | --- | --- |
+| SYS-01.3 | 8.1-8.4 | PARTIAL | `main.go` no longer trusts caller-supplied `X-Actor` for `authenticatedActor`; protected and role-management routes use server-held session state. SYS-04 still has separate unauthenticated routes and audit attribution from `X-Actor`, so whole-system authorization is not claimed. |
+| SYS-02.1 | 7.12-7.13, 9.2-9.4 | PARTIAL | `sys_session.go` accepts identifier or email, rejects inactive accounts and uses the same `401/UNAUTHENTICATED` response for unknown identifier or wrong password. Other account lifecycle requirements remain open. |
+| SYS-02.3 | 8.6-8.10, 9.5-9.14 | PARTIAL | Canonical `GET/POST/DELETE /api/v1/session` now returns a visitor or authenticated projection, issues an opaque random `city311_session` cookie, and revokes only the calling token. `main.go` persists 30-minute idle and 8-hour absolute clocks, checked on every authenticated request. Projection roles/districts are not backed by the complete contract role model. |
+| SYS-02.5 | 10.8-10.9, 10.20 | PARTIAL | Password change retains the calling session and removes the others; reset revokes all sessions and their persisted clocks. The remaining identifier lifecycle and mail requirements are not covered. |
+
+`go test ./...`, `go test -race ./cmd/app`, `go vet ./cmd/app`, and
+`git diff --check` passed. `TestCanonicalSessionLifecycleAndExpiry` covers
+unknown/wrong credentials, projection keys, HTTPS cookie attributes, independent
+logout, idle and absolute expiry after state reload. An additional spoofed
+`X-Actor` test verifies the direct role-management boundary.
+
+The SYS release evaluation after these changes is **96.32/100,
+RELEASE_FAIL**. Current active contracts remain **13/13 PASS** with current
+assertions **255/341** (up from 245/341); inherited FND active contracts
+remain **33/37 PASS**, inherited assertions **419/429**. The evaluator
+positively observes optional/invalid session GET, unknown-identity sign-in
+denial, and unauthenticated sign-out. It does not exercise a real positive
+login fixture or the expiration clock; those are covered by the Go tests only.
+The four inherited active failures and the 21 PARTIAL / 140 DEFERRED SYS
+contracts remain open. Evaluation evidence stays untracked and is not part of
+this commit.

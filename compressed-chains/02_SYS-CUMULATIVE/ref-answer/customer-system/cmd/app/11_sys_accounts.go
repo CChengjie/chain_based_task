@@ -171,14 +171,8 @@ func registerSYSAccounts(s *state, mux *http.ServeMux) {
 			sysValidationError(w, "language", "INVALID_VALUE")
 			return
 		}
-		token := r.Header.Get("X-Session")
-		if token == "" {
-			if cookie, err := r.Cookie("c311_session"); err == nil {
-				token = cookie.Value
-			}
-		}
 		s.mu.Lock()
-		if actor := s.sessions[token]; actor != "" {
+		if actor := actorFrom(r, s); actor != "" {
 			account := s.users[actor]
 			account.PreferredLanguage = body.Language
 			s.users[actor] = account

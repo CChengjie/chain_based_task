@@ -32,6 +32,10 @@ type resetToken struct {
 	ExpiresAt time.Time `json:"expires_at"`
 	Used      bool      `json:"used"`
 }
+type sessionLifetime struct {
+	CreatedAt time.Time `json:"created_at"`
+	LastUsed  time.Time `json:"last_used"`
+}
 type attachment struct {
 	ID            string `json:"id"`
 	Name          string `json:"name"`
@@ -46,19 +50,20 @@ type auditEvent struct {
 }
 
 type state struct {
-	mu          sync.Mutex
-	stage       string
-	dataPath    string
-	values      map[string]string
-	roles       map[string]map[string]bool
-	sessions    map[string]string
-	users       map[string]user
-	resetTokens map[string]resetToken
-	attachments map[string]attachment
-	audit       []auditEvent
-	queues      []map[string]string
-	reminders   []map[string]string
-	revision    int
+	mu           sync.Mutex
+	stage        string
+	dataPath     string
+	values       map[string]string
+	roles        map[string]map[string]bool
+	sessions     map[string]string
+	sessionTimes map[string]sessionLifetime
+	users        map[string]user
+	resetTokens  map[string]resetToken
+	attachments  map[string]attachment
+	audit        []auditEvent
+	queues       []map[string]string
+	reminders    []map[string]string
+	revision     int
 	// FND state remains active alongside the SYS product state.
 	config   config
 	ready    bool
@@ -69,16 +74,17 @@ type state struct {
 }
 
 type persistedState struct {
-	Values      map[string]string          `json:"values"`
-	Roles       map[string]map[string]bool `json:"roles"`
-	Sessions    map[string]string          `json:"sessions"`
-	Users       map[string]user            `json:"users"`
-	ResetTokens map[string]resetToken      `json:"reset_tokens"`
-	Attachments map[string]attachment      `json:"attachments"`
-	Audit       []auditEvent               `json:"audit"`
-	Queues      []map[string]string        `json:"queues"`
-	Reminders   []map[string]string        `json:"reminders"`
-	Revision    int                        `json:"revision"`
+	Values       map[string]string          `json:"values"`
+	Roles        map[string]map[string]bool `json:"roles"`
+	Sessions     map[string]string          `json:"sessions"`
+	SessionTimes map[string]sessionLifetime `json:"session_times"`
+	Users        map[string]user            `json:"users"`
+	ResetTokens  map[string]resetToken      `json:"reset_tokens"`
+	Attachments  map[string]attachment      `json:"attachments"`
+	Audit        []auditEvent               `json:"audit"`
+	Queues       []map[string]string        `json:"queues"`
+	Reminders    []map[string]string        `json:"reminders"`
+	Revision     int                        `json:"revision"`
 }
 
 type feature func(*state, *http.ServeMux)
@@ -115,7 +121,7 @@ func main() {
 	if dataPath == "" {
 		dataPath = "/data"
 	}
-	s := &state{dataPath: dataPath, values: map[string]string{}, roles: map[string]map[string]bool{}, sessions: map[string]string{}, users: map[string]user{}, attachments: map[string]attachment{}, resetTokens: map[string]resetToken{}, config: configuration, requests: map[metricKey]uint64{}, stop: make(chan struct{})}
+	s := &state{dataPath: dataPath, values: map[string]string{}, roles: map[string]map[string]bool{}, sessions: map[string]string{}, sessionTimes: map[string]sessionLifetime{}, users: map[string]user{}, attachments: map[string]attachment{}, resetTokens: map[string]resetToken{}, config: configuration, requests: map[metricKey]uint64{}, stop: make(chan struct{})}
 	s.db, _ = sql.Open("pgx", configuration.DatabaseURL)
 	go initializeDatabase(s)
 	mux := http.NewServeMux()
@@ -175,6 +181,7 @@ func (s *state) load() {
 func (s *state) restore(p persistedState) {
 	s.values, s.roles, s.sessions, s.users, s.attachments, s.audit, s.queues, s.reminders, s.revision = p.Values, p.Roles, p.Sessions, p.Users, p.Attachments, p.Audit, p.Queues, p.Reminders, p.Revision
 	s.resetTokens = p.ResetTokens
+	s.sessionTimes = p.SessionTimes
 }
 
 func (s *state) ensureState() {
@@ -186,6 +193,9 @@ func (s *state) ensureState() {
 	}
 	if s.sessions == nil {
 		s.sessions = map[string]string{}
+	}
+	if s.sessionTimes == nil {
+		s.sessionTimes = map[string]sessionLifetime{}
 	}
 	if s.users == nil {
 		s.users = map[string]user{}
@@ -209,7 +219,7 @@ func (s *state) ensureState() {
 }
 
 func (s *state) saveLocked() {
-	data, err := json.Marshal(persistedState{Values: s.values, Roles: s.roles, Sessions: s.sessions, Users: s.users, ResetTokens: s.resetTokens, Attachments: s.attachments, Audit: s.audit, Queues: s.queues, Reminders: s.reminders, Revision: s.revision})
+	data, err := json.Marshal(persistedState{Values: s.values, Roles: s.roles, Sessions: s.sessions, SessionTimes: s.sessionTimes, Users: s.users, ResetTokens: s.resetTokens, Attachments: s.attachments, Audit: s.audit, Queues: s.queues, Reminders: s.reminders, Revision: s.revision})
 	if err != nil {
 		return
 	}
@@ -243,16 +253,41 @@ func authenticatedActor(r *http.Request, s *state) (string, bool) {
 }
 
 func actorFrom(r *http.Request, s *state) string {
-	if actor := r.Header.Get("X-Actor"); actor != "" {
-		return actor
-	}
-	token := r.Header.Get("X-Session")
-	if token == "" {
-		if cookie, err := r.Cookie("c311_session"); err == nil {
-			token = cookie.Value
+	token := sessionToken(r)
+	actor := s.sessions[token]
+	lifetime, exists := s.sessionTimes[token]
+	now := time.Now()
+	// SYS work-order 9.9-9.10: both sliding idle and absolute lifetimes apply.
+	if actor == "" || !exists || lifetime.CreatedAt.IsZero() || lifetime.LastUsed.IsZero() || now.Sub(lifetime.LastUsed) >= 30*time.Minute || now.Sub(lifetime.CreatedAt) >= 8*time.Hour || !s.users[actor].Active {
+		if actor != "" {
+			delete(s.sessions, token)
+			delete(s.sessionTimes, token)
+			s.saveLocked()
 		}
+		return ""
 	}
-	return s.sessions[token]
+	lifetime.LastUsed = now
+	s.sessionTimes[token] = lifetime
+	s.saveLocked()
+	return actor
+}
+
+func sessionToken(r *http.Request) string {
+	if cookie, err := r.Cookie("city311_session"); err == nil {
+		return cookie.Value
+	}
+	if cookie, err := r.Cookie("c311_session"); err == nil {
+		return cookie.Value
+	}
+	return r.Header.Get("X-Session")
+}
+
+func newSessionToken() (string, error) {
+	secret := make([]byte, 32)
+	if _, err := rand.Read(secret); err != nil {
+		return "", err
+	}
+	return hex.EncodeToString(secret), nil
 }
 
 func forbidden(w http.ResponseWriter) {

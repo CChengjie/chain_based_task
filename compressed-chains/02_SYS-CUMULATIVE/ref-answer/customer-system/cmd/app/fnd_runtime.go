@@ -169,7 +169,7 @@ func (s *state) loadDatabase() error {
 		s.mu.Lock()
 		defer s.mu.Unlock()
 		s.load()
-		data, err = json.Marshal(persistedState{Values: s.values, Roles: s.roles, Sessions: s.sessions, Users: s.users, ResetTokens: s.resetTokens, Attachments: s.attachments, Audit: s.audit, Queues: s.queues, Reminders: s.reminders, Revision: s.revision})
+		data, err = json.Marshal(persistedState{Values: s.values, Roles: s.roles, Sessions: s.sessions, SessionTimes: s.sessionTimes, Users: s.users, ResetTokens: s.resetTokens, Attachments: s.attachments, Audit: s.audit, Queues: s.queues, Reminders: s.reminders, Revision: s.revision})
 		if err != nil {
 			return err
 		}

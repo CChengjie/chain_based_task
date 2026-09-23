@@ -33,16 +33,23 @@ func registerSYS02(s *state, mux *http.ServeMux) {
 			}
 		}
 		s.mu.Unlock()
-		if !exists || !passwordMatches(candidate, input.Password) {
+		if !exists || !candidate.Active || !passwordMatches(candidate, input.Password) {
 			jsonResponse(w, 401, map[string]string{"error": "INVALID_CREDENTIALS"})
 			return
 		}
-		token := "session-" + candidate.Email
+		// SYS work-order 9.5-9.8: session authority is an opaque random value,
+		// never a recoverable account identifier.
+		token, err := newSessionToken()
+		if err != nil {
+			apiError(w, http.StatusServiceUnavailable, "TEMPORARILY_UNAVAILABLE", "session unavailable", true)
+			return
+		}
 		s.mu.Lock()
 		s.sessions[token] = candidate.Email
+		s.sessionTimes[token] = sessionLifetime{CreatedAt: time.Now(), LastUsed: time.Now()}
 		s.recordLocked(candidate.Email, "session", "created", nil)
 		s.mu.Unlock()
-		http.SetCookie(w, &http.Cookie{Name: "c311_session", Value: token, Path: "/", HttpOnly: true, SameSite: http.SameSiteLaxMode, Secure: os.Getenv("APP_ENV") == "production"})
+		http.SetCookie(w, &http.Cookie{Name: "c311_session", Value: token, Path: "/", HttpOnly: true, SameSite: http.SameSiteLaxMode, Secure: secureSessionCookie()})
 		jsonResponse(w, 200, map[string]string{"session": token})
 	})
 	mux.HandleFunc("/api/v1/auth/session", func(w http.ResponseWriter, r *http.Request) {
@@ -50,7 +57,7 @@ func registerSYS02(s *state, mux *http.ServeMux) {
 			return
 		}
 		s.mu.Lock()
-		actor := s.sessions[r.Header.Get("X-Session")]
+		actor := actorFrom(r, s)
 		s.mu.Unlock()
 		if actor == "" {
 			jsonResponse(w, 401, map[string]string{"error": "UNAUTHENTICATED"})
@@ -94,8 +101,9 @@ func registerSYS02(s *state, mux *http.ServeMux) {
 		candidate.Password, candidate.PasswordHash = "", hash
 		s.users[actor] = candidate
 		for token, owner := range s.sessions {
-			if owner == actor && token != r.Header.Get("X-Session") {
+			if owner == actor && token != sessionToken(r) {
 				delete(s.sessions, token)
+				delete(s.sessionTimes, token)
 			}
 		}
 		s.recordLocked(actor, "password", "changed", nil)
@@ -164,6 +172,7 @@ func registerSYS02(s *state, mux *http.ServeMux) {
 		for token, owner := range s.sessions {
 			if owner == user.Email {
 				delete(s.sessions, token)
+				delete(s.sessionTimes, token)
 			}
 		}
 		s.recordLocked(user.Email, "password", "reset", nil)
@@ -175,18 +184,19 @@ func registerSYS02(s *state, mux *http.ServeMux) {
 		if !requireMethod(w, r, http.MethodPost) {
 			return
 		}
-		token := r.Header.Get("X-Session")
+		token := sessionToken(r)
 		s.mu.Lock()
-		actor := s.sessions[token]
+		actor := actorFrom(r, s)
 		if actor == "" {
 			s.mu.Unlock()
 			jsonResponse(w, 401, map[string]string{"error": "UNAUTHENTICATED"})
 			return
 		}
 		delete(s.sessions, token)
+		delete(s.sessionTimes, token)
 		s.recordLocked(actor, "session", "revoked", nil)
 		s.mu.Unlock()
-		http.SetCookie(w, &http.Cookie{Name: "c311_session", Value: "", Path: "/", MaxAge: -1, HttpOnly: true, SameSite: http.SameSiteLaxMode, Secure: os.Getenv("APP_ENV") == "production"})
+		http.SetCookie(w, &http.Cookie{Name: "c311_session", Value: "", Path: "/", MaxAge: -1, HttpOnly: true, SameSite: http.SameSiteLaxMode, Secure: secureSessionCookie()})
 		jsonResponse(w, 200, map[string]string{"status": "revoked"})
 	})
 	mux.HandleFunc("/api/v1/auth/federation/config", func(w http.ResponseWriter, r *http.Request) {
@@ -218,6 +228,10 @@ func registerSYS02(s *state, mux *http.ServeMux) {
 		s.mu.Unlock()
 		jsonResponse(w, 200, map[string]int{"totalResults": total})
 	})
+}
+
+func secureSessionCookie() bool {
+	return os.Getenv("APP_ENV") == "production" || strings.HasPrefix(strings.ToLower(os.Getenv("APP_BASE_URL")), "https://")
 }
 
 func validPassword(password string) bool {
