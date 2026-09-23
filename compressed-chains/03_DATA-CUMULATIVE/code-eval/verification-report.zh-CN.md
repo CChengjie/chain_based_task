@@ -1,6 +1,6 @@
 # DATA 累计验证报告
 
-执行器：`evaluation/run-playwright.mjs`。B 继承 SYS ref；ref-answer 增加数据域的最小公开行为。
+执行器：`code-eval/run-playwright.mjs`。B 继承 SYS ref；ref-answer 增加数据域的最小公开行为。
 
 | ID | 条款范围 | 预期 | B | ref |
 |---|---|---|---|---|

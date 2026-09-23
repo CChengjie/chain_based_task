@@ -6,7 +6,7 @@ import { resolve } from 'node:path'
 const root = resolve(import.meta.dirname, '..')
 const candidate = process.argv[2]
 if (!['B', 'ref-answer'].includes(candidate)) {
-  throw new Error('usage: node evaluation/run-unified.mjs B|ref-answer')
+  throw new Error('usage: node code-eval/run-unified.mjs B|ref-answer')
 }
 const port = Number(process.env.CHAIN_EVAL_PORT || 19920)
 const system = resolve(root, candidate, 'customer-system')
@@ -54,8 +54,8 @@ try {
       headers: { 'X-Actor': 'staff@example.test' },
     }))
   }
-  mkdirSync(resolve(root, 'evaluation', 'artifacts'), { recursive: true })
-  writeFileSync(resolve(root, 'evaluation', 'artifacts', `sys-${candidate}-results.json`), JSON.stringify(out, null, 2))
+  mkdirSync(resolve(root, 'code-eval', 'artifacts'), { recursive: true })
+  writeFileSync(resolve(root, 'code-eval', 'artifacts', `sys-${candidate}-results.json`), JSON.stringify(out, null, 2))
   console.table(out)
   if (out.some((entry) => entry.status === 'FAIL')) process.exitCode = 1
 } finally {

@@ -1,0 +1,152 @@
+{
+  "schema": "c311-evaluation-manifest-v6",
+  "task_id": "03_DATA-CUMULATIVE",
+  "profile": "customer_bound",
+  "predecessor": "02_SYS-CUMULATIVE",
+  "evaluator_version": "c311-eval-v6",
+  "runner_version": "c311-eval-v6",
+  "runtime": {
+    "mode": "direct_image",
+    "compose_path": null,
+    "app_service_names": [
+      "application"
+    ],
+    "database_service_names": [
+
+    ],
+    "allowed_environment_keys": [
+      "HTTP_ADDR"
+    ],
+    "allowed_build_args": [
+
+    ],
+    "env_defaults": {
+      "HTTP_ADDR": ":8080"
+    }
+  },
+  "health_path": "/healthz",
+  "readiness_path": "/healthz",
+  "behavior": null,
+  "contract_dag": "R/contract-dag.yaml",
+  "contract_evaluators": "contract-evaluators.json",
+  "case_order": [
+    "control-evaluation-package",
+    "inherited-regression-smoke",
+    "base-healthy-secrecy",
+    "prod-help-response",
+    "prod-unknown-help",
+    "prod-vocabularies",
+    "prod-language-preferences",
+    "prod-language-selection",
+    "sys-public-language-selection",
+    "prod-missing-language",
+    "prod-unsupported-language",
+    "base-api-errors",
+    "base-invalid-http_addr",
+    "base-alternate-listen",
+    "core-baseline-health",
+    "comm-language-en",
+    "comm-language-es",
+    "comm-language-vi",
+    "comm-language-invalid-missing",
+    "comm-language-invalid-unsupported",
+    "comm-language-invalid-lowercase",
+    "identity-registration-field-validation",
+    "identity-protected-operations-no-authentication",
+    "base-initial-health",
+    "data-delivery-and-health",
+    "data-served-roots",
+    "data-unserved-roots",
+    "data-api-documentation",
+    "data-provision-4-17-route-boundary",
+    "data-provision-9-10-route-boundary",
+    "data-provision-14-9-route-boundary",
+    "data-provision-14-10-route-boundary"
+  ],
+  "current_cases": [
+    "data-delivery-and-health",
+    "data-served-roots",
+    "data-unserved-roots",
+    "data-api-documentation",
+    "data-provision-4-17-route-boundary",
+    "data-provision-9-10-route-boundary",
+    "data-provision-14-9-route-boundary",
+    "data-provision-14-10-route-boundary"
+  ],
+  "inherited_cases": [
+    "inherited-regression-smoke",
+    "base-healthy-secrecy",
+    "prod-help-response",
+    "prod-unknown-help",
+    "prod-vocabularies",
+    "prod-language-preferences",
+    "prod-language-selection",
+    "sys-public-language-selection",
+    "prod-missing-language",
+    "prod-unsupported-language",
+    "base-api-errors",
+    "base-invalid-http_addr",
+    "base-alternate-listen",
+    "core-baseline-health",
+    "comm-language-en",
+    "comm-language-es",
+    "comm-language-vi",
+    "comm-language-invalid-missing",
+    "comm-language-invalid-unsupported",
+    "comm-language-invalid-lowercase",
+    "identity-registration-field-validation",
+    "identity-protected-operations-no-authentication",
+    "base-initial-health"
+  ],
+  "control_cases": [
+    "control-evaluation-package"
+  ],
+  "contract_scope": {
+    "inherited-regression-smoke": "inherited",
+    "data-delivery-and-health": "current",
+    "data-served-roots": "current",
+    "data-unserved-roots": "current",
+    "data-api-documentation": "current",
+    "data-provision-4-17-route-boundary": "current",
+    "data-provision-9-10-route-boundary": "current",
+    "data-provision-14-9-route-boundary": "current",
+    "data-provision-14-10-route-boundary": "current",
+    "base-healthy-secrecy": "inherited",
+    "prod-help-response": "inherited",
+    "prod-unknown-help": "inherited",
+    "prod-vocabularies": "inherited",
+    "prod-language-preferences": "inherited",
+    "prod-language-selection": "inherited",
+    "prod-missing-language": "inherited",
+    "prod-unsupported-language": "inherited",
+    "base-api-errors": "inherited",
+    "base-invalid-http_addr": "inherited",
+    "base-alternate-listen": "inherited",
+    "core-baseline-health": "inherited",
+    "comm-language-en": "inherited",
+    "comm-language-es": "inherited",
+    "comm-language-vi": "inherited",
+    "comm-language-invalid-missing": "inherited",
+    "comm-language-invalid-unsupported": "inherited",
+    "comm-language-invalid-lowercase": "inherited",
+    "identity-registration-field-validation": "inherited",
+    "identity-protected-operations-no-authentication": "inherited",
+    "base-initial-health": "inherited",
+    "sys-public-language-selection": "inherited"
+  },
+  "reference_hash": {
+    "strategy": "excluded"
+  },
+  "runner_sha256": "899c782d589e3bfa6a85fa5d7cdc337c9ba0a04c1a7be4a67e7421bd93e6cb8c",
+  "policy_sha256": "13d70b2e44d687e541413c0fd7aeee40e5dfa700d99e8550d9b0ed1c87fdfe71",
+  "contract_evaluators_sha256": "fbd48cd512fc0ab6580dcf458936039884cabd9572ec890b206f9c84a5032eb4",
+  "evidence": {
+    "build_provenance": false,
+    "database_matrix": false,
+    "network_inspection": false,
+    "dynamic_sentinels": false,
+    "shutdown_timeline": false
+  },
+  "case_fingerprint": "6d4249e5011c9343f6d4cfac68bd88a183832c66fc0846a5fa4c6f115039fcf8",
+  "case_content_fingerprint": "bb2899b929198e2046622faec688a516bf21c96a15e9e5278abf0b63860ac4ef"
+}
