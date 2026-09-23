@@ -77,3 +77,16 @@ missing or invalid values with independent random identifiers. The targeted
 `TestRequestIDSelection` covers reuse and replacement. Completion-log
 correlation and the other FND observability provisions still need separate
 implementation and evaluation.
+
+The fourth SYS release evaluation, including the typed unknown-route repair,
+reached 81.99/100 and remained `RELEASE_FAIL`: current active contracts 12/13,
+inherited active contracts 21/37, current assertions 245/341, and inherited
+assertions 251/429. The request-correlation change followed this snapshot;
+its release result is recorded separately after the next run.
+
+The fifth SYS release evaluation, with request correlation included, reached
+83.04/100 and remained `RELEASE_FAIL`: current active contracts 12/13,
+inherited active contracts 22/37, current assertions 245/341, and inherited
+assertions 254/429. `SYS-DELIVERY-MIGRATION-MODE` remains the only failed
+current active contract. The evaluator does not close the many partial/deferred
+SYS requirements or the 15 failed inherited active contracts.
