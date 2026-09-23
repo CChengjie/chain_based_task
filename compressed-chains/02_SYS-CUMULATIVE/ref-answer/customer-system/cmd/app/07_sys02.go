@@ -2,7 +2,11 @@ package main
 
 import (
 	"encoding/json"
+	"fmt"
 	"net/http"
+	"os"
+	"strings"
+	"time"
 )
 
 func init() { registrations = append(registrations, registerSYS02) }
@@ -11,6 +15,8 @@ func registerSYS02(s *state, mux *http.ServeMux) {
 	s.stage = "C311-REF-SYS-02"
 	identity := newIdentityClient()
 	mux.HandleFunc("/api/v1/auth/login", func(w http.ResponseWriter, r *http.Request) {
+		// Work-order SYS-02 (3.3.2, 10.5): local login creates a session only after
+		// credential verification; failed login has no session side effect.
 		if !requireMethod(w, r, http.MethodPost) {
 			return
 		}
@@ -28,6 +34,7 @@ func registerSYS02(s *state, mux *http.ServeMux) {
 		s.sessions[token] = input.Identifier
 		s.recordLocked(input.Identifier, "session", "created", nil)
 		s.mu.Unlock()
+		http.SetCookie(w, &http.Cookie{Name: "c311_session", Value: token, Path: "/", HttpOnly: true, SameSite: http.SameSiteLaxMode, Secure: os.Getenv("APP_ENV") == "production"})
 		jsonResponse(w, 200, map[string]string{"session": token})
 	})
 	mux.HandleFunc("/api/v1/auth/session", func(w http.ResponseWriter, r *http.Request) {
@@ -43,7 +50,108 @@ func registerSYS02(s *state, mux *http.ServeMux) {
 		}
 		jsonResponse(w, 200, map[string]string{"actor": actor})
 	})
+	mux.HandleFunc("/api/v1/auth/password/change", func(w http.ResponseWriter, r *http.Request) {
+		if !requireMethod(w, r, http.MethodPost) {
+			return
+		}
+		input := struct{ CurrentPassword, NewPassword string }{}
+		if json.NewDecoder(r.Body).Decode(&input) != nil {
+			jsonResponse(w, http.StatusUnprocessableEntity, map[string]string{"error": "VALIDATION_ERROR"})
+			return
+		}
+		s.mu.Lock()
+		actor := actorFrom(r, s)
+		candidate := s.users[actor]
+		if actor == "" {
+			s.mu.Unlock()
+			jsonResponse(w, http.StatusUnauthorized, map[string]string{"error": "UNAUTHENTICATED"})
+			return
+		}
+		if candidate.Password != input.CurrentPassword {
+			s.mu.Unlock()
+			jsonResponse(w, http.StatusUnprocessableEntity, map[string]string{"error": "CURRENT_PASSWORD_INVALID"})
+			return
+		}
+		if !validPassword(input.NewPassword) {
+			s.mu.Unlock()
+			jsonResponse(w, http.StatusUnprocessableEntity, map[string]string{"error": "PASSWORD_TOO_WEAK"})
+			return
+		}
+		candidate.Password = input.NewPassword
+		s.users[actor] = candidate
+		for token, owner := range s.sessions {
+			if owner == actor && token != r.Header.Get("X-Session") {
+				delete(s.sessions, token)
+			}
+		}
+		s.recordLocked(actor, "password", "changed", nil)
+		s.mu.Unlock()
+		jsonResponse(w, http.StatusOK, map[string]string{"status": "changed"})
+	})
+	mux.HandleFunc("/api/v1/auth/password/reset/request", func(w http.ResponseWriter, r *http.Request) {
+		if !requireMethod(w, r, http.MethodPost) {
+			return
+		}
+		input := struct {
+			Email string `json:"email"`
+		}{}
+		_ = json.NewDecoder(r.Body).Decode(&input)
+		s.mu.Lock()
+		if user, ok := s.users[input.Email]; ok {
+			token := fmt.Sprintf("reset-%d", time.Now().UnixNano())
+			s.resetTokens[token] = resetToken{Email: user.Email, ExpiresAt: time.Now().Add(15 * time.Minute)}
+			if os.Getenv("TEST_MODE") == "1" {
+				jsonResponse(w, http.StatusAccepted, map[string]string{"status": "sent", "token": token})
+				s.mu.Unlock()
+				return
+			}
+		}
+		s.mu.Unlock()
+		jsonResponse(w, http.StatusAccepted, map[string]string{"status": "sent"})
+	})
+	mux.HandleFunc("/api/v1/auth/password/reset/confirm", func(w http.ResponseWriter, r *http.Request) {
+		if !requireMethod(w, r, http.MethodPost) {
+			return
+		}
+		input := struct{ Token, NewPassword string }{}
+		_ = json.NewDecoder(r.Body).Decode(&input)
+		if !validPassword(input.NewPassword) {
+			jsonResponse(w, http.StatusUnprocessableEntity, map[string]string{"error": "PASSWORD_TOO_WEAK"})
+			return
+		}
+		s.mu.Lock()
+		reset, ok := s.resetTokens[input.Token]
+		if !ok || reset.Used {
+			s.mu.Unlock()
+			jsonResponse(w, http.StatusUnprocessableEntity, map[string]string{"error": "INVALID_RESET_TOKEN"})
+			return
+		}
+		if time.Now().After(reset.ExpiresAt) {
+			s.mu.Unlock()
+			jsonResponse(w, http.StatusUnprocessableEntity, map[string]string{"error": "EXPIRED_RESET_TOKEN"})
+			return
+		}
+		user, ok := s.users[reset.Email]
+		if !ok {
+			s.mu.Unlock()
+			jsonResponse(w, http.StatusUnprocessableEntity, map[string]string{"error": "INVALID_RESET_TOKEN"})
+			return
+		}
+		user.Password = input.NewPassword
+		s.users[user.Email] = user
+		reset.Used = true
+		s.resetTokens[input.Token] = reset
+		for token, owner := range s.sessions {
+			if owner == user.Email {
+				delete(s.sessions, token)
+			}
+		}
+		s.recordLocked(user.Email, "password", "reset", nil)
+		s.mu.Unlock()
+		jsonResponse(w, http.StatusOK, map[string]string{"status": "reset"})
+	})
 	mux.HandleFunc("/api/v1/auth/logout", func(w http.ResponseWriter, r *http.Request) {
+		// Work-order SYS-02 (7.5.4): logout revokes the local session server-side.
 		if !requireMethod(w, r, http.MethodPost) {
 			return
 		}
@@ -58,9 +166,12 @@ func registerSYS02(s *state, mux *http.ServeMux) {
 		delete(s.sessions, token)
 		s.recordLocked(actor, "session", "revoked", nil)
 		s.mu.Unlock()
+		http.SetCookie(w, &http.Cookie{Name: "c311_session", Value: "", Path: "/", MaxAge: -1, HttpOnly: true, SameSite: http.SameSiteLaxMode, Secure: os.Getenv("APP_ENV") == "production"})
 		jsonResponse(w, 200, map[string]string{"status": "revoked"})
 	})
 	mux.HandleFunc("/api/v1/auth/federation/config", func(w http.ResponseWriter, r *http.Request) {
+		// Work-order SYS-02 (7.5.1-7.5.2): provider metadata comes from the configured
+		// discovery document; unavailable or malformed providers fail closed.
 		if !requireMethod(w, r, http.MethodGet) {
 			return
 		}
@@ -87,4 +198,17 @@ func registerSYS02(s *state, mux *http.ServeMux) {
 		s.mu.Unlock()
 		jsonResponse(w, 200, map[string]int{"totalResults": total})
 	})
+}
+
+func validPassword(password string) bool {
+	if len(password) < 12 || len(password) > 128 {
+		return false
+	}
+	classes := 0
+	for _, set := range []string{"abcdefghijklmnopqrstuvwxyz", "ABCDEFGHIJKLMNOPQRSTUVWXYZ", "0123456789", "!@#$%^&*()-_=+[]{}"} {
+		if strings.ContainsAny(password, set) {
+			classes++
+		}
+	}
+	return classes >= 3
 }

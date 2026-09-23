@@ -1,0 +1,51 @@
+# SYS Work-order Coverage
+
+This file is the item-by-item review of the SYS behavior contract against the
+`ref-answer/customer-system` source. `PASS` means the visible implementation
+and the available smoke check cover the item. `PARTIAL` means only the listed
+subset is implemented. `FAIL` means the reference has no compliant behavior.
+`BLOCKED` means the contract requires a fixture or UI surface not supplied by
+this chain.
+
+| Work-order implementation sequence | Contract provision | Result | Code / verification evidence |
+| --- | --- | --- | --- |
+| SYS-01.1 | 4.1.1 role and record-scope matrix | PARTIAL | `cmd/app/06_sys01.go` provides a small permission map and protected route; department/district record list and direct-scope behavior are absent. |
+| SYS-01.2 | 4.3.1 authenticated denial is 403/FORBIDDEN | PASS | `06_sys01.go` calls `forbidden`; direct route uses `system.read`. |
+| SYS-01.3 | 4.3.2 unauthenticated protected access is 401/UNAUTHENTICATED | PASS | `cmd/app/main.go` `authenticatedActor` and `06_sys01.go` protected route; smoke assertion `SYS-RBAC-01` passes with 401. |
+| SYS-01.4 | 4.3.3 and 6.5.1 UI and service enforce the same decision | PARTIAL | Direct API gate is present; no actual City311 UI route or record operation is supplied. |
+| SYS-01.5 | management writes require independent authorization | PASS | Role grant/revoke and user creation now require an authenticated platform admin or explicit write permission. |
+| SYS-02.1 | 3.3.2 seeded staff login/logout | PASS | `07_sys02.go` verifies seeded credentials and removes the session on logout; local route smoke passes. |
+| SYS-02.2 | 7.5.1-7.5.4 OIDC/SAML, claim validation, linking, federated logout/errors | PARTIAL | OIDC discovery/token plumbing exists in `identity.go`; the external mock now provides deterministic SAML metadata/assertion, but product claim provisioning, consented linking, and callback logout are absent. |
+| SYS-02.3 | 6.5.2 secure auth-cookie attributes | PASS | `07_sys02.go` sets and clears an HttpOnly, SameSite=Lax cookie; Secure is enabled for `APP_ENV=production`. |
+| SYS-02.4 | 6.5.4 secret redaction | PARTIAL | Provider errors are generic and runtime secrets are not returned; complete browser/readback verification is unavailable. |
+| SYS-02.5 | 10.5.1-10.5.6 password and identifier lifecycle | PARTIAL | Current-password change, 12..128/three-class strength checks, 15-minute one-time reset tokens, and session revocation are implemented; identifier collision, audit notification delivery, and public mail parity remain. |
+| SYS-03.1 | 7.1 admin brand/content preview, publish, history, rollback | FAIL | Settings and labels are simple key/value adapters; no draft/version/public lifecycle. |
+| SYS-03.2 | 6.7.1-6.7.3 EN/ES/VI catalog and fallback | PARTIAL | Locale endpoint now serves EN/ES/VI plus English fallback; catalog completeness and preference persistence are absent. |
+| SYS-03.3 | 10.7.1-10.7.2 stale write returns 409/VERSION_CONFLICT | PASS | `08_sys03.go` compares the optional caller version and returns 409 with `current_version` without mutating the value. |
+| SYS-04.1 | 7.8.4, 9.3.6-9.3.7 reminder lifecycle and append-only follow-up | PARTIAL | Create/list, recipient/channel defaults, explicit snooze/complete/cancel, ICS UID update/cancel, and audit append are present; notification delivery and full follow-up schema remain. |
+| SYS-04.2 | 9.7.1-9.7.4 scoped immutable audit and retention | PARTIAL | `actionlog` exposes append-only in-memory/persisted events; role scope, retention metadata, and export are absent. |
+| SYS-04.3 | 7.4.1-7.4.4 ICS import/export | PARTIAL | `/api/v1/system/calendar/import` and `/export` implement UID update, known cancellation, unknown-cancel ignore, and calendar fields; timezone validation and full fixture round-trip remain. |
+| SYS-04.4 | 10.6 and 11.5 mail retry/idempotency/template delivery | FAIL | SMTP check is a deterministic unavailable response; no mail fixture integration or retry state. |
+| SYS-05.1 | 7.7.1 and 9.4 attachment validation/authorization | PARTIAL | Owner/admin authorization plus path stripping, MIME allowlist, base64 decoding and 10 MiB validation are implemented; five-file count, request association, object bytes and download scope remain. |
+| SYS-05.2 | 6.5.3/11.5.7 safe HTML template preview/send | PARTIAL | A server-side sanitizer endpoint removes script tags; template persistence, complete allowlist, preview, and mail delivery remain. |
+| SYS-05.3 | 7.12.1 and 9.8 report catalog/export | PARTIAL | Five required report names/field sets and UTF-8 CSV output are exposed; real records, filters, sorting, grouping and sharing scope remain. |
+
+## Verification
+
+The following checks pass after the repair:
+
+```text
+(cd ref-answer/customer-system && go test ./...)
+node evaluation/run-unified.mjs ref-answer
+git diff --check
+```
+
+The SYS smoke result is 5/5 PASS: health 200, invalid login 401, missing
+credentials on protected API 401, attachment create 201, and authorized read
+200. The smoke result is deliberately narrower than the contract table above.
+
+The newly added API boundaries also compile and are covered by the Go suite:
+cookie issuance/revocation, password change/reset validation, settings stale
+version rejection, reminder lifecycle transitions, ICS UID import/export,
+attachment filename/MIME/size validation, report catalogue/CSV output, and
+template script rejection.
