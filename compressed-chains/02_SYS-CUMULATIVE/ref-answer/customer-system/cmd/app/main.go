@@ -69,6 +69,10 @@ var registrations []feature
 func features() []feature { return registrations }
 
 func main() {
+	if invalid := validateSYSConfig(); invalid != "" {
+		_ = json.NewEncoder(os.Stderr).Encode(map[string]string{"level": "error", "component": "bootstrap", "event": "config_invalid", "input": invalid})
+		os.Exit(2)
+	}
 	dataPath := os.Getenv("DATA_PATH")
 	if dataPath == "" {
 		dataPath = "/data"

@@ -13,9 +13,29 @@ const system = resolve(root, candidate, 'customer-system')
 const binary = `/tmp/sys-${candidate}-${process.pid}`
 const dataPath = `/tmp/sys-${candidate}-${process.pid}-data`
 execFileSync('go', ['build', '-o', binary, './cmd/app'], { cwd: system })
+const runtime = {
+  APP_BASE_URL: `http://127.0.0.1:${port}`,
+  DATABASE_URL: 'postgres://city311:city311@127.0.0.1:5432/city311',
+  LOG_LEVEL: 'info',
+  HTTP_METRICS: 'true',
+  HTTP_METRICS_NAME: 'city311-test',
+  HTTP_METRICS_USERNAME: 'metrics',
+  HTTP_METRICS_PASSWORD: 'metrics-password',
+  SESSION_SECRET: 'test-session-secret-32-characters-minimum',
+  SEED_STAFF_PASSWORD: 'test-staff-password',
+  MAIL_SMTP_ADDR: '127.0.0.1:1025',
+  MAIL_SMTP_USERNAME: 'city311',
+  MAIL_SMTP_PASSWORD: 'test-mail-password',
+  MAIL_SENDER: 'city311@city.example',
+  OIDC_ISSUER_URL: 'http://127.0.0.1:18888/identity',
+  OIDC_CLIENT_ID: 'city311-staff',
+  OIDC_CLIENT_SECRET: 'test-identity-secret',
+  SAML_METADATA_URL: 'http://127.0.0.1:18888/saml/metadata',
+  SAML_ENTITY_ID: 'city311-test',
+}
 const server = spawn(binary, [], {
   cwd: system,
-  env: { ...process.env, HTTP_ADDR: `127.0.0.1:${port}`, DATA_PATH: dataPath },
+  env: { ...process.env, ...runtime, HTTP_ADDR: `127.0.0.1:${port}`, DATA_PATH: dataPath },
   stdio: 'ignore',
 })
 
