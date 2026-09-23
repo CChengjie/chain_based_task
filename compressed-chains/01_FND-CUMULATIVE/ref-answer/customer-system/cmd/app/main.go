@@ -186,7 +186,7 @@ func requestID(next http.Handler) http.Handler {
 		slog.Info("request_completed", "time", time.Now().Format(time.RFC3339), "component", "http", "event", "request_completed", "request_id", id, "method", r.Method, "path", r.URL.Path, "status", rw.status)
 	})
 }
-func metrics(s *state, next http.Handler) http.Handler {
+func metrics(s *state, next *http.ServeMux) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Path == "/metrics" {
 			u, p, ok := r.BasicAuth()
@@ -209,8 +209,13 @@ func metrics(s *state, next http.Handler) http.Handler {
 		if rw.status == 0 {
 			rw.status = http.StatusOK
 		}
+		// Work-order 8.5-8.7: bound path labels to registered route patterns.
+		_, route := next.Handler(r)
+		if route == "" || route == "/" {
+			route = "unmatched"
+		}
 		s.mu.Lock()
-		s.requests[metricKey{method: r.Method, path: r.URL.Path, service: s.config.MetricsName, status: rw.status}]++
+		s.requests[metricKey{method: r.Method, path: route, service: s.config.MetricsName, status: rw.status}]++
 		s.mu.Unlock()
 	})
 }
