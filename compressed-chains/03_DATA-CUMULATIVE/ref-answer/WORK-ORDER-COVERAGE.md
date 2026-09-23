@@ -60,3 +60,13 @@ The fourth DATA release evaluation (after the pagination repair) remained
 assertions 20/35, and inherited assertions 48/410. The evaluator's active
 checks do not exercise this export continuation path, so the unchanged score
 does not negate the targeted Go regression test or close the other gaps.
+
+The 2026-09-23 cumulative audit also found that this answer is not the exact
+continuation of the SYS answer: its B omits 11 files and changes 8 compared
+with SYS ref-answer. See `../../CHAIN-LINEAGE-REPORT.md`. A subsequent DATA
+repair fills the public error envelope (`message` and `retryable`) for legacy
+handlers and generates unique request IDs instead of returning a fixed ID;
+targeted tests and `go test ./...` pass. A fresh `evaluation/run.sh --release`
+still reports `RELEASE_FAIL` and 60.00/100 (20/35 current, 48/410 inherited
+assertions). The envelope assertions already passed before this repair; the
+gateway, docs, import and inherited features remain incomplete.

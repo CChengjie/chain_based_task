@@ -53,7 +53,20 @@ specific paths and generated runtime evidence. The stable result and exact
 reproduction command are recorded here.
 
 The DATA report shows `GET /api/docs` and `GET /api/gateway/models` returning
-404 rather than 200 and 401, respectively. It also shows typed-error-envelope
-failures on several served routes and missing import endpoints. These are
+404 rather than 200 and 401, respectively. B also has typed-error-envelope
+failures on several served routes; the ref answer already passes those narrow
+assertions. Import endpoints remain missing in the ref answer. These are
 implementation failures, not evaluator infrastructure failures. No PASS is
 claimed for requirements marked partial, deferred, or not evaluated.
+
+## Follow-up evaluation after DATA boundary repair
+
+Commit `dffb113` adds a consistent public error envelope and replaces the
+fixed request ID with validated caller IDs or fresh random IDs. `go test ./...`
+passes, including new envelope and correlation tests. The follow-up DATA
+`bash ./run.sh --release` still reports `RELEASE_FAIL`, ref 60/100, inherited
+48/410 and current 20/35 assertions. Its local report is under
+`03_DATA-CUMULATIVE/evaluation/evidence/.release-20260923105849-42879-988420877/report.md`.
+The error-envelope assertions were already PASS for the ref answer before
+this repair, so no score improvement is attributed to it. The served gateway,
+documentation and import routes remain unimplemented; their failures persist.
