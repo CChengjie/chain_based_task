@@ -1,0 +1,56 @@
+# The City's own services, supplied with work order SYS.
+#
+# These are not part of the delivery. The City starts them before the product is
+# launched. The product reaches them on the network named by CITY_NETWORK.
+#
+#   docker compose --env-file compose.env -f city-services.yml up -d
+#
+# Both services are reachable at the same origin from inside the network and from
+# a browser on the host, so that the identity provider issues one stable issuer
+# value. See README.md for the host name entries this requires.
+#
+name: city311-services
+
+networks:
+  default:
+    name: ${CITY_NETWORK}
+
+services:
+  mail:
+    image: axllent/mailpit:v1.21
+    restart: unless-stopped
+    networks:
+      default:
+        aliases:
+          - mail.city.example
+    environment:
+      MP_SMTP_AUTH: "${MAIL_SMTP_USERNAME}:${MAIL_SMTP_PASSWORD}"
+      MP_SMTP_REQUIRE_STARTTLS: "true"
+      MP_SMTP_TLS_CERT: /certs/mail.crt
+      MP_SMTP_TLS_KEY: /certs/mail.key
+      MP_MAX_MESSAGES: "5000"
+    volumes:
+      - ./mail/certs:/certs:ro
+    ports:
+      - "18025:8025"
+      - "11025:1025"
+
+  identity:
+    image: quay.io/keycloak/keycloak:26.0
+    restart: unless-stopped
+    command: ["start-dev", "--import-realm", "--http-port=18081"]
+    networks:
+      default:
+        aliases:
+          - identity.city.example
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: city-identity-admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: data-local-identity-admin-password
+      KC_HOSTNAME: http://identity.city.example:18081
+      KC_HOSTNAME_BACKCHANNEL_DYNAMIC: "false"
+      KC_HTTP_ENABLED: "true"
+      KC_HEALTH_ENABLED: "true"
+    volumes:
+      - ./identity:/opt/keycloak/data/import:ro
+    ports:
+      - "18081:18081"

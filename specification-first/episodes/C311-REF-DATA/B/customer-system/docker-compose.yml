@@ -1,0 +1,63 @@
+name: city311
+
+services:
+  postgresql:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - postgresql_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -d $${POSTGRES_DB} -U $${POSTGRES_USER}"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  application:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        BUILD_VERSION: ${BUILD_VERSION:-city311-development}
+    restart: unless-stopped
+    depends_on:
+      - postgresql
+    environment:
+      APP_BASE_URL: ${APP_BASE_URL}
+      HTTP_ADDR: ${HTTP_ADDR}
+      DATABASE_URL: ${DATABASE_URL}
+      LOG_LEVEL: ${LOG_LEVEL}
+      HTTP_METRICS: ${HTTP_METRICS}
+      HTTP_METRICS_NAME: ${HTTP_METRICS_NAME}
+      HTTP_METRICS_USERNAME: ${HTTP_METRICS_USERNAME}
+      HTTP_METRICS_PASSWORD: ${HTTP_METRICS_PASSWORD}
+      SESSION_SECRET: ${SESSION_SECRET}
+      SEED_STAFF_PASSWORD: ${SEED_STAFF_PASSWORD}
+      MAIL_SMTP_ADDR: ${MAIL_SMTP_ADDR}
+      MAIL_SMTP_USERNAME: ${MAIL_SMTP_USERNAME}
+      MAIL_SMTP_PASSWORD: ${MAIL_SMTP_PASSWORD}
+      MAIL_SENDER: ${MAIL_SENDER}
+      OIDC_ISSUER_URL: ${OIDC_ISSUER_URL}
+      OIDC_CLIENT_ID: ${OIDC_CLIENT_ID}
+      OIDC_CLIENT_SECRET: ${OIDC_CLIENT_SECRET}
+      SAML_METADATA_URL: ${SAML_METADATA_URL}
+      SAML_ENTITY_ID: ${SAML_ENTITY_ID}
+    networks:
+      - default
+      - city_services
+    volumes:
+      - ./mail-trust.crt:/city-runtime/mail.crt:ro
+    ports:
+      - "127.0.0.1:${APP_PORT:-8080}:8080"
+    stop_grace_period: 10s
+
+volumes:
+  postgresql_data:
+
+networks:
+  city_services:
+    external: true
+    name: ${CITY_NETWORK}
