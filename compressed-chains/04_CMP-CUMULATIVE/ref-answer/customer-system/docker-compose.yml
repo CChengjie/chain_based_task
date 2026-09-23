@@ -1,0 +1,29 @@
+services:
+  postgresql:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-city311}
+      POSTGRES_USER: ${POSTGRES_USER:-city311}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-city311}
+    volumes:
+      - database-data:/var/lib/postgresql/data
+  application:
+    build: .
+    depends_on:
+      - postgresql
+    ports:
+      - "${APP_PORT:-18080}:8080"
+    environment:
+      HTTP_ADDR: ${HTTP_ADDR:-0.0.0.0:8080}
+      DATA_PATH: /data
+      ATTACHMENT_STORE_PATH: ${ATTACHMENT_STORE_PATH:-/srv/attachments}
+      ATTACHMENT_MAX_BYTES: ${ATTACHMENT_MAX_BYTES:-26214400}
+    volumes:
+      - application-data:/data
+      # Work-order CMP 3.6: attachment bytes survive application recreation.
+      - attachment-data:${ATTACHMENT_STORE_PATH:-/srv/attachments}
+
+volumes:
+  database-data:
+  application-data:
+  attachment-data:

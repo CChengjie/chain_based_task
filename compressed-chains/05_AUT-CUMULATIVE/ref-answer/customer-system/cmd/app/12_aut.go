@@ -25,7 +25,7 @@ type executionRecord struct {
 	ID, WorkflowID, Result, StartedAt, EndedAt, Error string
 }
 
-var autHTTPClient = &http.Client{Timeout: 5 * time.Second}
+var autHTTPClient = &http.Client{Timeout: 5 * time.Second, CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}
 
 func autRunID() string {
 	if v := os.Getenv("CUSTOMER_MOCK_RUN_ID"); v != "" {
@@ -87,14 +87,14 @@ func autRequest(ctx context.Context, method, endpoint, token string, body any, o
 	}
 	return resp.StatusCode, nil
 }
-func workflowAction(ctx context.Context) (int, error) {
-	// Work-order 12.1-12.7: obtain OAuth client-credentials token and call only the configured base.
+func workflowAction(ctx context.Context, handle, executionID string) (int, error) {
+	// Work-order 12.1-12.7, 12.15, 12.21: use the acquired token and one stable action key.
 	base := strings.TrimRight(os.Getenv("WORKFLOW_API_BASE_URL"), "/")
 	if base == "" {
 		return 0, nil
 	}
-	token := autToken()
-	if tokenURL := firstEnv("WORKFLOW_OAUTH_TOKEN_URL", "WORKFLOW_TOKEN_URL"); tokenURL != "" {
+	token := ""
+	if tokenURL := os.Getenv("WORKFLOW_OAUTH_TOKEN_URL"); tokenURL != "" {
 		form := url.Values{"grant_type": {"client_credentials"}, "scope": {"workflow.execute"}}
 		req, err := http.NewRequestWithContext(ctx, http.MethodPost, tokenURL, strings.NewReader(form.Encode()))
 		if err != nil {
@@ -117,17 +117,31 @@ func workflowAction(ctx context.Context) (int, error) {
 		}
 		if json.NewDecoder(resp.Body).Decode(&tokenResponse) != nil || tokenResponse.AccessToken == "" {
 			return resp.StatusCode, fmt.Errorf("invalid oauth token response")
-		} else {
-			// The explicit fixture token is retained only for the supplied mock;
-			// production deployments use the acquired OAuth bearer token.
-			if configured := os.Getenv("WORKFLOW_API_TOKEN"); configured != "" {
-				token = configured
-			} else {
-				token = tokenResponse.AccessToken
-			}
 		}
+		token = tokenResponse.AccessToken
 	}
-	return autRequest(ctx, http.MethodPost, base+"/api/v1/actions", token, map[string]string{"action": "service-request.created"}, nil)
+	key := executionID + "-0"
+	body, err := json.Marshal(map[string]any{"action": handle, "request_id": key, "payload": map[string]any{}})
+	if err != nil {
+		return 0, err
+	}
+	req, err := http.NewRequestWithContext(ctx, http.MethodPost, base+"/api/v1/actions/accepted", bytes.NewReader(body))
+	if err != nil {
+		return 0, err
+	}
+	req.Header.Set("Authorization", "Bearer "+token)
+	req.Header.Set("Content-Type", "application/json")
+	req.Header.Set("Idempotency-Key", key)
+	req.Header.Set("X-Benchmark-Run-Id", autRunID())
+	resp, err := autHTTPClient.Do(req)
+	if err != nil {
+		return 0, err
+	}
+	defer resp.Body.Close()
+	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
+		return resp.StatusCode, fmt.Errorf("workflow target returned HTTP %d", resp.StatusCode)
+	}
+	return resp.StatusCode, nil
 }
 func firstEnv(keys ...string) string {
 	for _, key := range keys {
@@ -143,8 +157,27 @@ func sendReminderMail(ctx context.Context, id string) error {
 	if base == "" {
 		return nil
 	}
-	_, err := autRequest(ctx, http.MethodPost, base+"/v1/messages", mailToken(), map[string]string{"to": "staff@example.test", "subject": "City311 reminder " + id, "body": "Reminder " + id + " is due"}, nil)
-	return err
+	content, err := json.Marshal(map[string]string{"to": "staff@example.test", "subject": "City311 reminder " + id, "body": "Reminder " + id + " is due"})
+	if err != nil {
+		return err
+	}
+	req, err := http.NewRequestWithContext(ctx, http.MethodPost, base+"/v1/messages", bytes.NewReader(content))
+	if err != nil {
+		return err
+	}
+	req.Header.Set("Authorization", "Bearer "+mailToken())
+	req.Header.Set("X-Benchmark-Run-Id", autRunID())
+	req.Header.Set("Content-Type", "application/json")
+	req.Header.Set("Idempotency-Key", "reminder-"+id)
+	resp, err := autHTTPClient.Do(req)
+	if err != nil {
+		return err
+	}
+	defer resp.Body.Close()
+	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
+		return fmt.Errorf("mail service returned HTTP %d", resp.StatusCode)
+	}
+	return nil
 }
 func init() { registrations = append(registrations, registerAUT) }
 func registerAUT(s *state, mux *http.ServeMux) {
@@ -255,7 +288,8 @@ func registerAUT(s *state, mux *http.ServeMux) {
 		s.mu.Unlock()
 		if action == "trigger" {
 			started := time.Now().UTC().Format(time.RFC3339)
-			targetStatus, err := workflowAction(r.Context())
+			executionID := fmt.Sprintf("%s-%d", id, rec.Executions+1)
+			targetStatus, err := workflowAction(r.Context(), rec.Handle, executionID)
 			s.mu.Lock()
 			rec = s.workflows[id]
 			rec.Executions++
@@ -296,48 +330,58 @@ func registerAUT(s *state, mux *http.ServeMux) {
 			jsonResponse(w, 422, map[string]string{"error": "VALIDATION_ERROR"})
 			return
 		}
-		delivered := ""
-		if in.Channel == "EMAIL" {
-			due, err := time.Parse(time.RFC3339, in.DueAt)
-			nowText := os.Getenv("BENCHMARK_NOW")
-			if nowText == "" {
-				nowText = time.Now().UTC().Format(time.RFC3339)
-			}
-			now, clockErr := time.Parse(time.RFC3339, nowText)
-			if err != nil || clockErr != nil {
-				jsonResponse(w, 422, map[string]string{"error": "VALIDATION_ERROR"})
-				return
-			}
-			if !due.After(now) {
-				if err := sendReminderMail(r.Context(), in.ID); err != nil {
-					jsonResponse(w, 502, map[string]string{"error": "MAIL_UNAVAILABLE"})
-					return
-				}
-				delivered = "DELIVERED"
-			}
-		}
-		result := map[string]string{"id": in.ID, "status": "SCHEDULED", "channel": in.Channel, "due_at": in.DueAt}
-		if delivered != "" {
-			result["delivery_status"] = delivered
+		if _, err := time.Parse(time.RFC3339, in.DueAt); err != nil {
+			jsonResponse(w, 422, map[string]string{"error": "VALIDATION_ERROR"})
+			return
 		}
 		s.mu.Lock()
-		s.reminders = append(s.reminders, map[string]string{"id": in.ID, "due_at": in.DueAt, "channel": in.Channel, "status": result["status"]})
+		for _, old := range s.reminders {
+			if old["id"] == in.ID {
+				s.mu.Unlock()
+				apiErrorAUT(w, 409, "DUPLICATE", "reminder already exists", false)
+				return
+			}
+		}
+		s.reminders = append(s.reminders, map[string]string{"id": in.ID, "due_at": in.DueAt, "channel": in.Channel, "status": "SCHEDULED"})
 		s.saveLocked()
 		s.mu.Unlock()
+		processDueReminders(r.Context(), s, autNow())
+		s.mu.Lock()
+		status := "SCHEDULED"
+		for _, item := range s.reminders {
+			if item["id"] == in.ID {
+				status = item["status"]
+				break
+			}
+		}
+		s.mu.Unlock()
+		result := map[string]string{"id": in.ID, "status": status, "channel": in.Channel, "due_at": in.DueAt}
+		if status == "DELIVERED" {
+			result["delivery_status"] = "DELIVERED"
+		}
 		jsonResponse(w, 201, result)
 	})
 	// Work-order 14.1-14.8 and 14.24: expose the automation boundary and stable list envelopes.
 	mux.HandleFunc("/api/automation", func(w http.ResponseWriter, r *http.Request) {
-		jsonResponse(w, 200, map[string]string{"boundary": "automation"})
+		apiErrorAUT(w, 404, "NOT_FOUND", "route not found", false)
 	})
 	mux.HandleFunc("/api/automation/event-types", func(w http.ResponseWriter, r *http.Request) {
 		if !requireMethod(w, r, http.MethodGet) {
 			return
 		}
+		if !autDesigner(s, w, r) {
+			return
+		}
 		jsonResponse(w, 200, map[string]any{"items": []string{"record.created", "record.updated", "record.deleted", "schedule.due"}})
 	})
-	mux.HandleFunc("/api/automation/workflows", func(w http.ResponseWriter, r *http.Request) {
+	mux.HandleFunc("/api/automation/", func(w http.ResponseWriter, r *http.Request) {
+		apiErrorAUT(w, 404, "NOT_FOUND", "route not found", false)
+	})
+	mux.HandleFunc("/api/v1/admin/workflows", func(w http.ResponseWriter, r *http.Request) {
 		if !requireMethod(w, r, http.MethodGet) {
+			return
+		}
+		if !autDesigner(s, w, r) {
 			return
 		}
 		s.mu.Lock()
@@ -348,8 +392,11 @@ func registerAUT(s *state, mux *http.ServeMux) {
 		}
 		jsonResponse(w, 200, map[string]any{"items": items, "next_page_token": "", "total_count": len(items), "applied_filters": map[string]string{}, "sort": "id"})
 	})
-	mux.HandleFunc("/api/automation/executions", func(w http.ResponseWriter, r *http.Request) {
+	mux.HandleFunc("/api/v1/admin/workflow-executions", func(w http.ResponseWriter, r *http.Request) {
 		if !requireMethod(w, r, http.MethodGet) {
+			return
+		}
+		if !autDesigner(s, w, r) {
 			return
 		}
 		s.mu.Lock()
@@ -358,44 +405,82 @@ func registerAUT(s *state, mux *http.ServeMux) {
 	})
 }
 
+func autDesigner(s *state, w http.ResponseWriter, r *http.Request) bool {
+	s.mu.Lock()
+	actor := s.sessions[r.Header.Get("X-Session")]
+	allowed := actor == "platform-admin" || s.roles[actor]["platform_administrator"] || s.roles[actor]["workflow_designer"]
+	s.mu.Unlock()
+	if actor == "" {
+		apiErrorAUT(w, 401, "UNAUTHENTICATED", "sign in required", false)
+		return false
+	}
+	if !allowed {
+		apiErrorAUT(w, 403, "FORBIDDEN", "workflow authority required", false)
+		return false
+	}
+	return true
+}
+
 // Work-order 11.1-11.20: durable, single-claim reminder evaluation across restarts.
 func runAUTScheduler(s *state) {
 	tick, _ := strconv.Atoi(os.Getenv("SCHEDULER_TICK_SECONDS"))
 	if tick < 1 {
 		tick = 1
 	}
-	for range time.NewTicker(time.Duration(tick) * time.Second).C {
-		nowText := os.Getenv("BENCHMARK_NOW")
-		if nowText == "" {
-			nowText = time.Now().UTC().Format(time.RFC3339)
+	s.mu.Lock()
+	for _, item := range s.reminders {
+		if item["status"] == "CLAIMED" {
+			item["status"] = "SCHEDULED"
 		}
-		now, err := time.Parse(time.RFC3339, nowText)
-		if err != nil {
-			continue
+	}
+	s.saveLocked()
+	s.mu.Unlock()
+	processDueReminders(context.Background(), s, autNow())
+	ticker := time.NewTicker(time.Duration(tick) * time.Second)
+	defer ticker.Stop()
+	for range ticker.C {
+		processDueReminders(context.Background(), s, autNow())
+	}
+}
+
+func apiErrorAUT(w http.ResponseWriter, status int, code, msg string, retry bool) {
+	jsonResponse(w, status, map[string]any{"error": code, "message": msg, "retryable": retry})
+}
+func autNow() time.Time {
+	if text := os.Getenv("BENCHMARK_NOW"); text != "" {
+		now, _ := time.Parse(time.RFC3339, text)
+		return now
+	}
+	return time.Now().UTC()
+}
+func processDueReminders(ctx context.Context, s *state, now time.Time) {
+	for {
+		s.mu.Lock()
+		index := -1
+		var reminder map[string]string
+		for i, item := range s.reminders {
+			due, err := time.Parse(time.RFC3339, item["due_at"])
+			if err == nil && !due.After(now) && item["status"] == "SCHEDULED" {
+				index = i
+				reminder = item
+				break
+			}
+		}
+		if index < 0 {
+			s.mu.Unlock()
+			return
+		}
+		reminder["status"] = "CLAIMED"
+		s.reminders[index] = reminder
+		s.saveLocked()
+		s.mu.Unlock()
+		status := "DELIVERED"
+		if reminder["channel"] == "EMAIL" && sendReminderMail(ctx, reminder["id"]) != nil {
+			status = "FAILED"
 		}
 		s.mu.Lock()
-		for i, reminder := range s.reminders {
-			if reminder["status"] != "SCHEDULED" {
-				continue
-			}
-			due, err := time.Parse(time.RFC3339, reminder["due_at"])
-			if err != nil || due.After(now) {
-				continue
-			}
-			reminder["status"] = "CLAIMED"
-			s.reminders[i] = reminder
-			if reminder["channel"] == "EMAIL" {
-				if sendReminderMail(context.Background(), reminder["id"]) != nil {
-					reminder["status"] = "FAILED"
-				} else {
-					reminder["status"] = "DELIVERED"
-				}
-			} else {
-				reminder["status"] = "DELIVERED"
-			}
-			s.reminders[i] = reminder
-			s.saveLocked()
-		}
+		s.reminders[index]["status"] = status
+		s.saveLocked()
 		s.mu.Unlock()
 	}
 }

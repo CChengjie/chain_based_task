@@ -5,18 +5,19 @@
 | 条款 | 结果 | 证据 |
 | --- | --- | --- |
 | 1.1-1.3, 2.1-2.27 | PARTIAL | 继承基础服务并保留错误/权限边界；完整 automation graph 仍待实现。 |
-| 3.1-3.6 | PASS | 启动前校验 `WORKFLOW_OAUTH_TOKEN_URL`、`WORKFLOW_API_BASE_URL`、client id/secret、`SCHEDULER_TICK_SECONDS`、`BENCHMARK_NOW`；外部不可达不阻止监听。 |
+| 3.1-3.6 | PARTIAL | 新增 WORKFLOW/scheduler/clock 输入在监听前校验，外部不可达不阻止监听；继承的 active inputs 尚未完整校验。 |
 | 4.1-4.16 | PARTIAL | 工作流创建/显式激活/停用/触发已实现；事件日志、触发 authority snapshot、unresolvable trigger 尚未完整实现。 |
 | 5.1-5.21, 6.1-6.19 | PARTIAL | workflow representation now carries handle/name/trigger/run_as/actions/conditions; malformed expression/action and cycle detection remain incomplete. |
 | 7.1-7.18 | PARTIAL | inactive/active gate, version/active_version and persistence are implemented; If-Match, audit and full authority semantics remain incomplete. |
 | 8.1-8.21, 9.1-9.12 | PARTIAL | OAuth HTTP action 与基础 reminder action 已实现；五类动作、表达式沙箱和逐 action execution record 尚未完整实现。 |
 | 10.1-10.17 | PARTIAL | execution records with result/timestamps/error persist and are listed; full condition/action outcome and interruption semantics remain incomplete. |
-| 11.1-11.20 | PARTIAL | 持久 reminder 状态、周期 scheduler、到期 claim 和 restart 后继续处理已实现；重复 interval、重试时间窗、overlap 证明和完整 failure classification 尚未完成。 |
-| 12.1-12.22 | PASS（集成边界） | 使用 `client_credentials`、`workflow.execute`、配置 token URL/base URL；提供 mock token compatibility override，集成测试通过。 |
+| 11.1-11.20 | PARTIAL | 到期 reminder 由单一持久 claim 流程处理，固定邮件幂等键防重复；并发/重载测试及下一 tick 集成检查通过。重复 interval、重试时间窗和完整 failure classification 尚未完成。 |
+| 12.1-12.22 | PARTIAL | 已改为使用 OAuth 实际签发的 token，`client_credentials`+`workflow.execute`，稳定 `Idempotency-Key` 与严格三字段请求体；测试阻断跨 origin 重定向。token 缓存/过期、INVALID_TOKEN 重取和响应分类仍未完成；上一轮 PASS 不成立。 |
 | 13.1-13.9 | PARTIAL | `BENCHMARK_NOW` 解析并用于 reminder 判断；全局单时钟和 startup clock check 尚未完整实现。 |
-| 14.1-14.24 | PARTIAL | `/api/automation` boundary, event-types, workflow/execution list envelopes, and no-side-effect workflow test are provided; authority, filter/page-token semantics remain incomplete. |
+| 14.1-14.24 | PARTIAL | `/api/automation` 仅向有 workflow 权限的会话开放 `event-types`，其他路径为 typed 404；列表改置于 `/api/v1/admin/...`。完整 CRUD、授权范围、过滤/分页和测试事件语义仍未完成。 |
 | 15.1-15.3 | PASS | clean process 不预置 workflow/trigger，workflow 仅由 POST 创建。 |
-| 16.1-16.11 | PASS | `DELIVERY-NOTES.md` 包含唯一 YAML block、automation root、全部 action kinds 和证据。 |
+| 16.1-16.11 | PARTIAL | `DELIVERY-NOTES.md` 有 YAML block，但 `action_kinds` 尚未列齐五种，active inputs 与实际 served roots 也未完整对应。 |
+| 17.1-17.11 | UNVERIFIED | 仅运行了本地 OAuth/邮件 fixture，未执行完整 City services、PostgreSQL 恢复、证书信任和容器重建场景。 |
 
 ## 验证
 
@@ -27,3 +28,5 @@ node --check evaluation/run-playwright.mjs
 ```
 
 外部集成已通过：OAuth token endpoint、workflow target 和 mail fixture 均使用运行时地址；凭据不写入 workflow 响应或执行结果。
+
+本轮增加 `go test ./cmd/app -race`：检查 OAuth token/幂等请求体、禁止带 token 跨 origin redirect、到期 reminder 并发/重载后只发送一次。外部集成额外等待一个 scheduler tick，确认不会再次送信。

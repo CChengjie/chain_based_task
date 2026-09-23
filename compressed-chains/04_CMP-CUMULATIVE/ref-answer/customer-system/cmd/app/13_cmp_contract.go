@@ -15,20 +15,24 @@ type cmpNamespace struct {
 	Version int    `json:"version"`
 }
 type cmpModule struct {
-	ID          string           `json:"module_id"`
-	NamespaceID string           `json:"namespace_id"`
-	Handle      string           `json:"handle"`
-	Name        string           `json:"name"`
-	Fields      []map[string]any `json:"fields"`
-	Version     int              `json:"version"`
+	ID          string            `json:"module_id"`
+	NamespaceID string            `json:"namespace_id"`
+	Handle      string            `json:"handle"`
+	Name        string            `json:"name"`
+	Labels      map[string]string `json:"labels"`
+	Fields      []map[string]any  `json:"fields"`
+	Version     int               `json:"version"`
 }
 type cmpRecord struct {
-	ID        string         `json:"record_id"`
-	ModuleID  string         `json:"module_id"`
-	Values    map[string]any `json:"values"`
-	Version   int            `json:"version"`
-	CreatedAt string         `json:"created_at"`
-	UpdatedAt string         `json:"updated_at"`
+	ID          string         `json:"record_id"`
+	NamespaceID string         `json:"namespace_id"`
+	ModuleID    string         `json:"module_id"`
+	Values      map[string]any `json:"values"`
+	Version     int            `json:"version"`
+	CreatedAt   string         `json:"created_at"`
+	UpdatedAt   string         `json:"updated_at"`
+	CreatedBy   string         `json:"created_by"`
+	UpdatedBy   string         `json:"updated_by"`
 }
 
 func init() { registrations = append(registrations, registerCMPContract) }
@@ -39,6 +43,9 @@ func registerCMPContract(s *state, mux *http.ServeMux) {
 		jsonResponse(w, 200, map[string]string{"boundary": "compose"})
 	})
 	mux.HandleFunc("/api/compose/namespaces", func(w http.ResponseWriter, r *http.Request) {
+		if !cmpAuthorize(s, w, r, r.Method != http.MethodGet) {
+			return
+		}
 		if r.Method == http.MethodGet {
 			s.mu.Lock()
 			defer s.mu.Unlock()
@@ -67,9 +74,7 @@ func registerCMPContract(s *state, mux *http.ServeMux) {
 				return
 			}
 		}
-		if n.ID == "" {
-			n.ID = "ns-" + n.Slug
-		}
+		n.ID = "ns-" + n.Slug
 		n.Enabled = true
 		n.Version = 1
 		s.namespaces[n.ID] = n
@@ -77,9 +82,19 @@ func registerCMPContract(s *state, mux *http.ServeMux) {
 		jsonResponse(w, 201, n)
 	})
 	mux.HandleFunc("/api/compose/namespaces/", func(w http.ResponseWriter, r *http.Request) {
+		if !cmpAuthorize(s, w, r, r.Method != http.MethodGet && !strings.Contains(r.URL.Path, "/records")) {
+			return
+		}
 		parts := strings.Split(strings.Trim(strings.TrimPrefix(r.URL.Path, "/api/compose/namespaces/"), "/"), "/")
 		id := parts[0]
 		if id == "" {
+			apiErrorCMP(w, 404, "NOT_FOUND", "namespace not found", false)
+			return
+		}
+		s.mu.Lock()
+		namespace, exists := s.namespaces[id]
+		s.mu.Unlock()
+		if !exists || (!namespace.Enabled && len(parts) >= 2 && parts[1] == "modules") {
 			apiErrorCMP(w, 404, "NOT_FOUND", "namespace not found", false)
 			return
 		}
@@ -127,34 +142,54 @@ func registerCMPContract(s *state, mux *http.ServeMux) {
 			return
 		}
 		if r.Method == http.MethodDelete {
-			for _, req := range s.cmpRequests {
-				if req.ID != "" {
+			for _, module := range s.modules {
+				if module.NamespaceID == id && len(s.records[module.ID]) > 0 {
 					apiErrorCMP(w, 422, "VALIDATION_ERROR", "namespace contains records", false)
 					return
 				}
 			}
 			delete(s.namespaces, id)
-			jsonResponse(w, 204, nil)
+			s.saveLocked()
+			w.WriteHeader(http.StatusNoContent)
 			return
 		}
 		if r.Method == http.MethodPatch {
-			var in cmpNamespace
-			if json.NewDecoder(r.Body).Decode(&in) != nil {
+			if !cmpIfMatch(w, r, n.Version) {
+				return
+			}
+			var in struct {
+				Slug    *string `json:"slug"`
+				Name    *string `json:"name"`
+				Enabled *bool   `json:"enabled"`
+			}
+			decoder := json.NewDecoder(r.Body)
+			decoder.DisallowUnknownFields()
+			if decoder.Decode(&in) != nil {
 				apiErrorCMP(w, 422, "VALIDATION_ERROR", "invalid namespace", false)
 				return
 			}
-			if in.Slug != "" && !validSlug(in.Slug) {
+			if in.Slug != nil && !validSlug(*in.Slug) {
 				apiErrorCMP(w, 422, "VALIDATION_ERROR", "invalid slug", false)
 				return
 			}
-			if in.Name != "" {
-				n.Name = in.Name
+			if in.Name != nil {
+				if strings.TrimSpace(*in.Name) == "" {
+					apiErrorCMP(w, 422, "VALIDATION_ERROR", "name is required", false)
+					return
+				}
+				n.Name = *in.Name
 			}
-			if in.Slug != "" {
-				n.Slug = in.Slug
+			if in.Slug != nil {
+				for otherID, other := range s.namespaces {
+					if otherID != id && other.Slug == *in.Slug {
+						apiErrorCMP(w, 409, "DUPLICATE", "namespace slug already exists", false)
+						return
+					}
+				}
+				n.Slug = *in.Slug
 			}
-			if in.Enabled == false {
-				n.Enabled = false
+			if in.Enabled != nil {
+				n.Enabled = *in.Enabled
 			}
 			n.Version++
 			s.namespaces[id] = n
@@ -189,7 +224,9 @@ func handleCMPModules(s *state, w http.ResponseWriter, r *http.Request, ns strin
 			return
 		}
 		var m cmpModule
-		if json.NewDecoder(r.Body).Decode(&m) != nil || !validSlug(m.Handle) {
+		decoder := json.NewDecoder(r.Body)
+		decoder.DisallowUnknownFields()
+		if decoder.Decode(&m) != nil || !validSlug(m.Handle) || strings.TrimSpace(m.Name) == "" {
 			apiErrorCMP(w, 422, "VALIDATION_ERROR", "invalid module", false)
 			return
 		}
@@ -200,6 +237,13 @@ func handleCMPModules(s *state, w http.ResponseWriter, r *http.Request, ns strin
 			m.Fields = []map[string]any{}
 		}
 		s.mu.Lock()
+		for _, existing := range s.modules {
+			if existing.NamespaceID == ns && existing.Handle == m.Handle {
+				s.mu.Unlock()
+				apiErrorCMP(w, 409, "DUPLICATE", "module handle already exists", false)
+				return
+			}
+		}
 		s.modules[m.ID] = m
 		s.records[m.ID] = map[string]cmpRecord{}
 		s.recordLocked("platform-admin", m.ID, "module.created", nil)
@@ -211,12 +255,12 @@ func handleCMPModules(s *state, w http.ResponseWriter, r *http.Request, ns strin
 	s.mu.Lock()
 	m, ok := s.modules[mid]
 	s.mu.Unlock()
-	if !ok {
+	if !ok || m.NamespaceID != ns {
 		apiErrorCMP(w, 404, "NOT_FOUND", "module not found", false)
 		return
 	}
 	if len(rest) >= 2 && rest[1] == "records" {
-		handleCMPRecords(s, w, r, m)
+		handleCMPRecords(s, w, r, m, rest[2:])
 		return
 	}
 	if r.Method == http.MethodGet {
@@ -224,17 +268,39 @@ func handleCMPModules(s *state, w http.ResponseWriter, r *http.Request, ns strin
 		return
 	}
 	if r.Method == http.MethodPatch {
-		var in cmpModule
-		if json.NewDecoder(r.Body).Decode(&in) != nil {
+		if !cmpIfMatch(w, r, m.Version) {
+			return
+		}
+		var in struct {
+			Name   *string           `json:"name"`
+			Fields *[]map[string]any `json:"fields"`
+			Labels map[string]string `json:"labels"`
+		}
+		decoder := json.NewDecoder(r.Body)
+		decoder.DisallowUnknownFields()
+		if decoder.Decode(&in) != nil {
 			apiErrorCMP(w, 422, "VALIDATION_ERROR", "invalid module", false)
 			return
 		}
 		s.mu.Lock()
-		if in.Name != "" {
-			m.Name = in.Name
+		if current := s.modules[mid]; current.Version != m.Version {
+			s.mu.Unlock()
+			jsonResponse(w, 409, map[string]any{"error": "VERSION_CONFLICT", "message": "stale version", "retryable": false, "current_version": current.Version})
+			return
+		}
+		if in.Name != nil {
+			if strings.TrimSpace(*in.Name) == "" {
+				s.mu.Unlock()
+				apiErrorCMP(w, 422, "VALIDATION_ERROR", "name is required", false)
+				return
+			}
+			m.Name = *in.Name
 		}
 		if in.Fields != nil {
-			m.Fields = in.Fields
+			m.Fields = *in.Fields
+		}
+		if in.Labels != nil {
+			m.Labels = in.Labels
 		}
 		m.Version++
 		s.modules[mid] = m
@@ -245,42 +311,6 @@ func handleCMPModules(s *state, w http.ResponseWriter, r *http.Request, ns strin
 	}
 	apiErrorCMP(w, 405, "METHOD_NOT_ALLOWED", "method is not allowed", false)
 }
-func handleCMPRecords(s *state, w http.ResponseWriter, r *http.Request, m cmpModule) {
-	s.mu.Lock()
-	bucket := s.records[m.ID]
-	if bucket == nil {
-		bucket = map[string]cmpRecord{}
-		s.records[m.ID] = bucket
-	}
-	s.mu.Unlock()
-	if r.Method == http.MethodGet {
-		s.mu.Lock()
-		defer s.mu.Unlock()
-		items := []cmpRecord{}
-		for _, rec := range bucket {
-			items = append(items, rec)
-		}
-		jsonResponse(w, 200, map[string]any{"items": items, "next_page_token": "", "total_count": len(items), "applied_filters": map[string]string{}, "sort": "record_id"})
-		return
-	}
-	if r.Method == http.MethodPost {
-		var in map[string]any
-		if json.NewDecoder(r.Body).Decode(&in) != nil {
-			apiErrorCMP(w, 422, "VALIDATION_ERROR", "invalid record", false)
-			return
-		}
-		now := time.Now().UTC().Format(time.RFC3339Nano)
-		rec := cmpRecord{ID: "rec-" + strings.ReplaceAll(now, ":", ""), ModuleID: m.ID, Values: in, Version: 1, CreatedAt: now, UpdatedAt: now}
-		s.mu.Lock()
-		bucket[rec.ID] = rec
-		s.recordLocked("staff", rec.ID, "record.created", nil)
-		s.mu.Unlock()
-		jsonResponse(w, 201, rec)
-		return
-	}
-	apiErrorCMP(w, 405, "METHOD_NOT_ALLOWED", "method is not allowed", false)
-}
-
 func validSlug(v string) bool {
 	if len(v) < 1 || len(v) > 64 {
 		return false

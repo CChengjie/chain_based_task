@@ -86,12 +86,13 @@ type attachment struct {
 	CreatedAt   string `json:"created_at"`
 }
 type message struct {
-	ID        string `json:"id"`
-	To        string `json:"to"`
-	Subject   string `json:"subject"`
-	Body      string `json:"body"`
-	Status    string `json:"status"`
-	CreatedAt string `json:"created_at"`
+	ID             string `json:"id"`
+	To             string `json:"to"`
+	Subject        string `json:"subject"`
+	Body           string `json:"body"`
+	Status         string `json:"status"`
+	CreatedAt      string `json:"created_at"`
+	IdempotencyKey string `json:"idempotency_key,omitempty"`
 }
 type channelMessage struct {
 	ID        string `json:"id"`
@@ -202,6 +203,8 @@ func main() {
 	mux.HandleFunc("/identity/oauth/token", s.token)
 	mux.HandleFunc("/workflow/oauth/token", s.token)
 	mux.HandleFunc("/workflow/api/v1/actions", s.workflow)
+	mux.HandleFunc("/workflow/api/v1/actions/", s.workflow)
+	mux.HandleFunc("/api/v1/actions/", s.workflow)
 	mux.HandleFunc("/calendar/v1/events", s.calendar)
 	mux.HandleFunc("/object/v1/objects/", s.object)
 	mux.HandleFunc("/ips/v1/code-compliance", s.ips)
@@ -668,7 +671,17 @@ func (s *state) mail(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	s.Lock()
-	m := message{ID: fmt.Sprintf("MSG-%03d", len(s.Messages)+1), To: in.To, Subject: in.Subject, Body: in.Body, Status: "DELIVERED", CreatedAt: clock}
+	key := r.Header.Get("Idempotency-Key")
+	if key != "" {
+		for _, old := range s.Messages {
+			if old.IdempotencyKey == key {
+				s.Unlock()
+				jsonOut(w, 200, old)
+				return
+			}
+		}
+	}
+	m := message{ID: fmt.Sprintf("MSG-%03d", len(s.Messages)+1), To: in.To, Subject: in.Subject, Body: in.Body, Status: "DELIVERED", CreatedAt: clock, IdempotencyKey: key}
 	s.Messages = append(s.Messages, m)
 	if !s.persistLocked(w) {
 		s.Unlock()
@@ -996,8 +1009,21 @@ func (s *state) notify(w http.ResponseWriter, r *http.Request) {
 	jsonOut(w, 202, map[string]any{"delivery_id": "NTF-000001", "channel": in.Channel, "to": in.To, "template_id": t.ID, "locale": t.Locale, "subject": t.Subject, "body": body, "status": "QUEUED"})
 }
 func (s *state) workflow(w http.ResponseWriter, r *http.Request) {
-	if !authorized(r) {
+	if r.Header.Get("Authorization") != "Bearer mock-access-token" || r.Header.Get("X-Benchmark-Run-Id") != runID {
 		jsonOut(w, 401, map[string]string{"error": "UNAUTHENTICATED"})
+		return
+	}
+	if r.Method != http.MethodPost || r.Header.Get("Idempotency-Key") == "" {
+		errorOut(w, 422, "VALIDATION_ERROR", "idempotency key is required", false)
+		return
+	}
+	var in struct {
+		Action    string         `json:"action"`
+		RequestID string         `json:"request_id"`
+		Payload   map[string]any `json:"payload"`
+	}
+	if json.NewDecoder(r.Body).Decode(&in) != nil || in.Action == "" || in.RequestID != r.Header.Get("Idempotency-Key") || in.Payload == nil {
+		errorOut(w, 422, "VALIDATION_ERROR", "workflow action body is invalid", false)
 		return
 	}
 	jsonOut(w, 200, map[string]string{"status": "accepted", "action": "http-workflow"})

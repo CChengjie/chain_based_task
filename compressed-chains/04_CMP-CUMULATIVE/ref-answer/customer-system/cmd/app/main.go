@@ -43,6 +43,7 @@ type state struct {
 	categories  map[string]map[string]any
 	modules     map[string]cmpModule
 	records     map[string]map[string]cmpRecord
+	revisions   map[string][]cmpRevision
 }
 type cmpConfig struct {
 	attachmentPath string
@@ -68,6 +69,7 @@ type persistedState struct {
 	Categories  map[string]map[string]any       `json:"categories"`
 	Modules     map[string]cmpModule            `json:"modules"`
 	Records     map[string]map[string]cmpRecord `json:"records"`
+	Revisions   map[string][]cmpRevision        `json:"revisions"`
 }
 
 type feature func(*state, *http.ServeMux)
@@ -94,7 +96,7 @@ func main() {
 	}
 	test.Close()
 	os.Remove(test.Name())
-	s := &state{dataPath: os.Getenv("DATA_PATH"), values: map[string]string{}, roles: map[string]map[string]bool{}, sessions: map[string]string{}, users: map[string]user{}, attachments: map[string]attachment{}, config: c, ready: true, cmpRequests: map[string]cmpRequest{}, cmpFields: map[string]map[string]any{}, namespaces: map[string]cmpNamespace{}, pages: map[string]map[string]any{}, charts: map[string]map[string]any{}, comments: map[string][]map[string]any{}, categories: map[string]map[string]any{}, modules: map[string]cmpModule{}, records: map[string]map[string]cmpRecord{}}
+	s := &state{dataPath: os.Getenv("DATA_PATH"), values: map[string]string{}, roles: map[string]map[string]bool{}, sessions: map[string]string{}, users: map[string]user{}, attachments: map[string]attachment{}, config: c, ready: true, cmpRequests: map[string]cmpRequest{}, cmpFields: map[string]map[string]any{}, namespaces: map[string]cmpNamespace{}, pages: map[string]map[string]any{}, charts: map[string]map[string]any{}, comments: map[string][]map[string]any{}, categories: map[string]map[string]any{}, modules: map[string]cmpModule{}, records: map[string]map[string]cmpRecord{}, revisions: map[string][]cmpRevision{}}
 	if s.dataPath == "" {
 		s.dataPath = "/data"
 	}
@@ -136,7 +138,7 @@ func (s *state) load() {
 	if err == nil {
 		var p persistedState
 		if json.Unmarshal(data, &p) == nil {
-			s.values, s.roles, s.sessions, s.users, s.attachments, s.audit, s.queues, s.reminders, s.revision, s.cmpRequests, s.cmpFields, s.namespaces, s.pages, s.charts, s.comments, s.categories, s.modules, s.records = p.Values, p.Roles, p.Sessions, p.Users, p.Attachments, p.Audit, p.Queues, p.Reminders, p.Revision, p.CMPRequests, p.CMPFields, p.Namespaces, p.Pages, p.Charts, p.Comments, p.Categories, p.Modules, p.Records
+			s.values, s.roles, s.sessions, s.users, s.attachments, s.audit, s.queues, s.reminders, s.revision, s.cmpRequests, s.cmpFields, s.namespaces, s.pages, s.charts, s.comments, s.categories, s.modules, s.records, s.revisions = p.Values, p.Roles, p.Sessions, p.Users, p.Attachments, p.Audit, p.Queues, p.Reminders, p.Revision, p.CMPRequests, p.CMPFields, p.Namespaces, p.Pages, p.Charts, p.Comments, p.Categories, p.Modules, p.Records, p.Revisions
 		}
 	}
 	if s.values == nil {
@@ -169,6 +171,9 @@ func (s *state) load() {
 	if s.records == nil {
 		s.records = map[string]map[string]cmpRecord{}
 	}
+	if s.revisions == nil {
+		s.revisions = map[string][]cmpRevision{}
+	}
 	if s.pages == nil {
 		s.pages = map[string]map[string]any{}
 	}
@@ -188,7 +193,7 @@ func (s *state) load() {
 
 func (s *state) saveLocked() {
 	_ = os.MkdirAll(s.dataPath, 0o755)
-	data, err := json.Marshal(persistedState{Values: s.values, Roles: s.roles, Sessions: s.sessions, Users: s.users, Attachments: s.attachments, Audit: s.audit, Queues: s.queues, Reminders: s.reminders, Revision: s.revision, CMPRequests: s.cmpRequests, CMPFields: s.cmpFields, Namespaces: s.namespaces, Pages: s.pages, Charts: s.charts, Comments: s.comments, Categories: s.categories, Modules: s.modules, Records: s.records})
+	data, err := json.Marshal(persistedState{Values: s.values, Roles: s.roles, Sessions: s.sessions, Users: s.users, Attachments: s.attachments, Audit: s.audit, Queues: s.queues, Reminders: s.reminders, Revision: s.revision, CMPRequests: s.cmpRequests, CMPFields: s.cmpFields, Namespaces: s.namespaces, Pages: s.pages, Charts: s.charts, Comments: s.comments, Categories: s.categories, Modules: s.modules, Records: s.records, Revisions: s.revisions})
 	if err == nil {
 		_ = os.WriteFile(filepath.Join(s.dataPath, "state.json"), data, 0o600)
 	}
