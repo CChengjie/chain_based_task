@@ -1,6 +1,8 @@
 package main
 
 import (
+	"database/sql"
+	"encoding/json"
 	"fmt"
 	"net"
 	"net/http"
@@ -130,7 +132,12 @@ INSERT INTO help_content(help_key, context_key, content) VALUES
  ('workflow_authoring','admin.workflow.author','Choose a trigger, add conditions and actions, test the workflow, then activate it.'),
  ('report_creation','staff.report.create','Choose a report, apply filters, grouping, and sorting, then save or export the result.'),
  ('branding_publication','admin.branding.publish','Preview mobile, tablet, and desktop views before publishing the new brand version.')
- ON CONFLICT (help_key) DO NOTHING;`)
+ ON CONFLICT (help_key) DO NOTHING;
+CREATE TABLE IF NOT EXISTS sys_state (id INTEGER PRIMARY KEY CHECK (id = 1), payload JSONB NOT NULL);
+INSERT INTO schema_migrations(version) VALUES ('002_sys_state') ON CONFLICT (version) DO NOTHING;`)
+			if err == nil {
+				err = s.loadDatabase()
+			}
 			if err == nil {
 				s.mu.Lock()
 				s.ready = true
@@ -152,4 +159,33 @@ INSERT INTO help_content(help_key, context_key, content) VALUES
 			return
 		}
 	}
+}
+
+func (s *state) loadDatabase() error {
+	var data []byte
+	err := s.db.QueryRow(`SELECT payload FROM sys_state WHERE id = 1`).Scan(&data)
+	if err == sql.ErrNoRows {
+		// Import an older JSON volume exactly once, then use PostgreSQL only.
+		s.mu.Lock()
+		defer s.mu.Unlock()
+		s.load()
+		data, err = json.Marshal(persistedState{Values: s.values, Roles: s.roles, Sessions: s.sessions, Users: s.users, ResetTokens: s.resetTokens, Attachments: s.attachments, Audit: s.audit, Queues: s.queues, Reminders: s.reminders, Revision: s.revision})
+		if err != nil {
+			return err
+		}
+		_, err = s.db.Exec(`INSERT INTO sys_state(id, payload) VALUES (1, $1) ON CONFLICT (id) DO NOTHING`, string(data))
+		return err
+	}
+	if err != nil {
+		return err
+	}
+	var persisted persistedState
+	if err := json.Unmarshal(data, &persisted); err != nil {
+		return err
+	}
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	s.restore(persisted)
+	s.ensureState()
+	return nil
 }

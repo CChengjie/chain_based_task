@@ -116,7 +116,6 @@ func main() {
 		dataPath = "/data"
 	}
 	s := &state{dataPath: dataPath, values: map[string]string{}, roles: map[string]map[string]bool{}, sessions: map[string]string{}, users: map[string]user{}, attachments: map[string]attachment{}, resetTokens: map[string]resetToken{}, config: configuration, requests: map[metricKey]uint64{}, stop: make(chan struct{})}
-	s.load()
 	s.db, _ = sql.Open("pgx", configuration.DatabaseURL)
 	go initializeDatabase(s)
 	mux := http.NewServeMux()
@@ -160,17 +159,25 @@ func registerSYSUnknownAPI(mux *http.ServeMux) {
 	})
 }
 
-// State is persisted in the task volume so evaluator scenarios exercise a
-// restart boundary rather than only the process-local maps.
+// load is retained for local tests and for the one-time import of an older
+// /data/state.json deployment. Production reads the PostgreSQL state row.
 func (s *state) load() {
 	data, err := os.ReadFile(filepath.Join(s.dataPath, "state.json"))
 	if err == nil {
 		var p persistedState
 		if json.Unmarshal(data, &p) == nil {
-			s.values, s.roles, s.sessions, s.users, s.attachments, s.audit, s.queues, s.reminders, s.revision = p.Values, p.Roles, p.Sessions, p.Users, p.Attachments, p.Audit, p.Queues, p.Reminders, p.Revision
-			s.resetTokens = p.ResetTokens
+			s.restore(p)
 		}
 	}
+	s.ensureState()
+}
+
+func (s *state) restore(p persistedState) {
+	s.values, s.roles, s.sessions, s.users, s.attachments, s.audit, s.queues, s.reminders, s.revision = p.Values, p.Roles, p.Sessions, p.Users, p.Attachments, p.Audit, p.Queues, p.Reminders, p.Revision
+	s.resetTokens = p.ResetTokens
+}
+
+func (s *state) ensureState() {
 	if s.values == nil {
 		s.values = map[string]string{}
 	}
@@ -202,11 +209,21 @@ func (s *state) load() {
 }
 
 func (s *state) saveLocked() {
-	_ = os.MkdirAll(s.dataPath, 0o755)
 	data, err := json.Marshal(persistedState{Values: s.values, Roles: s.roles, Sessions: s.sessions, Users: s.users, ResetTokens: s.resetTokens, Attachments: s.attachments, Audit: s.audit, Queues: s.queues, Reminders: s.reminders, Revision: s.revision})
-	if err == nil {
-		_ = os.WriteFile(filepath.Join(s.dataPath, "state.json"), data, 0o600)
+	if err != nil {
+		return
 	}
+	if s.db != nil {
+		// SYS work-order 19.9-19.13: the PostgreSQL volume is the durable
+		// product state after migration, including changed passwords.
+		if _, err := s.db.Exec(`INSERT INTO sys_state(id, payload) VALUES (1, $1)
+ON CONFLICT (id) DO UPDATE SET payload = EXCLUDED.payload`, string(data)); err != nil {
+			s.dbErr = err
+		}
+		return
+	}
+	_ = os.MkdirAll(s.dataPath, 0o755)
+	_ = os.WriteFile(filepath.Join(s.dataPath, "state.json"), data, 0o600)
 }
 
 func (s *state) recordLocked(actor, object, action string, metadata map[string]string) {

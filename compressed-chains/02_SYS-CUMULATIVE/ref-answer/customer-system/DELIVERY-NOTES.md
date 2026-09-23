@@ -1,15 +1,17 @@
 # SYS Reference Delivery Notes
 
 The supplied Compose file starts the City311 adapter and a PostgreSQL service.
-The adapter currently persists its application records in `/data/state.json`;
-it does not yet run PostgreSQL schema migrations or store those records in the
-database. Consequently, the migration requirement is not satisfied by this
-delivery. The development defaults in Compose are not production secrets.
+Startup applies the inherited FND schema and the SYS `sys_state` migration.
+SYS operational state is stored in PostgreSQL after a one-time import of an
+older `/data/state.json` volume. This is a single JSONB state record; it does
+not claim the remaining directory, publication, mail, or attachment behavior
+contracts are complete. Development defaults in Compose are not production
+secrets.
 
 ```yaml
 launch_command: docker compose up --build
 health_endpoint: /healthz
-migrations: not_implemented
+migrations: automatic_at_startup
 configuration_inputs:
   - APP_BASE_URL
   - HTTP_ADDR
@@ -40,6 +42,8 @@ provision_evidence:
     evidence: cmd/app/12_sys_config.go validates required startup inputs before opening the listener.
   - provisions: [11.1]
     evidence: docker-compose.yml declares the application, database, and city network.
+  - provisions: [19.9, 19.10, 19.12, 19.13, 20.5]
+    evidence: cmd/app/fnd_runtime.go applies the SYS state migration and imports prior JSON state once; cmd/app/sys_database_test.go verifies PostgreSQL persistence across a restart.
 ```
 
 Run the test command from this directory. See
