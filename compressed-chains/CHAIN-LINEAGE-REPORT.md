@@ -126,3 +126,25 @@ contracts also demand different *exact* YAML key sets (SYS adds
 checks. SYS operational state remains in JSON, so the SYS PostgreSQL migration
 contract remains unsatisfied. After the SYS ref-answer changes, SYS -> DATA B
 now has 18 missing and 14 changed files; it is not repaired here.
+
+## SYS PostgreSQL migration follow-up
+
+Commit `1057b5d` moves SYS operational state from the JSON file into a
+PostgreSQL JSONB state table, with startup migration and a one-time import of
+an older JSON volume. An isolated PostgreSQL test verified import, subsequent
+database persistence, restart continuity, and no further file writes. The
+temporary test container was removed. This does not implement the remaining
+normalized domain models or complete directory provisioning.
+
+SYS `evaluation/run.sh --release` then reported ref 96.32/100, current active
+13/13 PASS and inherited active 33/37 PASS, but the release gate remains
+`RELEASE_FAIL`. The migration-mode contract is now PASS. The four remaining
+active failures are inherited FND shutdown admission/deadline and delivery
+notes format/configuration inventory. The shutdown timeline for ref records
+SIGTERM and exit code 0 in 0 seconds, while the evaluator expects other field
+names; both B and ref fail those assertions. The notes failures are the
+conflicting exact-key requirements already described above. Raw report:
+`02_SYS-CUMULATIVE/evaluation/evidence/.release-20260923132150-76179-2988625893/report.md`.
+Forty contracts remain PARTIAL and 152 DEFERRED across inherited and current
+scope; the active score is not a full implementation claim. FND -> SYS file
+lineage remains exact; SYS -> DATA remains out of alignment.

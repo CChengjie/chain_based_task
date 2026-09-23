@@ -1,7 +1,8 @@
 # SYS Work-order Coverage
 
-This file is the item-by-item review of the SYS behavior contract against the
-`ref-answer/customer-system` source. `PASS` means the visible implementation
+This file is a chronological item-by-item review of the SYS behavior contract
+against the `ref-answer/customer-system` source. Later dated sections supersede
+earlier snapshots. `PASS` means the visible implementation
 and the available smoke check cover the item. `PARTIAL` means only the listed
 subset is implemented. `FAIL` means the reference has no compliant behavior.
 `BLOCKED` means the contract requires a fixture or UI surface not supplied by
@@ -143,3 +144,32 @@ orderly exit within one second, but both B and ref were scored FAIL by
 assertions expecting fields not present in the recorded timeline. These
 failures are documented rather than hidden. SYS ref-answer is also not yet
 the DATA B tree; that successor boundary remains for a separate repair.
+
+## PostgreSQL state migration, 2026-09-23
+
+The previous `not_implemented` migration declaration and JSON-only persistence
+described above were repaired in commit `1057b5d`. Startup now creates the
+`sys_state` PostgreSQL table and schema-migration record before readiness.
+On an empty table, it imports a prior `/data/state.json` once; all subsequent
+SYS state saves use PostgreSQL. The JSONB row remains a compact state adapter,
+not a claim that every SYS domain record has a normalized model or that
+remaining provisioning obligations are complete.
+
+An isolated PostgreSQL integration test passed: it imported legacy JSON,
+saved a new value to the database, restarted the application state, read the
+new value, and confirmed that the old file was not rewritten. The temporary
+test container was stopped and automatically removed. `go test ./...`,
+`go test -race ./cmd/app`, and `go vet ./cmd/app` also pass.
+
+The new `evaluation/run.sh --release` result is ref-answer **96.32/100**, still
+`RELEASE_FAIL`. SYS current active contracts are **13/13 PASS**; inherited FND
+active contracts are **33/37 PASS**. `SYS-DELIVERY-MIGRATION-MODE` is now PASS.
+The remaining inherited failures are `FND-SHUTDOWN-REQUEST-ADMISSION`,
+`FND-SHUTDOWN-EXIT-DEADLINE`, `FND-DELIVERY-NOTES-FORMAT`, and
+`FND-DELIVERY-CONFIGURATION-INVENTORY`. The shutdown timeline records SIGTERM
+and exit code 0 in 0 seconds, but the evaluator's assertion requires different
+fields and scores both B and ref FAIL. The FND and SYS notes contracts demand
+different exact YAML key sets, so this SYS delivery cannot satisfy both
+literal exact-key checks in one block. The evaluator still classifies 21 SYS
+contracts as PARTIAL and 140 as DEFERRED; 100/100 for the 13 active current
+contracts does not close them.
