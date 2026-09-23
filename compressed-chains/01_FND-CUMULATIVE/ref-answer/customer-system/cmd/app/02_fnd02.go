@@ -35,7 +35,7 @@ func registerFND02(s *state, mux *http.ServeMux) {
 		}
 		var value string
 		if err := s.db.QueryRow(`SELECT value FROM runtime_sentinel WHERE id = 1`).Scan(&value); err != nil {
-			jsonResponse(w, 404, map[string]string{"error": "NOT_FOUND"})
+			apiError(w, 404, "NOT_FOUND", "sentinel record not found", false)
 			return
 		}
 		jsonResponse(w, 200, map[string]string{"status": "present"})

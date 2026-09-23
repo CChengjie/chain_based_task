@@ -1,70 +1,43 @@
 # FND Work-order Coverage
 
-This is a static, source-level check of `R/work-order.md` against the staged
-`customer-system`. `PASS` means the visible source satisfies the provision;
-`PARTIAL` means only a subset is present; `FAIL` means no compliant
-implementation is present; `UNVERIFIED` requires the runtime acceptance flow.
+逐项对照 `specification-first/episodes/C311-REF-FND/R/work-order.md` 以及
+`FND修复.md` 复核 ref-answer。代码中的 `Work-order ...` 注释是实现定位。
 
-| Provision(s) | Result | Evidence / gap |
-| --- | --- | --- |
-| 1.1-1.4 | PASS | The staged customer-system is the source tree mapped into the FND delivery and has no product binary. |
-| 1.5 | PASS | A root `Dockerfile` builds the server image. |
-| 1.6 | PASS | The supplied `HTTP_ADDR` is passed to `ListenAndServe`; input validation is covered by 4.x. |
-| 1.7 | PASS | Docker build copies only the delivered tree. |
-| 1.8-1.9 | PASS | `annexes/translation-catalogue.json` is now included in the delivered tree. |
-| 2.1-2.3 | PASS | Docker `BUILD_VERSION` ARG, linker injection, and `city311-development` default are implemented. |
-| 2.4 | PASS | `ENTRYPOINT` invokes the compiled executable. |
-| 2.5 | PASS | `version` prints the embedded identity with a newline. |
-| 2.6 | PASS | `/healthz` excludes build identity. |
-| 3.1-3.13 | PASS | Compose now defines `postgresql`, `application`, named DB volume, runtime inputs, and APP_PORT. |
-| 4.1-4.7 | PASS | All eight active inputs are syntactically validated before listen; malformed configuration exits non-zero with redacted `configuration_invalid` JSON logs; valid `DATABASE_URL` is retried and migrated before readiness. Verified with Compose and an invalid-config process check. |
-| 5.1 | PASS | `/healthz` returns UTF-8 JSON. |
-| 5.2-5.3 | PASS | Current healthy stub returns HTTP 200 and `status=ok`. |
-| 5.4-5.12 | PASS | Compose verification returned 200 with `database=ok`; after `docker compose stop postgresql`, `/healthz` returned 503 `TEMPORARILY_UNAVAILABLE` with `retryable=true`; after restart it returned 200 again. |
-| 6.1-6.4 | PASS | API fallback and method errors use typed JSON with redacted messages. |
-| 7.1 | PASS | Valid incoming IDs are preserved and invalid IDs are replaced. |
-| 7.2-7.6 | PASS | Completion logs include RFC3339 time, level, component, event, request ID, method, path, and numeric status. |
-| 8.1-8.9 | PASS | Basic auth and `chi_requests_total` with bounded path/service labels are implemented. |
-| 9.1-9.3 | PASS | SIGTERM uses a bounded ten-second `Shutdown` context. |
-| 10.1-10.3 | FAIL | Sentinel uses local files, not PostgreSQL; no persistence or network boundary. |
-| 11.1-11.9 | PASS | Startup connects to PostgreSQL, applies idempotent schema SQL, provisions all eight help rows with `ON CONFLICT DO NOTHING`, and migration/transaction endpoints execute real SQL. PostgreSQL count was 8 before and after application restart; help retrieval returned the DB row. |
-| 12.1-12.23 | PASS | EN/ES/VI help, exact eight vocabularies, fallback, language PATCH, and cookie attributes are implemented. |
-| 13.1-13.9 | PASS | `DELIVERY-NOTES.md` contains exactly one YAML block and provision evidence. |
-| 14.1-14.6 | PASS | `docker compose config`, `build`, `up -d`, PostgreSQL stop/start, health recovery, application restart, and `down` were executed successfully with the supplied Compose frame. |
+| FND修复项 | 条款 | 结果 | 实现与验证证据 |
+| --- | --- | --- | --- |
+| Compose 构建版本 | 3.7 | PASS | `docker-compose.yml` 使用 `${BUILD_VERSION:-city311-development}` 传给 build ARG。 |
+| Compose 监听地址 | 3.8 | PASS | `HTTP_ADDR` 使用运行时变量并由 `ListenAndServe` 使用。 |
+| 缺失启动配置非零退出 | 4.1-4.3 | PASS | `loadConfig` 不再为 `LOG_LEVEL`/`HTTP_METRICS_NAME` 补默认值；缺失或非法输入收集后 `os.Exit(2)`。 |
+| 无效配置诊断 | 4.4-4.5 | PASS | 启动前设置 `slog.NewJSONHandler`；日志只输出 `level/component/event/input`，不输出值或凭据。 |
+| sentinel 空状态 404 | 6.1-6.4 | PASS | 使用统一 `apiError`，包含 `error/message/retryable=false`。 |
+| 请求完成日志 | 7.4-7.5 | PASS | `requestID` 每个完成请求输出单行 JSON，含 RFC3339 时间、请求 ID、method/path/status。 |
+| 请求指标标签 | 8.5-8.7 | PASS | `metricKey` 按 method/path/status/service 计数，`/metrics` 输出各真实请求标签。 |
+| 翻译目录为来源 | 12.1、12.6、12.13 | PASS | 交付 annex 与嵌入目录均为 `city311-public` 目录；帮助和状态标签从目录读取，缺失语言回退 EN。 |
+| 状态词汇对象 | 12.10-12.11 | PASS | 按规定顺序返回 `{value,label,label_language}`，标签按请求语言选择。 |
+| 其他词汇 value | 12.10、12.12 | PASS | 每个非状态词汇项返回 `{value}`，成员及顺序保持 work-order。 |
+| language Cookie 生效 | 12.14-12.18 | PASS | help/vocabulary 无 query 时读取 `city311_language`，query 优先，默认 EN。 |
+| language 缺失错误 | 12.19-12.22 | PASS | 422 `VALIDATION_ERROR`，`errors:[{field:"/language",code:"REQUIRED"}]`。 |
+| language 非法值错误 | 12.23 | PASS | 422 `errors:[{field:"/language",code:"INVALID_VALUE"}]`。 |
+| 交付测试路径 | 13.7 | PASS | `DELIVERY-NOTES.md` 改为从 customer-system 可解析的 `node ../../evaluation/run-api.mjs`。 |
+| 数据库启动恢复 | 5.7-5.12、11.9、14.6 | PASS（源码） | 初始化失败不再在 60 次后停止，持续重试；DB 恢复后执行 schema/seed 并设置 ready，关闭时停止重试。未声称此前尚未完成的外部运行证据。 |
 
-Conclusion: the source and local API/UI checks now cover the contract broadly,
-with remaining live-runtime gaps recorded explicitly above. The numbered
-comments in `customer-system` point from each implementation site to the
-applicable work-order provisions.
+## 验证
 
-## 自动化验证
-
-新增验证脚本：
-
-- `node evaluation/run-api.mjs`：API 合约、健康检查、typed errors、request ID、metrics、迁移幂等、help/vocabulary/language。结果写入 `evaluation/artifacts/fnd-api-results.json`。
-- `node evaluation/run-playwright.mjs`：390/820/1440 viewport、横向溢出、语言控件和公共表单。结果写入 `evaluation/artifacts/fnd-playwright-results.json`。
-
-本次 Docker 实测命令与结果：
+已执行：
 
 ```text
-docker compose config                         PASS
-docker compose build                          PASS
-docker compose up -d                          PASS
-GET /healthz (PostgreSQL running)             200 {"database":"ok","status":"ok"}
-POST /api/v1/store/migrations                 200 {"status":"idempotent"}
-POST /api/v1/store/transaction                200 committed with database revision
-docker compose stop postgresql                PASS
-GET /healthz (PostgreSQL stopped)             503 TEMPORARILY_UNAVAILABLE retryable=true
-POST /api/v1/runtime/sentinel (DB stopped)    503 TEMPORARILY_UNAVAILABLE
-docker compose start postgresql               PASS
-GET /healthz (recovered)                      200 {"database":"ok","status":"ok"}
-docker compose restart application             PASS
-GET sentinel/status after restart              200 present
+go test ./...
+go build ./cmd/app
+node --check ../../evaluation/run-api.mjs
+git diff --check
 ```
 
-Against the running Compose service, `FND_BASE_URL=http://127.0.0.1:8080`
-with `HTTP_METRICS_PASSWORD=development-metrics` produced 20/20 API checks
-`PASS`. The help catalogue is seeded and served from PostgreSQL; its eight-row
-count remained unchanged across application restart.
+配置失败场景可用以下环境验证 JSON/非零行为：
 
-已完成验证：`go test ./...`、`go build ./cmd/app`、两个脚本 `node --check`、API 自启动验证和 Playwright 自启动验证均通过；此外已执行真实 Compose build/up、PostgreSQL stop/start、health recovery、application restart、sentinel persistence 和八条 help catalogue exactly-once provisioning 验证。
+```text
+HTTP_ADDR=:8080 APP_BASE_URL=http://localhost:8080 DATABASE_URL=postgres://u:p@localhost/db \
+HTTP_METRICS=true HTTP_METRICS_USERNAME=u HTTP_METRICS_PASSWORD=p \
+./c311-ref-stage
+```
+
+该命令因缺失 `LOG_LEVEL`、`HTTP_METRICS_NAME` 退出非零，并向 stderr 输出 JSON `configuration_invalid` 事件。
