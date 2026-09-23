@@ -54,3 +54,9 @@ record while holding the write lock before comparing the supplied version, so
 concurrent stale writes cannot replace a newer value. `go test -race ./cmd/app`
 and `go vet ./cmd/app` pass. These checks do not establish the missing OAuth,
 scope, filtering, rate-limit, or PostgreSQL requirements.
+
+The fourth DATA release evaluation (after the pagination repair) remained
+`RELEASE_FAIL`: ref-answer 60.00/100, current active contracts 3/4, current
+assertions 20/35, and inherited assertions 48/410. The evaluator's active
+checks do not exercise this export continuation path, so the unchanged score
+does not negate the targeted Go regression test or close the other gaps.
