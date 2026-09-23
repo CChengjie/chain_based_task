@@ -199,3 +199,29 @@ login fixture or the expiration clock; those are covered by the Go tests only.
 The four inherited active failures and the 21 PARTIAL / 140 DEFERRED SYS
 contracts remain open. Evaluation evidence stays untracked and is not part of
 this commit.
+
+## SYS-04 authorization and account profile repair, 2026-09-23
+
+| Work-order sequence | Provisions | Result | Implementation and verification |
+| --- | --- | --- | --- |
+| SYS-01.3 | 8.1-8.4 | PARTIAL | `09_sys04.go` now requires a valid server-held session and a route-specific permission (or platform-administrator authority) before queue, reminder, calendar, audit-log, and SMTP-check access. Unauthenticated callers receive 401; authenticated callers without authority receive 403, with no queue/reminder/audit mutation. Full record-level scope remains open. |
+| SYS-04.1 | 7.1, 8.1-8.4 | PARTIAL | Reminder reads and writes now use server-side checks and record the authenticated actor rather than `X-Actor`. Recipient defaults to that actor. Full reminder schema and delivery are still missing. |
+| SYS-04.2 | 5.3-5.4, 15.4-15.9 | PARTIAL | Action-log access is gated; queue audit no longer includes its payload, and SYS-04 events cannot claim an actor from a request header. Contract-shaped audit records, scope, filters, export, and retention remain absent. |
+| SYS-04.3 | 7.1, 8.1-8.4 | PARTIAL | Calendar import/export require server-side permissions; import events use the authenticated actor. ICS validation and exact round-trip behavior remain open. |
+| SYS-02.1 | 6.10-6.13 | PARTIAL | `sys_profile.go` implements authenticated `GET/PATCH /api/v1/account/profile`; only display name, preferred language, and constituent category/opt-out are editable. Email and login identifier cannot be changed by profile updates. Other account lifecycle requirements remain open. |
+
+`TestSYS04RequiresServerHeldAuthority` verifies spoofed `X-Actor` requests
+cannot read or mutate SYS-04 state, unprivileged sessions get 403, and the
+queue audit does not retain its payload. `TestSYSProfileReadAndEditableFields`
+verifies 401, read projection, partial updates, invalid-field rejection,
+and preservation of login identity and verified email. `go test ./...`,
+`go test -race ./cmd/app`, `go vet ./cmd/app`, and `git diff --check` pass.
+
+The new release evaluation remains **96.32/100, RELEASE_FAIL**: current
+active contracts **13/13 PASS**, current assertions **263/341** (previously
+255/341), inherited FND active contracts **33/37 PASS** and assertions
+**419/429**. The evaluator observes the new unauthenticated profile boundary;
+it does not supply a positive staff/constituent login fixture for the new
+positive paths. SYS still has **21 PARTIAL** and **140 DEFERRED** contracts;
+the four inherited active failures remain unchanged. Raw evaluation evidence
+is retained locally but is not committed.

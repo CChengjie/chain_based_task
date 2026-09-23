@@ -10,6 +10,21 @@ import (
 
 func init() { registrations = append(registrations, registerSYS04) }
 
+// Called with the state lock held so authorization and the following access
+// observe the same account and permission state.
+func sys04Actor(w http.ResponseWriter, r *http.Request, s *state, permission string) (string, bool) {
+	actor := actorFrom(r, s)
+	if actor == "" {
+		jsonResponse(w, http.StatusUnauthorized, map[string]string{"error": "UNAUTHENTICATED"})
+		return "", false
+	}
+	if actor != "platform-admin" && s.users[actor].ActorType != "platform_administrator" && !s.permitted(actor, permission) {
+		forbidden(w)
+		return "", false
+	}
+	return actor, true
+}
+
 func registerSYS04(s *state, mux *http.ServeMux) {
 	s.stage = "C311-REF-SYS-04"
 	mux.HandleFunc("/api/v1/system/queues/enqueue", func(w http.ResponseWriter, r *http.Request) {
@@ -18,13 +33,14 @@ func registerSYS04(s *state, mux *http.ServeMux) {
 		}
 		input := map[string]string{}
 		_ = json.NewDecoder(r.Body).Decode(&input)
-		actor := r.Header.Get("X-Actor")
-		if actor == "" {
-			actor = "system"
-		}
 		s.mu.Lock()
+		actor, ok := sys04Actor(w, r, s, "system.queues.write")
+		if !ok {
+			s.mu.Unlock()
+			return
+		}
 		s.queues = append(s.queues, input)
-		s.recordLocked(actor, "queue", "enqueued", map[string]string{"payload": input["payload"]})
+		s.recordLocked(actor, "queue", "enqueued", nil)
 		s.mu.Unlock()
 		jsonResponse(w, 201, map[string]string{"status": "queued"})
 	})
@@ -34,20 +50,26 @@ func registerSYS04(s *state, mux *http.ServeMux) {
 		if r.Method == http.MethodPost {
 			input := map[string]string{}
 			_ = json.NewDecoder(r.Body).Decode(&input)
-			if input["due_at"] == "" {
-				jsonResponse(w, 422, map[string]string{"error": "VALIDATION_ERROR"})
+			s.mu.Lock()
+			actor, ok := sys04Actor(w, r, s, "system.reminders.write")
+			if !ok {
+				s.mu.Unlock()
 				return
 			}
-			if input["recipient"] == "" {
-				input["recipient"] = r.Header.Get("X-Actor")
+			if input["due_at"] == "" {
+				s.mu.Unlock()
+				jsonResponse(w, 422, map[string]string{"error": "VALIDATION_ERROR"})
+				return
 			}
 			if input["channel"] == "" {
 				input["channel"] = "email"
 			}
 			input["status"] = "scheduled"
-			s.mu.Lock()
+			if input["recipient"] == "" {
+				input["recipient"] = actor
+			}
 			s.reminders = append(s.reminders, input)
-			s.recordLocked(r.Header.Get("X-Actor"), "reminder", "created", nil)
+			s.recordLocked(actor, "reminder", "created", nil)
 			s.mu.Unlock()
 			jsonResponse(w, 201, map[string]string{"status": "scheduled"})
 			return
@@ -56,6 +78,10 @@ func registerSYS04(s *state, mux *http.ServeMux) {
 			return
 		}
 		s.mu.Lock()
+		if _, ok := sys04Actor(w, r, s, "system.reminders.read"); !ok {
+			s.mu.Unlock()
+			return
+		}
 		out := append([]map[string]string{}, s.reminders...)
 		s.mu.Unlock()
 		jsonResponse(w, 200, map[string]any{"reminders": out})
@@ -75,16 +101,22 @@ func registerSYS04(s *state, mux *http.ServeMux) {
 		if status == "" {
 			status = input["action"]
 		}
+		s.mu.Lock()
+		actor, ok := sys04Actor(w, r, s, "system.reminders.write")
+		if !ok {
+			s.mu.Unlock()
+			return
+		}
 		if status != "snoozed" && status != "completed" && status != "cancelled" {
+			s.mu.Unlock()
 			jsonResponse(w, http.StatusUnprocessableEntity, map[string]string{"error": "VALIDATION_ERROR"})
 			return
 		}
-		s.mu.Lock()
 		for _, reminder := range s.reminders {
 			if reminder["id"] == id {
 				reminder["status"] = status
 				reminder["updated_at"] = time.Now().UTC().Format(time.RFC3339)
-				s.recordLocked(r.Header.Get("X-Actor"), id, "reminder."+status, nil)
+				s.recordLocked(actor, id, "reminder."+status, nil)
 				s.mu.Unlock()
 				jsonResponse(w, http.StatusOK, reminder)
 				return
@@ -106,13 +138,17 @@ func registerSYS04(s *state, mux *http.ServeMux) {
 				fields[strings.TrimSpace(line[:i])] = strings.TrimSpace(line[i+1:])
 			}
 		}
+		s.mu.Lock()
+		defer s.mu.Unlock()
+		actor, ok := sys04Actor(w, r, s, "system.calendar.write")
+		if !ok {
+			return
+		}
 		uid := fields["UID"]
 		if uid == "" {
 			jsonResponse(w, http.StatusUnprocessableEntity, map[string]string{"error": "VALIDATION_ERROR"})
 			return
 		}
-		s.mu.Lock()
-		defer s.mu.Unlock()
 		found := false
 		for _, reminder := range s.reminders {
 			if reminder["uid"] == uid {
@@ -138,7 +174,7 @@ func registerSYS04(s *state, mux *http.ServeMux) {
 			}
 			s.reminders = append(s.reminders, reminder)
 		}
-		s.recordLocked(r.Header.Get("X-Actor"), uid, "calendar.imported", nil)
+		s.recordLocked(actor, uid, "calendar.imported", nil)
 		jsonResponse(w, http.StatusOK, map[string]any{"updated": found, "ignored": !found && fields["STATUS"] == "CANCELLED"})
 	})
 	mux.HandleFunc("/api/v1/system/calendar/export", func(w http.ResponseWriter, r *http.Request) {
@@ -147,6 +183,9 @@ func registerSYS04(s *state, mux *http.ServeMux) {
 		}
 		s.mu.Lock()
 		defer s.mu.Unlock()
+		if _, ok := sys04Actor(w, r, s, "system.calendar.read"); !ok {
+			return
+		}
 		var out strings.Builder
 		out.WriteString("BEGIN:VCALENDAR\r\nVERSION:2.0\r\n")
 		for _, reminder := range s.reminders {
@@ -169,12 +208,22 @@ func registerSYS04(s *state, mux *http.ServeMux) {
 			return
 		}
 		s.mu.Lock()
+		if _, ok := sys04Actor(w, r, s, "system.audit.read"); !ok {
+			s.mu.Unlock()
+			return
+		}
 		events := append([]auditEvent{}, s.audit...)
 		s.mu.Unlock()
 		jsonResponse(w, 200, map[string]any{"events": events})
 	})
 	mux.HandleFunc("/api/v1/system/smtp/check", func(w http.ResponseWriter, r *http.Request) {
 		if !requireMethod(w, r, http.MethodPost) {
+			return
+		}
+		s.mu.Lock()
+		_, ok := sys04Actor(w, r, s, "system.mail.check")
+		s.mu.Unlock()
+		if !ok {
 			return
 		}
 		jsonResponse(w, 503, map[string]string{"error": "MAIL_TEMPORARILY_UNAVAILABLE"})
