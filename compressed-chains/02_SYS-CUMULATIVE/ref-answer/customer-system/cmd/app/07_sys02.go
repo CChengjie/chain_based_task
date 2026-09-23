@@ -24,15 +24,23 @@ func registerSYS02(s *state, mux *http.ServeMux) {
 		_ = json.NewDecoder(r.Body).Decode(&input)
 		s.mu.Lock()
 		candidate, exists := s.users[input.Identifier]
+		if !exists {
+			for _, account := range s.users {
+				if account.LoginIdentifier == strings.ToLower(input.Identifier) {
+					candidate, exists = account, true
+					break
+				}
+			}
+		}
 		s.mu.Unlock()
-		if !exists || input.Password != candidate.Password {
+		if !exists || !passwordMatches(candidate, input.Password) {
 			jsonResponse(w, 401, map[string]string{"error": "INVALID_CREDENTIALS"})
 			return
 		}
-		token := "session-" + input.Identifier
+		token := "session-" + candidate.Email
 		s.mu.Lock()
-		s.sessions[token] = input.Identifier
-		s.recordLocked(input.Identifier, "session", "created", nil)
+		s.sessions[token] = candidate.Email
+		s.recordLocked(candidate.Email, "session", "created", nil)
 		s.mu.Unlock()
 		http.SetCookie(w, &http.Cookie{Name: "c311_session", Value: token, Path: "/", HttpOnly: true, SameSite: http.SameSiteLaxMode, Secure: os.Getenv("APP_ENV") == "production"})
 		jsonResponse(w, 200, map[string]string{"session": token})
@@ -67,7 +75,7 @@ func registerSYS02(s *state, mux *http.ServeMux) {
 			jsonResponse(w, http.StatusUnauthorized, map[string]string{"error": "UNAUTHENTICATED"})
 			return
 		}
-		if candidate.Password != input.CurrentPassword {
+		if !passwordMatches(candidate, input.CurrentPassword) {
 			s.mu.Unlock()
 			jsonResponse(w, http.StatusUnprocessableEntity, map[string]string{"error": "CURRENT_PASSWORD_INVALID"})
 			return
@@ -77,7 +85,13 @@ func registerSYS02(s *state, mux *http.ServeMux) {
 			jsonResponse(w, http.StatusUnprocessableEntity, map[string]string{"error": "PASSWORD_TOO_WEAK"})
 			return
 		}
-		candidate.Password = input.NewPassword
+		hash, err := hashPassword(input.NewPassword)
+		if err != nil {
+			s.mu.Unlock()
+			jsonResponse(w, http.StatusInternalServerError, map[string]string{"error": "password update failed"})
+			return
+		}
+		candidate.Password, candidate.PasswordHash = "", hash
 		s.users[actor] = candidate
 		for token, owner := range s.sessions {
 			if owner == actor && token != r.Header.Get("X-Session") {
@@ -137,7 +151,13 @@ func registerSYS02(s *state, mux *http.ServeMux) {
 			jsonResponse(w, http.StatusUnprocessableEntity, map[string]string{"error": "INVALID_RESET_TOKEN"})
 			return
 		}
-		user.Password = input.NewPassword
+		hash, err := hashPassword(input.NewPassword)
+		if err != nil {
+			s.mu.Unlock()
+			jsonResponse(w, http.StatusInternalServerError, map[string]string{"error": "password reset failed"})
+			return
+		}
+		user.Password, user.PasswordHash = "", hash
 		s.users[user.Email] = user
 		reset.Used = true
 		s.resetTokens[input.Token] = reset

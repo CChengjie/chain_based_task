@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"crypto/hmac"
 	"crypto/sha256"
+	"encoding/base64"
 	"encoding/hex"
 	"encoding/json"
 	"errors"
@@ -12,6 +13,7 @@ import (
 	"net/http"
 	"os"
 	"sort"
+	"strconv"
 	"strings"
 	"time"
 )
@@ -139,6 +141,11 @@ func registerDATA(s *state, mux *http.ServeMux) {
 		}
 		s.mu.Lock()
 		defer s.mu.Unlock()
+		record, ok = s.serviceRequests[id]
+		if !ok {
+			jsonResponse(w, http.StatusNotFound, map[string]any{"error": "NOT_FOUND", "retryable": false})
+			return
+		}
 		if in.Version != record.Version {
 			jsonResponse(w, http.StatusConflict, map[string]any{"error": "VERSION_CONFLICT", "retryable": false, "current_version": record.Version})
 			return
@@ -165,18 +172,22 @@ func registerDATA(s *state, mux *http.ServeMux) {
 		}
 		pageSize := 50
 		if raw := r.URL.Query().Get("page_size"); raw != "" {
-			if _, err := fmt.Sscanf(raw, "%d", &pageSize); err != nil || pageSize < 1 || pageSize > 100 {
+			var err error
+			pageSize, err = strconv.Atoi(raw)
+			if err != nil || pageSize < 1 || pageSize > 100 {
 				jsonResponse(w, http.StatusUnprocessableEntity, map[string]any{"error": "INVALID_FILTER", "retryable": false})
 				return
 			}
 		}
-		if token := r.URL.Query().Get("page_token"); token != "" && token != "start" {
-			jsonResponse(w, http.StatusBadRequest, map[string]any{"error": "INVALID_PAGE_TOKEN", "retryable": false})
-			return
-		}
 		offset := 0
-		if raw := r.URL.Query().Get("page_token"); raw != "" && raw != "start" {
-			if _, err := fmt.Sscanf(raw, "%d", &offset); err != nil || offset < 0 {
+		if raw := r.URL.Query().Get("page_token"); raw != "" {
+			decoded, err := base64.RawURLEncoding.DecodeString(raw)
+			if err != nil || !strings.HasPrefix(string(decoded), "offset:") {
+				jsonResponse(w, http.StatusBadRequest, map[string]any{"error": "INVALID_PAGE_TOKEN", "retryable": false})
+				return
+			}
+			offset, err = strconv.Atoi(strings.TrimPrefix(string(decoded), "offset:"))
+			if err != nil || offset < 0 || base64.RawURLEncoding.EncodeToString([]byte(fmt.Sprintf("offset:%d", offset))) != raw {
 				jsonResponse(w, http.StatusBadRequest, map[string]any{"error": "INVALID_PAGE_TOKEN", "retryable": false})
 				return
 			}
@@ -194,7 +205,7 @@ func registerDATA(s *state, mux *http.ServeMux) {
 		s.mu.Unlock()
 		next := any(nil)
 		if offset+len(items) < len(ids) {
-			next = fmt.Sprintf("%d", offset+len(items))
+			next = base64.RawURLEncoding.EncodeToString([]byte(fmt.Sprintf("offset:%d", offset+len(items))))
 		}
 		jsonResponse(w, http.StatusOK, map[string]any{"items": items, "next_page_token": next, "generated_at": time.Now().UTC().Format(time.RFC3339)})
 	})

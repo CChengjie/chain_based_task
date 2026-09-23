@@ -20,12 +20,12 @@ func registerFND05(s *state, mux *http.ServeMux) {
 	helpContexts := map[string]string{"public_request_submission": "public.request.submit", "anonymous_status_lookup": "public.request.lookup", "staff_triage": "staff.request.triage", "reassignment": "staff.request.reassign", "bulk_update": "staff.request.bulk-update", "workflow_authoring": "admin.workflow.author", "report_creation": "staff.report.create", "branding_publication": "admin.branding.publish"}
 	langs := map[string]bool{"EN": true, "ES": true, "VI": true}
 	selectLanguage := func(r *http.Request) string {
-		// Work-order 12.14-12.18: query/locale overrides the browser preference cookie.
+		// Work-order 12.14-12.18: only a supported query language overrides the session preference.
 		lang := strings.ToUpper(r.URL.Query().Get("language"))
 		if lang == "" {
 			lang = strings.ToUpper(r.URL.Query().Get("locale"))
 		}
-		if lang == "" {
+		if !langs[lang] {
 			if cookie, err := r.Cookie("city311_language"); err == nil {
 				lang = strings.ToUpper(cookie.Value)
 			}
@@ -42,13 +42,15 @@ func registerFND05(s *state, mux *http.ServeMux) {
 		key := strings.TrimPrefix(r.URL.Path, "/api/v1/public/help/")
 		contextKey, ok := helpContexts[key]
 		item := catalogue.Help[contextKey]
+		updatedAt := time.Now().UTC().Format(time.RFC3339)
+		version := 1
 		if s.db != nil && s.ready {
 			var dbContext, content string
-			var version int
 			var updated time.Time
 			if err := s.db.QueryRow(`SELECT context_key, content, version, updated_at FROM help_content WHERE help_key = $1`, key).Scan(&dbContext, &content, &version, &updated); err == nil {
 				contextKey = dbContext
 				ok = true
+				updatedAt = updated.UTC().Format(time.RFC3339)
 			}
 		}
 		if !ok {
@@ -60,7 +62,7 @@ func registerFND05(s *state, mux *http.ServeMux) {
 		if content == "" {
 			content, contentLanguage = item[catalogue.DefaultLanguage], catalogue.DefaultLanguage
 		}
-		jsonResponse(w, 200, map[string]any{"help_key": key, "context_key": contextKey, "language": lang, "content_language": contentLanguage, "content": content, "version": 1, "updated_at": time.Now().Format(time.RFC3339)})
+		jsonResponse(w, 200, map[string]any{"help_key": key, "context_key": contextKey, "language": lang, "content_language": contentLanguage, "content": content, "version": version, "updated_at": updatedAt})
 	})
 	mux.HandleFunc("/api/v1/public/vocabularies", func(w http.ResponseWriter, r *http.Request) {
 		if !requireMethod(w, r, http.MethodGet) {
