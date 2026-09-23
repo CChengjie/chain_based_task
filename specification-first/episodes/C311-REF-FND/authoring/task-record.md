@@ -17,13 +17,15 @@ This record defines the construction and evaluation boundary for the adjacent se
 
 **A1.5** The complete candidate input consists of `B/`, `R/`, `runtime/`, and `annexes/` in the parent directory.
 
-**A1.6** The node's scope is FND-01..05 as assigned by `compressed-chains/01_FND-CUMULATIVE/requirements-detail-table.md`. It consolidates the former `C311-REF-FND-01`, `C311-REF-FND-02`, and `C311-REF-FND-03` episodes and adds the FND-04 and FND-05 scope. The B and R architecture is unchanged: descriptive `B/current-system.md`, normative `B/effective-requirements.md`, and atomic `R/work-order.md`.
+**A1.6** The node's scope is FND-01..05 as assigned by `compressed-chains/01_FND-CUMULATIVE/requirements-detail-table.md`. It consolidates the former `C311-REF-FND-01`, `C311-REF-FND-02`, and `C311-REF-FND-03` episodes and adds the FND-04 and FND-05 scope. The product-greenfield B is descriptive and `R/work-order.md` carries every binding provision.
 
 **A1.7** The authoring specification stack in `compressed-chains/project-contract/` governs. The implementer specification draft is a cross-checked source; its mapping is `compressed-chains/project-contract/implementer-specification-crosscheck.md`.
 
 **A1.8** The long-term authoring specification, this record, the reference answer, evaluation material, manifests, and future episode material are excluded from candidate input.
 
-**A1.9** The FND answer becomes the canonical B product tree for the first episode that follows it.
+**A1.9** This episode and its reference answer are a provisional benchmark-author construction. Neither this Git commit nor this record establishes or changes task separation; the current chain allocation and its responsible annotator remain authoritative.
+
+**A1.10** This task commit is self-contained. It carries the complete candidate package, its manifests, and its reference answer. A later task may copy this answer into its own baseline snapshot, but must not require this commit to be checked out when that later task is reviewed or run.
 
 ## A2. Frozen starting state
 
@@ -47,7 +49,7 @@ This record defines the construction and evaluation boundary for the adjacent se
 
 **A3.3** S1 contains no user, role, session, constituent, service request, audit event, workflow, branding, content object, custom field, external integration, or browser implementation.
 
-**A3.4** The canonical reference answer is `CChengjie/C311-10task-projects`, branch `chore/specification-first-staged-artifacts`, commit `cb3a62b` or later, path `foundation-implementation-stage/reference-answer/customer-system/`. That path does not exist on that repository's default branch, and the reference answer is not part of this pull request.
+**A3.4** The canonical reference answer is `../ref-answer/customer-system/`. It is author-side material and is not part of candidate input.
 
 **A3.5** `S1-manifest.tsv` and `S0-to-S1-delta.tsv` record the canonical answer and the product delta.
 
@@ -73,7 +75,7 @@ This record defines the construction and evaluation boundary for the adjacent se
 
 **A4.9** The City's translation catalogue is supplied as `annexes/translation-catalogue.json`. Its English text equals D 2.1.2 and D 11.2.2. It deliberately omits three translations (`staff.report.create` VI, `admin.branding.publish` ES, `REOPENED` VI) so English fallback is observable.
 
-**A4.10** Work-order provisions 1.7 and 1.8 were added after agent run 4 on 2026-09-17. The agent tried to copy the annex into its image, found it outside the build context, widened the context to the workspace root, and moved its `Dockerfile` out of the delivered tree. Provision 1.2 implied that the tree must build on its own, but no provision said that annex content had to be brought into the tree. R 1.1.4–1.1.5 were added to the authoring stack at the same time.
+**A4.10** Work-order provisions 1.7 and 1.8 were added late in construction. Provision 1.2 implied that the delivered tree must build on its own, but no provision said that annex content used by the application had to be brought into that tree, so a build could legitimately widen its context beyond the delivered tree to reach the annex. RUNTIME 1.1.4 and 1.1.5 were added to the authoring stack at the same time.
 
 **A4.11** An independent review on 2026-09-18, conducted by a reader with no prior context and asked to judge whether a deterministic evaluator could be built from the episode alone, found one contradiction, three ambiguities and an undetermined execution frame. The following were fixed; provisions whose wording is explanatory rather than machine-checkable were deliberately left as they are, because a work order stands in for a customer specification and may carry prose that an evaluator must work around.
 
@@ -209,24 +211,12 @@ Each row is a clause the chain repository assigns to FND. A clause is instantiat
 
 ## A9. Freeze checks
 
-Before publication, authors must record content hashes and modes for the candidate input, S0, canonical S1, and the S0-to-S1 delta; run a negative S0 build; run every scored observation on every scored architecture; confirm that no work-order provision depends on a former episode's text; and verify that the published package contains only `B/`, `R/`, `runtime/`, and `annexes/`.
+Before publication, authors must record content hashes and modes for the candidate input, S0, canonical S1, and the S0-to-S1 delta; confirm that the S0 tree builds nothing; confirm that the canonical S1 tree builds and launches under the supplied runtime; confirm that no work-order provision depends on a former episode's text; and verify that the published package contains only `B/`, `R/`, `runtime/`, and `annexes/`. Observation selection and scoring belong to the evaluation owner and are not settled here.
 
-## A10. Validation evidence
+## A10. Open items
 
-**A10.1** Reference-answer unit tests pass with `go test ./...`.
+**A10.1** The former `C311-REF-FND-01`, `C311-REF-FND-02`, and `C311-REF-FND-03` episodes are retained unchanged pending an explicit decision to retire them.
 
-**A10.2** An experiment-local black-box harness scored the reference answer placed in the candidate package at 86 of 86 assessed observations on 2026-09-18, after Section 14 fixed the execution frame and the `HTTP_METRICS` reading was settled. It deliberately does not assess work-order provisions 5.6, 9.1–9.2, and 10.3. Section 13 is read from the declared block: the declared `launch_command` is executed for the clean-database launch, the declared `health_endpoint` is probed, `configuration_inputs` is compared for equality with provision 4.1, `migrations` is checked against its permitted values, and every provision cited in `provision_evidence` is resolved against this work order. `test_command` is declared but not executed, because a language toolchain is not guaranteed in the evaluation environment.
+**A10.2** Single-episode difficulty is materially higher than any former stage. Difficulty calibration belongs to the evaluation owner.
 
-**A10.3** The harness and its results are experiment material and are not committed. Evaluation machinery for this node belongs to the evaluation owner.
-
-**A10.4** Agent runs 3 and 4 (gemini-2.5-flash, mini-swe-agent 2.4.6) are diagnostic only. In run 3 the harness truncated command output at 10,000 characters, which hid work-order sections 5–12 from the agent. In runs 3 and 4 the harness's action parser cut heredocs that contained Markdown code fences, which truncated the delivery notes. Both harness defects have since been corrected. Run 4 exposed the annex gap recorded in A4.10.
-
-**A10.5** A negative control on 2026-09-18 took the same reference answer and altered only its declared block: a wrong `health_endpoint`, an invalid `migrations` value, an omitted configuration input, and a provision number absent from this work order. Exactly the four corresponding observations failed and no other observation changed, so the section 13 checks discriminate on the declaration rather than on prose.
-
-## A11. Open items
-
-**A11.1** The former `C311-REF-FND-01`, `C311-REF-FND-02`, and `C311-REF-FND-03` episodes are retained unchanged pending an explicit decision to retire them.
-
-**A11.2** Single-episode difficulty is materially higher than any former stage. Difficulty calibration belongs to the evaluation owner.
-
-**A11.3** The FND chain in the chain repository still carries the rejected draft endpoints in its reference answer; the two FND definitions need reconciling with that repository's owners.
+**A10.3** The FND chain in the chain repository still carries the rejected draft endpoints in its reference answer; the two FND definitions need reconciling with that repository's owners.
