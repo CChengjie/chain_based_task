@@ -84,12 +84,13 @@ func cmpExternal(ctx context.Context, method, endpoint string, body any, out any
 func init() { registrations = append(registrations, registerCMP) }
 
 func registerCMP(s *state, mux *http.ServeMux) {
-	requests := map[string]cmpRequest{}
-	fields := map[string]map[string]any{}
+	// Work-order 7.6, 9.4 and 10.7: request creation is idempotent and persisted.
 	mux.HandleFunc("/api/v1/service-requests", func(w http.ResponseWriter, r *http.Request) {
 		if r.Method == http.MethodGet {
-			out := make([]cmpRequest, 0, len(requests))
-			for _, v := range requests {
+			s.mu.Lock()
+			defer s.mu.Unlock()
+			out := make([]cmpRequest, 0, len(s.cmpRequests))
+			for _, v := range s.cmpRequests {
 				out = append(out, v)
 			}
 			jsonResponse(w, 200, map[string]any{"requests": out})
@@ -101,32 +102,41 @@ func registerCMP(s *state, mux *http.ServeMux) {
 		var in struct {
 			ServiceType string          `json:"service_type"`
 			Summary     string          `json:"summary"`
+			Description string          `json:"description"`
 			Attachments []cmpAttachment `json:"attachments"`
 		}
 		if json.NewDecoder(r.Body).Decode(&in) != nil {
-			jsonResponse(w, 422, map[string]string{"error": "VALIDATION_ERROR"})
+			jsonResponse(w, 422, map[string]any{"error": "VALIDATION_ERROR", "message": "invalid request", "retryable": false})
+			return
+		}
+		if strings.TrimSpace(in.ServiceType) == "" || len([]rune(strings.TrimSpace(in.Summary))) < 5 || len([]rune(in.Summary)) > 160 || len([]rune(strings.TrimSpace(in.Description))) < 10 {
+			jsonResponse(w, 422, map[string]any{"error": "VALIDATION_ERROR", "message": "service_type and summary are required", "retryable": false, "errors": []map[string]string{{"field": "/summary", "code": "INVALID_FORMAT"}}})
 			return
 		}
 		key := r.Header.Get("Idempotency-Key")
 		if key == "" {
-			jsonResponse(w, 422, map[string]string{"error": "VALIDATION_ERROR"})
+			jsonResponse(w, 422, map[string]any{"error": "VALIDATION_ERROR", "message": "idempotency key is required", "retryable": false})
 			return
 		}
-		if old, ok := requests[key]; ok {
+		s.mu.Lock()
+		old, ok := s.cmpRequests[key]
+		s.mu.Unlock()
+		if ok {
 			jsonResponse(w, 200, old)
 			return
 		}
 		if len(in.Attachments) > 5 {
-			jsonResponse(w, 422, map[string]string{"error": "VALIDATION_ERROR"})
+			jsonResponse(w, 422, map[string]any{"error": "VALIDATION_ERROR", "message": "too many attachments", "retryable": false})
 			return
 		}
 		item := cmpRequest{ID: key, Number: "SR-" + key, Status: "NEW", Channel: "web", Origin: "public"}
 		if base := strings.TrimRight(os.Getenv("OBJECT_API_BASE_URL"), "/"); base != "" {
+			// Work-order 13.2-13.11: validate bytes before committing the request.
 			allowed := map[string]bool{"image/jpeg": true, "image/png": true, "application/pdf": true, "text/plain": true}
 			for i, a := range in.Attachments {
 				decoded, err := base64.StdEncoding.DecodeString(a.Content)
-				if err != nil || a.Filename == "" || !allowed[a.MediaType] || len(decoded) > 10*1024*1024 {
-					jsonResponse(w, 422, map[string]string{"error": "VALIDATION_ERROR"})
+				if err != nil || len([]rune(a.Filename)) < 1 || len([]rune(a.Filename)) > 120 || !allowed[a.MediaType] || int64(len(decoded)) > s.config.attachmentMax {
+					jsonResponse(w, 422, map[string]any{"error": "VALIDATION_ERROR", "message": "attachment is invalid", "retryable": false})
 					return
 				}
 				objectKey := fmt.Sprintf("%s/%d-%s", url.PathEscape(key), i+1, url.PathEscape(a.Filename))
@@ -137,12 +147,17 @@ func registerCMP(s *state, mux *http.ServeMux) {
 				item.Attachments = append(item.Attachments, objectKey)
 			}
 		}
-		requests[key] = item
+		s.mu.Lock()
+		s.cmpRequests[key] = item
+		s.recordLocked("public", item.ID, "service_request.created", map[string]string{"request_number": item.Number})
+		s.mu.Unlock()
 		jsonResponse(w, 201, item)
 	})
 	mux.HandleFunc("/api/v1/custom-fields", func(w http.ResponseWriter, r *http.Request) {
 		if r.Method == http.MethodGet {
-			jsonResponse(w, 200, map[string]any{"fields": fields})
+			s.mu.Lock()
+			defer s.mu.Unlock()
+			jsonResponse(w, 200, map[string]any{"fields": s.cmpFields})
 			return
 		}
 		if !requireMethod(w, r, http.MethodPost) {
@@ -154,7 +169,10 @@ func registerCMP(s *state, mux *http.ServeMux) {
 			return
 		}
 		name := anyString(f["name"])
-		fields[name] = f
+		s.mu.Lock()
+		s.cmpFields[name] = f
+		s.recordLocked("platform-admin", name, "custom_field.created", nil)
+		s.mu.Unlock()
 		jsonResponse(w, 201, f)
 	})
 }

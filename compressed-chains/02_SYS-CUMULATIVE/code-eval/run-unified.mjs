@@ -43,7 +43,9 @@ try {
   out.push(await result(client, 'SYS-AUTH-01', 401, '/api/v1/auth/login', {
     method: 'POST', data: { identifier: 'staff@example.test', password: 'wrong-password' },
   }))
-  out.push(await result(client, 'SYS-RBAC-01', 403, '/api/v1/system/protected'))
+  // Contract 4.3.2 requires missing credentials to be distinguished from a
+  // valid actor without the permission (4.3.1), which is the 403 control.
+  out.push(await result(client, 'SYS-RBAC-01', 401, '/api/v1/system/protected'))
   const attachmentExpected = candidate === 'B' ? 404 : 201
   out.push(await result(client, 'SYS05-INCREMENT-01', attachmentExpected, '/api/v1/system/attachments', {
     method: 'POST', headers: { 'X-Actor': 'staff@example.test' },

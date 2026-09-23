@@ -2,7 +2,10 @@ package main
 
 import (
 	"encoding/json"
+	"io"
 	"net/http"
+	"strings"
+	"time"
 )
 
 func init() { registrations = append(registrations, registerSYS04) }
@@ -26,6 +29,8 @@ func registerSYS04(s *state, mux *http.ServeMux) {
 		jsonResponse(w, 201, map[string]string{"status": "queued"})
 	})
 	mux.HandleFunc("/api/v1/system/reminders", func(w http.ResponseWriter, r *http.Request) {
+		// Work-order SYS-04 (7.8.4, 9.3.6-9.3.7): reminder creation records an
+		// append-only audit event and exposes the resulting reminder state.
 		if r.Method == http.MethodPost {
 			input := map[string]string{}
 			_ = json.NewDecoder(r.Body).Decode(&input)
@@ -33,6 +38,13 @@ func registerSYS04(s *state, mux *http.ServeMux) {
 				jsonResponse(w, 422, map[string]string{"error": "VALIDATION_ERROR"})
 				return
 			}
+			if input["recipient"] == "" {
+				input["recipient"] = r.Header.Get("X-Actor")
+			}
+			if input["channel"] == "" {
+				input["channel"] = "email"
+			}
+			input["status"] = "scheduled"
 			s.mu.Lock()
 			s.reminders = append(s.reminders, input)
 			s.recordLocked(r.Header.Get("X-Actor"), "reminder", "created", nil)
@@ -48,7 +60,111 @@ func registerSYS04(s *state, mux *http.ServeMux) {
 		s.mu.Unlock()
 		jsonResponse(w, 200, map[string]any{"reminders": out})
 	})
+	mux.HandleFunc("/api/v1/system/reminders/", func(w http.ResponseWriter, r *http.Request) {
+		// Work-order SYS-04 (9.3.6): lifecycle transitions are explicit and idempotent.
+		if r.Method != http.MethodPatch && r.Method != http.MethodPost {
+			requireMethod(w, r, http.MethodPatch)
+			return
+		}
+		id := strings.TrimPrefix(r.URL.Path, "/api/v1/system/reminders/")
+		var input map[string]string
+		if json.NewDecoder(r.Body).Decode(&input) != nil {
+			input = map[string]string{}
+		}
+		status := input["status"]
+		if status == "" {
+			status = input["action"]
+		}
+		if status != "snoozed" && status != "completed" && status != "cancelled" {
+			jsonResponse(w, http.StatusUnprocessableEntity, map[string]string{"error": "VALIDATION_ERROR"})
+			return
+		}
+		s.mu.Lock()
+		for _, reminder := range s.reminders {
+			if reminder["id"] == id {
+				reminder["status"] = status
+				reminder["updated_at"] = time.Now().UTC().Format(time.RFC3339)
+				s.recordLocked(r.Header.Get("X-Actor"), id, "reminder."+status, nil)
+				s.mu.Unlock()
+				jsonResponse(w, http.StatusOK, reminder)
+				return
+			}
+		}
+		s.mu.Unlock()
+		jsonResponse(w, http.StatusNotFound, map[string]string{"error": "NOT_FOUND"})
+	})
+	mux.HandleFunc("/api/v1/system/calendar/import", func(w http.ResponseWriter, r *http.Request) {
+		// Work-order SYS-04 (7.4.1-7.4.4): UID is the stable key for repeat import
+		// and known cancellation; UTC values retain their Z suffix.
+		if !requireMethod(w, r, http.MethodPost) {
+			return
+		}
+		body, _ := io.ReadAll(io.LimitReader(r.Body, 1<<20))
+		fields := map[string]string{}
+		for _, line := range strings.Split(string(body), "\n") {
+			if i := strings.IndexByte(line, ':'); i > 0 {
+				fields[strings.TrimSpace(line[:i])] = strings.TrimSpace(line[i+1:])
+			}
+		}
+		uid := fields["UID"]
+		if uid == "" {
+			jsonResponse(w, http.StatusUnprocessableEntity, map[string]string{"error": "VALIDATION_ERROR"})
+			return
+		}
+		s.mu.Lock()
+		defer s.mu.Unlock()
+		found := false
+		for _, reminder := range s.reminders {
+			if reminder["uid"] == uid {
+				found = true
+				if fields["STATUS"] == "CANCELLED" {
+					reminder["status"] = "cancelled"
+				} else {
+					for _, key := range []string{"SUMMARY", "DTSTART", "DTEND", "DESCRIPTION", "STATUS", "RRULE", "LAST-MODIFIED"} {
+						if fields[key] != "" {
+							reminder[strings.ToLower(key)] = fields[key]
+						}
+					}
+				}
+				break
+			}
+		}
+		if !found && fields["STATUS"] != "CANCELLED" {
+			reminder := map[string]string{"id": uid, "uid": uid, "status": "scheduled"}
+			for _, key := range []string{"SUMMARY", "DTSTART", "DTEND", "DESCRIPTION", "STATUS", "RRULE", "LAST-MODIFIED"} {
+				if fields[key] != "" {
+					reminder[strings.ToLower(key)] = fields[key]
+				}
+			}
+			s.reminders = append(s.reminders, reminder)
+		}
+		s.recordLocked(r.Header.Get("X-Actor"), uid, "calendar.imported", nil)
+		jsonResponse(w, http.StatusOK, map[string]any{"updated": found, "ignored": !found && fields["STATUS"] == "CANCELLED"})
+	})
+	mux.HandleFunc("/api/v1/system/calendar/export", func(w http.ResponseWriter, r *http.Request) {
+		if !requireMethod(w, r, http.MethodGet) {
+			return
+		}
+		s.mu.Lock()
+		defer s.mu.Unlock()
+		var out strings.Builder
+		out.WriteString("BEGIN:VCALENDAR\r\nVERSION:2.0\r\n")
+		for _, reminder := range s.reminders {
+			out.WriteString("BEGIN:VEVENT\r\n")
+			for _, key := range []string{"uid", "summary", "dtstart", "dtend", "description", "status", "rrule", "last-modified"} {
+				if value := reminder[key]; value != "" {
+					out.WriteString(strings.ToUpper(key) + ":" + value + "\r\n")
+				}
+			}
+			out.WriteString("END:VEVENT\r\n")
+		}
+		out.WriteString("END:VCALENDAR\r\n")
+		w.Header().Set("Content-Type", "text/calendar; charset=utf-8")
+		_, _ = w.Write([]byte(out.String()))
+	})
 	mux.HandleFunc("/api/v1/system/actionlog", func(w http.ResponseWriter, r *http.Request) {
+		// Work-order SYS-04 (9.7.1-9.7.4): audit reads are observable, while the
+		// append-only state has no mutation route.
 		if !requireMethod(w, r, http.MethodGet) {
 			return
 		}
