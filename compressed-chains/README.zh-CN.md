@@ -20,7 +20,7 @@
 
 ## Specification-first 候选包
 
-`../specification-first/` 按 specification-first 方式提供自包含的候选 episode，当前包含把 FND-01..05 合并为单节点的 `C311-REF-FND`。该目录只有候选输入与作者记录，不包含参考答案或评测脚本；本目录的 `B/`、`ref-answer/` 和 `evaluation/` 不受影响。
+`../specification-first/` 按 specification-first 方式提供自包含 episode，当前暂定参考边界包含按现有链表构造的 `C311-REF-FND`、`C311-REF-SYS` 和 `C311-REF-DATA`。这些参考构造不决定任务划分；任务划分由负责该工作的标注者维护。每个 task commit 自包含，其候选输入仅为 `B/`、`R/`、`runtime/` 和 `annexes/`；`authoring/` 和 `ref-answer/` 是作者材料。该目录不包含评测脚本，也不修改本目录的既有评测材料。
 
 ## 物化规则
 
