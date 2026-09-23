@@ -70,3 +70,31 @@ passes, including new envelope and correlation tests. The follow-up DATA
 The error-envelope assertions were already PASS for the ref answer before
 this repair, so no score improvement is attributed to it. The served gateway,
 documentation and import routes remain unimplemented; their failures persist.
+
+## SYS follow-up
+
+SYS `ref-answer` retains every path in its own B, but this is not full
+cumulative inheritance: the FND answer still differs from SYS B by 8 missing,
+1,034 extra and 8 changed files. The SYS answer cannot be described as based
+on the FND answer until that boundary is reconciled.
+
+Commit `62cfda4` restores FND's public help/vocabulary endpoints in SYS using
+the exact FND translation catalogue (matching SHA-256), while retaining SYS's
+existing language-preference writer. Go tests pass. The first SYS follow-up
+release improved ref overall from 83.04 to 87.25/100; FND public language,
+help, unknown-help, and vocabulary active contracts passed. Raw report:
+`02_SYS-CUMULATIVE/evaluation/evidence/.release-20260923115319-14480-1236024865/report.md`.
+
+Commit `29aa700` restores the FND build-version argument and executable
+`version` output in SYS. Default and linker-overridden values were checked
+locally; Go tests pass. The second SYS release improved ref overall to
+87.78/100 (inherited 27/37 active contracts and 383/429 assertions; current
+12/13 active contracts and 245/341 assertions). `FND-VERSION-OUTPUT` and
+embedded build identity now pass. Raw report:
+`02_SYS-CUMULATIVE/evaluation/evidence/.release-20260923120400-33372-574328478/report.md`.
+
+The gate remains `RELEASE_FAIL`. `SYS-DELIVERY-MIGRATION-MODE` still fails
+because SYS persists its operational state in JSON rather than the required
+PostgreSQL schema. Ten inherited active contracts also still fail. Restoring
+individual FND behaviors in SYS ref-answer has not made the FND -> SYS B
+snapshot equal, nor propagated these fixes to DATA B.

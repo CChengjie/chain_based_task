@@ -20,7 +20,7 @@ this chain.
 | SYS-02.4 | 6.5.4 secret redaction | PARTIAL | Provider errors are generic and runtime secrets are not returned; complete browser/readback verification is unavailable. |
 | SYS-02.5 | 10.5.1-10.5.6 password and identifier lifecycle | PARTIAL | Current-password change, 12..128/three-class strength checks, 15-minute one-time reset tokens, and session revocation are implemented; identifier collision, audit notification delivery, and public mail parity remain. |
 | SYS-03.1 | 7.1 admin brand/content preview, publish, history, rollback | FAIL | Settings and labels are simple key/value adapters; no draft/version/public lifecycle. |
-| SYS-03.2 | 6.7.1-6.7.3 EN/ES/VI catalog and fallback | PARTIAL | Locale endpoint now serves EN/ES/VI plus English fallback; catalog completeness and preference persistence are absent. |
+| SYS-03.2 | 6.7.1-6.7.3 EN/ES/VI catalog and fallback | PARTIAL | FND public help and status labels now use the complete supplied EN/ES/VI catalogue with English fallback; SYS publication lifecycle and administrator-managed catalogue versions remain absent. |
 | SYS-03.3 | 10.7.1-10.7.2 stale write returns 409/VERSION_CONFLICT | PASS | `08_sys03.go` compares the optional caller version and returns 409 with `current_version` without mutating the value. |
 | SYS-04.1 | 7.8.4, 9.3.6-9.3.7 reminder lifecycle and append-only follow-up | PARTIAL | Create/list, recipient/channel defaults, explicit snooze/complete/cancel, ICS UID update/cancel, and audit append are present; notification delivery and full follow-up schema remain. |
 | SYS-04.2 | 9.7.1-9.7.4 scoped immutable audit and retention | PARTIAL | `actionlog` exposes append-only in-memory/persisted events; role scope, retention metadata, and export are absent. |
@@ -93,3 +93,29 @@ inherited active contracts 22/37, current assertions 245/341, and inherited
 assertions 254/429. `SYS-DELIVERY-MIGRATION-MODE` remains the only failed
 current active contract. The evaluator does not close the many partial/deferred
 SYS requirements or the 15 failed inherited active contracts.
+
+## Cumulative repair verification, 2026-09-23
+
+SYS ref-answer retains every file path in its own B. However, SYS B is not the
+same tree as FND ref-answer (8 missing, 1,034 extra, 8 changed paths), so the
+FND -> SYS cumulative condition still fails. See
+`../../CHAIN-LINEAGE-REPORT.md` for all stage boundaries.
+
+The FND 12.1-12.18 help and vocabulary behavior was restored in SYS. The
+embedded catalogue has the same SHA-256 as FND's file. Go tests cover all
+eight help keys, language selection, query-over-cookie precedence, the exact
+vocabulary inventory, and missing VI translation fallback. SYS's pre-existing
+12.19-12.23 preference endpoint remains in `11_sys_accounts.go`. After this
+repair, the SYS release result increased from 83.04 to 87.25/100, while
+remaining `RELEASE_FAIL`.
+
+FND 2.1-2.5 build identity was then restored: Docker accepts `BUILD_VERSION`,
+embeds it at link time, and the executable prints it with a newline from the
+`version` subcommand before runtime configuration is read. The default and an
+explicit override both passed local execution. After this second repair, SYS
+release reached 87.78/100, inherited 27/37 active contracts and current 12/13.
+`FND-VERSION-OUTPUT` and the embedded identity check pass. The release still
+fails because `SYS-DELIVERY-MIGRATION-MODE` is not implemented; JSON state
+persistence is not a PostgreSQL migration. Ten inherited active contracts and
+many partial/deferred requirements remain open. No complete SYS compliance or
+next-B lineage is claimed.
