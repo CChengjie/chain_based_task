@@ -122,7 +122,14 @@ func (s *state) load() {
 		s.attachments = map[string]attachment{}
 	}
 	if _, ok := s.users["staff@example.test"]; !ok {
-		s.users["staff@example.test"] = user{Email: "staff@example.test", Password: "correct-password", Department: "public-works"}
+		// Work-order SYS-02 (3.3.2, 10.5): seed credentials come from startup
+		// configuration and are never persisted as plaintext.
+		if password := os.Getenv("SEED_STAFF_PASSWORD"); password != "" {
+			hash, err := hashPassword(password)
+			if err == nil {
+				s.users["staff@example.test"] = user{Email: "staff@example.test", PasswordHash: hash, Department: "public-works", Active: true}
+			}
+		}
 	}
 }
 

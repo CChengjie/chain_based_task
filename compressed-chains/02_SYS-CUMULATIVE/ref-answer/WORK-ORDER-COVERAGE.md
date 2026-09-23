@@ -14,7 +14,7 @@ this chain.
 | SYS-01.3 | 4.3.2 unauthenticated protected access is 401/UNAUTHENTICATED | PASS | `cmd/app/main.go` `authenticatedActor` and `06_sys01.go` protected route; smoke assertion `SYS-RBAC-01` passes with 401. |
 | SYS-01.4 | 4.3.3 and 6.5.1 UI and service enforce the same decision | PARTIAL | Direct API gate is present; no actual City311 UI route or record operation is supplied. |
 | SYS-01.5 | management writes require independent authorization | PASS | Role grant/revoke and user creation now require an authenticated platform admin or explicit write permission. |
-| SYS-02.1 | 3.3.2 seeded staff login/logout | PASS | `07_sys02.go` verifies seeded credentials and removes the session on logout; local route smoke passes. |
+| SYS-02.1 | 3.3.2 seeded staff login/logout | PASS | `main.go` now seeds an active staff account from `SEED_STAFF_PASSWORD` with a bcrypt password hash; `07_sys02.go` verifies credentials and removes the session on logout. `sys_seed_test.go` rejects the former hard-coded password. |
 | SYS-02.2 | 7.5.1-7.5.4 OIDC/SAML, claim validation, linking, federated logout/errors | PARTIAL | OIDC discovery/token plumbing exists in `identity.go`; the external mock now provides deterministic SAML metadata/assertion, but product claim provisioning, consented linking, and callback logout are absent. |
 | SYS-02.3 | 6.5.2 secure auth-cookie attributes | PASS | `07_sys02.go` sets and clears an HttpOnly, SameSite=Lax cookie; Secure is enabled for `APP_ENV=production`. |
 | SYS-02.4 | 6.5.4 secret redaction | PARTIAL | Provider errors are generic and runtime secrets are not returned; complete browser/readback verification is unavailable. |
@@ -49,3 +49,12 @@ cookie issuance/revocation, password change/reset validation, settings stale
 version rejection, reminder lifecycle transitions, ICS UID import/export,
 attachment filename/MIME/size validation, report catalogue/CSV output, and
 template script rejection.
+
+The later release evaluation reached 74.91/100 (current 10/13 active
+contracts, inherited 18/37) but remained `RELEASE_FAIL`. The active SYS
+delivery contracts were missing a root `DELIVERY-NOTES.md`; the new notes now
+declare actual launch, configuration, seed and evidence fields. They explicitly
+mark PostgreSQL migrations as `not_implemented`, because the current product
+still stores records in JSON. No migration compliance is claimed. The seeded
+staff password now uses the declared environment input. The release must be
+rerun to establish the effect of these later changes.
