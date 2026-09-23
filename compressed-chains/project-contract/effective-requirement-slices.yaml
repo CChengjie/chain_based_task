@@ -1,3 +1,5 @@
+# Provisional reference mapping. Task separation remains owned by the chain
+# annotator; this file records the mapping used to review the current exemplars.
 version: 1
 kind: effective-requirement-slices
 authority: project-contract/chain-relations.yaml
@@ -15,36 +17,36 @@ selection:
   unresolved: any selector matching zero provisions is a slicing error
 owner_rules:
   - owner_chain: FND-CUMULATIVE
-    selectors: [RUNTIME-1.*, RUNTIME-2.*, RUNTIME-3.*]
+    selectors: [SYS-2.4.1, SYS-2.4.2, RUNTIME-1.*, RUNTIME-2.*, RUNTIME-3.*, RUNTIME-8.*, DOMAIN-13.1.7]
   - owner_chain: SYS-CUMULATIVE
-    selectors: [SYS-2.1.*, SYS-2.3.*, SYS-5.*, PLATFORM-1.*, PLATFORM-3.*, DOMAIN-1.*, HTTP-1.*, HTTP-2.*]
+    selectors: [SYS-2.1.*, SYS-2.3.*, SYS-5.1.*, SYS-5.2.*, SYS-5.3.*, SYS-5.5.*, SYS-5.6.*, SYS-5.7.*, PLATFORM-1.*, PLATFORM-3.*, DOMAIN-1.*, DOMAIN-8.*, DOMAIN-13.1.2, DOMAIN-13.1.3, DOMAIN-13.1.6, DOMAIN-13.1.8, HTTP-1.*, HTTP-2.*]
   - owner_chain: DATA-CUMULATIVE
     selectors: [DOMAIN-3.*, DOMAIN-4.*, DOMAIN-5.*, HTTP-3.*, HTTP-4.*]
   - owner_chain: CMP-CUMULATIVE
     selectors: [PLATFORM-2.*, PLATFORM-4.*, HTTP-7.*]
   - owner_chain: AUT-CUMULATIVE
-    selectors: [PLATFORM-5.*, DOMAIN-8.*, HTTP-8.*]
+    selectors: [SYS-5.4.*, PLATFORM-5.*, "HTTP-9.1.1[workflows]", HTTP-9.2.*]
   - owner_chain: FED-CUMULATIVE
-    selectors: [PLATFORM-6.*, DOMAIN-9.*, HTTP-9.*]
+    selectors: [PLATFORM-6.*, DOMAIN-9.*, HTTP-9.1.1, "HTTP-9.1.1[audit]", "HTTP-9.1.1[reports]", "HTTP-9.1.1[contact_export]", "HTTP-9.1.1[mail]", "HTTP-9.1.1[calendar]", "HTTP-9.1.1[operations]"]
   - owner_chain: RPT-CUMULATIVE
     selectors: [SYS-10.*, DOMAIN-10.*, HTTP-10.*]
   - owner_chain: WEB-CUMULATIVE
-    selectors: [SYS-2.2.*, HTTP-5.*]
+    selectors: [SYS-2.2.*, SYS-2.4.3, SYS-2.4.4, HTTP-5.*]
   - owner_chain: C311-CUMULATIVE
-    selectors: [SYS-6.*, SYS-7.*, SYS-8.*, SYS-9.*, SYS-11.*, SYS-12.*, DOMAIN-2.*, DOMAIN-6.*, DOMAIN-7.*, DOMAIN-11.*, EXTERNAL-1.*, EXTERNAL-2.*, EXTERNAL-3.*, EXTERNAL-4.*, EXTERNAL-5.*, EXTERNAL-6.*, EXTERNAL-7.*, HTTP-6.*, HTTP-11.*]
+    selectors: [SYS-2.4.5, SYS-2.4.6, SYS-6.*, SYS-7.*, SYS-8.*, SYS-9.*, SYS-11.*, SYS-12.*, DOMAIN-2.*, DOMAIN-6.*, DOMAIN-7.*, DOMAIN-11.*, DOMAIN-12.*, DOMAIN-13.1.1, DOMAIN-13.1.4, DOMAIN-13.1.5, DOMAIN-13.1.9, EXTERNAL-1.*, EXTERNAL-2.*, EXTERNAL-3.*, EXTERNAL-4.*, EXTERNAL-5.*, EXTERNAL-6.*, EXTERNAL-7.*, HTTP-6.*, HTTP-8.*, HTTP-11.*]
   - owner_chain: OPS-CUMULATIVE
     selectors: [SYS-13.*, RUNTIME-4.*, RUNTIME-5.*, RUNTIME-7.*, PLATFORM-7.*]
   - owner_chain: FIN-CUMULATIVE
     selectors: [SYS-1.*, SYS-3.*, SYS-4.*, SYS-14.*, RUNTIME-6.*]
 chains:
   - id: FND-CUMULATIVE
-    introduced: [RUNTIME-1.*, RUNTIME-2.*, RUNTIME-3.*]
+    introduced: [SYS-2.4.1, SYS-2.4.2, RUNTIME-1.*, RUNTIME-2.*, RUNTIME-3.*, RUNTIME-8.*, DOMAIN-13.1.7]
     inherited_from: []
     extended: []
     superseded: []
     final_gate: []
   - id: SYS-CUMULATIVE
-    introduced: [SYS-2.1.*, SYS-2.3.*, SYS-5.*, PLATFORM-1.*, PLATFORM-3.*, DOMAIN-1.*, HTTP-1.*, HTTP-2.*]
+    introduced: [SYS-2.1.*, SYS-2.3.*, SYS-5.1.*, SYS-5.2.*, SYS-5.3.*, SYS-5.5.*, SYS-5.6.*, SYS-5.7.*, PLATFORM-1.*, PLATFORM-3.*, DOMAIN-1.*, DOMAIN-8.*, DOMAIN-13.1.2, DOMAIN-13.1.3, DOMAIN-13.1.6, DOMAIN-13.1.8, HTTP-1.*, HTTP-2.*]
     inherited_from: [FND-CUMULATIVE]
     extended: []
     superseded: []
@@ -62,13 +64,13 @@ chains:
     superseded: []
     final_gate: []
   - id: AUT-CUMULATIVE
-    introduced: [PLATFORM-5.*, DOMAIN-8.*, HTTP-8.*]
+    introduced: [SYS-5.4.*, PLATFORM-5.*, "HTTP-9.1.1[workflows]", HTTP-9.2.*]
     inherited_from: [CMP-CUMULATIVE]
     extended: []
     superseded: []
     final_gate: []
   - id: FED-CUMULATIVE
-    introduced: [PLATFORM-6.*, DOMAIN-9.*, HTTP-9.*]
+    introduced: [PLATFORM-6.*, DOMAIN-9.*, HTTP-9.1.1, "HTTP-9.1.1[audit]", "HTTP-9.1.1[reports]", "HTTP-9.1.1[contact_export]", "HTTP-9.1.1[mail]", "HTTP-9.1.1[calendar]", "HTTP-9.1.1[operations]"]
     inherited_from: [AUT-CUMULATIVE]
     extended: []
     superseded: []
@@ -80,13 +82,13 @@ chains:
     superseded: []
     final_gate: []
   - id: WEB-CUMULATIVE
-    introduced: [SYS-2.2.*, HTTP-5.*]
+    introduced: [SYS-2.2.*, SYS-2.4.3, SYS-2.4.4, HTTP-5.*]
     inherited_from: [RPT-CUMULATIVE]
     extended: []
     superseded: []
     final_gate: []
   - id: C311-CUMULATIVE
-    introduced: [SYS-6.*, SYS-7.*, SYS-8.*, SYS-9.*, SYS-11.*, SYS-12.*, DOMAIN-2.*, DOMAIN-6.*, DOMAIN-7.*, DOMAIN-11.*, EXTERNAL-1.*, EXTERNAL-2.*, EXTERNAL-3.*, EXTERNAL-4.*, EXTERNAL-5.*, EXTERNAL-6.*, EXTERNAL-7.*, HTTP-6.*, HTTP-11.*]
+    introduced: [SYS-2.4.5, SYS-2.4.6, SYS-6.*, SYS-7.*, SYS-8.*, SYS-9.*, SYS-11.*, SYS-12.*, DOMAIN-2.*, DOMAIN-6.*, DOMAIN-7.*, DOMAIN-11.*, DOMAIN-12.*, DOMAIN-13.1.1, DOMAIN-13.1.4, DOMAIN-13.1.5, DOMAIN-13.1.9, EXTERNAL-1.*, EXTERNAL-2.*, EXTERNAL-3.*, EXTERNAL-4.*, EXTERNAL-5.*, EXTERNAL-6.*, EXTERNAL-7.*, HTTP-6.*, HTTP-8.*, HTTP-11.*]
     inherited_from: [WEB-CUMULATIVE]
     extended: [DATA-CUMULATIVE]
     superseded: []

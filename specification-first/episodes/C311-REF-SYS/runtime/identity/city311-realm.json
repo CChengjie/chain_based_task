@@ -1,0 +1,302 @@
+{
+  "realm": "city311",
+  "enabled": true,
+  "sslRequired": "none",
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "accessTokenLifespan": 300,
+  "clients": [
+    {
+      "clientId": "city311-crm",
+      "name": "City311 CRM",
+      "protocol": "openid-connect",
+      "enabled": true,
+      "publicClient": false,
+      "secret": "sys-local-oidc-client-secret",
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "redirectUris": [
+        "http://127.0.0.1:18080/api/v1/auth/oidc/callback"
+      ],
+      "webOrigins": [
+        "http://127.0.0.1:18080"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "http://127.0.0.1:18080/*"
+      },
+      "protocolMappers": [
+        {
+          "name": "actor_type",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-attribute-mapper",
+          "config": {
+            "user.attribute": "actor_type",
+            "claim.name": "actor_type",
+            "jsonType.label": "String",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "userinfo.token.claim": "true"
+          }
+        },
+        {
+          "name": "department_codes",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-attribute-mapper",
+          "config": {
+            "user.attribute": "department_codes",
+            "claim.name": "department_codes",
+            "jsonType.label": "String",
+            "multivalued": "true",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "userinfo.token.claim": "true"
+          }
+        },
+        {
+          "name": "district_codes",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-attribute-mapper",
+          "config": {
+            "user.attribute": "district_codes",
+            "claim.name": "district_codes",
+            "jsonType.label": "String",
+            "multivalued": "true",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "userinfo.token.claim": "true"
+          }
+        },
+        {
+          "name": "roles",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-attribute-mapper",
+          "config": {
+            "user.attribute": "city_roles",
+            "claim.name": "roles",
+            "jsonType.label": "String",
+            "multivalued": "true",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "userinfo.token.claim": "true"
+          }
+        }
+      ]
+    },
+    {
+      "clientId": "city311-crm-sp",
+      "name": "City311 CRM SAML",
+      "protocol": "saml",
+      "enabled": true,
+      "frontchannelLogout": true,
+      "redirectUris": [
+        "http://127.0.0.1:18080/api/v1/auth/saml/callback"
+      ],
+      "attributes": {
+        "saml.assertion.signature": "true",
+        "saml.server.signature": "true",
+        "saml.client.signature": "false",
+        "saml_name_id_format": "persistent",
+        "saml_assertion_consumer_url_post": "http://127.0.0.1:18080/api/v1/auth/saml/callback",
+        "saml_force_name_id_format": "true",
+        "saml.assertion.lifespan": "300"
+      },
+      "protocolMappers": [
+        {
+          "name": "email",
+          "protocol": "saml",
+          "protocolMapper": "saml-user-property-mapper",
+          "config": {
+            "user.attribute": "email",
+            "friendly.name": "email",
+            "attribute.name": "email",
+            "attribute.nameformat": "Basic"
+          }
+        },
+        {
+          "name": "displayName",
+          "protocol": "saml",
+          "protocolMapper": "saml-user-attribute-mapper",
+          "config": {
+            "user.attribute": "display_name",
+            "friendly.name": "displayName",
+            "attribute.name": "displayName",
+            "attribute.nameformat": "Basic"
+          }
+        },
+        {
+          "name": "actorType",
+          "protocol": "saml",
+          "protocolMapper": "saml-user-attribute-mapper",
+          "config": {
+            "user.attribute": "actor_type",
+            "friendly.name": "actorType",
+            "attribute.name": "actorType",
+            "attribute.nameformat": "Basic"
+          }
+        },
+        {
+          "name": "departmentCodes",
+          "protocol": "saml",
+          "protocolMapper": "saml-user-attribute-mapper",
+          "config": {
+            "user.attribute": "department_codes",
+            "friendly.name": "departmentCodes",
+            "attribute.name": "departmentCodes",
+            "attribute.nameformat": "Basic"
+          }
+        },
+        {
+          "name": "districtCodes",
+          "protocol": "saml",
+          "protocolMapper": "saml-user-attribute-mapper",
+          "config": {
+            "user.attribute": "district_codes",
+            "friendly.name": "districtCodes",
+            "attribute.name": "districtCodes",
+            "attribute.nameformat": "Basic"
+          }
+        },
+        {
+          "name": "roles",
+          "protocol": "saml",
+          "protocolMapper": "saml-user-attribute-mapper",
+          "config": {
+            "user.attribute": "city_roles",
+            "friendly.name": "roles",
+            "attribute.name": "roles",
+            "attribute.nameformat": "Basic"
+          }
+        }
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "federated.agent",
+      "email": "federated.agent@city.example",
+      "emailVerified": true,
+      "firstName": "Kwame",
+      "lastName": "Boateng",
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Sys-Local-Federated-2026!",
+          "temporary": false
+        }
+      ],
+      "attributes": {
+        "actor_type": [
+          "staff"
+        ],
+        "department_codes": [
+          "SANITATION"
+        ],
+        "district_codes": [
+          "SOUTH"
+        ],
+        "city_roles": [
+          "service_agent"
+        ],
+        "display_name": [
+          "Kwame Boateng"
+        ]
+      }
+    },
+    {
+      "username": "federated.manager",
+      "email": "publicworks.manager@city.example",
+      "emailVerified": true,
+      "firstName": "Alice",
+      "lastName": "Nguyen",
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Sys-Local-Federated-2026!",
+          "temporary": false
+        }
+      ],
+      "attributes": {
+        "actor_type": [
+          "staff"
+        ],
+        "department_codes": [
+          "PUBLIC_WORKS",
+          "STREETS"
+        ],
+        "district_codes": [
+          "NORTH",
+          "CENTRAL",
+          "SOUTH"
+        ],
+        "city_roles": [
+          "department_manager"
+        ],
+        "display_name": [
+          "Alice Nguyen"
+        ]
+      }
+    },
+    {
+      "username": "federated.resident",
+      "email": "omar.haddad@resident.example",
+      "emailVerified": true,
+      "firstName": "Omar",
+      "lastName": "Haddad",
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Sys-Local-Federated-2026!",
+          "temporary": false
+        }
+      ],
+      "attributes": {
+        "actor_type": [
+          "constituent"
+        ],
+        "department_codes": [],
+        "district_codes": [],
+        "city_roles": [
+          "constituent"
+        ],
+        "display_name": [
+          "Omar Haddad"
+        ]
+      }
+    },
+    {
+      "username": "federated.unverified",
+      "email": "unverified.person@resident.example",
+      "emailVerified": false,
+      "firstName": "Unverified",
+      "lastName": "Person",
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Sys-Local-Federated-2026!",
+          "temporary": false
+        }
+      ],
+      "attributes": {
+        "actor_type": [
+          "constituent"
+        ],
+        "department_codes": [],
+        "district_codes": [],
+        "city_roles": [
+          "constituent"
+        ],
+        "display_name": [
+          "Unverified Person"
+        ]
+      }
+    }
+  ]
+}
