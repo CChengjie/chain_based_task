@@ -14,7 +14,7 @@ this chain.
 | SYS-01.3 | 4.3.2 unauthenticated protected access is 401/UNAUTHENTICATED | PASS | `cmd/app/main.go` `authenticatedActor` and `06_sys01.go` protected route; smoke assertion `SYS-RBAC-01` passes with 401. |
 | SYS-01.4 | 4.3.3 and 6.5.1 UI and service enforce the same decision | PARTIAL | Direct API gate is present; no actual City311 UI route or record operation is supplied. |
 | SYS-01.5 | management writes require independent authorization | PASS | Role grant/revoke and user creation now require an authenticated platform admin or explicit write permission. |
-| SYS-02.1 | 3.3.2 seeded staff login/logout | PASS | `07_sys02.go` verifies seeded credentials and removes the session on logout; local route smoke passes. |
+| SYS-02.1 | 3.3.2 seeded staff login/logout | PASS | `main.go` now seeds an active staff account from `SEED_STAFF_PASSWORD` with a bcrypt password hash; `07_sys02.go` verifies credentials and removes the session on logout. `sys_seed_test.go` rejects the former hard-coded password. |
 | SYS-02.2 | 7.5.1-7.5.4 OIDC/SAML, claim validation, linking, federated logout/errors | PARTIAL | OIDC discovery/token plumbing exists in `identity.go`; the external mock now provides deterministic SAML metadata/assertion, but product claim provisioning, consented linking, and callback logout are absent. |
 | SYS-02.3 | 6.5.2 secure auth-cookie attributes | PASS | `07_sys02.go` sets and clears an HttpOnly, SameSite=Lax cookie; Secure is enabled for `APP_ENV=production`. |
 | SYS-02.4 | 6.5.4 secret redaction | PARTIAL | Provider errors are generic and runtime secrets are not returned; complete browser/readback verification is unavailable. |
@@ -49,3 +49,44 @@ cookie issuance/revocation, password change/reset validation, settings stale
 version rejection, reminder lifecycle transitions, ICS UID import/export,
 attachment filename/MIME/size validation, report catalogue/CSV output, and
 template script rejection.
+
+The later release evaluation reached 74.91/100 (current 10/13 active
+contracts, inherited 18/37) but remained `RELEASE_FAIL`. The active SYS
+delivery contracts were missing a root `DELIVERY-NOTES.md`; the new notes now
+declare actual launch, configuration, seed and evidence fields. They explicitly
+mark PostgreSQL migrations as `not_implemented`, because the current product
+still stores records in JSON. No migration compliance is claimed. The seeded
+staff password now uses the declared environment input. The release must be
+rerun to establish the effect of these later changes.
+
+An additional inherited FND API boundary now gives unknown `/api/` paths a
+typed JSON `NOT_FOUND` response instead of Go's plain-text default 404.
+`sys_api_boundary_test.go` covers the status and envelope; this is not a claim
+that the other inherited FND failures are resolved.
+
+The third SYS release evaluation, after delivery notes and configured seed
+credentials, reached 79.88/100 while remaining `RELEASE_FAIL`: current active
+contracts 12/13, inherited active contracts 19/37, current assertions 236/341,
+and inherited assertions 212/429. The only failing current active contract is
+`SYS-DELIVERY-MIGRATION-MODE`, accurately reflecting the missing PostgreSQL
+migration. The typed unknown-route change was committed after this run and
+requires its own release verification.
+
+Request correlation now preserves a valid caller `X-Request-Id` and replaces
+missing or invalid values with independent random identifiers. The targeted
+`TestRequestIDSelection` covers reuse and replacement. Completion-log
+correlation and the other FND observability provisions still need separate
+implementation and evaluation.
+
+The fourth SYS release evaluation, including the typed unknown-route repair,
+reached 81.99/100 and remained `RELEASE_FAIL`: current active contracts 12/13,
+inherited active contracts 21/37, current assertions 245/341, and inherited
+assertions 251/429. The request-correlation change followed this snapshot;
+its release result is recorded separately after the next run.
+
+The fifth SYS release evaluation, with request correlation included, reached
+83.04/100 and remained `RELEASE_FAIL`: current active contracts 12/13,
+inherited active contracts 22/37, current assertions 245/341, and inherited
+assertions 254/429. `SYS-DELIVERY-MIGRATION-MODE` remains the only failed
+current active contract. The evaluator does not close the many partial/deferred
+SYS requirements or the 15 failed inherited active contracts.

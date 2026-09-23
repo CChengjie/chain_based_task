@@ -1,15 +1,23 @@
 package main
 
 import (
+	"crypto/rand"
+	"encoding/hex"
 	"encoding/json"
 	"net/http"
 	"os"
 	"path/filepath"
+	"regexp"
 	"sync"
 	"time"
 )
 
-type user struct{ Email, Password, Department string }
+type user struct {
+	ID, Email, Password, PasswordHash, Department   string
+	LoginIdentifier, DisplayName, PreferredLanguage string
+	ActorType, ContactCategory, CreatedAt           string
+	Active, EmailOptOut                             bool
+}
 type resetToken struct {
 	Email     string    `json:"email"`
 	ExpiresAt time.Time `json:"expires_at"`
@@ -64,6 +72,10 @@ var registrations []feature
 func features() []feature { return registrations }
 
 func main() {
+	if invalid := validateSYSConfig(); invalid != "" {
+		_ = json.NewEncoder(os.Stderr).Encode(map[string]string{"level": "error", "component": "bootstrap", "event": "config_invalid", "input": invalid})
+		os.Exit(2)
+	}
 	dataPath := os.Getenv("DATA_PATH")
 	if dataPath == "" {
 		dataPath = "/data"
@@ -74,6 +86,7 @@ func main() {
 	for _, register := range features() {
 		register(s, mux)
 	}
+	registerSYSUnknownAPI(mux)
 	address := os.Getenv("HTTP_ADDR")
 	if address == "" {
 		address = ":8080"
@@ -81,6 +94,15 @@ func main() {
 	if err := http.ListenAndServe(address, requestID(mux)); err != nil {
 		panic(err)
 	}
+}
+
+// Work-order FND-03 (6.1-6.4): unknown API routes keep the public JSON error contract.
+func registerSYSUnknownAPI(mux *http.ServeMux) {
+	mux.HandleFunc("/api/", func(w http.ResponseWriter, _ *http.Request) {
+		jsonResponse(w, http.StatusNotFound, map[string]any{
+			"error": "NOT_FOUND", "message": "route not found", "retryable": false,
+		})
+	})
 }
 
 // State is persisted in the task volume so evaluator scenarios exercise a
@@ -113,7 +135,14 @@ func (s *state) load() {
 		s.attachments = map[string]attachment{}
 	}
 	if _, ok := s.users["staff@example.test"]; !ok {
-		s.users["staff@example.test"] = user{Email: "staff@example.test", Password: "correct-password", Department: "public-works"}
+		// Work-order SYS-02 (3.3.2, 10.5): seed credentials come from startup
+		// configuration and are never persisted as plaintext.
+		if password := os.Getenv("SEED_STAFF_PASSWORD"); password != "" {
+			hash, err := hashPassword(password)
+			if err == nil {
+				s.users["staff@example.test"] = user{Email: "staff@example.test", PasswordHash: hash, Department: "public-works", Active: true}
+			}
+		}
 	}
 }
 
@@ -175,7 +204,19 @@ func requireMethod(w http.ResponseWriter, r *http.Request, method string) bool {
 
 func requestID(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		w.Header().Set("X-Request-ID", "c311-fixed-request")
+		// Work-order FND-03 (7.1-7.5): reuse a safe caller ID or assign a fresh one.
+		id := r.Header.Get("X-Request-Id")
+		if !validRequestID.MatchString(id) {
+			bytes := make([]byte, 16)
+			if _, err := rand.Read(bytes); err != nil {
+				jsonResponse(w, http.StatusServiceUnavailable, map[string]any{"error": "TEMPORARILY_UNAVAILABLE", "message": "request unavailable", "retryable": true})
+				return
+			}
+			id = hex.EncodeToString(bytes)
+		}
+		w.Header().Set("X-Request-Id", id)
 		next.ServeHTTP(w, r)
 	})
 }
+
+var validRequestID = regexp.MustCompile(`^[A-Za-z0-9._-]{1,64}$`)
