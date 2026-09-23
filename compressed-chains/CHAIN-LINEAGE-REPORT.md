@@ -10,8 +10,8 @@ was preserved: changed files need functional review and release evaluation.
 
 | Edge | Missing in next B | Extra in next B | Changed | Exact lineage |
 | --- | ---: | ---: | ---: | --- |
-| FND -> SYS | 8 | 1,034 | 8 | FAIL |
-| SYS -> DATA | 11 | 0 | 8 | FAIL |
+| FND -> SYS | 0 | 0 | 0 | PASS (repaired 2026-09-23) |
+| SYS -> DATA | 18 | 0 | 14 | FAIL |
 | DATA -> CMP | 6 | 2 | 3 | FAIL |
 | CMP -> AUT | 9 | 2 | 3 | FAIL |
 | AUT -> FED | 6 | 2 | 3 | FAIL |
@@ -23,13 +23,13 @@ was preserved: changed files need functional review and release evaluation.
 
 All 11 answers retain B paths except CMP (missing `cmd/app/11_cmp_ui.go`)
 and FED (missing `app`). The `app` file in FED B is a checked-in Mach-O
-executable, not source. FND -> SYS is the largest architectural break: FND
-uses PostgreSQL, migrations, a translation catalogue, structured logging and
-metrics, while SYS replaces the app state and startup with a JSON-file adapter;
-the next SYS B also contains a separate 1,000+ file `reference-slice`.
-Blindly copying either tree would remove required behavior. SYS -> DATA then
-drops 11 SYS answer files, including identity/configuration handlers and
-tests. These are functional gaps, not just filename differences.
+executable, not source. FND -> SYS originally had the largest architectural
+break: the former SYS B replaced FND's PostgreSQL startup with a JSON-file
+adapter and contained a separate 1,000+ file `reference-slice`. SYS B has
+since been replaced with the exact FND answer and SYS ref-answer now carries
+the inherited runtime alongside SYS features. SYS -> DATA still drops
+inherited files and behavior. These are functional gaps, not just filename
+differences.
 
 Work-orders are available under `specification-first/episodes` for FND, SYS,
 DATA, CMP and AUT. Stages FED through FIN have no corresponding R work-order
@@ -73,10 +73,9 @@ documentation and import routes remain unimplemented; their failures persist.
 
 ## SYS follow-up
 
-SYS `ref-answer` retains every path in its own B, but this is not full
-cumulative inheritance: the FND answer still differs from SYS B by 8 missing,
-1,034 extra and 8 changed files. The SYS answer cannot be described as based
-on the FND answer until that boundary is reconciled.
+Before the boundary repair below, SYS `ref-answer` retained every path in its
+own B, but FND answer still differed from SYS B by 8 missing, 1,034 extra and
+8 changed files. At that time it was not full cumulative inheritance.
 
 Commit `62cfda4` restores FND's public help/vocabulary endpoints in SYS using
 the exact FND translation catalogue (matching SHA-256), while retaining SYS's
@@ -93,8 +92,37 @@ locally; Go tests pass. The second SYS release improved ref overall to
 embedded build identity now pass. Raw report:
 `02_SYS-CUMULATIVE/evaluation/evidence/.release-20260923120400-33372-574328478/report.md`.
 
-The gate remains `RELEASE_FAIL`. `SYS-DELIVERY-MIGRATION-MODE` still fails
+At that snapshot the gate remained `RELEASE_FAIL`. `SYS-DELIVERY-MIGRATION-MODE` failed
 because SYS persists its operational state in JSON rather than the required
 PostgreSQL schema. Ten inherited active contracts also still fail. Restoring
 individual FND behaviors in SYS ref-answer has not made the FND -> SYS B
 snapshot equal, nor propagated these fixes to DATA B.
+
+## FND -> SYS boundary repair
+
+Commit `75b65b7` replaced only `02_SYS-CUMULATIVE/B/customer-system` with the
+exact paths and bytes from FND ref-answer. The previous SYS B's 1,000+ file
+`reference-slice` and premature SYS handlers were removed from B. The FND
+source remains untouched; SYS ref-answer retains its SYS handlers. The lineage
+audit reports 0 missing, 0 extra, 0 changed files at this edge, and the new B
+passes `go test ./...`. `.DS_Store` is ignored by the source audit.
+
+Commit `3d92e8a` then brought FND's PostgreSQL readiness, sentinel,
+migrations, authenticated metrics, request logging, help schema, and build
+dependencies into SYS ref-answer while retaining SYS features. SYS ref-answer
+retains every file path from its new B. `go test ./...`, `go test -race ./cmd/app`,
+and `go vet ./cmd/app` pass.
+
+The subsequent SYS release reports B 68.48/100 and ref-answer 93.57/100
+(`RELEASE_FAIL`); ref inherited 419/429 assertions, ref current 245/341.
+Raw report: `02_SYS-CUMULATIVE/evaluation/evidence/.release-20260923122734-53337-19485806/report.md`.
+FND's inherited active contracts still include configuration-diagnostic,
+shutdown and delivery-notes failures. Shutdown timeline evidence records an
+orderly exit in one second for both B and ref, although both scored FAIL on
+assertions requiring fields absent from that timeline. This mismatch needs
+evaluator review rather than an invented product fix. FND and SYS delivery
+contracts also demand different *exact* YAML key sets (SYS adds
+`seed_accounts`), so one notes block cannot satisfy both literal exact-key
+checks. SYS operational state remains in JSON, so the SYS PostgreSQL migration
+contract remains unsatisfied. After the SYS ref-answer changes, SYS -> DATA B
+now has 18 missing and 14 changed files; it is not repaired here.

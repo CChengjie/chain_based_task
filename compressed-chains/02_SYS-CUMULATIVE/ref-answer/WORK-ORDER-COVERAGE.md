@@ -119,3 +119,27 @@ fails because `SYS-DELIVERY-MIGRATION-MODE` is not implemented; JSON state
 persistence is not a PostgreSQL migration. Ten inherited active contracts and
 many partial/deferred requirements remain open. No complete SYS compliance or
 next-B lineage is claimed.
+
+## Baseline lineage repair, 2026-09-23
+
+The SYS B tree is now an exact copy of FND ref-answer by relative path and
+SHA-256 content (0 missing, 0 extra, 0 changed; `.DS_Store` excluded). Its
+`go test ./...` passes. SYS ref-answer retains every new B file path and
+keeps the SYS-specific handlers. The ref-answer runtime now also carries FND
+PostgreSQL readiness and sentinel operations, initial help schema, request
+completion logging, authenticated route-bounded metrics, and the FND language
+catalogue. `go test ./...`, `go test -race ./cmd/app`, and `go vet ./cmd/app`
+pass for the integrated answer.
+
+The subsequent `evaluation/run.sh --release` reports B 68.48/100 and SYS
+ref-answer 93.57/100, but still `RELEASE_FAIL`. Ref inherited assertions are
+419/429 and current assertions are 245/341; current active contracts remain
+12/13. SYS product state is still persisted to JSON, not the required
+PostgreSQL migrations, so `SYS-DELIVERY-MIGRATION-MODE` is not claimed as
+fixed. FND and SYS work-orders require mutually different exact YAML key sets
+in one `DELIVERY-NOTES.md` block; both cannot pass literal exact-key checks
+without a contract/evaluator resolution. The shutdown timeline shows an
+orderly exit within one second, but both B and ref were scored FAIL by
+assertions expecting fields not present in the recorded timeline. These
+failures are documented rather than hidden. SYS ref-answer is also not yet
+the DATA B tree; that successor boundary remains for a separate repair.
