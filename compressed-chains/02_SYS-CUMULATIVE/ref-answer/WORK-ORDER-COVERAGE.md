@@ -71,3 +71,9 @@ and inherited assertions 212/429. The only failing current active contract is
 `SYS-DELIVERY-MIGRATION-MODE`, accurately reflecting the missing PostgreSQL
 migration. The typed unknown-route change was committed after this run and
 requires its own release verification.
+
+Request correlation now preserves a valid caller `X-Request-Id` and replaces
+missing or invalid values with independent random identifiers. The targeted
+`TestRequestIDSelection` covers reuse and replacement. Completion-log
+correlation and the other FND observability provisions still need separate
+implementation and evaluation.

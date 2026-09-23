@@ -1,10 +1,13 @@
 package main
 
 import (
+	"crypto/rand"
+	"encoding/hex"
 	"encoding/json"
 	"net/http"
 	"os"
 	"path/filepath"
+	"regexp"
 	"sync"
 	"time"
 )
@@ -201,7 +204,19 @@ func requireMethod(w http.ResponseWriter, r *http.Request, method string) bool {
 
 func requestID(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		w.Header().Set("X-Request-ID", "c311-fixed-request")
+		// Work-order FND-03 (7.1-7.5): reuse a safe caller ID or assign a fresh one.
+		id := r.Header.Get("X-Request-Id")
+		if !validRequestID.MatchString(id) {
+			bytes := make([]byte, 16)
+			if _, err := rand.Read(bytes); err != nil {
+				jsonResponse(w, http.StatusServiceUnavailable, map[string]any{"error": "TEMPORARILY_UNAVAILABLE", "message": "request unavailable", "retryable": true})
+				return
+			}
+			id = hex.EncodeToString(bytes)
+		}
+		w.Header().Set("X-Request-Id", id)
 		next.ServeHTTP(w, r)
 	})
 }
+
+var validRequestID = regexp.MustCompile(`^[A-Za-z0-9._-]{1,64}$`)
