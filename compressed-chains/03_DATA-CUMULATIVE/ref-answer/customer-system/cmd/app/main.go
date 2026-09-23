@@ -1,12 +1,15 @@
 package main
 
 import (
+	"crypto/rand"
 	"crypto/sha256"
+	"encoding/hex"
 	"encoding/json"
 	"fmt"
 	"net/http"
 	"os"
 	"path/filepath"
+	"regexp"
 	"sync"
 	"time"
 )
@@ -172,7 +175,24 @@ func forbidden(w http.ResponseWriter) {
 }
 
 func jsonResponse(w http.ResponseWriter, status int, body any) {
-	w.Header().Set("Content-Type", "application/json")
+	// DATA work-order 8.5-8.8: every application error below a served API
+	// root carries the same public envelope, including legacy SYS handlers.
+	if status >= 400 && status != 500 && status != 502 && status != 504 {
+		encoded, err := json.Marshal(body)
+		if err == nil {
+			var fields map[string]any
+			if json.Unmarshal(encoded, &fields) == nil && fields != nil {
+				if _, ok := fields["message"]; !ok {
+					fields["message"] = http.StatusText(status)
+				}
+				if _, ok := fields["retryable"]; !ok {
+					fields["retryable"] = false
+				}
+				body = fields
+			}
+		}
+	}
+	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(status)
 	_ = json.NewEncoder(w).Encode(body)
 }
@@ -188,7 +208,20 @@ func requireMethod(w http.ResponseWriter, r *http.Request, method string) bool {
 
 func requestID(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		w.Header().Set("X-Request-ID", "c311-fixed-request")
+		// FND work-order 7.1-7.3: preserve a safe caller correlation ID and
+		// generate an independent one for absent or invalid input.
+		id := r.Header.Get("X-Request-Id")
+		if !validDATARequestID.MatchString(id) {
+			var random [16]byte
+			if _, err := rand.Read(random[:]); err != nil {
+				http.Error(w, "request unavailable", http.StatusServiceUnavailable)
+				return
+			}
+			id = hex.EncodeToString(random[:])
+		}
+		w.Header().Set("X-Request-Id", id)
 		next.ServeHTTP(w, r)
 	})
 }
+
+var validDATARequestID = regexp.MustCompile(`^[A-Za-z0-9._-]{1,64}$`)
