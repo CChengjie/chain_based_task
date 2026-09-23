@@ -9,7 +9,12 @@ import (
 	"time"
 )
 
-type user struct{ Email, Password, Department string }
+type user struct {
+	ID, Email, Password, PasswordHash, Department   string
+	LoginIdentifier, DisplayName, PreferredLanguage string
+	ActorType, ContactCategory, CreatedAt           string
+	Active, EmailOptOut                             bool
+}
 type resetToken struct {
 	Email     string    `json:"email"`
 	ExpiresAt time.Time `json:"expires_at"`
