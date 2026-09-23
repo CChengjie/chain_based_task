@@ -4,6 +4,7 @@ import (
 	"crypto/rand"
 	"encoding/hex"
 	"encoding/json"
+	"fmt"
 	"net/http"
 	"os"
 	"path/filepath"
@@ -68,10 +69,16 @@ type persistedState struct {
 type feature func(*state, *http.ServeMux)
 
 var registrations []feature
+var buildVersion = "city311-development"
 
 func features() []feature { return registrations }
 
 func main() {
+	// FND work-order 2.4-2.5: version is independent of runtime configuration.
+	if len(os.Args) == 2 && os.Args[1] == "version" {
+		fmt.Println(buildVersion)
+		return
+	}
 	if invalid := validateSYSConfig(); invalid != "" {
 		_ = json.NewEncoder(os.Stderr).Encode(map[string]string{"level": "error", "component": "bootstrap", "event": "config_invalid", "input": invalid})
 		os.Exit(2)
