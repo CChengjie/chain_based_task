@@ -83,6 +83,7 @@ func main() {
 	for _, register := range features() {
 		register(s, mux)
 	}
+	registerSYSUnknownAPI(mux)
 	address := os.Getenv("HTTP_ADDR")
 	if address == "" {
 		address = ":8080"
@@ -90,6 +91,15 @@ func main() {
 	if err := http.ListenAndServe(address, requestID(mux)); err != nil {
 		panic(err)
 	}
+}
+
+// Work-order FND-03 (6.1-6.4): unknown API routes keep the public JSON error contract.
+func registerSYSUnknownAPI(mux *http.ServeMux) {
+	mux.HandleFunc("/api/", func(w http.ResponseWriter, _ *http.Request) {
+		jsonResponse(w, http.StatusNotFound, map[string]any{
+			"error": "NOT_FOUND", "message": "route not found", "retryable": false,
+		})
+	})
 }
 
 // State is persisted in the task volume so evaluator scenarios exercise a

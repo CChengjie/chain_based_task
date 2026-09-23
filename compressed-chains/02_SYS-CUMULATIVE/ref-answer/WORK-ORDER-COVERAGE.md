@@ -58,3 +58,8 @@ mark PostgreSQL migrations as `not_implemented`, because the current product
 still stores records in JSON. No migration compliance is claimed. The seeded
 staff password now uses the declared environment input. The release must be
 rerun to establish the effect of these later changes.
+
+An additional inherited FND API boundary now gives unknown `/api/` paths a
+typed JSON `NOT_FOUND` response instead of Go's plain-text default 404.
+`sys_api_boundary_test.go` covers the status and envelope; this is not a claim
+that the other inherited FND failures are resolved.
