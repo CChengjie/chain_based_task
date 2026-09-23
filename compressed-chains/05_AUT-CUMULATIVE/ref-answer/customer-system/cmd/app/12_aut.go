@@ -10,6 +10,7 @@ import (
 	"os"
 	"strconv"
 	"strings"
+	"sync"
 	"time"
 )
 
@@ -23,9 +24,15 @@ type workflowRecord struct {
 }
 type executionRecord struct {
 	ID, WorkflowID, Result, StartedAt, EndedAt, Error string
+	TokenAcquisition                                  string `json:"token_acquisition,omitempty"`
 }
 
 var autHTTPClient = &http.Client{Timeout: 5 * time.Second, CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}
+var workflowTokens = struct {
+	sync.Mutex
+	key, token string
+	expiresAt  time.Time
+}{}
 
 func autRunID() string {
 	if v := os.Getenv("CUSTOMER_MOCK_RUN_ID"); v != "" {
@@ -87,61 +94,113 @@ func autRequest(ctx context.Context, method, endpoint, token string, body any, o
 	}
 	return resp.StatusCode, nil
 }
+func workflowToken(ctx context.Context, force bool) (string, string, int, error) {
+	// Work-order 12.1-12.4, 12.10, 12.13, 12.19: cache only a still-valid token.
+	endpoint, id, secret := os.Getenv("WORKFLOW_OAUTH_TOKEN_URL"), os.Getenv("WORKFLOW_CLIENT_ID"), os.Getenv("WORKFLOW_CLIENT_SECRET")
+	key := endpoint + "\x00" + id + "\x00" + secret
+	workflowTokens.Lock()
+	defer workflowTokens.Unlock()
+	if !force && workflowTokens.key == key && workflowTokens.token != "" && time.Now().Before(workflowTokens.expiresAt) {
+		return workflowTokens.token, "REUSED", 0, nil
+	}
+	workflowTokens.key, workflowTokens.token = key, ""
+	form := url.Values{"grant_type": {"client_credentials"}, "scope": {"workflow.execute"}}
+	req, err := http.NewRequestWithContext(ctx, http.MethodPost, endpoint, strings.NewReader(form.Encode()))
+	if err != nil {
+		return "", "FAILED", 0, err
+	}
+	req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+	req.SetBasicAuth(id, secret)
+	resp, err := autHTTPClient.Do(req)
+	if err != nil {
+		return "", "FAILED", 0, err
+	}
+	defer resp.Body.Close()
+	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
+		return "", "FAILED", resp.StatusCode, fmt.Errorf("oauth token endpoint returned HTTP %d", resp.StatusCode)
+	}
+	var tokenResponse struct {
+		AccessToken string          `json:"access_token"`
+		ExpiresIn   json.RawMessage `json:"expires_in"`
+	}
+	if json.NewDecoder(resp.Body).Decode(&tokenResponse) != nil || tokenResponse.AccessToken == "" {
+		return "", "FAILED", resp.StatusCode, fmt.Errorf("invalid oauth token response")
+	}
+	var seconds int
+	if err := json.Unmarshal(tokenResponse.ExpiresIn, &seconds); err != nil {
+		var value string
+		if json.Unmarshal(tokenResponse.ExpiresIn, &value) == nil {
+			seconds, _ = strconv.Atoi(value)
+		}
+	}
+	workflowTokens.token = tokenResponse.AccessToken
+	if seconds > 0 {
+		// Leave a small margin so a token does not expire during the target request.
+		workflowTokens.expiresAt = time.Now().Add(time.Duration(seconds)*time.Second - time.Second)
+	}
+	return tokenResponse.AccessToken, "ACQUIRED", 0, nil
+}
+
 func workflowAction(ctx context.Context, handle, executionID string) (int, error) {
-	// Work-order 12.1-12.7, 12.15, 12.21: use the acquired token and one stable action key.
+	status, _, err := workflowActionDetailed(ctx, handle, executionID)
+	return status, err
+}
+
+func workflowActionDetailed(ctx context.Context, handle, executionID string) (int, string, error) {
+	// Work-order 12.5-12.7, 12.10, 12.15, 12.20-12.21: stable request across one token refresh.
 	base := strings.TrimRight(os.Getenv("WORKFLOW_API_BASE_URL"), "/")
 	if base == "" {
-		return 0, nil
+		return 0, "FAILED", fmt.Errorf("workflow target is not configured")
 	}
-	token := ""
-	if tokenURL := os.Getenv("WORKFLOW_OAUTH_TOKEN_URL"); tokenURL != "" {
-		form := url.Values{"grant_type": {"client_credentials"}, "scope": {"workflow.execute"}}
-		req, err := http.NewRequestWithContext(ctx, http.MethodPost, tokenURL, strings.NewReader(form.Encode()))
-		if err != nil {
-			return 0, err
-		}
-		req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
-		if id, secret := os.Getenv("WORKFLOW_CLIENT_ID"), os.Getenv("WORKFLOW_CLIENT_SECRET"); id != "" && secret != "" {
-			req.SetBasicAuth(id, secret)
-		}
-		resp, err := autHTTPClient.Do(req)
-		if err != nil {
-			return 0, err
-		}
-		defer resp.Body.Close()
-		if resp.StatusCode < 200 || resp.StatusCode >= 300 {
-			return resp.StatusCode, fmt.Errorf("oauth token endpoint returned HTTP %d", resp.StatusCode)
-		}
-		var tokenResponse struct {
-			AccessToken string `json:"access_token"`
-		}
-		if json.NewDecoder(resp.Body).Decode(&tokenResponse) != nil || tokenResponse.AccessToken == "" {
-			return resp.StatusCode, fmt.Errorf("invalid oauth token response")
-		}
-		token = tokenResponse.AccessToken
+	token, acquisition, status, err := workflowToken(ctx, false)
+	if err != nil {
+		return status, acquisition, err
 	}
 	key := executionID + "-0"
 	body, err := json.Marshal(map[string]any{"action": handle, "request_id": key, "payload": map[string]any{}})
 	if err != nil {
-		return 0, err
+		return 0, acquisition, err
 	}
-	req, err := http.NewRequestWithContext(ctx, http.MethodPost, base+"/api/v1/actions/accepted", bytes.NewReader(body))
-	if err != nil {
-		return 0, err
+	for attempt := 0; attempt < 2; attempt++ {
+		req, err := http.NewRequestWithContext(ctx, http.MethodPost, base+"/api/v1/actions/accepted", bytes.NewReader(body))
+		if err != nil {
+			return 0, acquisition, err
+		}
+		req.Header.Set("Authorization", "Bearer "+token)
+		req.Header.Set("Content-Type", "application/json")
+		req.Header.Set("Idempotency-Key", key)
+		req.Header.Set("X-Benchmark-Run-Id", autRunID())
+		resp, err := autHTTPClient.Do(req)
+		if err != nil {
+			return 0, acquisition, err
+		}
+		var outcome struct {
+			Error string `json:"error"`
+		}
+		if resp.StatusCode == http.StatusUnauthorized {
+			_ = json.NewDecoder(resp.Body).Decode(&outcome)
+		}
+		resp.Body.Close()
+		if resp.StatusCode == http.StatusUnauthorized && outcome.Error == "INVALID_TOKEN" && attempt == 0 {
+			token, acquisition, status, err = workflowToken(ctx, true)
+			if err != nil {
+				return status, acquisition, err
+			}
+			continue
+		}
+		if resp.StatusCode == http.StatusUnauthorized && outcome.Error == "INVALID_TOKEN" {
+			workflowTokens.Lock()
+			if workflowTokens.token == token {
+				workflowTokens.token = ""
+			}
+			workflowTokens.Unlock()
+		}
+		if resp.StatusCode < 200 || resp.StatusCode >= 300 {
+			return resp.StatusCode, acquisition, fmt.Errorf("workflow target returned HTTP %d", resp.StatusCode)
+		}
+		return resp.StatusCode, acquisition, nil
 	}
-	req.Header.Set("Authorization", "Bearer "+token)
-	req.Header.Set("Content-Type", "application/json")
-	req.Header.Set("Idempotency-Key", key)
-	req.Header.Set("X-Benchmark-Run-Id", autRunID())
-	resp, err := autHTTPClient.Do(req)
-	if err != nil {
-		return 0, err
-	}
-	defer resp.Body.Close()
-	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
-		return resp.StatusCode, fmt.Errorf("workflow target returned HTTP %d", resp.StatusCode)
-	}
-	return resp.StatusCode, nil
+	return 0, acquisition, fmt.Errorf("workflow target rejected refreshed token")
 }
 func firstEnv(keys ...string) string {
 	for _, key := range keys {
@@ -289,7 +348,7 @@ func registerAUT(s *state, mux *http.ServeMux) {
 		if action == "trigger" {
 			started := time.Now().UTC().Format(time.RFC3339)
 			executionID := fmt.Sprintf("%s-%d", id, rec.Executions+1)
-			targetStatus, err := workflowAction(r.Context(), rec.Handle, executionID)
+			targetStatus, acquisition, err := workflowActionDetailed(r.Context(), rec.Handle, executionID)
 			s.mu.Lock()
 			rec = s.workflows[id]
 			rec.Executions++
@@ -300,7 +359,7 @@ func registerAUT(s *state, mux *http.ServeMux) {
 				resultStatus = "FAILED"
 				resultError = "workflow target unavailable"
 			}
-			s.executions = append(s.executions, executionRecord{ID: fmt.Sprintf("%s-%d", id, rec.Executions), WorkflowID: id, Result: resultStatus, StartedAt: started, EndedAt: time.Now().UTC().Format(time.RFC3339), Error: resultError})
+			s.executions = append(s.executions, executionRecord{ID: fmt.Sprintf("%s-%d", id, rec.Executions), WorkflowID: id, Result: resultStatus, StartedAt: started, EndedAt: time.Now().UTC().Format(time.RFC3339), Error: resultError, TokenAcquisition: acquisition})
 			s.saveLocked()
 			s.mu.Unlock()
 			if err != nil {

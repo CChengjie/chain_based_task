@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
+	"strconv"
 	"sync"
 	"sync/atomic"
 	"testing"
@@ -136,5 +137,99 @@ func TestWorkflowActionDoesNotFollowCrossOriginRedirect(t *testing.T) {
 	status, err := workflowAction(context.Background(), "dispatch", "execution-2")
 	if err == nil || status != http.StatusTemporaryRedirect || leaked {
 		t.Fatalf("redirect status=%d err=%v leaked=%v", status, err, leaked)
+	}
+}
+
+func TestWorkflowTokenReuseExpiryAndInvalidToken(t *testing.T) {
+	var acquisitions, targets atomic.Int32
+	var reject atomic.Bool
+	mux := http.NewServeMux()
+	mux.HandleFunc("/token", func(w http.ResponseWriter, r *http.Request) {
+		n := acquisitions.Add(1)
+		jsonResponse(w, 200, map[string]any{"access_token": "token-" + strconv.Itoa(int(n)), "expires_in": 3600})
+	})
+	mux.HandleFunc("/api/v1/actions/accepted", func(w http.ResponseWriter, r *http.Request) {
+		targets.Add(1)
+		if reject.Swap(false) {
+			jsonResponse(w, 401, map[string]string{"error": "INVALID_TOKEN"})
+			return
+		}
+		jsonResponse(w, 200, map[string]string{"status": "accepted"})
+	})
+	srv := httptest.NewServer(mux)
+	defer srv.Close()
+	t.Setenv("WORKFLOW_OAUTH_TOKEN_URL", srv.URL+"/token")
+	t.Setenv("WORKFLOW_API_BASE_URL", srv.URL)
+	t.Setenv("WORKFLOW_CLIENT_ID", "client")
+	t.Setenv("WORKFLOW_CLIENT_SECRET", "secret")
+	for i := 0; i < 2; i++ {
+		status, acquisition, err := workflowActionDetailed(context.Background(), "dispatch", "reuse-"+strconv.Itoa(i))
+		if err != nil || status != 200 || acquisition != []string{"ACQUIRED", "REUSED"}[i] {
+			t.Fatalf("call %d: status=%d acquisition=%s err=%v", i, status, acquisition, err)
+		}
+	}
+	if acquisitions.Load() != 1 {
+		t.Fatalf("cached token fetched %d times", acquisitions.Load())
+	}
+	reject.Store(true)
+	status, acquisition, err := workflowActionDetailed(context.Background(), "dispatch", "refresh")
+	if err != nil || status != 200 || acquisition != "ACQUIRED" || acquisitions.Load() != 2 || targets.Load() != 4 {
+		t.Fatalf("refresh: status=%d acquisition=%s fetches=%d targets=%d err=%v", status, acquisition, acquisitions.Load(), targets.Load(), err)
+	}
+	workflowTokens.Lock()
+	workflowTokens.expiresAt = time.Now().Add(-time.Second)
+	workflowTokens.Unlock()
+	_, acquisition, err = workflowActionDetailed(context.Background(), "dispatch", "expired")
+	if err != nil || acquisition != "ACQUIRED" || acquisitions.Load() != 3 {
+		t.Fatalf("expiry: acquisition=%s fetches=%d err=%v", acquisition, acquisitions.Load(), err)
+	}
+}
+
+func TestWorkflowSecondInvalidTokenIsTerminal(t *testing.T) {
+	var acquisitions, targets atomic.Int32
+	mux := http.NewServeMux()
+	mux.HandleFunc("/token", func(w http.ResponseWriter, r *http.Request) {
+		acquisitions.Add(1)
+		jsonResponse(w, 200, map[string]any{"access_token": "rejected", "expires_in": 3600})
+	})
+	mux.HandleFunc("/api/v1/actions/accepted", func(w http.ResponseWriter, r *http.Request) {
+		targets.Add(1)
+		jsonResponse(w, 401, map[string]string{"error": "INVALID_TOKEN"})
+	})
+	srv := httptest.NewServer(mux)
+	defer srv.Close()
+	t.Setenv("WORKFLOW_OAUTH_TOKEN_URL", srv.URL+"/token")
+	t.Setenv("WORKFLOW_API_BASE_URL", srv.URL)
+	t.Setenv("WORKFLOW_CLIENT_ID", "client")
+	t.Setenv("WORKFLOW_CLIENT_SECRET", "secret")
+	status, acquisition, err := workflowActionDetailed(context.Background(), "dispatch", "terminal")
+	if err == nil || status != 401 || acquisition != "ACQUIRED" || acquisitions.Load() != 2 || targets.Load() != 2 {
+		t.Fatalf("status=%d acquisition=%s fetches=%d targets=%d err=%v", status, acquisition, acquisitions.Load(), targets.Load(), err)
+	}
+}
+
+func TestWorkflowRefreshFailureDoesNotSendAnotherTargetRequest(t *testing.T) {
+	var acquisitions, targets atomic.Int32
+	mux := http.NewServeMux()
+	mux.HandleFunc("/token", func(w http.ResponseWriter, r *http.Request) {
+		if acquisitions.Add(1) == 1 {
+			jsonResponse(w, 200, map[string]any{"access_token": "revoked", "expires_in": 3600})
+			return
+		}
+		jsonResponse(w, 401, map[string]string{"error": "INVALID_CLIENT"})
+	})
+	mux.HandleFunc("/api/v1/actions/accepted", func(w http.ResponseWriter, r *http.Request) {
+		targets.Add(1)
+		jsonResponse(w, 401, map[string]string{"error": "INVALID_TOKEN"})
+	})
+	srv := httptest.NewServer(mux)
+	defer srv.Close()
+	t.Setenv("WORKFLOW_OAUTH_TOKEN_URL", srv.URL+"/token")
+	t.Setenv("WORKFLOW_API_BASE_URL", srv.URL)
+	t.Setenv("WORKFLOW_CLIENT_ID", "client")
+	t.Setenv("WORKFLOW_CLIENT_SECRET", "secret")
+	status, acquisition, err := workflowActionDetailed(context.Background(), "dispatch", "revoked")
+	if err == nil || status != 401 || acquisition != "FAILED" || targets.Load() != 1 || acquisitions.Load() != 2 {
+		t.Fatalf("status=%d acquisition=%s targets=%d fetches=%d err=%v", status, acquisition, targets.Load(), acquisitions.Load(), err)
 	}
 }
