@@ -15110,7 +15110,9 @@
           "assertion_ids": [
             "data.gateway.unauthenticated-error",
             "data.export.unauthenticated-error",
-            "data.imports.unauthenticated-error"
+            "data.imports.unauthenticated-error",
+            "data.export.no-bearer.status",
+            "data.export.no-bearer.error"
           ]
         }
       ],
@@ -15224,7 +15226,7 @@
       "prerequisites": [
 
       ],
-      "coverage": "deferred",
+      "coverage": "partial",
       "aggregation": "all_observables",
       "requirement_source_refs": [
         {
@@ -15245,21 +15247,30 @@
           "statement": "The application MUST read the active inputs the supplied system already reads, and in addition the following:\n\n| Input | Required form |\n| --- | --- |\n| `GATEWAY_SINK_SECRET` | A non-empty sink signing secret of at least 32 characters. |\n| `OAUTH_AUDIENCE` | A non-empty audience value the City's identity provider issues integration tokens for. |\n| `EXPORT_PAGE_SIZE_DEFAULT` | An integer between 1 and 100. |",
           "evaluator_kind": "integration",
           "assertion_ids": [
-
+            "data.config.sink-missing.read",
+            "data.config.sink-short.read",
+            "data.config.audience-missing.read",
+            "data.config.audience-blank.read",
+            "data.config.page-missing.read",
+            "data.config.page-nonnumeric.read",
+            "data.config.page-below.read",
+            "data.config.page-above.read",
+            "data.config.restore-listener"
           ]
         }
       ],
       "evidence_classes": [
-
+        "runtime",
+        "negative_validation"
       ],
       "evidence_strength": "medium",
       "limitations": [
-        "Startup configuration validation requires the companion runtime configuration and process-launch matrix, which are outside the evaluator boundary."
+        "The startup matrix exercises representative DATA inputs; the final closed listener state does not prove that the listener never opened, and the JSON log matcher does not prove that the diagnostic is the only object."
       ],
       "unverified_observable_ids": [
         "data.provision.3-1.outcome"
       ],
-      "coverage_reason": "Startup configuration validation requires the companion runtime configuration and process-launch matrix, which are outside the evaluator boundary."
+      "coverage_reason": "Representative DATA startup variants verify non-zero exit and a matching diagnostic; listener timing and the universal requirement over active inputs remain partially verified."
     },
     {
       "contract_id": "DATA-PROV-3-2",
@@ -15269,7 +15280,7 @@
       "prerequisites": [
         "DATA-PROV-3-1"
       ],
-      "coverage": "deferred",
+      "coverage": "partial",
       "aggregation": "all_observables",
       "requirement_source_refs": [
         {
@@ -15290,21 +15301,29 @@
           "statement": "The application MUST complete syntactic validation of every active input before opening its HTTP listener.",
           "evaluator_kind": "integration",
           "assertion_ids": [
-
+            "data.config.sink-missing.prelisten",
+            "data.config.sink-short.prelisten",
+            "data.config.audience-missing.prelisten",
+            "data.config.audience-blank.prelisten",
+            "data.config.page-missing.prelisten",
+            "data.config.page-nonnumeric.prelisten",
+            "data.config.page-below.prelisten",
+            "data.config.page-above.prelisten"
           ]
         }
       ],
       "evidence_classes": [
-
+        "runtime",
+        "negative_validation"
       ],
       "evidence_strength": "medium",
       "limitations": [
-        "Startup configuration validation requires the companion runtime configuration and process-launch matrix, which are outside the evaluator boundary."
+        "The startup matrix exercises representative DATA inputs; the final closed listener state does not prove that the listener never opened, and the JSON log matcher does not prove that the diagnostic is the only object."
       ],
       "unverified_observable_ids": [
         "data.provision.3-2.outcome"
       ],
-      "coverage_reason": "Startup configuration validation requires the companion runtime configuration and process-launch matrix, which are outside the evaluator boundary."
+      "coverage_reason": "Representative DATA startup variants verify non-zero exit and a matching diagnostic; listener timing and the universal requirement over active inputs remain partially verified."
     },
     {
       "contract_id": "DATA-PROV-3-3",
@@ -15314,7 +15333,7 @@
       "prerequisites": [
         "DATA-PROV-3-2"
       ],
-      "coverage": "deferred",
+      "coverage": "partial",
       "aggregation": "all_observables",
       "requirement_source_refs": [
         {
@@ -15335,21 +15354,29 @@
           "statement": "A missing or malformed active input MUST cause the application process to exit with a non-zero status.",
           "evaluator_kind": "integration",
           "assertion_ids": [
-
+            "data.config.sink-missing.exit",
+            "data.config.sink-short.exit",
+            "data.config.audience-missing.exit",
+            "data.config.audience-blank.exit",
+            "data.config.page-missing.exit",
+            "data.config.page-nonnumeric.exit",
+            "data.config.page-below.exit",
+            "data.config.page-above.exit"
           ]
         }
       ],
       "evidence_classes": [
-
+        "runtime",
+        "negative_validation"
       ],
       "evidence_strength": "medium",
       "limitations": [
-        "Startup configuration validation requires the companion runtime configuration and process-launch matrix, which are outside the evaluator boundary."
+        "The startup matrix exercises representative DATA inputs; the final closed listener state does not prove that the listener never opened, and the JSON log matcher does not prove that the diagnostic is the only object."
       ],
       "unverified_observable_ids": [
         "data.provision.3-3.outcome"
       ],
-      "coverage_reason": "Startup configuration validation requires the companion runtime configuration and process-launch matrix, which are outside the evaluator boundary."
+      "coverage_reason": "Representative DATA startup variants verify non-zero exit and a matching diagnostic; listener timing and the universal requirement over active inputs remain partially verified."
     },
     {
       "contract_id": "DATA-PROV-3-4",
@@ -15359,7 +15386,7 @@
       "prerequisites": [
 
       ],
-      "coverage": "deferred",
+      "coverage": "partial",
       "aggregation": "all_observables",
       "requirement_source_refs": [
         {
@@ -15380,21 +15407,29 @@
           "statement": "The diagnostic for a missing or malformed active input MUST be one JSON object containing `level` with value `error`, `component` with value `bootstrap`, `event` with value `config_invalid`, and `input` naming the invalid input.",
           "evaluator_kind": "integration",
           "assertion_ids": [
-
+            "data.config.sink-missing.diagnostic",
+            "data.config.sink-short.diagnostic",
+            "data.config.audience-missing.diagnostic",
+            "data.config.audience-blank.diagnostic",
+            "data.config.page-missing.diagnostic",
+            "data.config.page-nonnumeric.diagnostic",
+            "data.config.page-below.diagnostic",
+            "data.config.page-above.diagnostic"
           ]
         }
       ],
       "evidence_classes": [
-
+        "runtime",
+        "negative_validation"
       ],
       "evidence_strength": "medium",
       "limitations": [
-        "Startup configuration validation requires the companion runtime configuration and process-launch matrix, which are outside the evaluator boundary."
+        "The startup matrix exercises representative DATA inputs; the final closed listener state does not prove that the listener never opened, and the JSON log matcher does not prove that the diagnostic is the only object."
       ],
       "unverified_observable_ids": [
         "data.provision.3-4.outcome"
       ],
-      "coverage_reason": "Startup configuration validation requires the companion runtime configuration and process-launch matrix, which are outside the evaluator boundary."
+      "coverage_reason": "Representative DATA startup variants verify non-zero exit and a matching diagnostic; listener timing and the universal requirement over active inputs remain partially verified."
     },
     {
       "contract_id": "DATA-PROV-4-1",
@@ -20011,7 +20046,7 @@
       "prerequisites": [
 
       ],
-      "coverage": "deferred",
+      "coverage": "active",
       "aggregation": "all_observables",
       "requirement_source_refs": [
         {
@@ -20032,21 +20067,20 @@
           "statement": "The application MUST expose `POST /api/gateway/sink/{sink_key}` to an unauthenticated caller presenting a valid signature.",
           "evaluator_kind": "integration",
           "assertion_ids": [
-
+            "data.sink.accept.status"
           ]
         }
       ],
       "evidence_classes": [
-
+        "runtime",
+        "negative_validation"
       ],
       "evidence_strength": "medium",
       "limitations": [
-        "Signed sink behavior requires deterministic signature, timestamp, receipt, and replay fixtures; companion runtime inputs are unresolved."
+        "One valid signed anonymous request is exercised; other sink keys are outside this case."
       ],
-      "unverified_observable_ids": [
-        "data.provision.11-1.outcome"
-      ],
-      "coverage_reason": "Signed sink behavior requires deterministic signature, timestamp, receipt, and replay fixtures; companion runtime inputs are unresolved."
+      "unverified_observable_ids": [],
+      "coverage_reason": "The signed sink fixture executes the mapped HTTP outcome; limitations distinguish representative behavior from untested variants."
     },
     {
       "contract_id": "DATA-PROV-11-2",
@@ -20191,7 +20225,7 @@
       "prerequisites": [
 
       ],
-      "coverage": "deferred",
+      "coverage": "active",
       "aggregation": "all_observables",
       "requirement_source_refs": [
         {
@@ -20212,21 +20246,21 @@
           "statement": "A request whose signature does not match MUST return HTTP 401 with `error` value `INVALID_SIGNATURE`.",
           "evaluator_kind": "integration",
           "assertion_ids": [
-
+            "data.sink.invalid.status",
+            "data.sink.invalid.error"
           ]
         }
       ],
       "evidence_classes": [
-
+        "runtime",
+        "negative_validation"
       ],
       "evidence_strength": "medium",
       "limitations": [
-        "Signed sink behavior requires deterministic signature, timestamp, receipt, and replay fixtures; companion runtime inputs are unresolved."
+        "A wrong HMAC is tested; malformed signature encodings are outside this case."
       ],
-      "unverified_observable_ids": [
-        "data.provision.11-5.outcome"
-      ],
-      "coverage_reason": "Signed sink behavior requires deterministic signature, timestamp, receipt, and replay fixtures; companion runtime inputs are unresolved."
+      "unverified_observable_ids": [],
+      "coverage_reason": "The signed sink fixture executes the mapped HTTP outcome; limitations distinguish representative behavior from untested variants."
     },
     {
       "contract_id": "DATA-PROV-11-6",
@@ -20236,7 +20270,7 @@
       "prerequisites": [
 
       ],
-      "coverage": "deferred",
+      "coverage": "partial",
       "aggregation": "all_observables",
       "requirement_source_refs": [
         {
@@ -20257,21 +20291,23 @@
           "statement": "A request whose timestamp is more than 300 seconds from the server's clock MUST return the response in provision 11.5.",
           "evaluator_kind": "integration",
           "assertion_ids": [
-
+            "data.sink.expired.status",
+            "data.sink.expired.error"
           ]
         }
       ],
       "evidence_classes": [
-
+        "runtime",
+        "negative_validation"
       ],
       "evidence_strength": "medium",
       "limitations": [
-        "Signed sink behavior requires deterministic signature, timestamp, receipt, and replay fixtures; companion runtime inputs are unresolved."
+        "An expired correctly signed timestamp is tested; future timestamps and the exact 300-second boundary are not."
       ],
       "unverified_observable_ids": [
         "data.provision.11-6.outcome"
       ],
-      "coverage_reason": "Signed sink behavior requires deterministic signature, timestamp, receipt, and replay fixtures; companion runtime inputs are unresolved."
+      "coverage_reason": "The signed sink fixture executes the mapped HTTP outcome; limitations distinguish representative behavior from untested variants."
     },
     {
       "contract_id": "DATA-PROV-11-7",
@@ -20416,7 +20452,7 @@
       "prerequisites": [
 
       ],
-      "coverage": "deferred",
+      "coverage": "partial",
       "aggregation": "all_observables",
       "requirement_source_refs": [
         {
@@ -20437,21 +20473,23 @@
           "statement": "A repeated `message_id` for the same `sink_key` MUST return the original outcome.",
           "evaluator_kind": "integration",
           "assertion_ids": [
-
+            "data.sink.replay.status",
+            "data.sink.replay.receipt"
           ]
         }
       ],
       "evidence_classes": [
-
+        "runtime",
+        "negative_validation"
       ],
       "evidence_strength": "medium",
       "limitations": [
-        "Signed sink behavior requires deterministic signature, timestamp, receipt, and replay fixtures; companion runtime inputs are unresolved."
+        "One accepted message is replayed for the same key; rejected outcomes and cross-key independence are not tested."
       ],
       "unverified_observable_ids": [
         "data.provision.11-10.outcome"
       ],
-      "coverage_reason": "Signed sink behavior requires deterministic signature, timestamp, receipt, and replay fixtures; companion runtime inputs are unresolved."
+      "coverage_reason": "The signed sink fixture executes the mapped HTTP outcome; limitations distinguish representative behavior from untested variants."
     },
     {
       "contract_id": "DATA-PROV-11-11",
@@ -20506,7 +20544,7 @@
       "prerequisites": [
 
       ],
-      "coverage": "deferred",
+      "coverage": "partial",
       "aggregation": "all_observables",
       "requirement_source_refs": [
         {
@@ -20527,21 +20565,22 @@
           "statement": "An accepted sink request MUST return HTTP 202 with its `message_id`.",
           "evaluator_kind": "integration",
           "assertion_ids": [
-
+            "data.sink.accept.message"
           ]
         }
       ],
       "evidence_classes": [
-
+        "runtime",
+        "negative_validation"
       ],
       "evidence_strength": "medium",
       "limitations": [
-        "Signed sink behavior requires deterministic signature, timestamp, receipt, and replay fixtures; companion runtime inputs are unresolved."
+        "One accepted signed request verifies its message ID; broader sink processing is assessed separately."
       ],
       "unverified_observable_ids": [
         "data.provision.11-12.outcome"
       ],
-      "coverage_reason": "Signed sink behavior requires deterministic signature, timestamp, receipt, and replay fixtures; companion runtime inputs are unresolved."
+      "coverage_reason": "The signed sink fixture executes the mapped HTTP outcome; limitations distinguish representative behavior from untested variants."
     },
     {
       "contract_id": "DATA-PROV-11-13",
@@ -20551,7 +20590,7 @@
       "prerequisites": [
 
       ],
-      "coverage": "deferred",
+      "coverage": "active",
       "aggregation": "all_observables",
       "requirement_source_refs": [
         {
@@ -20572,21 +20611,21 @@
           "statement": "An unknown `sink_key` MUST return HTTP 404 with `error` value `NOT_FOUND`.",
           "evaluator_kind": "integration",
           "assertion_ids": [
-
+            "data.sink.unknown.status",
+            "data.sink.unknown.error"
           ]
         }
       ],
       "evidence_classes": [
-
+        "runtime",
+        "negative_validation"
       ],
       "evidence_strength": "medium",
       "limitations": [
-        "Signed sink behavior requires deterministic signature, timestamp, receipt, and replay fixtures; companion runtime inputs are unresolved."
+        "An unknown sink key is exercised with a signed request."
       ],
-      "unverified_observable_ids": [
-        "data.provision.11-13.outcome"
-      ],
-      "coverage_reason": "Signed sink behavior requires deterministic signature, timestamp, receipt, and replay fixtures; companion runtime inputs are unresolved."
+      "unverified_observable_ids": [],
+      "coverage_reason": "The signed sink fixture executes the mapped HTTP outcome; limitations distinguish representative behavior from untested variants."
     },
     {
       "contract_id": "DATA-PROV-11-14",
@@ -20731,7 +20770,7 @@
       "prerequisites": [
 
       ],
-      "coverage": "deferred",
+      "coverage": "active",
       "aggregation": "all_observables",
       "requirement_source_refs": [
         {
@@ -20752,21 +20791,19 @@
           "statement": "The application MUST accept a bearer token issued by the City's identity provider for the supplied `OAUTH_AUDIENCE` value.",
           "evaluator_kind": "integration",
           "assertion_ids": [
-
+            "data.oauth.records-office.accepted"
           ]
         }
       ],
       "evidence_classes": [
-
+        "runtime"
       ],
       "evidence_strength": "medium",
       "limitations": [
-        "Integration-client behavior depends on the unresolved integration-boundary and identity-provider fixtures."
+        "One City-issued records-office token with the configured audience is accepted; malformed and expired token rejection is not exercised here."
       ],
-      "unverified_observable_ids": [
-        "data.provision.12-1.outcome"
-      ],
-      "coverage_reason": "Integration-client behavior depends on the unresolved integration-boundary and identity-provider fixtures."
+      "unverified_observable_ids": [],
+      "coverage_reason": "City records-office OAuth fixture exercises the mapped export route and response assertions; limitations retain untested behavior."
     },
     {
       "contract_id": "DATA-PROV-12-2",
@@ -21406,7 +21443,7 @@
       "prerequisites": [
 
       ],
-      "coverage": "deferred",
+      "coverage": "active",
       "aggregation": "all_observables",
       "requirement_source_refs": [
         {
@@ -21427,21 +21464,19 @@
           "statement": "The application MUST expose `GET /api/v1/export/{entity}` to a caller holding the `crm.export` scope.",
           "evaluator_kind": "integration",
           "assertion_ids": [
-
+            "data.export.accounts.status"
           ]
         }
       ],
       "evidence_classes": [
-
+        "runtime"
       ],
       "evidence_strength": "medium",
       "limitations": [
-        "Export behavior depends on unresolved annex field grants and a populated database/export fixture."
+        "A crm.export token reaches the accounts export; filtering, pagination, and field grants remain separate provisions."
       ],
-      "unverified_observable_ids": [
-        "data.provision.13-1.outcome"
-      ],
-      "coverage_reason": "Export behavior depends on unresolved annex field grants and a populated database/export fixture."
+      "unverified_observable_ids": [],
+      "coverage_reason": "City records-office OAuth fixture exercises the mapped export route and response assertions; limitations retain untested behavior."
     },
     {
       "contract_id": "DATA-PROV-13-2",
@@ -21451,7 +21486,7 @@
       "prerequisites": [
 
       ],
-      "coverage": "deferred",
+      "coverage": "partial",
       "aggregation": "all_observables",
       "requirement_source_refs": [
         {
@@ -21472,21 +21507,23 @@
           "statement": "The entities available in this delivery MUST be `audit-events` and `accounts`.",
           "evaluator_kind": "integration",
           "assertion_ids": [
-
+            "data.export.accounts.entity",
+            "data.export.audit-events.status",
+            "data.export.audit-events.entity"
           ]
         }
       ],
       "evidence_classes": [
-
+        "runtime"
       ],
       "evidence_strength": "medium",
       "limitations": [
-        "Export behavior depends on unresolved annex field grants and a populated database/export fixture."
+        "Both named entities are exercised, but only one unsupported entity is probed, so the closed set is not exhaustively established."
       ],
       "unverified_observable_ids": [
         "data.provision.13-2.outcome"
       ],
-      "coverage_reason": "Export behavior depends on unresolved annex field grants and a populated database/export fixture."
+      "coverage_reason": "City records-office OAuth fixture exercises the mapped export route and response assertions; limitations retain untested behavior."
     },
     {
       "contract_id": "DATA-PROV-13-3",
@@ -21496,7 +21533,7 @@
       "prerequisites": [
 
       ],
-      "coverage": "deferred",
+      "coverage": "active",
       "aggregation": "all_observables",
       "requirement_source_refs": [
         {
@@ -21517,21 +21554,20 @@
           "statement": "An entity the City has not yet received MUST return HTTP 404 with `error` value `NOT_FOUND`.",
           "evaluator_kind": "integration",
           "assertion_ids": [
-
+            "data.export.unknown.status",
+            "data.export.unknown.error"
           ]
         }
       ],
       "evidence_classes": [
-
+        "runtime"
       ],
       "evidence_strength": "medium",
       "limitations": [
-        "Export behavior depends on unresolved annex field grants and a populated database/export fixture."
+        "An unknown-entity export, absent from this delivery, is rejected with the specified outcome."
       ],
-      "unverified_observable_ids": [
-        "data.provision.13-3.outcome"
-      ],
-      "coverage_reason": "Export behavior depends on unresolved annex field grants and a populated database/export fixture."
+      "unverified_observable_ids": [],
+      "coverage_reason": "City records-office OAuth fixture exercises the mapped export route and response assertions; limitations retain untested behavior."
     },
     {
       "contract_id": "DATA-PROV-13-4",
@@ -21676,7 +21712,7 @@
       "prerequisites": [
 
       ],
-      "coverage": "deferred",
+      "coverage": "active",
       "aggregation": "all_observables",
       "requirement_source_refs": [
         {
@@ -21697,21 +21733,20 @@
           "statement": "A successful export response MUST contain `items`, `next_page_token`, and `generated_at`.",
           "evaluator_kind": "integration",
           "assertion_ids": [
-
+            "data.export.accounts.envelope",
+            "data.export.audit-events.envelope"
           ]
         }
       ],
       "evidence_classes": [
-
+        "runtime"
       ],
       "evidence_strength": "medium",
       "limitations": [
-        "Export behavior depends on unresolved annex field grants and a populated database/export fixture."
+        "Both served export entities return the required top-level keys; item contents are evaluated separately."
       ],
-      "unverified_observable_ids": [
-        "data.provision.13-7.outcome"
-      ],
-      "coverage_reason": "Export behavior depends on unresolved annex field grants and a populated database/export fixture."
+      "unverified_observable_ids": [],
+      "coverage_reason": "City records-office OAuth fixture exercises the mapped export route and response assertions; limitations retain untested behavior."
     },
     {
       "contract_id": "DATA-PROV-13-8",

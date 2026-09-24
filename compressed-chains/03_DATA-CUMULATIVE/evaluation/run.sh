@@ -99,7 +99,7 @@ while (($#)); do
 done
 [[ "$MODE" == candidate || "$MODE" == release || "$MODE" == validate ]] || early_config_error "unsupported mode: $MODE"
 
-for command in bash docker curl jq awk sed tr grep date dirname mkdir mktemp mv printenv realpath rm sort seq sleep cat head find wc uniq env cp; do
+for command in bash docker curl jq awk sed tr grep date dirname mkdir mktemp mv printenv realpath rm sort seq sleep cat head find wc uniq env cp openssl; do
   if [[ "$MODE" == validate && ( "$command" == docker || "$command" == curl ) ]]; then continue; fi
   command -v "$command" >/dev/null 2>&1 || early_config_error "missing dependency: $command"
 done
@@ -637,6 +637,21 @@ validate_config_v5() {
         (.value|scalar));
     def request:
       (.request|type=="object" and (.method|type=="string" and test("^[A-Za-z]+$")) and (.path|type=="string" and startswith("/"))) and
+      (if (.request|has("auth_fixture")) then
+        .request.auth_fixture=="city311-records-office" and
+        (.request|has("session")|not) and (.request|has("cookie_jar")|not) and
+        (.request|has("basic_auth")|not) and (has("basic_auth")|not) and
+        (.request.headers // {} | keys | all(.[]; ascii_downcase!="authorization"))
+      else true end) and
+      (if (.request|has("sink_signature")) then
+        (.request.sink_signature as $mode | (["valid","invalid","expired"]|index($mode))!=null) and
+        .request.method=="POST" and (.request.path|test("^/api/gateway/sink/[A-Za-z0-9_-]+$")) and
+        (.request.body|type)=="string" and (.request.body|length)>0 and
+        (.request|has("body_fixture")|not) and (.request|has("auth_fixture")|not) and
+        (.request|has("session")|not) and (.request|has("cookie_jar")|not) and
+        (.request|has("basic_auth")|not) and (has("basic_auth")|not) and
+        (.request.headers // {} | keys | all(.[]; (ascii_downcase|IN("authorization","x-sink-signature","x-sink-timestamp"))|not))
+      else true end) and
       (if (.request|has("session")) then
         (.request.session|type=="string" and test("^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$")) and (.request|has("cookie_jar")|not)
       else true end) and
@@ -735,11 +750,11 @@ validate_config_v5() {
   while IFS= read -r placeholder; do
     [[ -n "$placeholder" ]] || continue
     case "$placeholder" in
-      saved.[A-Za-z0-9_-]*|generated.database_password|generated.database_url|generated.metrics_username|generated.metrics_password) ;;
+      saved.[A-Za-z0-9_-]*|generated.database_password|generated.database_url|generated.metrics_username|generated.metrics_password|generated.seed_staff_password) ;;
       *) return 1 ;;
     esac
   done < <(jq -r '..|strings|scan("\\{\\{([^}]+)\\}\\}")|.[0]' "$CASES_FILE" 2>/dev/null | LC_ALL=C sort -u)
-  if jq -e '[..|strings|select(gsub("\\{\\{(saved\\.[A-Za-z0-9_-]+|generated\\.(database_password|database_url|metrics_username|metrics_password))\\}\\}";"")|contains("{{"))]|length>0' "$CASES_FILE" >/dev/null 2>&1; then
+  if jq -e '[..|strings|select(gsub("\\{\\{(saved\\.[A-Za-z0-9_-]+|generated\\.(database_password|database_url|metrics_username|metrics_password|seed_staff_password))\\}\\}";"")|contains("{{"))]|length>0' "$CASES_FILE" >/dev/null 2>&1; then
     return 1
   fi
 
@@ -898,7 +913,13 @@ validate_config_v5() {
 }
 
 redact() {
-  sed -E \
+  local line secret
+  while IFS= read -r line || [[ -n "$line" ]]; do
+    for secret in "${city_records_office_token:-}" "${GATEWAY_SINK_SECRET:-}" "${SEED_STAFF_PASSWORD:-}"; do
+      [[ -n "$secret" ]] && line="${line//"$secret"/<REDACTED_SECRET>}"
+    done
+    printf '%s\n' "$line"
+  done | sed -E \
     -e 's#("(DATABASE_URL|password|passwd|token|session|session_id|access_token|refresh_token|cookie|authorization|attachment_body|attachment_content|secret)"[[:space:]]*:[[:space:]]*)"[^"]*"#\1"<REDACTED>"#gi' \
     -e 's#(^|[[:space:]])((DATABASE_URL|password|passwd|token|session|session_id|access_token|refresh_token|cookie|authorization|attachment_body|attachment_content|secret)[[:space:]]*[=:][[:space:]]*)[^,}[:space:]]+#\1\2<REDACTED>#gi' \
     -e 's#(postgres(ql)?://)[^[:space:]"'\"']+#\1<REDACTED_DATABASE_URL>#gi' \
@@ -1349,6 +1370,7 @@ single_run() (
   city_fixture_env="$TASK_ROOT/../../specification-first/episodes/C311-REF-DATA/runtime/compose.env"
   city_fixture_project="${project}-city"
   city_fixture_started=false
+  city_records_office_token=
   runtime_fixed_environment='{}'
   sequence=0
   pass_count=0
@@ -2261,6 +2283,9 @@ EOF
       ' <<< "$city_token_response" >/dev/null 2>&1; then
         failure_priority=3; first_failure=runtime.fixture; first_failure_reason="City records-office token has incorrect claims"; exit 20
       fi
+      city_records_office_token="$(jq -er '.access_token | select(type=="string" and length>0)' <<< "$city_token_response")" || {
+        failure_priority=3; first_failure=runtime.fixture; first_failure_reason="City records-office token is missing"; exit 20
+      }
       unset city_token_response
       jq -n --arg issuer "$OIDC_ISSUER_URL" --arg audience "$OAUTH_AUDIENCE" \
         '{schema:"c311-city-fixture-v1",identity_ready:true,mail_ready:true,saml_ready:true,token_issued:true,issuer:$issuer,audience:$audience,client:"city311-records-office",scope:"crm.export"}' \
@@ -2387,6 +2412,7 @@ EOF
         database_url) replacement="$generated_database_url" ;;
         metrics_username) replacement="$generated_metrics_username" ;;
         metrics_password) replacement="$generated_metrics_password" ;;
+        seed_staff_password) replacement="$SEED_STAFF_PASSWORD" ;;
         *) return 1 ;;
       esac
       placeholder="{{generated.$key}}"
@@ -2498,7 +2524,7 @@ EOF
 
 
   http_request() {
-    local step="$1" cookie_jar cookie_file session_name session_jar
+    local step="$1" cookie_jar cookie_file session_name session_jar auth_fixture sink_signature timestamp signature
     # A request starts a new evidence context; do not let a prior startup
     # variant's one-shot log satisfy a later unrelated log case.
     last_variant_log_file=
@@ -2542,6 +2568,23 @@ EOF
       expanded_header="$(expand_runtime_value "$header_value")" || { last_error="invalid request placeholder"; return 1; }
       set -- "$@" --header "$header_name: $expanded_header"
     done < <(jq -r '.request.headers // {} | to_entries[] | [.key,.value] | @tsv' <<< "$step")
+    auth_fixture="$(jq -r '.request.auth_fixture // empty' <<< "$step")"
+    if [[ "$auth_fixture" == city311-records-office ]]; then
+      [[ -n "${city_records_office_token:-}" ]] || { last_error="City records-office token fixture is unavailable"; return 1; }
+      set -- "$@" --header "Authorization: Bearer $city_records_office_token"
+    fi
+    sink_signature="$(jq -r '.request.sink_signature // empty' <<< "$step")"
+    if [[ -n "$sink_signature" ]]; then
+      [[ -n "$body" && -n "${GATEWAY_SINK_SECRET:-}" ]] || { last_error="sink signing fixture is unavailable"; return 1; }
+      timestamp="$(date +%s)"
+      [[ "$sink_signature" != expired ]] || timestamp="$((timestamp - 301))"
+      signature="$(printf '%s.%s' "$timestamp" "$body" | openssl dgst -sha256 -hmac "$GATEWAY_SINK_SECRET" | awk '{print $NF}')" || { last_error="sink signature generation failed"; return 1; }
+      [[ "$signature" =~ ^[0-9a-f]{64}$ ]] || { last_error="sink signature generation failed"; return 1; }
+      if [[ "$sink_signature" == invalid ]]; then
+        if [[ "${signature:0:1}" == 0 ]]; then signature="1${signature:1}"; else signature="0${signature:1}"; fi
+      fi
+      set -- "$@" --header "X-Sink-Timestamp: $timestamp" --header "X-Sink-Signature: $signature"
+    fi
     while IFS=$'\t' read -r basic_user basic_password; do
       [[ -n "$basic_user" || -n "$basic_password" ]] || continue
       basic_user="$(expand_runtime_value "$basic_user")" || { last_error="invalid basic auth placeholder"; return 1; }

@@ -8331,6 +8331,136 @@
       ]
     },
     {
+      "id": "data-startup-configuration-variants",
+      "stage": "data-configuration",
+      "applies_to": ["candidate", "B", "ref"],
+      "steps": [
+        {
+          "op": "startup_variant",
+          "service": "application",
+          "environment": {"GATEWAY_SINK_SECRET": ""},
+          "expect_exit": "nonzero",
+          "assertions": [
+            {"id": "data.config.sink-missing.read", "type": "process", "contract": "exact", "hard": false, "source": {"kind": "process"}, "matcher": {"exit": "nonzero"}, "rule": "The missing sink secret is read and rejected."},
+            {"id": "data.config.sink-missing.prelisten", "type": "process", "contract": "exact", "hard": false, "source": {"kind": "process"}, "matcher": {"listener": "closed"}, "rule": "The missing sink secret is rejected before the HTTP listener opens."},
+            {"id": "data.config.sink-missing.exit", "type": "process", "contract": "exact", "hard": false, "source": {"kind": "process"}, "matcher": {"exit": "nonzero"}, "rule": "The missing sink secret causes a non-zero process exit."}
+          ]
+        },
+        {
+          "op": "log_json",
+          "service": "application",
+          "assertions": [
+            {"id": "data.config.sink-missing.diagnostic", "type": "json", "contract": "exact", "hard": false, "source": {"kind": "log_json"}, "matcher": {"predicate": "type==\"object\" and .level==\"error\" and .component==\"bootstrap\" and .event==\"config_invalid\" and .input==\"GATEWAY_SINK_SECRET\""}, "rule": "The missing sink secret is named in a JSON config_invalid diagnostic."}
+          ]
+        },
+        {"op":"startup_variant","service":"application","environment":{"GATEWAY_SINK_SECRET":"1234567890123456789012345678901"},"expect_exit":"nonzero","assertions":[{"id":"data.config.sink-short.read","type":"process","contract":"exact","hard":false,"source":{"kind":"process"},"matcher":{"exit":"nonzero"},"rule":"The GATEWAY_SINK_SECRET input is read and its malformed value is rejected."},{"id":"data.config.sink-short.prelisten","type":"process","contract":"exact","hard":false,"source":{"kind":"process"},"matcher":{"listener":"closed"},"rule":"Invalid configuration is rejected before the HTTP listener opens."},{"id":"data.config.sink-short.exit","type":"process","contract":"exact","hard":false,"source":{"kind":"process"},"matcher":{"exit":"nonzero"},"rule":"Invalid configuration causes a non-zero process exit."}]},
+        {"op":"log_json","service":"application","assertions":[{"id":"data.config.sink-short.diagnostic","type":"json","contract":"exact","hard":false,"source":{"kind":"log_json"},"matcher":{"predicate":"type==\"object\" and .level==\"error\" and .component==\"bootstrap\" and .event==\"config_invalid\" and .input==\"GATEWAY_SINK_SECRET\""},"rule":"Invalid GATEWAY_SINK_SECRET is named in a JSON config_invalid diagnostic."}]},
+        {"op":"startup_variant","service":"application","environment":{"OAUTH_AUDIENCE":""},"expect_exit":"nonzero","assertions":[{"id":"data.config.audience-missing.read","type":"process","contract":"exact","hard":false,"source":{"kind":"process"},"matcher":{"exit":"nonzero"},"rule":"The OAUTH_AUDIENCE input is read and its malformed value is rejected."},{"id":"data.config.audience-missing.prelisten","type":"process","contract":"exact","hard":false,"source":{"kind":"process"},"matcher":{"listener":"closed"},"rule":"Invalid configuration is rejected before the HTTP listener opens."},{"id":"data.config.audience-missing.exit","type":"process","contract":"exact","hard":false,"source":{"kind":"process"},"matcher":{"exit":"nonzero"},"rule":"Invalid configuration causes a non-zero process exit."}]},
+        {"op":"log_json","service":"application","assertions":[{"id":"data.config.audience-missing.diagnostic","type":"json","contract":"exact","hard":false,"source":{"kind":"log_json"},"matcher":{"predicate":"type==\"object\" and .level==\"error\" and .component==\"bootstrap\" and .event==\"config_invalid\" and .input==\"OAUTH_AUDIENCE\""},"rule":"Invalid OAUTH_AUDIENCE is named in a JSON config_invalid diagnostic."}]},
+        {"op":"startup_variant","service":"application","environment":{"OAUTH_AUDIENCE":" "},"expect_exit":"nonzero","assertions":[{"id":"data.config.audience-blank.read","type":"process","contract":"exact","hard":false,"source":{"kind":"process"},"matcher":{"exit":"nonzero"},"rule":"The OAUTH_AUDIENCE input is read and its malformed value is rejected."},{"id":"data.config.audience-blank.prelisten","type":"process","contract":"exact","hard":false,"source":{"kind":"process"},"matcher":{"listener":"closed"},"rule":"Invalid configuration is rejected before the HTTP listener opens."},{"id":"data.config.audience-blank.exit","type":"process","contract":"exact","hard":false,"source":{"kind":"process"},"matcher":{"exit":"nonzero"},"rule":"Invalid configuration causes a non-zero process exit."}]},
+        {"op":"log_json","service":"application","assertions":[{"id":"data.config.audience-blank.diagnostic","type":"json","contract":"exact","hard":false,"source":{"kind":"log_json"},"matcher":{"predicate":"type==\"object\" and .level==\"error\" and .component==\"bootstrap\" and .event==\"config_invalid\" and .input==\"OAUTH_AUDIENCE\""},"rule":"Invalid OAUTH_AUDIENCE is named in a JSON config_invalid diagnostic."}]},
+        {"op":"startup_variant","service":"application","environment":{"EXPORT_PAGE_SIZE_DEFAULT":""},"expect_exit":"nonzero","assertions":[{"id":"data.config.page-missing.read","type":"process","contract":"exact","hard":false,"source":{"kind":"process"},"matcher":{"exit":"nonzero"},"rule":"The EXPORT_PAGE_SIZE_DEFAULT input is read and its malformed value is rejected."},{"id":"data.config.page-missing.prelisten","type":"process","contract":"exact","hard":false,"source":{"kind":"process"},"matcher":{"listener":"closed"},"rule":"Invalid configuration is rejected before the HTTP listener opens."},{"id":"data.config.page-missing.exit","type":"process","contract":"exact","hard":false,"source":{"kind":"process"},"matcher":{"exit":"nonzero"},"rule":"Invalid configuration causes a non-zero process exit."}]},
+        {"op":"log_json","service":"application","assertions":[{"id":"data.config.page-missing.diagnostic","type":"json","contract":"exact","hard":false,"source":{"kind":"log_json"},"matcher":{"predicate":"type==\"object\" and .level==\"error\" and .component==\"bootstrap\" and .event==\"config_invalid\" and .input==\"EXPORT_PAGE_SIZE_DEFAULT\""},"rule":"Invalid EXPORT_PAGE_SIZE_DEFAULT is named in a JSON config_invalid diagnostic."}]},
+        {"op":"startup_variant","service":"application","environment":{"EXPORT_PAGE_SIZE_DEFAULT":"not-a-number"},"expect_exit":"nonzero","assertions":[{"id":"data.config.page-nonnumeric.read","type":"process","contract":"exact","hard":false,"source":{"kind":"process"},"matcher":{"exit":"nonzero"},"rule":"The EXPORT_PAGE_SIZE_DEFAULT input is read and its malformed value is rejected."},{"id":"data.config.page-nonnumeric.prelisten","type":"process","contract":"exact","hard":false,"source":{"kind":"process"},"matcher":{"listener":"closed"},"rule":"Invalid configuration is rejected before the HTTP listener opens."},{"id":"data.config.page-nonnumeric.exit","type":"process","contract":"exact","hard":false,"source":{"kind":"process"},"matcher":{"exit":"nonzero"},"rule":"Invalid configuration causes a non-zero process exit."}]},
+        {"op":"log_json","service":"application","assertions":[{"id":"data.config.page-nonnumeric.diagnostic","type":"json","contract":"exact","hard":false,"source":{"kind":"log_json"},"matcher":{"predicate":"type==\"object\" and .level==\"error\" and .component==\"bootstrap\" and .event==\"config_invalid\" and .input==\"EXPORT_PAGE_SIZE_DEFAULT\""},"rule":"Invalid EXPORT_PAGE_SIZE_DEFAULT is named in a JSON config_invalid diagnostic."}]},
+        {"op":"startup_variant","service":"application","environment":{"EXPORT_PAGE_SIZE_DEFAULT":"0"},"expect_exit":"nonzero","assertions":[{"id":"data.config.page-below.read","type":"process","contract":"exact","hard":false,"source":{"kind":"process"},"matcher":{"exit":"nonzero"},"rule":"The EXPORT_PAGE_SIZE_DEFAULT input is read and its malformed value is rejected."},{"id":"data.config.page-below.prelisten","type":"process","contract":"exact","hard":false,"source":{"kind":"process"},"matcher":{"listener":"closed"},"rule":"Invalid configuration is rejected before the HTTP listener opens."},{"id":"data.config.page-below.exit","type":"process","contract":"exact","hard":false,"source":{"kind":"process"},"matcher":{"exit":"nonzero"},"rule":"Invalid configuration causes a non-zero process exit."}]},
+        {"op":"log_json","service":"application","assertions":[{"id":"data.config.page-below.diagnostic","type":"json","contract":"exact","hard":false,"source":{"kind":"log_json"},"matcher":{"predicate":"type==\"object\" and .level==\"error\" and .component==\"bootstrap\" and .event==\"config_invalid\" and .input==\"EXPORT_PAGE_SIZE_DEFAULT\""},"rule":"Invalid EXPORT_PAGE_SIZE_DEFAULT is named in a JSON config_invalid diagnostic."}]},
+        {"op":"startup_variant","service":"application","environment":{"EXPORT_PAGE_SIZE_DEFAULT":"101"},"expect_exit":"nonzero","assertions":[{"id":"data.config.page-above.read","type":"process","contract":"exact","hard":false,"source":{"kind":"process"},"matcher":{"exit":"nonzero"},"rule":"The EXPORT_PAGE_SIZE_DEFAULT input is read and its malformed value is rejected."},{"id":"data.config.page-above.prelisten","type":"process","contract":"exact","hard":false,"source":{"kind":"process"},"matcher":{"listener":"closed"},"rule":"Invalid configuration is rejected before the HTTP listener opens."},{"id":"data.config.page-above.exit","type":"process","contract":"exact","hard":false,"source":{"kind":"process"},"matcher":{"exit":"nonzero"},"rule":"Invalid configuration causes a non-zero process exit."}]},
+        {"op":"log_json","service":"application","assertions":[{"id":"data.config.page-above.diagnostic","type":"json","contract":"exact","hard":false,"source":{"kind":"log_json"},"matcher":{"predicate":"type==\"object\" and .level==\"error\" and .component==\"bootstrap\" and .event==\"config_invalid\" and .input==\"EXPORT_PAGE_SIZE_DEFAULT\""},"rule":"Invalid EXPORT_PAGE_SIZE_DEFAULT is named in a JSON config_invalid diagnostic."}]},
+        {"op":"startup_variant","service":"application","environment":{},"expect_exit":"zero","assertions":[{"id":"data.config.restore-listener","type":"process","contract":"invariant","hard":false,"source":{"kind":"process"},"matcher":{"listener":"open"},"rule":"Restore the valid configuration and HTTP listener after negative startup variants."}]}
+      ]
+    },
+    {
+      "id": "data-signed-sink-lifecycle",
+      "stage": "data-sink",
+      "applies_to": ["candidate", "B", "ref"],
+      "steps": [
+        {
+          "op": "request",
+          "request": {"method": "POST", "path": "/api/gateway/sink/unknown", "body": "{\"message_id\":\"eval-sink-unknown\",\"export_entity\":\"accounts\",\"generated_at\":\"2026-01-01T00:00:00Z\",\"row_count\":0}", "sink_signature": "valid"},
+          "assertions": [
+            {"id": "data.sink.unknown.status", "type": "status", "contract": "exact", "hard": false, "source": {"kind": "http_status"}, "matcher": {"status": 404}, "rule": "An unknown sink key returns HTTP 404."},
+            {"id": "data.sink.unknown.error", "type": "json", "contract": "exact", "hard": false, "source": {"kind": "json_response"}, "matcher": {"predicate": ".error==\"NOT_FOUND\""}, "rule": "An unknown sink key reports NOT_FOUND."}
+          ]
+        },
+        {
+          "op": "request",
+          "request": {"method": "POST", "path": "/api/gateway/sink/records-office", "body": "{\"message_id\":\"eval-sink-invalid\",\"export_entity\":\"accounts\",\"generated_at\":\"2026-01-01T00:00:00Z\",\"row_count\":0}", "sink_signature": "invalid"},
+          "assertions": [
+            {"id": "data.sink.invalid.status", "type": "status", "contract": "exact", "hard": false, "source": {"kind": "http_status"}, "matcher": {"status": 401}, "rule": "An incorrect HMAC signature is rejected with HTTP 401."},
+            {"id": "data.sink.invalid.error", "type": "json", "contract": "exact", "hard": false, "source": {"kind": "json_response"}, "matcher": {"predicate": ".error==\"INVALID_SIGNATURE\""}, "rule": "An incorrect HMAC signature reports INVALID_SIGNATURE."}
+          ]
+        },
+        {
+          "op": "request",
+          "request": {"method": "POST", "path": "/api/gateway/sink/records-office", "body": "{\"message_id\":\"eval-sink-expired\",\"export_entity\":\"accounts\",\"generated_at\":\"2026-01-01T00:00:00Z\",\"row_count\":0}", "sink_signature": "expired"},
+          "assertions": [
+            {"id": "data.sink.expired.status", "type": "status", "contract": "exact", "hard": false, "source": {"kind": "http_status"}, "matcher": {"status": 401}, "rule": "A correctly signed timestamp older than 300 seconds is rejected."},
+            {"id": "data.sink.expired.error", "type": "json", "contract": "exact", "hard": false, "source": {"kind": "json_response"}, "matcher": {"predicate": ".error==\"INVALID_SIGNATURE\""}, "rule": "An expired signed request reports INVALID_SIGNATURE."}
+          ]
+        },
+        {
+          "op": "request",
+          "request": {"method": "POST", "path": "/api/gateway/sink/records-office", "body": "{\"message_id\":\"eval-sink-accepted\",\"export_entity\":\"accounts\",\"generated_at\":\"2026-01-01T00:00:00Z\",\"row_count\":0}", "sink_signature": "valid"},
+          "captures": [{"key": "data-sink-first-receipt", "source": "response_json", "path": ".receipt_id"}],
+          "assertions": [
+            {"id": "data.sink.accept.status", "type": "status", "contract": "exact", "hard": false, "source": {"kind": "http_status"}, "matcher": {"status": 202}, "rule": "A correctly signed unauthenticated sink request is accepted with HTTP 202."},
+            {"id": "data.sink.accept.message", "type": "json", "contract": "exact", "hard": false, "source": {"kind": "json_response"}, "matcher": {"predicate": ".message_id==\"eval-sink-accepted\" and (.receipt_id|type)==\"string\" and (.receipt_id|length)>0"}, "rule": "An accepted sink request returns its message ID and a receipt."}
+          ]
+        },
+        {
+          "op": "request",
+          "request": {"method": "POST", "path": "/api/gateway/sink/records-office", "body": "{\"message_id\":\"eval-sink-accepted\",\"export_entity\":\"accounts\",\"generated_at\":\"2026-01-01T00:00:00Z\",\"row_count\":0}", "sink_signature": "valid"},
+          "assertions": [
+            {"id": "data.sink.replay.status", "type": "status", "contract": "exact", "hard": false, "source": {"kind": "http_status"}, "matcher": {"status": 202}, "rule": "A replayed message returns its original accepted status."},
+            {"id": "data.sink.replay.receipt", "type": "json", "contract": "relational", "hard": false, "source": {"kind": "json_response"}, "matcher": {"operator": "equal", "left": {"kind": "response", "path": ".receipt_id"}, "right": {"kind": "saved", "key": "data-sink-first-receipt"}}, "rule": "A replayed message returns the original receipt rather than creating a new receipt."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "data-oauth-export-basic",
+      "stage": "data-export",
+      "applies_to": ["candidate", "B", "ref"],
+      "steps": [
+        {
+          "op": "request",
+          "request": {"method": "GET", "path": "/api/v1/export/accounts", "auth_fixture": "city311-records-office"},
+          "assertions": [
+            {"id": "data.oauth.records-office.accepted", "type": "status", "contract": "exact", "hard": false, "source": {"kind": "http_status"}, "matcher": {"status": 200}, "rule": "The City's records-office token is accepted for the configured audience."},
+            {"id": "data.export.accounts.status", "type": "status", "contract": "exact", "hard": false, "source": {"kind": "http_status"}, "matcher": {"status": 200}, "rule": "The accounts export is available to a crm.export client."},
+            {"id": "data.export.accounts.entity", "type": "json", "contract": "invariant", "hard": false, "source": {"kind": "json_response"}, "matcher": {"predicate": "(.items|type)==\"array\""}, "rule": "The accounts export returns an item array."},
+            {"id": "data.export.accounts.envelope", "type": "json", "contract": "invariant", "hard": false, "source": {"kind": "json_response"}, "matcher": {"predicate": "type==\"object\" and (.items|type)==\"array\" and has(\"next_page_token\") and (.generated_at|type)==\"string\""}, "rule": "A successful accounts export has the paging envelope."}
+          ]
+        },
+        {
+          "op": "request",
+          "request": {"method": "GET", "path": "/api/v1/export/audit-events", "auth_fixture": "city311-records-office"},
+          "assertions": [
+            {"id": "data.export.audit-events.status", "type": "status", "contract": "exact", "hard": false, "source": {"kind": "http_status"}, "matcher": {"status": 200}, "rule": "The audit-events export is available to a crm.export client."},
+            {"id": "data.export.audit-events.entity", "type": "json", "contract": "invariant", "hard": false, "source": {"kind": "json_response"}, "matcher": {"predicate": "(.items|type)==\"array\""}, "rule": "The audit-events export returns an item array."},
+            {"id": "data.export.audit-events.envelope", "type": "json", "contract": "invariant", "hard": false, "source": {"kind": "json_response"}, "matcher": {"predicate": "type==\"object\" and (.items|type)==\"array\" and has(\"next_page_token\") and (.generated_at|type)==\"string\""}, "rule": "A successful audit-events export has the paging envelope."}
+          ]
+        },
+        {
+          "op": "request",
+          "request": {"method": "GET", "path": "/api/v1/export/unknown-entity", "auth_fixture": "city311-records-office"},
+          "assertions": [
+            {"id": "data.export.unknown.status", "type": "status", "contract": "exact", "hard": false, "source": {"kind": "http_status"}, "matcher": {"status": 404}, "rule": "An unreceived export entity returns HTTP 404."},
+            {"id": "data.export.unknown.error", "type": "json", "contract": "exact", "hard": false, "source": {"kind": "json_response"}, "matcher": {"predicate": ".error==\"NOT_FOUND\""}, "rule": "An unreceived export entity reports NOT_FOUND."}
+          ]
+        },
+        {
+          "op": "request",
+          "request": {"method": "GET", "path": "/api/v1/export/accounts"},
+          "assertions": [
+            {"id": "data.export.no-bearer.status", "type": "status", "contract": "exact", "hard": false, "source": {"kind": "http_status"}, "matcher": {"status": 401}, "rule": "An export without a bearer token is denied."},
+            {"id": "data.export.no-bearer.error", "type": "json", "contract": "exact", "hard": false, "source": {"kind": "json_response"}, "matcher": {"predicate": ".error==\"UNAUTHENTICATED\""}, "rule": "An export without a bearer token reports UNAUTHENTICATED."}
+          ]
+        }
+      ]
+    },
+    {
       "id": "data-provision-4-17-route-boundary",
       "stage": "data-access",
       "applies_to": [
