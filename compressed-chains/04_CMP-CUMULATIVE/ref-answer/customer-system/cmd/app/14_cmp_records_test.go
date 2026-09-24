@@ -135,3 +135,40 @@ func TestCMPNamespaceAndModuleVersionedPatch(t *testing.T) {
 		t.Fatal("module version did not advance")
 	}
 }
+
+func TestCMPModuleMetadataUniqueFieldsAndDelete(t *testing.T) {
+	s, h := cmpTestState(t)
+	s.roles["staff@example.test"] = map[string]bool{"platform_administrator": true}
+	base := "/api/compose/namespaces/ns-city/modules"
+	duplicate := `{"handle":"duplicate","name":"Duplicate","fields":[{"handle":"field_0"},{"handle":"field_0"}]}`
+	if w := cmpCall(h, http.MethodPost, base, duplicate, "valid", ""); w.Code != 422 {
+		t.Fatalf("duplicate fields: %d %s", w.Code, w.Body.String())
+	}
+	if _, ok := s.modules["mod-ns-city-duplicate"]; ok {
+		t.Fatal("invalid module was stored")
+	}
+	w := cmpCall(h, http.MethodPost, base, `{"handle":"schema","name":"Schema","fields":[{"handle":"field_0"}]}`, "valid", "")
+	if w.Code != 201 {
+		t.Fatalf("create: %d %s", w.Code, w.Body.String())
+	}
+	var created cmpModule
+	if err := json.Unmarshal(w.Body.Bytes(), &created); err != nil {
+		t.Fatal(err)
+	}
+	if created.CreatedAt == "" || created.UpdatedAt == "" || created.Version != 1 {
+		t.Fatalf("missing module metadata: %+v", created)
+	}
+	path := base + "/" + created.ID
+	if w := cmpCall(h, http.MethodPatch, path, `{"fields":[{"handle":"field_0"},{"handle":"field_0"}]}`, "valid", `"1"`); w.Code != 422 {
+		t.Fatalf("duplicate patch: %d %s", w.Code, w.Body.String())
+	}
+	if s.modules[created.ID].Version != 1 {
+		t.Fatal("invalid patch changed module")
+	}
+	if w := cmpCall(h, http.MethodDelete, path, "", "valid", ""); w.Code != 204 {
+		t.Fatalf("delete: %d %s", w.Code, w.Body.String())
+	}
+	if _, ok := s.modules[created.ID]; ok {
+		t.Fatal("deleted module remains stored")
+	}
+}

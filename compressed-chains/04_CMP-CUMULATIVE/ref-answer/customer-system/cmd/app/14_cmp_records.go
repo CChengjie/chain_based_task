@@ -22,11 +22,16 @@ type cmpRevision struct {
 
 func cmpAuthorize(s *state, w http.ResponseWriter, r *http.Request, admin bool) bool {
 	s.mu.Lock()
-	actor := s.sessions[r.Header.Get("X-Session")]
-	allowed := actor == "platform-admin" || s.roles[actor]["platform_administrator"]
+	actor := cmpActorLocked(s, r)
+	account := s.users[actor]
+	allowed := actor == "platform-admin" || account.ActorType == "platform_administrator" || s.roles[actor]["platform_administrator"]
 	s.mu.Unlock()
 	if actor == "" {
 		apiErrorCMP(w, 401, "UNAUTHENTICATED", "sign in required", false)
+		return false
+	}
+	if account.ActorType == "constituent" {
+		apiErrorCMP(w, 403, "FORBIDDEN", "staff authority required", false)
 		return false
 	}
 	if admin && !allowed {
@@ -34,6 +39,14 @@ func cmpAuthorize(s *state, w http.ResponseWriter, r *http.Request, admin bool) 
 		return false
 	}
 	return true
+}
+
+func cmpActorLocked(s *state, r *http.Request) string {
+	if s.sessionTimes == nil {
+		// Legacy in-memory CMP fixtures predate SYS session lifetimes.
+		return s.sessions[sessionToken(r)]
+	}
+	return actorFrom(r, s)
 }
 
 func cmpRecordBody(r *http.Request) (map[string]any, bool) {
@@ -195,7 +208,7 @@ func handleCMPRecords(s *state, w http.ResponseWriter, r *http.Request, m cmpMod
 			return
 		}
 		s.mu.Lock()
-		actor := s.sessions[r.Header.Get("X-Session")]
+		actor := cmpActorLocked(s, r)
 		s.mu.Unlock()
 		now := time.Now().UTC().Format(time.RFC3339Nano)
 		rec := cmpRecord{ID: hex.EncodeToString(idBytes), NamespaceID: m.NamespaceID, ModuleID: m.ID, Values: values, Version: 1, CreatedAt: now, UpdatedAt: now, CreatedBy: actor, UpdatedBy: actor}
@@ -254,7 +267,7 @@ func handleCMPRecords(s *state, w http.ResponseWriter, r *http.Request, m cmpMod
 		}
 	}
 	s.mu.Lock()
-	actor := s.sessions[r.Header.Get("X-Session")]
+	actor := cmpActorLocked(s, r)
 	s.mu.Unlock()
 	now := time.Now().UTC().Format(time.RFC3339Nano)
 	s.mu.Lock()

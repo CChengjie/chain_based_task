@@ -149,7 +149,7 @@ func main() {
 	for _, register := range features() {
 		register(s, mux)
 	}
-	registerSYSUnknownAPI(mux)
+	registerSYSUnknownAPIWithState(s, mux)
 	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Path != "/" {
 			http.NotFound(w, r)
@@ -178,8 +178,21 @@ func main() {
 }
 
 // Work-order FND-03 (6.1-6.4): unknown API routes keep the public JSON error contract.
-func registerSYSUnknownAPI(mux *http.ServeMux) {
-	mux.HandleFunc("/api/", func(w http.ResponseWriter, _ *http.Request) {
+func registerSYSUnknownAPI(mux *http.ServeMux) { registerSYSUnknownAPIWithState(nil, mux) }
+
+func registerSYSUnknownAPIWithState(s *state, mux *http.ServeMux) {
+	mux.HandleFunc("/api/", func(w http.ResponseWriter, r *http.Request) {
+		// SYS work-order 2.17: absent admin/staff handlers remain protected at
+		// the API boundary, without claiming those operations are implemented.
+		if s != nil && (strings.HasPrefix(r.URL.Path, "/api/v1/admin/") || strings.HasPrefix(r.URL.Path, "/api/v1/staff/")) {
+			s.mu.Lock()
+			actor := actorFrom(r, s)
+			s.mu.Unlock()
+			if actor == "" {
+				apiError(w, http.StatusUnauthorized, "UNAUTHENTICATED", "authentication required", false)
+				return
+			}
+		}
 		jsonResponse(w, http.StatusNotFound, map[string]any{
 			"error": "NOT_FOUND", "message": "route not found", "retryable": false,
 		})

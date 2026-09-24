@@ -19,6 +19,8 @@ type cmpModule struct {
 	NamespaceID string            `json:"namespace_id"`
 	Handle      string            `json:"handle"`
 	Name        string            `json:"name"`
+	CreatedAt   string            `json:"created_at"`
+	UpdatedAt   string            `json:"updated_at"`
 	Labels      map[string]string `json:"labels"`
 	Fields      []map[string]any  `json:"fields"`
 	Version     int               `json:"version"`
@@ -82,13 +84,18 @@ func registerCMPContract(s *state, mux *http.ServeMux) {
 		jsonResponse(w, 201, n)
 	})
 	mux.HandleFunc("/api/compose/namespaces/", func(w http.ResponseWriter, r *http.Request) {
-		if !cmpAuthorize(s, w, r, r.Method != http.MethodGet && !strings.Contains(r.URL.Path, "/records")) {
-			return
-		}
 		parts := strings.Split(strings.Trim(strings.TrimPrefix(r.URL.Path, "/api/compose/namespaces/"), "/"), "/")
 		id := parts[0]
 		if id == "" {
 			apiErrorCMP(w, 404, "NOT_FOUND", "namespace not found", false)
+			return
+		}
+		// Work-order 2.16-2.19, 4.5-4.6, 5.10, 11.8-11.15,
+		// 12.7-12.8 and 14.6-14.8: classify by path segments, not a
+		// substring supplied by the caller.
+		staffRead := len(parts) == 2 && parts[1] == "navigation" && r.Method == http.MethodGet
+		recordPath := len(parts) >= 4 && parts[1] == "modules" && parts[3] == "records"
+		if !cmpAuthorize(s, w, r, !staffRead && !recordPath) {
 			return
 		}
 		s.mu.Lock()
@@ -199,9 +206,22 @@ func registerCMPContract(s *state, mux *http.ServeMux) {
 		}
 		apiErrorCMP(w, 405, "METHOD_NOT_ALLOWED", "method is not allowed", false)
 	})
-	mux.HandleFunc("/api/v1/admin/custom-fields", func(w http.ResponseWriter, r *http.Request) { registerCustomFieldAdmin(s, w, r) })
-	mux.HandleFunc("/api/v1/admin/contact-categories", func(w http.ResponseWriter, r *http.Request) { registerContactCategory(s, w, r) })
-	mux.HandleFunc("/api/compose/records/", func(w http.ResponseWriter, r *http.Request) { handleCMPComments(s, w, r) })
+	mux.HandleFunc("/api/v1/admin/custom-fields", func(w http.ResponseWriter, r *http.Request) {
+		if cmpAuthorize(s, w, r, true) {
+			registerCustomFieldAdmin(s, w, r)
+		}
+	})
+	mux.HandleFunc("/api/v1/admin/contact-categories", func(w http.ResponseWriter, r *http.Request) {
+		if cmpAuthorize(s, w, r, true) {
+			registerContactCategory(s, w, r)
+		}
+	})
+	mux.HandleFunc("/api/compose/records/", func(w http.ResponseWriter, r *http.Request) {
+		if !cmpAuthorize(s, w, r, false) {
+			return
+		}
+		apiErrorCMP(w, 404, "NOT_FOUND", "record not found", false)
+	})
 }
 
 // Work-order 5.1-8.11 and 10.1-10.21: module schemas, records and revisions.
@@ -226,13 +246,15 @@ func handleCMPModules(s *state, w http.ResponseWriter, r *http.Request, ns strin
 		var m cmpModule
 		decoder := json.NewDecoder(r.Body)
 		decoder.DisallowUnknownFields()
-		if decoder.Decode(&m) != nil || !validSlug(m.Handle) || strings.TrimSpace(m.Name) == "" {
+		if decoder.Decode(&m) != nil || !validSlug(m.Handle) || strings.TrimSpace(m.Name) == "" || !cmpUniqueFieldHandles(m.Fields) {
 			apiErrorCMP(w, 422, "VALIDATION_ERROR", "invalid module", false)
 			return
 		}
 		m.ID = "mod-" + ns + "-" + m.Handle
 		m.NamespaceID = ns
 		m.Version = 1
+		m.CreatedAt = time.Now().UTC().Format(time.RFC3339Nano)
+		m.UpdatedAt = m.CreatedAt
 		if m.Fields == nil {
 			m.Fields = []map[string]any{}
 		}
@@ -260,11 +282,28 @@ func handleCMPModules(s *state, w http.ResponseWriter, r *http.Request, ns strin
 		return
 	}
 	if len(rest) >= 2 && rest[1] == "records" {
+		if len(rest) == 4 && rest[3] == "comments" {
+			handleCMPComments(s, w, r, ns, mid, rest[2])
+			return
+		}
 		handleCMPRecords(s, w, r, m, rest[2:])
 		return
 	}
 	if r.Method == http.MethodGet {
 		jsonResponse(w, 200, m)
+		return
+	}
+	if r.Method == http.MethodDelete {
+		s.mu.Lock()
+		defer s.mu.Unlock()
+		if len(s.records[mid]) > 0 {
+			apiErrorCMP(w, 422, "VALIDATION_ERROR", "module contains records", false)
+			return
+		}
+		delete(s.modules, mid)
+		delete(s.records, mid)
+		s.recordLocked("platform-admin", mid, "module.deleted", nil)
+		w.WriteHeader(http.StatusNoContent)
 		return
 	}
 	if r.Method == http.MethodPatch {
@@ -297,12 +336,18 @@ func handleCMPModules(s *state, w http.ResponseWriter, r *http.Request, ns strin
 			m.Name = *in.Name
 		}
 		if in.Fields != nil {
+			if !cmpUniqueFieldHandles(*in.Fields) {
+				s.mu.Unlock()
+				apiErrorCMP(w, 422, "VALIDATION_ERROR", "duplicate field handle", false)
+				return
+			}
 			m.Fields = *in.Fields
 		}
 		if in.Labels != nil {
 			m.Labels = in.Labels
 		}
 		m.Version++
+		m.UpdatedAt = time.Now().UTC().Format(time.RFC3339Nano)
 		s.modules[mid] = m
 		s.saveLocked()
 		s.mu.Unlock()
@@ -311,6 +356,19 @@ func handleCMPModules(s *state, w http.ResponseWriter, r *http.Request, ns strin
 	}
 	apiErrorCMP(w, 405, "METHOD_NOT_ALLOWED", "method is not allowed", false)
 }
+
+func cmpUniqueFieldHandles(fields []map[string]any) bool {
+	seen := make(map[string]bool, len(fields))
+	for _, field := range fields {
+		handle, ok := field["handle"].(string)
+		if !ok || strings.TrimSpace(handle) == "" || seen[handle] {
+			return false
+		}
+		seen[handle] = true
+	}
+	return true
+}
+
 func validSlug(v string) bool {
 	if len(v) < 1 || len(v) > 64 {
 		return false
@@ -406,16 +464,30 @@ func registerContactCategory(s *state, w http.ResponseWriter, r *http.Request) {
 	}
 	apiErrorCMP(w, 405, "METHOD_NOT_ALLOWED", "method is not allowed", false)
 }
-func handleCMPComments(s *state, w http.ResponseWriter, r *http.Request) {
+func handleCMPComments(s *state, w http.ResponseWriter, r *http.Request, ns, moduleID, recordID string) {
 	if r.Method != http.MethodGet && r.Method != http.MethodPost {
 		apiErrorCMP(w, 405, "METHOD_NOT_ALLOWED", "method is not allowed", false)
 		return
 	}
-	key := strings.TrimPrefix(r.URL.Path, "/api/compose/records/")
 	s.mu.Lock()
 	defer s.mu.Unlock()
+	m, moduleExists := s.modules[moduleID]
+	record, recordExists := s.records[moduleID][recordID]
+	if !moduleExists || m.NamespaceID != ns || !recordExists || record.NamespaceID != ns {
+		apiErrorCMP(w, 404, "NOT_FOUND", "record not found", false)
+		return
+	}
+	actor := cmpActorLocked(s, r)
+	if actor == "" {
+		apiErrorCMP(w, 401, "UNAUTHENTICATED", "sign in required", false)
+		return
+	}
+	if actor != record.CreatedBy && actor != "platform-admin" && !s.roles[actor]["platform_administrator"] && s.users[actor].ActorType != "platform_administrator" {
+		apiErrorCMP(w, 403, "FORBIDDEN", "record read authority required", false)
+		return
+	}
 	if r.Method == http.MethodGet {
-		jsonResponse(w, 200, map[string]any{"items": s.comments[key]})
+		jsonResponse(w, 200, map[string]any{"items": s.comments[recordID]})
 		return
 	}
 	var c map[string]any
@@ -428,9 +500,11 @@ func handleCMPComments(s *state, w http.ResponseWriter, r *http.Request) {
 		apiErrorCMP(w, 422, "VALIDATION_ERROR", "invalid comment body", false)
 		return
 	}
-	c["comment_id"] = key + "-" + time.Now().UTC().Format("150405.000")
+	c["comment_id"] = recordID + "-" + time.Now().UTC().Format("150405.000")
+	c["record_id"] = recordID
+	c["author_id"] = actor
 	c["created_at"] = time.Now().UTC().Format(time.RFC3339)
-	s.comments[key] = append(s.comments[key], c)
-	s.recordLocked("staff", key, "comment.created", nil)
+	s.comments[recordID] = append(s.comments[recordID], c)
+	s.recordLocked(actor, recordID, "comment.created", nil)
 	jsonResponse(w, 201, c)
 }

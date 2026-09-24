@@ -2,8 +2,6 @@ package main
 
 import "net/http"
 
-func init() { registrations = append(registrations, registerCMPUI) }
-
 // CMP browser surface: a small, observable public/staff Compose-style workspace.
 // The page uses only the customer-facing request and custom-field contracts.
 func registerCMPUI(_ *state, mux *http.ServeMux) {
