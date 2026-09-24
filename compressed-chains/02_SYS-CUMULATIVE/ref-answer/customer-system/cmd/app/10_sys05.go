@@ -3,15 +3,99 @@ package main
 import (
 	"encoding/base64"
 	"encoding/json"
+	"io"
+	"mime"
 	"net/http"
+	"net/url"
+	"path"
 	"path/filepath"
 	"strings"
+	"time"
 )
 
 func init() { registrations = append(registrations, registerSYS05) }
 
+const attachmentMaxBytes = 10 * 1024 * 1024
+
+func acceptedAttachmentType(value string) bool {
+	return value == "image/jpeg" || value == "image/png" || value == "application/pdf" || value == "text/plain" || value == "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+}
+
+func attachmentValidation(w http.ResponseWriter, field string) {
+	sysValidationError(w, field, "INVALID_VALUE")
+}
+
 func registerSYS05(s *state, mux *http.ServeMux) {
 	s.stage = "C311-REF-SYS-05"
+	mux.HandleFunc("/api/v1/portal/attachments", func(w http.ResponseWriter, r *http.Request) {
+		// SYS work-order 17.1-17.8: validate the complete file before staging it.
+		if !requireMethod(w, r, http.MethodPost) {
+			return
+		}
+		r.Body = http.MaxBytesReader(w, r.Body, attachmentMaxBytes+(1<<20))
+		file, header, err := r.FormFile("file")
+		if err != nil {
+			attachmentValidation(w, "file")
+			return
+		}
+		defer file.Close()
+		name := path.Base(strings.ReplaceAll(header.Filename, "\\", "/"))
+		if name == "." || name == "/" || len([]rune(name)) < 1 || len([]rune(name)) > 120 || strings.ContainsAny(name, "\r\n") {
+			attachmentValidation(w, "filename")
+			return
+		}
+		mediaType, _, err := mime.ParseMediaType(header.Header.Get("Content-Type"))
+		if err != nil || !acceptedAttachmentType(mediaType) {
+			attachmentValidation(w, "media_type")
+			return
+		}
+		data, err := io.ReadAll(io.LimitReader(file, attachmentMaxBytes+1))
+		if err != nil || len(data) > attachmentMaxBytes {
+			attachmentValidation(w, "file")
+			return
+		}
+		id, err := newSessionToken()
+		if err != nil {
+			apiError(w, http.StatusServiceUnavailable, "TEMPORARILY_UNAVAILABLE", "attachment unavailable", true)
+			return
+		}
+		token, err := newSessionToken()
+		if err != nil {
+			apiError(w, http.StatusServiceUnavailable, "TEMPORARILY_UNAVAILABLE", "attachment unavailable", true)
+			return
+		}
+		expires := time.Now().UTC().Add(time.Hour)
+		s.mu.Lock()
+		actor := actorFrom(r, s)
+		s.attachments[id] = attachment{ID: id, Name: name, Owner: actor, MediaType: mediaType, ContentBase64: base64.StdEncoding.EncodeToString(data)}
+		s.recordLocked(actor, id, "attachment.staged", nil)
+		s.mu.Unlock()
+		jsonResponse(w, http.StatusCreated, map[string]any{"attachment_token": token, "attachment_id": id, "filename": name, "media_type": mediaType, "size": len(data), "expires_at": expires.Format(time.RFC3339)})
+	})
+	mux.HandleFunc("/api/v1/attachments/", func(w http.ResponseWriter, r *http.Request) {
+		// SYS work-order 17.12-17.20: a saved URL does not carry authority.
+		if !requireMethod(w, r, http.MethodGet) {
+			return
+		}
+		id := strings.TrimPrefix(r.URL.Path, "/api/v1/attachments/")
+		s.mu.Lock()
+		actor := actorFrom(r, s)
+		item, exists := s.attachments[id]
+		s.mu.Unlock()
+		if actor == "" || (exists && item.Owner == "") {
+			apiError(w, http.StatusUnauthorized, "UNAUTHENTICATED", "authentication required", false)
+			return
+		}
+		if !exists || id == "" || strings.Contains(id, "/") {
+			apiError(w, http.StatusNotFound, "NOT_FOUND", "attachment not found", false)
+			return
+		}
+		if item.Owner != actor {
+			forbidden(w)
+			return
+		}
+		jsonResponse(w, http.StatusOK, map[string]string{"content_type": item.MediaType, "content_disposition": "attachment; filename*=UTF-8''" + url.PathEscape(item.Name), "body": item.ContentBase64, "body_encoding": "base64"})
+	})
 	mux.HandleFunc("/api/v1/system/attachments", func(w http.ResponseWriter, r *http.Request) {
 		// Work-order SYS-05 (7.7.1, 9.4.1-9.4.4): attachment metadata is validated
 		// before it is associated, and downloads are checked at request time.
@@ -28,7 +112,7 @@ func registerSYS05(s *state, mux *http.ServeMux) {
 			jsonResponse(w, http.StatusUnprocessableEntity, map[string]string{"error": "VALIDATION_ERROR"})
 			return
 		}
-		if input.MediaType != "" && input.MediaType != "text/plain" && input.MediaType != "image/png" && input.MediaType != "image/jpeg" && input.MediaType != "application/pdf" {
+		if input.MediaType != "" && !acceptedAttachmentType(input.MediaType) {
 			jsonResponse(w, http.StatusUnprocessableEntity, map[string]string{"error": "UNSUPPORTED_MEDIA_TYPE"})
 			return
 		}
@@ -40,8 +124,24 @@ func registerSYS05(s *state, mux *http.ServeMux) {
 			}
 		}
 		s.mu.Lock()
+		actor := actorFrom(r, s)
+		if actor == "" {
+			s.mu.Unlock()
+			apiError(w, http.StatusUnauthorized, "UNAUTHENTICATED", "authentication required", false)
+			return
+		}
+		if input.Owner != actor {
+			s.mu.Unlock()
+			forbidden(w)
+			return
+		}
+		if _, exists := s.attachments[input.ID]; exists {
+			s.mu.Unlock()
+			apiError(w, http.StatusConflict, "ALREADY_EXISTS", "attachment already exists", false)
+			return
+		}
 		s.attachments[input.ID] = input
-		s.recordLocked(actorFrom(r, s), input.ID, "attachment.created", map[string]string{"name": input.Name})
+		s.recordLocked(actor, input.ID, "attachment.created", map[string]string{"name": input.Name})
 		s.mu.Unlock()
 		jsonResponse(w, 201, map[string]string{"attachment_id": input.ID})
 	})
@@ -51,10 +151,18 @@ func registerSYS05(s *state, mux *http.ServeMux) {
 		}
 		id := strings.TrimPrefix(r.URL.Path, "/api/v1/system/attachments/")
 		s.mu.Lock()
-		item, ok := s.attachments[id]
 		actor := actorFrom(r, s)
+		item, ok := s.attachments[id]
 		s.mu.Unlock()
-		if !ok || (actor != item.Owner && actor != "platform-admin") {
+		if actor == "" {
+			apiError(w, http.StatusUnauthorized, "UNAUTHENTICATED", "authentication required", false)
+			return
+		}
+		if !ok {
+			apiError(w, http.StatusNotFound, "NOT_FOUND", "attachment not found", false)
+			return
+		}
+		if actor != item.Owner && actor != "platform-admin" {
 			forbidden(w)
 			return
 		}

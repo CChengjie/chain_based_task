@@ -2,7 +2,6 @@ package main
 
 import (
 	"encoding/json"
-	"fmt"
 	"net/http"
 	"os"
 	"strings"
@@ -110,75 +109,7 @@ func registerSYS02(s *state, mux *http.ServeMux) {
 		s.mu.Unlock()
 		jsonResponse(w, http.StatusOK, map[string]string{"status": "changed"})
 	})
-	mux.HandleFunc("/api/v1/auth/password/reset/request", func(w http.ResponseWriter, r *http.Request) {
-		if !requireMethod(w, r, http.MethodPost) {
-			return
-		}
-		input := struct {
-			Email string `json:"email"`
-		}{}
-		_ = json.NewDecoder(r.Body).Decode(&input)
-		s.mu.Lock()
-		if user, ok := s.users[input.Email]; ok {
-			token := fmt.Sprintf("reset-%d", time.Now().UnixNano())
-			s.resetTokens[token] = resetToken{Email: user.Email, ExpiresAt: time.Now().Add(15 * time.Minute)}
-			if os.Getenv("TEST_MODE") == "1" {
-				jsonResponse(w, http.StatusAccepted, map[string]string{"status": "sent", "token": token})
-				s.mu.Unlock()
-				return
-			}
-		}
-		s.mu.Unlock()
-		jsonResponse(w, http.StatusAccepted, map[string]string{"status": "sent"})
-	})
-	mux.HandleFunc("/api/v1/auth/password/reset/confirm", func(w http.ResponseWriter, r *http.Request) {
-		if !requireMethod(w, r, http.MethodPost) {
-			return
-		}
-		input := struct{ Token, NewPassword string }{}
-		_ = json.NewDecoder(r.Body).Decode(&input)
-		if !validPassword(input.NewPassword) {
-			jsonResponse(w, http.StatusUnprocessableEntity, map[string]string{"error": "PASSWORD_TOO_WEAK"})
-			return
-		}
-		s.mu.Lock()
-		reset, ok := s.resetTokens[input.Token]
-		if !ok || reset.Used {
-			s.mu.Unlock()
-			jsonResponse(w, http.StatusUnprocessableEntity, map[string]string{"error": "INVALID_RESET_TOKEN"})
-			return
-		}
-		if time.Now().After(reset.ExpiresAt) {
-			s.mu.Unlock()
-			jsonResponse(w, http.StatusUnprocessableEntity, map[string]string{"error": "EXPIRED_RESET_TOKEN"})
-			return
-		}
-		user, ok := s.users[reset.Email]
-		if !ok {
-			s.mu.Unlock()
-			jsonResponse(w, http.StatusUnprocessableEntity, map[string]string{"error": "INVALID_RESET_TOKEN"})
-			return
-		}
-		hash, err := hashPassword(input.NewPassword)
-		if err != nil {
-			s.mu.Unlock()
-			jsonResponse(w, http.StatusInternalServerError, map[string]string{"error": "password reset failed"})
-			return
-		}
-		user.Password, user.PasswordHash = "", hash
-		s.users[user.Email] = user
-		reset.Used = true
-		s.resetTokens[input.Token] = reset
-		for token, owner := range s.sessions {
-			if owner == user.Email {
-				delete(s.sessions, token)
-				delete(s.sessionTimes, token)
-			}
-		}
-		s.recordLocked(user.Email, "password", "reset", nil)
-		s.mu.Unlock()
-		jsonResponse(w, http.StatusOK, map[string]string{"status": "reset"})
-	})
+	registerSYSPasswordReset(s, mux)
 	mux.HandleFunc("/api/v1/auth/logout", func(w http.ResponseWriter, r *http.Request) {
 		// Work-order SYS-02 (7.5.4): logout revokes the local session server-side.
 		if !requireMethod(w, r, http.MethodPost) {

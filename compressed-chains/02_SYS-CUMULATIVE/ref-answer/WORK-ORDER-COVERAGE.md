@@ -225,3 +225,18 @@ it does not supply a positive staff/constituent login fixture for the new
 positive paths. SYS still has **21 PARTIAL** and **140 DEFERRED** contracts;
 the four inherited active failures remain unchanged. Raw evaluation evidence
 is retained locally but is not committed.
+
+## Credential and attachment handoff to DATA B, 2026-09-24
+
+| Work-order sequence | Provisions | Result | Implementation and verification |
+| --- | --- | --- | --- |
+| SYS-02.5 | 10.5-10.9, 10.22-10.27 | PARTIAL | `sys_credentials.go` adds canonical password and login-identifier change routes. Current-password checks, password validation, duplicate rejection, calling-session retention, other-session revocation, and identifier-change notification are tested. Delivery failure handling and complete audit semantics remain open. |
+| SYS-02.5 | 10.10-10.21 | PARTIAL | `sys_password_reset.go` serves canonical and legacy reset paths with identical 202 requests, random one-time tokens stored by digest, 15-minute expiry, earlier-token invalidation, all-session revocation, and a security notice. Mail uses configured authenticated STARTTLS with connection deadlines. A real SMTP fixture transcript and durable delivery/retry accounting are not yet verified. |
+| SYS-05.1 | 17.1-17.8, 17.12-17.20 | PARTIAL | `10_sys05.go` stages multipart files with type/size/name checks and random IDs, restricts downloads to current account authority, and separates 401/403/404. Legacy writes now require the owner session and reject ID overwrite. The returned stage token is not yet persisted or consumed, so 17.9-17.11 remain open. |
+
+`go test ./...`, `go test -race ./cmd/app`, and `go vet ./cmd/app` pass for
+this handoff. `sys_credentials_test.go`, `sys_password_reset_test.go`, and
+`sys_attachment_test.go` cover the named success and denial paths. No SYS
+release score is claimed for these later changes; the previous 96.32/100
+snapshot predates them. The DATA B sync must copy this exact committed SYS
+ref-answer tree, not the earlier DATA B snapshot.

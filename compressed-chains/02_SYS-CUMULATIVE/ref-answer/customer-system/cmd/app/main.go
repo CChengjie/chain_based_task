@@ -71,6 +71,7 @@ type state struct {
 	db       *sql.DB
 	dbErr    error
 	stop     chan struct{}
+	sendMail func(to, subject, body string) error
 }
 
 type persistedState struct {
