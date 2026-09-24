@@ -479,6 +479,9 @@ validate_config_v5() {
       ((($defaults|keys) - $allowed_environment_keys)|length)==0 and
       all($defaults|to_entries[]; (.key|type=="string" and test("^[A-Za-z_][A-Za-z0-9_]*$")) and
         (.value|type=="string" or type=="number" or type=="boolean"))) end) and
+    ((.runtime.fixed_environment // {}) as $fixed |
+      ($fixed|type)=="object" and ((($fixed|keys)-.runtime.allowed_environment_keys)|length)==0 and
+      all($fixed|to_entries[]; (.value|type=="string" or type=="number" or type=="boolean"))) and
     (.health_path|type=="string" and length>0 and startswith("/")) and
     ((.readiness_path//"")|type=="string") and
     (.case_order|type=="array") and (.current_cases|type=="array") and (.inherited_cases|type=="array") and (.control_cases|type=="array") and
@@ -530,6 +533,10 @@ validate_config_v5() {
         (((($runtime.env_defaults // {})|keys) - $runtime.allowed_environment_keys)|length==0) and
         all(($runtime.env_defaults // {})|to_entries[];
           (.key|test("^[A-Za-z_][A-Za-z0-9_]*$")) and
+          (.value | (type=="string" or type=="number" or type=="boolean"))) and
+        (($runtime.fixed_environment // {})|type=="object") and
+        (((($runtime.fixed_environment // {})|keys) - $runtime.allowed_environment_keys)|length==0) and
+        all(($runtime.fixed_environment // {})|to_entries[];
           (.value | (type=="string" or type=="number" or type=="boolean")))
       end)
   ' "$MANIFEST_FILE" >/dev/null || return 1
@@ -1324,6 +1331,8 @@ single_run() (
   app_service_names='[]'
   database_service_names='[]'
   generated_compose=false
+  evaluator_city_network=
+  unavailable_container=
   sequence=0
   pass_count=0
   applicable_count=0
@@ -1594,6 +1603,8 @@ single_run() (
       fi
       compose_run down --volumes --remove-orphans 2>&1 | redact > "$evidence_dir/cleanup.log" || cleanup_status=$?
     fi
+    [[ -z "$unavailable_container" ]] || docker rm -f "$unavailable_container" >> "$evidence_dir/cleanup.log" 2>&1 || cleanup_status=$?
+    [[ -z "$evaluator_city_network" ]] || docker network rm "$evaluator_city_network" >> "$evidence_dir/cleanup.log" 2>&1 || cleanup_status=$?
     sentinel_hits=0
     for sentinel_value in "$generated_database_password" "$generated_database_url" "$generated_metrics_username" "$generated_metrics_password"; do
       [[ -n "$sentinel_value" ]] || continue
@@ -1603,7 +1614,7 @@ single_run() (
         # generated values before they are passed to Docker.  Responses,
         # logs, request evidence and rendered reports remain in the scan.
         case "$sentinel_file" in
-          "$work_dir/compose-config.raw"|"$work_dir/generated-compose.yml"|"$work_dir"/startup-variant-*.env|"$work_dir"/startup-variant-*-compose.raw.json|"$work_dir"/startup-variant-*-compose.json|"$work_dir"/entrypoint-*.env) continue ;;
+          "$work_dir/compose-config.raw"|"$work_dir/generated-compose.yml"|"$work_dir/runtime-compose.json"|"$work_dir"/startup-variant-*.env|"$work_dir"/startup-variant-*-compose.raw.json|"$work_dir"/startup-variant-*-compose.json|"$work_dir"/entrypoint-*.env) continue ;;
         esac
         if grep -F -l -- "$sentinel_value" "$sentinel_file" >/dev/null 2>&1; then
           sentinel_hits=$((sentinel_hits+1))
@@ -2041,6 +2052,10 @@ single_run() (
         export "$runtime_key=$runtime_value"
       fi
     done < <(jq -r '(.runtime.env_defaults // {}) | to_entries[] | [.key,.value|tostring] | @tsv' "$MANIFEST_FILE")
+    while IFS=$'\t' read -r runtime_key runtime_value; do
+      [[ "$runtime_key" =~ ^[A-Za-z_][A-Za-z0-9_]*$ ]] || continue
+      export "$runtime_key=$runtime_value"
+    done < <(jq -r '(.runtime.fixed_environment // {}) | to_entries[] | [.key,.value|tostring] | @tsv' "$MANIFEST_FILE")
   fi
   export BUILD_VERSION="${BUILD_VERSION:-city311-development}"
   export HTTP_ADDR="${HTTP_ADDR:-0.0.0.0:8080}"
@@ -2134,9 +2149,20 @@ volumes:
   c311_eval_postgresql_data:
 EOF
     fi
+    if [[ "$runtime_mode" != direct_image ]]; then
+      jq -n --arg context "$candidate_physical" --argjson inputs "$(jq '.runtime.allowed_environment_keys' "$MANIFEST_FILE")" '
+        {services:{postgresql:{image:"postgres:16-alpine",environment:{POSTGRES_DB:"${POSTGRES_DB}",POSTGRES_USER:"${POSTGRES_USER}",POSTGRES_PASSWORD:"${POSTGRES_PASSWORD}"},volumes:["c311_eval_postgresql_data:/var/lib/postgresql/data"],healthcheck:{test:["CMD-SHELL","pg_isready -d $$POSTGRES_DB -U $$POSTGRES_USER"],interval:"2s",timeout:"3s",retries:30}},application:{build:{context:$context,dockerfile:"Dockerfile"},environment:($inputs|map(select(.!="CITY_NETWORK")|{key:.,value:("${"+.+"}")})|from_entries),depends_on:["postgresql"],ports:["127.0.0.1:${APP_PORT}:8080"]}},volumes:{c311_eval_postgresql_data:{}}}' > "$compose_file"
+    fi
     generated_compose=true
   else
     compose_file="$candidate_physical/$compose_path"
+  fi
+  if [[ "$runtime_mode" != direct_image && -z "${CITY_NETWORK:-}" ]]; then
+    export CITY_NETWORK="${project}-city"
+    if ! docker network create "$CITY_NETWORK" > "$work_dir/city-network.txt" 2>&1; then
+      failure_priority=3; first_failure=runtime.network; first_failure_reason="evaluator City network could not start"; exit 20
+    fi
+    evaluator_city_network="$CITY_NETWORK"
   fi
   runtime_source_compose_file="$compose_file"
   compose_services() { compose_run config --services 2>/dev/null; }
@@ -2144,6 +2170,20 @@ EOF
   database_service="$(while IFS= read -r name; do compose_services | grep -Fx "$name" >/dev/null 2>&1 && { printf '%s' "$name"; break; }; done < <(jq -r '.[]' <<< "$database_service_names") || true)"
   [[ -n "$app_service" ]] || { failure_priority=4; first_failure=runtime; first_failure_reason="application service is not present in Compose"; exit 30; }
   capture_compose_config || { failure_priority=4; first_failure=compose-config; first_failure_reason="compose config failed"; exit 30; }
+  if [[ "$runtime_mode" != direct_image ]]; then
+    unavailable_container="${project}-unavailable"
+    if ! docker run --detach --rm --name "$unavailable_container" --network "$CITY_NETWORK" --network-alias c311-eval-unavailable alpine:3.20 sleep 3600 > "$work_dir/unavailable-fixture.txt" 2>&1; then
+      failure_priority=3; first_failure=runtime.fixture; first_failure_reason="unavailable City dependency fixture could not start"; exit 20
+    fi
+    if ! docker exec "$unavailable_container" sh -c '! netstat -lnt | grep -E "[.:]9[[:space:]]"'; then
+      failure_priority=3; first_failure=runtime.fixture; first_failure_reason="City outage fixture unexpectedly has a listener"; exit 20
+    fi
+    jq --arg app "$app_service" --arg network "$CITY_NETWORK" --argjson fixed "$(jq '.runtime.fixed_environment // {}' "$MANIFEST_FILE")" '
+      .services[$app].environment += $fixed |
+      .networks.c311_eval_city={name:$network,external:true} |
+      .services[$app].networks.c311_eval_city={}' "$work_dir/compose-config.raw" > "$work_dir/runtime-compose.json"
+    compose_file="$work_dir/runtime-compose.json"
+  fi
   set +e
   build_output="$(compose_run up --build --detach 2>&1)"
   build_rc=$?
@@ -2559,7 +2599,7 @@ EOF
       fi
     done < <(jq -r '(.environment // .env // {}) | to_entries[] | [.key,.value|tostring] | @tsv' <<< "$step")
     env_args=()
-    for key in BUILD_VERSION HTTP_ADDR APP_BASE_URL APP_PORT POSTGRES_DB POSTGRES_USER POSTGRES_PASSWORD DATABASE_URL LOG_LEVEL HTTP_METRICS HTTP_METRICS_NAME HTTP_METRICS_USERNAME HTTP_METRICS_PASSWORD; do
+    for key in BUILD_VERSION HTTP_ADDR APP_BASE_URL APP_PORT POSTGRES_DB POSTGRES_USER POSTGRES_PASSWORD DATABASE_URL LOG_LEVEL HTTP_METRICS HTTP_METRICS_NAME HTTP_METRICS_USERNAME HTTP_METRICS_PASSWORD SESSION_SECRET SEED_STAFF_PASSWORD MAIL_SMTP_ADDR MAIL_SMTP_USERNAME MAIL_SMTP_PASSWORD MAIL_SENDER OIDC_ISSUER_URL OIDC_CLIENT_ID OIDC_CLIENT_SECRET SAML_METADATA_URL SAML_ENTITY_ID GATEWAY_SINK_SECRET OAUTH_AUDIENCE EXPORT_PAGE_SIZE_DEFAULT CITY_NETWORK; do
       [[ -n "${!key+x}" ]] && env_args+=("$key=${!key}")
     done
     while IFS=$'\t' read -r key value; do
@@ -2608,11 +2648,16 @@ EOF
           return 1
         fi
         variant_compose_file="$work_dir/startup-variant-$sequence-compose.json"
-        if ! jq -e --arg service "$service" --arg published "$port" --argjson target "$variant_container_port" '
+        if ! jq -e --arg service "$service" --arg published "$port" --argjson target "$variant_container_port" \
+          --arg network "$CITY_NETWORK" --argjson fixed "$(jq '.runtime.fixed_environment // {}' "$MANIFEST_FILE")" '
           .services[$service].ports as $ports |
           if ($ports | type == "array") and
              ([ $ports[] | select((.published | tostring) == $published) ] | length == 1)
-          then .services[$service].ports |= map(if (.published | tostring) == $published then .target = $target else . end)
+          then
+            .services[$service].ports |= map(if (.published | tostring) == $published then .target = $target else . end) |
+            .services[$service].environment += $fixed |
+            .networks.c311_eval_city={name:$network,external:true} |
+            .services[$service].networks.c311_eval_city={}
           else error("evaluator host-port mapping is missing or ambiguous")
           end
         ' "$variant_config_raw" > "$variant_compose_file"; then

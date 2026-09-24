@@ -6,22 +6,67 @@
   "evaluator_version": "c311-eval-v6",
   "runner_version": "c311-eval-v6",
   "runtime": {
-    "mode": "direct_image",
-    "compose_path": null,
+    "mode": "candidate_compose_or_generated",
+    "compose_path": "docker-compose.yml",
     "app_service_names": [
       "application"
     ],
     "database_service_names": [
-
+      "postgresql"
     ],
     "allowed_environment_keys": [
-      "HTTP_ADDR"
+      "APP_BASE_URL",
+      "BUILD_VERSION",
+      "HTTP_ADDR",
+      "DATABASE_URL",
+      "LOG_LEVEL",
+      "HTTP_METRICS",
+      "HTTP_METRICS_NAME",
+      "HTTP_METRICS_USERNAME",
+      "HTTP_METRICS_PASSWORD",
+      "SESSION_SECRET",
+      "SEED_STAFF_PASSWORD",
+      "MAIL_SMTP_ADDR",
+      "MAIL_SMTP_USERNAME",
+      "MAIL_SMTP_PASSWORD",
+      "MAIL_SENDER",
+      "OIDC_ISSUER_URL",
+      "OIDC_CLIENT_ID",
+      "OIDC_CLIENT_SECRET",
+      "SAML_METADATA_URL",
+      "SAML_ENTITY_ID",
+      "CITY_NETWORK",
+      "GATEWAY_SINK_SECRET",
+      "OAUTH_AUDIENCE",
+      "EXPORT_PAGE_SIZE_DEFAULT"
     ],
     "allowed_build_args": [
-
+      "BUILD_VERSION"
     ],
     "env_defaults": {
-      "HTTP_ADDR": ":8080"
+      "HTTP_ADDR": "0.0.0.0:8080",
+      "LOG_LEVEL": "info",
+      "HTTP_METRICS": "true",
+      "HTTP_METRICS_NAME": "city311",
+      "SESSION_SECRET": "DATA-EVAL-session-signing-secret-49f17c7b",
+      "SEED_STAFF_PASSWORD": "DataEval!Staff2026",
+      "MAIL_SMTP_ADDR": "c311-eval-unavailable:9",
+      "MAIL_SMTP_USERNAME": "data-eval-mail",
+      "MAIL_SMTP_PASSWORD": "DATA-EVAL-mail-secret-1287",
+      "MAIL_SENDER": "noreply@city.example",
+      "OIDC_ISSUER_URL": "http://c311-eval-unavailable:9/oidc",
+      "OIDC_CLIENT_ID": "data-eval-client",
+      "OIDC_CLIENT_SECRET": "DATA-EVAL-oidc-secret-8932",
+      "SAML_METADATA_URL": "http://c311-eval-unavailable:9/saml/metadata",
+      "SAML_ENTITY_ID": "urn:data:eval:sp",
+      "GATEWAY_SINK_SECRET": "DATA-EVAL-gateway-sink-secret-32chars",
+      "OAUTH_AUDIENCE": "city-311-crm",
+      "EXPORT_PAGE_SIZE_DEFAULT": "50"
+    },
+    "fixed_environment": {
+      "MAIL_SMTP_ADDR": "c311-eval-unavailable:9",
+      "OIDC_ISSUER_URL": "http://c311-eval-unavailable:9/oidc",
+      "SAML_METADATA_URL": "http://c311-eval-unavailable:9/saml/metadata"
     }
   },
   "health_path": "/healthz",
@@ -137,7 +182,7 @@
   "reference_hash": {
     "strategy": "excluded"
   },
-  "runner_sha256": "899c782d589e3bfa6a85fa5d7cdc337c9ba0a04c1a7be4a67e7421bd93e6cb8c",
+  "runner_sha256": "23ef1081304a1360128facb0982f77650679e0151cfeb74971756af723aee82b",
   "policy_sha256": "13d70b2e44d687e541413c0fd7aeee40e5dfa700d99e8550d9b0ed1c87fdfe71",
   "contract_evaluators_sha256": "fbd48cd512fc0ab6580dcf458936039884cabd9572ec890b206f9c84a5032eb4",
   "evidence": {
@@ -147,6 +192,6 @@
     "dynamic_sentinels": false,
     "shutdown_timeline": false
   },
-  "case_fingerprint": "6d4249e5011c9343f6d4cfac68bd88a183832c66fc0846a5fa4c6f115039fcf8",
+  "case_fingerprint": "c2e89a9d546a5fdc7fd590d2185b058bc9f893ecb81e82d31adc3b88202b33dc",
   "case_content_fingerprint": "bb2899b929198e2046622faec688a516bf21c96a15e9e5278abf0b63860ac4ef"
 }
