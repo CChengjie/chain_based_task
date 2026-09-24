@@ -80,6 +80,13 @@ func registerDATARequiredExports(s *state, mux *http.ServeMux) {
 		if len(recent) >= 60 {
 			rates[clientID] = recent
 			ratesMu.Unlock()
+			// DATA work-order 9.8: report when the oldest request leaves the rolling window.
+			remaining := time.Minute - now.Sub(recent[0])
+			retryAfter := int((remaining + time.Second - 1) / time.Second)
+			if retryAfter < 1 {
+				retryAfter = 1
+			}
+			w.Header().Set("Retry-After", strconv.Itoa(retryAfter))
 			jsonResponse(w, http.StatusTooManyRequests, map[string]any{"error": "RATE_LIMITED", "retryable": true})
 			return
 		}

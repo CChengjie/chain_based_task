@@ -4,7 +4,6 @@ import (
 	"bytes"
 	"crypto/hmac"
 	"crypto/sha256"
-	"encoding/base64"
 	"encoding/hex"
 	"encoding/json"
 	"errors"
@@ -12,8 +11,6 @@ import (
 	"io"
 	"net/http"
 	"os"
-	"sort"
-	"strconv"
 	"strings"
 	"time"
 )
@@ -171,56 +168,6 @@ func registerDATA(s *state, mux *http.ServeMux) {
 		s.serviceRequests[id] = record
 		s.recordLocked("integration-client", id, "service-request.updated", nil)
 		jsonResponse(w, http.StatusOK, record)
-	})
-
-	mux.HandleFunc("/api/v1/export/service-requests", func(w http.ResponseWriter, r *http.Request) {
-		// Work-order DATA-02/DATA-04 (11.7.1-11.7.4): export is authenticated and
-		// returns the stable response envelope even when the isolated fixture is empty.
-		if !requireMethod(w, r, http.MethodGet) {
-			return
-		}
-		// Work-order DATA 13.1 and 12.10: export requires the effective crm.export grant.
-		if _, ok := authorize(w, r, "crm.export"); !ok {
-			return
-		}
-		pageSize := dataDefaultPageSize()
-		if raw := r.URL.Query().Get("page_size"); raw != "" {
-			var err error
-			pageSize, err = strconv.Atoi(raw)
-			if err != nil || pageSize < 1 || pageSize > 100 {
-				jsonResponse(w, http.StatusUnprocessableEntity, map[string]any{"error": "INVALID_FILTER", "retryable": false})
-				return
-			}
-		}
-		offset := 0
-		if raw := r.URL.Query().Get("page_token"); raw != "" {
-			decoded, err := base64.RawURLEncoding.DecodeString(raw)
-			if err != nil || !strings.HasPrefix(string(decoded), "offset:") {
-				jsonResponse(w, http.StatusBadRequest, map[string]any{"error": "INVALID_PAGE_TOKEN", "retryable": false})
-				return
-			}
-			offset, err = strconv.Atoi(strings.TrimPrefix(string(decoded), "offset:"))
-			if err != nil || offset < 0 || base64.RawURLEncoding.EncodeToString([]byte(fmt.Sprintf("offset:%d", offset))) != raw {
-				jsonResponse(w, http.StatusBadRequest, map[string]any{"error": "INVALID_PAGE_TOKEN", "retryable": false})
-				return
-			}
-		}
-		s.mu.Lock()
-		ids := make([]string, 0, len(s.serviceRequests))
-		for id := range s.serviceRequests {
-			ids = append(ids, id)
-		}
-		sort.Strings(ids)
-		items := make([]serviceRequest, 0, pageSize)
-		for i := offset; i < len(ids) && len(items) < pageSize; i++ {
-			items = append(items, s.serviceRequests[ids[i]])
-		}
-		s.mu.Unlock()
-		next := any(nil)
-		if offset+len(items) < len(ids) {
-			next = base64.RawURLEncoding.EncodeToString([]byte(fmt.Sprintf("offset:%d", offset+len(items))))
-		}
-		jsonResponse(w, http.StatusOK, map[string]any{"items": items, "next_page_token": next, "generated_at": time.Now().UTC().Format(time.RFC3339)})
 	})
 
 	cw := newCivicWorksClientFromEnv(s)

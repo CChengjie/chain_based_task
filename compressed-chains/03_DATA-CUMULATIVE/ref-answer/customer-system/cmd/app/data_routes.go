@@ -40,7 +40,6 @@ func registerDATARoutes(s *state, mux *http.ServeMux) {
 				{Method: http.MethodGet, Path: "/api/gateway/sink/{sink_key}/messages", AuthMode: "platform_administrator_session"},
 				{Method: http.MethodGet, Path: "/api/v1/export/accounts", AuthMode: "integration_bearer", RateLimited: true},
 				{Method: http.MethodGet, Path: "/api/v1/export/audit-events", AuthMode: "integration_bearer", RateLimited: true},
-				{Method: http.MethodGet, Path: "/api/v1/export/service-requests", AuthMode: "integration_bearer"},
 				{Method: http.MethodGet, Path: "/api/v1/admin/integration-clients", AuthMode: "platform_administrator_session"},
 				{Method: http.MethodGet, Path: "/api/v1/admin/imports", AuthMode: "platform_administrator_session"},
 				{Method: http.MethodPost, Path: "/api/v1/admin/imports", AuthMode: "platform_administrator_session"},

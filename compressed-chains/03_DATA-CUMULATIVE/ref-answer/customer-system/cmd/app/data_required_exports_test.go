@@ -5,6 +5,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"net/url"
+	"strconv"
 	"testing"
 	"time"
 )
@@ -121,5 +122,33 @@ func TestDATARequiredAuditExportFiltersAndRate(t *testing.T) {
 	}
 	if w := call("/api/v1/export/accounts"); w.Code != 429 {
 		t.Fatalf("request 61: %d", w.Code)
+	} else {
+		var body map[string]any
+		if err := json.Unmarshal(w.Body.Bytes(), &body); err != nil || body["error"] != "RATE_LIMITED" {
+			t.Fatalf("rate limit error: %v %s", err, w.Body.String())
+		}
+		retryAfter, err := strconv.Atoi(w.Header().Get("Retry-After"))
+		if err != nil || retryAfter < 1 || retryAfter > 60 {
+			t.Fatalf("Retry-After must be whole seconds in the rolling window: %q", w.Header().Get("Retry-After"))
+		}
+	}
+}
+
+func TestDATAExportEntitiesExcludeServiceRequests(t *testing.T) {
+	// DATA work-order 13.2: register both route sets so a legacy exact route
+	// cannot bypass the two-entity export boundary.
+	s := &state{serviceRequests: map[string]serviceRequest{"SR-000001": {ID: "SR-000001"}}}
+	mux := http.NewServeMux()
+	registerDATA(s, mux)
+	registerDATARequiredExports(s, mux)
+	r := httptest.NewRequest(http.MethodGet, "/api/v1/export/service-requests", nil)
+	w := httptest.NewRecorder()
+	mux.ServeHTTP(w, r)
+	if w.Code != http.StatusNotFound {
+		t.Fatalf("service-requests must not be an export entity: %d %s", w.Code, w.Body.String())
+	}
+	var body map[string]any
+	if err := json.Unmarshal(w.Body.Bytes(), &body); err != nil || body["error"] != "NOT_FOUND" {
+		t.Fatalf("unknown export entity error: %v %s", err, w.Body.String())
 	}
 }
