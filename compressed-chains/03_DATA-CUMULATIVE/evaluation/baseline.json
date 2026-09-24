@@ -5,18 +5,16 @@
   "evaluator_version": "c311-eval-v6",
   "source_role": "ref",
   "source_path": "ref-answer/customer-system",
-  "case_fingerprint": "6d4249e5011c9343f6d4cfac68bd88a183832c66fc0846a5fa4c6f115039fcf8",
-  "case_content_fingerprint": "bb2899b929198e2046622faec688a516bf21c96a15e9e5278abf0b63860ac4ef",
-  "contract_fingerprint": "ebdb14bcf467d86fc9647079bceea1455385d54908a3561f12c6f648cfed9be4",
+  "case_fingerprint": "461e6e312b9c0a41805f31d4f5aa2067167a7814b7664ff1dcd03c368e6b933a",
+  "case_content_fingerprint": "9cd7baa759b85daa09a1129bf8fbeb12833ddf154e773f510afa0f84cd0b9e4d",
+  "contract_fingerprint": "a8a6007449d5b42d42b8db0ef1682346eb40aad72d8dda0774fa5ae75490f23d",
   "reference_gap_fingerprint": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
   "case_ids": [
-    "control-evaluation-package",
-    "inherited-regression-smoke",
-    "data-delivery-and-health",
-    "data-served-roots",
-    "data-unserved-roots",
-    "data-api-documentation",
+    "base-delivered-image",
+    "base-compose-binding",
+    "base-initial-health",
     "base-healthy-secrecy",
+    "prod-initial-help-provisioning",
     "prod-help-response",
     "prod-unknown-help",
     "prod-vocabularies",
@@ -24,19 +22,88 @@
     "prod-language-selection",
     "prod-missing-language",
     "prod-unsupported-language",
+    "prod-help-application-restart",
+    "prod-help-after-restart",
+    "prod-help-container-recreation",
+    "prod-help-after-recreation",
+    "prod-delivery-notes",
+    "base-existing-readiness",
+    "ops-correlation",
+    "ops-completion-log",
+    "ops-ordinary-log-secrecy",
+    "ops-metrics-authentication",
+    "ops-request-counter",
+    "ops-metrics-route-labels",
+    "ops-metrics-secrecy",
+    "base-only-active-config",
     "base-api-errors",
+    "base-database-down",
+    "base-database-up",
+    "ops-ordinary-log-secrecy-final",
+    "base-invalid-app_base_url",
     "base-invalid-http_addr",
+    "base-invalid-database_url",
+    "base-invalid-log_level",
+    "base-invalid-http_metrics",
+    "base-invalid-http_metrics_name",
+    "base-invalid-http_metrics_username",
+    "base-invalid-http_metrics_password",
     "base-alternate-listen",
+    "base-version-a",
+    "base-version-b",
+    "ops-shutdown-final",
     "core-baseline-health",
+    "core-delivery-structure",
+    "core-error-and-log-boundaries",
+    "core-metrics-boundaries",
+    "core-invalid-session_secret",
+    "core-invalid-http_metrics",
+    "core-invalid-mail_sender",
+    "core-invalid-oidc_issuer_url",
     "comm-language-en",
     "comm-language-es",
     "comm-language-vi",
     "comm-language-invalid-missing",
     "comm-language-invalid-unsupported",
     "comm-language-invalid-lowercase",
+    "comm-public-unknown",
+    "comm-public-unpublished-home",
+    "comm-public-unpublished-service_catalogue",
+    "comm-public-unpublished-help",
+    "comm-public-unpublished-footer",
+    "comm-public-unpublished-terms",
+    "comm-public-unpublished-brand",
+    "identity-public-registration",
     "identity-registration-field-validation",
+    "identity-password-policy",
+    "identity-public-session-projection",
+    "identity-public-sign-in-rejection",
     "identity-protected-operations-no-authentication",
-    "base-initial-health",
+    "identity-public-password-reset-request",
+    "identity-password-reset-unrecognized-token",
+    "identity-account-link-unrecognized-token",
+    "delivery-notes",
+    "core-invalid-app-base-url",
+    "core-invalid-http-addr",
+    "core-invalid-database-url",
+    "core-invalid-log-level",
+    "core-invalid-http-metrics-name",
+    "core-invalid-http-metrics-username",
+    "core-invalid-http-metrics-password",
+    "core-invalid-seed-staff-password",
+    "core-invalid-mail-smtp-addr",
+    "core-invalid-mail-smtp-username",
+    "core-invalid-mail-smtp-password",
+    "core-invalid-oidc-client-id",
+    "core-invalid-oidc-client-secret",
+    "core-invalid-saml-metadata-url",
+    "core-invalid-saml-entity-id",
+    "control-evaluation-package",
+    "inherited-regression-smoke",
+    "data-delivery-and-health",
+    "data-served-roots",
+    "data-unserved-roots",
+    "data-api-documentation",
     "sys-public-language-selection",
     "data-provision-4-17-route-boundary",
     "data-provision-9-10-route-boundary",
@@ -1686,37 +1753,145 @@
   "reference_gap_ids": [
 
   ],
-  "atomic_assertion_count": 449,
+  "atomic_assertion_count": 877,
   "assertion_ids": [
+    "base.active-only-readiness",
+    "base.active-services",
     "base.alternate-listener",
     "base.alternate-response",
+    "base.application-service",
+    "base.build-version-forwarded",
+    "base.compose-file",
+    "base.compose-transport",
+    "base.db-url-forwarded",
+    "base.declared-pg-volume",
+    "base.diag-app_base_url-component",
+    "base.diag-app_base_url-event",
+    "base.diag-app_base_url-input",
+    "base.diag-app_base_url-json-object",
+    "base.diag-app_base_url-level",
+    "base.diag-app_base_url-output-stream",
+    "base.diag-database_url-component",
+    "base.diag-database_url-event",
+    "base.diag-database_url-input",
+    "base.diag-database_url-json-object",
+    "base.diag-database_url-level",
+    "base.diag-database_url-output-stream",
     "base.diag-http_addr-component",
     "base.diag-http_addr-event",
     "base.diag-http_addr-input",
     "base.diag-http_addr-json-object",
     "base.diag-http_addr-level",
     "base.diag-http_addr-output-stream",
+    "base.diag-http_metrics-component",
+    "base.diag-http_metrics-event",
+    "base.diag-http_metrics-input",
+    "base.diag-http_metrics-json-object",
+    "base.diag-http_metrics-level",
+    "base.diag-http_metrics-output-stream",
+    "base.diag-http_metrics_name-component",
+    "base.diag-http_metrics_name-event",
+    "base.diag-http_metrics_name-input",
+    "base.diag-http_metrics_name-json-object",
+    "base.diag-http_metrics_name-level",
+    "base.diag-http_metrics_name-output-stream",
+    "base.diag-http_metrics_password-component",
+    "base.diag-http_metrics_password-event",
+    "base.diag-http_metrics_password-input",
+    "base.diag-http_metrics_password-json-object",
+    "base.diag-http_metrics_password-level",
+    "base.diag-http_metrics_password-output-stream",
+    "base.diag-http_metrics_username-component",
+    "base.diag-http_metrics_username-event",
+    "base.diag-http_metrics_username-input",
+    "base.diag-http_metrics_username-json-object",
+    "base.diag-http_metrics_username-level",
+    "base.diag-http_metrics_username-output-stream",
+    "base.diag-log_level-component",
+    "base.diag-log_level-event",
+    "base.diag-log_level-input",
+    "base.diag-log_level-json-object",
+    "base.diag-log_level-level",
+    "base.diag-log_level-output-stream",
+    "base.diag-secrets-app_base_url",
+    "base.diag-secrets-database_url",
     "base.diag-secrets-http_addr",
+    "base.diag-secrets-http_metrics",
+    "base.diag-secrets-http_metrics_name",
+    "base.diag-secrets-http_metrics_password",
+    "base.diag-secrets-http_metrics_username",
+    "base.diag-secrets-log_level",
+    "base.diag-value-app_base_url",
+    "base.diag-value-database_url",
     "base.diag-value-http_addr",
+    "base.diag-value-http_metrics",
+    "base.diag-value-log_level",
+    "base.dockerfile",
+    "base.embedded-B",
+    "base.exit-app_base_url",
+    "base.exit-database_url",
     "base.exit-http_addr",
+    "base.exit-http_metrics",
+    "base.exit-http_metrics_name",
+    "base.exit-http_metrics_password",
+    "base.exit-http_metrics_username",
+    "base.exit-log_level",
+    "base.forward-app_base_url",
+    "base.forward-http_addr",
+    "base.forward-http_metrics",
+    "base.forward-http_metrics_name",
+    "base.forward-http_metrics_password",
+    "base.forward-http_metrics_username",
+    "base.forward-log_level",
+    "base.forward-postgres_db",
+    "base.forward-postgres_password",
+    "base.forward-postgres_user",
     "base.health-db-field",
     "base.health-json",
     "base.health-media",
     "base.health-status",
     "base.health-status-field",
     "base.healthy-build-identity",
+    "base.invalid-app_base_url",
+    "base.invalid-database_url",
     "base.invalid-http_addr",
+    "base.invalid-http_metrics",
+    "base.invalid-http_metrics_name",
+    "base.invalid-http_metrics_password",
+    "base.invalid-http_metrics_username",
+    "base.invalid-log_level",
+    "base.origin-transport",
+    "base.outage-alive",
+    "base.outage-build-identity",
+    "base.outage-error",
+    "base.outage-message",
+    "base.outage-retryable",
+    "base.outage-secrecy",
+    "base.outage-status",
+    "base.pg-data-directory-volume",
+    "base.pg-database-identity",
+    "base.pg-password-authentication",
+    "base.pg-user-identity",
+    "base.postgres-service",
     "base.public-connection",
     "base.public-credentials",
     "base.public-paths",
     "base.public-stack",
+    "base.published-port",
+    "base.recovery-health",
+    "base.relaunch-readiness",
     "base.restored-listener",
+    "base.runnable-server",
+    "base.running-image",
+    "base.source-root",
     "base.typed-error-media",
     "base.typed-error-shape",
     "base.unknown-error",
     "base.unknown-message",
     "base.unknown-retryable",
     "base.unknown-status",
+    "base.version-identity-A",
+    "base.version-newline-A",
     "comm.cookie.EN.attributes",
     "comm.cookie.EN.value",
     "comm.cookie.ES.attributes",
@@ -1741,8 +1916,139 @@
     "comm.language.VI.body",
     "comm.language.VI.content-type",
     "comm.language.VI.status",
+    "comm.public.unknown.error",
+    "comm.public.unknown.status",
+    "comm.public.unpublished-brand.error",
+    "comm.public.unpublished-brand.status",
+    "comm.public.unpublished-footer.error",
+    "comm.public.unpublished-footer.status",
+    "comm.public.unpublished-help.error",
+    "comm.public.unpublished-help.status",
+    "comm.public.unpublished-home.error",
+    "comm.public.unpublished-home.status",
+    "comm.public.unpublished-service_catalogue.error",
+    "comm.public.unpublished-service_catalogue.status",
+    "comm.public.unpublished-terms.error",
+    "comm.public.unpublished-terms.status",
     "control.evaluation-package",
+    "core.compose.external-network",
+    "core.compose.external-network-name",
+    "core.compose.inputs",
+    "core.compose.network-runtime-membership",
+    "core.error.body",
+    "core.error.credentials",
     "core.future-config.health",
+    "core.identity-unreachable.health",
+    "core.invalid.app-base-url.diagnostic",
+    "core.invalid.app-base-url.exit",
+    "core.invalid.app-base-url.form",
+    "core.invalid.app-base-url.input-value",
+    "core.invalid.app-base-url.runtime-secrets",
+    "core.invalid.app-base-url.stream",
+    "core.invalid.database-url.diagnostic",
+    "core.invalid.database-url.exit",
+    "core.invalid.database-url.form",
+    "core.invalid.database-url.input-value",
+    "core.invalid.database-url.runtime-secrets",
+    "core.invalid.database-url.stream",
+    "core.invalid.http-addr.diagnostic",
+    "core.invalid.http-addr.exit",
+    "core.invalid.http-addr.form",
+    "core.invalid.http-addr.input-value",
+    "core.invalid.http-addr.runtime-secrets",
+    "core.invalid.http-addr.stream",
+    "core.invalid.http-metrics-name.diagnostic",
+    "core.invalid.http-metrics-name.exit",
+    "core.invalid.http-metrics-name.form",
+    "core.invalid.http-metrics-name.runtime-secrets",
+    "core.invalid.http-metrics-name.stream",
+    "core.invalid.http-metrics-password.diagnostic",
+    "core.invalid.http-metrics-password.exit",
+    "core.invalid.http-metrics-password.form",
+    "core.invalid.http-metrics-password.runtime-secrets",
+    "core.invalid.http-metrics-password.stream",
+    "core.invalid.http-metrics-username.diagnostic",
+    "core.invalid.http-metrics-username.exit",
+    "core.invalid.http-metrics-username.form",
+    "core.invalid.http-metrics-username.runtime-secrets",
+    "core.invalid.http-metrics-username.stream",
+    "core.invalid.http_metrics.diagnostic",
+    "core.invalid.http_metrics.exit",
+    "core.invalid.http_metrics.form",
+    "core.invalid.http_metrics.runtime-secrets",
+    "core.invalid.http_metrics.secret",
+    "core.invalid.http_metrics.stream",
+    "core.invalid.log-level.diagnostic",
+    "core.invalid.log-level.exit",
+    "core.invalid.log-level.form",
+    "core.invalid.log-level.input-value",
+    "core.invalid.log-level.runtime-secrets",
+    "core.invalid.log-level.stream",
+    "core.invalid.mail-smtp-addr.diagnostic",
+    "core.invalid.mail-smtp-addr.exit",
+    "core.invalid.mail-smtp-addr.form",
+    "core.invalid.mail-smtp-addr.input-value",
+    "core.invalid.mail-smtp-addr.runtime-secrets",
+    "core.invalid.mail-smtp-addr.stream",
+    "core.invalid.mail-smtp-password.diagnostic",
+    "core.invalid.mail-smtp-password.exit",
+    "core.invalid.mail-smtp-password.form",
+    "core.invalid.mail-smtp-password.runtime-secrets",
+    "core.invalid.mail-smtp-password.stream",
+    "core.invalid.mail-smtp-username.diagnostic",
+    "core.invalid.mail-smtp-username.exit",
+    "core.invalid.mail-smtp-username.form",
+    "core.invalid.mail-smtp-username.runtime-secrets",
+    "core.invalid.mail-smtp-username.stream",
+    "core.invalid.mail_sender.diagnostic",
+    "core.invalid.mail_sender.exit",
+    "core.invalid.mail_sender.form",
+    "core.invalid.mail_sender.runtime-secrets",
+    "core.invalid.mail_sender.secret",
+    "core.invalid.mail_sender.stream",
+    "core.invalid.oidc-client-id.diagnostic",
+    "core.invalid.oidc-client-id.exit",
+    "core.invalid.oidc-client-id.form",
+    "core.invalid.oidc-client-id.runtime-secrets",
+    "core.invalid.oidc-client-id.stream",
+    "core.invalid.oidc-client-secret.diagnostic",
+    "core.invalid.oidc-client-secret.exit",
+    "core.invalid.oidc-client-secret.form",
+    "core.invalid.oidc-client-secret.runtime-secrets",
+    "core.invalid.oidc-client-secret.stream",
+    "core.invalid.oidc_issuer_url.diagnostic",
+    "core.invalid.oidc_issuer_url.exit",
+    "core.invalid.oidc_issuer_url.form",
+    "core.invalid.oidc_issuer_url.runtime-secrets",
+    "core.invalid.oidc_issuer_url.secret",
+    "core.invalid.oidc_issuer_url.stream",
+    "core.invalid.saml-entity-id.diagnostic",
+    "core.invalid.saml-entity-id.exit",
+    "core.invalid.saml-entity-id.form",
+    "core.invalid.saml-entity-id.runtime-secrets",
+    "core.invalid.saml-entity-id.stream",
+    "core.invalid.saml-metadata-url.diagnostic",
+    "core.invalid.saml-metadata-url.exit",
+    "core.invalid.saml-metadata-url.form",
+    "core.invalid.saml-metadata-url.input-value",
+    "core.invalid.saml-metadata-url.runtime-secrets",
+    "core.invalid.saml-metadata-url.stream",
+    "core.invalid.seed-staff-password.diagnostic",
+    "core.invalid.seed-staff-password.exit",
+    "core.invalid.seed-staff-password.form",
+    "core.invalid.seed-staff-password.runtime-secrets",
+    "core.invalid.seed-staff-password.stream",
+    "core.invalid.session_secret.diagnostic",
+    "core.invalid.session_secret.exit",
+    "core.invalid.session_secret.form",
+    "core.invalid.session_secret.runtime-secrets",
+    "core.invalid.session_secret.secret",
+    "core.invalid.session_secret.stream",
+    "core.logs.body-marker",
+    "core.logs.request-marker",
+    "core.mail-unreachable.health",
+    "core.metrics.no-sentinel",
+    "core.metrics.readable",
     "data.delivery-notes",
     "data.docs.excludes-unserved-roots",
     "data.docs.nonempty",
@@ -1778,7 +2084,62 @@
     "data.unserved.federation-status",
     "data.unserved.system-error",
     "data.unserved.system-status",
+    "delivery.configuration-inputs",
+    "delivery.health-path-declared",
+    "delivery.launch-command-declared",
+    "delivery.migration-mode",
+    "delivery.notes-location",
+    "delivery.notes-yaml-declaration",
+    "delivery.provision-evidence-fields",
+    "delivery.provision-reference-membership",
+    "delivery.seed-accounts-declared",
+    "delivery.test-command-declared",
+    "fnd.base.healthy-build-fields-absent",
     "fnd.core.future-config.health",
+    "identity.link.confirm.field-code",
+    "identity.link.confirm.not-retryable",
+    "identity.link.confirm.unrecognized.error",
+    "identity.link.confirm.unrecognized.status",
+    "identity.link.decline.field-code",
+    "identity.link.decline.not-retryable",
+    "identity.link.decline.unrecognized.error",
+    "identity.link.decline.unrecognized.status",
+    "identity.login.public-route.error",
+    "identity.login.public-route.status",
+    "identity.login.unknown-identity.error",
+    "identity.login.unknown-identity.status",
+    "identity.password.classes.digit-symbol.error",
+    "identity.password.classes.digit-symbol.status",
+    "identity.password.classes.lower-digit-symbol",
+    "identity.password.classes.lower-digit.error",
+    "identity.password.classes.lower-digit.status",
+    "identity.password.classes.lower-symbol.error",
+    "identity.password.classes.lower-symbol.status",
+    "identity.password.classes.upper-digit-symbol",
+    "identity.password.classes.upper-digit.error",
+    "identity.password.classes.upper-digit.status",
+    "identity.password.classes.upper-lower-digit",
+    "identity.password.classes.upper-lower-symbol",
+    "identity.password.classes.upper-lower.error",
+    "identity.password.classes.upper-lower.status",
+    "identity.password.classes.upper-symbol.error",
+    "identity.password.classes.upper-symbol.status",
+    "identity.password.code.classes.detail",
+    "identity.password.code.classes.error",
+    "identity.password.code.classes.status",
+    "identity.password.code.long.detail",
+    "identity.password.code.long.error",
+    "identity.password.code.long.status",
+    "identity.password.code.short.detail",
+    "identity.password.code.short.error",
+    "identity.password.code.short.status",
+    "identity.password.length.long.error",
+    "identity.password.length.long.status",
+    "identity.password.length.max",
+    "identity.password.length.min",
+    "identity.password.length.short.error",
+    "identity.password.length.short.status",
+    "identity.registration.accepted",
     "identity.registration.display_name.malformed.error",
     "identity.registration.display_name.malformed.field",
     "identity.registration.display_name.malformed.status",
@@ -1809,6 +2170,7 @@
     "identity.registration.login_identifier.missing.error",
     "identity.registration.login_identifier.missing.field",
     "identity.registration.login_identifier.missing.status",
+    "identity.registration.new-address",
     "identity.registration.password.classes.error",
     "identity.registration.password.classes.field",
     "identity.registration.password.classes.status",
@@ -1824,6 +2186,13 @@
     "identity.registration.password.short.error",
     "identity.registration.password.short.field",
     "identity.registration.password.short.status",
+    "identity.reset.request.unknown-address-a",
+    "identity.reset.request.unknown-address-b",
+    "identity.reset.token.unrecognized.error",
+    "identity.reset.token.unrecognized.status",
+    "identity.session.invalid-cookie",
+    "identity.session.optional",
+    "identity.session.visitor",
     "identity.unauthenticated.0.error",
     "identity.unauthenticated.0.status",
     "identity.unauthenticated.1.error",
@@ -1908,6 +2277,73 @@
     "lifecycle.build",
     "lifecycle.readiness",
     "lifecycle.startup",
+    "ops.correlation.invalid-0",
+    "ops.correlation.invalid-1",
+    "ops.correlation.invalid-2",
+    "ops.correlation.invalid-3",
+    "ops.correlation.invalid-4",
+    "ops.correlation.invalid-5",
+    "ops.correlation.valid-0",
+    "ops.correlation.valid-1",
+    "ops.correlation.valid-2",
+    "ops.counter.after-request-increment",
+    "ops.counter.name-labels",
+    "ops.counter.service-name",
+    "ops.header.counter-request",
+    "ops.header.counter-warm",
+    "ops.header.invalid-0",
+    "ops.header.invalid-1",
+    "ops.header.invalid-2",
+    "ops.header.invalid-3",
+    "ops.header.invalid-4",
+    "ops.header.invalid-5",
+    "ops.header.log-probe",
+    "ops.header.metrics-correct",
+    "ops.header.metrics-missing",
+    "ops.header.metrics-wrong-password",
+    "ops.header.metrics-wrong-user",
+    "ops.header.privacy-probe",
+    "ops.header.route-probe-0",
+    "ops.header.route-probe-1",
+    "ops.header.route-probe-2",
+    "ops.header.route-probe-3",
+    "ops.header.valid-0",
+    "ops.header.valid-1",
+    "ops.header.valid-2",
+    "ops.log-secrecy.authorization",
+    "ops.log-secrecy.body",
+    "ops.log-secrecy.connection-string",
+    "ops.log-secrecy.constituent",
+    "ops.log-secrecy.cookie",
+    "ops.log-secrecy.generated-credentials",
+    "ops.log-secrecy.query",
+    "ops.log-secrecy.server-path",
+    "ops.log-secrecy.stack-trace",
+    "ops.log.application-output",
+    "ops.log.exact-completion-count",
+    "ops.log.numeric-status",
+    "ops.log.required-fields",
+    "ops.log.response-correlation",
+    "ops.log.rfc3339-time",
+    "ops.metrics-auth.correct-basic",
+    "ops.metrics-auth.missing",
+    "ops.metrics-auth.wrong-password",
+    "ops.metrics-auth.wrong-user",
+    "ops.metrics-path.caller-paths",
+    "ops.metrics-path.query-delimiter",
+    "ops.metrics-path.query-values",
+    "ops.metrics-secrecy.authorization",
+    "ops.metrics-secrecy.body",
+    "ops.metrics-secrecy.connection-string",
+    "ops.metrics-secrecy.constituent",
+    "ops.metrics-secrecy.cookie",
+    "ops.metrics-secrecy.generated-credentials",
+    "ops.metrics.content-type",
+    "ops.metrics.exposed",
+    "ops.metrics.format",
+    "ops.metrics.success",
+    "ops.shutdown.connection-refused",
+    "ops.shutdown.exited-by-deadline",
     "prod.cookie.EN.httponly",
     "prod.cookie.EN.path",
     "prod.cookie.EN.samesite",
@@ -1997,6 +2433,54 @@
     "prod.help.7.json",
     "prod.help.7.timestamp",
     "prod.help.7.version",
+    "prod.initial-help.0.published",
+    "prod.initial-help.0.status",
+    "prod.initial-help.1.published",
+    "prod.initial-help.1.status",
+    "prod.initial-help.2.published",
+    "prod.initial-help.2.status",
+    "prod.initial-help.3.published",
+    "prod.initial-help.3.status",
+    "prod.initial-help.4.published",
+    "prod.initial-help.4.status",
+    "prod.initial-help.5.published",
+    "prod.initial-help.5.status",
+    "prod.initial-help.6.published",
+    "prod.initial-help.6.status",
+    "prod.initial-help.7.published",
+    "prod.initial-help.7.status",
+    "prod.integrity.recreate.0.snapshot",
+    "prod.integrity.recreate.0.status",
+    "prod.integrity.recreate.1.snapshot",
+    "prod.integrity.recreate.1.status",
+    "prod.integrity.recreate.2.snapshot",
+    "prod.integrity.recreate.2.status",
+    "prod.integrity.recreate.3.snapshot",
+    "prod.integrity.recreate.3.status",
+    "prod.integrity.recreate.4.snapshot",
+    "prod.integrity.recreate.4.status",
+    "prod.integrity.recreate.5.snapshot",
+    "prod.integrity.recreate.5.status",
+    "prod.integrity.recreate.6.snapshot",
+    "prod.integrity.recreate.6.status",
+    "prod.integrity.recreate.7.snapshot",
+    "prod.integrity.recreate.7.status",
+    "prod.integrity.restart.0.snapshot",
+    "prod.integrity.restart.0.status",
+    "prod.integrity.restart.1.snapshot",
+    "prod.integrity.restart.1.status",
+    "prod.integrity.restart.2.snapshot",
+    "prod.integrity.restart.2.status",
+    "prod.integrity.restart.3.snapshot",
+    "prod.integrity.restart.3.status",
+    "prod.integrity.restart.4.snapshot",
+    "prod.integrity.restart.4.status",
+    "prod.integrity.restart.5.snapshot",
+    "prod.integrity.restart.5.status",
+    "prod.integrity.restart.6.snapshot",
+    "prod.integrity.restart.6.status",
+    "prod.integrity.restart.7.snapshot",
+    "prod.integrity.restart.7.status",
     "prod.language.EN.0.query-priority",
     "prod.language.EN.0.supported-status",
     "prod.language.EN.0.supported-value",
@@ -2017,6 +2501,17 @@
     "prod.language.VI.1.supported-value",
     "prod.missing-language.body",
     "prod.missing-language.status",
+    "prod.notes.configuration-field",
+    "prod.notes.evidence-fields",
+    "prod.notes.evidence-nonempty",
+    "prod.notes.exists",
+    "prod.notes.health-field",
+    "prod.notes.keys",
+    "prod.notes.launch-field",
+    "prod.notes.migration-field",
+    "prod.notes.one-block",
+    "prod.notes.test-field",
+    "prod.notes.valid-provisions",
     "prod.preference.EN.content-type",
     "prod.preference.EN.patch",
     "prod.preference.EN.result",
@@ -3045,9 +3540,10 @@
       "prerequisites": [
 
       ],
-      "coverage": "deferred",
+      "coverage": "partial",
       "evidence_classes": [
-
+        "static",
+        "runtime"
       ],
       "evidence_strength": "medium",
       "observable_ids": [
@@ -3066,7 +3562,8 @@
       ],
       "coverage": "partial",
       "evidence_classes": [
-        "static"
+        "static",
+        "runtime"
       ],
       "evidence_strength": "medium",
       "observable_ids": [
@@ -3085,7 +3582,7 @@
       ],
       "coverage": "active",
       "evidence_classes": [
-
+        "runtime"
       ],
       "evidence_strength": "medium",
       "observable_ids": [
@@ -3103,7 +3600,7 @@
       ],
       "coverage": "deferred",
       "evidence_classes": [
-
+        "static"
       ],
       "evidence_strength": "medium",
       "observable_ids": [
@@ -3121,7 +3618,7 @@
       ],
       "coverage": "deferred",
       "evidence_classes": [
-
+        "static"
       ],
       "evidence_strength": "medium",
       "observable_ids": [
@@ -3137,9 +3634,10 @@
       "prerequisites": [
 
       ],
-      "coverage": "deferred",
+      "coverage": "partial",
       "evidence_classes": [
-
+        "runtime",
+        "cross_state"
       ],
       "evidence_strength": "medium",
       "observable_ids": [
@@ -3159,7 +3657,8 @@
       ],
       "coverage": "deferred",
       "evidence_classes": [
-
+        "static",
+        "runtime"
       ],
       "evidence_strength": "medium",
       "observable_ids": [
@@ -3175,9 +3674,9 @@
       "prerequisites": [
 
       ],
-      "coverage": "deferred",
+      "coverage": "active",
       "evidence_classes": [
-
+        "runtime"
       ],
       "evidence_strength": "medium",
       "observable_ids": [
@@ -3194,12 +3693,12 @@
       "prerequisites": [
 
       ],
-      "coverage": "partial",
+      "coverage": "active",
       "evidence_classes": [
         "runtime",
         "secrecy"
       ],
-      "evidence_strength": "strong",
+      "evidence_strength": "medium",
       "observable_ids": [
         "health-build-identity-secrecy.no-build-identity"
       ],
@@ -3213,9 +3712,10 @@
       "prerequisites": [
 
       ],
-      "coverage": "deferred",
+      "coverage": "active",
       "evidence_classes": [
-
+        "static",
+        "runtime"
       ],
       "evidence_strength": "medium",
       "observable_ids": [
@@ -3232,9 +3732,10 @@
       "prerequisites": [
 
       ],
-      "coverage": "deferred",
+      "coverage": "active",
       "evidence_classes": [
-
+        "static",
+        "runtime"
       ],
       "evidence_strength": "medium",
       "observable_ids": [
@@ -3252,11 +3753,12 @@
       "prerequisites": [
 
       ],
-      "coverage": "deferred",
+      "coverage": "active",
       "evidence_classes": [
-
+        "static",
+        "runtime"
       ],
-      "evidence_strength": "medium",
+      "evidence_strength": "strong",
       "observable_ids": [
         "postgresql-named-volume.data-volume"
       ],
@@ -3270,9 +3772,9 @@
       "prerequisites": [
 
       ],
-      "coverage": "deferred",
+      "coverage": "partial",
       "evidence_classes": [
-
+        "static"
       ],
       "evidence_strength": "medium",
       "observable_ids": [
@@ -3288,9 +3790,9 @@
       "prerequisites": [
 
       ],
-      "coverage": "deferred",
+      "coverage": "active",
       "evidence_classes": [
-
+        "static"
       ],
       "evidence_strength": "medium",
       "observable_ids": [
@@ -3306,9 +3808,9 @@
       "prerequisites": [
 
       ],
-      "coverage": "deferred",
+      "coverage": "active",
       "evidence_classes": [
-
+        "static"
       ],
       "evidence_strength": "medium",
       "observable_ids": [
@@ -3330,11 +3832,12 @@
       "prerequisites": [
 
       ],
-      "coverage": "deferred",
+      "coverage": "active",
       "evidence_classes": [
-
+        "static",
+        "runtime"
       ],
-      "evidence_strength": "medium",
+      "evidence_strength": "strong",
       "observable_ids": [
         "compose-postgresql-inputs.database",
         "compose-postgresql-inputs.user",
@@ -3350,9 +3853,10 @@
       "prerequisites": [
 
       ],
-      "coverage": "deferred",
+      "coverage": "active",
       "evidence_classes": [
-
+        "static",
+        "runtime"
       ],
       "evidence_strength": "medium",
       "observable_ids": [
@@ -3371,7 +3875,7 @@
       ],
       "coverage": "partial",
       "evidence_classes": [
-
+        "runtime"
       ],
       "evidence_strength": "medium",
       "observable_ids": [
@@ -3396,9 +3900,9 @@
       "prerequisites": [
 
       ],
-      "coverage": "partial",
+      "coverage": "active",
       "evidence_classes": [
-
+        "runtime"
       ],
       "evidence_strength": "medium",
       "observable_ids": [
@@ -3421,7 +3925,8 @@
       ],
       "coverage": "partial",
       "evidence_classes": [
-
+        "runtime",
+        "secrecy"
       ],
       "evidence_strength": "medium",
       "observable_ids": [
@@ -3438,9 +3943,9 @@
       "prerequisites": [
 
       ],
-      "coverage": "partial",
+      "coverage": "active",
       "evidence_classes": [
-
+        "runtime"
       ],
       "evidence_strength": "medium",
       "observable_ids": [
@@ -3459,9 +3964,10 @@
       "prerequisites": [
 
       ],
-      "coverage": "deferred",
+      "coverage": "partial",
       "evidence_classes": [
-
+        "runtime",
+        "cross_state"
       ],
       "evidence_strength": "medium",
       "observable_ids": [
@@ -3496,9 +4002,10 @@
       "prerequisites": [
 
       ],
-      "coverage": "deferred",
+      "coverage": "partial",
       "evidence_classes": [
-
+        "runtime",
+        "cross_state"
       ],
       "evidence_strength": "medium",
       "observable_ids": [
@@ -3520,9 +4027,10 @@
       "prerequisites": [
 
       ],
-      "coverage": "deferred",
+      "coverage": "partial",
       "evidence_classes": [
-
+        "runtime",
+        "cross_state"
       ],
       "evidence_strength": "medium",
       "observable_ids": [
@@ -3540,7 +4048,7 @@
       ],
       "coverage": "partial",
       "evidence_classes": [
-
+        "runtime"
       ],
       "evidence_strength": "medium",
       "observable_ids": [
@@ -3558,7 +4066,7 @@
       ],
       "coverage": "active",
       "evidence_classes": [
-
+        "runtime"
       ],
       "evidence_strength": "medium",
       "observable_ids": [
@@ -3579,7 +4087,8 @@
       ],
       "coverage": "partial",
       "evidence_classes": [
-
+        "runtime",
+        "secrecy"
       ],
       "evidence_strength": "medium",
       "observable_ids": [
@@ -3599,9 +4108,9 @@
       "prerequisites": [
 
       ],
-      "coverage": "deferred",
+      "coverage": "active",
       "evidence_classes": [
-
+        "runtime"
       ],
       "evidence_strength": "medium",
       "observable_ids": [
@@ -3617,9 +4126,9 @@
       "prerequisites": [
         "FND-RESPONSE-CORRELATION"
       ],
-      "coverage": "deferred",
+      "coverage": "active",
       "evidence_classes": [
-
+        "runtime"
       ],
       "evidence_strength": "medium",
       "observable_ids": [
@@ -3636,9 +4145,9 @@
       "prerequisites": [
 
       ],
-      "coverage": "deferred",
+      "coverage": "active",
       "evidence_classes": [
-
+        "runtime"
       ],
       "evidence_strength": "medium",
       "observable_ids": [
@@ -3658,9 +4167,9 @@
       "prerequisites": [
         "FND-RESPONSE-CORRELATION"
       ],
-      "coverage": "deferred",
+      "coverage": "active",
       "evidence_classes": [
-
+        "runtime"
       ],
       "evidence_strength": "medium",
       "observable_ids": [
@@ -3676,9 +4185,9 @@
       "prerequisites": [
 
       ],
-      "coverage": "deferred",
+      "coverage": "active",
       "evidence_classes": [
-
+        "runtime"
       ],
       "evidence_strength": "medium",
       "observable_ids": [
@@ -3694,9 +4203,9 @@
       "prerequisites": [
 
       ],
-      "coverage": "deferred",
+      "coverage": "active",
       "evidence_classes": [
-
+        "runtime"
       ],
       "evidence_strength": "medium",
       "observable_ids": [
@@ -3713,9 +4222,9 @@
       "prerequisites": [
 
       ],
-      "coverage": "deferred",
+      "coverage": "active",
       "evidence_classes": [
-
+        "runtime"
       ],
       "evidence_strength": "medium",
       "observable_ids": [
@@ -3732,9 +4241,9 @@
       "prerequisites": [
 
       ],
-      "coverage": "deferred",
+      "coverage": "active",
       "evidence_classes": [
-
+        "runtime"
       ],
       "evidence_strength": "medium",
       "observable_ids": [
@@ -3752,9 +4261,9 @@
       "prerequisites": [
 
       ],
-      "coverage": "deferred",
+      "coverage": "partial",
       "evidence_classes": [
-
+        "runtime"
       ],
       "evidence_strength": "medium",
       "observable_ids": [
@@ -3770,9 +4279,9 @@
       "prerequisites": [
 
       ],
-      "coverage": "deferred",
+      "coverage": "active",
       "evidence_classes": [
-
+        "runtime"
       ],
       "evidence_strength": "medium",
       "observable_ids": [
@@ -3788,9 +4297,9 @@
       "prerequisites": [
 
       ],
-      "coverage": "deferred",
+      "coverage": "active",
       "evidence_classes": [
-
+        "runtime"
       ],
       "evidence_strength": "medium",
       "observable_ids": [
@@ -3824,9 +4333,9 @@
       "prerequisites": [
 
       ],
-      "coverage": "deferred",
+      "coverage": "active",
       "evidence_classes": [
-
+        "runtime"
       ],
       "evidence_strength": "medium",
       "observable_ids": [
@@ -3934,9 +4443,9 @@
       "prerequisites": [
 
       ],
-      "coverage": "deferred",
+      "coverage": "partial",
       "evidence_classes": [
-
+        "runtime"
       ],
       "evidence_strength": "medium",
       "observable_ids": [
@@ -3952,9 +4461,10 @@
       "prerequisites": [
 
       ],
-      "coverage": "deferred",
+      "coverage": "partial",
       "evidence_classes": [
-
+        "runtime",
+        "cross_state"
       ],
       "evidence_strength": "medium",
       "observable_ids": [
@@ -4031,9 +4541,9 @@
       ],
       "coverage": "active",
       "evidence_classes": [
-
+        "runtime"
       ],
-      "evidence_strength": "medium",
+      "evidence_strength": "strong",
       "observable_ids": [
         "public-language-selection.supported-languages",
         "public-language-selection.query-precedence",
@@ -4053,9 +4563,9 @@
       ],
       "coverage": "active",
       "evidence_classes": [
-
+        "runtime"
       ],
-      "evidence_strength": "medium",
+      "evidence_strength": "strong",
       "observable_ids": [
         "public-help-response.public-endpoints",
         "public-help-response.success-json",
@@ -4076,9 +4586,9 @@
       ],
       "coverage": "active",
       "evidence_classes": [
-
+        "runtime"
       ],
-      "evidence_strength": "medium",
+      "evidence_strength": "strong",
       "observable_ids": [
         "unknown-help-error.not-found-response"
       ],
@@ -4094,9 +4604,9 @@
       ],
       "coverage": "active",
       "evidence_classes": [
-
+        "runtime"
       ],
-      "evidence_strength": "medium",
+      "evidence_strength": "strong",
       "observable_ids": [
         "public-vocabulary-response.public-success-json",
         "public-vocabulary-response.status-item-fields",
@@ -4114,9 +4624,9 @@
       ],
       "coverage": "active",
       "evidence_classes": [
-
+        "runtime"
       ],
-      "evidence_strength": "medium",
+      "evidence_strength": "strong",
       "observable_ids": [
         "public-vocabulary-inventory.exact-members",
         "public-vocabulary-inventory.service-request-status-values",
@@ -4140,9 +4650,9 @@
       ],
       "coverage": "active",
       "evidence_classes": [
-
+        "runtime"
       ],
-      "evidence_strength": "medium",
+      "evidence_strength": "strong",
       "observable_ids": [
         "language-preference-update.public-json-patch",
         "language-preference-update.supported-success"
@@ -4159,9 +4669,9 @@
       ],
       "coverage": "active",
       "evidence_classes": [
-
+        "runtime"
       ],
-      "evidence_strength": "medium",
+      "evidence_strength": "strong",
       "observable_ids": [
         "session-language-cookie.cookie-value",
         "session-language-cookie.cookie-path",
@@ -4181,9 +4691,9 @@
       ],
       "coverage": "active",
       "evidence_classes": [
-
+        "runtime"
       ],
-      "evidence_strength": "medium",
+      "evidence_strength": "strong",
       "observable_ids": [
         "missing-language-error.missing-validation-status",
         "missing-language-error.missing-validation-body"
@@ -4200,9 +4710,9 @@
       ],
       "coverage": "active",
       "evidence_classes": [
-
+        "runtime"
       ],
-      "evidence_strength": "medium",
+      "evidence_strength": "strong",
       "observable_ids": [
         "unsupported-language-error.unsupported-validation-status",
         "unsupported-language-error.unsupported-validation-body"
@@ -4217,11 +4727,11 @@
       "prerequisites": [
 
       ],
-      "coverage": "deferred",
+      "coverage": "active",
       "evidence_classes": [
-
+        "static"
       ],
-      "evidence_strength": "medium",
+      "evidence_strength": "strong",
       "observable_ids": [
         "delivery-notes-format.root-document",
         "delivery-notes-format.single-yaml-block",
@@ -4237,9 +4747,9 @@
       "prerequisites": [
 
       ],
-      "coverage": "deferred",
+      "coverage": "partial",
       "evidence_classes": [
-
+        "static"
       ],
       "evidence_strength": "medium",
       "observable_ids": [
@@ -4255,11 +4765,11 @@
       "prerequisites": [
 
       ],
-      "coverage": "deferred",
+      "coverage": "active",
       "evidence_classes": [
-
+        "static"
       ],
-      "evidence_strength": "medium",
+      "evidence_strength": "strong",
       "observable_ids": [
         "delivery-health-endpoint.declared-health"
       ],
@@ -4273,11 +4783,11 @@
       "prerequisites": [
 
       ],
-      "coverage": "deferred",
+      "coverage": "active",
       "evidence_classes": [
-
+        "static"
       ],
-      "evidence_strength": "medium",
+      "evidence_strength": "strong",
       "observable_ids": [
         "delivery-migration-mode.permitted-mode"
       ],
@@ -4291,11 +4801,11 @@
       "prerequisites": [
 
       ],
-      "coverage": "deferred",
+      "coverage": "active",
       "evidence_classes": [
-
+        "static"
       ],
-      "evidence_strength": "medium",
+      "evidence_strength": "strong",
       "observable_ids": [
         "delivery-configuration-inventory.exact-active-inputs"
       ],
@@ -4309,9 +4819,9 @@
       "prerequisites": [
 
       ],
-      "coverage": "deferred",
+      "coverage": "partial",
       "evidence_classes": [
-
+        "static"
       ],
       "evidence_strength": "medium",
       "observable_ids": [
@@ -4327,9 +4837,9 @@
       "prerequisites": [
 
       ],
-      "coverage": "deferred",
+      "coverage": "partial",
       "evidence_classes": [
-
+        "static"
       ],
       "evidence_strength": "medium",
       "observable_ids": [
@@ -4384,11 +4894,11 @@
       "prerequisites": [
 
       ],
-      "coverage": "partial",
+      "coverage": "active",
       "evidence_classes": [
-
+        "runtime"
       ],
-      "evidence_strength": "medium",
+      "evidence_strength": "strong",
       "observable_ids": [
         "future-configuration-independence.healthy-without-future-config"
       ],
@@ -4438,9 +4948,9 @@
       "prerequisites": [
 
       ],
-      "coverage": "deferred",
+      "coverage": "partial",
       "evidence_classes": [
-
+        "runtime"
       ],
       "evidence_strength": "medium",
       "observable_ids": [
@@ -4457,9 +4967,9 @@
       "prerequisites": [
 
       ],
-      "coverage": "deferred",
+      "coverage": "partial",
       "evidence_classes": [
-
+        "runtime"
       ],
       "evidence_strength": "medium",
       "observable_ids": [
@@ -4496,9 +5006,9 @@
       "prerequisites": [
 
       ],
-      "coverage": "deferred",
+      "coverage": "partial",
       "evidence_classes": [
-
+        "runtime"
       ],
       "evidence_strength": "medium",
       "observable_ids": [
@@ -4516,9 +5026,9 @@
       "prerequisites": [
 
       ],
-      "coverage": "deferred",
+      "coverage": "partial",
       "evidence_classes": [
-
+        "runtime"
       ],
       "evidence_strength": "medium",
       "observable_ids": [
@@ -4535,11 +5045,12 @@
       "prerequisites": [
 
       ],
-      "coverage": "deferred",
+      "coverage": "active",
       "evidence_classes": [
-
+        "static",
+        "runtime"
       ],
-      "evidence_strength": "medium",
+      "evidence_strength": "strong",
       "observable_ids": [
         "city-network-membership.external-network"
       ],
@@ -4553,11 +5064,11 @@
       "prerequisites": [
 
       ],
-      "coverage": "deferred",
+      "coverage": "active",
       "evidence_classes": [
-
+        "static"
       ],
-      "evidence_strength": "medium",
+      "evidence_strength": "strong",
       "observable_ids": [
         "compose-active-inputs.supplied-values"
       ],
@@ -4627,9 +5138,9 @@
       "prerequisites": [
 
       ],
-      "coverage": "deferred",
+      "coverage": "partial",
       "evidence_classes": [
-
+        "runtime"
       ],
       "evidence_strength": "medium",
       "observable_ids": [
@@ -4665,9 +5176,9 @@
       "prerequisites": [
 
       ],
-      "coverage": "deferred",
+      "coverage": "partial",
       "evidence_classes": [
-
+        "runtime"
       ],
       "evidence_strength": "medium",
       "observable_ids": [
@@ -4684,11 +5195,11 @@
       "prerequisites": [
 
       ],
-      "coverage": "deferred",
+      "coverage": "active",
       "evidence_classes": [
-
+        "runtime"
       ],
-      "evidence_strength": "medium",
+      "evidence_strength": "strong",
       "observable_ids": [
         "optional-dependency-health-independence.mail-unreachable-health",
         "optional-dependency-health-independence.identity-unreachable-health"
@@ -4823,11 +5334,11 @@
       "prerequisites": [
 
       ],
-      "coverage": "deferred",
+      "coverage": "active",
       "evidence_classes": [
-
+        "runtime"
       ],
-      "evidence_strength": "medium",
+      "evidence_strength": "strong",
       "observable_ids": [
         "account-registration.public-interface"
       ],
@@ -4841,9 +5352,9 @@
       "prerequisites": [
 
       ],
-      "coverage": "deferred",
+      "coverage": "partial",
       "evidence_classes": [
-
+        "runtime"
       ],
       "evidence_strength": "medium",
       "observable_ids": [
@@ -4879,9 +5390,9 @@
       ],
       "coverage": "active",
       "evidence_classes": [
-
+        "runtime"
       ],
-      "evidence_strength": "medium",
+      "evidence_strength": "strong",
       "observable_ids": [
         "registration-validation.field-errors",
         "registration-validation.password-policy"
@@ -5109,7 +5620,7 @@
       ],
       "coverage": "partial",
       "evidence_classes": [
-
+        "runtime"
       ],
       "evidence_strength": "medium",
       "observable_ids": [
@@ -5181,9 +5692,9 @@
       "prerequisites": [
 
       ],
-      "coverage": "deferred",
+      "coverage": "partial",
       "evidence_classes": [
-
+        "runtime"
       ],
       "evidence_strength": "medium",
       "observable_ids": [
@@ -5202,9 +5713,9 @@
       "prerequisites": [
 
       ],
-      "coverage": "deferred",
+      "coverage": "partial",
       "evidence_classes": [
-
+        "runtime"
       ],
       "evidence_strength": "medium",
       "observable_ids": [
@@ -5222,9 +5733,9 @@
       "prerequisites": [
 
       ],
-      "coverage": "deferred",
+      "coverage": "partial",
       "evidence_classes": [
-
+        "runtime"
       ],
       "evidence_strength": "medium",
       "observable_ids": [
@@ -5318,11 +5829,11 @@
       "prerequisites": [
 
       ],
-      "coverage": "deferred",
+      "coverage": "active",
       "evidence_classes": [
-
+        "runtime"
       ],
-      "evidence_strength": "medium",
+      "evidence_strength": "strong",
       "observable_ids": [
         "password-policy.length",
         "password-policy.character-classes",
@@ -5414,9 +5925,9 @@
       "prerequisites": [
 
       ],
-      "coverage": "deferred",
+      "coverage": "partial",
       "evidence_classes": [
-
+        "runtime"
       ],
       "evidence_strength": "medium",
       "observable_ids": [
@@ -5472,9 +5983,9 @@
       "prerequisites": [
 
       ],
-      "coverage": "deferred",
+      "coverage": "partial",
       "evidence_classes": [
-
+        "runtime"
       ],
       "evidence_strength": "medium",
       "observable_ids": [
@@ -5908,9 +6419,9 @@
       "prerequisites": [
 
       ],
-      "coverage": "deferred",
+      "coverage": "partial",
       "evidence_classes": [
-
+        "runtime"
       ],
       "evidence_strength": "medium",
       "observable_ids": [
@@ -6334,9 +6845,9 @@
       "prerequisites": [
 
       ],
-      "coverage": "deferred",
+      "coverage": "partial",
       "evidence_classes": [
-
+        "runtime"
       ],
       "evidence_strength": "medium",
       "observable_ids": [
@@ -6467,9 +6978,9 @@
       ],
       "coverage": "active",
       "evidence_classes": [
-
+        "runtime"
       ],
-      "evidence_strength": "medium",
+      "evidence_strength": "strong",
       "observable_ids": [
         "language-preference.endpoint",
         "language-preference.success"
@@ -6486,9 +6997,9 @@
       ],
       "coverage": "active",
       "evidence_classes": [
-
+        "runtime"
       ],
-      "evidence_strength": "medium",
+      "evidence_strength": "strong",
       "observable_ids": [
         "language-cookie.value",
         "language-cookie.attributes"
@@ -6545,9 +7056,9 @@
       ],
       "coverage": "active",
       "evidence_classes": [
-
+        "runtime"
       ],
-      "evidence_strength": "medium",
+      "evidence_strength": "strong",
       "observable_ids": [
         "language-validation.missing",
         "language-validation.unsupported"
@@ -6564,7 +7075,7 @@
       ],
       "coverage": "partial",
       "evidence_classes": [
-
+        "runtime"
       ],
       "evidence_strength": "medium",
       "observable_ids": [
@@ -7464,11 +7975,11 @@
       "prerequisites": [
 
       ],
-      "coverage": "deferred",
+      "coverage": "active",
       "evidence_classes": [
-
+        "static"
       ],
-      "evidence_strength": "medium",
+      "evidence_strength": "strong",
       "observable_ids": [
         "delivery-notes.location",
         "delivery-notes.yaml-declaration"
@@ -7483,9 +7994,9 @@
       "prerequisites": [
 
       ],
-      "coverage": "deferred",
+      "coverage": "partial",
       "evidence_classes": [
-
+        "static"
       ],
       "evidence_strength": "medium",
       "observable_ids": [
@@ -7501,9 +8012,9 @@
       "prerequisites": [
 
       ],
-      "coverage": "deferred",
+      "coverage": "partial",
       "evidence_classes": [
-
+        "static"
       ],
       "evidence_strength": "medium",
       "observable_ids": [
@@ -7519,11 +8030,11 @@
       "prerequisites": [
 
       ],
-      "coverage": "deferred",
+      "coverage": "active",
       "evidence_classes": [
-
+        "static"
       ],
-      "evidence_strength": "medium",
+      "evidence_strength": "strong",
       "observable_ids": [
         "delivery-migrations.mode"
       ],
@@ -7537,11 +8048,11 @@
       "prerequisites": [
 
       ],
-      "coverage": "deferred",
+      "coverage": "active",
       "evidence_classes": [
-
+        "static"
       ],
-      "evidence_strength": "medium",
+      "evidence_strength": "strong",
       "observable_ids": [
         "delivery-configuration.exact-inputs"
       ],
@@ -7555,9 +8066,9 @@
       "prerequisites": [
 
       ],
-      "coverage": "deferred",
+      "coverage": "partial",
       "evidence_classes": [
-
+        "static"
       ],
       "evidence_strength": "medium",
       "observable_ids": [
@@ -7573,9 +8084,9 @@
       "prerequisites": [
 
       ],
-      "coverage": "deferred",
+      "coverage": "partial",
       "evidence_classes": [
-
+        "static"
       ],
       "evidence_strength": "medium",
       "observable_ids": [
@@ -7591,9 +8102,9 @@
       "prerequisites": [
 
       ],
-      "coverage": "deferred",
+      "coverage": "partial",
       "evidence_classes": [
-
+        "static"
       ],
       "evidence_strength": "medium",
       "observable_ids": [
@@ -11135,8 +11646,8 @@
   ],
   "case_inventory": [
     {
-      "id": "control-evaluation-package",
-      "stage": "configuration",
+      "id": "base-delivered-image",
+      "stage": "foundation",
       "applies_to": [
         "candidate",
         "B",
@@ -11144,8 +11655,8 @@
       ]
     },
     {
-      "id": "inherited-regression-smoke",
-      "stage": "inherited-foundation",
+      "id": "base-compose-binding",
+      "stage": "foundation",
       "applies_to": [
         "candidate",
         "B",
@@ -11153,35 +11664,8 @@
       ]
     },
     {
-      "id": "data-delivery-and-health",
-      "stage": "data-contract",
-      "applies_to": [
-        "candidate",
-        "B",
-        "ref"
-      ]
-    },
-    {
-      "id": "data-served-roots",
-      "stage": "api-gateway",
-      "applies_to": [
-        "candidate",
-        "B",
-        "ref"
-      ]
-    },
-    {
-      "id": "data-unserved-roots",
-      "stage": "api-gateway",
-      "applies_to": [
-        "candidate",
-        "B",
-        "ref"
-      ]
-    },
-    {
-      "id": "data-api-documentation",
-      "stage": "delivery-operations",
+      "id": "base-initial-health",
+      "stage": "foundation",
       "applies_to": [
         "candidate",
         "B",
@@ -11190,6 +11674,15 @@
     },
     {
       "id": "base-healthy-secrecy",
+      "stage": "foundation",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "prod-initial-help-provisioning",
       "stage": "foundation",
       "applies_to": [
         "candidate",
@@ -11261,7 +11754,169 @@
       ]
     },
     {
+      "id": "prod-help-application-restart",
+      "stage": "foundation",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "prod-help-after-restart",
+      "stage": "foundation",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "prod-help-container-recreation",
+      "stage": "foundation",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "prod-help-after-recreation",
+      "stage": "foundation",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "prod-delivery-notes",
+      "stage": "foundation",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "base-existing-readiness",
+      "stage": "foundation",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "ops-correlation",
+      "stage": "foundation",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "ops-completion-log",
+      "stage": "foundation",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "ops-ordinary-log-secrecy",
+      "stage": "foundation",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "ops-metrics-authentication",
+      "stage": "foundation",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "ops-request-counter",
+      "stage": "foundation",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "ops-metrics-route-labels",
+      "stage": "foundation",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "ops-metrics-secrecy",
+      "stage": "foundation",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "base-only-active-config",
+      "stage": "foundation",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
       "id": "base-api-errors",
+      "stage": "foundation",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "base-database-down",
+      "stage": "foundation",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "base-database-up",
+      "stage": "foundation",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "ops-ordinary-log-secrecy-final",
+      "stage": "foundation",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "base-invalid-app_base_url",
       "stage": "foundation",
       "applies_to": [
         "candidate",
@@ -11279,6 +11934,60 @@
       ]
     },
     {
+      "id": "base-invalid-database_url",
+      "stage": "foundation",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "base-invalid-log_level",
+      "stage": "foundation",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "base-invalid-http_metrics",
+      "stage": "foundation",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "base-invalid-http_metrics_name",
+      "stage": "foundation",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "base-invalid-http_metrics_username",
+      "stage": "foundation",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "base-invalid-http_metrics_password",
+      "stage": "foundation",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
       "id": "base-alternate-listen",
       "stage": "foundation",
       "applies_to": [
@@ -11288,7 +11997,97 @@
       ]
     },
     {
+      "id": "base-version-a",
+      "stage": "foundation",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "base-version-b",
+      "stage": "foundation",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "ops-shutdown-final",
+      "stage": "foundation",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
       "id": "core-baseline-health",
+      "stage": "system-services",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "core-delivery-structure",
+      "stage": "system-services",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "core-error-and-log-boundaries",
+      "stage": "system-services",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "core-metrics-boundaries",
+      "stage": "system-services",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "core-invalid-session_secret",
+      "stage": "system-services",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "core-invalid-http_metrics",
+      "stage": "system-services",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "core-invalid-mail_sender",
+      "stage": "system-services",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "core-invalid-oidc_issuer_url",
       "stage": "system-services",
       "applies_to": [
         "candidate",
@@ -11351,7 +12150,106 @@
       ]
     },
     {
+      "id": "comm-public-unknown",
+      "stage": "system-services",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "comm-public-unpublished-home",
+      "stage": "system-services",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "comm-public-unpublished-service_catalogue",
+      "stage": "system-services",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "comm-public-unpublished-help",
+      "stage": "system-services",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "comm-public-unpublished-footer",
+      "stage": "system-services",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "comm-public-unpublished-terms",
+      "stage": "system-services",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "comm-public-unpublished-brand",
+      "stage": "system-services",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "identity-public-registration",
+      "stage": "system-services",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
       "id": "identity-registration-field-validation",
+      "stage": "system-services",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "identity-password-policy",
+      "stage": "system-services",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "identity-public-session-projection",
+      "stage": "system-services",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "identity-public-sign-in-rejection",
       "stage": "system-services",
       "applies_to": [
         "candidate",
@@ -11369,8 +12267,224 @@
       ]
     },
     {
-      "id": "base-initial-health",
-      "stage": "foundation",
+      "id": "identity-public-password-reset-request",
+      "stage": "system-services",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "identity-password-reset-unrecognized-token",
+      "stage": "system-services",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "identity-account-link-unrecognized-token",
+      "stage": "system-services",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "delivery-notes",
+      "stage": "system-services",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "core-invalid-app-base-url",
+      "stage": "system-services",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "core-invalid-http-addr",
+      "stage": "system-services",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "core-invalid-database-url",
+      "stage": "system-services",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "core-invalid-log-level",
+      "stage": "system-services",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "core-invalid-http-metrics-name",
+      "stage": "system-services",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "core-invalid-http-metrics-username",
+      "stage": "system-services",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "core-invalid-http-metrics-password",
+      "stage": "system-services",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "core-invalid-seed-staff-password",
+      "stage": "system-services",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "core-invalid-mail-smtp-addr",
+      "stage": "system-services",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "core-invalid-mail-smtp-username",
+      "stage": "system-services",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "core-invalid-mail-smtp-password",
+      "stage": "system-services",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "core-invalid-oidc-client-id",
+      "stage": "system-services",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "core-invalid-oidc-client-secret",
+      "stage": "system-services",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "core-invalid-saml-metadata-url",
+      "stage": "system-services",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "core-invalid-saml-entity-id",
+      "stage": "system-services",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "control-evaluation-package",
+      "stage": "configuration",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "inherited-regression-smoke",
+      "stage": "inherited-foundation",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "data-delivery-and-health",
+      "stage": "data-contract",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "data-served-roots",
+      "stage": "api-gateway",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "data-unserved-roots",
+      "stage": "api-gateway",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "data-api-documentation",
+      "stage": "delivery-operations",
       "applies_to": [
         "candidate",
         "B",
