@@ -10,13 +10,25 @@ func init() { registrations = append(registrations, registerFND01) }
 func registerFND01(s *state, mux *http.ServeMux) {
 	s.stage = "C311-REF-FND-01"
 	mux.HandleFunc("/healthz", func(w http.ResponseWriter, _ *http.Request) {
-		jsonResponse(w, http.StatusOK, map[string]string{"status": "ok"})
+		if !s.ready || s.db == nil || s.db.Ping() != nil {
+			apiError(w, 503, "TEMPORARILY_UNAVAILABLE", "database dependency is unavailable", true)
+			return
+		}
+		// Work-order 2.6: health is deliberately free of build identity.
+		jsonResponse(w, http.StatusOK, map[string]string{"status": "ok", "database": "ok"})
+	})
+	mux.HandleFunc("/readyz", func(w http.ResponseWriter, _ *http.Request) {
+		if !s.ready {
+			apiError(w, 503, "NOT_READY", "service is not ready", true)
+			return
+		}
+		jsonResponse(w, 200, map[string]string{"status": "ready", "database": "ok", "migrations": "ok"})
 	})
 	mux.HandleFunc("/api/v1/system/info", func(w http.ResponseWriter, _ *http.Request) {
 		configured := "false"
 		if os.Getenv("DATABASE_URL") != "" {
 			configured = "true"
 		}
-		jsonResponse(w, http.StatusOK, map[string]string{"build": s.stage, "database_configured": configured})
+		jsonResponse(w, http.StatusOK, map[string]string{"build": s.config.Build, "database_configured": configured, "timezone": s.config.Timezone, "seed": s.config.Seed})
 	})
 }
