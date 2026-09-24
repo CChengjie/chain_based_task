@@ -69,6 +69,9 @@ type state struct {
 	nextRequest        int
 	eventVersions      map[string]int
 	integrationClients map[string]integrationClient
+	imports            map[string]dataImportOperation
+	importedEmails     map[string]bool
+	sinkReceipts       []sinkReceipt
 	// FND state remains active alongside the SYS product state.
 	config   config
 	ready    bool
@@ -80,22 +83,25 @@ type state struct {
 }
 
 type persistedState struct {
-	Values             map[string]string            `json:"values"`
-	Roles              map[string]map[string]bool   `json:"roles"`
-	Sessions           map[string]string            `json:"sessions"`
-	SessionTimes       map[string]sessionLifetime   `json:"session_times"`
-	Users              map[string]user              `json:"users"`
-	ResetTokens        map[string]resetToken        `json:"reset_tokens"`
-	Attachments        map[string]attachment        `json:"attachments"`
-	Audit              []auditEvent                 `json:"audit"`
-	Queues             []map[string]string          `json:"queues"`
-	Reminders          []map[string]string          `json:"reminders"`
-	Revision           int                          `json:"revision"`
-	ServiceRequests    map[string]serviceRequest    `json:"service_requests"`
-	Idempotency        map[string]idempotencyRecord `json:"idempotency"`
-	NextRequest        int                          `json:"next_request"`
-	EventVersions      map[string]int               `json:"event_versions"`
-	IntegrationClients map[string]integrationClient `json:"integration_clients"`
+	Values             map[string]string              `json:"values"`
+	Roles              map[string]map[string]bool     `json:"roles"`
+	Sessions           map[string]string              `json:"sessions"`
+	SessionTimes       map[string]sessionLifetime     `json:"session_times"`
+	Users              map[string]user                `json:"users"`
+	ResetTokens        map[string]resetToken          `json:"reset_tokens"`
+	Attachments        map[string]attachment          `json:"attachments"`
+	Audit              []auditEvent                   `json:"audit"`
+	Queues             []map[string]string            `json:"queues"`
+	Reminders          []map[string]string            `json:"reminders"`
+	Revision           int                            `json:"revision"`
+	ServiceRequests    map[string]serviceRequest      `json:"service_requests"`
+	Idempotency        map[string]idempotencyRecord   `json:"idempotency"`
+	NextRequest        int                            `json:"next_request"`
+	EventVersions      map[string]int                 `json:"event_versions"`
+	IntegrationClients map[string]integrationClient   `json:"integration_clients"`
+	Imports            map[string]dataImportOperation `json:"imports"`
+	ImportedEmails     map[string]bool                `json:"imported_emails"`
+	SinkReceipts       []sinkReceipt                  `json:"sink_receipts"`
 }
 
 type feature func(*state, *http.ServeMux)
@@ -199,6 +205,8 @@ func (s *state) restore(p persistedState) {
 	s.sessionTimes = p.SessionTimes
 	s.serviceRequests, s.idempotency, s.nextRequest, s.eventVersions = p.ServiceRequests, p.Idempotency, p.NextRequest, p.EventVersions
 	s.integrationClients = p.IntegrationClients
+	s.imports, s.importedEmails = p.Imports, p.ImportedEmails
+	s.sinkReceipts = p.SinkReceipts
 }
 
 func (s *state) ensureState() {
@@ -233,6 +241,12 @@ func (s *state) ensureState() {
 		s.eventVersions = map[string]int{}
 	}
 	s.ensureIntegrationClient()
+	if s.imports == nil {
+		s.imports = map[string]dataImportOperation{}
+	}
+	if s.importedEmails == nil {
+		s.importedEmails = map[string]bool{}
+	}
 	if _, ok := s.users["staff@example.test"]; !ok {
 		// Work-order SYS-02 (3.3.2, 10.5): seed credentials come from startup
 		// configuration and are never persisted as plaintext.

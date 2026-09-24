@@ -46,6 +46,8 @@ func (s *state) persisted() persistedState {
 		ServiceRequests: s.serviceRequests, Idempotency: s.idempotency,
 		NextRequest: s.nextRequest, EventVersions: s.eventVersions,
 		IntegrationClients: s.integrationClients,
+		Imports:            s.imports, ImportedEmails: s.importedEmails,
+		SinkReceipts: s.sinkReceipts,
 	}
 }
 
