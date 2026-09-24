@@ -1,120 +1,207 @@
 package main
 
 import (
+	"context"
 	"crypto/rand"
-	"crypto/sha256"
+	"database/sql"
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
+	"log/slog"
 	"net/http"
 	"os"
+	"os/signal"
 	"path/filepath"
 	"regexp"
+	"strings"
 	"sync"
+	"syscall"
 	"time"
+
+	_ "github.com/jackc/pgx/v5/stdlib"
 )
 
-type user struct{ Email, Password, Department string }
-type attachment struct{ ID, Name, Owner, Sensitivity string }
+type user struct {
+	ID, Email, Password, PasswordHash, Department   string
+	LoginIdentifier, DisplayName, PreferredLanguage string
+	ActorType, ContactCategory, CreatedAt           string
+	Active, EmailOptOut                             bool
+}
+type resetToken struct {
+	Email     string    `json:"email"`
+	ExpiresAt time.Time `json:"expires_at"`
+	Used      bool      `json:"used"`
+}
+type sessionLifetime struct {
+	CreatedAt time.Time `json:"created_at"`
+	LastUsed  time.Time `json:"last_used"`
+}
+type attachment struct {
+	ID            string `json:"id"`
+	Name          string `json:"name"`
+	Owner         string `json:"owner"`
+	Sensitivity   string `json:"sensitivity"`
+	MediaType     string `json:"media_type,omitempty"`
+	ContentBase64 string `json:"content_base64,omitempty"`
+}
 type auditEvent struct {
 	Actor, Object, Action, Time string
 	Metadata                    map[string]string
 }
-type serviceRequest struct {
-	ID                  string         `json:"id"`
-	Requester           map[string]any `json:"requester"`
-	ServiceType         string         `json:"service_type"`
-	Summary             string         `json:"summary"`
-	Status              string         `json:"status"`
-	ExternalWorkOrderID string         `json:"external_work_order_id,omitempty"`
-	ExternalStatusURL   string         `json:"external_status_url,omitempty"`
-	ExternalVersion     int            `json:"external_version,omitempty"`
-	Version             int            `json:"version"`
-	UpdatedAt           string         `json:"updated_at"`
-	CustomFields        map[string]any `json:"custom_fields,omitempty"`
-}
-type idempotencyRecord struct {
-	Fingerprint string `json:"fingerprint"`
-	RequestID   string `json:"request_id"`
-}
 
 type state struct {
-	mu              sync.Mutex
-	stage           string
-	dataPath        string
-	values          map[string]string
-	roles           map[string]map[string]bool
-	sessions        map[string]string
-	users           map[string]user
-	attachments     map[string]attachment
-	audit           []auditEvent
-	queues          []map[string]string
-	reminders       []map[string]string
-	revision        int
-	serviceRequests map[string]serviceRequest
-	idempotency     map[string]idempotencyRecord
-	nextRequest     int
-	eventVersions   map[string]int
+	mu                 sync.Mutex
+	stage              string
+	dataPath           string
+	values             map[string]string
+	roles              map[string]map[string]bool
+	sessions           map[string]string
+	sessionTimes       map[string]sessionLifetime
+	users              map[string]user
+	resetTokens        map[string]resetToken
+	attachments        map[string]attachment
+	audit              []auditEvent
+	queues             []map[string]string
+	reminders          []map[string]string
+	revision           int
+	serviceRequests    map[string]serviceRequest
+	idempotency        map[string]idempotencyRecord
+	nextRequest        int
+	eventVersions      map[string]int
+	integrationClients map[string]integrationClient
+	// FND state remains active alongside the SYS product state.
+	config   config
+	ready    bool
+	requests map[metricKey]uint64
+	db       *sql.DB
+	dbErr    error
+	stop     chan struct{}
+	sendMail func(to, subject, body string) error
 }
 
 type persistedState struct {
-	Values          map[string]string            `json:"values"`
-	Roles           map[string]map[string]bool   `json:"roles"`
-	Sessions        map[string]string            `json:"sessions"`
-	Users           map[string]user              `json:"users"`
-	Attachments     map[string]attachment        `json:"attachments"`
-	Audit           []auditEvent                 `json:"audit"`
-	Queues          []map[string]string          `json:"queues"`
-	Reminders       []map[string]string          `json:"reminders"`
-	Revision        int                          `json:"revision"`
-	ServiceRequests map[string]serviceRequest    `json:"service_requests"`
-	Idempotency     map[string]idempotencyRecord `json:"idempotency"`
-	NextRequest     int                          `json:"next_request"`
-	EventVersions   map[string]int               `json:"event_versions"`
+	Values             map[string]string            `json:"values"`
+	Roles              map[string]map[string]bool   `json:"roles"`
+	Sessions           map[string]string            `json:"sessions"`
+	SessionTimes       map[string]sessionLifetime   `json:"session_times"`
+	Users              map[string]user              `json:"users"`
+	ResetTokens        map[string]resetToken        `json:"reset_tokens"`
+	Attachments        map[string]attachment        `json:"attachments"`
+	Audit              []auditEvent                 `json:"audit"`
+	Queues             []map[string]string          `json:"queues"`
+	Reminders          []map[string]string          `json:"reminders"`
+	Revision           int                          `json:"revision"`
+	ServiceRequests    map[string]serviceRequest    `json:"service_requests"`
+	Idempotency        map[string]idempotencyRecord `json:"idempotency"`
+	NextRequest        int                          `json:"next_request"`
+	EventVersions      map[string]int               `json:"event_versions"`
+	IntegrationClients map[string]integrationClient `json:"integration_clients"`
 }
 
 type feature func(*state, *http.ServeMux)
 
 var registrations []feature
+var buildVersion = "city311-development"
 
 func features() []feature { return registrations }
 
 func main() {
-	s := &state{dataPath: "/data", values: map[string]string{}, roles: map[string]map[string]bool{}, sessions: map[string]string{}, users: map[string]user{}, attachments: map[string]attachment{}, serviceRequests: map[string]serviceRequest{}, idempotency: map[string]idempotencyRecord{}, eventVersions: map[string]int{}}
-	s.load()
+	// FND work-order 2.4-2.5: version is independent of runtime configuration.
+	if len(os.Args) == 2 && os.Args[1] == "version" {
+		fmt.Println(buildVersion)
+		return
+	}
+	if invalid := validateSYSConfig(); invalid != "" {
+		_ = json.NewEncoder(os.Stderr).Encode(map[string]string{"level": "error", "component": "bootstrap", "event": "config_invalid", "input": invalid})
+		os.Exit(2)
+	}
+	if invalid := validateDATAConfig(); invalid != "" {
+		_ = json.NewEncoder(os.Stderr).Encode(map[string]string{"level": "error", "component": "bootstrap", "event": "config_invalid", "input": invalid})
+		os.Exit(2)
+	}
+	slog.SetDefault(slog.New(slog.NewJSONHandler(os.Stderr, &slog.HandlerOptions{ReplaceAttr: func(_ []string, attr slog.Attr) slog.Attr {
+		if attr.Key == slog.LevelKey {
+			attr.Value = slog.StringValue(strings.ToLower(attr.Value.String()))
+		}
+		return attr
+	}})))
+	configuration, bad := loadFNDConfig()
+	for _, input := range bad {
+		slog.Error("configuration_invalid", "component", "bootstrap", "event", "config_invalid", "input", input)
+	}
+	if len(bad) != 0 {
+		os.Exit(2)
+	}
+	dataPath := os.Getenv("DATA_PATH")
+	if dataPath == "" {
+		dataPath = "/data"
+	}
+	s := &state{dataPath: dataPath, values: map[string]string{}, roles: map[string]map[string]bool{}, sessions: map[string]string{}, sessionTimes: map[string]sessionLifetime{}, users: map[string]user{}, attachments: map[string]attachment{}, resetTokens: map[string]resetToken{}, config: configuration, requests: map[metricKey]uint64{}, stop: make(chan struct{})}
+	s.db, _ = sql.Open("pgx", configuration.DatabaseURL)
+	go initializeDatabase(s)
 	mux := http.NewServeMux()
 	for _, register := range features() {
 		register(s, mux)
 	}
-	registerDATANotFound(mux)
-	address := os.Getenv("HTTP_ADDR")
-	if address == "" {
-		address = ":8080"
-	}
-	if err := http.ListenAndServe(address, requestID(mux)); err != nil {
-		panic(err)
+	registerSYSUnknownAPI(mux)
+	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path != "/" {
+			http.NotFound(w, r)
+			return
+		}
+		w.Header().Set("Content-Type", "text/html; charset=utf-8")
+		_, _ = w.Write([]byte(`<!doctype html><html><body><main><h1>City311</h1><form><label>Language <select name="language"><option>EN</option><option>ES</option><option>VI</option></select></label><input aria-label="Request description"><button type="submit">Submit</button></form></main></body></html>`))
+	})
+	server := &http.Server{Addr: configuration.Addr, Handler: requestID(metrics(s, mux)), ReadHeaderTimeout: 5 * time.Second}
+	go func() {
+		if err := server.ListenAndServe(); err != nil && err != http.ErrServerClosed {
+			slog.Error("server_failed", "error", err)
+			os.Exit(1)
+		}
+	}()
+	sig := make(chan os.Signal, 1)
+	signal.Notify(sig, syscall.SIGTERM, syscall.SIGINT)
+	<-sig
+	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	defer cancel()
+	_ = server.Shutdown(ctx)
+	close(s.stop)
+	if s.db != nil {
+		_ = s.db.Close()
 	}
 }
 
-// DATA work-order 8.4: unserved API boundaries retain the typed error contract.
-func registerDATANotFound(mux *http.ServeMux) {
-	mux.HandleFunc("/api/", func(w http.ResponseWriter, r *http.Request) {
-		jsonResponse(w, http.StatusNotFound, map[string]any{"error": "NOT_FOUND", "message": "route not found", "retryable": false})
+// Work-order FND-03 (6.1-6.4): unknown API routes keep the public JSON error contract.
+func registerSYSUnknownAPI(mux *http.ServeMux) {
+	mux.HandleFunc("/api/", func(w http.ResponseWriter, _ *http.Request) {
+		jsonResponse(w, http.StatusNotFound, map[string]any{
+			"error": "NOT_FOUND", "message": "route not found", "retryable": false,
+		})
 	})
 }
 
-// State is persisted in the task volume so evaluator scenarios exercise a
-// restart boundary rather than only the process-local maps.
+// load is retained for local tests and for the one-time import of an older
+// /data/state.json deployment. Production reads the PostgreSQL state row.
 func (s *state) load() {
 	data, err := os.ReadFile(filepath.Join(s.dataPath, "state.json"))
 	if err == nil {
 		var p persistedState
 		if json.Unmarshal(data, &p) == nil {
-			s.values, s.roles, s.sessions, s.users, s.attachments, s.audit, s.queues, s.reminders, s.revision = p.Values, p.Roles, p.Sessions, p.Users, p.Attachments, p.Audit, p.Queues, p.Reminders, p.Revision
-			s.serviceRequests, s.idempotency, s.nextRequest = p.ServiceRequests, p.Idempotency, p.NextRequest
-			s.eventVersions = p.EventVersions
+			s.restore(p)
 		}
 	}
+	s.ensureState()
+}
+
+func (s *state) restore(p persistedState) {
+	s.values, s.roles, s.sessions, s.users, s.attachments, s.audit, s.queues, s.reminders, s.revision = p.Values, p.Roles, p.Sessions, p.Users, p.Attachments, p.Audit, p.Queues, p.Reminders, p.Revision
+	s.resetTokens = p.ResetTokens
+	s.sessionTimes = p.SessionTimes
+	s.serviceRequests, s.idempotency, s.nextRequest, s.eventVersions = p.ServiceRequests, p.Idempotency, p.NextRequest, p.EventVersions
+	s.integrationClients = p.IntegrationClients
+}
+
+func (s *state) ensureState() {
 	if s.values == nil {
 		s.values = map[string]string{}
 	}
@@ -124,8 +211,14 @@ func (s *state) load() {
 	if s.sessions == nil {
 		s.sessions = map[string]string{}
 	}
+	if s.sessionTimes == nil {
+		s.sessionTimes = map[string]sessionLifetime{}
+	}
 	if s.users == nil {
 		s.users = map[string]user{}
+	}
+	if s.resetTokens == nil {
+		s.resetTokens = map[string]resetToken{}
 	}
 	if s.attachments == nil {
 		s.attachments = map[string]attachment{}
@@ -139,20 +232,36 @@ func (s *state) load() {
 	if s.eventVersions == nil {
 		s.eventVersions = map[string]int{}
 	}
+	s.ensureIntegrationClient()
 	if _, ok := s.users["staff@example.test"]; !ok {
-		s.users["staff@example.test"] = user{Email: "staff@example.test", Password: "correct-password", Department: "public-works"}
+		// Work-order SYS-02 (3.3.2, 10.5): seed credentials come from startup
+		// configuration and are never persisted as plaintext.
+		if password := os.Getenv("SEED_STAFF_PASSWORD"); password != "" {
+			hash, err := hashPassword(password)
+			if err == nil {
+				s.users["staff@example.test"] = user{Email: "staff@example.test", PasswordHash: hash, Department: "public-works", Active: true}
+			}
+		}
 	}
 }
 
 func (s *state) saveLocked() {
-	_ = os.MkdirAll(s.dataPath, 0o755)
-	data, err := json.Marshal(persistedState{Values: s.values, Roles: s.roles, Sessions: s.sessions, Users: s.users, Attachments: s.attachments, Audit: s.audit, Queues: s.queues, Reminders: s.reminders, Revision: s.revision, ServiceRequests: s.serviceRequests, Idempotency: s.idempotency, NextRequest: s.nextRequest, EventVersions: s.eventVersions})
-	if err == nil {
-		_ = os.WriteFile(filepath.Join(s.dataPath, "state.json"), data, 0o600)
+	data, err := json.Marshal(s.persisted())
+	if err != nil {
+		return
 	}
+	if s.db != nil {
+		// SYS work-order 19.9-19.13: the PostgreSQL volume is the durable
+		// product state after migration, including changed passwords.
+		if _, err := s.db.Exec(`INSERT INTO sys_state(id, payload) VALUES (1, $1)
+ON CONFLICT (id) DO UPDATE SET payload = EXCLUDED.payload`, string(data)); err != nil {
+			s.dbErr = err
+		}
+		return
+	}
+	_ = os.MkdirAll(s.dataPath, 0o755)
+	_ = os.WriteFile(filepath.Join(s.dataPath, "state.json"), data, 0o600)
 }
-
-func requestFingerprint(body []byte) string { return fmt.Sprintf("%x", sha256.Sum256(body)) }
 
 func (s *state) recordLocked(actor, object, action string, metadata map[string]string) {
 	s.audit = append(s.audit, auditEvent{Actor: actor, Object: object, Action: action, Time: time.Now().UTC().Format(time.RFC3339), Metadata: metadata})
@@ -163,11 +272,49 @@ func (s *state) permitted(actor, permission string) bool {
 	return actor != "" && s.roles[actor] != nil && s.roles[actor][permission]
 }
 
+// Work-order SYS-01 (4.3.1-4.3.2, 6.5.1): protected operations must first
+// distinguish an absent identity (401) from an authenticated denial (403).
+func authenticatedActor(r *http.Request, s *state) (string, bool) {
+	actor := actorFrom(r, s)
+	return actor, actor != ""
+}
+
 func actorFrom(r *http.Request, s *state) string {
-	if actor := r.Header.Get("X-Actor"); actor != "" {
-		return actor
+	token := sessionToken(r)
+	actor := s.sessions[token]
+	lifetime, exists := s.sessionTimes[token]
+	now := time.Now()
+	// SYS work-order 9.9-9.10: both sliding idle and absolute lifetimes apply.
+	if actor == "" || !exists || lifetime.CreatedAt.IsZero() || lifetime.LastUsed.IsZero() || now.Sub(lifetime.LastUsed) >= 30*time.Minute || now.Sub(lifetime.CreatedAt) >= 8*time.Hour || !s.users[actor].Active {
+		if actor != "" {
+			delete(s.sessions, token)
+			delete(s.sessionTimes, token)
+			s.saveLocked()
+		}
+		return ""
 	}
-	return s.sessions[r.Header.Get("X-Session")]
+	lifetime.LastUsed = now
+	s.sessionTimes[token] = lifetime
+	s.saveLocked()
+	return actor
+}
+
+func sessionToken(r *http.Request) string {
+	if cookie, err := r.Cookie("city311_session"); err == nil {
+		return cookie.Value
+	}
+	if cookie, err := r.Cookie("c311_session"); err == nil {
+		return cookie.Value
+	}
+	return r.Header.Get("X-Session")
+}
+
+func newSessionToken() (string, error) {
+	secret := make([]byte, 32)
+	if _, err := rand.Read(secret); err != nil {
+		return "", err
+	}
+	return hex.EncodeToString(secret), nil
 }
 
 func forbidden(w http.ResponseWriter) {
@@ -175,9 +322,8 @@ func forbidden(w http.ResponseWriter) {
 }
 
 func jsonResponse(w http.ResponseWriter, status int, body any) {
-	// DATA work-order 8.5-8.8: every application error below a served API
-	// root carries the same public envelope, including legacy SYS handlers.
-	if status >= 400 && status != 500 && status != 502 && status != 504 {
+	// DATA work-order 8.5-8.8: retain the typed error envelope for inherited routes.
+	if status >= 400 {
 		encoded, err := json.Marshal(body)
 		if err == nil {
 			var fields map[string]any
@@ -197,6 +343,10 @@ func jsonResponse(w http.ResponseWriter, status int, body any) {
 	_ = json.NewEncoder(w).Encode(body)
 }
 
+func apiError(w http.ResponseWriter, status int, code, message string, retryable bool) {
+	jsonResponse(w, status, map[string]any{"error": code, "message": message, "retryable": retryable})
+}
+
 func requireMethod(w http.ResponseWriter, r *http.Request, method string) bool {
 	if r.Method == method {
 		return true
@@ -208,20 +358,25 @@ func requireMethod(w http.ResponseWriter, r *http.Request, method string) bool {
 
 func requestID(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		// FND work-order 7.1-7.3: preserve a safe caller correlation ID and
-		// generate an independent one for absent or invalid input.
+		// Work-order FND-03 (7.1-7.5): reuse a safe caller ID or assign a fresh one.
 		id := r.Header.Get("X-Request-Id")
-		if !validDATARequestID.MatchString(id) {
-			var random [16]byte
-			if _, err := rand.Read(random[:]); err != nil {
-				http.Error(w, "request unavailable", http.StatusServiceUnavailable)
+		if !validRequestID.MatchString(id) {
+			bytes := make([]byte, 16)
+			if _, err := rand.Read(bytes); err != nil {
+				jsonResponse(w, http.StatusServiceUnavailable, map[string]any{"error": "TEMPORARILY_UNAVAILABLE", "message": "request unavailable", "retryable": true})
 				return
 			}
-			id = hex.EncodeToString(random[:])
+			id = hex.EncodeToString(bytes)
 		}
-		w.Header().Set("X-Request-Id", id)
-		next.ServeHTTP(w, r)
+		rw := &statusWriter{ResponseWriter: w}
+		rw.Header().Set("X-Request-Id", id)
+		next.ServeHTTP(rw, r)
+		if rw.status == 0 {
+			rw.status = http.StatusOK
+		}
+		// FND work-order 7.1-7.5: one correlated completion event per request.
+		slog.Info("request_completed", "time", time.Now().Format(time.RFC3339), "component", "http", "event", "request_completed", "request_id", id, "method", r.Method, "path", r.URL.Path, "status", rw.status)
 	})
 }
 
-var validDATARequestID = regexp.MustCompile(`^[A-Za-z0-9._-]{1,64}$`)
+var validRequestID = regexp.MustCompile(`^[A-Za-z0-9._-]{1,64}$`)

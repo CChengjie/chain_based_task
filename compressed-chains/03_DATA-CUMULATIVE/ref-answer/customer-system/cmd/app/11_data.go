@@ -52,12 +52,25 @@ type civicWorksCreate struct {
 func init() { registrations = append(registrations, registerDATA) }
 
 func registerDATA(s *state, mux *http.ServeMux) {
+	verifier := newIntegrationBearerVerifier(os.Getenv("OIDC_ISSUER_URL"), os.Getenv("OAUTH_AUDIENCE"), nil)
+	authorize := func(w http.ResponseWriter, r *http.Request, scope string) (string, bool) {
+		clientID, code := verifier.verify(r, scope, s.lookupIntegrationClient)
+		if code != "" {
+			status := http.StatusUnauthorized
+			if code == "INSUFFICIENT_SCOPE" {
+				status = http.StatusForbidden
+			}
+			jsonResponse(w, status, map[string]any{"error": code, "retryable": false})
+			return "", false
+		}
+		return clientID, true
+	}
 	// Work-order DATA-02 (11.6.1-11.6.6): service-request writes are persisted,
 	// replay-safe, and expose typed validation/version errors.
 	mux.HandleFunc("/api/v1/service-requests", func(w http.ResponseWriter, r *http.Request) {
 		if r.Method == http.MethodPost {
-			if r.Header.Get("Authorization") == "" {
-				jsonResponse(w, http.StatusUnauthorized, map[string]any{"error": "UNAUTHENTICATED", "retryable": false})
+			// Work-order DATA 12.1-12.10: validate bearer and current registry grant.
+			if _, ok := authorize(w, r, "service_requests.write"); !ok {
 				return
 			}
 			key := r.Header.Get("Idempotency-Key")
@@ -111,8 +124,8 @@ func registerDATA(s *state, mux *http.ServeMux) {
 		}
 	})
 	mux.HandleFunc("/api/v1/service-requests/", func(w http.ResponseWriter, r *http.Request) {
-		if r.Header.Get("Authorization") == "" {
-			jsonResponse(w, http.StatusUnauthorized, map[string]any{"error": "UNAUTHENTICATED", "retryable": false})
+		// Work-order DATA 12.1-12.10: a session or arbitrary bearer is insufficient.
+		if _, ok := authorize(w, r, "service_requests.write"); !ok {
 			return
 		}
 		id := strings.TrimPrefix(r.URL.Path, "/api/v1/service-requests/")
@@ -166,11 +179,11 @@ func registerDATA(s *state, mux *http.ServeMux) {
 		if !requireMethod(w, r, http.MethodGet) {
 			return
 		}
-		if r.Header.Get("Authorization") == "" {
-			jsonResponse(w, http.StatusUnauthorized, map[string]string{"error": "UNAUTHENTICATED"})
+		// Work-order DATA 13.1 and 12.10: export requires the effective crm.export grant.
+		if _, ok := authorize(w, r, "crm.export"); !ok {
 			return
 		}
-		pageSize := 50
+		pageSize := dataDefaultPageSize()
 		if raw := r.URL.Query().Get("page_size"); raw != "" {
 			var err error
 			pageSize, err = strconv.Atoi(raw)

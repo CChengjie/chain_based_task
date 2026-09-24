@@ -55,7 +55,7 @@ func TestDATARequestIDSelection(t *testing.T) {
 		w = httptest.NewRecorder()
 		handler.ServeHTTP(w, r)
 		id := w.Header().Get("X-Request-Id")
-		if !validDATARequestID.MatchString(id) || id == input || ids[id] {
+		if !validRequestID.MatchString(id) || id == input || ids[id] {
 			t.Fatalf("invalid or duplicate generated ID: %q", id)
 		}
 		ids[id] = true

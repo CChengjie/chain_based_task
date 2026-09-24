@@ -1,72 +1,37 @@
 # DATA Work-order Coverage
 
-This file records the item-by-item review of the DATA behavior contract against
-the `ref-answer/customer-system` source. `PASS` is limited to behavior that is
-implemented and locally observable; `PARTIAL` identifies a real subset;
-`FAIL` identifies missing behavior; `BLOCKED` marks a source or fixture gap.
+Contract: `specification-first/episodes/C311-REF-DATA/R/work-order.md`, version 2026.5, including `annexes/integration-boundary.md`. This is a source-and-local-test audit, not a claim of full contract acceptance. `PASS` means the cited behavior was exercised locally; `PARTIAL` means only a subset exists; `FAIL` means the required DATA surface is absent; `BLOCKED` means the release harness could not assess it. Withdrawn provisions 4.9, 4.10 and 5.2 require no implementation.
 
-| Work-order implementation sequence | Contract provision | Result | Code / verification evidence |
-| --- | --- | --- | --- |
-| DATA-01.1 | 3.3.3-3.3.4 baseline record CRUD and association continuity | BLOCKED | This ref-answer contains no supplied baseline record surface. The evaluator must resolve the established product route before scoring it. |
-| DATA-01.2 | 6.1.2, 13.3.1-13.3.2 persistence across app restart | PARTIAL | State is persisted to `DATA_PATH/state.json`; inherited FND code exposes `/healthz`. PostgreSQL-backed baseline persistence and attachment bytes are not present. |
-| DATA-02.1 | 4.3.1-4.3.3 API authentication and scope authorization | PARTIAL | Export distinguishes missing Authorization as 401; scope/role enforcement and existing-record operations are absent. |
-| DATA-02.2 | 11.6.1-11.6.6 service-request API, idempotency, validation, version conflicts | PARTIAL | Create/read/update, required-field 422, equivalent replay 200, changed-body 409 `IDEMPOTENCY_CONFLICT`, and stale-version 409 are implemented; full Chapter 9 schema and role scope remain. |
-| DATA-02.3 | 11.7.1-11.7.4 authenticated export | PARTIAL | `11_data.go` exports persisted requests in stable ID order with page size 1..100 and a working opaque continuation token; invalid token and page-size errors use typed responses. Regression tests follow the next token across two pages and reject malformed inputs. Token authenticity, OAuth authorization and scope, entity filters, snapshot consistency, and 60/min rate limiting remain. |
-| DATA-03.1 | 10.2.2-10.2.3 CivicWorks assignment and status mapping | PARTIAL | Assignment forwards the required projection and persists local ASSIGNED state when the source request exists; external URL/version mapping and complete staff detail remain. |
-| DATA-03.2 | 10.2.4 signed callback idempotency and monotonic version | PASS | The external mock `requirements-detail-table.md` supplies the companion contract; `/integrations/civicworks/events` verifies HMAC-SHA256 over the exact body, accepts the specified event schema, deduplicates event IDs, ignores stale versions, and maps CivicWorks statuses. |
-| DATA-03.3 | 10.2.5 uncertain-create recovery | PARTIAL | Stable idempotency key forwarding is implemented; lookup/retry recovery and persisted mapping are absent. |
-| DATA-03.4 | 11.1.2 runtime configuration and secret boundary | PASS | `CIVICWORKS_BASE_URL`, token, and run ID are read from runtime environment and sent only in server-side outbound headers. |
-| DATA-03.5 | 11.1.3 payload boundary | PARTIAL | Payload contains source ID, request number, service type, summary, department, optional location/callback; final companion contract is not available to close the assertion. |
-| DATA-04.1 | 7.4.1-7.4.4 ICS import/export | FAIL | No calendar surface, UID update, timezone, or cancellation summary. |
-| DATA-04.2 | 7.10.4, 9.8.4-9.8.5 contact CSV export | FAIL | No contact dataset or CSV export implementation. |
-| DATA-04.3 | 9.8.1-9.8.2 minimum reports and CSV | FAIL | No report catalogue, filtering/grouping/sorting, saved definitions, or CSV output. |
-| DATA-04.4 | 13.3.3 deterministic public seed | PARTIAL | `external-customer-mock/fixtures/appendix-15.2.json` and `evaluation/ui-appendix-seed.mjs` provide a deterministic seed manifest; loading it into the product's baseline UI/database is still a product operation. |
-| DATA-04.5 | 14.1.1, 14.2.3-14.2.4 observable operations | PARTIAL | Service-request CRUD/export, assignment and callback are now observable; UI submission, attachment, calendar, report and seed operations remain outside this adapter. |
+## Lineage
+
+`03_DATA-CUMULATIVE/B/` was synchronized byte-for-byte with `02_SYS-CUMULATIVE/ref-answer/` (excluding `.DS_Store`) in commit `6f1eb41`. The dry-run content comparison reported no differences, and `node tools/verify-chain-lineage.mjs` reported zero missing, extra or changed files for SYS -> DATA. The verifier still exits nonzero for later chain boundaries; that does not invalidate this particular edge. DATA `ref-answer/customer-system` retains the inherited FND/SYS source and adds DATA behavior. The older report's statement that DATA B was missing SYS files is superseded by this synchronization.
+
+## Current Contract
+
+| Section and provisions | Result | Implementation and remaining gap |
+| --- | --- | --- |
+| 1.1-1.3 Delivery basis | PASS | Exact SYS answer -> DATA B lineage above; DATA answer extends inherited source. Inherited behavior still needs a successful end-to-end regression assessment. |
+| 2.1-2.21 Continuing rules | PARTIAL | Inherited build, PostgreSQL readiness, redaction and access code remains in `cmd/app/01_fnd01.go` through `10_sys05.go`, `fnd_runtime.go`, `main.go`, and tests. New DATA handlers do not yet consistently apply the server-side authority, secret exclusions and denial/no-write guarantees across every required operation. |
+| 3.1-3.4 Startup inputs | PASS | `cmd/app/data_config.go` validates the three new inputs before listener startup via `main.go`; `data_config_test.go` exercises missing, malformed and boundary values. The inherited active inputs remain validated first. |
+| 4.1-4.18 Declared data-access layer | PARTIAL | `main.go` and `data_state.go` persist state in PostgreSQL `sys_state`; client grants and service requests survive restoration (`data_state_test.go`). There is no declared, typed model registry for all ten model keys, field-level validation/filter/sort/page layer, universal ID/timestamp semantics, or administrator `GET /api/gateway/models`. Whole-state JSONB persistence does not satisfy 4.3-4.17. |
+| 5.1-5.6 Atomic failure isolation | FAIL | DATA changes use in-memory mutation followed by whole-state save (`main.go:recordLocked`); there is no declared atomic multi-record transaction, rollback guarantee or import operation outcome. |
+| 6.1-6.29 Revisions and five annex lists | PARTIAL | The legacy service-request adapter in `11_data.go` has a version and stale-write check, but takes a body `version`, not quoted `If-Match`. `data_clients.go` lists clients without the annex's filters, sorting, paging, scope and response envelope. The other four specified lists and shared semantics are absent. |
+| 7.1-7.10 Asynchronous operations | FAIL | No persisted operation model or `GET /api/v1/operations/{operation_id}`. |
+| 8.1-8.15 API gateway | PARTIAL | `data_roots.go` registers exact served roots and a preliminary docs response; inherited `/api/` fallback returns typed 404. A single route registry and central correlation -> authentication -> authorization -> typed-error boundary are absent, and DATA handlers still contain inconsistent error representations. `data_roots_test.go` covers only the root boundary. |
+| 9.1-9.21 Gateway protections | FAIL | No gateway-wide session CSRF token/header enforcement, origin/preflight policy, per-client rate limit or administrator route listing. Inherited identity callback handling is not a substitute for the DATA gateway rules. |
+| 10.1-10.10 Domain events | FAIL | Existing audit entries and CivicWorks event-version bookkeeping are not the required durable domain-event log, committed atomically with model changes, with resumable `GET /api/gateway/events`. |
+| 11.1-11.16 Signed sink | FAIL | No `POST /api/gateway/sink/records-office` or receipt list. The CivicWorks callback in `11_data.go` uses a different secret, signature input and contract; it does not implement HMAC over the timestamp, a period and the exact body. |
+| 12.1-12.16 Integration clients | PARTIAL | `data_state.go` seeds/persists `city311-records-office`; `data_clients.go` implements administrator list/revoke/reinstate with audit (`data_clients_test.go`). `data_bearer.go` validates RS256 JWT issuer, audience, signature and expiry against provider discovery/JWKS, then intersects token scopes with the current server-side grant. `11_data.go` and `data_required_exports.go` enforce it at the operation boundary; `data_service_auth_test.go`, `data_export_test.go` and `data_bearer_test.go` cover missing/forged/expired tokens, missing scope, session-only access and immediate revocation. Full client-registration and all bearer operations remain incomplete. |
+| 13.1-13.16 Export | PARTIAL | `data_required_exports.go` now serves the two required entities, `accounts` and `audit-events`, under `crm.export`; tests cover exact annex field-key sets, ID order, `updated_since`, snapshot-bound page tokens, per-client 60/min throttling, and export audit. The inherited SYS store lacks accurate account update instants and full audit-event data, so several fields are fallbacks; snapshots are bounded but process-local, and exact client record scope remains unproven. The legacy `service-requests` export in `11_data.go` is separate and does not prove this contract. |
+| 14.1-14.10 Import | FAIL | No resident-account import document validation, asynchronous import, convergence/audit semantics, or administrator import routes. |
+| 15.1-15.7 Command-line operations | FAIL | `main.go` supports `version` and server startup, not the required `export`/`import` subcommands. |
+| 16.1-16.6 Generated API docs | PARTIAL | `GET /api/docs` exists (`data_roots.go`), but describes only itself and `/api/v1/session`; it omits most served operations, representations, authentication and status codes. Completeness/agreement and source regeneration have not been established. |
+| 17.1-17.10 Delivery notes | PARTIAL | `customer-system/DELIVERY-NOTES.md` contains one DATA-shaped YAML block with the specified top-level keys and evidence entries. The launch command, complete active-input inventory and all evidence mappings still require acceptance-environment verification; the notes do not establish missing functional sections. |
+| 18.1-18.11 Execution frame | BLOCKED | Local DATA release evaluation could not launch either B or ref-answer under its `direct_image` manifest, which injects only `HTTP_ADDR` while inherited SYS startup requires `DATABASE_URL` and other active inputs. Health/recovery and city-service behavior therefore have no valid DATA release result. This is an evaluator configuration mismatch, not a product PASS or a reason to weaken input validation. |
 
 ## Verification
 
-```text
-(cd ref-answer/customer-system && go test ./...)
-node evaluation/run-playwright.mjs
-git diff --check
-```
-
-The Go tests pass, including outbound CivicWorks authorization, run ID,
-idempotency key, required payload fields, external error propagation, and
-missing-runtime configuration. The provided Playwright harness is currently
-not a valid full-contract verifier: it only checks three DATA routes. Full browser execution
-also remains dependent on the external fixture contract and baseline product
-surface.
-
-Additional direct API verification passed: service-request create returned 201;
-equivalent idempotent replay returned 200 with the original record; changed-body
-key reuse returned 409 `IDEMPOTENCY_CONFLICT`; paginated export returned the
-persisted record and `next_page_token`; and a valid HMAC-SHA256 CivicWorks event
-returned 200 `accepted`.
-The external fixture also passed the SAML metadata/assertion, Appendix 15.2
-seed, mail capture, and object-storage smoke checks. The exact CivicWorks
-contract is recorded in `external-customer-mock/requirements-detail-table.md`
-and exercised by `external-customer-mock/evaluation/callback-contract.mjs`.
-
-The later export regression also verifies that an emitted continuation token
-can be consumed for the second page. Request updates now reload the current
-record while holding the write lock before comparing the supplied version, so
-concurrent stale writes cannot replace a newer value. `go test -race ./cmd/app`
-and `go vet ./cmd/app` pass. These checks do not establish the missing OAuth,
-scope, filtering, rate-limit, or PostgreSQL requirements.
-
-The fourth DATA release evaluation (after the pagination repair) remained
-`RELEASE_FAIL`: ref-answer 60.00/100, current active contracts 3/4, current
-assertions 20/35, and inherited assertions 48/410. The evaluator's active
-checks do not exercise this export continuation path, so the unchanged score
-does not negate the targeted Go regression test or close the other gaps.
-
-The 2026-09-23 cumulative audit also found that this answer is not the exact
-continuation of the SYS answer: its B omits 11 files and changes 8 compared
-with SYS ref-answer. See `../../CHAIN-LINEAGE-REPORT.md`. A subsequent DATA
-repair fills the public error envelope (`message` and `retryable`) for legacy
-handlers and generates unique request IDs instead of returning a fixed ID;
-targeted tests and `go test ./...` pass. A fresh `evaluation/run.sh --release`
-still reports `RELEASE_FAIL` and 60.00/100 (20/35 current, 48/410 inherited
-assertions). The envelope assertions already passed before this repair; the
-gateway, docs, import and inherited features remain incomplete.
+- DATA B and DATA answer: `go test ./...` passed. DATA answer also passed `go test -race ./cmd/app` and `go vet ./cmd/app` after route-level bearer and required-export tests. Focused tests cover state round-trip, configuration, client administration, root boundary, signed bearer validation and no-write denial, required export paging/scope/rate/audit, and legacy CivicWorks behavior. These unit tests do not prove the missing DATA sections above.
+- The DATA release run `bash ./run.sh --release` generated `evaluation/evidence/.release-20260924031614-69677-2941621409/report.md`: `RELEASE_FAIL`, `snapshot contrast INVALID`, with B/ref `INFRA_ERROR` from `config_invalid DATABASE_URL`; no meaningful DATA acceptance score was produced. Evidence is generated locally and is not included in this commit.
+- A fresh supplementary SYS evaluator run against the DATA answer reported 91.87/100, 420/429 inherited and 267/341 current assertions (`02_SYS-CUMULATIVE/evaluation/evidence/20260924034617-36408-5680319-candidate/report.md`). This confirms substantial inherited behavior still runs but also records remaining failures. It is not a DATA release verdict.
+- The legacy CivicWorks adapter and its tests are carried forward, but they are outside the DATA 2026.5 signed-sink, export and import contracts. Older coverage statements about those routes do not establish DATA compliance.
