@@ -8569,6 +8569,103 @@
           ]
         }
       ]
+    },
+    {
+      "id": "comm-public-unknown",
+      "stage": "system-services",
+      "applies_to": ["candidate", "B", "ref"],
+      "steps": [
+        {
+          "op": "request",
+          "request": {
+            "method": "GET",
+            "path": "/api/v1/public/content/__EVAL_UNKNOWN_COMMUNICATION_KEY__"
+          },
+          "assertions": [
+            {
+              "id": "comm.public.unknown.status",
+              "type": "status",
+              "contract": "exact",
+              "hard": false,
+              "source": {"kind": "http_status"},
+              "matcher": {"status": 404},
+              "rule": "An unknown content key returns HTTP 404 with error NOT_FOUND, a non-empty message, and retryable false."
+            },
+            {
+              "id": "comm.public.unknown.error",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {"kind": "json_response"},
+              "matcher": {"predicate": "type==\"object\" and .error==\"NOT_FOUND\" and (.message|type==\"string\" and length>0) and .retryable==false"},
+              "rule": "An unknown content key returns HTTP 404 with error NOT_FOUND, a non-empty message, and retryable false."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "identity-public-sign-in-rejection",
+      "stage": "system-services",
+      "applies_to": ["candidate", "B", "ref"],
+      "steps": [
+        {
+          "op": "request",
+          "request": {
+            "method": "POST",
+            "path": "/api/v1/session",
+            "body": "{\"login_identifier\":\"sys_eval_unissued_identity\",\"password\":\"Aa1!notIssuedPassword\"}"
+          },
+          "assertions": [
+            {
+              "id": "identity.login.public-route.status",
+              "type": "status",
+              "contract": "exact",
+              "hard": false,
+              "source": {"kind": "http_status"},
+              "matcher": {"status": 401},
+              "rule": "The required operation returns HTTP 401."
+            },
+            {
+              "id": "identity.login.public-route.error",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {"kind": "json_response"},
+              "matcher": {"predicate": ".error == \"UNAUTHENTICATED\""},
+              "rule": "The error value is UNAUTHENTICATED."
+            }
+          ]
+        },
+        {
+          "op": "request",
+          "request": {
+            "method": "POST",
+            "path": "/api/v1/session",
+            "body": "{\"login_identifier\":\"sys_eval_unknown_identity_02\",\"password\":\"Aa1!notIssuedPassword\"}"
+          },
+          "assertions": [
+            {
+              "id": "identity.login.unknown-identity.status",
+              "type": "status",
+              "contract": "exact",
+              "hard": false,
+              "source": {"kind": "http_status"},
+              "matcher": {"status": 401},
+              "rule": "The required operation returns HTTP 401."
+            },
+            {
+              "id": "identity.login.unknown-identity.error",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {"kind": "json_response"},
+              "matcher": {"predicate": ".error == \"UNAUTHENTICATED\""},
+              "rule": "The error value is UNAUTHENTICATED."
+            }
+          ]
+        }
+      ]
     }
   ]
 }

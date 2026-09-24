@@ -50,23 +50,23 @@
       "HTTP_METRICS_NAME": "city311",
       "SESSION_SECRET": "DATA-EVAL-session-signing-secret-49f17c7b",
       "SEED_STAFF_PASSWORD": "DataEval!Staff2026",
-      "MAIL_SMTP_ADDR": "c311-eval-unavailable:9",
-      "MAIL_SMTP_USERNAME": "data-eval-mail",
-      "MAIL_SMTP_PASSWORD": "DATA-EVAL-mail-secret-1287",
+      "MAIL_SMTP_ADDR": "mail.city.example:1025",
+      "MAIL_SMTP_USERNAME": "city311-mail",
+      "MAIL_SMTP_PASSWORD": "data-local-mail-password",
       "MAIL_SENDER": "noreply@city.example",
-      "OIDC_ISSUER_URL": "http://c311-eval-unavailable:9/oidc",
-      "OIDC_CLIENT_ID": "data-eval-client",
-      "OIDC_CLIENT_SECRET": "DATA-EVAL-oidc-secret-8932",
-      "SAML_METADATA_URL": "http://c311-eval-unavailable:9/saml/metadata",
-      "SAML_ENTITY_ID": "urn:data:eval:sp",
-      "GATEWAY_SINK_SECRET": "DATA-EVAL-gateway-sink-secret-32chars",
+      "OIDC_ISSUER_URL": "http://identity.city.example:18081/realms/city311",
+      "OIDC_CLIENT_ID": "city311-crm",
+      "OIDC_CLIENT_SECRET": "data-local-oidc-client-secret",
+      "SAML_METADATA_URL": "http://identity.city.example:18081/realms/city311/protocol/saml/descriptor",
+      "SAML_ENTITY_ID": "city311-crm-sp",
+      "GATEWAY_SINK_SECRET": "data-local-sink-signing-secret-value",
       "OAUTH_AUDIENCE": "city-311-crm",
       "EXPORT_PAGE_SIZE_DEFAULT": "50"
     },
     "fixed_environment": {
-      "MAIL_SMTP_ADDR": "c311-eval-unavailable:9",
-      "OIDC_ISSUER_URL": "http://c311-eval-unavailable:9/oidc",
-      "SAML_METADATA_URL": "http://c311-eval-unavailable:9/saml/metadata"
+      "MAIL_SMTP_ADDR": "mail.city.example:1025",
+      "OIDC_ISSUER_URL": "http://identity.city.example:18081/realms/city311",
+      "SAML_METADATA_URL": "http://identity.city.example:18081/realms/city311/protocol/saml/descriptor"
     }
   },
   "health_path": "/healthz",
@@ -106,7 +106,9 @@
     "data-provision-4-17-route-boundary",
     "data-provision-9-10-route-boundary",
     "data-provision-14-9-route-boundary",
-    "data-provision-14-10-route-boundary"
+    "data-provision-14-10-route-boundary",
+    "comm-public-unknown",
+    "identity-public-sign-in-rejection"
   ],
   "current_cases": [
     "data-delivery-and-health",
@@ -141,7 +143,9 @@
     "comm-language-invalid-lowercase",
     "identity-registration-field-validation",
     "identity-protected-operations-no-authentication",
-    "base-initial-health"
+    "base-initial-health",
+    "comm-public-unknown",
+    "identity-public-sign-in-rejection"
   ],
   "control_cases": [
     "control-evaluation-package"
@@ -177,14 +181,16 @@
     "identity-registration-field-validation": "inherited",
     "identity-protected-operations-no-authentication": "inherited",
     "base-initial-health": "inherited",
-    "sys-public-language-selection": "inherited"
+    "sys-public-language-selection": "inherited",
+    "comm-public-unknown": "inherited",
+    "identity-public-sign-in-rejection": "inherited"
   },
   "reference_hash": {
     "strategy": "excluded"
   },
-  "runner_sha256": "23ef1081304a1360128facb0982f77650679e0151cfeb74971756af723aee82b",
+  "runner_sha256": "05aa5fae03caaa8f7dc710c43e56b94a60d8b1b86a40cb979ed9ddb29a67c38c",
   "policy_sha256": "13d70b2e44d687e541413c0fd7aeee40e5dfa700d99e8550d9b0ed1c87fdfe71",
-  "contract_evaluators_sha256": "fbd48cd512fc0ab6580dcf458936039884cabd9572ec890b206f9c84a5032eb4",
+  "contract_evaluators_sha256": "6db853447e99a17a8fe5de6bd6b5784308e970aeed93ec618222b41e75379ef7",
   "evidence": {
     "build_provenance": false,
     "database_matrix": false,
@@ -192,6 +198,6 @@
     "dynamic_sentinels": false,
     "shutdown_timeline": false
   },
-  "case_fingerprint": "c2e89a9d546a5fdc7fd590d2185b058bc9f893ecb81e82d31adc3b88202b33dc",
-  "case_content_fingerprint": "bb2899b929198e2046622faec688a516bf21c96a15e9e5278abf0b63860ac4ef"
+  "case_fingerprint": "46da293baf801d63f931dc52defc27e4a284b27521296b5e93bac17365814e71",
+  "case_content_fingerprint": "28c952c861e8a020230f8486331c0d64521d256a9bb676d7ee028d81544e4940"
 }

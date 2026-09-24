@@ -457,7 +457,8 @@ validate_config_v5() {
   policy_hash="$(file_hash "$POLICY_FILE")" || return 1
   contract_hash="$(file_hash "$CONTRACT_EVALUATORS_FILE")" || return 1
 
-  jq -e --arg runner_hash "$runner_hash" --arg policy_hash "$policy_hash" --arg contract_hash "$contract_hash" '
+  jq -e --arg runner_hash "$runner_hash" --arg policy_hash "$policy_hash" --arg contract_hash "$contract_hash" \
+    --arg case_fingerprint "$CASE_FINGERPRINT" --arg case_content_fingerprint "$CASE_CONTENT_FINGERPRINT" '
     def safe_path:
       type=="string" and length>0 and (contains("\u0000")|not) and (startswith("/")|not) and (contains("..")|not);
     (.schema|test("^(c311-evaluation-manifest-v[3-6])$")) and
@@ -489,6 +490,7 @@ validate_config_v5() {
     (([.case_order[]]|sort)==([.current_cases[],.inherited_cases[],.control_cases[]]|sort)) and
     (.contract_evaluators=="contract-evaluators.json") and (.behavior==null or (.behavior|safe_path)) and (.contract_dag|safe_path) and
     (.contract_evaluators_sha256==$contract_hash) and (.runner_sha256==$runner_hash) and (.policy_sha256==$policy_hash) and
+    (.case_fingerprint==$case_fingerprint) and (.case_content_fingerprint==$case_content_fingerprint) and
     (.reference_hash|type=="object")
   ' "$MANIFEST_FILE" >/dev/null || return 1
 
@@ -635,10 +637,19 @@ validate_config_v5() {
         (.value|scalar));
     def request:
       (.request|type=="object" and (.method|type=="string" and test("^[A-Za-z]+$")) and (.path|type=="string" and startswith("/"))) and
+      (if (.request|has("session")) then
+        (.request.session|type=="string" and test("^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$")) and (.request|has("cookie_jar")|not)
+      else true end) and
+      (if (.request|has("cookie_jar")) then
+        (.request.cookie_jar|type=="string" and test("^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$")) and
+        ((.request.headers // {} | keys | any(.[]; ascii_downcase=="cookie"))|not)
+      else true end) and
       ((.captures//[])|type=="array" and all(.[];
         type=="object" and (.key|type=="string" and test("^[A-Za-z0-9][A-Za-z0-9_-]*$")) and
         (.source as $source | (["status","response_json","request_json","response_text","response_header","metric"]|index($source))!=null) and
-        ((.path//.header//".")|type=="string"))) and
+        ((.path//.header//".")|type=="string") and
+        (if has("all") then .source=="response_header" and (.all|type)=="boolean" else true end) and
+        (if has("cookie_name") then .source=="response_header" and (.cookie_name|type=="string" and test("^[A-Za-z0-9_-]+$")) else true end))) and
       (.assertions|type=="array" and length>0 and all(.[];assertion));
     def common_step:
       ((.assertions//[])|type=="array" and all(.[];assertion));
@@ -1333,6 +1344,12 @@ single_run() (
   generated_compose=false
   evaluator_city_network=
   unavailable_container=
+  city_fixture_mode="${C311_EVAL_CITY_FIXTURE:-normal}"
+  city_fixture_compose="$TASK_ROOT/../../specification-first/episodes/C311-REF-DATA/runtime/city-services.yml"
+  city_fixture_env="$TASK_ROOT/../../specification-first/episodes/C311-REF-DATA/runtime/compose.env"
+  city_fixture_project="${project}-city"
+  city_fixture_started=false
+  runtime_fixed_environment='{}'
   sequence=0
   pass_count=0
   applicable_count=0
@@ -1604,6 +1621,11 @@ single_run() (
       compose_run down --volumes --remove-orphans 2>&1 | redact > "$evidence_dir/cleanup.log" || cleanup_status=$?
     fi
     [[ -z "$unavailable_container" ]] || docker rm -f "$unavailable_container" >> "$evidence_dir/cleanup.log" 2>&1 || cleanup_status=$?
+    if [[ "$city_fixture_started" == true ]]; then
+      docker compose --project-name "$city_fixture_project" --env-file "$city_fixture_env" --file "$city_fixture_compose" logs --no-color > "$work_dir/city-services.raw" 2>&1 || true
+      redact < "$work_dir/city-services.raw" > "$evidence_dir/city-services.log" 2>/dev/null || :
+      docker compose --project-name "$city_fixture_project" --env-file "$city_fixture_env" --file "$city_fixture_compose" down --volumes --remove-orphans >> "$evidence_dir/cleanup.log" 2>&1 || cleanup_status=$?
+    fi
     [[ -z "$evaluator_city_network" ]] || docker network rm "$evaluator_city_network" >> "$evidence_dir/cleanup.log" 2>&1 || cleanup_status=$?
     sentinel_hits=0
     for sentinel_value in "$generated_database_password" "$generated_database_url" "$generated_metrics_username" "$generated_metrics_password"; do
@@ -2038,6 +2060,23 @@ single_run() (
     done
   fi
   [[ -n "$port" ]] || { failure_priority=3; first_failure=port; first_failure_reason="no available port"; exit 20; }
+  case "$city_fixture_mode" in
+    normal|outage) ;;
+    *) failure_priority=4; first_failure=runtime.fixture; first_failure_reason="C311_EVAL_CITY_FIXTURE must be normal or outage"; exit 30 ;;
+  esac
+  if [[ "$runtime_mode" != direct_image && "$city_fixture_mode" == normal ]]; then
+    [[ -f "$city_fixture_env" && -f "$city_fixture_compose" ]] || {
+      failure_priority=4; first_failure=runtime.fixture; first_failure_reason="DATA City services fixture is missing"; exit 30;
+    }
+    # Read only the City's service credentials from its supplied environment.
+    # The evaluator retains its per-run database credentials and app port.
+    while IFS='=' read -r fixture_key fixture_value; do
+      case "$fixture_key" in
+        MAIL_SMTP_ADDR|MAIL_SMTP_USERNAME|MAIL_SMTP_PASSWORD|MAIL_SENDER|OIDC_ISSUER_URL|OIDC_CLIENT_ID|OIDC_CLIENT_SECRET|SAML_METADATA_URL|SAML_ENTITY_ID|GATEWAY_SINK_SECRET|OAUTH_AUDIENCE|SEED_STAFF_PASSWORD)
+          export "$fixture_key=$fixture_value" ;;
+      esac
+    done < "$city_fixture_env"
+  fi
   # Supply deterministic, non-secret defaults for the reference Compose files.
   # A case may override these through startup_variant; ordinary candidate
   # environment values still take precedence.
@@ -2056,6 +2095,16 @@ single_run() (
       [[ "$runtime_key" =~ ^[A-Za-z_][A-Za-z0-9_]*$ ]] || continue
       export "$runtime_key=$runtime_value"
     done < <(jq -r '(.runtime.fixed_environment // {}) | to_entries[] | [.key,.value|tostring] | @tsv' "$MANIFEST_FILE")
+  fi
+  runtime_fixed_environment="$(jq -c '.runtime.fixed_environment // {}' "$MANIFEST_FILE")"
+  if [[ "$city_fixture_mode" == outage ]]; then
+    runtime_fixed_environment='{"MAIL_SMTP_ADDR":"c311-eval-unavailable:9","OIDC_ISSUER_URL":"http://c311-eval-unavailable:9/oidc","SAML_METADATA_URL":"http://c311-eval-unavailable:9/saml/metadata"}'
+    export MAIL_SMTP_ADDR=c311-eval-unavailable:9
+    export OIDC_ISSUER_URL=http://c311-eval-unavailable:9/oidc
+    export SAML_METADATA_URL=http://c311-eval-unavailable:9/saml/metadata
+  elif [[ "$runtime_mode" != direct_image ]]; then
+    runtime_fixed_environment="$(jq -n -c --arg mail "$MAIL_SMTP_ADDR" --arg issuer "$OIDC_ISSUER_URL" --arg saml "$SAML_METADATA_URL" \
+      '{MAIL_SMTP_ADDR:$mail,OIDC_ISSUER_URL:$issuer,SAML_METADATA_URL:$saml}')"
   fi
   export BUILD_VERSION="${BUILD_VERSION:-city311-development}"
   export HTTP_ADDR="${HTTP_ADDR:-0.0.0.0:8080}"
@@ -2157,12 +2206,66 @@ EOF
   else
     compose_file="$candidate_physical/$compose_path"
   fi
-  if [[ "$runtime_mode" != direct_image && -z "${CITY_NETWORK:-}" ]]; then
-    export CITY_NETWORK="${project}-city"
-    if ! docker network create "$CITY_NETWORK" > "$work_dir/city-network.txt" 2>&1; then
-      failure_priority=3; first_failure=runtime.network; first_failure_reason="evaluator City network could not start"; exit 20
+  if [[ "$runtime_mode" != direct_image ]]; then
+    if [[ -z "${CITY_NETWORK:-}" ]]; then
+      export CITY_NETWORK="${project}-city"
     fi
-    evaluator_city_network="$CITY_NETWORK"
+    if [[ "$city_fixture_mode" == outage ]]; then
+      if ! docker network create "$CITY_NETWORK" > "$work_dir/city-network.txt" 2>&1; then
+        failure_priority=3; first_failure=runtime.network; first_failure_reason="evaluator City network could not start"; exit 20
+      fi
+      evaluator_city_network="$CITY_NETWORK"
+    else
+      if docker network inspect "$CITY_NETWORK" >/dev/null 2>&1; then
+        failure_priority=3; first_failure=runtime.network; first_failure_reason="City network name is already in use"; exit 20
+      fi
+      for fixture_port in 11025 18025 18081; do
+        if (echo >/dev/tcp/127.0.0.1/$fixture_port) >/dev/null 2>&1; then
+          failure_priority=3; first_failure=runtime.fixture; first_failure_reason="City fixture port $fixture_port is already in use"; exit 20
+        fi
+      done
+      city_fixture_started=true
+      if ! docker compose --project-name "$city_fixture_project" --env-file "$city_fixture_env" --file "$city_fixture_compose" up --detach > "$work_dir/city-start.raw" 2>&1; then
+        redact < "$work_dir/city-start.raw" > "$evidence_dir/city-services.log" 2>/dev/null || :
+        failure_priority=3; first_failure=runtime.fixture; first_failure_reason="City services fixture could not start"; exit 20
+      fi
+      city_ready=false
+      for _ in $(seq 1 90); do
+        if curl --silent --fail --max-time 2 'http://127.0.0.1:18081/realms/city311/.well-known/openid-configuration' > "$work_dir/city-oidc.json" \
+          && jq -e '.issuer=="http://identity.city.example:18081/realms/city311"' "$work_dir/city-oidc.json" >/dev/null 2>&1 \
+          && curl --silent --fail --max-time 2 'http://127.0.0.1:18025/api/v1/messages' >/dev/null; then
+          city_ready=true
+          break
+        fi
+        sleep 2
+      done
+      if [[ "$city_ready" != true ]]; then
+        failure_priority=3; first_failure=runtime.fixture; first_failure_reason="City mail or identity fixture did not become ready"; exit 20
+      fi
+      if ! curl --silent --fail --max-time 5 --noproxy '*' --resolve identity.city.example:18081:127.0.0.1 \
+        "$SAML_METADATA_URL" > /dev/null; then
+        failure_priority=3; first_failure=runtime.fixture; first_failure_reason="City SAML metadata is unavailable"; exit 20
+      fi
+      if ! city_token_response="$(curl --silent --fail --max-time 10 --noproxy '*' \
+        --resolve identity.city.example:18081:127.0.0.1 \
+        --user 'city311-records-office:data-local-records-office-client-secret' \
+        --data-urlencode 'grant_type=client_credentials' --data-urlencode 'scope=crm.export' \
+        'http://identity.city.example:18081/realms/city311/protocol/openid-connect/token')"; then
+        failure_priority=3; first_failure=runtime.fixture; first_failure_reason="City records-office token could not be issued"; exit 20
+      fi
+      if ! jq -e --arg issuer "$OIDC_ISSUER_URL" --arg audience "$OAUTH_AUDIENCE" '
+        .access_token | split(".")[1] | @base64d | fromjson |
+        .iss==$issuer and .azp=="city311-records-office" and
+        (.aud==$audience or ((.aud|type)=="array" and (.aud|index($audience))!=null)) and
+        ((.scope|split(" "))|index("crm.export"))!=null
+      ' <<< "$city_token_response" >/dev/null 2>&1; then
+        failure_priority=3; first_failure=runtime.fixture; first_failure_reason="City records-office token has incorrect claims"; exit 20
+      fi
+      unset city_token_response
+      jq -n --arg issuer "$OIDC_ISSUER_URL" --arg audience "$OAUTH_AUDIENCE" \
+        '{schema:"c311-city-fixture-v1",identity_ready:true,mail_ready:true,saml_ready:true,token_issued:true,issuer:$issuer,audience:$audience,client:"city311-records-office",scope:"crm.export"}' \
+        > "$evidence_dir/city-fixture.json"
+    fi
   fi
   runtime_source_compose_file="$compose_file"
   compose_services() { compose_run config --services 2>/dev/null; }
@@ -2171,14 +2274,16 @@ EOF
   [[ -n "$app_service" ]] || { failure_priority=4; first_failure=runtime; first_failure_reason="application service is not present in Compose"; exit 30; }
   capture_compose_config || { failure_priority=4; first_failure=compose-config; first_failure_reason="compose config failed"; exit 30; }
   if [[ "$runtime_mode" != direct_image ]]; then
-    unavailable_container="${project}-unavailable"
-    if ! docker run --detach --rm --name "$unavailable_container" --network "$CITY_NETWORK" --network-alias c311-eval-unavailable alpine:3.20 sleep 3600 > "$work_dir/unavailable-fixture.txt" 2>&1; then
-      failure_priority=3; first_failure=runtime.fixture; first_failure_reason="unavailable City dependency fixture could not start"; exit 20
+    if [[ "$city_fixture_mode" == outage ]]; then
+      unavailable_container="${project}-unavailable"
+      if ! docker run --detach --rm --name "$unavailable_container" --network "$CITY_NETWORK" --network-alias c311-eval-unavailable alpine:3.20 sleep 3600 > "$work_dir/unavailable-fixture.txt" 2>&1; then
+        failure_priority=3; first_failure=runtime.fixture; first_failure_reason="unavailable City dependency fixture could not start"; exit 20
+      fi
+      if ! docker exec "$unavailable_container" sh -c '! netstat -lnt | grep -E "[.:]9[[:space:]]"'; then
+        failure_priority=3; first_failure=runtime.fixture; first_failure_reason="City outage fixture unexpectedly has a listener"; exit 20
+      fi
     fi
-    if ! docker exec "$unavailable_container" sh -c '! netstat -lnt | grep -E "[.:]9[[:space:]]"'; then
-      failure_priority=3; first_failure=runtime.fixture; first_failure_reason="City outage fixture unexpectedly has a listener"; exit 20
-    fi
-    jq --arg app "$app_service" --arg network "$CITY_NETWORK" --argjson fixed "$(jq '.runtime.fixed_environment // {}' "$MANIFEST_FILE")" '
+    jq --arg app "$app_service" --arg network "$CITY_NETWORK" --argjson fixed "$runtime_fixed_environment" '
       .services[$app].environment += $fixed |
       .networks.c311_eval_city={name:$network,external:true} |
       .services[$app].networks.c311_eval_city={}' "$work_dir/compose-config.raw" > "$work_dir/runtime-compose.json"
@@ -2334,8 +2439,13 @@ EOF
         ;;
       response_header)
         header_name="$(jq -r '.header // .path // empty' <<< "$capture")"
-        header_value="$(awk -v wanted="$(printf '%s' "$header_name" | tr '[:upper:]' '[:lower:]')" 'BEGIN{IGNORECASE=1} /^[[:space:]]*[^:]+:/ {name=$0; sub(/^[[:space:]]*/,"",name); split(name,a,":"); key=a[1]; gsub(/[[:space:]]/,"",key); if (tolower(key)==wanted) {sub(/^[^:]*:[[:space:]]*/,"",$0); sub(/[[:space:]]*\r?$/,""); print; exit}}' "$last_headers_file" 2>/dev/null || true)"
-        [[ -n "$header_value" ]] && jq -n --arg value "$header_value" '$value' > "$capture_file" || rm -f "$capture_file"
+        cookie_name="$(jq -r '.cookie_name // empty' <<< "$capture")"
+        if [[ "$(jq -r '.all // false' <<< "$capture")" == true ]]; then
+          awk -v wanted="$(printf '%s' "$header_name" | tr '[:upper:]' '[:lower:]')" '/^[^:]+:/ {split($0,a,":"); if(tolower(a[1])==wanted){sub(/^[^:]*:[[:space:]]*/,"");sub(/\r$/,"");print}}' "$last_headers_file" | jq -Rsc 'split("\n") | map(select(length>0))' > "$capture_file"
+        else
+          header_value="$(awk -v wanted="$(printf '%s' "$header_name" | tr '[:upper:]' '[:lower:]')" -v cookie_name="$cookie_name" '/^[^:]+:/ {split($0,a,":"); if(tolower(a[1])==wanted){sub(/^[^:]*:[[:space:]]*/,"");sub(/\r$/,"");if(cookie_name=="" || index($0,cookie_name"=")==1){print;exit}}}' "$last_headers_file")"
+          [[ -n "$header_value" ]] && jq -n --arg value "$header_value" '$value' > "$capture_file" || rm -f "$capture_file"
+        fi
         ;;
       metric)
         metric_name="$(jq -r '.metric_name // .name // .path // empty' <<< "$capture")"
@@ -2388,7 +2498,7 @@ EOF
 
 
   http_request() {
-    local step="$1"
+    local step="$1" cookie_jar cookie_file session_name session_jar
     # A request starts a new evidence context; do not let a prior startup
     # variant's one-shot log satisfy a later unrelated log case.
     last_variant_log_file=
@@ -2412,6 +2522,21 @@ EOF
     request_timeout="$(printenv EVAL_REQUEST_TIMEOUT 2>/dev/null || true)"
     [[ -n "$request_timeout" ]] || request_timeout=15
     set -- --silent --show-error --connect-timeout 5 --max-time "$request_timeout" --output "$response_file" --dump-header "$headers_file" --write-out '%{http_code}' --request "$method"
+    cookie_jar="$(jq -r '.request.cookie_jar // empty' <<< "$step")"
+    if [[ -n "$cookie_jar" ]]; then
+      [[ "$cookie_jar" =~ ^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$ ]] || { last_error="invalid cookie-jar binding"; return 1; }
+      mkdir -p "$work_dir/cookies"
+      cookie_file="$work_dir/cookies/$cookie_jar.txt"
+      [[ -f "$cookie_file" ]] || (umask 077; : > "$cookie_file")
+      set -- "$@" --cookie "$cookie_file" --cookie-jar "$cookie_file"
+    fi
+    session_name="$(jq -r '.request.session // empty' <<< "$step")"
+    if [[ -n "$session_name" ]]; then
+      [[ "$session_name" =~ ^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$ && -z "$cookie_jar" ]] || { last_error="invalid session binding"; return 1; }
+      session_jar="$work_dir/session-$session_name.cookies"
+      [[ -f "$session_jar" ]] || : > "$session_jar"
+      set -- "$@" --cookie "$session_jar" --cookie-jar "$session_jar"
+    fi
     while IFS=$'\t' read -r header_name header_value; do
       [[ -n "$header_name" ]] || continue
       expanded_header="$(expand_runtime_value "$header_value")" || { last_error="invalid request placeholder"; return 1; }
@@ -2599,6 +2724,7 @@ EOF
       fi
     done < <(jq -r '(.environment // .env // {}) | to_entries[] | [.key,.value|tostring] | @tsv' <<< "$step")
     env_args=()
+    variant_container_env=()
     for key in BUILD_VERSION HTTP_ADDR APP_BASE_URL APP_PORT POSTGRES_DB POSTGRES_USER POSTGRES_PASSWORD DATABASE_URL LOG_LEVEL HTTP_METRICS HTTP_METRICS_NAME HTTP_METRICS_USERNAME HTTP_METRICS_PASSWORD SESSION_SECRET SEED_STAFF_PASSWORD MAIL_SMTP_ADDR MAIL_SMTP_USERNAME MAIL_SMTP_PASSWORD MAIL_SENDER OIDC_ISSUER_URL OIDC_CLIENT_ID OIDC_CLIENT_SECRET SAML_METADATA_URL SAML_ENTITY_ID GATEWAY_SINK_SECRET OAUTH_AUDIENCE EXPORT_PAGE_SIZE_DEFAULT CITY_NETWORK; do
       [[ -n "${!key+x}" ]] && env_args+=("$key=${!key}")
     done
@@ -2606,6 +2732,7 @@ EOF
       [[ "$key" =~ ^[A-Za-z_][A-Za-z0-9_]*$ ]] || continue
       value="$(expand_runtime_value "$value")" || { last_error="invalid startup variant placeholder"; return 1; }
       env_args+=("$key=$value")
+      variant_container_env+=(-e "$key=$value")
     done < <(jq -r '(.environment // .env // {}) | to_entries[] | [.key,.value|tostring] | @tsv' <<< "$step")
     [[ "$variant_database_target_set" == true ]] && capture_database_target "${variant_database_target:-}" "startup-$sequence" || true
     if [[ "$runtime_mode" == direct_image && "$generated_compose" == true ]]; then
@@ -2649,7 +2776,7 @@ EOF
         fi
         variant_compose_file="$work_dir/startup-variant-$sequence-compose.json"
         if ! jq -e --arg service "$service" --arg published "$port" --argjson target "$variant_container_port" \
-          --arg network "$CITY_NETWORK" --argjson fixed "$(jq '.runtime.fixed_environment // {}' "$MANIFEST_FILE")" '
+          --arg network "$CITY_NETWORK" --argjson fixed "$runtime_fixed_environment" '
           .services[$service].ports as $ports |
           if ($ports | type == "array") and
              ([ $ports[] | select((.published | tostring) == $published) ] | length == 1)
@@ -2715,7 +2842,7 @@ EOF
       semantic_running=false
       variant_started_seconds=$SECONDS
       set +e
-      env "${env_args[@]}" docker compose --project-name "$project" --file "$variant_compose_file" run --rm --no-deps "$service" > "$output_file" 2> "$work_dir/startup-variant-$sequence.err" &
+      env "${env_args[@]}" docker compose --project-name "$project" --file "$variant_compose_file" run --rm --service-ports --no-deps "${variant_container_env[@]}" "$service" > "$output_file" 2> "$work_dir/startup-variant-$sequence.err" &
       run_pid=$!
       set -e
       timed_out=false
@@ -2877,7 +3004,6 @@ EOF
     service="$(jq -r '.service // "'"$app_service"'"' <<< "$step")"
     log_file="$requests_dir/log-$sequence-$service.log"
     variant_source="$last_variant_log_file"
-    last_variant_log_file=
     if [[ -n "$variant_source" && -f "$variant_source" ]]; then
       cp "$variant_source" "$work_dir/logs-$sequence.out"
       : > "$work_dir/logs-$sequence.err"

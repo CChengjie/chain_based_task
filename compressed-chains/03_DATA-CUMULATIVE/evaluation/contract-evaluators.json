@@ -7255,7 +7255,7 @@
       "prerequisites": [
 
       ],
-      "coverage": "deferred",
+      "coverage": "partial",
       "aggregation": "all_observables",
       "requirement_source_refs": [
         {
@@ -7277,7 +7277,8 @@
           "statement": "Public POST /api/v1/session accepts a JSON body containing login_identifier and password.",
           "evaluator_kind": "integration",
           "assertion_ids": [
-
+            "identity.login.public-route.status",
+            "identity.login.public-route.error"
           ]
         },
         {
@@ -7298,18 +7299,18 @@
         }
       ],
       "evidence_classes": [
-
+        "runtime"
       ],
       "evidence_strength": "medium",
       "limitations": [
-        "The inherited contract is retained for regression scope, but the 03 direct-image runtime does not provide the predecessor Compose services, external integrations, or stable fixtures required to execute this observable."
+        "The public route is exercised with an unknown identifier; valid active-account credentials are unavailable, so accepted identifier forms and successful projection remain unverified."
       ],
       "unverified_observable_ids": [
         "local-sign-in.public-credentials-interface",
         "local-sign-in.login-forms",
         "local-sign-in.active-account-success"
       ],
-      "coverage_reason": "The inherited contract is retained for regression scope, but the 03 direct-image runtime does not provide the predecessor Compose services, external integrations, or stable fixtures required to execute this observable."
+      "coverage_reason": "The public route is exercised with an unknown identifier; valid active-account credentials are unavailable, so accepted identifier forms and successful projection remain unverified."
     },
     {
       "contract_id": "SYS-SIGN-IN-ENUMERATION-PROTECTION",
@@ -7319,7 +7320,7 @@
       "prerequisites": [
 
       ],
-      "coverage": "deferred",
+      "coverage": "partial",
       "aggregation": "all_observables",
       "requirement_source_refs": [
         {
@@ -7341,21 +7342,22 @@
           "statement": "An unknown login identifier and an incorrect password for a known account produce the same public response: HTTP 401 with error UNAUTHENTICATED.",
           "evaluator_kind": "integration",
           "assertion_ids": [
-
+            "identity.login.unknown-identity.status",
+            "identity.login.unknown-identity.error"
           ]
         }
       ],
       "evidence_classes": [
-
+        "runtime"
       ],
       "evidence_strength": "medium",
       "limitations": [
-        "The inherited contract is retained for regression scope, but the 03 direct-image runtime does not provide the predecessor Compose services, external integrations, or stable fixtures required to execute this observable."
+        "Unknown-identifier HTTP 401/UNAUTHENTICATED is measured, but no known verified account is available for the wrong-password side and full response equivalence."
       ],
       "unverified_observable_ids": [
         "sign-in-enumeration-protection.same-error-response"
       ],
-      "coverage_reason": "The inherited contract is retained for regression scope, but the 03 direct-image runtime does not provide the predecessor Compose services, external integrations, or stable fixtures required to execute this observable."
+      "coverage_reason": "Unknown-identifier HTTP 401/UNAUTHENTICATED is measured, but no known verified account is available for the wrong-password side and full response equivalence."
     },
     {
       "contract_id": "SYS-SESSION-COOKIE-PROTECTION",
@@ -10609,7 +10611,7 @@
       "prerequisites": [
 
       ],
-      "coverage": "deferred",
+      "coverage": "partial",
       "aggregation": "all_observables",
       "requirement_source_refs": [
         {
@@ -10631,7 +10633,8 @@
           "statement": "An unknown content key returns HTTP 404 with error NOT_FOUND, a non-empty message, and retryable false.",
           "evaluator_kind": "integration",
           "assertion_ids": [
-
+            "comm.public.unknown.status",
+            "comm.public.unknown.error"
           ]
         },
         {
@@ -10644,17 +10647,16 @@
         }
       ],
       "evidence_classes": [
-
+        "runtime"
       ],
       "evidence_strength": "medium",
       "limitations": [
-        "The inherited contract is retained for regression scope, but the 03 direct-image runtime does not provide the predecessor Compose services, external integrations, or stable fixtures required to execute this observable."
+        "Unknown-key HTTP 404 is measured, but no trusted admin fixture establishes a known record with published=null; the unpublished-record branch remains unverified."
       ],
       "unverified_observable_ids": [
-        "public-communication.unknown-content",
         "public-communication.unpublished-record"
       ],
-      "coverage_reason": "The inherited contract is retained for regression scope, but the 03 direct-image runtime does not provide the predecessor Compose services, external integrations, or stable fixtures required to execute this observable."
+      "coverage_reason": "Unknown-key HTTP 404 is measured, but no trusted admin fixture establishes a known record with published=null; the unpublished-record branch remains unverified."
     },
     {
       "contract_id": "SYS-PUBLIC-DRAFT-SECRECY",
