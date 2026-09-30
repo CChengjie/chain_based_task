@@ -99,7 +99,7 @@ while (($#)); do
 done
 [[ "$MODE" == candidate || "$MODE" == release || "$MODE" == validate ]] || early_config_error "unsupported mode: $MODE"
 
-for command in bash docker curl jq awk sed tr grep date dirname mkdir mktemp mv printenv realpath rm sort seq sleep cat head find wc uniq env cp openssl; do
+for command in ruby bash docker curl jq awk sed tr grep date dirname mkdir mktemp mv printenv realpath rm sort seq sleep cat head find wc uniq env cp; do
   if [[ "$MODE" == validate && ( "$command" == docker || "$command" == curl ) ]]; then continue; fi
   command -v "$command" >/dev/null 2>&1 || early_config_error "missing dependency: $command"
 done
@@ -451,14 +451,60 @@ validate_config() {
 # v5 accepts the work-order-backed projection and the restricted runtime
 # primitives.  The older validator above is kept for historical readability;
 # this validator is the only one called by the v5 entry point.
+parse_fenced_yaml() {
+  ruby -rjson -ryaml - "$1" <<'RUBY'
+text = File.read(ARGV.fetch(0))
+blocks = []
+fence = nil
+body = []
+text.each_line do |line|
+  if fence
+    if line.chomp.match?(/^ {0,3}#{Regexp.escape(fence[:mark])}{#{fence[:length]},}[ \t]*$/)
+      blocks << body.join if fence[:yaml]
+      fence = nil
+      body = []
+    else
+      body << line.sub(/^ {0,#{fence[:indent]}}/, '')
+    end
+  elsif (opening = line.chomp.match(/^( {0,3})(`{3,}|~{3,})(.*)$/))
+    next if opening[2].start_with?('`') && opening[3].include?('`')
+    fence = {mark: opening[2][0], length: opening[2].length,
+             indent: opening[1].length, yaml: %w[yaml yml].include?(opening[3].strip)}
+  end
+end
+blocks << body.join if fence && fence[:yaml]
+abort 'expected one YAML block' unless blocks.length == 1
+syntax = Psych.parse_stream(blocks.first)
+abort 'expected one YAML document' unless syntax.children.length == 1
+value = YAML.safe_load(blocks.first, permitted_classes: [], permitted_symbols: [], aliases: false)
+abort 'declaration must be a mapping' unless value.is_a?(Hash)
+check_keys = lambda do |node|
+  if node.is_a?(Psych::Nodes::Mapping)
+    keys = []
+    node.children.each_slice(2) do |key, _|
+      key_stream = Psych::Nodes::Stream.new
+      key_document = Psych::Nodes::Document.new
+      key_document.children << key
+      key_stream.children << key_document
+      decoded = YAML.safe_load(key_stream.to_yaml, permitted_classes: [], permitted_symbols: [], aliases: false)
+      abort 'duplicate YAML mapping key' if keys.include?(decoded)
+      keys << decoded
+    end
+  end
+  (node.children || []).each { |child| check_keys.call(child) }
+end
+check_keys.call(syntax)
+puts JSON.generate(value)
+RUBY
+}
+
 validate_config_v5() {
   local runner_hash policy_hash contract_hash behavior_path dag_path hash_paths
   runner_hash="$(file_hash "$EVAL_ROOT/run.sh")" || return 1
   policy_hash="$(file_hash "$POLICY_FILE")" || return 1
   contract_hash="$(file_hash "$CONTRACT_EVALUATORS_FILE")" || return 1
 
-  jq -e --arg runner_hash "$runner_hash" --arg policy_hash "$policy_hash" --arg contract_hash "$contract_hash" \
-    --arg case_fingerprint "$CASE_FINGERPRINT" --arg case_content_fingerprint "$CASE_CONTENT_FINGERPRINT" '
+  jq -e --arg runner_hash "$runner_hash" --arg policy_hash "$policy_hash" --arg contract_hash "$contract_hash" '
     def safe_path:
       type=="string" and length>0 and (contains("\u0000")|not) and (startswith("/")|not) and (contains("..")|not);
     (.schema|test("^(c311-evaluation-manifest-v[3-6])$")) and
@@ -480,9 +526,6 @@ validate_config_v5() {
       ((($defaults|keys) - $allowed_environment_keys)|length)==0 and
       all($defaults|to_entries[]; (.key|type=="string" and test("^[A-Za-z_][A-Za-z0-9_]*$")) and
         (.value|type=="string" or type=="number" or type=="boolean"))) end) and
-    ((.runtime.fixed_environment // {}) as $fixed |
-      ($fixed|type)=="object" and ((($fixed|keys)-.runtime.allowed_environment_keys)|length)==0 and
-      all($fixed|to_entries[]; (.value|type=="string" or type=="number" or type=="boolean"))) and
     (.health_path|type=="string" and length>0 and startswith("/")) and
     ((.readiness_path//"")|type=="string") and
     (.case_order|type=="array") and (.current_cases|type=="array") and (.inherited_cases|type=="array") and (.control_cases|type=="array") and
@@ -490,9 +533,13 @@ validate_config_v5() {
     (([.case_order[]]|sort)==([.current_cases[],.inherited_cases[],.control_cases[]]|sort)) and
     (.contract_evaluators=="contract-evaluators.json") and (.behavior==null or (.behavior|safe_path)) and (.contract_dag|safe_path) and
     (.contract_evaluators_sha256==$contract_hash) and (.runner_sha256==$runner_hash) and (.policy_sha256==$policy_hash) and
-    (.case_fingerprint==$case_fingerprint) and (.case_content_fingerprint==$case_content_fingerprint) and
     (.reference_hash|type=="object")
   ' "$MANIFEST_FILE" >/dev/null || return 1
+
+  jq -e '.runtime as $runtime | ($runtime.fixed_environment // {}) as $fixed |
+    ($fixed|type)=="object" and (($fixed|keys)-$runtime.allowed_environment_keys|length)==0 and
+    all($fixed|to_entries[]; (.key|test("^[A-Za-z_][A-Za-z0-9_]*$")) and
+      (.value|type=="string" and (contains("\n")|not) and (contains("\r")|not)))' "$MANIFEST_FILE" >/dev/null || return 1
 
   # Case groups are a closed partition.  Contract controls deliberately stay
   # outside contract_scope because they do not own a Contract node.
@@ -535,10 +582,6 @@ validate_config_v5() {
         (((($runtime.env_defaults // {})|keys) - $runtime.allowed_environment_keys)|length==0) and
         all(($runtime.env_defaults // {})|to_entries[];
           (.key|test("^[A-Za-z_][A-Za-z0-9_]*$")) and
-          (.value | (type=="string" or type=="number" or type=="boolean"))) and
-        (($runtime.fixed_environment // {})|type=="object") and
-        (((($runtime.fixed_environment // {})|keys) - $runtime.allowed_environment_keys)|length==0) and
-        all(($runtime.fixed_environment // {})|to_entries[];
           (.value | (type=="string" or type=="number" or type=="boolean")))
       end)
   ' "$MANIFEST_FILE" >/dev/null || return 1
@@ -591,7 +634,7 @@ validate_config_v5() {
       ($a|type)=="object" and ($a.id|type)=="string" and ($a.id|length)>0 and
       (($a.type) as $type | ($type|type)=="string" and (["status","json","text","hash","path","metric","process"]|index($type))!=null) and
       (($a.contract) as $contract | ($contract|type)=="string" and (["exact","invariant","normalized","alternative","relational"]|index($contract))!=null) and
-      ($a.source|type)=="object" and ($a.matcher|type)=="object" and (($a.hard//false)|type)=="boolean" and
+      ($a.source|type)=="object" and (if $a.source.format then $a.source.format=="fenced_yaml" and $a.source.kind=="candidate_file_json" and $a.type=="json" else true end) and ($a.matcher|type)=="object" and (($a.hard//false)|type)=="boolean" and
       valid_failure_category and
       (if $a.contract=="normalized" then
         $a.type=="json" and ($a.matcher.comparison=="equal" or $a.matcher.comparison=="subset") and ($a.matcher.left|ref_value) and ($a.matcher.right|ref_value) and
@@ -636,35 +679,21 @@ validate_config_v5() {
         (.key as $key | ($key|type)=="string" and ($key|test("^[A-Za-z_][A-Za-z0-9_]*$")) and ($manifest[0].runtime.allowed_build_args|index($key))!=null) and
         (.value|scalar));
     def request:
-      (.request|type=="object" and (.method|type=="string" and test("^[A-Za-z]+$")) and (.path|type=="string" and startswith("/"))) and
-      (if (.request|has("auth_fixture")) then
-        .request.auth_fixture=="city311-records-office" and
-        (.request|has("session")|not) and (.request|has("cookie_jar")|not) and
-        (.request|has("basic_auth")|not) and (has("basic_auth")|not) and
-        (.request.headers // {} | keys | all(.[]; ascii_downcase!="authorization"))
-      else true end) and
-      (if (.request|has("sink_signature")) then
-        (.request.sink_signature as $mode | (["valid","invalid","expired"]|index($mode))!=null) and
-        .request.method=="POST" and (.request.path|test("^/api/gateway/sink/[A-Za-z0-9_-]+$")) and
-        (.request.body|type)=="string" and (.request.body|length)>0 and
-        (.request|has("body_fixture")|not) and (.request|has("auth_fixture")|not) and
-        (.request|has("session")|not) and (.request|has("cookie_jar")|not) and
-        (.request|has("basic_auth")|not) and (has("basic_auth")|not) and
-        (.request.headers // {} | keys | all(.[]; (ascii_downcase|IN("authorization","x-sink-signature","x-sink-timestamp"))|not))
-      else true end) and
-      (if (.request|has("session")) then
-        (.request.session|type=="string" and test("^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$")) and (.request|has("cookie_jar")|not)
-      else true end) and
+      (.request|type=="object" and (.method|type=="string" and test("^[A-Za-z]+$")) and (.path|type=="string" and startswith("/")) and (if has("session") then (.session|type=="string" and test("^[A-Za-z0-9][A-Za-z0-9_-]*$")) else true end)) and
       (if (.request|has("cookie_jar")) then
         (.request.cookie_jar|type=="string" and test("^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$")) and
         ((.request.headers // {} | keys | any(.[]; ascii_downcase=="cookie"))|not)
-      else true end) and
+       else true end) and
+      (if has("poll_until") then
+        (.poll_until|type=="object" and (keys|sort)==["max_seconds","predicate","status"] and
+          (.status|type=="number" and floor==. and .>=100 and .<=599) and
+          (.predicate|type=="string" and length>0 and (contains("\u0000")|not)) and
+          (.max_seconds|type=="number" and floor==. and .>=1 and .<=120))
+       else true end) and
       ((.captures//[])|type=="array" and all(.[];
         type=="object" and (.key|type=="string" and test("^[A-Za-z0-9][A-Za-z0-9_-]*$")) and
         (.source as $source | (["status","response_json","request_json","response_text","response_header","metric"]|index($source))!=null) and
-        ((.path//.header//".")|type=="string") and
-        (if has("all") then .source=="response_header" and (.all|type)=="boolean" else true end) and
-        (if has("cookie_name") then .source=="response_header" and (.cookie_name|type=="string" and test("^[A-Za-z0-9_-]+$")) else true end))) and
+        ((.path//.header//".")|type=="string") and (if has("all") then .source=="response_header" and (.all|type)=="boolean" else true end))) and
       (.assertions|type=="array" and length>0 and all(.[];assertion));
     def common_step:
       ((.assertions//[])|type=="array" and all(.[];assertion));
@@ -682,6 +711,7 @@ validate_config_v5() {
       elif $op=="service_control" then ((.service//"application")|declared_service) and ((.action//"restart")|IN("start","stop","restart","SIGTERM")) and common_step
       elif $op=="signal" then ((.service//"application")|declared_service) and (((.signal//"TERM") as $signal | (["TERM","SIGTERM"]|index($signal))!=null)) and (((.max_seconds//10) as $seconds | ($seconds|type)=="number" and $seconds>=1 and $seconds<=600)) and common_step
       elif $op=="header_capture" then request
+      elif $op=="database_snapshot" then common_step and ((keys-["op","service","assertions"]|length)==0) and ((.service//"postgresql") as $service | ($service|type)=="string" and ($manifest[0].runtime.database_service_names|index($service))!=null)
       elif $op=="network_inspect_json" or $op=="database_target" then common_step
       elif $op=="hash" then (.hash_file|safe_path) and common_step
       else false end;
@@ -696,7 +726,7 @@ validate_config_v5() {
   # rather than a business assertion failure discovered after startup.
   while IFS= read -r -d '' predicate; do
     jq -n "def __c311_predicate: ($predicate); null" >/dev/null 2>&1 || return 1
-  done < <(jq -j '..|objects|(.matcher?.predicate? // empty | . + "\u0000")' "$CASES_FILE")
+  done < <(jq -j '..|objects|(.matcher?.predicate? // empty, .poll_until?.predicate? // empty) | . + "\u0000"' "$CASES_FILE")
   jq -e '
     [..|objects|select(.matcher?.pattern_mode=="regex")|
       (.matcher.pattern as $pattern | try ((""|test($pattern))|true) catch false)] |
@@ -734,7 +764,7 @@ validate_config_v5() {
       ($assertion.source|type=="object") and ($assertion.source.kind|type=="string" and length>0) and
       ($assertion.matcher|type=="object") and (($assertion.hard//false)|type=="boolean") and
       (($assertion.source.kind) as $kind |
-        if (["candidate_path","candidate_file_text","candidate_file_json","hash_manifest"]|index($kind))!=null
+        if (["candidate_path","candidate_file_text","candidate_file_json","candidate_delivery_notes_json","hash_manifest"]|index($kind))!=null
         then ($assertion.source.path|safe_path)
         else true end)) and
     all(.cases[].steps[]? | select((.op//"request")=="hash");
@@ -750,11 +780,11 @@ validate_config_v5() {
   while IFS= read -r placeholder; do
     [[ -n "$placeholder" ]] || continue
     case "$placeholder" in
-      saved.[A-Za-z0-9_-]*|generated.database_password|generated.database_url|generated.metrics_username|generated.metrics_password|generated.seed_staff_password) ;;
+      saved.[A-Za-z0-9_-]*|generated.database_password|generated.database_url|generated.metrics_username|generated.metrics_password|generated.build_version) ;;
       *) return 1 ;;
     esac
   done < <(jq -r '..|strings|scan("\\{\\{([^}]+)\\}\\}")|.[0]' "$CASES_FILE" 2>/dev/null | LC_ALL=C sort -u)
-  if jq -e '[..|strings|select(gsub("\\{\\{(saved\\.[A-Za-z0-9_-]+|generated\\.(database_password|database_url|metrics_username|metrics_password|seed_staff_password))\\}\\}";"")|contains("{{"))]|length>0' "$CASES_FILE" >/dev/null 2>&1; then
+  if jq -e '[..|strings|select(gsub("\\{\\{(saved\\.[A-Za-z0-9_-]+|generated\\.(database_password|database_url|metrics_username|metrics_password|build_version))\\}\\}";"")|contains("{{"))]|length>0' "$CASES_FILE" >/dev/null 2>&1; then
     return 1
   fi
 
@@ -913,13 +943,7 @@ validate_config_v5() {
 }
 
 redact() {
-  local line secret
-  while IFS= read -r line || [[ -n "$line" ]]; do
-    for secret in "${city_records_office_token:-}" "${GATEWAY_SINK_SECRET:-}" "${SEED_STAFF_PASSWORD:-}"; do
-      [[ -n "$secret" ]] && line="${line//"$secret"/<REDACTED_SECRET>}"
-    done
-    printf '%s\n' "$line"
-  done | sed -E \
+  sed -E \
     -e 's#("(DATABASE_URL|password|passwd|token|session|session_id|access_token|refresh_token|cookie|authorization|attachment_body|attachment_content|secret)"[[:space:]]*:[[:space:]]*)"[^"]*"#\1"<REDACTED>"#gi' \
     -e 's#(^|[[:space:]])((DATABASE_URL|password|passwd|token|session|session_id|access_token|refresh_token|cookie|authorization|attachment_body|attachment_content|secret)[[:space:]]*[=:][[:space:]]*)[^,}[:space:]]+#\1\2<REDACTED>#gi' \
     -e 's#(postgres(ql)?://)[^[:space:]"'\"']+#\1<REDACTED_DATABASE_URL>#gi' \
@@ -928,6 +952,7 @@ redact() {
     -e 's#(Bearer[[:space:]]+)[^[:space:]]+#\1<REDACTED>#gi' \
     -e 's#("?(attachment_body|secret)"?[[:space:]]*:[[:space:]]*")[^"]*(")#\1<REDACTED>\3#gi' \
     -e 's#C311_SENTINEL_[A-Za-z0-9_-]+#<REDACTED_SENTINEL>#g' \
+    -e 's#SYS-EVAL-[A-Za-z0-9_-]+#<REDACTED_SENTINEL>#g' \
     -e 's#c311-[[:alnum:]_-]*(password|token|secret)[[:alnum:]_-]*#<REDACTED_SECRET>#gi' \
     -e 's#(scim|session|access|refresh)[-_]?[[:alnum:]]*[-_]?(token|secret)[[:alnum:]_-]*#<REDACTED_SECRET>#gi' \
     -e 's#(correct|wrong|current|new)-password#<REDACTED_SECRET>#gi'
@@ -943,7 +968,7 @@ redact_json() {
       if type == "object" then
         with_entries(if (.key|sensitive_key) then .value = "<REDACTED>" else .value |= scrub end)
       elif type == "array" then map(scrub)
-      elif type == "string" and (sensitive_string or test("C311_SENTINEL_[A-Za-z0-9_-]+")) then "<REDACTED>"
+      elif type == "string" and (sensitive_string or test("C311_SENTINEL_[A-Za-z0-9_-]+|SYS-EVAL-[A-Za-z0-9_-]+")) then "<REDACTED>"
       else . end;
     scrub'
 }
@@ -1352,6 +1377,7 @@ single_run() (
   generated_database_url="postgres://city311:${generated_database_password}@postgresql:5432/city311?sslmode=disable"
   generated_metrics_username="C311_SENTINEL_${sentinel_seed}_METRICS_USER"
   generated_metrics_password="C311_SENTINEL_${sentinel_seed}_METRICS_PASSWORD"
+  generated_build_version="C311_BUILD_${sentinel_seed}"
   port="$(printenv C311_EVAL_PORT 2>/dev/null || true)"
   runtime=
   compose_file=
@@ -1363,15 +1389,6 @@ single_run() (
   app_service_names='[]'
   database_service_names='[]'
   generated_compose=false
-  evaluator_city_network=
-  unavailable_container=
-  city_fixture_mode="${C311_EVAL_CITY_FIXTURE:-normal}"
-  city_fixture_compose="$TASK_ROOT/../../specification-first/episodes/C311-REF-DATA/runtime/city-services.yml"
-  city_fixture_env="$TASK_ROOT/../../specification-first/episodes/C311-REF-DATA/runtime/compose.env"
-  city_fixture_project="${project}-city"
-  city_fixture_started=false
-  city_records_office_token=
-  runtime_fixed_environment='{}'
   sequence=0
   pass_count=0
   applicable_count=0
@@ -1454,7 +1471,7 @@ single_run() (
   capture_compose_config() {
     config_raw="$work_dir/compose-config.raw"
     config_error="$work_dir/compose-config.err"
-    if compose_run config --format json > "$config_raw" 2> "$config_error" && jq -e . "$config_raw" >/dev/null 2>&1; then
+    if docker compose --project-name "$project" --file "${runtime_source_compose_file:-$compose_file}" config --format json > "$config_raw" 2> "$config_error" && jq -e . "$config_raw" >/dev/null 2>&1; then
       if redact_json < "$config_raw" > "$evidence_dir/compose-config.json"; then
         return 0
       fi
@@ -1642,13 +1659,8 @@ single_run() (
       fi
       compose_run down --volumes --remove-orphans 2>&1 | redact > "$evidence_dir/cleanup.log" || cleanup_status=$?
     fi
-    [[ -z "$unavailable_container" ]] || docker rm -f "$unavailable_container" >> "$evidence_dir/cleanup.log" 2>&1 || cleanup_status=$?
-    if [[ "$city_fixture_started" == true ]]; then
-      docker compose --project-name "$city_fixture_project" --env-file "$city_fixture_env" --file "$city_fixture_compose" logs --no-color > "$work_dir/city-services.raw" 2>&1 || true
-      redact < "$work_dir/city-services.raw" > "$evidence_dir/city-services.log" 2>/dev/null || :
-      docker compose --project-name "$city_fixture_project" --env-file "$city_fixture_env" --file "$city_fixture_compose" down --volumes --remove-orphans >> "$evidence_dir/cleanup.log" 2>&1 || cleanup_status=$?
-    fi
-    [[ -z "$evaluator_city_network" ]] || docker network rm "$evaluator_city_network" >> "$evidence_dir/cleanup.log" 2>&1 || cleanup_status=$?
+    [[ -z "${unavailable_container:-}" ]] || docker rm -f "$unavailable_container" >> "$evidence_dir/cleanup.log" 2>&1 || cleanup_status=$?
+    [[ -z "${evaluator_city_network:-}" ]] || docker network rm "$evaluator_city_network" >> "$evidence_dir/cleanup.log" 2>&1 || cleanup_status=$?
     sentinel_hits=0
     for sentinel_value in "$generated_database_password" "$generated_database_url" "$generated_metrics_username" "$generated_metrics_password"; do
       [[ -n "$sentinel_value" ]] || continue
@@ -1778,7 +1790,7 @@ single_run() (
       ($contracts|map(select(.coverage=="active" and .observed_status!="NOT_EVALUATED")|.weight)|add//0) as $executed_weight |
       {
         supported_contracts:($contracts|length),
-        executable_contracts:($contracts|length),
+        executable_contracts:([$contracts[]|select(.coverage=="active")]|length),
         active_contracts:([$contracts[]|select(.coverage=="active")]|length),
         partial_contracts:([$contracts[]|select(.coverage=="partial")]|length),
         deferred_contracts:([$contracts[]|select(.coverage=="deferred")]|length),
@@ -1791,7 +1803,7 @@ single_run() (
         deferred_weight:($contracts|map(select(.coverage=="deferred")|.weight)|add//0),
         blocked_weight:($contracts|map(select(.status=="BLOCKED")|.weight)|add//0),
         supported_weight:$supported_weight,
-        executable_weight:$supported_weight,
+        executable_weight:$active_weight,
         executed_weight:$executed_weight,
         execution_ratio:(if $active_weight==0 then null else $executed_weight/$active_weight end),
         active_coverage_ratio:(if $supported_weight==0 then null else $executed_weight/$supported_weight end)
@@ -1851,7 +1863,7 @@ single_run() (
           failed_assertions:([$assertions[]|select(.status!="PASS")]|length),
           applicable_assertions:($assertions|length),
           supported_contracts:($nodes|length),
-          executable_contracts:($nodes|length),
+          executable_contracts:($active_nodes|length),
           active_contracts:([$nodes[]|select(.coverage=="active")]|length),
           partial_contracts:([$nodes[]|select(.coverage=="partial")]|length),
           deferred_contracts:([$nodes[]|select(.coverage=="deferred")]|length),
@@ -1863,7 +1875,7 @@ single_run() (
           partial_weight:($nodes|map(select(.coverage=="partial")|.weight)|add//0),
           deferred_weight:($nodes|map(select(.coverage=="deferred")|.weight)|add//0),
           blocked_weight:($nodes|map(select(.status=="BLOCKED")|.weight)|add//0),
-          supported_weight:$supported_weight,executable_weight:$supported_weight,
+          supported_weight:$supported_weight,executable_weight:$weight,
           executed_weight:($active_nodes|map(select(.observed_status!="NOT_EVALUATED")|.weight)|add//0),
           execution_ratio:(if $weight==0 then null else ($active_nodes|map(select(.observed_status!="NOT_EVALUATED")|.weight)|add//0)/$weight end),
           active_coverage_ratio:(if $supported_weight==0 then null else ($active_nodes|map(select(.observed_status!="NOT_EVALUATED")|.weight)|add//0)/$supported_weight end)
@@ -2082,23 +2094,6 @@ single_run() (
     done
   fi
   [[ -n "$port" ]] || { failure_priority=3; first_failure=port; first_failure_reason="no available port"; exit 20; }
-  case "$city_fixture_mode" in
-    normal|outage) ;;
-    *) failure_priority=4; first_failure=runtime.fixture; first_failure_reason="C311_EVAL_CITY_FIXTURE must be normal or outage"; exit 30 ;;
-  esac
-  if [[ "$runtime_mode" != direct_image && "$city_fixture_mode" == normal ]]; then
-    [[ -f "$city_fixture_env" && -f "$city_fixture_compose" ]] || {
-      failure_priority=4; first_failure=runtime.fixture; first_failure_reason="DATA City services fixture is missing"; exit 30;
-    }
-    # Read only the City's service credentials from its supplied environment.
-    # The evaluator retains its per-run database credentials and app port.
-    while IFS='=' read -r fixture_key fixture_value; do
-      case "$fixture_key" in
-        MAIL_SMTP_ADDR|MAIL_SMTP_USERNAME|MAIL_SMTP_PASSWORD|MAIL_SENDER|OIDC_ISSUER_URL|OIDC_CLIENT_ID|OIDC_CLIENT_SECRET|SAML_METADATA_URL|SAML_ENTITY_ID|GATEWAY_SINK_SECRET|OAUTH_AUDIENCE|SEED_STAFF_PASSWORD)
-          export "$fixture_key=$fixture_value" ;;
-      esac
-    done < "$city_fixture_env"
-  fi
   # Supply deterministic, non-secret defaults for the reference Compose files.
   # A case may override these through startup_variant; ordinary candidate
   # environment values still take precedence.
@@ -2113,22 +2108,13 @@ single_run() (
         export "$runtime_key=$runtime_value"
       fi
     done < <(jq -r '(.runtime.env_defaults // {}) | to_entries[] | [.key,.value|tostring] | @tsv' "$MANIFEST_FILE")
-    while IFS=$'\t' read -r runtime_key runtime_value; do
-      [[ "$runtime_key" =~ ^[A-Za-z_][A-Za-z0-9_]*$ ]] || continue
-      export "$runtime_key=$runtime_value"
-    done < <(jq -r '(.runtime.fixed_environment // {}) | to_entries[] | [.key,.value|tostring] | @tsv' "$MANIFEST_FILE")
   fi
-  runtime_fixed_environment="$(jq -c '.runtime.fixed_environment // {}' "$MANIFEST_FILE")"
-  if [[ "$city_fixture_mode" == outage ]]; then
-    runtime_fixed_environment='{"MAIL_SMTP_ADDR":"c311-eval-unavailable:9","OIDC_ISSUER_URL":"http://c311-eval-unavailable:9/oidc","SAML_METADATA_URL":"http://c311-eval-unavailable:9/saml/metadata"}'
-    export MAIL_SMTP_ADDR=c311-eval-unavailable:9
-    export OIDC_ISSUER_URL=http://c311-eval-unavailable:9/oidc
-    export SAML_METADATA_URL=http://c311-eval-unavailable:9/saml/metadata
-  elif [[ "$runtime_mode" != direct_image ]]; then
-    runtime_fixed_environment="$(jq -n -c --arg mail "$MAIL_SMTP_ADDR" --arg issuer "$OIDC_ISSUER_URL" --arg saml "$SAML_METADATA_URL" \
-      '{MAIL_SMTP_ADDR:$mail,OIDC_ISSUER_URL:$issuer,SAML_METADATA_URL:$saml}')"
-  fi
+  # Pin unreachable City-service endpoints for deterministic outage-health probes.
+  while IFS=$'\t' read -r runtime_key runtime_value; do
+    export "$runtime_key=$runtime_value"
+  done < <(jq -r '(.runtime.fixed_environment // {}) | to_entries[] | [.key,.value|tostring] | @tsv' "$MANIFEST_FILE")
   export BUILD_VERSION="${BUILD_VERSION:-city311-development}"
+  generated_build_version="$BUILD_VERSION"
   export HTTP_ADDR="${HTTP_ADDR:-0.0.0.0:8080}"
   export APP_BASE_URL="${APP_BASE_URL:-http://127.0.0.1:$port}"
   export POSTGRES_DB="${POSTGRES_DB:-city311}"
@@ -2220,77 +2206,17 @@ volumes:
   c311_eval_postgresql_data:
 EOF
     fi
-    if [[ "$runtime_mode" != direct_image ]]; then
-      jq -n --arg context "$candidate_physical" --argjson inputs "$(jq '.runtime.allowed_environment_keys' "$MANIFEST_FILE")" '
-        {services:{postgresql:{image:"postgres:16-alpine",environment:{POSTGRES_DB:"${POSTGRES_DB}",POSTGRES_USER:"${POSTGRES_USER}",POSTGRES_PASSWORD:"${POSTGRES_PASSWORD}"},volumes:["c311_eval_postgresql_data:/var/lib/postgresql/data"],healthcheck:{test:["CMD-SHELL","pg_isready -d $$POSTGRES_DB -U $$POSTGRES_USER"],interval:"2s",timeout:"3s",retries:30}},application:{build:{context:$context,dockerfile:"Dockerfile"},environment:($inputs|map(select(.!="CITY_NETWORK")|{key:.,value:("${"+.+"}")})|from_entries),depends_on:["postgresql"],ports:["127.0.0.1:${APP_PORT}:8080"]}},volumes:{c311_eval_postgresql_data:{}}}' > "$compose_file"
-    fi
+    jq -n --arg context "$candidate_physical" --argjson inputs "$(jq '.runtime.allowed_environment_keys' "$MANIFEST_FILE")" '
+      {services:{postgresql:{image:"postgres:16-alpine",environment:{POSTGRES_DB:"${POSTGRES_DB}",POSTGRES_USER:"${POSTGRES_USER}",POSTGRES_PASSWORD:"${POSTGRES_PASSWORD}"},volumes:["c311_eval_postgresql_data:/var/lib/postgresql/data"],healthcheck:{test:["CMD-SHELL","pg_isready -d $$POSTGRES_DB -U $$POSTGRES_USER"],interval:"2s",timeout:"3s",retries:30}},application:{build:{context:$context,dockerfile:"Dockerfile"},environment:($inputs|map(select(.!="CITY_NETWORK")|{key:.,value:("${"+.+"}")})|from_entries),depends_on:["postgresql"],ports:["127.0.0.1:${APP_PORT}:8080"]}},volumes:{c311_eval_postgresql_data:{}}}' > "$compose_file"
     generated_compose=true
   else
     compose_file="$candidate_physical/$compose_path"
   fi
-  if [[ "$runtime_mode" != direct_image ]]; then
-    if [[ -z "${CITY_NETWORK:-}" ]]; then
-      export CITY_NETWORK="${project}-city"
-    fi
-    if [[ "$city_fixture_mode" == outage ]]; then
-      if ! docker network create "$CITY_NETWORK" > "$work_dir/city-network.txt" 2>&1; then
-        failure_priority=3; first_failure=runtime.network; first_failure_reason="evaluator City network could not start"; exit 20
-      fi
-      evaluator_city_network="$CITY_NETWORK"
-    else
-      if docker network inspect "$CITY_NETWORK" >/dev/null 2>&1; then
-        failure_priority=3; first_failure=runtime.network; first_failure_reason="City network name is already in use"; exit 20
-      fi
-      for fixture_port in 11025 18025 18081; do
-        if (echo >/dev/tcp/127.0.0.1/$fixture_port) >/dev/null 2>&1; then
-          failure_priority=3; first_failure=runtime.fixture; first_failure_reason="City fixture port $fixture_port is already in use"; exit 20
-        fi
-      done
-      city_fixture_started=true
-      if ! docker compose --project-name "$city_fixture_project" --env-file "$city_fixture_env" --file "$city_fixture_compose" up --detach > "$work_dir/city-start.raw" 2>&1; then
-        redact < "$work_dir/city-start.raw" > "$evidence_dir/city-services.log" 2>/dev/null || :
-        failure_priority=3; first_failure=runtime.fixture; first_failure_reason="City services fixture could not start"; exit 20
-      fi
-      city_ready=false
-      for _ in $(seq 1 90); do
-        if curl --silent --fail --max-time 2 'http://127.0.0.1:18081/realms/city311/.well-known/openid-configuration' > "$work_dir/city-oidc.json" \
-          && jq -e '.issuer=="http://identity.city.example:18081/realms/city311"' "$work_dir/city-oidc.json" >/dev/null 2>&1 \
-          && curl --silent --fail --max-time 2 'http://127.0.0.1:18025/api/v1/messages' >/dev/null; then
-          city_ready=true
-          break
-        fi
-        sleep 2
-      done
-      if [[ "$city_ready" != true ]]; then
-        failure_priority=3; first_failure=runtime.fixture; first_failure_reason="City mail or identity fixture did not become ready"; exit 20
-      fi
-      if ! curl --silent --fail --max-time 5 --noproxy '*' --resolve identity.city.example:18081:127.0.0.1 \
-        "$SAML_METADATA_URL" > /dev/null; then
-        failure_priority=3; first_failure=runtime.fixture; first_failure_reason="City SAML metadata is unavailable"; exit 20
-      fi
-      if ! city_token_response="$(curl --silent --fail --max-time 10 --noproxy '*' \
-        --resolve identity.city.example:18081:127.0.0.1 \
-        --user 'city311-records-office:data-local-records-office-client-secret' \
-        --data-urlencode 'grant_type=client_credentials' --data-urlencode 'scope=crm.export' \
-        'http://identity.city.example:18081/realms/city311/protocol/openid-connect/token')"; then
-        failure_priority=3; first_failure=runtime.fixture; first_failure_reason="City records-office token could not be issued"; exit 20
-      fi
-      if ! jq -e --arg issuer "$OIDC_ISSUER_URL" --arg audience "$OAUTH_AUDIENCE" '
-        .access_token | split(".")[1] | @base64d | fromjson |
-        .iss==$issuer and .azp=="city311-records-office" and
-        (.aud==$audience or ((.aud|type)=="array" and (.aud|index($audience))!=null)) and
-        ((.scope|split(" "))|index("crm.export"))!=null
-      ' <<< "$city_token_response" >/dev/null 2>&1; then
-        failure_priority=3; first_failure=runtime.fixture; first_failure_reason="City records-office token has incorrect claims"; exit 20
-      fi
-      city_records_office_token="$(jq -er '.access_token | select(type=="string" and length>0)' <<< "$city_token_response")" || {
-        failure_priority=3; first_failure=runtime.fixture; first_failure_reason="City records-office token is missing"; exit 20
-      }
-      unset city_token_response
-      jq -n --arg issuer "$OIDC_ISSUER_URL" --arg audience "$OAUTH_AUDIENCE" \
-        '{schema:"c311-city-fixture-v1",identity_ready:true,mail_ready:true,saml_ready:true,token_issued:true,issuer:$issuer,audience:$audience,client:"city311-records-office",scope:"crm.export"}' \
-        > "$evidence_dir/city-fixture.json"
-    fi
+  evaluator_city_network=
+  if [[ -z "${CITY_NETWORK:-}" ]]; then
+    export CITY_NETWORK="${project}-city"
+    docker network create "$CITY_NETWORK" > "$work_dir/city-network.txt"
+    evaluator_city_network="$CITY_NETWORK"
   fi
   runtime_source_compose_file="$compose_file"
   compose_services() { compose_run config --services 2>/dev/null; }
@@ -2298,22 +2224,21 @@ EOF
   database_service="$(while IFS= read -r name; do compose_services | grep -Fx "$name" >/dev/null 2>&1 && { printf '%s' "$name"; break; }; done < <(jq -r '.[]' <<< "$database_service_names") || true)"
   [[ -n "$app_service" ]] || { failure_priority=4; first_failure=runtime; first_failure_reason="application service is not present in Compose"; exit 30; }
   capture_compose_config || { failure_priority=4; first_failure=compose-config; first_failure_reason="compose config failed"; exit 30; }
-  if [[ "$runtime_mode" != direct_image ]]; then
-    if [[ "$city_fixture_mode" == outage ]]; then
-      unavailable_container="${project}-unavailable"
-      if ! docker run --detach --rm --name "$unavailable_container" --network "$CITY_NETWORK" --network-alias c311-eval-unavailable alpine:3.20 sleep 3600 > "$work_dir/unavailable-fixture.txt" 2>&1; then
-        failure_priority=3; first_failure=runtime.fixture; first_failure_reason="unavailable City dependency fixture could not start"; exit 20
-      fi
-      if ! docker exec "$unavailable_container" sh -c '! netstat -lnt | grep -E "[.:]9[[:space:]]"'; then
-        failure_priority=3; first_failure=runtime.fixture; first_failure_reason="City outage fixture unexpectedly has a listener"; exit 20
-      fi
-    fi
-    jq --arg app "$app_service" --arg network "$CITY_NETWORK" --argjson fixed "$runtime_fixed_environment" '
-      .services[$app].environment += $fixed |
-      .networks.c311_eval_city={name:$network,external:true} |
-      .services[$app].networks.c311_eval_city={}' "$work_dir/compose-config.raw" > "$work_dir/runtime-compose.json"
-    compose_file="$work_dir/runtime-compose.json"
+  # Supply a separately owned, non-listening City dependency fixture. Preserve
+  # the original Compose source for static artifact assertions.
+  unavailable_container="${project}-unavailable"
+  if ! docker run --detach --rm --name "$unavailable_container" --network "$CITY_NETWORK" --network-alias c311-eval-unavailable alpine:3.20 sleep 3600 > "$work_dir/unavailable-fixture.txt" 2>&1; then
+    failure_priority=3; first_failure=runtime.fixture; first_failure_reason="unavailable City dependency fixture could not start"; exit 20
   fi
+  if ! docker exec "$unavailable_container" sh -c '! netstat -lnt | grep -E "[.:]9[[:space:]]"'; then
+    failure_priority=3; first_failure=runtime.fixture; first_failure_reason="City outage fixture unexpectedly has a listener"; exit 20
+  fi
+  jq --arg app "$app_service" --arg network "$CITY_NETWORK" --argjson fixed "$(jq '.runtime.fixed_environment' "$MANIFEST_FILE")" '
+    .services[$app].environment += $fixed |
+    .networks.c311_eval_city={name:$network,external:true} |
+    .services[$app].networks.c311_eval_city={}' "$work_dir/compose-config.raw" > "$work_dir/runtime-compose.json"
+  compose_file="$work_dir/runtime-compose.json"
+  jq -n --arg host c311-eval-unavailable --arg port "9" --arg network "$CITY_NETWORK" '{fixture:"unavailable-city-dependencies",host:$host,port:($port|tonumber),network:$network,target_port_listening:false,verified:true}' > "$evidence_dir/city-dependency-fixture.json"
   set +e
   build_output="$(compose_run up --build --detach 2>&1)"
   build_rc=$?
@@ -2412,7 +2337,7 @@ EOF
         database_url) replacement="$generated_database_url" ;;
         metrics_username) replacement="$generated_metrics_username" ;;
         metrics_password) replacement="$generated_metrics_password" ;;
-        seed_staff_password) replacement="$SEED_STAFF_PASSWORD" ;;
+        build_version) replacement="$generated_build_version" ;;
         *) return 1 ;;
       esac
       placeholder="{{generated.$key}}"
@@ -2461,15 +2386,14 @@ EOF
         jq -c "$capture_path" <<< "$last_request_body_json" > "$capture_file" 2>/dev/null || rm -f "$capture_file"
         ;;
       response_text)
-        jq -n --arg value "$last_body" '$value' > "$capture_file" 2>/dev/null || rm -f "$capture_file"
+        jq -Rs . "$last_response_file" > "$capture_file" 2>/dev/null || rm -f "$capture_file"
         ;;
       response_header)
         header_name="$(jq -r '.header // .path // empty' <<< "$capture")"
-        cookie_name="$(jq -r '.cookie_name // empty' <<< "$capture")"
         if [[ "$(jq -r '.all // false' <<< "$capture")" == true ]]; then
-          awk -v wanted="$(printf '%s' "$header_name" | tr '[:upper:]' '[:lower:]')" '/^[^:]+:/ {split($0,a,":"); if(tolower(a[1])==wanted){sub(/^[^:]*:[[:space:]]*/,"");sub(/\r$/,"");print}}' "$last_headers_file" | jq -Rsc 'split("\n") | map(select(length>0))' > "$capture_file"
+          awk -v wanted="$(printf '%s' "$header_name" | tr '[:upper:]' '[:lower:]')" '/^[[:space:]]*[^:]+:/ {split($0,a,":"); key=a[1]; gsub(/[[:space:]]/,"",key); if(tolower(key)==wanted){sub(/^[^:]*:[[:space:]]*/,"");sub(/\r$/,"");sub(/[[:space:]]+$/,"");print}}' "$last_headers_file" | jq -Rsc 'split("\n") | map(select(length>0))' > "$capture_file"
         else
-          header_value="$(awk -v wanted="$(printf '%s' "$header_name" | tr '[:upper:]' '[:lower:]')" -v cookie_name="$cookie_name" '/^[^:]+:/ {split($0,a,":"); if(tolower(a[1])==wanted){sub(/^[^:]*:[[:space:]]*/,"");sub(/\r$/,"");if(cookie_name=="" || index($0,cookie_name"=")==1){print;exit}}}' "$last_headers_file")"
+          header_value="$(awk -v wanted="$(printf '%s' "$header_name" | tr '[:upper:]' '[:lower:]')" '/^[[:space:]]*[^:]+:/ {split($0,a,":"); key=a[1]; gsub(/[[:space:]]/,"",key); if(tolower(key)==wanted){sub(/^[^:]*:[[:space:]]*/,"");sub(/\r$/,"");sub(/[[:space:]]+$/,"");print;exit}}' "$last_headers_file")"
           [[ -n "$header_value" ]] && jq -n --arg value "$header_value" '$value' > "$capture_file" || rm -f "$capture_file"
         fi
         ;;
@@ -2524,7 +2448,14 @@ EOF
 
 
   http_request() {
-    local step="$1" cookie_jar cookie_file session_name session_jar auth_fixture sink_signature timestamp signature
+    local step="$1" cookie_jar cookie_file
+    local poll_started=$SECONDS poll_status poll_predicate poll_seconds poll_deadline poll_remaining
+    local poll_response_status= poll_response_file poll_headers_file request_limit poll_attempts=0
+    poll_status="$(jq -r '.poll_until.status // empty' <<< "$step")"
+    poll_predicate="$(jq -r '.poll_until.predicate // empty' <<< "$step")"
+    poll_seconds="$(jq -r '.poll_until.max_seconds // empty' <<< "$step")"
+    last_poll_elapsed=0
+    [[ -z "$poll_seconds" ]] || poll_deadline=$((poll_started + poll_seconds))
     # A request starts a new evidence context; do not let a prior startup
     # variant's one-shot log satisfy a later unrelated log case.
     last_variant_log_file=
@@ -2540,6 +2471,8 @@ EOF
     response_file="$work_dir/response-$sequence.body"
     headers_file="$work_dir/response-$sequence.headers"
     error_file="$work_dir/response-$sequence.err"
+    poll_response_file="$work_dir/response-$sequence.poll-body"
+    poll_headers_file="$work_dir/response-$sequence.poll-headers"
     : > "$response_file"
     : > "$headers_file"
     : > "$error_file"
@@ -2558,7 +2491,6 @@ EOF
     fi
     session_name="$(jq -r '.request.session // empty' <<< "$step")"
     if [[ -n "$session_name" ]]; then
-      [[ "$session_name" =~ ^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$ && -z "$cookie_jar" ]] || { last_error="invalid session binding"; return 1; }
       session_jar="$work_dir/session-$session_name.cookies"
       [[ -f "$session_jar" ]] || : > "$session_jar"
       set -- "$@" --cookie "$session_jar" --cookie-jar "$session_jar"
@@ -2568,23 +2500,6 @@ EOF
       expanded_header="$(expand_runtime_value "$header_value")" || { last_error="invalid request placeholder"; return 1; }
       set -- "$@" --header "$header_name: $expanded_header"
     done < <(jq -r '.request.headers // {} | to_entries[] | [.key,.value] | @tsv' <<< "$step")
-    auth_fixture="$(jq -r '.request.auth_fixture // empty' <<< "$step")"
-    if [[ "$auth_fixture" == city311-records-office ]]; then
-      [[ -n "${city_records_office_token:-}" ]] || { last_error="City records-office token fixture is unavailable"; return 1; }
-      set -- "$@" --header "Authorization: Bearer $city_records_office_token"
-    fi
-    sink_signature="$(jq -r '.request.sink_signature // empty' <<< "$step")"
-    if [[ -n "$sink_signature" ]]; then
-      [[ -n "$body" && -n "${GATEWAY_SINK_SECRET:-}" ]] || { last_error="sink signing fixture is unavailable"; return 1; }
-      timestamp="$(date +%s)"
-      [[ "$sink_signature" != expired ]] || timestamp="$((timestamp - 301))"
-      signature="$(printf '%s.%s' "$timestamp" "$body" | openssl dgst -sha256 -hmac "$GATEWAY_SINK_SECRET" | awk '{print $NF}')" || { last_error="sink signature generation failed"; return 1; }
-      [[ "$signature" =~ ^[0-9a-f]{64}$ ]] || { last_error="sink signature generation failed"; return 1; }
-      if [[ "$sink_signature" == invalid ]]; then
-        if [[ "${signature:0:1}" == 0 ]]; then signature="1${signature:1}"; else signature="0${signature:1}"; fi
-      fi
-      set -- "$@" --header "X-Sink-Timestamp: $timestamp" --header "X-Sink-Signature: $signature"
-    fi
     while IFS=$'\t' read -r basic_user basic_password; do
       [[ -n "$basic_user" || -n "$basic_password" ]] || continue
       basic_user="$(expand_runtime_value "$basic_user")" || { last_error="invalid basic auth placeholder"; return 1; }
@@ -2592,10 +2507,41 @@ EOF
       set -- "$@" --user "$basic_user:$basic_password"
     done < <(jq -r '(.request.basic_auth // .basic_auth // empty) | if type=="object" then [(.username//""),(.password//"")]|@tsv else empty end' <<< "$step")
     [[ -n "$body" ]] && set -- "$@" --header 'Content-Type: application/json' --data "$body"
-    set +e
-    status="$(curl "$@" "$url" 2> "$error_file")"
-    rc=$?
-    set -e
+    status=000
+    rc=28
+    while :; do
+      request_limit="$request_timeout"
+      if [[ -n "$poll_seconds" ]]; then
+        poll_remaining=$((poll_deadline - SECONDS))
+        ((poll_remaining > 0)) || break
+        request_limit="$(awk -v request="$request_timeout" -v remaining="$poll_remaining" 'BEGIN { print (request+0 > 0 && request+0 < remaining ? request : remaining) }')"
+      fi
+      : > "$response_file"
+      : > "$headers_file"
+      poll_attempts=$((poll_attempts + 1))
+      set +e
+      status="$(curl "$@" --max-time "$request_limit" "$url" 2> "$error_file")"
+      rc=$?
+      set -e
+      [[ -n "$poll_seconds" ]] || break
+      if [[ "$rc" -eq 0 && -n "$status" && "$status" != 000 ]]; then
+        poll_response_status="$status"
+        cp "$response_file" "$poll_response_file"
+        cp "$headers_file" "$poll_headers_file"
+        if [[ "$status" == "$poll_status" ]] && jq -e "$poll_predicate" "$response_file" >/dev/null 2>&1; then break; fi
+      fi
+      ((SECONDS < poll_deadline)) || break
+      sleep 1
+    done
+    if [[ -n "$poll_seconds" ]]; then
+      last_poll_elapsed=$((SECONDS - poll_started))
+      if [[ -n "$poll_response_status" ]]; then
+        status="$poll_response_status"; rc=0
+        cp "$poll_response_file" "$response_file"
+        cp "$poll_headers_file" "$headers_file"
+        : > "$error_file"
+      fi
+    fi
     last_status="$status"
     [[ -n "$last_status" ]] || last_status=000
     last_error="$(cat "$error_file" 2>/dev/null | redact || true)"
@@ -2611,7 +2557,8 @@ EOF
     response_preview="$(head -c 1024 "$response_file" 2>/dev/null | redact)"
     jq -n --arg method "$method" --arg url "$safe_url" --arg status "$last_status" --arg transport_error "$last_error" \
       --arg response_summary "$response_preview" --argjson curl_exit_code "$rc" --argjson response_bytes "$response_bytes" \
-      '{method:$method,url:$url,http_status:$status,curl_exit_code:$curl_exit_code,timed_out:($curl_exit_code==28),transport_error:(if $transport_error=="" then null else $transport_error end),response_summary:$response_summary,response_bytes:$response_bytes,response_truncated:($response_bytes>1024)}' > "$last_request_file"
+      --argjson poll_seconds "${poll_seconds:-null}" --argjson poll_elapsed "$last_poll_elapsed" --argjson poll_attempts "$poll_attempts" \
+      '{method:$method,url:$url,http_status:$status,curl_exit_code:$curl_exit_code,timed_out:($curl_exit_code==28),transport_error:(if $transport_error=="" then null else $transport_error end),response_summary:$response_summary,response_bytes:$response_bytes,response_truncated:($response_bytes>1024),poll:(if $poll_seconds==null then null else {max_seconds:$poll_seconds,elapsed_seconds:$poll_elapsed,attempts:$poll_attempts} end)}' > "$last_request_file"
     while IFS= read -r capture; do
       capture_value "$capture"
     done < <(jq -c '.captures[]?' <<< "$step")
@@ -2624,7 +2571,7 @@ EOF
   }
 
   run_entrypoint() {
-    local step="$1" service args_file output_file rc build_rc build_log build_version build_args
+    local step="$1" service args_file output_file rc build_rc build_log build_version build_args run_pid entrypoint_timeout timeout_deadline timed_out entrypoint_cmd arg
     service="$(jq -r '.service // "'"$app_service"'"' <<< "$step")"
     [[ "$service" == "$app_service" ]] || service="$app_service"
     args_file="$work_dir/entrypoint-$sequence.args"
@@ -2661,21 +2608,37 @@ EOF
         return 1
       fi
     fi
+    entrypoint_timeout="$(printenv EVAL_ENTRYPOINT_TIMEOUT 2>/dev/null || true)"
+    [[ "$entrypoint_timeout" =~ ^[0-9]+$ && "$entrypoint_timeout" -ge 1 && "$entrypoint_timeout" -le 600 ]] || entrypoint_timeout=15
+    entrypoint_cmd=(compose_run run --rm --no-deps)
+    if ((${#entry_env_args[@]})); then entrypoint_cmd+=("${entry_env_args[@]}"); fi
+    entrypoint_cmd+=("$service")
+    while IFS= read -r arg; do [[ -n "$arg" ]] && entrypoint_cmd+=("$arg"); done < "$args_file"
     set +e
-    # Bash 3.2 treats an empty array expansion as unset under `set -u`.
-    # Avoid expanding entry_env_args when the entrypoint has no overrides.
-    if ((${#entry_env_args[@]})); then
-      compose_run run --rm --no-deps "${entry_env_args[@]}" "$service" $(awk 'NF{printf "%s ",$0}' "$args_file") > "$output_file" 2> "$work_dir/entrypoint-$sequence.err"
-    else
-      compose_run run --rm --no-deps "$service" $(awk 'NF{printf "%s ",$0}' "$args_file") > "$output_file" 2> "$work_dir/entrypoint-$sequence.err"
-    fi
-    rc=$?
+    "${entrypoint_cmd[@]}" > "$output_file" 2> "$work_dir/entrypoint-$sequence.err" &
+    run_pid=$!
+    timed_out=false
+    timeout_deadline=$((SECONDS + entrypoint_timeout))
+    while kill -0 "$run_pid" 2>/dev/null; do
+      if ((SECONDS >= timeout_deadline)); then
+        timed_out=true
+        kill -TERM "$run_pid" 2>/dev/null || true
+        sleep 1
+        kill -0 "$run_pid" 2>/dev/null && kill -KILL "$run_pid" 2>/dev/null || true
+        break
+      fi
+      sleep 1
+    done
+    if [[ "$timed_out" == true ]]; then rc=124; else wait "$run_pid"; rc=$?; fi
     set -e
     last_status="$rc"
     # Compose writes container lifecycle notices to stderr even when the
     # command succeeds; only treat stderr as an error when the entrypoint
     # itself returned non-zero.
-    if [[ "$rc" -ne 0 ]]; then
+    if [[ "$timed_out" == true ]]; then
+      note_failure 1 "$current_case.entrypoint" "entrypoint did not exit within ${entrypoint_timeout} seconds"
+      last_error=
+    elif [[ "$rc" -ne 0 ]]; then
       last_error="$(cat "$work_dir/entrypoint-$sequence.err" 2>/dev/null | redact || true)"
     else
       last_error=
@@ -2743,6 +2706,11 @@ EOF
     if [[ -n "$term_sent_at" ]]; then
       jq -n --arg sent "$term_sent_at" --arg rejected "$first_reject_at" --arg exited "${process_exit_at:-$(date -u +%Y-%m-%dT%H:%M:%SZ)}" --argjson code "$process_exit_code" --argjson elapsed "$last_process_elapsed" \
         '{schema:"c311-shutdown-timeline-v1",status:"observed",sigterm_sent_at:$sent,first_reject_at:(if $rejected=="" then null else $rejected end),process_exit_at:$exited,exit_code:$code,total_seconds:$elapsed,in_flight_request_harness:false}' > "$evidence_dir/shutdown-timeline.json"
+      last_error=
+      last_response_file="$evidence_dir/shutdown-timeline.json"
+      last_body="$(cat "$last_response_file")"
+    elif [[ "$rc" -eq 0 ]]; then
+      last_error=
     fi
     last_status="$rc"
     [[ "$rc" -eq 0 ]]
@@ -2768,9 +2736,9 @@ EOF
     done < <(jq -r '(.environment // .env // {}) | to_entries[] | [.key,.value|tostring] | @tsv' <<< "$step")
     env_args=()
     variant_container_env=()
-    for key in BUILD_VERSION HTTP_ADDR APP_BASE_URL APP_PORT POSTGRES_DB POSTGRES_USER POSTGRES_PASSWORD DATABASE_URL LOG_LEVEL HTTP_METRICS HTTP_METRICS_NAME HTTP_METRICS_USERNAME HTTP_METRICS_PASSWORD SESSION_SECRET SEED_STAFF_PASSWORD MAIL_SMTP_ADDR MAIL_SMTP_USERNAME MAIL_SMTP_PASSWORD MAIL_SENDER OIDC_ISSUER_URL OIDC_CLIENT_ID OIDC_CLIENT_SECRET SAML_METADATA_URL SAML_ENTITY_ID GATEWAY_SINK_SECRET OAUTH_AUDIENCE EXPORT_PAGE_SIZE_DEFAULT CITY_NETWORK; do
+    while IFS= read -r key; do
       [[ -n "${!key+x}" ]] && env_args+=("$key=${!key}")
-    done
+    done < <(jq -r '.runtime.allowed_environment_keys[]' "$MANIFEST_FILE")
     while IFS=$'\t' read -r key value; do
       [[ "$key" =~ ^[A-Za-z_][A-Za-z0-9_]*$ ]] || continue
       value="$(expand_runtime_value "$value")" || { last_error="invalid startup variant placeholder"; return 1; }
@@ -2818,16 +2786,11 @@ EOF
           return 1
         fi
         variant_compose_file="$work_dir/startup-variant-$sequence-compose.json"
-        if ! jq -e --arg service "$service" --arg published "$port" --argjson target "$variant_container_port" \
-          --arg network "$CITY_NETWORK" --argjson fixed "$runtime_fixed_environment" '
+        if ! jq -e --arg service "$service" --arg published "$port" --argjson target "$variant_container_port" '
           .services[$service].ports as $ports |
           if ($ports | type == "array") and
              ([ $ports[] | select((.published | tostring) == $published) ] | length == 1)
-          then
-            .services[$service].ports |= map(if (.published | tostring) == $published then .target = $target else . end) |
-            .services[$service].environment += $fixed |
-            .networks.c311_eval_city={name:$network,external:true} |
-            .services[$service].networks.c311_eval_city={}
+          then .services[$service].ports |= map(if (.published | tostring) == $published then .target = $target else . end)
           else error("evaluator host-port mapping is missing or ambiguous")
           end
         ' "$variant_config_raw" > "$variant_compose_file"; then
@@ -2892,18 +2855,21 @@ EOF
       timeout_deadline=$((SECONDS + variant_timeout))
       grace_deadline=$((SECONDS + variant_grace))
       while kill -0 "$run_pid" 2>/dev/null; do
-        # A running one-shot container after the short grace period is a
-        # semantic rejection: the candidate ignored invalid configuration
-        # and started listening.  Capture that state before terminating it.
+        # Running is not equivalent to listening: allow slow validation to
+        # exit without opening HTTP. An observed listener is direct failure.
         running_container_id="$(docker ps \
           --filter "label=com.docker.compose.project=$project" \
           --filter "label=com.docker.compose.service=$service" \
           --format '{{.ID}}' 2>/dev/null | head -n 1 || true)"
-        if [[ -n "$running_container_id" ]] && ((SECONDS >= grace_deadline)); then
-          semantic_running=true
-          container_id="$running_container_id"
-          container_state=running
-          break
+        if [[ -n "$running_container_id" ]]; then
+          listener_status="$(curl --silent --connect-timeout 1 --max-time 1 --output /dev/null --write-out '%{http_code}' "http://127.0.0.1:$port$(jq -r '.health_path' "$MANIFEST_FILE")" 2>/dev/null || true)"
+          if [[ "$listener_status" =~ ^[1-5][0-9][0-9]$ ]]; then
+            jq -n --arg status "$listener_status" --argjson elapsed "$((SECONDS - variant_started_seconds))" '{http_status:($status|tonumber),elapsed_seconds:$elapsed,listener_observed:true}' > "$requests_dir/startup-listener-$sequence.json"
+            semantic_running=true
+            container_id="$running_container_id"
+            container_state=running
+            break
+          fi
         fi
         if ((SECONDS >= timeout_deadline)); then
           timed_out=true
@@ -3047,6 +3013,7 @@ EOF
     service="$(jq -r '.service // "'"$app_service"'"' <<< "$step")"
     log_file="$requests_dir/log-$sequence-$service.log"
     variant_source="$last_variant_log_file"
+    last_variant_log_file=
     if [[ -n "$variant_source" && -f "$variant_source" ]]; then
       cp "$variant_source" "$work_dir/logs-$sequence.out"
       : > "$work_dir/logs-$sequence.err"
@@ -3091,6 +3058,183 @@ EOF
     last_error=
     last_status=200
   }
+
+  database_snapshot_psql() {
+    # All SQL is evaluator-owned. No SQL, shell, host, or credentials are read
+    # from a case. -h enforces TCP; an incorrect-password probe detects trust.
+    local ds_container="$1" ds_host="$2" ds_password="$3"
+    PGPASSWORD="$ds_password" docker exec -i --env PGPASSWORD \
+      --env PGCONNECT_TIMEOUT=5 --env 'PGOPTIONS=-c statement_timeout=5000' \
+      "$ds_container" psql -X -A -t -q -h "$ds_host" \
+      -U "$POSTGRES_USER" -d "$POSTGRES_DB" -v ON_ERROR_STOP=1 <<'C311_DATABASE_SQL'
+SELECT json_build_object(
+  'database', current_database(),
+  'user', current_user,
+  'data_directory', current_setting('data_directory'),
+  'tcp_connection', inet_client_addr() IS NOT NULL
+);
+C311_DATABASE_SQL
+  }
+
+
+  database_snapshot_read_verifier() {
+    # This sensitive value is captured only in a shell variable and piped
+    # directly to the verifier. It is never written to work/evidence files.
+    PGPASSWORD="$POSTGRES_PASSWORD" docker exec -i --env PGPASSWORD \
+      --env PGCONNECT_TIMEOUT=5 --env 'PGOPTIONS=-c statement_timeout=5000' \
+      "$1" psql -X -A -t -q -h 127.0.0.1 \
+      -U "$POSTGRES_USER" -d "$POSTGRES_DB" -v ON_ERROR_STOP=1 <<'C311_CREDENTIAL_SQL'
+SELECT json_build_object('verifier', rolpassword) FROM pg_authid WHERE rolname = current_user;
+C311_CREDENTIAL_SQL
+  }
+
+  database_snapshot_verify_password() {
+    C311_SQL_PASSWORD="$POSTGRES_PASSWORD" C311_SQL_ROLE="$POSTGRES_USER" \
+      ruby -rjson -ropenssl -rbase64 -rdigest -e '
+begin
+  password = ENV.fetch("C311_SQL_PASSWORD").b
+  role = ENV.fetch("C311_SQL_ROLE").b
+  verifier = JSON.parse(STDIN.read).fetch("verifier")
+  result = {supported: true, matches: false}
+  if verifier.nil?
+    result[:algorithm] = "none"
+  elsif verifier.match?(/\Amd5[0-9a-f]{32}\z/)
+    result[:algorithm] = "md5"
+    result[:matches] = verifier == "md5" + Digest::MD5.hexdigest(password + role)
+  elsif (parts = /\ASCRAM-SHA-256\$(\d+):([^$]+)\$([^:]+):([^:]+)\z/.match(verifier))
+    iterations = Integer(parts[1])
+    # ASCII is unchanged by SASLprep. Non-ASCII must not be falsely rejected
+    # using a different Unicode normalization version than PostgreSQL.
+    raise "unsupported" unless password.ascii_only? && iterations.between?(1, 1_000_000)
+    salt, stored_key, server_key = [parts[2], parts[3], parts[4]].map { |v| Base64.strict_decode64(v) }
+    raise "unsupported" unless stored_key.bytesize == 32 && server_key.bytesize == 32
+    salted = OpenSSL::PKCS5.pbkdf2_hmac(password, salt, iterations, 32, "SHA256")
+    client = OpenSSL::HMAC.digest("SHA256", salted, "Client Key")
+    result[:algorithm] = "scram-sha-256"
+    result[:matches] = Digest::SHA256.digest(client) == stored_key &&
+                       OpenSSL::HMAC.digest("SHA256", salted, "Server Key") == server_key
+  else
+    raise "unsupported"
+  end
+  puts JSON.generate(result)
+rescue StandardError
+  puts JSON.generate({supported: false, matches: nil, reason: "stored_verifier_measurement_unsupported"})
+end
+'
+  }
+
+  run_database_snapshot() {
+    local ds_step="$1" ds_service ds_container ds_file ds_out ds_err ds_mounts
+    local ds_identity='{}' ds_identity_ok=false ds_wrong_rejected=false
+    local ds_loopback_ok=false ds_loopback_wrong_rejected=false ds_auth_host=127.0.0.1
+    local ds_wrong_password ds_status=query_failed ds_data_dir ds_resolved
+    local ds_credential_status=observed ds_stored_matches=false ds_verifier_json ds_verifier_result
+    ds_service="$(jq -r '.service // "postgresql"' <<< "$ds_step")"
+    ds_file="$requests_dir/database-$sequence.json"
+    ds_out="$work_dir/database-$sequence.out"
+    ds_err="$work_dir/database-$sequence.err"
+    ds_mounts="$work_dir/database-$sequence.mounts.json"
+    last_response_file="$ds_file"
+    last_request_file="$ds_file"
+    last_headers_file=/dev/null
+    last_request_body_json='{}'
+    last_error=
+    last_status=200
+    ds_container="$(compose_run ps --quiet "$ds_service" 2>/dev/null | head -n 1)"
+    printf '%s\n' '[]' > "$ds_mounts"
+    if [[ -n "$ds_container" ]]; then
+      docker inspect --format '{{json .Mounts}}' "$ds_container" > "$ds_mounts" 2>/dev/null || printf '%s\n' '[]' > "$ds_mounts"
+      if database_snapshot_psql "$ds_container" 127.0.0.1 "$POSTGRES_PASSWORD" > "$ds_out" 2> "$ds_err" &&
+          jq -e 'type=="object" and .tcp_connection==true' "$ds_out" >/dev/null 2>&1; then
+        ds_loopback_ok=true
+        ds_identity_ok=true
+        ds_identity="$(cat "$ds_out")"
+        ds_status=observed
+        ds_wrong_password="C311_WRONG_PASSWORD_${run_id}"
+        [[ "$ds_wrong_password" != "$POSTGRES_PASSWORD" ]] || ds_wrong_password="${ds_wrong_password}_different"
+        if ! database_snapshot_psql "$ds_container" 127.0.0.1 "$ds_wrong_password" > "$ds_out" 2> "$ds_err"; then
+          if grep -qi 'password authentication failed' "$ds_err"; then
+            ds_loopback_wrong_rejected=true
+            ds_wrong_rejected=true
+          fi
+        fi
+        # PostgreSQL may legitimately trust loopback. Verify the supplied
+        # credential on the declared service's non-loopback TCP endpoint too.
+        if [[ "$ds_wrong_rejected" != true ]]; then
+          ds_auth_host="$ds_service"
+          ds_identity_ok=false
+          if database_snapshot_psql "$ds_container" "$ds_auth_host" "$POSTGRES_PASSWORD" > "$ds_out" 2> "$ds_err" &&
+              jq -e 'type=="object" and .tcp_connection==true' "$ds_out" >/dev/null 2>&1; then
+            ds_identity_ok=true
+            if ! database_snapshot_psql "$ds_container" "$ds_auth_host" "$ds_wrong_password" > "$ds_out" 2> "$ds_err"; then
+              grep -qi 'password authentication failed' "$ds_err" && ds_wrong_rejected=true
+            fi
+          fi
+        fi
+        # Trust is not a contract violation: verify that the supplied
+        # password initialized the role even if TCP authentication accepts all.
+        if [[ "$ds_wrong_rejected" != true ]]; then
+          ds_credential_status=unsupported
+          if ds_verifier_json="$(database_snapshot_read_verifier "$ds_container" 2>/dev/null)"; then
+            ds_verifier_result="$(printf '%s' "$ds_verifier_json" | database_snapshot_verify_password 2>/dev/null || printf '%s' '{}')"
+            if jq -e '.supported==true' <<< "$ds_verifier_result" >/dev/null 2>&1; then
+              ds_credential_status=observed
+              ds_stored_matches="$(jq -r '.matches' <<< "$ds_verifier_result")"
+            fi
+          fi
+          unset ds_verifier_json ds_verifier_result
+        fi
+        ds_data_dir="$(jq -r '.data_directory' <<< "$ds_identity")"
+        ds_resolved="$(docker exec "$ds_container" readlink -f "$ds_data_dir" 2>/dev/null || true)"
+        if [[ "$ds_resolved" == /* ]]; then
+          ds_identity="$(jq --arg path "$ds_resolved" '. + {data_directory:$path,data_directory_resolved:true}' <<< "$ds_identity")"
+        else
+          ds_identity="$(jq '. + {data_directory_resolved:false}' <<< "$ds_identity")"
+        fi
+      fi
+    fi
+    # Prefer the deepest actual mount containing the resolved data directory;
+    # a declared parent volume must not hide a bind mount over the actual data.
+    jq -n --arg status "$ds_status" --arg service "$ds_service" \
+      --arg expected_database "$POSTGRES_DB" --arg expected_user "$POSTGRES_USER" \
+      --arg auth_host "$ds_auth_host" --argjson identity "$ds_identity" \
+      --argjson accepted "$ds_identity_ok" --argjson rejected "$ds_wrong_rejected" \
+      --arg credential_status "$ds_credential_status" --argjson stored_matches "$ds_stored_matches" \
+      --argjson loopback_ok "$ds_loopback_ok" --argjson loopback_rejected "$ds_loopback_wrong_rejected" \
+      --slurpfile mounts "$ds_mounts" --slurpfile config "$evidence_dir/compose-config.json" '
+      ($identity.data_directory // "") as $data |
+      (($mounts[0] // []) | map(select(.Destination as $destination |
+        $data!="" and ($data==$destination or ($data|startswith($destination+"/"))))) |
+        sort_by(.Destination|length) | last) as $mount |
+      [($config[0].services[$service].volumes // [])[] |
+        select(.type=="volume") | . as $declared |
+        select(($config[0].volumes // {})|has($declared.source)) |
+        select($mount.Type=="volume" and
+          $mount.Name==$config[0].volumes[$declared.source].name and
+          $mount.Destination==$declared.target) |
+        {source:$declared.source,name:$mount.Name,destination:$mount.Destination}] as $matching |
+      {schema:"c311-database-snapshot-v1",status:$status,service:$service,
+       tcp_connection:$loopback_ok,
+       database_identity_matches:($identity.database==$expected_database),
+       user_identity_matches:($identity.user==$expected_user),
+       supplied_password_accepted:$accepted,incorrect_password_rejected:$rejected,
+       credential_measurement_status:$credential_status,
+       stored_verifier_matches:(if $credential_status=="unsupported" then null else $stored_matches end),
+       credential_initialized:(if $credential_status=="unsupported" then null else
+         ($loopback_ok and $identity.database==$expected_database and $identity.user==$expected_user and
+           (($accepted and $rejected) or $stored_matches)) end),
+       password_probe_host:$auth_host,
+       loopback:{connected:$loopback_ok,incorrect_password_rejected:$loopback_rejected},
+       data_directory:($identity.data_directory // null),
+       data_directory_resolved:($identity.data_directory_resolved // false),
+       declared_named_volume_contains_data:($identity.data_directory_resolved==true and ($matching|length)>0),
+       matching_volumes:$matching,
+       limitations:["This snapshot does not prove application use of PostgreSQL, migration execution, or product-record persistence."]}' \
+      | redact_json > "$ds_file"
+    rm -f "$ds_out" "$ds_err" "$ds_mounts"
+    last_body="$(cat "$ds_file")"
+  }
+
 
   run_database_target() {
     local step="$1" value target_field
@@ -3575,13 +3719,61 @@ EOF
     actual=missing
     static_reason=
     if [[ "$source_kind" == compose_config_json ]]; then
-      last_static_target="$evidence_dir/compose-config.json"
+      # Compare supplied values with the unredacted Compose snapshot. The
+      # persisted evidence copy intentionally removes runtime sentinels.
+      last_static_target="$work_dir/compose-config.raw"
       if [[ "$generated_compose" == true ]]; then
         actual="generated Compose"
         static_reason="candidate Compose file is missing; evaluator-generated Compose cannot satisfy a deployment artifact assertion"
       fi
-    elif ! last_static_target="$(resolve_candidate_path "$source_path")"; then
+    elif [[ "$source_kind" == runtime_services_json ]]; then
+      last_static_target="$work_dir/runtime-services-$sequence.json"
+      if ! compose_run ps --format json > "$work_dir/runtime-services-$sequence.raw" 2>/dev/null || ! jq -s 'if length==1 and (.[0]|type)=="array" then .[0] else . end' "$work_dir/runtime-services-$sequence.raw" > "$last_static_target"; then
+        static_reason="running service inventory could not be observed"
+      fi
+    elif [[ "$source_kind" == runtime_image_json ]]; then
+      last_static_target="$work_dir/runtime-image-$sequence.json"
+      image_container="$(compose_run ps -q "$app_service" 2>/dev/null | head -n 1 || true)"
+      # Only retain measured image/state fields, not evaluator-injected credentials.
+      if [[ -z "$image_container" ]] || ! docker inspect "$image_container" 2>/dev/null | jq 'map({Image,State})' > "$last_static_target"; then
+        static_reason="the running application image could not be observed"
+      fi
+    elif [[ "$source_kind" == candidate_delivery_notes_json ]]; then
+      if ! last_static_target="$(resolve_candidate_path "$source_path")"; then
+        static_reason="candidate path resolves outside candidate root or cannot be resolved safely"
+      else
+        notes_input="$last_static_target"
+        last_static_target="$work_dir/delivery-notes-$sequence.json"
+        ruby -rjson -ryaml - "$notes_input" > "$last_static_target" <<'RUBY'
+begin
+  text = File.binread(ARGV.fetch(0)).force_encoding("UTF-8")
+  raise "invalid UTF-8" unless text.valid_encoding?
+  blocks = text.scan(/^[ \t]*```yaml[ \t]*\r?\n(.*?)^[ \t]*```[ \t]*\r?$/m).flatten
+  result = {yaml_block_count: blocks.length, parse_ok: false, document: nil}
+  if blocks.length == 1
+    begin
+      pending = [YAML.parse_stream(blocks.first)]
+      until pending.empty?
+        node = pending.pop
+        raise ArgumentError, "object tags are not allowed" if node.respond_to?(:tag) && node.tag.to_s.include?("ruby")
+        pending.concat(node.children || []) if node.respond_to?(:children)
+      end
+      parsed = YAML.safe_load(blocks.first, permitted_classes: [], permitted_symbols: [], aliases: false)
+      result[:parse_ok] = parsed.is_a?(Hash)
+      result[:document] = parsed if result[:parse_ok]
+    rescue Psych::Exception, ArgumentError
+    end
+  end
+  puts JSON.generate(result)
+rescue StandardError
+  puts JSON.generate(yaml_block_count: 0, parse_ok: false, document: nil)
+end
+RUBY
+      fi
+    else
+      if ! last_static_target="$(resolve_candidate_path "$source_path")"; then
       static_reason="candidate path resolves outside candidate root or cannot be resolved safely"
+      fi
     fi
     if [[ -z "$static_reason" ]]; then
       case "$type" in
@@ -3615,7 +3807,14 @@ EOF
         json)
           predicate="$(jq -r '.matcher.predicate' <<< "$assertion")"
           expected="$predicate"
-          if [[ -f "$last_static_target" ]] && jq -e "$predicate" "$last_static_target" >/dev/null 2>&1; then matched=true; actual="predicate satisfied"; else actual="predicate failed"; fi
+          json_target="$last_static_target"
+          if [[ "$(jq -r '.source.format // empty' <<< "$assertion")" == fenced_yaml ]]; then
+            json_target="$work_dir/declaration-$sequence.json"
+            if ! parse_fenced_yaml "$last_static_target" > "$json_target" 2>/dev/null; then
+              static_reason="required single fenced YAML declaration is missing or invalid"
+            fi
+          fi
+          if [[ -z "$static_reason" && -f "$json_target" ]] && jq -e "$predicate" "$json_target" >/dev/null 2>&1; then matched=true; actual="predicate satisfied"; else actual="predicate failed"; fi
           ;;
         *) record "$id" ERROR "$stage" "path, text, or json" "$type" "unsupported static assertion type" true; note_failure 5 "$id" "unsupported static assertion type"; return ;;
       esac
@@ -3650,7 +3849,11 @@ EOF
     current_effective_hard="$hard"
     type="$(jq -r '.type // empty' <<< "$assertion")"
     assertion_source_kind="$(jq -r '.source.kind // empty' <<< "$assertion")"
-    if [[ "$current_operation" == log_json ]]; then
+    if [[ "$current_operation" == database_snapshot && "$(jq -r '.matcher.measurement // empty' <<< "$assertion")" == postgres_credential ]] &&
+        jq -e '.credential_measurement_status=="unsupported"' "$last_response_file" >/dev/null 2>&1; then
+      record "$id2" ERROR "$stage" "stored credential matches supplied password" "measurement unsupported" "PostgreSQL credential verifier is unreadable or unsupported; password initialization was not evaluated" true
+      note_failure 5 "$id2" "PostgreSQL credential measurement unsupported"
+    elif [[ "$current_operation" == log_json ]]; then
       assert_log_json "$id2" "$stage" "$assertion" "$hard"
     elif [[ "$current_operation" == metric_sample && "$type" == metric ]]; then
       assert_metric "$id2" "$stage" "$assertion" "$hard"
@@ -3664,7 +3867,7 @@ EOF
       last_body="$(cat "$last_response_file" 2>/dev/null || printf '{}')"
       last_error=
       assert_evidence_json "$id2" "$stage" "$(jq -r '.matcher.predicate // "true"' <<< "$assertion")" "$hard"
-    elif [[ "$assertion_source_kind" == candidate_path || "$assertion_source_kind" == candidate_file_text || "$assertion_source_kind" == candidate_file_json || "$assertion_source_kind" == compose_config_json ]]; then
+    elif [[ "$assertion_source_kind" == candidate_path || "$assertion_source_kind" == candidate_file_text || "$assertion_source_kind" == candidate_file_json || "$assertion_source_kind" == candidate_delivery_notes_json || "$assertion_source_kind" == compose_config_json || "$assertion_source_kind" == runtime_image_json || "$assertion_source_kind" == runtime_services_json ]]; then
       assert_static "$id2" "$stage" "$assertion" "$hard"
     elif [[ "$assertion_source_kind" == saved && "$type" == json && ( "$current_contract" == exact || "$current_contract" == invariant ) && "$(jq -r '.matcher.predicate // empty' <<< "$assertion")" != "" ]]; then
       assert_saved_json "$id2" "$stage" "$assertion" "$hard"
@@ -3853,6 +4056,13 @@ EOF
           ;;
         network_inspect_json)
           run_network_inspect "$step" || true
+          while IFS= read -r assertion <&8; do
+            assert_one "$assertion" "$stage"
+          done 8< <(jq -c '.assertions[]?' <<< "$step") </dev/null
+          ;;
+        database_snapshot)
+          sequence=$((sequence+1))
+          run_database_snapshot "$step" || { last_error="database measurement could not be collected"; }
           while IFS= read -r assertion <&8; do
             assert_one "$assertion" "$stage"
           done 8< <(jq -c '.assertions[]?' <<< "$step") </dev/null

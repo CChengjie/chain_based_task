@@ -1,6 +1,6 @@
 # CMP 累计验证报告
 
-执行器：`evaluation/run-playwright.mjs`。B 为 SYS ref 的前序基线，ref-answer 在其上增加 CMP 需求行为。
+执行器：`code-eval/run-playwright.mjs`。B 为 SYS ref 的前序基线，ref-answer 在其上增加 CMP 需求行为。
 
 | ID | 条款范围 | 预期 | B | ref |
 |---|---|---|---|---|
@@ -11,7 +11,7 @@
 
 ## 浏览器 UI 验证（新增）
 
-执行器：`evaluation/run-ui-playwright.mjs`，采用真实 Chromium `page.goto` 与表单操作。
+执行器：`code-eval/run-ui-playwright.mjs`，采用真实 Chromium `page.goto` 与表单操作。
 
 | ID | 可观察行为 | 预期输出 | 实际结果 |
 |---|---|---|---|

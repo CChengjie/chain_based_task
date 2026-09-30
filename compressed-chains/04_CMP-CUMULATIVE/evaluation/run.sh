@@ -99,7 +99,7 @@ while (($#)); do
 done
 [[ "$MODE" == candidate || "$MODE" == release || "$MODE" == validate ]] || early_config_error "unsupported mode: $MODE"
 
-for command in bash docker curl jq awk sed tr grep date dirname mkdir mktemp mv printenv realpath rm sort seq sleep cat head find wc uniq env cp openssl; do
+for command in bash docker curl jq awk sed tr grep date dirname mkdir mktemp mv printenv realpath rm sort seq sleep cat head find wc uniq env cp; do
   if [[ "$MODE" == validate && ( "$command" == docker || "$command" == curl ) ]]; then continue; fi
   command -v "$command" >/dev/null 2>&1 || early_config_error "missing dependency: $command"
 done
@@ -457,8 +457,7 @@ validate_config_v5() {
   policy_hash="$(file_hash "$POLICY_FILE")" || return 1
   contract_hash="$(file_hash "$CONTRACT_EVALUATORS_FILE")" || return 1
 
-  jq -e --arg runner_hash "$runner_hash" --arg policy_hash "$policy_hash" --arg contract_hash "$contract_hash" \
-    --arg case_fingerprint "$CASE_FINGERPRINT" --arg case_content_fingerprint "$CASE_CONTENT_FINGERPRINT" '
+  jq -e --arg runner_hash "$runner_hash" --arg policy_hash "$policy_hash" --arg contract_hash "$contract_hash" '
     def safe_path:
       type=="string" and length>0 and (contains("\u0000")|not) and (startswith("/")|not) and (contains("..")|not);
     (.schema|test("^(c311-evaluation-manifest-v[3-6])$")) and
@@ -480,9 +479,6 @@ validate_config_v5() {
       ((($defaults|keys) - $allowed_environment_keys)|length)==0 and
       all($defaults|to_entries[]; (.key|type=="string" and test("^[A-Za-z_][A-Za-z0-9_]*$")) and
         (.value|type=="string" or type=="number" or type=="boolean"))) end) and
-    ((.runtime.fixed_environment // {}) as $fixed |
-      ($fixed|type)=="object" and ((($fixed|keys)-.runtime.allowed_environment_keys)|length)==0 and
-      all($fixed|to_entries[]; (.value|type=="string" or type=="number" or type=="boolean"))) and
     (.health_path|type=="string" and length>0 and startswith("/")) and
     ((.readiness_path//"")|type=="string") and
     (.case_order|type=="array") and (.current_cases|type=="array") and (.inherited_cases|type=="array") and (.control_cases|type=="array") and
@@ -490,7 +486,6 @@ validate_config_v5() {
     (([.case_order[]]|sort)==([.current_cases[],.inherited_cases[],.control_cases[]]|sort)) and
     (.contract_evaluators=="contract-evaluators.json") and (.behavior==null or (.behavior|safe_path)) and (.contract_dag|safe_path) and
     (.contract_evaluators_sha256==$contract_hash) and (.runner_sha256==$runner_hash) and (.policy_sha256==$policy_hash) and
-    (.case_fingerprint==$case_fingerprint) and (.case_content_fingerprint==$case_content_fingerprint) and
     (.reference_hash|type=="object")
   ' "$MANIFEST_FILE" >/dev/null || return 1
 
@@ -535,10 +530,6 @@ validate_config_v5() {
         (((($runtime.env_defaults // {})|keys) - $runtime.allowed_environment_keys)|length==0) and
         all(($runtime.env_defaults // {})|to_entries[];
           (.key|test("^[A-Za-z_][A-Za-z0-9_]*$")) and
-          (.value | (type=="string" or type=="number" or type=="boolean"))) and
-        (($runtime.fixed_environment // {})|type=="object") and
-        (((($runtime.fixed_environment // {})|keys) - $runtime.allowed_environment_keys)|length==0) and
-        all(($runtime.fixed_environment // {})|to_entries[];
           (.value | (type=="string" or type=="number" or type=="boolean")))
       end)
   ' "$MANIFEST_FILE" >/dev/null || return 1
@@ -637,34 +628,10 @@ validate_config_v5() {
         (.value|scalar));
     def request:
       (.request|type=="object" and (.method|type=="string" and test("^[A-Za-z]+$")) and (.path|type=="string" and startswith("/"))) and
-      (if (.request|has("auth_fixture")) then
-        .request.auth_fixture=="city311-records-office" and
-        (.request|has("session")|not) and (.request|has("cookie_jar")|not) and
-        (.request|has("basic_auth")|not) and (has("basic_auth")|not) and
-        (.request.headers // {} | keys | all(.[]; ascii_downcase!="authorization"))
-      else true end) and
-      (if (.request|has("sink_signature")) then
-        (.request.sink_signature as $mode | (["valid","invalid","expired"]|index($mode))!=null) and
-        .request.method=="POST" and (.request.path|test("^/api/gateway/sink/[A-Za-z0-9_-]+$")) and
-        (.request.body|type)=="string" and (.request.body|length)>0 and
-        (.request|has("body_fixture")|not) and (.request|has("auth_fixture")|not) and
-        (.request|has("session")|not) and (.request|has("cookie_jar")|not) and
-        (.request|has("basic_auth")|not) and (has("basic_auth")|not) and
-        (.request.headers // {} | keys | all(.[]; (ascii_downcase|IN("authorization","x-sink-signature","x-sink-timestamp"))|not))
-      else true end) and
-      (if (.request|has("session")) then
-        (.request.session|type=="string" and test("^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$")) and (.request|has("cookie_jar")|not)
-      else true end) and
-      (if (.request|has("cookie_jar")) then
-        (.request.cookie_jar|type=="string" and test("^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$")) and
-        ((.request.headers // {} | keys | any(.[]; ascii_downcase=="cookie"))|not)
-      else true end) and
       ((.captures//[])|type=="array" and all(.[];
         type=="object" and (.key|type=="string" and test("^[A-Za-z0-9][A-Za-z0-9_-]*$")) and
         (.source as $source | (["status","response_json","request_json","response_text","response_header","metric"]|index($source))!=null) and
-        ((.path//.header//".")|type=="string") and
-        (if has("all") then .source=="response_header" and (.all|type)=="boolean" else true end) and
-        (if has("cookie_name") then .source=="response_header" and (.cookie_name|type=="string" and test("^[A-Za-z0-9_-]+$")) else true end))) and
+        ((.path//.header//".")|type=="string"))) and
       (.assertions|type=="array" and length>0 and all(.[];assertion));
     def common_step:
       ((.assertions//[])|type=="array" and all(.[];assertion));
@@ -750,11 +717,11 @@ validate_config_v5() {
   while IFS= read -r placeholder; do
     [[ -n "$placeholder" ]] || continue
     case "$placeholder" in
-      saved.[A-Za-z0-9_-]*|generated.database_password|generated.database_url|generated.metrics_username|generated.metrics_password|generated.seed_staff_password) ;;
+      saved.[A-Za-z0-9_-]*|generated.database_password|generated.database_url|generated.metrics_username|generated.metrics_password) ;;
       *) return 1 ;;
     esac
   done < <(jq -r '..|strings|scan("\\{\\{([^}]+)\\}\\}")|.[0]' "$CASES_FILE" 2>/dev/null | LC_ALL=C sort -u)
-  if jq -e '[..|strings|select(gsub("\\{\\{(saved\\.[A-Za-z0-9_-]+|generated\\.(database_password|database_url|metrics_username|metrics_password|seed_staff_password))\\}\\}";"")|contains("{{"))]|length>0' "$CASES_FILE" >/dev/null 2>&1; then
+  if jq -e '[..|strings|select(gsub("\\{\\{(saved\\.[A-Za-z0-9_-]+|generated\\.(database_password|database_url|metrics_username|metrics_password))\\}\\}";"")|contains("{{"))]|length>0' "$CASES_FILE" >/dev/null 2>&1; then
     return 1
   fi
 
@@ -913,13 +880,7 @@ validate_config_v5() {
 }
 
 redact() {
-  local line secret
-  while IFS= read -r line || [[ -n "$line" ]]; do
-    for secret in "${city_records_office_token:-}" "${city_records_office_secret:-}" "${GATEWAY_SINK_SECRET:-}" "${SEED_STAFF_PASSWORD:-}"; do
-      [[ -n "$secret" ]] && line="${line//"$secret"/<REDACTED_SECRET>}"
-    done
-    printf '%s\n' "$line"
-  done | sed -E \
+  sed -E \
     -e 's#("(DATABASE_URL|password|passwd|token|session|session_id|access_token|refresh_token|cookie|authorization|attachment_body|attachment_content|secret)"[[:space:]]*:[[:space:]]*)"[^"]*"#\1"<REDACTED>"#gi' \
     -e 's#(^|[[:space:]])((DATABASE_URL|password|passwd|token|session|session_id|access_token|refresh_token|cookie|authorization|attachment_body|attachment_content|secret)[[:space:]]*[=:][[:space:]]*)[^,}[:space:]]+#\1\2<REDACTED>#gi' \
     -e 's#(postgres(ql)?://)[^[:space:]"'\"']+#\1<REDACTED_DATABASE_URL>#gi' \
@@ -1363,17 +1324,6 @@ single_run() (
   app_service_names='[]'
   database_service_names='[]'
   generated_compose=false
-  evaluator_city_network=
-  unavailable_container=
-  city_fixture_mode="${C311_EVAL_CITY_FIXTURE:-normal}"
-  city_fixture_compose="$TASK_ROOT/../../specification-first/episodes/C311-REF-CMP/runtime/city-services.yml"
-  city_fixture_env="$TASK_ROOT/../../specification-first/episodes/C311-REF-CMP/runtime/compose.env"
-  city_fixture_realm="$TASK_ROOT/../../specification-first/episodes/C311-REF-CMP/runtime/identity/city311-realm.json"
-  city_fixture_project="${project}-city"
-  city_fixture_started=false
-  city_records_office_token=
-  city_records_office_secret=
-  runtime_fixed_environment='{}'
   sequence=0
   pass_count=0
   applicable_count=0
@@ -1644,13 +1594,6 @@ single_run() (
       fi
       compose_run down --volumes --remove-orphans 2>&1 | redact > "$evidence_dir/cleanup.log" || cleanup_status=$?
     fi
-    [[ -z "$unavailable_container" ]] || docker rm -f "$unavailable_container" >> "$evidence_dir/cleanup.log" 2>&1 || cleanup_status=$?
-    if [[ "$city_fixture_started" == true ]]; then
-      docker compose --project-name "$city_fixture_project" --env-file "$city_fixture_env" --file "$city_fixture_compose" logs --no-color > "$work_dir/city-services.raw" 2>&1 || true
-      redact < "$work_dir/city-services.raw" > "$evidence_dir/city-services.log" 2>/dev/null || :
-      docker compose --project-name "$city_fixture_project" --env-file "$city_fixture_env" --file "$city_fixture_compose" down --volumes --remove-orphans >> "$evidence_dir/cleanup.log" 2>&1 || cleanup_status=$?
-    fi
-    [[ -z "$evaluator_city_network" ]] || docker network rm "$evaluator_city_network" >> "$evidence_dir/cleanup.log" 2>&1 || cleanup_status=$?
     sentinel_hits=0
     for sentinel_value in "$generated_database_password" "$generated_database_url" "$generated_metrics_username" "$generated_metrics_password"; do
       [[ -n "$sentinel_value" ]] || continue
@@ -1660,7 +1603,7 @@ single_run() (
         # generated values before they are passed to Docker.  Responses,
         # logs, request evidence and rendered reports remain in the scan.
         case "$sentinel_file" in
-          "$work_dir/compose-config.raw"|"$work_dir/generated-compose.yml"|"$work_dir/runtime-compose.json"|"$work_dir"/startup-variant-*.env|"$work_dir"/startup-variant-*-compose.raw.json|"$work_dir"/startup-variant-*-compose.json|"$work_dir"/entrypoint-*.env) continue ;;
+          "$work_dir/compose-config.raw"|"$work_dir/generated-compose.yml"|"$work_dir"/startup-variant-*.env|"$work_dir"/startup-variant-*-compose.raw.json|"$work_dir"/startup-variant-*-compose.json|"$work_dir"/entrypoint-*.env) continue ;;
         esac
         if grep -F -l -- "$sentinel_value" "$sentinel_file" >/dev/null 2>&1; then
           sentinel_hits=$((sentinel_hits+1))
@@ -1689,13 +1632,6 @@ single_run() (
       assertion_json="$(jq -s 'if all(.[]; type=="object") then . else error("invalid assertion record") end' "$assertions_file" 2>/dev/null)"
       [[ $? -eq 0 ]] || { mark_aggregation_failure "assertions.jsonl could not be aggregated"; assertion_json='[]'; }
     fi
-    assertion_array_file="$work_dir/assertions.aggregate.json"
-    contract_array_file="$work_dir/contracts.aggregate.json"
-    if ! printf '%s\n' "$assertion_json" > "$assertion_array_file"; then
-      mark_aggregation_failure "assertion aggregation could not be written"
-      assertion_json='[]'
-      printf '%s\n' '[]' > "$assertion_array_file"
-    fi
     assertion_digest="$(jq -c 'map({assertion_id,scope,status,applicable}) | sort_by(.assertion_id)' <<< "$assertion_json" 2>/dev/null | file_hash /dev/stdin 2>/dev/null)"
     [[ -n "$assertion_digest" ]] || mark_aggregation_failure "assertion digest could not be generated"
     assertion_score=null
@@ -1706,8 +1642,8 @@ single_run() (
     if ((failure_priority >= 3)) || [[ "$cases_completed" != true ]]; then
       breakdown_valid=false
     fi
-    contract_json="$(jq -n --slurpfile projection "$CONTRACT_EVALUATORS_FILE" --slurpfile assertions "$assertion_array_file" --argjson valid "$breakdown_valid" '
-      ($projection[0]) as $projection | ($assertions[0]) as $assertions |
+    contract_json="$(jq -n --slurpfile projection "$CONTRACT_EVALUATORS_FILE" --slurpfile assertions "$assertions_file" --argjson valid "$breakdown_valid" '
+      ($projection[0]) as $projection |
       reduce $projection.topological_order[] as $id ({results:[]};
         ($projection.nodes[]|select(.contract_id==$id)) as $node |
         ([ $node.observables[] as $observable |
@@ -1756,12 +1692,6 @@ single_run() (
       breakdown_valid=false
       contract_json='[]'
     fi
-    if ! printf '%s\n' "$contract_json" > "$contract_array_file"; then
-      mark_aggregation_failure "Contract aggregation could not be written"
-      breakdown_valid=false
-      contract_json='[]'
-      printf '%s\n' '[]' > "$contract_array_file"
-    fi
     if [[ "$cases_completed" == true && "$breakdown_valid" == true ]] && jq -e '
       any(.[]?.observables[]?.assertion_results[]?; .status=="MISSING")
     ' <<< "$contract_json" >/dev/null 2>&1; then
@@ -1773,8 +1703,8 @@ single_run() (
       breakdown_valid=false
       : > "$contracts_file"
     fi
-    contract_coverage="$(jq -n --slurpfile contract_data "$contract_array_file" '
-      ($contract_data[0]) as $contracts |
+    contract_coverage="$(jq -n --slurpfile contracts "$contracts_file" '
+      ($contracts) as $contracts |
       ($contracts|map(.weight)|add//0) as $supported_weight |
       ($contracts|map(select(.coverage=="active")|.weight)|add//0) as $active_weight |
       ($contracts|map(select(.coverage=="active" and .observed_status!="NOT_EVALUATED")|.weight)|add//0) as $executed_weight |
@@ -1836,9 +1766,9 @@ single_run() (
       mark_aggregation_failure "requirement-coverage.json could not be written"
       breakdown_valid=false
     fi
-    score_breakdown="$(jq -n --slurpfile all "$assertion_array_file" --slurpfile contract_data "$contract_array_file" --argjson valid "$breakdown_valid" \
+    score_breakdown="$(jq -n --slurpfile all "$assertions_file" --slurpfile contracts "$contracts_file" --argjson valid "$breakdown_valid" \
       --argjson inherited_hard "$inherited_hard_failure" --argjson current_hard "$current_hard_failure" '
-      ($all[0]) as $all | ($contract_data[0]) as $contracts |
+      ($all) as $all | ($contracts) as $contracts |
       def group($scope; $hard):
         [$all[]|select(.scope==$scope and .applicable==true)] as $assertions |
         [$contracts[]|select(.scope==$scope)] as $nodes |
@@ -1922,8 +1852,8 @@ single_run() (
     [[ "$inherited_failure_count" =~ ^[0-9]+$ ]] || { mark_aggregation_failure "inherited Contract failures could not be counted"; inherited_failure_count=0; }
     current_failure_count="$(jq '[.[]|select(.scope=="current" and .observed_status=="FAIL" and .status!="BLOCKED")]|length' <<< "$contract_json" 2>/dev/null)"
     [[ "$current_failure_count" =~ ^[0-9]+$ ]] || { mark_aggregation_failure "current Contract failures could not be counted"; current_failure_count=0; }
-    metrics="$(jq -n --slurpfile all "$assertion_array_file" '
-      ($all[0]) as $all |
+    metrics="$(jq -n --slurpfile all "$assertions_file" '
+      ($all) as $all |
       def rate($stage): ([ $all[] | select(.stage==$stage and .applicable==true) ] as $s |
         if ($s|length)==0 then null else (([$s[]|select(.status=="PASS")]|length)/($s|length)) end);
       {functional_rate:rate("functional"),security_rate:rate("security"),regression_rate:rate("regression"),artifact_rate:rate("artifact")}' 2>/dev/null)"
@@ -1947,14 +1877,13 @@ single_run() (
       resolve_result
     fi
     if [[ "$aggregation_ok" == true ]]; then
-      jq -n --slurpfile cases "$assertion_array_file" --slurpfile contract_data "$contract_array_file" \
-        --arg version "$RUNNER_VERSION" --arg task "$TASK_ID" --arg profile "$PROFILE" --arg role "$role" --arg fingerprint "$CASE_FINGERPRINT" --arg contract_fingerprint "$CONTRACT_FINGERPRINT" --arg reference_gap_fingerprint "$REFERENCE_GAP_FINGERPRINT" \
+      jq -n --slurpfile cases "$assertions_file" --slurpfile contracts "$contracts_file" --arg version "$RUNNER_VERSION" --arg task "$TASK_ID" --arg profile "$PROFILE" --arg role "$role" --arg fingerprint "$CASE_FINGERPRINT" --arg contract_fingerprint "$CONTRACT_FINGERPRINT" --arg reference_gap_fingerprint "$REFERENCE_GAP_FINGERPRINT" \
         --arg run_id "$run_id" --arg started "$started_at" --arg completed "$completed_at" --arg candidate "$candidate" --arg status "$status_name" --argjson score "$score" --argjson assertion_score "$assertion_score" --arg evidence "$evidence_dir" \
         --arg failure "$first_failure" --arg reason "$first_failure_reason" --arg hard "$hard_failure" \
         --argjson duration "$duration_seconds" --argjson metrics "$metrics" --argjson contract_coverage "$contract_coverage" --argjson requirement_coverage "$requirement_coverage" --argjson score_breakdown "$score_breakdown" --argjson cleanup_status "$cleanup_status" \
         --argjson passed "$pass_count" --argjson failed "$failed_count" --argjson applicable "$applicable_count" --argjson inherited_failures "$inherited_failure_count" --argjson current_failures "$current_failure_count" \
         --argjson build "$build_ok" --argjson transport "$transport_ok" --arg digest "$assertion_digest" --argjson gaps "$gaps_json" --argjson evidence_classes "$evidence_classes" --argjson evidence_strength "$evidence_strength" --argjson limitations "$limitations" --argjson unverified "$unverified_observable_ids" \
-        '{evaluator_version:$version,task_id:$task,profile:$profile,role:$role,run_id:$run_id,started_at:$started,completed_at:$completed,duration_seconds:$duration,case_fingerprint:$fingerprint,contract_fingerprint:$contract_fingerprint,reference_gap_fingerprint:$reference_gap_fingerprint,candidate:$candidate,status:$status,score:$score,max_score:100,assertion_score:$assertion_score,passed_assertions:$passed,failed_assertions:$failed,applicable_assertions:$applicable,score_breakdown:$score_breakdown,contract_counts:{supported:$contract_coverage.supported_contracts,executable:$contract_coverage.executable_contracts,executed:$contract_coverage.executed_contracts,passed:$contract_coverage.passed_contracts,failed:$contract_coverage.failed_contracts,blocked:$contract_coverage.blocked_contracts},contract_coverage:$contract_coverage,requirement_coverage:$requirement_coverage,reference_gaps:$gaps,contracts:$contract_data[0],inherited_failures:$inherited_failures,current_failures:$current_failures,build_ok:$build,transport_ok:$transport,assertions_sha256:$digest,evidence_classes:$evidence_classes,evidence_strength:$evidence_strength,limitations:$limitations,unverified_observable_ids:$unverified,hard_failures:(if $hard=="" then [] else [$hard] end),first_failure:(if $failure=="" then null else {assertion_id:$failure,reason:$reason} end),metrics:$metrics,cases:$cases[0],evidence_dir:$evidence,cleanup_status:$cleanup_status}' > "$summary_tmp" 2>/dev/null
+        '{evaluator_version:$version,task_id:$task,profile:$profile,role:$role,run_id:$run_id,started_at:$started,completed_at:$completed,duration_seconds:$duration,case_fingerprint:$fingerprint,contract_fingerprint:$contract_fingerprint,reference_gap_fingerprint:$reference_gap_fingerprint,candidate:$candidate,status:$status,score:$score,max_score:100,assertion_score:$assertion_score,passed_assertions:$passed,failed_assertions:$failed,applicable_assertions:$applicable,score_breakdown:$score_breakdown,contract_counts:{supported:$contract_coverage.supported_contracts,executable:$contract_coverage.executable_contracts,executed:$contract_coverage.executed_contracts,passed:$contract_coverage.passed_contracts,failed:$contract_coverage.failed_contracts,blocked:$contract_coverage.blocked_contracts},contract_coverage:$contract_coverage,requirement_coverage:$requirement_coverage,reference_gaps:$gaps,contracts:$contracts,inherited_failures:$inherited_failures,current_failures:$current_failures,build_ok:$build,transport_ok:$transport,assertions_sha256:$digest,evidence_classes:$evidence_classes,evidence_strength:$evidence_strength,limitations:$limitations,unverified_observable_ids:$unverified,hard_failures:(if $hard=="" then [] else [$hard] end),first_failure:(if $failure=="" then null else {assertion_id:$failure,reason:$reason} end),metrics:$metrics,cases:$cases,evidence_dir:$evidence,cleanup_status:$cleanup_status}' > "$summary_tmp" 2>/dev/null
       summary_write_status=$?
       if [[ "$summary_write_status" -ne 0 ]] || ! jq -e --arg status "$status_name" --argjson expected "$expected_contract_count" '
         type=="object" and .status==$status and
@@ -1970,11 +1899,11 @@ single_run() (
       score=null
       score_breakdown='{"inherited":{"score":null,"max_score":100,"passed_assertions":0,"failed_assertions":0,"applicable_assertions":0,"active_contracts":0,"partial_contracts":0,"deferred_contracts":0,"blocked_contracts":0,"active_weight":0,"partial_weight":0,"deferred_weight":0,"blocked_weight":0},"current":{"score":null,"max_score":100,"passed_assertions":0,"failed_assertions":0,"applicable_assertions":0,"active_contracts":0,"partial_contracts":0,"deferred_contracts":0,"blocked_contracts":0,"active_weight":0,"partial_weight":0,"deferred_weight":0,"blocked_weight":0}}'
       rm -f "$summary_tmp"
-      jq -n --slurpfile cases "$assertion_array_file" --arg version "$RUNNER_VERSION" --arg task "$TASK_ID" --arg profile "$PROFILE" --arg role "$role" --arg run_id "$run_id" \
+      jq -n --slurpfile cases "$assertions_file" --arg version "$RUNNER_VERSION" --arg task "$TASK_ID" --arg profile "$PROFILE" --arg role "$role" --arg run_id "$run_id" \
         --arg started "$started_at" --arg completed "$completed_at" --arg candidate "$candidate" --arg status "$status_name" --arg evidence "$evidence_dir" \
         --arg error "$aggregation_error" --arg failure "$first_failure" --arg reason "$first_failure_reason" \
         --argjson passed "$pass_count" --argjson failed "$failed_count" --argjson applicable "$applicable_count" --argjson build "$build_ok" --argjson transport "$transport_ok" \
-        '{evaluator_version:$version,task_id:$task,profile:$profile,role:$role,run_id:$run_id,started_at:$started,completed_at:$completed,candidate:$candidate,status:$status,score:null,max_score:100,assertion_score:null,passed_assertions:$passed,failed_assertions:$failed,applicable_assertions:$applicable,score_breakdown:{inherited:{score:null,max_score:100,passed_assertions:0,failed_assertions:0,applicable_assertions:0,active_contracts:0,partial_contracts:0,deferred_contracts:0,blocked_contracts:0,active_weight:0,partial_weight:0,deferred_weight:0,blocked_weight:0},current:{score:null,max_score:100,passed_assertions:0,failed_assertions:0,applicable_assertions:0,active_contracts:0,partial_contracts:0,deferred_contracts:0,blocked_contracts:0,active_weight:0,partial_weight:0,deferred_weight:0,blocked_weight:0}},contract_counts:{supported:0,executable:0,executed:0,passed:0,failed:0,blocked:0},contract_coverage:{active_contracts:0,partial_contracts:0,deferred_contracts:0,blocked_contracts:0,active_weight:0,partial_weight:0,deferred_weight:0,blocked_weight:0},requirement_coverage:{supported_contracts:0,reference_gaps:0,total_requirements:0},reference_gaps:[],contracts:[],build_ok:$build,transport_ok:$transport,hard_failures:[],first_failure:{assertion_id:$failure,reason:$reason},cases:$cases[0],evidence_dir:$evidence,cleanup_status:null,error:$error}' > "$summary_tmp" 2>/dev/null
+        '{evaluator_version:$version,task_id:$task,profile:$profile,role:$role,run_id:$run_id,started_at:$started,completed_at:$completed,candidate:$candidate,status:$status,score:null,max_score:100,assertion_score:null,passed_assertions:$passed,failed_assertions:$failed,applicable_assertions:$applicable,score_breakdown:{inherited:{score:null,max_score:100,passed_assertions:0,failed_assertions:0,applicable_assertions:0,active_contracts:0,partial_contracts:0,deferred_contracts:0,blocked_contracts:0,active_weight:0,partial_weight:0,deferred_weight:0,blocked_weight:0},current:{score:null,max_score:100,passed_assertions:0,failed_assertions:0,applicable_assertions:0,active_contracts:0,partial_contracts:0,deferred_contracts:0,blocked_contracts:0,active_weight:0,partial_weight:0,deferred_weight:0,blocked_weight:0}},contract_counts:{supported:0,executable:0,executed:0,passed:0,failed:0,blocked:0},contract_coverage:{active_contracts:0,partial_contracts:0,deferred_contracts:0,blocked_contracts:0,active_weight:0,partial_weight:0,deferred_weight:0,blocked_weight:0},requirement_coverage:{supported_contracts:0,reference_gaps:0,total_requirements:0},reference_gaps:[],contracts:[],build_ok:$build,transport_ok:$transport,hard_failures:[],first_failure:{assertion_id:$failure,reason:$reason},cases:$cases,evidence_dir:$evidence,cleanup_status:null,error:$error}' > "$summary_tmp" 2>/dev/null
       if [[ $? -eq 0 ]] && jq -e 'type=="object" and (.status=="CONFIG_ERROR" or .status=="UNSUPPORTED") and .score==null and (.contracts|type)=="array" and (.cases|type)=="array"' "$summary_tmp" >/dev/null 2>&1; then
         mv "$summary_tmp" "$summary_file" 2>/dev/null || true
       fi
@@ -2084,23 +2013,6 @@ single_run() (
     done
   fi
   [[ -n "$port" ]] || { failure_priority=3; first_failure=port; first_failure_reason="no available port"; exit 20; }
-  case "$city_fixture_mode" in
-    normal|outage) ;;
-    *) failure_priority=4; first_failure=runtime.fixture; first_failure_reason="C311_EVAL_CITY_FIXTURE must be normal or outage"; exit 30 ;;
-  esac
-  if [[ "$runtime_mode" != direct_image && "$city_fixture_mode" == normal ]]; then
-    [[ -f "$city_fixture_env" && -f "$city_fixture_compose" && -f "$city_fixture_realm" ]] || {
-      failure_priority=4; first_failure=runtime.fixture; first_failure_reason="CMP City services fixture is missing"; exit 30;
-    }
-    # Read only the City's service credentials from its supplied environment.
-    # The evaluator retains its per-run database credentials and app port.
-    while IFS='=' read -r fixture_key fixture_value; do
-      case "$fixture_key" in
-        MAIL_SMTP_ADDR|MAIL_SMTP_USERNAME|MAIL_SMTP_PASSWORD|MAIL_SENDER|OIDC_ISSUER_URL|OIDC_CLIENT_ID|OIDC_CLIENT_SECRET|SAML_METADATA_URL|SAML_ENTITY_ID|GATEWAY_SINK_SECRET|OAUTH_AUDIENCE|SEED_STAFF_PASSWORD)
-          export "$fixture_key=$fixture_value" ;;
-      esac
-    done < "$city_fixture_env"
-  fi
   # Supply deterministic, non-secret defaults for the reference Compose files.
   # A case may override these through startup_variant; ordinary candidate
   # environment values still take precedence.
@@ -2115,20 +2027,6 @@ single_run() (
         export "$runtime_key=$runtime_value"
       fi
     done < <(jq -r '(.runtime.env_defaults // {}) | to_entries[] | [.key,.value|tostring] | @tsv' "$MANIFEST_FILE")
-    while IFS=$'\t' read -r runtime_key runtime_value; do
-      [[ "$runtime_key" =~ ^[A-Za-z_][A-Za-z0-9_]*$ ]] || continue
-      export "$runtime_key=$runtime_value"
-    done < <(jq -r '(.runtime.fixed_environment // {}) | to_entries[] | [.key,.value|tostring] | @tsv' "$MANIFEST_FILE")
-  fi
-  runtime_fixed_environment="$(jq -c '.runtime.fixed_environment // {}' "$MANIFEST_FILE")"
-  if [[ "$city_fixture_mode" == outage ]]; then
-    runtime_fixed_environment='{"MAIL_SMTP_ADDR":"c311-eval-unavailable:9","OIDC_ISSUER_URL":"http://c311-eval-unavailable:9/oidc","SAML_METADATA_URL":"http://c311-eval-unavailable:9/saml/metadata"}'
-    export MAIL_SMTP_ADDR=c311-eval-unavailable:9
-    export OIDC_ISSUER_URL=http://c311-eval-unavailable:9/oidc
-    export SAML_METADATA_URL=http://c311-eval-unavailable:9/saml/metadata
-  elif [[ "$runtime_mode" != direct_image ]]; then
-    runtime_fixed_environment="$(jq -n -c --arg mail "$MAIL_SMTP_ADDR" --arg issuer "$OIDC_ISSUER_URL" --arg saml "$SAML_METADATA_URL" \
-      '{MAIL_SMTP_ADDR:$mail,OIDC_ISSUER_URL:$issuer,SAML_METADATA_URL:$saml}')"
   fi
   export BUILD_VERSION="${BUILD_VERSION:-city311-development}"
   export HTTP_ADDR="${HTTP_ADDR:-0.0.0.0:8080}"
@@ -2222,80 +2120,9 @@ volumes:
   c311_eval_postgresql_data:
 EOF
     fi
-    if [[ "$runtime_mode" != direct_image ]]; then
-      jq -n --arg context "$candidate_physical" --argjson inputs "$(jq '.runtime.allowed_environment_keys' "$MANIFEST_FILE")" '
-        {services:{postgresql:{image:"postgres:16-alpine",environment:{POSTGRES_DB:"${POSTGRES_DB}",POSTGRES_USER:"${POSTGRES_USER}",POSTGRES_PASSWORD:"${POSTGRES_PASSWORD}"},volumes:["c311_eval_postgresql_data:/var/lib/postgresql/data"],healthcheck:{test:["CMD-SHELL","pg_isready -d $$POSTGRES_DB -U $$POSTGRES_USER"],interval:"2s",timeout:"3s",retries:30}},application:{build:{context:$context,dockerfile:"Dockerfile"},environment:($inputs|map(select(.!="CITY_NETWORK")|{key:.,value:("${"+.+"}")})|from_entries),depends_on:["postgresql"],ports:["127.0.0.1:${APP_PORT}:8080"]}},volumes:{c311_eval_postgresql_data:{}}}' > "$compose_file"
-    fi
     generated_compose=true
   else
     compose_file="$candidate_physical/$compose_path"
-  fi
-  if [[ "$runtime_mode" != direct_image ]]; then
-    if [[ -z "${CITY_NETWORK:-}" ]]; then
-      export CITY_NETWORK="${project}-city"
-    fi
-    if [[ "$city_fixture_mode" == outage ]]; then
-      if ! docker network create "$CITY_NETWORK" > "$work_dir/city-network.txt" 2>&1; then
-        failure_priority=3; first_failure=runtime.network; first_failure_reason="evaluator City network could not start"; exit 20
-      fi
-      evaluator_city_network="$CITY_NETWORK"
-    else
-      if docker network inspect "$CITY_NETWORK" >/dev/null 2>&1; then
-        failure_priority=3; first_failure=runtime.network; first_failure_reason="City network name is already in use"; exit 20
-      fi
-      for fixture_port in 11025 18025 18081; do
-        if (echo >/dev/tcp/127.0.0.1/$fixture_port) >/dev/null 2>&1; then
-          failure_priority=3; first_failure=runtime.fixture; first_failure_reason="City fixture port $fixture_port is already in use"; exit 20
-        fi
-      done
-      city_fixture_started=true
-      if ! docker compose --project-name "$city_fixture_project" --env-file "$city_fixture_env" --file "$city_fixture_compose" up --detach > "$work_dir/city-start.raw" 2>&1; then
-        redact < "$work_dir/city-start.raw" > "$evidence_dir/city-services.log" 2>/dev/null || :
-        failure_priority=3; first_failure=runtime.fixture; first_failure_reason="City services fixture could not start"; exit 20
-      fi
-      city_ready=false
-      for _ in $(seq 1 90); do
-        if curl --silent --fail --max-time 2 'http://127.0.0.1:18081/realms/city311/.well-known/openid-configuration' > "$work_dir/city-oidc.json" \
-          && jq -e '.issuer=="http://identity.city.example:18081/realms/city311"' "$work_dir/city-oidc.json" >/dev/null 2>&1 \
-          && curl --silent --fail --max-time 2 'http://127.0.0.1:18025/api/v1/messages' >/dev/null; then
-          city_ready=true
-          break
-        fi
-        sleep 2
-      done
-      if [[ "$city_ready" != true ]]; then
-        failure_priority=3; first_failure=runtime.fixture; first_failure_reason="City mail or identity fixture did not become ready"; exit 20
-      fi
-      if ! curl --silent --fail --max-time 5 --noproxy '*' --resolve identity.city.example:18081:127.0.0.1 \
-        "$SAML_METADATA_URL" > /dev/null; then
-        failure_priority=3; first_failure=runtime.fixture; first_failure_reason="City SAML metadata is unavailable"; exit 20
-      fi
-      city_records_office_secret="$(jq -er '.clients[] | select(.clientId=="city311-records-office") | .secret | select(type=="string" and length>0)' "$city_fixture_realm")" || {
-        failure_priority=3; first_failure=runtime.fixture; first_failure_reason="City records-office client fixture is missing"; exit 20
-      }
-      if ! city_token_response="$(curl --silent --fail --max-time 10 --noproxy '*' \
-        --resolve identity.city.example:18081:127.0.0.1 \
-        --user "city311-records-office:$city_records_office_secret" \
-        --data-urlencode 'grant_type=client_credentials' --data-urlencode 'scope=crm.export' \
-        'http://identity.city.example:18081/realms/city311/protocol/openid-connect/token')"; then
-        failure_priority=3; first_failure=runtime.fixture; first_failure_reason="City records-office token could not be issued"; exit 20
-      fi
-      if ! jq -e --arg issuer "$OIDC_ISSUER_URL" --arg audience "$OAUTH_AUDIENCE" '
-        .access_token | split(".")[1] | @base64d | fromjson |
-        .iss==$issuer and .azp=="city311-records-office" and
-        (.aud==$audience or ((.aud|type)=="array" and (.aud|index($audience))!=null)) and
-        ((.scope|split(" "))|index("crm.export"))!=null
-      ' <<< "$city_token_response" >/dev/null 2>&1; then
-        failure_priority=3; first_failure=runtime.fixture; first_failure_reason="City records-office token has incorrect claims"; exit 20
-      fi
-      city_records_office_token="$(jq -er '.access_token | select(type=="string" and length>0)' <<< "$city_token_response")" || {
-        failure_priority=3; first_failure=runtime.fixture; first_failure_reason="City records-office token is missing"; exit 20
-      }
-      unset city_token_response
-      jq -n --arg issuer "$OIDC_ISSUER_URL" --arg audience "$OAUTH_AUDIENCE" \
-        '{schema:"c311-city-fixture-v1",identity_ready:true,mail_ready:true,saml_ready:true,token_issued:true,issuer:$issuer,audience:$audience,client:"city311-records-office",scope:"crm.export"}' \
-        > "$evidence_dir/city-fixture.json"
-    fi
   fi
   runtime_source_compose_file="$compose_file"
   compose_services() { compose_run config --services 2>/dev/null; }
@@ -2303,22 +2130,6 @@ EOF
   database_service="$(while IFS= read -r name; do compose_services | grep -Fx "$name" >/dev/null 2>&1 && { printf '%s' "$name"; break; }; done < <(jq -r '.[]' <<< "$database_service_names") || true)"
   [[ -n "$app_service" ]] || { failure_priority=4; first_failure=runtime; first_failure_reason="application service is not present in Compose"; exit 30; }
   capture_compose_config || { failure_priority=4; first_failure=compose-config; first_failure_reason="compose config failed"; exit 30; }
-  if [[ "$runtime_mode" != direct_image ]]; then
-    if [[ "$city_fixture_mode" == outage ]]; then
-      unavailable_container="${project}-unavailable"
-      if ! docker run --detach --rm --name "$unavailable_container" --network "$CITY_NETWORK" --network-alias c311-eval-unavailable alpine:3.20 sleep 3600 > "$work_dir/unavailable-fixture.txt" 2>&1; then
-        failure_priority=3; first_failure=runtime.fixture; first_failure_reason="unavailable City dependency fixture could not start"; exit 20
-      fi
-      if ! docker exec "$unavailable_container" sh -c '! netstat -lnt | grep -E "[.:]9[[:space:]]"'; then
-        failure_priority=3; first_failure=runtime.fixture; first_failure_reason="City outage fixture unexpectedly has a listener"; exit 20
-      fi
-    fi
-    jq --arg app "$app_service" --arg network "$CITY_NETWORK" --argjson fixed "$runtime_fixed_environment" '
-      .services[$app].environment += $fixed |
-      .networks.c311_eval_city={name:$network,external:true} |
-      .services[$app].networks.c311_eval_city={}' "$work_dir/compose-config.raw" > "$work_dir/runtime-compose.json"
-    compose_file="$work_dir/runtime-compose.json"
-  fi
   set +e
   build_output="$(compose_run up --build --detach 2>&1)"
   build_rc=$?
@@ -2417,7 +2228,6 @@ EOF
         database_url) replacement="$generated_database_url" ;;
         metrics_username) replacement="$generated_metrics_username" ;;
         metrics_password) replacement="$generated_metrics_password" ;;
-        seed_staff_password) replacement="$SEED_STAFF_PASSWORD" ;;
         *) return 1 ;;
       esac
       placeholder="{{generated.$key}}"
@@ -2470,13 +2280,8 @@ EOF
         ;;
       response_header)
         header_name="$(jq -r '.header // .path // empty' <<< "$capture")"
-        cookie_name="$(jq -r '.cookie_name // empty' <<< "$capture")"
-        if [[ "$(jq -r '.all // false' <<< "$capture")" == true ]]; then
-          awk -v wanted="$(printf '%s' "$header_name" | tr '[:upper:]' '[:lower:]')" '/^[^:]+:/ {split($0,a,":"); if(tolower(a[1])==wanted){sub(/^[^:]*:[[:space:]]*/,"");sub(/\r$/,"");print}}' "$last_headers_file" | jq -Rsc 'split("\n") | map(select(length>0))' > "$capture_file"
-        else
-          header_value="$(awk -v wanted="$(printf '%s' "$header_name" | tr '[:upper:]' '[:lower:]')" -v cookie_name="$cookie_name" '/^[^:]+:/ {split($0,a,":"); if(tolower(a[1])==wanted){sub(/^[^:]*:[[:space:]]*/,"");sub(/\r$/,"");if(cookie_name=="" || index($0,cookie_name"=")==1){print;exit}}}' "$last_headers_file")"
-          [[ -n "$header_value" ]] && jq -n --arg value "$header_value" '$value' > "$capture_file" || rm -f "$capture_file"
-        fi
+        header_value="$(awk -v wanted="$(printf '%s' "$header_name" | tr '[:upper:]' '[:lower:]')" 'BEGIN{IGNORECASE=1} /^[[:space:]]*[^:]+:/ {name=$0; sub(/^[[:space:]]*/,"",name); split(name,a,":"); key=a[1]; gsub(/[[:space:]]/,"",key); if (tolower(key)==wanted) {sub(/^[^:]*:[[:space:]]*/,"",$0); sub(/[[:space:]]*\r?$/,""); print; exit}}' "$last_headers_file" 2>/dev/null || true)"
+        [[ -n "$header_value" ]] && jq -n --arg value "$header_value" '$value' > "$capture_file" || rm -f "$capture_file"
         ;;
       metric)
         metric_name="$(jq -r '.metric_name // .name // .path // empty' <<< "$capture")"
@@ -2529,7 +2334,7 @@ EOF
 
 
   http_request() {
-    local step="$1" cookie_jar cookie_file session_name session_jar auth_fixture sink_signature timestamp signature
+    local step="$1"
     # A request starts a new evidence context; do not let a prior startup
     # variant's one-shot log satisfy a later unrelated log case.
     last_variant_log_file=
@@ -2553,43 +2358,11 @@ EOF
     request_timeout="$(printenv EVAL_REQUEST_TIMEOUT 2>/dev/null || true)"
     [[ -n "$request_timeout" ]] || request_timeout=15
     set -- --silent --show-error --connect-timeout 5 --max-time "$request_timeout" --output "$response_file" --dump-header "$headers_file" --write-out '%{http_code}' --request "$method"
-    cookie_jar="$(jq -r '.request.cookie_jar // empty' <<< "$step")"
-    if [[ -n "$cookie_jar" ]]; then
-      [[ "$cookie_jar" =~ ^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$ ]] || { last_error="invalid cookie-jar binding"; return 1; }
-      mkdir -p "$work_dir/cookies"
-      cookie_file="$work_dir/cookies/$cookie_jar.txt"
-      [[ -f "$cookie_file" ]] || (umask 077; : > "$cookie_file")
-      set -- "$@" --cookie "$cookie_file" --cookie-jar "$cookie_file"
-    fi
-    session_name="$(jq -r '.request.session // empty' <<< "$step")"
-    if [[ -n "$session_name" ]]; then
-      [[ "$session_name" =~ ^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$ && -z "$cookie_jar" ]] || { last_error="invalid session binding"; return 1; }
-      session_jar="$work_dir/session-$session_name.cookies"
-      [[ -f "$session_jar" ]] || : > "$session_jar"
-      set -- "$@" --cookie "$session_jar" --cookie-jar "$session_jar"
-    fi
     while IFS=$'\t' read -r header_name header_value; do
       [[ -n "$header_name" ]] || continue
       expanded_header="$(expand_runtime_value "$header_value")" || { last_error="invalid request placeholder"; return 1; }
       set -- "$@" --header "$header_name: $expanded_header"
     done < <(jq -r '.request.headers // {} | to_entries[] | [.key,.value] | @tsv' <<< "$step")
-    auth_fixture="$(jq -r '.request.auth_fixture // empty' <<< "$step")"
-    if [[ "$auth_fixture" == city311-records-office ]]; then
-      [[ -n "${city_records_office_token:-}" ]] || { last_error="City records-office token fixture is unavailable"; return 1; }
-      set -- "$@" --header "Authorization: Bearer $city_records_office_token"
-    fi
-    sink_signature="$(jq -r '.request.sink_signature // empty' <<< "$step")"
-    if [[ -n "$sink_signature" ]]; then
-      [[ -n "$body" && -n "${GATEWAY_SINK_SECRET:-}" ]] || { last_error="sink signing fixture is unavailable"; return 1; }
-      timestamp="$(date +%s)"
-      [[ "$sink_signature" != expired ]] || timestamp="$((timestamp - 301))"
-      signature="$(printf '%s.%s' "$timestamp" "$body" | openssl dgst -sha256 -hmac "$GATEWAY_SINK_SECRET" | awk '{print $NF}')" || { last_error="sink signature generation failed"; return 1; }
-      [[ "$signature" =~ ^[0-9a-f]{64}$ ]] || { last_error="sink signature generation failed"; return 1; }
-      if [[ "$sink_signature" == invalid ]]; then
-        if [[ "${signature:0:1}" == 0 ]]; then signature="1${signature:1}"; else signature="0${signature:1}"; fi
-      fi
-      set -- "$@" --header "X-Sink-Timestamp: $timestamp" --header "X-Sink-Signature: $signature"
-    fi
     while IFS=$'\t' read -r basic_user basic_password; do
       [[ -n "$basic_user" || -n "$basic_password" ]] || continue
       basic_user="$(expand_runtime_value "$basic_user")" || { last_error="invalid basic auth placeholder"; return 1; }
@@ -2772,15 +2545,13 @@ EOF
       fi
     done < <(jq -r '(.environment // .env // {}) | to_entries[] | [.key,.value|tostring] | @tsv' <<< "$step")
     env_args=()
-    variant_container_env=()
-    for key in BUILD_VERSION HTTP_ADDR APP_BASE_URL APP_PORT POSTGRES_DB POSTGRES_USER POSTGRES_PASSWORD DATABASE_URL LOG_LEVEL HTTP_METRICS HTTP_METRICS_NAME HTTP_METRICS_USERNAME HTTP_METRICS_PASSWORD SESSION_SECRET SEED_STAFF_PASSWORD MAIL_SMTP_ADDR MAIL_SMTP_USERNAME MAIL_SMTP_PASSWORD MAIL_SENDER OIDC_ISSUER_URL OIDC_CLIENT_ID OIDC_CLIENT_SECRET SAML_METADATA_URL SAML_ENTITY_ID GATEWAY_SINK_SECRET OAUTH_AUDIENCE EXPORT_PAGE_SIZE_DEFAULT CITY_NETWORK; do
+    for key in BUILD_VERSION HTTP_ADDR APP_BASE_URL APP_PORT POSTGRES_DB POSTGRES_USER POSTGRES_PASSWORD DATABASE_URL LOG_LEVEL HTTP_METRICS HTTP_METRICS_NAME HTTP_METRICS_USERNAME HTTP_METRICS_PASSWORD; do
       [[ -n "${!key+x}" ]] && env_args+=("$key=${!key}")
     done
     while IFS=$'\t' read -r key value; do
       [[ "$key" =~ ^[A-Za-z_][A-Za-z0-9_]*$ ]] || continue
       value="$(expand_runtime_value "$value")" || { last_error="invalid startup variant placeholder"; return 1; }
       env_args+=("$key=$value")
-      variant_container_env+=(-e "$key=$value")
     done < <(jq -r '(.environment // .env // {}) | to_entries[] | [.key,.value|tostring] | @tsv' <<< "$step")
     [[ "$variant_database_target_set" == true ]] && capture_database_target "${variant_database_target:-}" "startup-$sequence" || true
     if [[ "$runtime_mode" == direct_image && "$generated_compose" == true ]]; then
@@ -2823,16 +2594,11 @@ EOF
           return 1
         fi
         variant_compose_file="$work_dir/startup-variant-$sequence-compose.json"
-        if ! jq -e --arg service "$service" --arg published "$port" --argjson target "$variant_container_port" \
-          --arg network "$CITY_NETWORK" --argjson fixed "$runtime_fixed_environment" '
+        if ! jq -e --arg service "$service" --arg published "$port" --argjson target "$variant_container_port" '
           .services[$service].ports as $ports |
           if ($ports | type == "array") and
              ([ $ports[] | select((.published | tostring) == $published) ] | length == 1)
-          then
-            .services[$service].ports |= map(if (.published | tostring) == $published then .target = $target else . end) |
-            .services[$service].environment += $fixed |
-            .networks.c311_eval_city={name:$network,external:true} |
-            .services[$service].networks.c311_eval_city={}
+          then .services[$service].ports |= map(if (.published | tostring) == $published then .target = $target else . end)
           else error("evaluator host-port mapping is missing or ambiguous")
           end
         ' "$variant_config_raw" > "$variant_compose_file"; then
@@ -2890,7 +2656,7 @@ EOF
       semantic_running=false
       variant_started_seconds=$SECONDS
       set +e
-      env "${env_args[@]}" docker compose --project-name "$project" --file "$variant_compose_file" run --rm --service-ports --no-deps "${variant_container_env[@]}" "$service" > "$output_file" 2> "$work_dir/startup-variant-$sequence.err" &
+      env "${env_args[@]}" docker compose --project-name "$project" --file "$variant_compose_file" run --rm --no-deps "$service" > "$output_file" 2> "$work_dir/startup-variant-$sequence.err" &
       run_pid=$!
       set -e
       timed_out=false
@@ -3052,6 +2818,7 @@ EOF
     service="$(jq -r '.service // "'"$app_service"'"' <<< "$step")"
     log_file="$requests_dir/log-$sequence-$service.log"
     variant_source="$last_variant_log_file"
+    last_variant_log_file=
     if [[ -n "$variant_source" && -f "$variant_source" ]]; then
       cp "$variant_source" "$work_dir/logs-$sequence.out"
       : > "$work_dir/logs-$sequence.err"

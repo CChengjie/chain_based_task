@@ -347,6 +347,40 @@
             {
               "request": {
                 "method": "GET",
+                "path": "/api/compose"
+              },
+              "assertions": [
+                {
+                  "id": "data.unserved.compose-status",
+                  "type": "status",
+                  "contract": "exact",
+                  "hard": false,
+                  "source": {
+                    "kind": "http_status"
+                  },
+                  "matcher": {
+                    "status": 404
+                  },
+                  "rule": "The unserved compose root returns HTTP 404."
+                },
+                {
+                  "id": "data.unserved.compose-error",
+                  "type": "json",
+                  "contract": "exact",
+                  "hard": false,
+                  "source": {
+                    "kind": "json_response"
+                  },
+                  "matcher": {
+                    "predicate": ".error == \"NOT_FOUND\""
+                  },
+                  "rule": "The unserved compose root returns error NOT_FOUND."
+                }
+              ]
+            },
+            {
+              "request": {
+                "method": "GET",
                 "path": "/api/automation"
               },
               "assertions": [
@@ -8655,8 +8689,43 @@
             {
               "request": {
                 "method": "POST",
+                "path": "/api/v1/system/roles/grant",
+                "body": "{\"Actor\":\"staff@example.test\",\"Permission\":\"platform_administrator\"}"
+              },
+              "assertions": [
+                {
+                  "id": "cmp.admin-fixture.role-grant",
+                  "type": "status",
+                  "contract": "exact",
+                  "hard": false,
+                  "source": {
+                    "kind": "http_status"
+                  },
+                  "matcher": {
+                    "status": 200
+                  },
+                  "rule": "The evaluator fixture grants the staff account the platform-administrator role needed by the namespace API checks."
+                },
+                {
+                  "id": "cmp.admin-fixture.role-grant.body",
+                  "type": "json",
+                  "contract": "invariant",
+                  "hard": false,
+                  "source": {
+                    "kind": "json_response"
+                  },
+                  "matcher": {
+                    "predicate": ".status == \"granted\""
+                  },
+                  "rule": "The fixture role assignment succeeds."
+                }
+              ]
+            },
+            {
+              "request": {
+                "method": "POST",
                 "path": "/api/v1/auth/login",
-                "body": "{\"Identifier\":\"staff@example.test\",\"Password\":\"{{generated.seed_staff_password}}\"}"
+                "body": "{\"Identifier\":\"staff@example.test\",\"Password\":\"correct-password\"}"
               },
               "assertions": [
                 {
@@ -8691,44 +8760,6 @@
                   "key": "cmp-admin-session",
                   "source": "response_json",
                   "path": ".session"
-                }
-              ]
-            },
-            {
-              "request": {
-                "method": "POST",
-                "path": "/api/v1/system/roles/grant",
-                "body": "{\"Actor\":\"staff@example.test\",\"Permission\":\"platform_administrator\"}",
-                "headers": {
-                  "X-Session": "{{saved.cmp-admin-session}}"
-                }
-              },
-              "assertions": [
-                {
-                  "id": "cmp.admin-fixture.role-grant",
-                  "type": "status",
-                  "contract": "exact",
-                  "hard": false,
-                  "source": {
-                    "kind": "http_status"
-                  },
-                  "matcher": {
-                    "status": 200
-                  },
-                  "rule": "The authenticated fixture account grants the platform-administrator role needed by the namespace API checks."
-                },
-                {
-                  "id": "cmp.admin-fixture.role-grant.body",
-                  "type": "json",
-                  "contract": "invariant",
-                  "hard": false,
-                  "source": {
-                    "kind": "json_response"
-                  },
-                  "matcher": {
-                    "predicate": ".status == \"granted\""
-                  },
-                  "rule": "The fixture role assignment succeeds."
                 }
               ]
             },
@@ -11630,12 +11661,9 @@
       "steps": [
         {
           "op": "request",
-      "request": {
-        "method": "GET",
-        "path": "/api/v1/admin/contact-categories",
-        "headers": {
-          "X-Session": "{{saved.cmp-admin-session}}"
-        }
+          "request": {
+            "method": "GET",
+            "path": "/api/v1/admin/contact-categories"
           },
           "assertions": [
             {

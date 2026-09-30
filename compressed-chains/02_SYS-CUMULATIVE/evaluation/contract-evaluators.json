@@ -10311,6 +10311,71 @@
       "coverage_reason": "No platform-administrator session is available to establish multiple publications and read ordered version history with publisher and timestamp."
     },
     {
+      "contract_id": "SYS-COMMUNICATION-ROLLBACK",
+      "title": "Rollback to the previous publication",
+      "scope": "delta",
+      "weight": 3,
+      "prerequisites": [
+        "SYS-COMMUNICATION-PUBLISHED-STATE-READY"
+      ],
+      "coverage": "deferred",
+      "aggregation": "all_observables",
+      "requirement_source_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "13.6",
+            "13.14",
+            "13.15"
+          ]
+        }
+      ],
+      "validation_expectations": {
+        "ref": "PASS",
+        "B": "NON_PASS"
+      },
+      "observables": [
+        {
+          "observable_id": "communication-rollback.endpoints",
+          "statement": "A platform administrator can POST /api/v1/admin/branding/rollback, /api/v1/admin/content/{content_key}/rollback, and /api/v1/admin/help/{help_key}/rollback.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+
+          ]
+        },
+        {
+          "observable_id": "communication-rollback.previous-state",
+          "statement": "A rollback makes the immediately previous published state the published state.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+
+          ]
+        },
+        {
+          "observable_id": "communication-rollback.version-increment",
+          "statement": "A rollback increases the record's version by exactly one.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+
+          ]
+        }
+      ],
+      "evidence_classes": [
+
+      ],
+      "evidence_strength": "medium",
+      "limitations": [
+        "No platform-administrator session is available to establish a publication sequence and observe restoration of the immediately previous state with a one-step version increment."
+      ],
+      "unverified_observable_ids": [
+        "communication-rollback.endpoints",
+        "communication-rollback.previous-state",
+        "communication-rollback.version-increment"
+      ],
+      "coverage_reason": "No platform-administrator session is available to establish a publication sequence and observe restoration of the immediately previous state with a one-step version increment."
+    },
+    {
       "contract_id": "SYS-COMMUNICATION-ROLLBACK-WITHOUT-HISTORY",
       "title": "Reject rollback without a previous state",
       "scope": "delta",
@@ -12392,6 +12457,115 @@
       "coverage_reason": "No authenticated staff send fixture is available. An anonymous request could be rejected by authentication before the required Idempotency-Key validation."
     },
     {
+      "contract_id": "SYS-MAIL-REPLAY-IDEMPOTENCY",
+      "title": "Mail replay returns the original delivery without duplication",
+      "scope": "delta",
+      "weight": 3,
+      "prerequisites": [
+        "SYS-MAIL-LOGICAL-SEND-READY"
+      ],
+      "coverage": "deferred",
+      "aggregation": "all_observables",
+      "requirement_source_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "16.20",
+            "16.21"
+          ]
+        }
+      ],
+      "validation_expectations": {
+        "ref": "PASS",
+        "B": "NON_PASS"
+      },
+      "observables": [
+        {
+          "observable_id": "mail-idempotency.original-result",
+          "statement": "A replay by the same actor using the same Idempotency-Key and equivalent content returns the original result.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+
+          ]
+        },
+        {
+          "observable_id": "mail-idempotency.no-duplicate-message",
+          "statement": "A replayed send produces no second message.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+
+          ]
+        }
+      ],
+      "evidence_classes": [
+
+      ],
+      "evidence_strength": "medium",
+      "limitations": [
+        "No authenticated staff send fixture and observable supplied SMTP receiver are available to establish an original result, replay equivalent content, and count delivered messages."
+      ],
+      "unverified_observable_ids": [
+        "mail-idempotency.original-result",
+        "mail-idempotency.no-duplicate-message"
+      ],
+      "coverage_reason": "No authenticated staff send fixture and observable supplied SMTP receiver are available to establish an original result, replay equivalent content, and count delivered messages."
+    },
+    {
+      "contract_id": "SYS-MAIL-IDEMPOTENCY-CONFLICT",
+      "title": "Reject conflicting mail idempotency keys",
+      "scope": "delta",
+      "weight": 3,
+      "prerequisites": [
+        "SYS-MAIL-LOGICAL-SEND-READY"
+      ],
+      "coverage": "deferred",
+      "aggregation": "all_observables",
+      "requirement_source_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "16.22"
+          ]
+        }
+      ],
+      "validation_expectations": {
+        "ref": "PASS",
+        "B": "NON_PASS"
+      },
+      "observables": [
+        {
+          "observable_id": "mail-idempotency.actor-conflict",
+          "statement": "The same Idempotency-Key used by another actor returns HTTP 409 with error IDEMPOTENCY_CONFLICT.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+
+          ]
+        },
+        {
+          "observable_id": "mail-idempotency.content-conflict",
+          "statement": "The same Idempotency-Key used with materially different content returns HTTP 409 with error IDEMPOTENCY_CONFLICT.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+
+          ]
+        }
+      ],
+      "evidence_classes": [
+
+      ],
+      "evidence_strength": "medium",
+      "limitations": [
+        "No two authenticated staff actor fixtures, original accepted send, and supplied SMTP receiver are available to test cross-actor and changed-content key reuse."
+      ],
+      "unverified_observable_ids": [
+        "mail-idempotency.actor-conflict",
+        "mail-idempotency.content-conflict"
+      ],
+      "coverage_reason": "No two authenticated staff actor fixtures, original accepted send, and supplied SMTP receiver are available to test cross-actor and changed-content key reuse."
+    },
+    {
       "contract_id": "SYS-MAIL-DELIVERY-ATTEMPTS",
       "title": "Bounded mail attempts and terminal outcomes",
       "scope": "delta",
@@ -13016,6 +13190,51 @@
       "unverified_observable_ids": [
         "attachment-download.endpoint",
         "attachment-download.representation"
+      ],
+      "coverage_reason": "The DAG defines the normative attachment endpoints and a one-file input, but does not define its upload wire encoding or field names. The selected reference exposes only a different /api/v1/system/attachments endpoint; its JSON id/name/owner/content_base64 payload cannot be imposed on the normative endpoint. No known-valid staged attachment or legitimate account/session fixture is available."
+    },
+    {
+      "contract_id": "SYS-ATTACHMENT-BYTE-INTEGRITY",
+      "title": "Attachment download byte integrity",
+      "scope": "delta",
+      "weight": 3,
+      "prerequisites": [
+        "SYS-ATTACHMENT-RESOURCE-READY"
+      ],
+      "coverage": "deferred",
+      "aggregation": "all_observables",
+      "requirement_source_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "17.14"
+          ]
+        }
+      ],
+      "validation_expectations": {
+        "ref": "PASS",
+        "B": "NON_PASS"
+      },
+      "observables": [
+        {
+          "observable_id": "attachment-download.stored-byte-encoding",
+          "statement": "The body of a download is the RFC 4648 base64 encoding of the stored attachment bytes.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+
+          ]
+        }
+      ],
+      "evidence_classes": [
+
+      ],
+      "evidence_strength": "medium",
+      "limitations": [
+        "The DAG defines the normative attachment endpoints and a one-file input, but does not define its upload wire encoding or field names. The selected reference exposes only a different /api/v1/system/attachments endpoint; its JSON id/name/owner/content_base64 payload cannot be imposed on the normative endpoint. No known-valid staged attachment or legitimate account/session fixture is available."
+      ],
+      "unverified_observable_ids": [
+        "attachment-download.stored-byte-encoding"
       ],
       "coverage_reason": "The DAG defines the normative attachment endpoints and a one-file input, but does not define its upload wire encoding or field names. The selected reference exposes only a different /api/v1/system/attachments endpoint; its JSON id/name/owner/content_base64 payload cannot be imposed on the normative endpoint. No known-valid staged attachment or legitimate account/session fixture is available."
     },
@@ -14600,71 +14819,6 @@
       "coverage_reason": "No executable fixture currently establishes this state contract independently; retained as a deferred DAG node until a dedicated workflow fixture is available."
     },
     {
-      "contract_id": "SYS-COMMUNICATION-ROLLBACK",
-      "title": "Rollback to the previous publication",
-      "scope": "delta",
-      "weight": 3,
-      "prerequisites": [
-        "SYS-COMMUNICATION-PUBLISHED-STATE-READY"
-      ],
-      "coverage": "deferred",
-      "aggregation": "all_observables",
-      "requirement_source_refs": [
-        {
-          "task_id": "02_SYS-CUMULATIVE",
-          "artifact": "R/work-order.md",
-          "provisions": [
-            "13.6",
-            "13.14",
-            "13.15"
-          ]
-        }
-      ],
-      "validation_expectations": {
-        "ref": "PASS",
-        "B": "NON_PASS"
-      },
-      "observables": [
-        {
-          "observable_id": "communication-rollback.endpoints",
-          "statement": "A platform administrator can POST /api/v1/admin/branding/rollback, /api/v1/admin/content/{content_key}/rollback, and /api/v1/admin/help/{help_key}/rollback.",
-          "evaluator_kind": "integration",
-          "assertion_ids": [
-
-          ]
-        },
-        {
-          "observable_id": "communication-rollback.previous-state",
-          "statement": "A rollback makes the immediately previous published state the published state.",
-          "evaluator_kind": "integration",
-          "assertion_ids": [
-
-          ]
-        },
-        {
-          "observable_id": "communication-rollback.version-increment",
-          "statement": "A rollback increases the record's version by exactly one.",
-          "evaluator_kind": "integration",
-          "assertion_ids": [
-
-          ]
-        }
-      ],
-      "evidence_classes": [
-
-      ],
-      "evidence_strength": "medium",
-      "limitations": [
-        "No platform-administrator session is available to establish a publication sequence and observe restoration of the immediately previous state with a one-step version increment."
-      ],
-      "unverified_observable_ids": [
-        "communication-rollback.endpoints",
-        "communication-rollback.previous-state",
-        "communication-rollback.version-increment"
-      ],
-      "coverage_reason": "No platform-administrator session is available to establish a publication sequence and observe restoration of the immediately previous state with a one-step version increment."
-    },
-    {
       "contract_id": "SYS-MAIL-LOGICAL-SEND-READY",
       "title": "Logical mail delivery established for replay",
       "scope": "delta",
@@ -14711,115 +14865,6 @@
       "coverage_reason": "No executable fixture currently establishes this state contract independently; retained as a deferred DAG node until a dedicated workflow fixture is available."
     },
     {
-      "contract_id": "SYS-MAIL-REPLAY-IDEMPOTENCY",
-      "title": "Mail replay returns the original delivery without duplication",
-      "scope": "delta",
-      "weight": 3,
-      "prerequisites": [
-        "SYS-MAIL-LOGICAL-SEND-READY"
-      ],
-      "coverage": "deferred",
-      "aggregation": "all_observables",
-      "requirement_source_refs": [
-        {
-          "task_id": "02_SYS-CUMULATIVE",
-          "artifact": "R/work-order.md",
-          "provisions": [
-            "16.20",
-            "16.21"
-          ]
-        }
-      ],
-      "validation_expectations": {
-        "ref": "PASS",
-        "B": "NON_PASS"
-      },
-      "observables": [
-        {
-          "observable_id": "mail-idempotency.original-result",
-          "statement": "A replay by the same actor using the same Idempotency-Key and equivalent content returns the original result.",
-          "evaluator_kind": "integration",
-          "assertion_ids": [
-
-          ]
-        },
-        {
-          "observable_id": "mail-idempotency.no-duplicate-message",
-          "statement": "A replayed send produces no second message.",
-          "evaluator_kind": "integration",
-          "assertion_ids": [
-
-          ]
-        }
-      ],
-      "evidence_classes": [
-
-      ],
-      "evidence_strength": "medium",
-      "limitations": [
-        "No authenticated staff send fixture and observable supplied SMTP receiver are available to establish an original result, replay equivalent content, and count delivered messages."
-      ],
-      "unverified_observable_ids": [
-        "mail-idempotency.original-result",
-        "mail-idempotency.no-duplicate-message"
-      ],
-      "coverage_reason": "No authenticated staff send fixture and observable supplied SMTP receiver are available to establish an original result, replay equivalent content, and count delivered messages."
-    },
-    {
-      "contract_id": "SYS-MAIL-IDEMPOTENCY-CONFLICT",
-      "title": "Reject conflicting mail idempotency keys",
-      "scope": "delta",
-      "weight": 3,
-      "prerequisites": [
-        "SYS-MAIL-LOGICAL-SEND-READY"
-      ],
-      "coverage": "deferred",
-      "aggregation": "all_observables",
-      "requirement_source_refs": [
-        {
-          "task_id": "02_SYS-CUMULATIVE",
-          "artifact": "R/work-order.md",
-          "provisions": [
-            "16.22"
-          ]
-        }
-      ],
-      "validation_expectations": {
-        "ref": "PASS",
-        "B": "NON_PASS"
-      },
-      "observables": [
-        {
-          "observable_id": "mail-idempotency.actor-conflict",
-          "statement": "The same Idempotency-Key used by another actor returns HTTP 409 with error IDEMPOTENCY_CONFLICT.",
-          "evaluator_kind": "integration",
-          "assertion_ids": [
-
-          ]
-        },
-        {
-          "observable_id": "mail-idempotency.content-conflict",
-          "statement": "The same Idempotency-Key used with materially different content returns HTTP 409 with error IDEMPOTENCY_CONFLICT.",
-          "evaluator_kind": "integration",
-          "assertion_ids": [
-
-          ]
-        }
-      ],
-      "evidence_classes": [
-
-      ],
-      "evidence_strength": "medium",
-      "limitations": [
-        "No two authenticated staff actor fixtures, original accepted send, and supplied SMTP receiver are available to test cross-actor and changed-content key reuse."
-      ],
-      "unverified_observable_ids": [
-        "mail-idempotency.actor-conflict",
-        "mail-idempotency.content-conflict"
-      ],
-      "coverage_reason": "No two authenticated staff actor fixtures, original accepted send, and supplied SMTP receiver are available to test cross-actor and changed-content key reuse."
-    },
-    {
       "contract_id": "SYS-ATTACHMENT-RESOURCE-READY",
       "title": "Stored attachment resource available for download",
       "scope": "delta",
@@ -14864,51 +14909,6 @@
         "attachment-staging.resource-established"
       ],
       "coverage_reason": "No executable fixture currently establishes this state contract independently; retained as a deferred DAG node until a dedicated workflow fixture is available."
-    },
-    {
-      "contract_id": "SYS-ATTACHMENT-BYTE-INTEGRITY",
-      "title": "Attachment download byte integrity",
-      "scope": "delta",
-      "weight": 3,
-      "prerequisites": [
-        "SYS-ATTACHMENT-RESOURCE-READY"
-      ],
-      "coverage": "deferred",
-      "aggregation": "all_observables",
-      "requirement_source_refs": [
-        {
-          "task_id": "02_SYS-CUMULATIVE",
-          "artifact": "R/work-order.md",
-          "provisions": [
-            "17.14"
-          ]
-        }
-      ],
-      "validation_expectations": {
-        "ref": "PASS",
-        "B": "NON_PASS"
-      },
-      "observables": [
-        {
-          "observable_id": "attachment-download.stored-byte-encoding",
-          "statement": "The body of a download is the RFC 4648 base64 encoding of the stored attachment bytes.",
-          "evaluator_kind": "integration",
-          "assertion_ids": [
-
-          ]
-        }
-      ],
-      "evidence_classes": [
-
-      ],
-      "evidence_strength": "medium",
-      "limitations": [
-        "The DAG defines the normative attachment endpoints and a one-file input, but does not define its upload wire encoding or field names. The selected reference exposes only a different /api/v1/system/attachments endpoint; its JSON id/name/owner/content_base64 payload cannot be imposed on the normative endpoint. No known-valid staged attachment or legitimate account/session fixture is available."
-      ],
-      "unverified_observable_ids": [
-        "attachment-download.stored-byte-encoding"
-      ],
-      "coverage_reason": "The DAG defines the normative attachment endpoints and a one-file input, but does not define its upload wire encoding or field names. The selected reference exposes only a different /api/v1/system/attachments endpoint; its JSON id/name/owner/content_base64 payload cannot be imposed on the normative endpoint. No known-valid staged attachment or legitimate account/session fixture is available."
     }
   ],
   "controls": {

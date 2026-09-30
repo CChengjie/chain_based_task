@@ -7,7 +7,7 @@ If the workflow surface/action is not yet present at this node, mark the browser
 
 ## Executable UI verification
 
-`node evaluation/run-ui-playwright.mjs` starts both packages with an installed
+`node code-eval/run-ui-playwright.mjs` starts both packages with an installed
 Chrome binary. It uses `page.goto('/')` and accessible controls to verify the
 baseline banner plus 404 AUT boundary in B, then creates, activates, triggers a
 workflow and schedules a reminder through the ref-answer UI. The script exits
