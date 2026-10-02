@@ -1,0 +1,895 @@
+# 03_DATA-CUMULATIVE work order / evaluator trace
+
+Status: **valid**. Mapping is not proof that a runtime assertion passed.
+
+Clauses: {"01_FND-CUMULATIVE"=>178, "02_SYS-CUMULATIVE"=>417, "03_DATA-CUMULATIVE"=>282}; contracts: 489; cases: 134; assertions: 1002.
+
+| Source clause | Disposition | Contract coverage | Contract nodes | Case IDs | Assertion types |
+| --- | --- | --- | --- | --- | --- |
+| 01_FND-CUMULATIVE#1.1 | supported_contract | partial | FND-SOURCE-DELIVERY | base-delivered-image, inherited-regression-smoke | invariant |
+| 01_FND-CUMULATIVE#1.2 | supported_contract | partial | FND-SOURCE-BUILD | base-delivered-image | invariant |
+| 01_FND-CUMULATIVE#1.3 | implementation_choice |  |  |  |  |
+| 01_FND-CUMULATIVE#1.4 | supported_contract | partial | FND-SOURCE-BUILD | base-delivered-image | invariant |
+| 01_FND-CUMULATIVE#1.5 | supported_contract | partial | FND-SERVER-IMAGE-BUILD | base-delivered-image, inherited-regression-smoke | invariant |
+| 01_FND-CUMULATIVE#1.6 | supported_contract | active | FND-LISTEN-ADDRESS | base-alternate-listen | invariant |
+| 01_FND-CUMULATIVE#1.7 | supported_contract | deferred | FND-BUILD-INPUT-CONTAINMENT |  |  |
+| 01_FND-CUMULATIVE#1.8 | supported_contract | deferred | FND-BUNDLED-ANNEX-CONTENT |  |  |
+| 01_FND-CUMULATIVE#1.9 | authoring_constraint | deferred | FND-BUILD-INPUT-CONTAINMENT |  |  |
+| 01_FND-CUMULATIVE#2.1 | supported_contract | partial | FND-EMBEDDED-BUILD-IDENTITY | base-version-b | invariant |
+| 01_FND-CUMULATIVE#2.2 | supported_contract | partial | FND-EMBEDDED-BUILD-IDENTITY | base-version-b | invariant |
+| 01_FND-CUMULATIVE#2.3 | supported_contract | partial | FND-EMBEDDED-BUILD-IDENTITY | base-version-b | invariant |
+| 01_FND-CUMULATIVE#2.4 | supported_contract | deferred | FND-SERVER-ENTRYPOINT |  |  |
+| 01_FND-CUMULATIVE#2.5 | supported_contract | active | FND-VERSION-OUTPUT | base-version-a | invariant |
+| 01_FND-CUMULATIVE#2.5(a) | supported_contract | active | FND-VERSION-OUTPUT | base-version-a | invariant |
+| 01_FND-CUMULATIVE#2.5(b) | supported_contract | active | FND-VERSION-OUTPUT | base-version-a | invariant |
+| 01_FND-CUMULATIVE#2.6 | supported_contract | partial | FND-HEALTH-BUILD-IDENTITY-SECRECY | base-healthy-secrecy, base-database-down, inherited-regression-smoke | invariant |
+| 01_FND-CUMULATIVE#3.1 | supported_contract | active | FND-COMPOSE-LAUNCH | base-compose-binding | invariant |
+| 01_FND-CUMULATIVE#3.2 | supported_contract | active | FND-COMPOSE-SERVICE-TOPOLOGY | base-compose-binding | invariant |
+| 01_FND-CUMULATIVE#3.3 | supported_contract | active | FND-COMPOSE-SERVICE-TOPOLOGY | base-compose-binding | invariant |
+| 01_FND-CUMULATIVE#3.4 | supported_contract | active | FND-COMPOSE-SERVICE-TOPOLOGY | base-compose-binding | invariant |
+| 01_FND-CUMULATIVE#3.5 | supported_contract | active | FND-POSTGRESQL-NAMED-VOLUME | base-compose-binding | invariant, exact |
+| 01_FND-CUMULATIVE#3.6 | supported_contract | partial | FND-COMPOSE-DATABASE-CONNECTION | base-compose-binding | invariant |
+| 01_FND-CUMULATIVE#3.7 | supported_contract | active | FND-COMPOSE-BUILD-VERSION | base-compose-binding | invariant |
+| 01_FND-CUMULATIVE#3.8 | supported_contract | active | FND-COMPOSE-APPLICATION-INPUTS | base-compose-binding | invariant |
+| 01_FND-CUMULATIVE#3.9 | supported_contract | active | FND-COMPOSE-APPLICATION-INPUTS | base-compose-binding | invariant |
+| 01_FND-CUMULATIVE#3.10 | supported_contract | active | FND-COMPOSE-APPLICATION-INPUTS | base-compose-binding | invariant |
+| 01_FND-CUMULATIVE#3.11 | supported_contract | active | FND-COMPOSE-POSTGRESQL-INPUTS | base-compose-binding | invariant, exact |
+| 01_FND-CUMULATIVE#3.12 | supported_contract | active | FND-COMPOSE-HTTP-PUBLICATION | base-compose-binding | invariant |
+| 01_FND-CUMULATIVE#3.13 | authoring_constraint | active | FND-COMPOSE-HTTP-PUBLICATION | base-compose-binding | invariant |
+| 01_FND-CUMULATIVE#4.1 | supported_contract | partial | FND-STARTUP-CONFIGURATION | base-invalid-app_base_url, base-invalid-http_addr, base-invalid-database_url, base-invalid-log_level, base-invalid-http_metrics, base-invalid-http_metrics_name, base-invalid-http_metrics_username, base-invalid-http_metrics_password | invariant |
+| 01_FND-CUMULATIVE#4.1[APP_BASE_URL] | supported_contract | partial | FND-STARTUP-CONFIGURATION | base-invalid-app_base_url, base-invalid-http_addr, base-invalid-database_url, base-invalid-log_level, base-invalid-http_metrics, base-invalid-http_metrics_name, base-invalid-http_metrics_username, base-invalid-http_metrics_password | invariant |
+| 01_FND-CUMULATIVE#4.1[HTTP_ADDR] | supported_contract | partial | FND-STARTUP-CONFIGURATION | base-invalid-app_base_url, base-invalid-http_addr, base-invalid-database_url, base-invalid-log_level, base-invalid-http_metrics, base-invalid-http_metrics_name, base-invalid-http_metrics_username, base-invalid-http_metrics_password | invariant |
+| 01_FND-CUMULATIVE#4.1[DATABASE_URL] | supported_contract | partial | FND-STARTUP-CONFIGURATION | base-invalid-app_base_url, base-invalid-http_addr, base-invalid-database_url, base-invalid-log_level, base-invalid-http_metrics, base-invalid-http_metrics_name, base-invalid-http_metrics_username, base-invalid-http_metrics_password | invariant |
+| 01_FND-CUMULATIVE#4.1[LOG_LEVEL] | supported_contract | partial | FND-STARTUP-CONFIGURATION | base-invalid-app_base_url, base-invalid-http_addr, base-invalid-database_url, base-invalid-log_level, base-invalid-http_metrics, base-invalid-http_metrics_name, base-invalid-http_metrics_username, base-invalid-http_metrics_password | invariant |
+| 01_FND-CUMULATIVE#4.1[HTTP_METRICS] | supported_contract | partial | FND-STARTUP-CONFIGURATION | base-invalid-app_base_url, base-invalid-http_addr, base-invalid-database_url, base-invalid-log_level, base-invalid-http_metrics, base-invalid-http_metrics_name, base-invalid-http_metrics_username, base-invalid-http_metrics_password | invariant |
+| 01_FND-CUMULATIVE#4.1[HTTP_METRICS_NAME] | supported_contract | partial | FND-STARTUP-CONFIGURATION | base-invalid-app_base_url, base-invalid-http_addr, base-invalid-database_url, base-invalid-log_level, base-invalid-http_metrics, base-invalid-http_metrics_name, base-invalid-http_metrics_username, base-invalid-http_metrics_password | invariant |
+| 01_FND-CUMULATIVE#4.1[HTTP_METRICS_USERNAME] | supported_contract | partial | FND-STARTUP-CONFIGURATION | base-invalid-app_base_url, base-invalid-http_addr, base-invalid-database_url, base-invalid-log_level, base-invalid-http_metrics, base-invalid-http_metrics_name, base-invalid-http_metrics_username, base-invalid-http_metrics_password | invariant |
+| 01_FND-CUMULATIVE#4.1[HTTP_METRICS_PASSWORD] | supported_contract | partial | FND-STARTUP-CONFIGURATION | base-invalid-app_base_url, base-invalid-http_addr, base-invalid-database_url, base-invalid-log_level, base-invalid-http_metrics, base-invalid-http_metrics_name, base-invalid-http_metrics_username, base-invalid-http_metrics_password | invariant |
+| 01_FND-CUMULATIVE#4.2 | supported_contract | partial | FND-STARTUP-CONFIGURATION | base-invalid-app_base_url, base-invalid-http_addr, base-invalid-database_url, base-invalid-log_level, base-invalid-http_metrics, base-invalid-http_metrics_name, base-invalid-http_metrics_username, base-invalid-http_metrics_password | invariant |
+| 01_FND-CUMULATIVE#4.3 | supported_contract | partial | FND-STARTUP-CONFIGURATION | base-invalid-app_base_url, base-invalid-http_addr, base-invalid-database_url, base-invalid-log_level, base-invalid-http_metrics, base-invalid-http_metrics_name, base-invalid-http_metrics_username, base-invalid-http_metrics_password | invariant |
+| 01_FND-CUMULATIVE#4.4 | supported_contract | active | FND-CONFIGURATION-ERROR-DIAGNOSTIC | base-invalid-app_base_url, base-invalid-http_addr, base-invalid-database_url, base-invalid-log_level, base-invalid-http_metrics, base-invalid-http_metrics_name, base-invalid-http_metrics_username, base-invalid-http_metrics_password | invariant |
+| 01_FND-CUMULATIVE#4.4(a) | supported_contract | active | FND-CONFIGURATION-ERROR-DIAGNOSTIC | base-invalid-app_base_url, base-invalid-http_addr, base-invalid-database_url, base-invalid-log_level, base-invalid-http_metrics, base-invalid-http_metrics_name, base-invalid-http_metrics_username, base-invalid-http_metrics_password | invariant |
+| 01_FND-CUMULATIVE#4.4(b) | supported_contract | active | FND-CONFIGURATION-ERROR-DIAGNOSTIC | base-invalid-app_base_url, base-invalid-http_addr, base-invalid-database_url, base-invalid-log_level, base-invalid-http_metrics, base-invalid-http_metrics_name, base-invalid-http_metrics_username, base-invalid-http_metrics_password | invariant |
+| 01_FND-CUMULATIVE#4.4(c) | supported_contract | active | FND-CONFIGURATION-ERROR-DIAGNOSTIC | base-invalid-app_base_url, base-invalid-http_addr, base-invalid-database_url, base-invalid-log_level, base-invalid-http_metrics, base-invalid-http_metrics_name, base-invalid-http_metrics_username, base-invalid-http_metrics_password | invariant |
+| 01_FND-CUMULATIVE#4.4(d) | supported_contract | active | FND-CONFIGURATION-ERROR-DIAGNOSTIC | base-invalid-app_base_url, base-invalid-http_addr, base-invalid-database_url, base-invalid-log_level, base-invalid-http_metrics, base-invalid-http_metrics_name, base-invalid-http_metrics_username, base-invalid-http_metrics_password | invariant |
+| 01_FND-CUMULATIVE#4.5 | supported_contract | partial | FND-CONFIGURATION-DIAGNOSTIC-SECRECY | base-invalid-app_base_url, base-invalid-http_addr, base-invalid-database_url, base-invalid-log_level, base-invalid-http_metrics, base-invalid-http_metrics_name, base-invalid-http_metrics_username, base-invalid-http_metrics_password | invariant |
+| 01_FND-CUMULATIVE#4.6 | supported_contract | partial | FND-DATABASE-UNAVAILABLE-HEALTH | base-database-down | invariant, exact |
+| 01_FND-CUMULATIVE#4.7 | implementation_choice |  |  |  |  |
+| 01_FND-CUMULATIVE#5.1 | supported_contract | active | FND-HEALTH-RESPONSE | base-initial-health | invariant, exact |
+| 01_FND-CUMULATIVE#5.2 | supported_contract | active | FND-HEALTH-RESPONSE | base-initial-health | invariant, exact |
+| 01_FND-CUMULATIVE#5.3 | supported_contract | active | FND-HEALTH-RESPONSE | base-initial-health | invariant, exact |
+| 01_FND-CUMULATIVE#5.4 | supported_contract | active | FND-HEALTH-RESPONSE | base-initial-health | invariant, exact |
+| 01_FND-CUMULATIVE#5.5 | supported_contract | partial | FND-DATABASE-STARTUP-READINESS | base-existing-readiness | invariant |
+| 01_FND-CUMULATIVE#5.6 | supported_contract | partial | FND-FUTURE-CONFIGURATION-INDEPENDENCE | base-only-active-config, core-baseline-health | invariant, exact |
+| 01_FND-CUMULATIVE#5.7 | supported_contract | partial | FND-DATABASE-UNAVAILABLE-HEALTH | base-database-down | invariant, exact |
+| 01_FND-CUMULATIVE#5.8 | supported_contract | partial | FND-DATABASE-UNAVAILABLE-HEALTH | base-database-down | invariant, exact |
+| 01_FND-CUMULATIVE#5.9 | supported_contract | partial | FND-DATABASE-UNAVAILABLE-HEALTH | base-database-down | invariant, exact |
+| 01_FND-CUMULATIVE#5.9(a) | supported_contract | partial | FND-DATABASE-UNAVAILABLE-HEALTH | base-database-down | invariant, exact |
+| 01_FND-CUMULATIVE#5.9(b) | supported_contract | partial | FND-DATABASE-UNAVAILABLE-HEALTH | base-database-down | invariant, exact |
+| 01_FND-CUMULATIVE#5.9(c) | supported_contract | partial | FND-DATABASE-UNAVAILABLE-HEALTH | base-database-down | invariant, exact |
+| 01_FND-CUMULATIVE#5.10 | supported_contract | partial | FND-DATABASE-UNAVAILABLE-HEALTH | base-database-down | invariant, exact |
+| 01_FND-CUMULATIVE#5.11 | supported_contract | partial | FND-DATABASE-UNAVAILABLE-HEALTH | base-database-down | invariant, exact |
+| 01_FND-CUMULATIVE#5.12 | supported_contract | partial | FND-DATABASE-UNAVAILABLE-HEALTH | base-database-down | invariant, exact |
+| 01_FND-CUMULATIVE#6.1 | supported_contract | partial | FND-TYPED-API-ERRORS | base-api-errors | invariant |
+| 01_FND-CUMULATIVE#6.2 | supported_contract | active | FND-UNKNOWN-API-ROUTE | base-api-errors | exact, invariant |
+| 01_FND-CUMULATIVE#6.3 | supported_contract | active | FND-UNKNOWN-API-ROUTE | base-api-errors | exact, invariant |
+| 01_FND-CUMULATIVE#6.3(a) | supported_contract | active | FND-UNKNOWN-API-ROUTE | base-api-errors | exact, invariant |
+| 01_FND-CUMULATIVE#6.3(b) | supported_contract | active | FND-UNKNOWN-API-ROUTE | base-api-errors | exact, invariant |
+| 01_FND-CUMULATIVE#6.3(c) | supported_contract | active | FND-UNKNOWN-API-ROUTE | base-api-errors | exact, invariant |
+| 01_FND-CUMULATIVE#6.4 | supported_contract | partial | FND-PUBLIC-ERROR-SECRECY | base-api-errors, base-database-down | invariant |
+| 01_FND-CUMULATIVE#7.1 | supported_contract | active | FND-RESPONSE-CORRELATION | ops-correlation, ops-completion-log, ops-ordinary-log-secrecy, ops-metrics-authentication, ops-request-counter, ops-metrics-route-labels | invariant |
+| 01_FND-CUMULATIVE#7.2 | supported_contract | active | FND-INCOMING-CORRELATION-SELECTION | ops-correlation | exact, invariant |
+| 01_FND-CUMULATIVE#7.3 | supported_contract | active | FND-INCOMING-CORRELATION-SELECTION | ops-correlation | exact, invariant |
+| 01_FND-CUMULATIVE#7.4 | supported_contract | active | FND-REQUEST-COMPLETION-LOG | ops-completion-log | invariant |
+| 01_FND-CUMULATIVE#7.4(a) | supported_contract | active | FND-REQUEST-COMPLETION-LOG | ops-completion-log | invariant |
+| 01_FND-CUMULATIVE#7.4(b) | supported_contract | active | FND-REQUEST-COMPLETION-LOG | ops-completion-log | invariant |
+| 01_FND-CUMULATIVE#7.4(c) | supported_contract | active | FND-REQUEST-COMPLETION-LOG | ops-completion-log | invariant |
+| 01_FND-CUMULATIVE#7.4(d) | supported_contract | active | FND-REQUEST-COMPLETION-LOG | ops-completion-log | invariant |
+| 01_FND-CUMULATIVE#7.4(e) | supported_contract | active | FND-REQUEST-COMPLETION-LOG | ops-completion-log | invariant |
+| 01_FND-CUMULATIVE#7.4(f) | supported_contract | active | FND-REQUEST-COMPLETION-LOG | ops-completion-log | invariant |
+| 01_FND-CUMULATIVE#7.4(g) | supported_contract | active | FND-REQUEST-COMPLETION-LOG | ops-completion-log | invariant |
+| 01_FND-CUMULATIVE#7.4(h) | supported_contract | active | FND-REQUEST-COMPLETION-LOG | ops-completion-log | invariant |
+| 01_FND-CUMULATIVE#7.5 | supported_contract | active | FND-REQUEST-LOG-CORRELATION | ops-completion-log | relational |
+| 01_FND-CUMULATIVE#7.6 | supported_contract | active | FND-ORDINARY-LOG-SECRECY | ops-ordinary-log-secrecy-final | invariant |
+| 01_FND-CUMULATIVE#8.1 | supported_contract | active | FND-METRICS-EXPOSITION | ops-metrics-authentication | exact, invariant |
+| 01_FND-CUMULATIVE#8.2 | supported_contract | active | FND-METRICS-AUTHENTICATION | ops-metrics-authentication | exact |
+| 01_FND-CUMULATIVE#8.3 | supported_contract | active | FND-METRICS-AUTHENTICATION | ops-metrics-authentication | exact |
+| 01_FND-CUMULATIVE#8.4 | supported_contract | active | FND-METRICS-EXPOSITION | ops-metrics-authentication | exact, invariant |
+| 01_FND-CUMULATIVE#8.5 | supported_contract | active | FND-REQUEST-COUNTER | ops-request-counter | invariant, relational |
+| 01_FND-CUMULATIVE#8.6 | supported_contract | active | FND-REQUEST-COUNTER | ops-request-counter | invariant, relational |
+| 01_FND-CUMULATIVE#8.7 | supported_contract | active | FND-REQUEST-COUNTER | ops-request-counter | invariant, relational |
+| 01_FND-CUMULATIVE#8.8 | supported_contract | partial | FND-METRICS-ROUTE-LABEL | ops-metrics-route-labels | invariant |
+| 01_FND-CUMULATIVE#8.8(a) | supported_contract | partial | FND-METRICS-ROUTE-LABEL | ops-metrics-route-labels | invariant |
+| 01_FND-CUMULATIVE#8.8(b) | supported_contract | partial | FND-METRICS-ROUTE-LABEL | ops-metrics-route-labels | invariant |
+| 01_FND-CUMULATIVE#8.9 | supported_contract | active | FND-METRICS-SECRECY | ops-metrics-secrecy | invariant |
+| 01_FND-CUMULATIVE#9.1 | supported_contract | active | FND-SHUTDOWN-REQUEST-ADMISSION | ops-shutdown-final | invariant |
+| 01_FND-CUMULATIVE#9.2 | supported_contract | deferred | FND-SHUTDOWN-INFLIGHT-GRACE |  |  |
+| 01_FND-CUMULATIVE#9.3 | supported_contract | active | FND-SHUTDOWN-EXIT-DEADLINE | ops-shutdown-final | invariant |
+| 01_FND-CUMULATIVE#10.1 | supported_contract | deferred | FND-DATABASE-CONTENT-PERSISTENCE |  |  |
+| 01_FND-CUMULATIVE#10.2 | supported_contract | partial | FND-PUBLIC-ERROR-SECRECY | base-api-errors, base-database-down | invariant |
+| 01_FND-CUMULATIVE#10.3 | supported_contract | deferred | FND-RUNTIME-NETWORK-CONFINEMENT |  |  |
+| 01_FND-CUMULATIVE#11.1 | supported_contract | deferred | FND-PRODUCT-RECORD-STORE |  |  |
+| 01_FND-CUMULATIVE#11.2 | supported_contract | deferred | FND-REPEATABLE-SCHEMA-MIGRATIONS |  |  |
+| 01_FND-CUMULATIVE#11.3 | supported_contract | deferred | FND-REPEATABLE-SCHEMA-MIGRATIONS |  |  |
+| 01_FND-CUMULATIVE#11.4 | supported_contract | deferred | FND-MIGRATION-RECORD-INTEGRITY |  |  |
+| 01_FND-CUMULATIVE#11.5 | supported_contract | partial | FND-DATABASE-STARTUP-READINESS | base-existing-readiness | invariant |
+| 01_FND-CUMULATIVE#11.6 | supported_contract | partial | FND-INITIAL-HELP-PROVISIONING | prod-initial-help-provisioning | exact, invariant |
+| 01_FND-CUMULATIVE#11.7 | supported_contract | partial | FND-PROVISIONED-HELP-INTEGRITY | prod-help-after-restart, prod-help-after-recreation | exact, relational |
+| 01_FND-CUMULATIVE#11.8 | supported_contract | deferred | FND-INITIALIZATION-HEALTH-GATE |  |  |
+| 01_FND-CUMULATIVE#11.9 | supported_contract | partial | FND-DATABASE-UNAVAILABLE-HEALTH | base-database-down | invariant, exact |
+| 01_FND-CUMULATIVE#12.1 | supported_contract | deferred | FND-CATALOGUE-CONTENT-PROVENANCE |  |  |
+| 01_FND-CUMULATIVE#12.2 | supported_contract | active | FND-PUBLIC-LANGUAGE-SELECTION | prod-language-selection | exact, invariant |
+| 01_FND-CUMULATIVE#12.3 | supported_contract | deferred, active | FND-PUBLIC-LANGUAGE-FALLBACK, FND-PUBLIC-LANGUAGE-SELECTION | prod-language-selection | exact, invariant |
+| 01_FND-CUMULATIVE#12.4 | supported_contract | partial | FND-PUBLIC-HELP-RESPONSE | prod-help-response | exact, invariant |
+| 01_FND-CUMULATIVE#12.4[public_request_submission] | supported_contract | partial | FND-PUBLIC-HELP-RESPONSE | prod-help-response | exact, invariant |
+| 01_FND-CUMULATIVE#12.4[anonymous_status_lookup] | supported_contract | partial | FND-PUBLIC-HELP-RESPONSE | prod-help-response | exact, invariant |
+| 01_FND-CUMULATIVE#12.4[staff_triage] | supported_contract | partial | FND-PUBLIC-HELP-RESPONSE | prod-help-response | exact, invariant |
+| 01_FND-CUMULATIVE#12.4[reassignment] | supported_contract | partial | FND-PUBLIC-HELP-RESPONSE | prod-help-response | exact, invariant |
+| 01_FND-CUMULATIVE#12.4[bulk_update] | supported_contract | partial | FND-PUBLIC-HELP-RESPONSE | prod-help-response | exact, invariant |
+| 01_FND-CUMULATIVE#12.4[workflow_authoring] | supported_contract | partial | FND-PUBLIC-HELP-RESPONSE | prod-help-response | exact, invariant |
+| 01_FND-CUMULATIVE#12.4[report_creation] | supported_contract | partial | FND-PUBLIC-HELP-RESPONSE | prod-help-response | exact, invariant |
+| 01_FND-CUMULATIVE#12.4[branding_publication] | supported_contract | partial | FND-PUBLIC-HELP-RESPONSE | prod-help-response | exact, invariant |
+| 01_FND-CUMULATIVE#12.5 | supported_contract | partial | FND-PUBLIC-HELP-RESPONSE | prod-help-response | exact, invariant |
+| 01_FND-CUMULATIVE#12.5(a) | supported_contract | partial | FND-PUBLIC-HELP-RESPONSE | prod-help-response | exact, invariant |
+| 01_FND-CUMULATIVE#12.5(b) | supported_contract | partial | FND-PUBLIC-HELP-RESPONSE | prod-help-response | exact, invariant |
+| 01_FND-CUMULATIVE#12.5(c) | supported_contract | partial | FND-PUBLIC-HELP-RESPONSE | prod-help-response | exact, invariant |
+| 01_FND-CUMULATIVE#12.5(d) | supported_contract | partial | FND-PUBLIC-HELP-RESPONSE | prod-help-response | exact, invariant |
+| 01_FND-CUMULATIVE#12.5(e) | supported_contract | partial | FND-PUBLIC-HELP-RESPONSE | prod-help-response | exact, invariant |
+| 01_FND-CUMULATIVE#12.5(f) | supported_contract | partial | FND-PUBLIC-HELP-RESPONSE | prod-help-response | exact, invariant |
+| 01_FND-CUMULATIVE#12.5(g) | supported_contract | partial | FND-PUBLIC-HELP-RESPONSE | prod-help-response | exact, invariant |
+| 01_FND-CUMULATIVE#12.6 | supported_contract | deferred | FND-CURRENT-12-6 |  |  |
+| 01_FND-CUMULATIVE#12.7 | supported_contract | active | FND-UNKNOWN-HELP-ERROR | prod-unknown-help | exact |
+| 01_FND-CUMULATIVE#12.8 | supported_contract | active | FND-PUBLIC-VOCABULARY-RESPONSE | prod-vocabularies | exact, invariant |
+| 01_FND-CUMULATIVE#12.9 | supported_contract | active | FND-PUBLIC-VOCABULARY-RESPONSE | prod-vocabularies | exact, invariant |
+| 01_FND-CUMULATIVE#12.10 | supported_contract | partial | FND-PUBLIC-VOCABULARY-INVENTORY | prod-vocabularies | exact |
+| 01_FND-CUMULATIVE#12.10[service_request_status] | supported_contract | partial | FND-PUBLIC-VOCABULARY-INVENTORY | prod-vocabularies | exact |
+| 01_FND-CUMULATIVE#12.10[source_channel] | supported_contract | partial | FND-PUBLIC-VOCABULARY-INVENTORY | prod-vocabularies | exact |
+| 01_FND-CUMULATIVE#12.10[origin_class] | supported_contract | partial | FND-PUBLIC-VOCABULARY-INVENTORY | prod-vocabularies | exact |
+| 01_FND-CUMULATIVE#12.10[relationship_type] | supported_contract | partial | FND-PUBLIC-VOCABULARY-INVENTORY | prod-vocabularies | exact |
+| 01_FND-CUMULATIVE#12.10[reminder_status] | supported_contract | partial | FND-PUBLIC-VOCABULARY-INVENTORY | prod-vocabularies | exact |
+| 01_FND-CUMULATIVE#12.10[reminder_channel] | supported_contract | partial | FND-PUBLIC-VOCABULARY-INVENTORY | prod-vocabularies | exact |
+| 01_FND-CUMULATIVE#12.10[language] | supported_contract | partial | FND-PUBLIC-VOCABULARY-INVENTORY | prod-vocabularies | exact |
+| 01_FND-CUMULATIVE#12.10[custom_field_type] | supported_contract | partial | FND-PUBLIC-VOCABULARY-INVENTORY | prod-vocabularies | exact |
+| 01_FND-CUMULATIVE#12.11 | supported_contract | active | FND-PUBLIC-VOCABULARY-RESPONSE | prod-vocabularies | exact, invariant |
+| 01_FND-CUMULATIVE#12.12 | supported_contract | active | FND-PUBLIC-VOCABULARY-RESPONSE | prod-vocabularies | exact, invariant |
+| 01_FND-CUMULATIVE#12.13 | supported_contract | deferred | FND-CURRENT-12-13 |  |  |
+| 01_FND-CUMULATIVE#12.14 | implementation_choice |  |  |  |  |
+| 01_FND-CUMULATIVE#12.15 | supported_contract | active | FND-PUBLIC-LANGUAGE-SELECTION | prod-language-selection | exact, invariant |
+| 01_FND-CUMULATIVE#12.16 | supported_contract | active | FND-PUBLIC-LANGUAGE-SELECTION | prod-language-selection | exact, invariant |
+| 01_FND-CUMULATIVE#12.17 | supported_contract | active | FND-PUBLIC-LANGUAGE-SELECTION | prod-language-selection | exact, invariant |
+| 01_FND-CUMULATIVE#12.18 | supported_contract | deferred | FND-PUBLIC-LANGUAGE-FALLBACK |  |  |
+| 01_FND-CUMULATIVE#12.18(a) | supported_contract | deferred | FND-PUBLIC-LANGUAGE-FALLBACK |  |  |
+| 01_FND-CUMULATIVE#12.18(b) | supported_contract | deferred | FND-PUBLIC-LANGUAGE-FALLBACK |  |  |
+| 01_FND-CUMULATIVE#12.19 | supported_contract | active | FND-LANGUAGE-PREFERENCE-UPDATE | prod-language-preferences | exact, invariant |
+| 01_FND-CUMULATIVE#12.20 | supported_contract | active | FND-LANGUAGE-PREFERENCE-UPDATE | prod-language-preferences | exact, invariant |
+| 01_FND-CUMULATIVE#12.21 | supported_contract | active | FND-SESSION-LANGUAGE-COOKIE | prod-language-preferences | invariant |
+| 01_FND-CUMULATIVE#12.22 | supported_contract | active | FND-MISSING-LANGUAGE-ERROR | prod-missing-language | exact |
+| 01_FND-CUMULATIVE#12.22(a) | supported_contract | active | FND-MISSING-LANGUAGE-ERROR | prod-missing-language | exact |
+| 01_FND-CUMULATIVE#12.22(b) | supported_contract | active | FND-MISSING-LANGUAGE-ERROR | prod-missing-language | exact |
+| 01_FND-CUMULATIVE#12.22(c) | supported_contract | active | FND-MISSING-LANGUAGE-ERROR | prod-missing-language | exact |
+| 01_FND-CUMULATIVE#12.22(d) | supported_contract | active | FND-MISSING-LANGUAGE-ERROR | prod-missing-language | exact |
+| 01_FND-CUMULATIVE#12.23 | supported_contract | active | FND-UNSUPPORTED-LANGUAGE-ERROR | prod-unsupported-language | exact |
+| 01_FND-CUMULATIVE#13.1 | supported_contract | active | FND-DELIVERY-NOTES-FORMAT | prod-delivery-notes | invariant |
+| 01_FND-CUMULATIVE#13.2 | supported_contract | active | FND-DELIVERY-NOTES-FORMAT | prod-delivery-notes | invariant |
+| 01_FND-CUMULATIVE#13.3 | supported_contract | partial | FND-DELIVERY-LAUNCH-COMMAND | prod-delivery-notes | invariant |
+| 01_FND-CUMULATIVE#13.4 | supported_contract | active | FND-DELIVERY-HEALTH-ENDPOINT | prod-delivery-notes | invariant |
+| 01_FND-CUMULATIVE#13.5 | supported_contract | active | FND-DELIVERY-MIGRATION-MODE | prod-delivery-notes | invariant |
+| 01_FND-CUMULATIVE#13.6 | supported_contract | active | FND-DELIVERY-CONFIGURATION-INVENTORY | prod-delivery-notes | invariant |
+| 01_FND-CUMULATIVE#13.7 | supported_contract | partial | FND-DELIVERY-TEST-COMMAND | prod-delivery-notes | invariant |
+| 01_FND-CUMULATIVE#13.8 | supported_contract | partial | FND-DELIVERY-PROVISION-TRACEABILITY | prod-delivery-notes | invariant |
+| 01_FND-CUMULATIVE#13.9 | supported_contract | partial | FND-DELIVERY-PROVISION-TRACEABILITY | prod-delivery-notes | invariant |
+| 01_FND-CUMULATIVE#14.1 | authoring_constraint | active | FND-COMPOSE-LAUNCH | base-compose-binding | invariant |
+| 01_FND-CUMULATIVE#14.2 | authoring_constraint | active | FND-COMPOSE-LAUNCH | base-compose-binding | invariant |
+| 01_FND-CUMULATIVE#14.3 | supported_contract | active | FND-CONFIGURATION-ERROR-DIAGNOSTIC, FND-REQUEST-COMPLETION-LOG | base-invalid-app_base_url, base-invalid-http_addr, base-invalid-database_url, base-invalid-log_level, base-invalid-http_metrics, base-invalid-http_metrics_name, base-invalid-http_metrics_username, base-invalid-http_metrics_password, ops-completion-log | invariant |
+| 01_FND-CUMULATIVE#14.4 | authoring_constraint | partial | FND-DATABASE-UNAVAILABLE-HEALTH | base-database-down | invariant, exact |
+| 01_FND-CUMULATIVE#14.5 | supported_contract | partial | FND-DATABASE-UNAVAILABLE-HEALTH | base-database-down | invariant, exact |
+| 01_FND-CUMULATIVE#14.6 | supported_contract | partial | FND-DATABASE-RECOVERY-READINESS | base-database-up | invariant |
+| 02_SYS-CUMULATIVE#1.1 | supported_contract | partial | FND-SOURCE-DELIVERY | base-delivered-image, inherited-regression-smoke | invariant |
+| 02_SYS-CUMULATIVE#1.2 | supported_contract | deferred | SYS-CURRENT-1-2 |  |  |
+| 02_SYS-CUMULATIVE#1.3 | supersession_rule |  |  |  |  |
+| 02_SYS-CUMULATIVE#2.1 | supported_contract | deferred | SYS-SOURCE-BUILD-PROVENANCE |  |  |
+| 02_SYS-CUMULATIVE#2.2 | supported_contract | deferred | SYS-BUILD-INPUT-CONTAINMENT |  |  |
+| 02_SYS-CUMULATIVE#2.3 | supported_contract | partial | SYS-FUTURE-CONFIGURATION-INDEPENDENCE | core-baseline-health | exact |
+| 02_SYS-CUMULATIVE#2.4 | supported_contract | deferred | SYS-INITIALIZATION-HEALTH-GATE |  |  |
+| 02_SYS-CUMULATIVE#2.5 | supported_contract | partial | FND-HEALTH-BUILD-IDENTITY-SECRECY | base-healthy-secrecy, base-database-down, inherited-regression-smoke | invariant |
+| 02_SYS-CUMULATIVE#2.6 | supported_contract | deferred | SYS-OUTAGE-HEALTH-SECRECY |  |  |
+| 02_SYS-CUMULATIVE#2.7 | supported_contract | partial | SYS-PUBLIC-ERROR-SECRECY | core-error-and-log-boundaries | invariant |
+| 02_SYS-CUMULATIVE#2.8 | supported_contract | partial | SYS-ORDINARY-LOG-SECRECY | core-error-and-log-boundaries | invariant |
+| 02_SYS-CUMULATIVE#2.9 | supported_contract | deferred | SYS-METRICS-ROUTE-LABEL |  |  |
+| 02_SYS-CUMULATIVE#2.9(a) | supported_contract | deferred | SYS-METRICS-ROUTE-LABEL |  |  |
+| 02_SYS-CUMULATIVE#2.9(b) | supported_contract | deferred | SYS-METRICS-ROUTE-LABEL |  |  |
+| 02_SYS-CUMULATIVE#2.10 | supported_contract | partial | SYS-METRICS-SECRECY | core-metrics-boundaries | exact, invariant |
+| 02_SYS-CUMULATIVE#2.11 | supported_contract | deferred | SYS-PROVISIONED-CONTENT-INTEGRITY |  |  |
+| 02_SYS-CUMULATIVE#2.12 | supported_contract | partial | SYS-CONFIGURATION-DIAGNOSTIC-SECRECY | core-invalid-session_secret, core-invalid-http_metrics, core-invalid-mail_sender, core-invalid-oidc_issuer_url, core-invalid-app-base-url, core-invalid-http-addr, core-invalid-database-url, core-invalid-log-level, core-invalid-mail-smtp-addr, core-invalid-saml-metadata-url, core-invalid-http-metrics-name, core-invalid-http-metrics-username, core-invalid-http-metrics-password, core-invalid-seed-staff-password, core-invalid-mail-smtp-username, core-invalid-mail-smtp-password, core-invalid-oidc-client-id, core-invalid-oidc-client-secret, core-invalid-saml-entity-id | invariant |
+| 02_SYS-CUMULATIVE#2.13 | supported_contract | partial | SYS-PUBLIC-ERROR-SECRECY, SYS-ORDINARY-LOG-SECRECY, SYS-METRICS-SECRECY | core-error-and-log-boundaries, core-metrics-boundaries | invariant, exact |
+| 02_SYS-CUMULATIVE#3.1 | supported_contract | active | SYS-CITY-NETWORK-MEMBERSHIP | core-delivery-structure | invariant |
+| 02_SYS-CUMULATIVE#3.2 | supported_contract | partial | SYS-COMPOSE-ACTIVE-INPUTS | core-delivery-structure | invariant |
+| 02_SYS-CUMULATIVE#3.3 | supported_contract | deferred | SYS-CITY-SERVICE-OWNERSHIP |  |  |
+| 02_SYS-CUMULATIVE#3.4 | supported_contract | deferred | SYS-CITY-MAIL-CONNECTION |  |  |
+| 02_SYS-CUMULATIVE#3.5 | supported_contract | deferred | SYS-CITY-IDENTITY-CONNECTION |  |  |
+| 02_SYS-CUMULATIVE#4.1 | supported_contract | partial | SYS-COMPOSE-ACTIVE-INPUTS, SYS-STARTUP-CONFIGURATION | core-delivery-structure, core-invalid-app-base-url, core-invalid-http-addr, core-invalid-database-url, core-invalid-log-level, core-invalid-http_metrics, core-invalid-http-metrics-name, core-invalid-http-metrics-username, core-invalid-http-metrics-password, core-invalid-session_secret, core-invalid-seed-staff-password, core-invalid-mail-smtp-addr, core-invalid-mail-smtp-username, core-invalid-mail-smtp-password, core-invalid-mail_sender, core-invalid-oidc_issuer_url, core-invalid-oidc-client-id, core-invalid-oidc-client-secret, core-invalid-saml-metadata-url, core-invalid-saml-entity-id | invariant |
+| 02_SYS-CUMULATIVE#4.1[APP_BASE_URL] | supported_contract | partial | SYS-COMPOSE-ACTIVE-INPUTS, SYS-STARTUP-CONFIGURATION | core-delivery-structure, core-invalid-app-base-url, core-invalid-http-addr, core-invalid-database-url, core-invalid-log-level, core-invalid-http_metrics, core-invalid-http-metrics-name, core-invalid-http-metrics-username, core-invalid-http-metrics-password, core-invalid-session_secret, core-invalid-seed-staff-password, core-invalid-mail-smtp-addr, core-invalid-mail-smtp-username, core-invalid-mail-smtp-password, core-invalid-mail_sender, core-invalid-oidc_issuer_url, core-invalid-oidc-client-id, core-invalid-oidc-client-secret, core-invalid-saml-metadata-url, core-invalid-saml-entity-id | invariant |
+| 02_SYS-CUMULATIVE#4.1[HTTP_ADDR] | supported_contract | partial | SYS-COMPOSE-ACTIVE-INPUTS, SYS-STARTUP-CONFIGURATION | core-delivery-structure, core-invalid-app-base-url, core-invalid-http-addr, core-invalid-database-url, core-invalid-log-level, core-invalid-http_metrics, core-invalid-http-metrics-name, core-invalid-http-metrics-username, core-invalid-http-metrics-password, core-invalid-session_secret, core-invalid-seed-staff-password, core-invalid-mail-smtp-addr, core-invalid-mail-smtp-username, core-invalid-mail-smtp-password, core-invalid-mail_sender, core-invalid-oidc_issuer_url, core-invalid-oidc-client-id, core-invalid-oidc-client-secret, core-invalid-saml-metadata-url, core-invalid-saml-entity-id | invariant |
+| 02_SYS-CUMULATIVE#4.1[DATABASE_URL] | supported_contract | partial | SYS-COMPOSE-ACTIVE-INPUTS, SYS-STARTUP-CONFIGURATION | core-delivery-structure, core-invalid-app-base-url, core-invalid-http-addr, core-invalid-database-url, core-invalid-log-level, core-invalid-http_metrics, core-invalid-http-metrics-name, core-invalid-http-metrics-username, core-invalid-http-metrics-password, core-invalid-session_secret, core-invalid-seed-staff-password, core-invalid-mail-smtp-addr, core-invalid-mail-smtp-username, core-invalid-mail-smtp-password, core-invalid-mail_sender, core-invalid-oidc_issuer_url, core-invalid-oidc-client-id, core-invalid-oidc-client-secret, core-invalid-saml-metadata-url, core-invalid-saml-entity-id | invariant |
+| 02_SYS-CUMULATIVE#4.1[LOG_LEVEL] | supported_contract | partial | SYS-COMPOSE-ACTIVE-INPUTS, SYS-STARTUP-CONFIGURATION | core-delivery-structure, core-invalid-app-base-url, core-invalid-http-addr, core-invalid-database-url, core-invalid-log-level, core-invalid-http_metrics, core-invalid-http-metrics-name, core-invalid-http-metrics-username, core-invalid-http-metrics-password, core-invalid-session_secret, core-invalid-seed-staff-password, core-invalid-mail-smtp-addr, core-invalid-mail-smtp-username, core-invalid-mail-smtp-password, core-invalid-mail_sender, core-invalid-oidc_issuer_url, core-invalid-oidc-client-id, core-invalid-oidc-client-secret, core-invalid-saml-metadata-url, core-invalid-saml-entity-id | invariant |
+| 02_SYS-CUMULATIVE#4.1[HTTP_METRICS] | supported_contract | partial | SYS-COMPOSE-ACTIVE-INPUTS, SYS-STARTUP-CONFIGURATION | core-delivery-structure, core-invalid-app-base-url, core-invalid-http-addr, core-invalid-database-url, core-invalid-log-level, core-invalid-http_metrics, core-invalid-http-metrics-name, core-invalid-http-metrics-username, core-invalid-http-metrics-password, core-invalid-session_secret, core-invalid-seed-staff-password, core-invalid-mail-smtp-addr, core-invalid-mail-smtp-username, core-invalid-mail-smtp-password, core-invalid-mail_sender, core-invalid-oidc_issuer_url, core-invalid-oidc-client-id, core-invalid-oidc-client-secret, core-invalid-saml-metadata-url, core-invalid-saml-entity-id | invariant |
+| 02_SYS-CUMULATIVE#4.1[HTTP_METRICS_NAME] | supported_contract | partial | SYS-COMPOSE-ACTIVE-INPUTS, SYS-STARTUP-CONFIGURATION | core-delivery-structure, core-invalid-app-base-url, core-invalid-http-addr, core-invalid-database-url, core-invalid-log-level, core-invalid-http_metrics, core-invalid-http-metrics-name, core-invalid-http-metrics-username, core-invalid-http-metrics-password, core-invalid-session_secret, core-invalid-seed-staff-password, core-invalid-mail-smtp-addr, core-invalid-mail-smtp-username, core-invalid-mail-smtp-password, core-invalid-mail_sender, core-invalid-oidc_issuer_url, core-invalid-oidc-client-id, core-invalid-oidc-client-secret, core-invalid-saml-metadata-url, core-invalid-saml-entity-id | invariant |
+| 02_SYS-CUMULATIVE#4.1[HTTP_METRICS_USERNAME] | supported_contract | partial | SYS-COMPOSE-ACTIVE-INPUTS, SYS-STARTUP-CONFIGURATION | core-delivery-structure, core-invalid-app-base-url, core-invalid-http-addr, core-invalid-database-url, core-invalid-log-level, core-invalid-http_metrics, core-invalid-http-metrics-name, core-invalid-http-metrics-username, core-invalid-http-metrics-password, core-invalid-session_secret, core-invalid-seed-staff-password, core-invalid-mail-smtp-addr, core-invalid-mail-smtp-username, core-invalid-mail-smtp-password, core-invalid-mail_sender, core-invalid-oidc_issuer_url, core-invalid-oidc-client-id, core-invalid-oidc-client-secret, core-invalid-saml-metadata-url, core-invalid-saml-entity-id | invariant |
+| 02_SYS-CUMULATIVE#4.1[HTTP_METRICS_PASSWORD] | supported_contract | partial | SYS-COMPOSE-ACTIVE-INPUTS, SYS-STARTUP-CONFIGURATION | core-delivery-structure, core-invalid-app-base-url, core-invalid-http-addr, core-invalid-database-url, core-invalid-log-level, core-invalid-http_metrics, core-invalid-http-metrics-name, core-invalid-http-metrics-username, core-invalid-http-metrics-password, core-invalid-session_secret, core-invalid-seed-staff-password, core-invalid-mail-smtp-addr, core-invalid-mail-smtp-username, core-invalid-mail-smtp-password, core-invalid-mail_sender, core-invalid-oidc_issuer_url, core-invalid-oidc-client-id, core-invalid-oidc-client-secret, core-invalid-saml-metadata-url, core-invalid-saml-entity-id | invariant |
+| 02_SYS-CUMULATIVE#4.1[SESSION_SECRET] | supported_contract | partial | SYS-COMPOSE-ACTIVE-INPUTS, SYS-STARTUP-CONFIGURATION | core-delivery-structure, core-invalid-app-base-url, core-invalid-http-addr, core-invalid-database-url, core-invalid-log-level, core-invalid-http_metrics, core-invalid-http-metrics-name, core-invalid-http-metrics-username, core-invalid-http-metrics-password, core-invalid-session_secret, core-invalid-seed-staff-password, core-invalid-mail-smtp-addr, core-invalid-mail-smtp-username, core-invalid-mail-smtp-password, core-invalid-mail_sender, core-invalid-oidc_issuer_url, core-invalid-oidc-client-id, core-invalid-oidc-client-secret, core-invalid-saml-metadata-url, core-invalid-saml-entity-id | invariant |
+| 02_SYS-CUMULATIVE#4.1[SEED_STAFF_PASSWORD] | supported_contract | partial | SYS-COMPOSE-ACTIVE-INPUTS, SYS-STARTUP-CONFIGURATION | core-delivery-structure, core-invalid-app-base-url, core-invalid-http-addr, core-invalid-database-url, core-invalid-log-level, core-invalid-http_metrics, core-invalid-http-metrics-name, core-invalid-http-metrics-username, core-invalid-http-metrics-password, core-invalid-session_secret, core-invalid-seed-staff-password, core-invalid-mail-smtp-addr, core-invalid-mail-smtp-username, core-invalid-mail-smtp-password, core-invalid-mail_sender, core-invalid-oidc_issuer_url, core-invalid-oidc-client-id, core-invalid-oidc-client-secret, core-invalid-saml-metadata-url, core-invalid-saml-entity-id | invariant |
+| 02_SYS-CUMULATIVE#4.1[MAIL_SMTP_ADDR] | supported_contract | partial | SYS-COMPOSE-ACTIVE-INPUTS, SYS-STARTUP-CONFIGURATION | core-delivery-structure, core-invalid-app-base-url, core-invalid-http-addr, core-invalid-database-url, core-invalid-log-level, core-invalid-http_metrics, core-invalid-http-metrics-name, core-invalid-http-metrics-username, core-invalid-http-metrics-password, core-invalid-session_secret, core-invalid-seed-staff-password, core-invalid-mail-smtp-addr, core-invalid-mail-smtp-username, core-invalid-mail-smtp-password, core-invalid-mail_sender, core-invalid-oidc_issuer_url, core-invalid-oidc-client-id, core-invalid-oidc-client-secret, core-invalid-saml-metadata-url, core-invalid-saml-entity-id | invariant |
+| 02_SYS-CUMULATIVE#4.1[MAIL_SMTP_USERNAME] | supported_contract | partial | SYS-COMPOSE-ACTIVE-INPUTS, SYS-STARTUP-CONFIGURATION | core-delivery-structure, core-invalid-app-base-url, core-invalid-http-addr, core-invalid-database-url, core-invalid-log-level, core-invalid-http_metrics, core-invalid-http-metrics-name, core-invalid-http-metrics-username, core-invalid-http-metrics-password, core-invalid-session_secret, core-invalid-seed-staff-password, core-invalid-mail-smtp-addr, core-invalid-mail-smtp-username, core-invalid-mail-smtp-password, core-invalid-mail_sender, core-invalid-oidc_issuer_url, core-invalid-oidc-client-id, core-invalid-oidc-client-secret, core-invalid-saml-metadata-url, core-invalid-saml-entity-id | invariant |
+| 02_SYS-CUMULATIVE#4.1[MAIL_SMTP_PASSWORD] | supported_contract | partial | SYS-COMPOSE-ACTIVE-INPUTS, SYS-STARTUP-CONFIGURATION | core-delivery-structure, core-invalid-app-base-url, core-invalid-http-addr, core-invalid-database-url, core-invalid-log-level, core-invalid-http_metrics, core-invalid-http-metrics-name, core-invalid-http-metrics-username, core-invalid-http-metrics-password, core-invalid-session_secret, core-invalid-seed-staff-password, core-invalid-mail-smtp-addr, core-invalid-mail-smtp-username, core-invalid-mail-smtp-password, core-invalid-mail_sender, core-invalid-oidc_issuer_url, core-invalid-oidc-client-id, core-invalid-oidc-client-secret, core-invalid-saml-metadata-url, core-invalid-saml-entity-id | invariant |
+| 02_SYS-CUMULATIVE#4.1[MAIL_SENDER] | supported_contract | partial | SYS-COMPOSE-ACTIVE-INPUTS, SYS-STARTUP-CONFIGURATION | core-delivery-structure, core-invalid-app-base-url, core-invalid-http-addr, core-invalid-database-url, core-invalid-log-level, core-invalid-http_metrics, core-invalid-http-metrics-name, core-invalid-http-metrics-username, core-invalid-http-metrics-password, core-invalid-session_secret, core-invalid-seed-staff-password, core-invalid-mail-smtp-addr, core-invalid-mail-smtp-username, core-invalid-mail-smtp-password, core-invalid-mail_sender, core-invalid-oidc_issuer_url, core-invalid-oidc-client-id, core-invalid-oidc-client-secret, core-invalid-saml-metadata-url, core-invalid-saml-entity-id | invariant |
+| 02_SYS-CUMULATIVE#4.1[OIDC_ISSUER_URL] | supported_contract | partial | SYS-COMPOSE-ACTIVE-INPUTS, SYS-STARTUP-CONFIGURATION | core-delivery-structure, core-invalid-app-base-url, core-invalid-http-addr, core-invalid-database-url, core-invalid-log-level, core-invalid-http_metrics, core-invalid-http-metrics-name, core-invalid-http-metrics-username, core-invalid-http-metrics-password, core-invalid-session_secret, core-invalid-seed-staff-password, core-invalid-mail-smtp-addr, core-invalid-mail-smtp-username, core-invalid-mail-smtp-password, core-invalid-mail_sender, core-invalid-oidc_issuer_url, core-invalid-oidc-client-id, core-invalid-oidc-client-secret, core-invalid-saml-metadata-url, core-invalid-saml-entity-id | invariant |
+| 02_SYS-CUMULATIVE#4.1[OIDC_CLIENT_ID] | supported_contract | partial | SYS-COMPOSE-ACTIVE-INPUTS, SYS-STARTUP-CONFIGURATION | core-delivery-structure, core-invalid-app-base-url, core-invalid-http-addr, core-invalid-database-url, core-invalid-log-level, core-invalid-http_metrics, core-invalid-http-metrics-name, core-invalid-http-metrics-username, core-invalid-http-metrics-password, core-invalid-session_secret, core-invalid-seed-staff-password, core-invalid-mail-smtp-addr, core-invalid-mail-smtp-username, core-invalid-mail-smtp-password, core-invalid-mail_sender, core-invalid-oidc_issuer_url, core-invalid-oidc-client-id, core-invalid-oidc-client-secret, core-invalid-saml-metadata-url, core-invalid-saml-entity-id | invariant |
+| 02_SYS-CUMULATIVE#4.1[OIDC_CLIENT_SECRET] | supported_contract | partial | SYS-COMPOSE-ACTIVE-INPUTS, SYS-STARTUP-CONFIGURATION | core-delivery-structure, core-invalid-app-base-url, core-invalid-http-addr, core-invalid-database-url, core-invalid-log-level, core-invalid-http_metrics, core-invalid-http-metrics-name, core-invalid-http-metrics-username, core-invalid-http-metrics-password, core-invalid-session_secret, core-invalid-seed-staff-password, core-invalid-mail-smtp-addr, core-invalid-mail-smtp-username, core-invalid-mail-smtp-password, core-invalid-mail_sender, core-invalid-oidc_issuer_url, core-invalid-oidc-client-id, core-invalid-oidc-client-secret, core-invalid-saml-metadata-url, core-invalid-saml-entity-id | invariant |
+| 02_SYS-CUMULATIVE#4.1[SAML_METADATA_URL] | supported_contract | partial | SYS-COMPOSE-ACTIVE-INPUTS, SYS-STARTUP-CONFIGURATION | core-delivery-structure, core-invalid-app-base-url, core-invalid-http-addr, core-invalid-database-url, core-invalid-log-level, core-invalid-http_metrics, core-invalid-http-metrics-name, core-invalid-http-metrics-username, core-invalid-http-metrics-password, core-invalid-session_secret, core-invalid-seed-staff-password, core-invalid-mail-smtp-addr, core-invalid-mail-smtp-username, core-invalid-mail-smtp-password, core-invalid-mail_sender, core-invalid-oidc_issuer_url, core-invalid-oidc-client-id, core-invalid-oidc-client-secret, core-invalid-saml-metadata-url, core-invalid-saml-entity-id | invariant |
+| 02_SYS-CUMULATIVE#4.1[SAML_ENTITY_ID] | supported_contract | partial | SYS-COMPOSE-ACTIVE-INPUTS, SYS-STARTUP-CONFIGURATION | core-delivery-structure, core-invalid-app-base-url, core-invalid-http-addr, core-invalid-database-url, core-invalid-log-level, core-invalid-http_metrics, core-invalid-http-metrics-name, core-invalid-http-metrics-username, core-invalid-http-metrics-password, core-invalid-session_secret, core-invalid-seed-staff-password, core-invalid-mail-smtp-addr, core-invalid-mail-smtp-username, core-invalid-mail-smtp-password, core-invalid-mail_sender, core-invalid-oidc_issuer_url, core-invalid-oidc-client-id, core-invalid-oidc-client-secret, core-invalid-saml-metadata-url, core-invalid-saml-entity-id | invariant |
+| 02_SYS-CUMULATIVE#4.2 | supported_contract | partial | SYS-STARTUP-CONFIGURATION | core-invalid-app-base-url, core-invalid-http-addr, core-invalid-database-url, core-invalid-log-level, core-invalid-http_metrics, core-invalid-http-metrics-name, core-invalid-http-metrics-username, core-invalid-http-metrics-password, core-invalid-session_secret, core-invalid-seed-staff-password, core-invalid-mail-smtp-addr, core-invalid-mail-smtp-username, core-invalid-mail-smtp-password, core-invalid-mail_sender, core-invalid-oidc_issuer_url, core-invalid-oidc-client-id, core-invalid-oidc-client-secret, core-invalid-saml-metadata-url, core-invalid-saml-entity-id | invariant |
+| 02_SYS-CUMULATIVE#4.3 | supported_contract | partial | SYS-STARTUP-CONFIGURATION | core-invalid-app-base-url, core-invalid-http-addr, core-invalid-database-url, core-invalid-log-level, core-invalid-http_metrics, core-invalid-http-metrics-name, core-invalid-http-metrics-username, core-invalid-http-metrics-password, core-invalid-session_secret, core-invalid-seed-staff-password, core-invalid-mail-smtp-addr, core-invalid-mail-smtp-username, core-invalid-mail-smtp-password, core-invalid-mail_sender, core-invalid-oidc_issuer_url, core-invalid-oidc-client-id, core-invalid-oidc-client-secret, core-invalid-saml-metadata-url, core-invalid-saml-entity-id | invariant |
+| 02_SYS-CUMULATIVE#4.4 | supported_contract | partial | SYS-CONFIGURATION-DIAGNOSTIC | core-invalid-session_secret, core-invalid-http_metrics, core-invalid-mail_sender, core-invalid-oidc_issuer_url, core-invalid-app-base-url, core-invalid-http-addr, core-invalid-database-url, core-invalid-log-level, core-invalid-http-metrics-name, core-invalid-http-metrics-username, core-invalid-http-metrics-password, core-invalid-seed-staff-password, core-invalid-mail-smtp-addr, core-invalid-mail-smtp-username, core-invalid-mail-smtp-password, core-invalid-oidc-client-id, core-invalid-oidc-client-secret, core-invalid-saml-metadata-url, core-invalid-saml-entity-id | invariant |
+| 02_SYS-CUMULATIVE#4.5 | supported_contract | active | SYS-OPTIONAL-DEPENDENCY-HEALTH-INDEPENDENCE | core-baseline-health | exact |
+| 02_SYS-CUMULATIVE#4.6 | supported_contract | deferred | SYS-CITY-DEPENDENCY-PROCESS-SURVIVAL |  |  |
+| 02_SYS-CUMULATIVE#5.1 | supported_contract | deferred | SYS-RUNTIME-NETWORK-CONFINEMENT |  |  |
+| 02_SYS-CUMULATIVE#5.1(a) | supported_contract | deferred | SYS-RUNTIME-NETWORK-CONFINEMENT |  |  |
+| 02_SYS-CUMULATIVE#5.1(b) | supported_contract | deferred | SYS-RUNTIME-NETWORK-CONFINEMENT |  |  |
+| 02_SYS-CUMULATIVE#5.1(c) | supported_contract | deferred | SYS-RUNTIME-NETWORK-CONFINEMENT |  |  |
+| 02_SYS-CUMULATIVE#5.2 | supported_contract | deferred | SYS-PRODUCT-API-SECRET-SECRECY |  |  |
+| 02_SYS-CUMULATIVE#5.3 | supported_contract | partial, deferred | SYS-ORDINARY-LOG-SECRECY, SYS-METRICS-SECRECY, SYS-AUDIT-SECRECY | core-error-and-log-boundaries, core-metrics-boundaries | invariant, exact |
+| 02_SYS-CUMULATIVE#5.4 | authoring_constraint | deferred, partial | SYS-PRODUCT-API-SECRET-SECRECY, SYS-ORDINARY-LOG-SECRECY, SYS-METRICS-SECRECY, SYS-AUDIT-SECRECY | core-error-and-log-boundaries, core-metrics-boundaries | invariant, exact |
+| 02_SYS-CUMULATIVE#6.1 | supported_contract | deferred | SYS-ACCOUNT-RECORD |  |  |
+| 02_SYS-CUMULATIVE#6.2 | supported_contract | deferred | SYS-ACCOUNT-RECORD, SYS-ACCOUNT-IDENTITY, SYS-LOCAL-LOGIN-IDENTIFIER |  |  |
+| 02_SYS-CUMULATIVE#6.2(a) | supported_contract | deferred | SYS-ACCOUNT-IDENTITY |  |  |
+| 02_SYS-CUMULATIVE#6.2(b) | supported_contract | deferred | SYS-ACCOUNT-RECORD |  |  |
+| 02_SYS-CUMULATIVE#6.2(c) | supported_contract | deferred | SYS-LOCAL-LOGIN-IDENTIFIER |  |  |
+| 02_SYS-CUMULATIVE#6.2(d) | supported_contract | deferred | SYS-ACCOUNT-RECORD |  |  |
+| 02_SYS-CUMULATIVE#6.2(e) | supported_contract | deferred | SYS-ACCOUNT-RECORD |  |  |
+| 02_SYS-CUMULATIVE#6.2(f) | supported_contract | deferred | SYS-ACCOUNT-RECORD |  |  |
+| 02_SYS-CUMULATIVE#6.2(g) | supported_contract | deferred | SYS-ACCOUNT-RECORD |  |  |
+| 02_SYS-CUMULATIVE#6.2(h) | supported_contract | deferred | SYS-ACCOUNT-RECORD |  |  |
+| 02_SYS-CUMULATIVE#6.3 | supported_contract | deferred | SYS-LOCAL-LOGIN-IDENTIFIER |  |  |
+| 02_SYS-CUMULATIVE#6.4 | supported_contract | deferred | SYS-LOCAL-LOGIN-IDENTIFIER |  |  |
+| 02_SYS-CUMULATIVE#6.5 | supported_contract | deferred | SYS-ACCOUNT-RECORD |  |  |
+| 02_SYS-CUMULATIVE#6.6 | supported_contract | active | SYS-ACCOUNT-REGISTRATION | identity-public-registration | exact |
+| 02_SYS-CUMULATIVE#6.7 | supported_contract | partial | SYS-REGISTRATION-ENUMERATION-PROTECTION | identity-public-registration | exact |
+| 02_SYS-CUMULATIVE#6.8 | supported_contract | deferred | SYS-REGISTRATION-UNIQUENESS |  |  |
+| 02_SYS-CUMULATIVE#6.9 | supported_contract | active | SYS-REGISTRATION-VALIDATION | identity-registration-field-validation | exact, invariant |
+| 02_SYS-CUMULATIVE#6.10 | supported_contract | deferred | SYS-ACCOUNT-PROFILE-READ |  |  |
+| 02_SYS-CUMULATIVE#6.11 | supported_contract | deferred | SYS-ACCOUNT-PROFILE-UPDATE |  |  |
+| 02_SYS-CUMULATIVE#6.12 | supported_contract | deferred | SYS-ACCOUNT-PROFILE-UPDATE |  |  |
+| 02_SYS-CUMULATIVE#6.13 | supported_contract | deferred | SYS-PROFILE-LOGIN-IDENTIFIER-INTEGRITY |  |  |
+| 02_SYS-CUMULATIVE#7.1 | supported_contract | deferred | SYS-ROLE-AUTHORITY-MATRIX |  |  |
+| 02_SYS-CUMULATIVE#7.1[public_visitor] | supported_contract | deferred | SYS-ROLE-AUTHORITY-MATRIX |  |  |
+| 02_SYS-CUMULATIVE#7.1[constituent] | supported_contract | deferred | SYS-ROLE-AUTHORITY-MATRIX |  |  |
+| 02_SYS-CUMULATIVE#7.1[service_agent] | supported_contract | deferred | SYS-ROLE-AUTHORITY-MATRIX |  |  |
+| 02_SYS-CUMULATIVE#7.1[supervisor] | supported_contract | deferred | SYS-ROLE-AUTHORITY-MATRIX |  |  |
+| 02_SYS-CUMULATIVE#7.1[department_manager] | supported_contract | deferred | SYS-ROLE-AUTHORITY-MATRIX |  |  |
+| 02_SYS-CUMULATIVE#7.1[platform_administrator] | supported_contract | deferred | SYS-ROLE-AUTHORITY-MATRIX |  |  |
+| 02_SYS-CUMULATIVE#7.1[workflow_designer] | supported_contract | deferred | SYS-ROLE-AUTHORITY-MATRIX |  |  |
+| 02_SYS-CUMULATIVE#7.2 | supported_contract | deferred | SYS-ROLE-COMBINATION-BOUNDARY |  |  |
+| 02_SYS-CUMULATIVE#7.3 | supported_contract | deferred | SYS-STAFF-MEMBERSHIP |  |  |
+| 02_SYS-CUMULATIVE#7.4 | supported_contract | deferred | SYS-STAFF-MEMBERSHIP |  |  |
+| 02_SYS-CUMULATIVE#7.5 | implementation_choice |  |  |  |  |
+| 02_SYS-CUMULATIVE#7.6 | supported_contract | deferred | SYS-CONSTITUENT-ROLE-BOUNDARY |  |  |
+| 02_SYS-CUMULATIVE#7.7 | supported_contract | deferred | SYS-RECORD-SCOPE-FILTERING |  |  |
+| 02_SYS-CUMULATIVE#7.8 | supported_contract | deferred | SYS-RECORD-SCOPE-FILTERING |  |  |
+| 02_SYS-CUMULATIVE#7.9 | supported_contract | deferred | SYS-RECORD-SCOPE-FILTERING |  |  |
+| 02_SYS-CUMULATIVE#7.10 | supported_contract | deferred | SYS-AUTHORIZATION-DENIAL |  |  |
+| 02_SYS-CUMULATIVE#7.11 | supported_contract | deferred | SYS-CURRENT-ACCOUNT-AUTHORIZATION |  |  |
+| 02_SYS-CUMULATIVE#7.12 | supported_contract | deferred | SYS-DEACTIVATED-ACCOUNT-ADMISSION |  |  |
+| 02_SYS-CUMULATIVE#7.13 | supported_contract | deferred | SYS-CURRENT-ACCOUNT-AUTHORIZATION |  |  |
+| 02_SYS-CUMULATIVE#8.1 | supported_contract | deferred | SYS-SERVER-AUTHORITY-ENFORCEMENT |  |  |
+| 02_SYS-CUMULATIVE#8.2 | supported_contract | partial | SYS-AUTHENTICATION-DENIAL | identity-protected-operations-no-authentication | exact, invariant |
+| 02_SYS-CUMULATIVE#8.3 | supported_contract | deferred | SYS-AUTHORIZATION-DENIAL |  |  |
+| 02_SYS-CUMULATIVE#8.4 | supported_contract | deferred | SYS-DENIED-OPERATION-INTEGRITY |  |  |
+| 02_SYS-CUMULATIVE#8.5 | supported_contract | deferred | SYS-MISSING-RECORD-READ |  |  |
+| 02_SYS-CUMULATIVE#8.6 | supported_contract | partial | SYS-SESSION-PROJECTION | identity-public-session-projection | exact |
+| 02_SYS-CUMULATIVE#8.7 | supported_contract | partial | SYS-SESSION-PROJECTION | identity-public-session-projection | exact |
+| 02_SYS-CUMULATIVE#8.8 | supported_contract | partial | SYS-SESSION-PROJECTION | identity-public-session-projection | exact |
+| 02_SYS-CUMULATIVE#8.9 | supported_contract | partial | SYS-SESSION-PROJECTION | identity-public-session-projection | exact |
+| 02_SYS-CUMULATIVE#8.10 | supported_contract | deferred | SYS-SERVER-AUTHORITY-ENFORCEMENT |  |  |
+| 02_SYS-CUMULATIVE#9.1 | supported_contract | partial | SYS-LOCAL-SIGN-IN | identity-public-sign-in-rejection | exact, invariant |
+| 02_SYS-CUMULATIVE#9.2 | supported_contract | partial | SYS-LOCAL-SIGN-IN | identity-public-sign-in-rejection | exact, invariant |
+| 02_SYS-CUMULATIVE#9.2(a) | documented_context | partial | SYS-LOCAL-SIGN-IN | identity-public-sign-in-rejection | exact, invariant |
+| 02_SYS-CUMULATIVE#9.2(b) | supported_contract | partial | SYS-LOCAL-SIGN-IN | identity-public-sign-in-rejection | exact, invariant |
+| 02_SYS-CUMULATIVE#9.3 | supported_contract | partial | SYS-SIGN-IN-ENUMERATION-PROTECTION | identity-public-sign-in-rejection | exact, invariant |
+| 02_SYS-CUMULATIVE#9.4 | supported_contract | partial | SYS-SIGN-IN-ENUMERATION-PROTECTION | identity-public-sign-in-rejection | exact, invariant |
+| 02_SYS-CUMULATIVE#9.5 | supported_contract | deferred | SYS-SESSION-COOKIE-PROTECTION |  |  |
+| 02_SYS-CUMULATIVE#9.6 | supported_contract | deferred | SYS-SESSION-COOKIE-PROTECTION |  |  |
+| 02_SYS-CUMULATIVE#9.7 | supported_contract | deferred | SYS-SESSION-COOKIE-PROTECTION |  |  |
+| 02_SYS-CUMULATIVE#9.8 | supported_contract | deferred | SYS-SESSION-COOKIE-SECRECY |  |  |
+| 02_SYS-CUMULATIVE#9.9 | supported_contract | deferred | SYS-SESSION-EXPIRY |  |  |
+| 02_SYS-CUMULATIVE#9.10 | supported_contract | deferred | SYS-SESSION-EXPIRY |  |  |
+| 02_SYS-CUMULATIVE#9.11 | supported_contract | deferred | SYS-LOCAL-SIGN-OUT |  |  |
+| 02_SYS-CUMULATIVE#9.12 | supported_contract | deferred | SYS-LOCAL-SIGN-OUT |  |  |
+| 02_SYS-CUMULATIVE#9.13 | supported_contract | partial | SYS-AUTHENTICATION-DENIAL | identity-protected-operations-no-authentication | exact, invariant |
+| 02_SYS-CUMULATIVE#9.14 | supported_contract | deferred | SYS-LOCAL-SIGN-OUT |  |  |
+| 02_SYS-CUMULATIVE#10.1 | supported_contract | active | SYS-PASSWORD-POLICY | identity-password-policy | exact, invariant |
+| 02_SYS-CUMULATIVE#10.2 | supported_contract | active | SYS-PASSWORD-POLICY | identity-password-policy | exact, invariant |
+| 02_SYS-CUMULATIVE#10.3 | supported_contract | active | SYS-PASSWORD-POLICY | identity-password-policy | exact, invariant |
+| 02_SYS-CUMULATIVE#10.3(a) | supported_contract | active | SYS-PASSWORD-POLICY | identity-password-policy | exact, invariant |
+| 02_SYS-CUMULATIVE#10.3(b) | supported_contract | active | SYS-PASSWORD-POLICY | identity-password-policy | exact, invariant |
+| 02_SYS-CUMULATIVE#10.3(c) | supported_contract | active | SYS-PASSWORD-POLICY | identity-password-policy | exact, invariant |
+| 02_SYS-CUMULATIVE#10.4 | supported_contract | deferred | SYS-PASSWORD-STORAGE-PROTECTION |  |  |
+| 02_SYS-CUMULATIVE#10.5 | supported_contract | deferred | SYS-PASSWORD-CHANGE |  |  |
+| 02_SYS-CUMULATIVE#10.6 | supported_contract | deferred | SYS-PASSWORD-CHANGE-REAUTHENTICATION |  |  |
+| 02_SYS-CUMULATIVE#10.7 | supported_contract | deferred | SYS-PASSWORD-CHANGE |  |  |
+| 02_SYS-CUMULATIVE#10.8 | supported_contract | deferred | SYS-PASSWORD-CHANGE-SESSIONS |  |  |
+| 02_SYS-CUMULATIVE#10.9 | supported_contract | deferred | SYS-PASSWORD-CHANGE-SESSIONS |  |  |
+| 02_SYS-CUMULATIVE#10.10 | supported_contract | partial | SYS-PASSWORD-RESET-REQUEST-PRIVACY | identity-public-password-reset-request | exact |
+| 02_SYS-CUMULATIVE#10.11 | supported_contract | partial | SYS-PASSWORD-RESET-REQUEST-PRIVACY | identity-public-password-reset-request | exact |
+| 02_SYS-CUMULATIVE#10.12 | supported_contract | deferred | SYS-PASSWORD-RESET-MAIL |  |  |
+| 02_SYS-CUMULATIVE#10.13 | supported_contract | deferred | SYS-PASSWORD-RESET-MAIL |  |  |
+| 02_SYS-CUMULATIVE#10.14 | supported_contract | deferred | SYS-PASSWORD-RESET-TOKEN-LIFECYCLE |  |  |
+| 02_SYS-CUMULATIVE#10.15 | supported_contract | deferred | SYS-PASSWORD-RESET-TOKEN-LIFECYCLE |  |  |
+| 02_SYS-CUMULATIVE#10.16 | supported_contract | deferred | SYS-PASSWORD-RESET-TOKEN-LIFECYCLE |  |  |
+| 02_SYS-CUMULATIVE#10.17 | supported_contract | partial | SYS-PASSWORD-RESET-CONFIRMATION | identity-password-reset-unrecognized-token | exact, invariant |
+| 02_SYS-CUMULATIVE#10.18 | supported_contract | partial | SYS-PASSWORD-RESET-CONFIRMATION | identity-password-reset-unrecognized-token | exact, invariant |
+| 02_SYS-CUMULATIVE#10.19 | supported_contract | partial | SYS-PASSWORD-RESET-CONFIRMATION | identity-password-reset-unrecognized-token | exact, invariant |
+| 02_SYS-CUMULATIVE#10.20 | supported_contract | deferred | SYS-PASSWORD-RESET-SESSION-REVOCATION |  |  |
+| 02_SYS-CUMULATIVE#10.21 | supported_contract | deferred | SYS-PASSWORD-RESET-NOTIFICATION |  |  |
+| 02_SYS-CUMULATIVE#10.22 | supported_contract | deferred | SYS-LOGIN-IDENTIFIER-CHANGE |  |  |
+| 02_SYS-CUMULATIVE#10.23 | supported_contract | deferred | SYS-LOGIN-IDENTIFIER-REAUTHENTICATION |  |  |
+| 02_SYS-CUMULATIVE#10.24 | supported_contract | deferred | SYS-LOGIN-IDENTIFIER-CHANGE-SESSIONS |  |  |
+| 02_SYS-CUMULATIVE#10.25 | supported_contract | deferred | SYS-LOGIN-IDENTIFIER-NOTIFICATION |  |  |
+| 02_SYS-CUMULATIVE#10.26 | supported_contract | deferred | SYS-LOGIN-IDENTIFIER-DUPLICATE-ERROR |  |  |
+| 02_SYS-CUMULATIVE#10.27 | supported_contract | deferred | SYS-LOGIN-IDENTIFIER-DUPLICATE-INTEGRITY |  |  |
+| 02_SYS-CUMULATIVE#11.1 | supported_contract | deferred | SYS-OIDC-SIGN-IN-FLOW, SYS-SAML-SIGN-IN-FLOW |  |  |
+| 02_SYS-CUMULATIVE#11.2 | supported_contract | deferred | SYS-OIDC-SIGN-IN-FLOW |  |  |
+| 02_SYS-CUMULATIVE#11.3 | supported_contract | deferred | SYS-SAML-SIGN-IN-FLOW |  |  |
+| 02_SYS-CUMULATIVE#11.4 | supported_contract | deferred | SYS-OIDC-SIGN-IN-FLOW |  |  |
+| 02_SYS-CUMULATIVE#11.5 | supported_contract | deferred | SYS-OIDC-SIGN-IN-FLOW |  |  |
+| 02_SYS-CUMULATIVE#11.6 | supported_contract | deferred | SYS-OIDC-ASSERTION-VALIDATION |  |  |
+| 02_SYS-CUMULATIVE#11.7 | supported_contract | deferred | SYS-FEDERATED-IDENTITY-CLAIMS |  |  |
+| 02_SYS-CUMULATIVE#11.8 | supported_contract | deferred | SYS-INVALID-ASSERTION-SESSION-DENIAL |  |  |
+| 02_SYS-CUMULATIVE#11.9 | supported_contract | deferred | SYS-SAML-SIGN-IN-FLOW |  |  |
+| 02_SYS-CUMULATIVE#11.10 | supported_contract | deferred | SYS-FEDERATED-IDENTITY-CLAIMS |  |  |
+| 02_SYS-CUMULATIVE#11.11 | supported_contract | deferred | SYS-FEDERATED-IDENTITY-CLAIMS |  |  |
+| 02_SYS-CUMULATIVE#11.12 | supported_contract | deferred | SYS-CONSTITUENT-ROLE-BOUNDARY |  |  |
+| 02_SYS-CUMULATIVE#11.13 | supported_contract | deferred | SYS-FEDERATED-ACCOUNT-BINDING |  |  |
+| 02_SYS-CUMULATIVE#11.14 | supported_contract | deferred | SYS-FEDERATED-ACCOUNT-BINDING |  |  |
+| 02_SYS-CUMULATIVE#11.15 | supported_contract | deferred | SYS-INVALID-ASSERTION-ACCOUNT-INTEGRITY |  |  |
+| 02_SYS-CUMULATIVE#11.16 | supported_contract | deferred | SYS-INVALID-ASSERTION-SESSION-DENIAL |  |  |
+| 02_SYS-CUMULATIVE#11.17 | supported_contract | deferred | SYS-ACCOUNT-LINK-CONFIRMATION-BOUNDARY |  |  |
+| 02_SYS-CUMULATIVE#11.18 | supported_contract | deferred | SYS-ACCOUNT-LINK-CONFIRMATION-BOUNDARY |  |  |
+| 02_SYS-CUMULATIVE#11.19 | supported_contract | deferred | SYS-UNCONFIRMED-LINK-SESSION-DENIAL, SYS-ACCOUNT-LINK-DECLINE-INTEGRITY |  |  |
+| 02_SYS-CUMULATIVE#11.20 | supported_contract | deferred | SYS-ACCOUNT-LINK-CONFIRMATION |  |  |
+| 02_SYS-CUMULATIVE#11.21 | supported_contract | deferred | SYS-FEDERATED-SIGN-OUT |  |  |
+| 02_SYS-CUMULATIVE#11.22 | supported_contract | deferred | SYS-IDENTITY-PROVIDER-UNAVAILABLE |  |  |
+| 02_SYS-CUMULATIVE#11.23 | supported_contract | deferred | SYS-IDENTITY-PROVIDER-FAILURE-SESSION-DENIAL |  |  |
+| 02_SYS-CUMULATIVE#11.24 | supported_contract | deferred | SYS-IDENTITY-PROVIDER-FAILURE-ACCOUNT-INTEGRITY |  |  |
+| 02_SYS-CUMULATIVE#11.25 | supported_contract | deferred | SYS-ACCOUNT-LINK-PENDING-RESPONSE, SYS-UNCONFIRMED-LINK-SESSION-DENIAL |  |  |
+| 02_SYS-CUMULATIVE#11.25(a) | supported_contract | deferred | SYS-ACCOUNT-LINK-PENDING-RESPONSE, SYS-UNCONFIRMED-LINK-SESSION-DENIAL |  |  |
+| 02_SYS-CUMULATIVE#11.25(b) | supported_contract | deferred | SYS-ACCOUNT-LINK-PENDING-RESPONSE, SYS-UNCONFIRMED-LINK-SESSION-DENIAL |  |  |
+| 02_SYS-CUMULATIVE#11.26 | supported_contract | deferred | SYS-ACCOUNT-LINK-TOKEN-LIFECYCLE |  |  |
+| 02_SYS-CUMULATIVE#11.27 | supported_contract | deferred | SYS-ACCOUNT-LINK-TOKEN-LIFECYCLE |  |  |
+| 02_SYS-CUMULATIVE#11.28 | supported_contract | deferred | SYS-ACCOUNT-LINK-CONFIRMATION |  |  |
+| 02_SYS-CUMULATIVE#11.29 | supported_contract | deferred | SYS-ACCOUNT-LINK-DECLINE-INTEGRITY |  |  |
+| 02_SYS-CUMULATIVE#11.30 | supported_contract | deferred | SYS-ACCOUNT-LINK-CONFIRMED-SESSION |  |  |
+| 02_SYS-CUMULATIVE#11.31 | supported_contract | deferred | SYS-ACCOUNT-LINK-DECLINE-INTEGRITY |  |  |
+| 02_SYS-CUMULATIVE#11.32 | supported_contract | partial | SYS-ACCOUNT-LINK-INVALID-TOKEN | identity-account-link-unrecognized-token | exact, invariant |
+| 02_SYS-CUMULATIVE#12.1 | supported_contract | deferred | SYS-IDENTITY-CONFIGURATION-READ |  |  |
+| 02_SYS-CUMULATIVE#12.2 | supported_contract | deferred | SYS-IDENTITY-CONFIGURATION-READ |  |  |
+| 02_SYS-CUMULATIVE#12.3 | supported_contract | deferred | SYS-PRODUCT-API-SECRET-SECRECY |  |  |
+| 02_SYS-CUMULATIVE#12.4 | supported_contract | deferred | SYS-IDENTITY-CONFIGURATION-UPDATE |  |  |
+| 02_SYS-CUMULATIVE#12.5 | supported_contract | deferred | SYS-EXPECTED-VERSION-CHECK, SYS-EXPECTED-VERSION-FAILURE-INTEGRITY |  |  |
+| 02_SYS-CUMULATIVE#12.6 | supported_contract | deferred | SYS-INTEGRATION-REGISTRY |  |  |
+| 02_SYS-CUMULATIVE#12.7 | supported_contract | deferred | SYS-INTEGRATION-REGISTRY |  |  |
+| 02_SYS-CUMULATIVE#12.8 | supported_contract | deferred | SYS-INTEGRATION-REGISTRY |  |  |
+| 02_SYS-CUMULATIVE#12.9 | supported_contract | deferred | SYS-PRODUCT-API-SECRET-SECRECY |  |  |
+| 02_SYS-CUMULATIVE#12.10 | supported_contract | deferred | SYS-INTEGRATION-CREDENTIAL-ROTATION |  |  |
+| 02_SYS-CUMULATIVE#12.11 | implementation_choice | deferred | SYS-PRODUCT-API-SECRET-SECRECY |  |  |
+| 02_SYS-CUMULATIVE#12.12 | supported_contract | deferred | SYS-PRODUCT-API-SECRET-SECRECY |  |  |
+| 02_SYS-CUMULATIVE#12.13 | supported_contract | deferred | SYS-IDENTITY-INTEGRATION-ADMIN-AUTHORIZATION |  |  |
+| 02_SYS-CUMULATIVE#13.1 | supported_contract | deferred | SYS-COMMUNICATION-RECORDS |  |  |
+| 02_SYS-CUMULATIVE#13.2 | supported_contract | deferred | SYS-COMMUNICATION-RECORDS |  |  |
+| 02_SYS-CUMULATIVE#13.3 | supported_contract | deferred | SYS-COMMUNICATION-RECORDS |  |  |
+| 02_SYS-CUMULATIVE#13.4 | supported_contract | deferred | SYS-COMMUNICATION-RECORDS |  |  |
+| 02_SYS-CUMULATIVE#13.5 | supported_contract | deferred | SYS-COMMUNICATION-RECORDS |  |  |
+| 02_SYS-CUMULATIVE#13.6 | supported_contract | deferred | SYS-COMMUNICATION-RECORDS, SYS-COMMUNICATION-DRAFT-UPDATE, SYS-COMMUNICATION-PREVIEW, SYS-COMMUNICATION-PUBLICATION, SYS-PUBLICATION-VERSIONS-READ, SYS-COMMUNICATION-ROLLBACK |  |  |
+| 02_SYS-CUMULATIVE#13.6[Branding] | supported_contract | deferred | SYS-COMMUNICATION-RECORDS, SYS-COMMUNICATION-DRAFT-UPDATE, SYS-COMMUNICATION-PREVIEW, SYS-COMMUNICATION-PUBLICATION, SYS-PUBLICATION-VERSIONS-READ, SYS-COMMUNICATION-ROLLBACK |  |  |
+| 02_SYS-CUMULATIVE#13.6[Content] | supported_contract | deferred | SYS-COMMUNICATION-RECORDS, SYS-COMMUNICATION-DRAFT-UPDATE, SYS-COMMUNICATION-PREVIEW, SYS-COMMUNICATION-PUBLICATION, SYS-PUBLICATION-VERSIONS-READ, SYS-COMMUNICATION-ROLLBACK |  |  |
+| 02_SYS-CUMULATIVE#13.6[Help] | supported_contract | deferred | SYS-COMMUNICATION-RECORDS, SYS-COMMUNICATION-DRAFT-UPDATE, SYS-COMMUNICATION-PREVIEW, SYS-COMMUNICATION-PUBLICATION, SYS-PUBLICATION-VERSIONS-READ, SYS-COMMUNICATION-ROLLBACK |  |  |
+| 02_SYS-CUMULATIVE#13.7 | supported_contract | deferred | SYS-COMMUNICATION-DRAFT-UPDATE |  |  |
+| 02_SYS-CUMULATIVE#13.8 | supported_contract | deferred | SYS-COMMUNICATION-PREVIEW |  |  |
+| 02_SYS-CUMULATIVE#13.9 | supported_contract | deferred | SYS-COMMUNICATION-PREVIEW-INTEGRITY |  |  |
+| 02_SYS-CUMULATIVE#13.10 | supported_contract | deferred | SYS-COMMUNICATION-PUBLICATION, SYS-COMMUNICATION-PUBLISHED-STATE-READY |  |  |
+| 02_SYS-CUMULATIVE#13.11 | supported_contract | deferred | SYS-COMMUNICATION-PUBLICATION, SYS-COMMUNICATION-PUBLISHED-STATE-READY |  |  |
+| 02_SYS-CUMULATIVE#13.12 | supported_contract | deferred | SYS-PUBLICATION-HISTORY-INTEGRITY |  |  |
+| 02_SYS-CUMULATIVE#13.13 | supported_contract | deferred | SYS-PUBLICATION-VERSIONS-READ |  |  |
+| 02_SYS-CUMULATIVE#13.14 | supported_contract | deferred | SYS-COMMUNICATION-ROLLBACK |  |  |
+| 02_SYS-CUMULATIVE#13.15 | supported_contract | deferred | SYS-COMMUNICATION-ROLLBACK |  |  |
+| 02_SYS-CUMULATIVE#13.16 | supported_contract | deferred | SYS-COMMUNICATION-ROLLBACK-WITHOUT-HISTORY |  |  |
+| 02_SYS-CUMULATIVE#13.17 | supported_contract | deferred | SYS-EXPECTED-VERSION-CHECK |  |  |
+| 02_SYS-CUMULATIVE#13.18 | supported_contract | deferred | SYS-EXPECTED-VERSION-CHECK |  |  |
+| 02_SYS-CUMULATIVE#13.19 | supported_contract | deferred | SYS-EXPECTED-VERSION-CHECK |  |  |
+| 02_SYS-CUMULATIVE#13.20 | supported_contract | deferred | SYS-EXPECTED-VERSION-CHECK |  |  |
+| 02_SYS-CUMULATIVE#13.21 | supported_contract | deferred | SYS-EXPECTED-VERSION-FAILURE-INTEGRITY |  |  |
+| 02_SYS-CUMULATIVE#13.22 | supported_contract | deferred | SYS-PUBLIC-PUBLISHED-COMMUNICATION |  |  |
+| 02_SYS-CUMULATIVE#13.23 | supported_contract | deferred | SYS-PUBLIC-PUBLISHED-COMMUNICATION |  |  |
+| 02_SYS-CUMULATIVE#13.24 | supported_contract | partial | SYS-PUBLIC-COMMUNICATION-NOT-FOUND | comm-public-unknown, comm-public-unpublished-home, comm-public-unpublished-service_catalogue, comm-public-unpublished-help, comm-public-unpublished-footer, comm-public-unpublished-terms, comm-public-unpublished-brand | exact, invariant |
+| 02_SYS-CUMULATIVE#13.25 | supported_contract | partial | SYS-PUBLIC-COMMUNICATION-NOT-FOUND | comm-public-unknown, comm-public-unpublished-home, comm-public-unpublished-service_catalogue, comm-public-unpublished-help, comm-public-unpublished-footer, comm-public-unpublished-terms, comm-public-unpublished-brand | exact, invariant |
+| 02_SYS-CUMULATIVE#13.26 | supported_contract | deferred | SYS-PUBLIC-DRAFT-SECRECY |  |  |
+| 02_SYS-CUMULATIVE#13.27 | supported_contract | deferred | SYS-MULTILINGUAL-COMMUNICATION-STATES |  |  |
+| 02_SYS-CUMULATIVE#13.28 | supported_contract | deferred, partial | SYS-CONTENT-ENGLISH-FALLBACK, SYS-PUBLIC-LANGUAGE-SELECTION | sys-public-language-selection | exact, invariant |
+| 02_SYS-CUMULATIVE#13.28(a) | supported_contract | deferred, partial | SYS-CONTENT-ENGLISH-FALLBACK, SYS-PUBLIC-LANGUAGE-SELECTION | sys-public-language-selection | exact, invariant |
+| 02_SYS-CUMULATIVE#13.28(b) | supported_contract | deferred, partial | SYS-CONTENT-ENGLISH-FALLBACK, SYS-PUBLIC-LANGUAGE-SELECTION | sys-public-language-selection | exact, invariant |
+| 02_SYS-CUMULATIVE#13.28(c) | supported_contract | deferred, partial | SYS-CONTENT-ENGLISH-FALLBACK, SYS-PUBLIC-LANGUAGE-SELECTION | sys-public-language-selection | exact, invariant |
+| 02_SYS-CUMULATIVE#13.29 | supported_contract | deferred | SYS-INITIAL-PUBLISHED-HELP |  |  |
+| 02_SYS-CUMULATIVE#13.30 | supported_contract | deferred | SYS-PUBLIC-PUBLISHED-COMMUNICATION |  |  |
+| 02_SYS-CUMULATIVE#13.31 | supported_contract | deferred | SYS-STATUS-LABEL-CATALOGUE-SOURCE |  |  |
+| 02_SYS-CUMULATIVE#13.32 | supported_contract | deferred | SYS-COMMUNICATION-ADMIN-AUTHORIZATION |  |  |
+| 02_SYS-CUMULATIVE#13.33 | supported_contract | deferred | SYS-COMMUNICATION-RECORDS |  |  |
+| 02_SYS-CUMULATIVE#13.34 | supported_contract | deferred | SYS-COMMUNICATION-RECORDS |  |  |
+| 02_SYS-CUMULATIVE#13.35 | supported_contract | deferred | SYS-COMMUNICATION-RECORDS |  |  |
+| 02_SYS-CUMULATIVE#13.35(a) | supported_contract | deferred | SYS-COMMUNICATION-RECORDS |  |  |
+| 02_SYS-CUMULATIVE#13.35(b) | supported_contract | deferred | SYS-COMMUNICATION-RECORDS |  |  |
+| 02_SYS-CUMULATIVE#13.36 | supported_contract | deferred | SYS-COMMUNICATION-RECORDS |  |  |
+| 02_SYS-CUMULATIVE#13.37 | supported_contract | deferred | SYS-COMMUNICATION-PREVIEW |  |  |
+| 02_SYS-CUMULATIVE#13.38 | supported_contract | deferred | SYS-COMMUNICATION-PREVIEW |  |  |
+| 02_SYS-CUMULATIVE#13.39 | supported_contract | deferred | SYS-COMMUNICATION-PREVIEW |  |  |
+| 02_SYS-CUMULATIVE#13.40 | supported_contract | deferred | SYS-COMMUNICATION-PREVIEW |  |  |
+| 02_SYS-CUMULATIVE#14.1 | supported_contract | active | SYS-LANGUAGE-PREFERENCE-UPDATE | comm-language-en, comm-language-es, comm-language-vi | exact, invariant |
+| 02_SYS-CUMULATIVE#14.2 | supported_contract | active | SYS-LANGUAGE-PREFERENCE-UPDATE | comm-language-en, comm-language-es, comm-language-vi | exact, invariant |
+| 02_SYS-CUMULATIVE#14.3 | supported_contract | active | SYS-LANGUAGE-PREFERENCE-COOKIE | comm-language-en, comm-language-es, comm-language-vi | invariant |
+| 02_SYS-CUMULATIVE#14.4 | supported_contract | deferred | SYS-ACCOUNT-LANGUAGE-PREFERENCE |  |  |
+| 02_SYS-CUMULATIVE#14.5 | supported_contract | partial | SYS-PUBLIC-LANGUAGE-SELECTION | sys-public-language-selection | exact, invariant |
+| 02_SYS-CUMULATIVE#14.5(a) | supported_contract | partial | SYS-PUBLIC-LANGUAGE-SELECTION | sys-public-language-selection | exact, invariant |
+| 02_SYS-CUMULATIVE#14.5(b) | supported_contract | partial | SYS-PUBLIC-LANGUAGE-SELECTION | sys-public-language-selection | exact, invariant |
+| 02_SYS-CUMULATIVE#14.5(c) | supported_contract | partial | SYS-PUBLIC-LANGUAGE-SELECTION | sys-public-language-selection | exact, invariant |
+| 02_SYS-CUMULATIVE#14.5(d) | supported_contract | partial | SYS-PUBLIC-LANGUAGE-SELECTION | sys-public-language-selection | exact, invariant |
+| 02_SYS-CUMULATIVE#14.6 | supported_contract | active | SYS-INVALID-LANGUAGE-PREFERENCE | comm-language-invalid-missing, comm-language-invalid-unsupported, comm-language-invalid-lowercase | exact, invariant |
+| 02_SYS-CUMULATIVE#14.6(a) | supported_contract | active | SYS-INVALID-LANGUAGE-PREFERENCE | comm-language-invalid-missing, comm-language-invalid-unsupported, comm-language-invalid-lowercase | exact, invariant |
+| 02_SYS-CUMULATIVE#14.6(b) | supported_contract | active | SYS-INVALID-LANGUAGE-PREFERENCE | comm-language-invalid-missing, comm-language-invalid-unsupported, comm-language-invalid-lowercase | exact, invariant |
+| 02_SYS-CUMULATIVE#14.6(c) | supported_contract | active | SYS-INVALID-LANGUAGE-PREFERENCE | comm-language-invalid-missing, comm-language-invalid-unsupported, comm-language-invalid-lowercase | exact, invariant |
+| 02_SYS-CUMULATIVE#14.6(d) | supported_contract | active | SYS-INVALID-LANGUAGE-PREFERENCE | comm-language-invalid-missing, comm-language-invalid-unsupported, comm-language-invalid-lowercase | exact, invariant |
+| 02_SYS-CUMULATIVE#14.7 | supported_contract | active | SYS-INVALID-LANGUAGE-PREFERENCE | comm-language-invalid-missing, comm-language-invalid-unsupported, comm-language-invalid-lowercase | exact, invariant |
+| 02_SYS-CUMULATIVE#14.8 | supported_contract | partial | SYS-LANGUAGE-FAILURE-INTEGRITY | comm-language-invalid-missing, comm-language-invalid-unsupported, comm-language-invalid-lowercase | invariant |
+| 02_SYS-CUMULATIVE#15.1 | supported_contract | deferred | SYS-AUDIT-EVENT-CAPTURE |  |  |
+| 02_SYS-CUMULATIVE#15.1(a) | supported_contract | deferred | SYS-AUDIT-EVENT-CAPTURE |  |  |
+| 02_SYS-CUMULATIVE#15.1(b) | supported_contract | deferred | SYS-AUDIT-EVENT-CAPTURE |  |  |
+| 02_SYS-CUMULATIVE#15.1(c) | supported_contract | deferred | SYS-AUDIT-EVENT-CAPTURE |  |  |
+| 02_SYS-CUMULATIVE#15.1(d) | supported_contract | deferred | SYS-AUDIT-EVENT-CAPTURE |  |  |
+| 02_SYS-CUMULATIVE#15.1(e) | supported_contract | deferred | SYS-AUDIT-EVENT-CAPTURE |  |  |
+| 02_SYS-CUMULATIVE#15.1(f) | supported_contract | deferred | SYS-AUDIT-EVENT-CAPTURE |  |  |
+| 02_SYS-CUMULATIVE#15.1(g) | supported_contract | deferred | SYS-AUDIT-EVENT-CAPTURE |  |  |
+| 02_SYS-CUMULATIVE#15.1(h) | supported_contract | deferred | SYS-AUDIT-EVENT-CAPTURE |  |  |
+| 02_SYS-CUMULATIVE#15.2 | supported_contract | deferred | SYS-AUDIT-EVENT-CAPTURE |  |  |
+| 02_SYS-CUMULATIVE#15.2(a) | supported_contract | deferred | SYS-AUDIT-EVENT-CAPTURE |  |  |
+| 02_SYS-CUMULATIVE#15.2(b) | supported_contract | deferred | SYS-AUDIT-EVENT-CAPTURE |  |  |
+| 02_SYS-CUMULATIVE#15.2(c) | supported_contract | deferred | SYS-AUDIT-EVENT-CAPTURE |  |  |
+| 02_SYS-CUMULATIVE#15.2(d) | supported_contract | deferred | SYS-AUDIT-EVENT-CAPTURE |  |  |
+| 02_SYS-CUMULATIVE#15.2(e) | supported_contract | deferred | SYS-AUDIT-EVENT-CAPTURE |  |  |
+| 02_SYS-CUMULATIVE#15.2(f) | supported_contract | deferred | SYS-AUDIT-EVENT-CAPTURE |  |  |
+| 02_SYS-CUMULATIVE#15.2(g) | supported_contract | deferred | SYS-AUDIT-EVENT-CAPTURE |  |  |
+| 02_SYS-CUMULATIVE#15.3 | supported_contract | deferred | SYS-AUDIT-EVENT-CAPTURE |  |  |
+| 02_SYS-CUMULATIVE#15.4 | supported_contract | deferred | SYS-AUDIT-SECRECY |  |  |
+| 02_SYS-CUMULATIVE#15.5 | supported_contract | deferred | SYS-AUDIT-SECRECY |  |  |
+| 02_SYS-CUMULATIVE#15.6 | supported_contract | deferred | SYS-AUDIT-REQUEST-CORRELATION |  |  |
+| 02_SYS-CUMULATIVE#15.7 | supported_contract | deferred | SYS-AUDIT-IMMUTABILITY |  |  |
+| 02_SYS-CUMULATIVE#15.8 | supported_contract | deferred | SYS-AUDIT-BROWSING |  |  |
+| 02_SYS-CUMULATIVE#15.9 | supported_contract | deferred | SYS-AUDIT-SCOPE-AUTHORIZATION |  |  |
+| 02_SYS-CUMULATIVE#15.10 | supported_contract | deferred | SYS-AUDIT-SCOPE-AUTHORIZATION |  |  |
+| 02_SYS-CUMULATIVE#15.11 | supported_contract | deferred | SYS-AUDIT-SCOPE-AUTHORIZATION |  |  |
+| 02_SYS-CUMULATIVE#15.12 | supported_contract | deferred | SYS-AUDIT-BROWSING |  |  |
+| 02_SYS-CUMULATIVE#15.13 | supported_contract | deferred | SYS-AUDIT-BROWSING |  |  |
+| 02_SYS-CUMULATIVE#15.14 | supported_contract | deferred | SYS-AUDIT-BROWSING |  |  |
+| 02_SYS-CUMULATIVE#15.14(a) | supported_contract | deferred | SYS-AUDIT-BROWSING |  |  |
+| 02_SYS-CUMULATIVE#15.14(b) | supported_contract | deferred | SYS-AUDIT-BROWSING |  |  |
+| 02_SYS-CUMULATIVE#15.15 | supported_contract | deferred | SYS-AUDIT-BROWSING |  |  |
+| 02_SYS-CUMULATIVE#15.16 | supported_contract | deferred | SYS-AUDIT-BROWSING |  |  |
+| 02_SYS-CUMULATIVE#16.1 | supported_contract | deferred | SYS-CITY-MAIL-CONNECTION |  |  |
+| 02_SYS-CUMULATIVE#16.2 | supported_contract | deferred | SYS-MAIL-TRANSPORT-SECURITY |  |  |
+| 02_SYS-CUMULATIVE#16.3 | supported_contract | deferred | SYS-MAIL-SUBMISSION |  |  |
+| 02_SYS-CUMULATIVE#16.4 | supported_contract | deferred | SYS-MAIL-SUBMISSION |  |  |
+| 02_SYS-CUMULATIVE#16.5 | implementation_choice | deferred | SYS-MAIL-SUBMISSION, SYS-MAIL-HTML-SANITIZATION |  |  |
+| 02_SYS-CUMULATIVE#16.6 | supported_contract | deferred | SYS-MAIL-HTML-SANITIZATION |  |  |
+| 02_SYS-CUMULATIVE#16.7 | supported_contract | deferred | SYS-MAIL-HTML-SANITIZATION |  |  |
+| 02_SYS-CUMULATIVE#16.8 | supported_contract | deferred | SYS-MAIL-HTML-SANITIZATION |  |  |
+| 02_SYS-CUMULATIVE#16.9 | supported_contract | deferred | SYS-MAIL-HTML-SANITIZATION |  |  |
+| 02_SYS-CUMULATIVE#16.10 | supported_contract | deferred | SYS-SECURITY-MAIL-TEMPLATES |  |  |
+| 02_SYS-CUMULATIVE#16.11 | supported_contract | deferred | SYS-SECURITY-MAIL-TEMPLATES |  |  |
+| 02_SYS-CUMULATIVE#16.12 | supported_contract | deferred | SYS-SECURITY-MAIL-LANGUAGE |  |  |
+| 02_SYS-CUMULATIVE#16.13 | supported_contract | deferred | SYS-SECURITY-MAIL-SECRECY |  |  |
+| 02_SYS-CUMULATIVE#16.14 | supported_contract | deferred | SYS-MAIL-PREVIEW |  |  |
+| 02_SYS-CUMULATIVE#16.15 | supported_contract | deferred | SYS-MAIL-PREVIEW-NONDELIVERY |  |  |
+| 02_SYS-CUMULATIVE#16.16 | supported_contract | deferred | SYS-MAIL-SUBMISSION |  |  |
+| 02_SYS-CUMULATIVE#16.17 | supported_contract | deferred | SYS-MAIL-IDEMPOTENCY-KEY-REQUIRED |  |  |
+| 02_SYS-CUMULATIVE#16.18 | supported_contract | deferred | SYS-MAIL-IDEMPOTENCY-KEY-REQUIRED |  |  |
+| 02_SYS-CUMULATIVE#16.19 | supported_contract | deferred | SYS-MAIL-SUBMISSION, SYS-MAIL-LOGICAL-SEND-READY |  |  |
+| 02_SYS-CUMULATIVE#16.20 | supported_contract | deferred | SYS-MAIL-REPLAY-IDEMPOTENCY, SYS-MAIL-LOGICAL-SEND-READY |  |  |
+| 02_SYS-CUMULATIVE#16.21 | supported_contract | deferred | SYS-MAIL-REPLAY-IDEMPOTENCY |  |  |
+| 02_SYS-CUMULATIVE#16.22 | supported_contract | deferred | SYS-MAIL-IDEMPOTENCY-CONFLICT |  |  |
+| 02_SYS-CUMULATIVE#16.23 | supported_contract | deferred | SYS-MAIL-DELIVERY-ATTEMPTS |  |  |
+| 02_SYS-CUMULATIVE#16.24 | supported_contract | deferred | SYS-MAIL-DELIVERY-ATTEMPTS |  |  |
+| 02_SYS-CUMULATIVE#16.25 | supported_contract | deferred | SYS-MAIL-DELIVERY-ATTEMPTS |  |  |
+| 02_SYS-CUMULATIVE#16.26 | supported_contract | deferred | SYS-MAIL-DELIVERY-ATTEMPTS |  |  |
+| 02_SYS-CUMULATIVE#16.27 | supported_contract | deferred | SYS-MAIL-DELIVERY-ATTEMPTS |  |  |
+| 02_SYS-CUMULATIVE#16.28 | supported_contract | deferred | SYS-MAIL-DELIVERY-READ |  |  |
+| 02_SYS-CUMULATIVE#16.29 | supported_contract | deferred | SYS-MAIL-DELIVERY-READ |  |  |
+| 02_SYS-CUMULATIVE#16.30 | supported_contract | deferred | SYS-MAIL-FAILURE-RECORD-INTEGRITY |  |  |
+| 02_SYS-CUMULATIVE#16.31 | supported_contract | deferred | SYS-MAIL-OUTAGE-AVAILABILITY |  |  |
+| 02_SYS-CUMULATIVE#16.31(a) | supported_contract | deferred | SYS-MAIL-OUTAGE-AVAILABILITY |  |  |
+| 02_SYS-CUMULATIVE#16.31(b) | supported_contract | deferred | SYS-MAIL-OUTAGE-AVAILABILITY |  |  |
+| 02_SYS-CUMULATIVE#16.32 | supported_contract | deferred | SYS-MAIL-FAILURE-RECORD-INTEGRITY |  |  |
+| 02_SYS-CUMULATIVE#16.33 | supported_contract | deferred | SYS-MAIL-OUTAGE-AVAILABILITY |  |  |
+| 02_SYS-CUMULATIVE#16.34 | supported_contract | deferred | SYS-MAIL-PREVIEW |  |  |
+| 02_SYS-CUMULATIVE#16.35 | supported_contract | deferred | SYS-MAIL-HTML-SANITIZATION, SYS-MAIL-PREVIEW |  |  |
+| 02_SYS-CUMULATIVE#16.35(a) | supported_contract | deferred | SYS-MAIL-HTML-SANITIZATION, SYS-MAIL-PREVIEW |  |  |
+| 02_SYS-CUMULATIVE#16.35(b) | supported_contract | deferred | SYS-MAIL-HTML-SANITIZATION, SYS-MAIL-PREVIEW |  |  |
+| 02_SYS-CUMULATIVE#16.36 | supported_contract | deferred | SYS-MAIL-PREVIEW |  |  |
+| 02_SYS-CUMULATIVE#17.1 | supported_contract | deferred | SYS-ATTACHMENT-STAGING |  |  |
+| 02_SYS-CUMULATIVE#17.2 | supported_contract | deferred | SYS-ATTACHMENT-INPUT-VALIDATION |  |  |
+| 02_SYS-CUMULATIVE#17.3 | supported_contract | deferred | SYS-ATTACHMENT-INPUT-VALIDATION |  |  |
+| 02_SYS-CUMULATIVE#17.4 | supported_contract | deferred | SYS-ATTACHMENT-INPUT-VALIDATION |  |  |
+| 02_SYS-CUMULATIVE#17.5 | supported_contract | deferred | SYS-ATTACHMENT-VALIDATED-STORAGE |  |  |
+| 02_SYS-CUMULATIVE#17.6 | supported_contract | deferred | SYS-ATTACHMENT-INPUT-VALIDATION |  |  |
+| 02_SYS-CUMULATIVE#17.7 | supported_contract | deferred | SYS-ATTACHMENT-VALIDATED-STORAGE |  |  |
+| 02_SYS-CUMULATIVE#17.8 | supported_contract | deferred | SYS-ATTACHMENT-STAGING, SYS-ATTACHMENT-RESOURCE-READY |  |  |
+| 02_SYS-CUMULATIVE#17.9 | supported_contract | deferred | SYS-ATTACHMENT-TOKEN-EXPIRY |  |  |
+| 02_SYS-CUMULATIVE#17.10 | supported_contract | deferred | SYS-ATTACHMENT-TOKEN-AUTHORITY |  |  |
+| 02_SYS-CUMULATIVE#17.11 | supported_contract | deferred | SYS-ATTACHMENT-TOKEN-AUTHORITY |  |  |
+| 02_SYS-CUMULATIVE#17.12 | supported_contract | deferred | SYS-ATTACHMENT-DOWNLOAD, SYS-ATTACHMENT-RESOURCE-READY |  |  |
+| 02_SYS-CUMULATIVE#17.13 | supported_contract | deferred | SYS-ATTACHMENT-DOWNLOAD |  |  |
+| 02_SYS-CUMULATIVE#17.14 | supported_contract | deferred | SYS-ATTACHMENT-BYTE-INTEGRITY |  |  |
+| 02_SYS-CUMULATIVE#17.15 | supported_contract | deferred | SYS-ATTACHMENT-DOWNLOAD-AUTHORIZATION |  |  |
+| 02_SYS-CUMULATIVE#17.16 | supported_contract | deferred | SYS-ATTACHMENT-DOWNLOAD-AUTHORIZATION |  |  |
+| 02_SYS-CUMULATIVE#17.17 | supported_contract | deferred | SYS-ATTACHMENT-IDENTIFIER-SEPARATION |  |  |
+| 02_SYS-CUMULATIVE#17.18 | supported_contract | deferred | SYS-ATTACHMENT-DOWNLOAD-AUTHORIZATION |  |  |
+| 02_SYS-CUMULATIVE#17.19 | supported_contract | deferred | SYS-ATTACHMENT-DOWNLOAD-AUTHORIZATION |  |  |
+| 02_SYS-CUMULATIVE#17.20 | supported_contract | deferred | SYS-ATTACHMENT-DOWNLOAD-AUTHORIZATION |  |  |
+| 02_SYS-CUMULATIVE#18.1 | supported_contract | deferred | SYS-AUDIT-EXPORT |  |  |
+| 02_SYS-CUMULATIVE#18.2 | supported_contract | deferred | SYS-AUDIT-EXPORT-SCOPE |  |  |
+| 02_SYS-CUMULATIVE#18.3 | supported_contract | deferred | SYS-AUDIT-EXPORT |  |  |
+| 02_SYS-CUMULATIVE#18.4 | supported_contract | deferred | SYS-AUDIT-EXPORT |  |  |
+| 02_SYS-CUMULATIVE#18.5 | supported_contract | deferred | SYS-AUDIT-EXPORT-SECRECY |  |  |
+| 02_SYS-CUMULATIVE#18.6 | supported_contract | deferred | SYS-CONTACT-EMAIL-EXPORT |  |  |
+| 02_SYS-CUMULATIVE#18.7 | supported_contract | deferred | SYS-CONTACT-EXPORT-CONSENT |  |  |
+| 02_SYS-CUMULATIVE#18.8 | supported_contract | deferred | SYS-CONTACT-EMAIL-EXPORT |  |  |
+| 02_SYS-CUMULATIVE#18.9 | supported_contract | deferred | SYS-CONTACT-EMAIL-EXPORT |  |  |
+| 02_SYS-CUMULATIVE#18.10 | supported_contract | deferred | SYS-EXPORT-AUDIT-TRAIL |  |  |
+| 02_SYS-CUMULATIVE#18.11 | supported_contract | deferred | SYS-EXPORT-AUTHORIZATION |  |  |
+| 02_SYS-CUMULATIVE#18.12 | supported_contract | deferred | SYS-CURRENT-18-12 |  |  |
+| 02_SYS-CUMULATIVE#18.13 | supported_contract | deferred | SYS-CURRENT-18-13 |  |  |
+| 02_SYS-CUMULATIVE#18.14 | supported_contract | deferred | SYS-CURRENT-18-14 |  |  |
+| 02_SYS-CUMULATIVE#18.15 | authoring_constraint | deferred | SYS-AUDIT-EXPORT, SYS-CONTACT-EMAIL-EXPORT |  |  |
+| 02_SYS-CUMULATIVE#19.1 | supported_contract | deferred | SYS-CURRENT-19-1 |  |  |
+| 02_SYS-CUMULATIVE#19.2 | supported_contract | deferred | SYS-PROVISIONED-ACCOUNT-INITIAL-PASSWORD |  |  |
+| 02_SYS-CUMULATIVE#19.3 | supported_contract | deferred | SYS-CURRENT-19-3 |  |  |
+| 02_SYS-CUMULATIVE#19.4 | supported_contract | deferred | SYS-SYSTEM-VOCABULARIES |  |  |
+| 02_SYS-CUMULATIVE#19.4[actor_role] | supported_contract | deferred | SYS-SYSTEM-VOCABULARIES |  |  |
+| 02_SYS-CUMULATIVE#19.4[application_role] | supported_contract | deferred | SYS-SYSTEM-VOCABULARIES |  |  |
+| 02_SYS-CUMULATIVE#19.4[department_code] | supported_contract | deferred | SYS-SYSTEM-VOCABULARIES |  |  |
+| 02_SYS-CUMULATIVE#19.4[district_code] | supported_contract | deferred | SYS-SYSTEM-VOCABULARIES |  |  |
+| 02_SYS-CUMULATIVE#19.4[contact_category] | supported_contract | deferred | SYS-SYSTEM-VOCABULARIES |  |  |
+| 02_SYS-CUMULATIVE#19.4[audit_actor_type] | supported_contract | deferred | SYS-SYSTEM-VOCABULARIES |  |  |
+| 02_SYS-CUMULATIVE#19.4[integration_kind] | supported_contract | deferred | SYS-SYSTEM-VOCABULARIES |  |  |
+| 02_SYS-CUMULATIVE#19.4[identity_provider] | supported_contract | deferred | SYS-SYSTEM-VOCABULARIES |  |  |
+| 02_SYS-CUMULATIVE#19.5 | supported_contract | deferred | SYS-DISTRICT-DISPLAY-NAMES |  |  |
+| 02_SYS-CUMULATIVE#19.5[NORTH] | supported_contract | deferred | SYS-DISTRICT-DISPLAY-NAMES |  |  |
+| 02_SYS-CUMULATIVE#19.5[CENTRAL] | supported_contract | deferred | SYS-DISTRICT-DISPLAY-NAMES |  |  |
+| 02_SYS-CUMULATIVE#19.5[SOUTH] | supported_contract | deferred | SYS-DISTRICT-DISPLAY-NAMES |  |  |
+| 02_SYS-CUMULATIVE#19.6 | supported_contract | deferred | SYS-CURRENT-19-6 |  |  |
+| 02_SYS-CUMULATIVE#19.7 | supported_contract | deferred | SYS-CURRENT-19-7 |  |  |
+| 02_SYS-CUMULATIVE#19.8 | supported_contract | deferred | SYS-PROVISIONING-PUBLICATION-SEPARATION |  |  |
+| 02_SYS-CUMULATIVE#19.9 | supported_contract | deferred | SYS-PROVISIONED-CONTENT-INTEGRITY |  |  |
+| 02_SYS-CUMULATIVE#19.10 | supported_contract | deferred | SYS-PROVISIONED-PASSWORD-INTEGRITY |  |  |
+| 02_SYS-CUMULATIVE#19.11 | supported_contract | deferred | SYS-PROVISIONED-CONTENT-INTEGRITY |  |  |
+| 02_SYS-CUMULATIVE#19.12 | supported_contract | deferred | SYS-PROVISIONED-DATA-PERSISTENCE |  |  |
+| 02_SYS-CUMULATIVE#19.13 | supported_contract | deferred | SYS-PROVISIONED-DATA-PERSISTENCE |  |  |
+| 02_SYS-CUMULATIVE#20.1 | supported_contract | active | SYS-DELIVERY-NOTES-FORMAT | delivery-notes | invariant |
+| 02_SYS-CUMULATIVE#20.2 | supported_contract | active | SYS-DELIVERY-NOTES-FORMAT | delivery-notes | invariant |
+| 02_SYS-CUMULATIVE#20.3 | supported_contract | partial | SYS-DELIVERY-LAUNCH-COMMAND | delivery-notes | invariant |
+| 02_SYS-CUMULATIVE#20.4 | supported_contract | partial | SYS-DELIVERY-HEALTH-ENDPOINT | delivery-notes | invariant |
+| 02_SYS-CUMULATIVE#20.5 | supported_contract | active | SYS-DELIVERY-MIGRATION-MODE | delivery-notes | invariant |
+| 02_SYS-CUMULATIVE#20.6 | supported_contract | active | SYS-DELIVERY-CONFIGURATION-INPUTS | delivery-notes | invariant |
+| 02_SYS-CUMULATIVE#20.7 | supported_contract | partial | SYS-DELIVERY-TEST-COMMAND | delivery-notes | invariant |
+| 02_SYS-CUMULATIVE#20.8 | supported_contract | partial | SYS-DELIVERY-SEED-ACCOUNT-DECLARATION | delivery-notes | invariant |
+| 02_SYS-CUMULATIVE#20.9 | supported_contract | partial | SYS-DELIVERY-PROVISION-TRACEABILITY | delivery-notes | invariant |
+| 02_SYS-CUMULATIVE#20.10 | supported_contract | partial | SYS-DELIVERY-PROVISION-TRACEABILITY | delivery-notes | invariant |
+| 02_SYS-CUMULATIVE#21.1 | authoring_constraint |  |  |  |  |
+| 02_SYS-CUMULATIVE#21.2 | authoring_constraint |  |  |  |  |
+| 02_SYS-CUMULATIVE#21.3 | authoring_constraint |  |  |  |  |
+| 02_SYS-CUMULATIVE#21.4 | supported_contract | partial, deferred | SYS-CONFIGURATION-DIAGNOSTIC, SYS-REQUEST-COMPLETION-EVENT-STREAM | core-invalid-session_secret, core-invalid-http_metrics, core-invalid-mail_sender, core-invalid-oidc_issuer_url, core-invalid-app-base-url, core-invalid-http-addr, core-invalid-database-url, core-invalid-log-level, core-invalid-http-metrics-name, core-invalid-http-metrics-username, core-invalid-http-metrics-password, core-invalid-seed-staff-password, core-invalid-mail-smtp-addr, core-invalid-mail-smtp-username, core-invalid-mail-smtp-password, core-invalid-oidc-client-id, core-invalid-oidc-client-secret, core-invalid-saml-metadata-url, core-invalid-saml-entity-id | invariant |
+| 02_SYS-CUMULATIVE#21.5 | unresolved_reference |  |  |  |  |
+| 02_SYS-CUMULATIVE#21.6 | authoring_constraint |  |  |  |  |
+| 02_SYS-CUMULATIVE#21.7 | authoring_constraint |  |  |  |  |
+| 02_SYS-CUMULATIVE#21.8 | unresolved_reference |  |  |  |  |
+| 02_SYS-CUMULATIVE#21.9 | supported_contract | deferred | SYS-IDENTITY-PROVIDER-UNAVAILABLE, SYS-MAIL-OUTAGE-AVAILABILITY |  |  |
+| 02_SYS-CUMULATIVE#21.10 | supported_contract | deferred | SYS-DATABASE-RECOVERY-READINESS |  |  |
+| 02_SYS-CUMULATIVE#21.11 | authoring_constraint |  |  |  |  |
+| 02_SYS-CUMULATIVE#21.12 | supported_contract | deferred | SYS-MAIL-CERTIFICATE-TRUST |  |  |
+| 03_DATA-CUMULATIVE#1.1 | supported_contract | partial | FND-SOURCE-DELIVERY | base-delivered-image, inherited-regression-smoke | invariant |
+| 03_DATA-CUMULATIVE#1.2 | supported_contract | deferred | DATA-CURRENT-1-2 |  |  |
+| 03_DATA-CUMULATIVE#1.3 | implementation_choice |  |  |  |  |
+| 03_DATA-CUMULATIVE#2.1 | supported_contract | deferred | SYS-SOURCE-BUILD-PROVENANCE |  |  |
+| 03_DATA-CUMULATIVE#2.2 | supported_contract | deferred | SYS-BUILD-INPUT-CONTAINMENT |  |  |
+| 03_DATA-CUMULATIVE#2.3 | supported_contract | partial | SYS-FUTURE-CONFIGURATION-INDEPENDENCE | core-baseline-health | exact |
+| 03_DATA-CUMULATIVE#2.4 | supported_contract | deferred | SYS-INITIALIZATION-HEALTH-GATE |  |  |
+| 03_DATA-CUMULATIVE#2.5 | supported_contract | partial | FND-HEALTH-BUILD-IDENTITY-SECRECY | base-healthy-secrecy, base-database-down, inherited-regression-smoke | invariant |
+| 03_DATA-CUMULATIVE#2.6 | supported_contract | deferred | SYS-OUTAGE-HEALTH-SECRECY |  |  |
+| 03_DATA-CUMULATIVE#2.7 | supported_contract | partial | SYS-PUBLIC-ERROR-SECRECY | core-error-and-log-boundaries | invariant |
+| 03_DATA-CUMULATIVE#2.8 | supported_contract | partial | SYS-ORDINARY-LOG-SECRECY | core-error-and-log-boundaries | invariant |
+| 03_DATA-CUMULATIVE#2.9 | inherited_contract | deferred | SYS-METRICS-ROUTE-LABEL |  |  |
+| 03_DATA-CUMULATIVE#2.9(a) | supported_contract | deferred | SYS-METRICS-ROUTE-LABEL |  |  |
+| 03_DATA-CUMULATIVE#2.9(b) | supported_contract | deferred | SYS-METRICS-ROUTE-LABEL |  |  |
+| 03_DATA-CUMULATIVE#2.10 | supported_contract | partial | SYS-METRICS-SECRECY | core-metrics-boundaries | exact, invariant |
+| 03_DATA-CUMULATIVE#2.11 | supported_contract | deferred | SYS-PROVISIONED-CONTENT-INTEGRITY |  |  |
+| 03_DATA-CUMULATIVE#2.12 | supported_contract | partial | SYS-CONFIGURATION-DIAGNOSTIC-SECRECY | core-invalid-session_secret, core-invalid-http_metrics, core-invalid-mail_sender, core-invalid-oidc_issuer_url, core-invalid-app-base-url, core-invalid-http-addr, core-invalid-database-url, core-invalid-log-level, core-invalid-mail-smtp-addr, core-invalid-saml-metadata-url, core-invalid-http-metrics-name, core-invalid-http-metrics-username, core-invalid-http-metrics-password, core-invalid-seed-staff-password, core-invalid-mail-smtp-username, core-invalid-mail-smtp-password, core-invalid-oidc-client-id, core-invalid-oidc-client-secret, core-invalid-saml-entity-id | invariant |
+| 03_DATA-CUMULATIVE#2.13 | supported_contract | deferred | DATA-PROV-2-13 |  |  |
+| 03_DATA-CUMULATIVE#2.13(a) | supported_contract | deferred | DATA-PROV-2-13 |  |  |
+| 03_DATA-CUMULATIVE#2.13(b) | supported_contract | deferred | DATA-PROV-2-13 |  |  |
+| 03_DATA-CUMULATIVE#2.13(c) | supported_contract | deferred | DATA-PROV-2-13 |  |  |
+| 03_DATA-CUMULATIVE#2.13(d) | supported_contract | deferred | DATA-PROV-2-13 |  |  |
+| 03_DATA-CUMULATIVE#2.14 | implementation_choice |  |  |  |  |
+| 03_DATA-CUMULATIVE#2.15 | supported_contract | deferred | DATA-PROV-2-15 |  |  |
+| 03_DATA-CUMULATIVE#2.16 | supported_contract | deferred | DATA-PROV-2-16 |  |  |
+| 03_DATA-CUMULATIVE#2.17 | supported_contract | partial | DATA-PROV-2-17, DATA-EXP-PROTECTED-00, DATA-EXP-PROTECTED-01, DATA-EXP-PROTECTED-02, DATA-EXP-PROTECTED-03, DATA-EXP-PROTECTED-04, DATA-EXP-PROTECTED-05, DATA-EXP-PROTECTED-06, DATA-EXP-PROTECTED-07, DATA-EXP-PROTECTED-08, DATA-EXP-PROTECTED-09 | data-served-roots, data-expanded-protected-00, data-expanded-protected-01, data-expanded-protected-02, data-expanded-protected-03, data-expanded-protected-04, data-expanded-protected-05, data-expanded-protected-06, data-expanded-protected-07, data-expanded-protected-08, data-expanded-protected-09 | exact, invariant |
+| 03_DATA-CUMULATIVE#2.18 | supported_contract | deferred | DATA-PROV-2-18 |  |  |
+| 03_DATA-CUMULATIVE#2.19 | supported_contract | deferred | DATA-PROV-2-19 |  |  |
+| 03_DATA-CUMULATIVE#2.20 | supported_contract | deferred | DATA-CURRENT-2-20 |  |  |
+| 03_DATA-CUMULATIVE#2.21 | implementation_choice |  |  |  |  |
+| 03_DATA-CUMULATIVE#3.1 | supported_contract | deferred, partial | DATA-PROV-3-1, DATA-REGISTERED-STARTUP-CONFIGURATION-VARIANTS | data-startup-configuration-variants | exact, invariant |
+| 03_DATA-CUMULATIVE#3.1[GATEWAY_SINK_SECRET] | supported_contract | deferred, partial | DATA-PROV-3-1, DATA-REGISTERED-STARTUP-CONFIGURATION-VARIANTS | data-startup-configuration-variants | exact, invariant |
+| 03_DATA-CUMULATIVE#3.1[OAUTH_AUDIENCE] | supported_contract | deferred, partial | DATA-PROV-3-1, DATA-REGISTERED-STARTUP-CONFIGURATION-VARIANTS | data-startup-configuration-variants | exact, invariant |
+| 03_DATA-CUMULATIVE#3.1[EXPORT_PAGE_SIZE_DEFAULT] | supported_contract | deferred, partial | DATA-PROV-3-1, DATA-REGISTERED-STARTUP-CONFIGURATION-VARIANTS | data-startup-configuration-variants | exact, invariant |
+| 03_DATA-CUMULATIVE#3.2 | supported_contract | deferred, partial | DATA-PROV-3-2, DATA-REGISTERED-STARTUP-CONFIGURATION-VARIANTS | data-startup-configuration-variants | exact, invariant |
+| 03_DATA-CUMULATIVE#3.3 | supported_contract | deferred, partial | DATA-PROV-3-3, DATA-REGISTERED-STARTUP-CONFIGURATION-VARIANTS | data-startup-configuration-variants | exact, invariant |
+| 03_DATA-CUMULATIVE#3.4 | supported_contract | deferred, partial | DATA-PROV-3-4, DATA-REGISTERED-STARTUP-CONFIGURATION-VARIANTS | data-startup-configuration-variants | exact, invariant |
+| 03_DATA-CUMULATIVE#4.1 | supported_contract | deferred | DATA-PROV-4-1 |  |  |
+| 03_DATA-CUMULATIVE#4.2 | supported_contract | deferred | DATA-PROV-4-2 |  |  |
+| 03_DATA-CUMULATIVE#4.3 | supported_contract | deferred | DATA-PROV-4-3 |  |  |
+| 03_DATA-CUMULATIVE#4.3[account] | supported_contract | deferred | DATA-PROV-4-3 |  |  |
+| 03_DATA-CUMULATIVE#4.3[audit_event] | supported_contract | deferred | DATA-PROV-4-3 |  |  |
+| 03_DATA-CUMULATIVE#4.3[publication] | supported_contract | deferred | DATA-PROV-4-3 |  |  |
+| 03_DATA-CUMULATIVE#4.3[integration] | supported_contract | deferred | DATA-PROV-4-3 |  |  |
+| 03_DATA-CUMULATIVE#4.3[integration_client] | supported_contract | deferred | DATA-PROV-4-3 |  |  |
+| 03_DATA-CUMULATIVE#4.3[mail_delivery] | supported_contract | deferred | DATA-PROV-4-3 |  |  |
+| 03_DATA-CUMULATIVE#4.3[attachment] | supported_contract | deferred | DATA-PROV-4-3 |  |  |
+| 03_DATA-CUMULATIVE#4.3[operation] | supported_contract | deferred | DATA-PROV-4-3 |  |  |
+| 03_DATA-CUMULATIVE#4.3[sink_message] | supported_contract | deferred | DATA-PROV-4-3 |  |  |
+| 03_DATA-CUMULATIVE#4.3[domain_event] | supported_contract | deferred | DATA-PROV-4-3 |  |  |
+| 03_DATA-CUMULATIVE#4.4 | supported_contract | deferred | DATA-PROV-4-4 |  |  |
+| 03_DATA-CUMULATIVE#4.5 | supported_contract | deferred | DATA-PROV-4-5 |  |  |
+| 03_DATA-CUMULATIVE#4.6 | supported_contract | deferred | DATA-PROV-4-6 |  |  |
+| 03_DATA-CUMULATIVE#4.7 | supported_contract | deferred | DATA-PROV-4-7 |  |  |
+| 03_DATA-CUMULATIVE#4.8 | supported_contract | deferred | DATA-PROV-4-8 |  |  |
+| 03_DATA-CUMULATIVE#4.9 | implementation_choice |  |  |  |  |
+| 03_DATA-CUMULATIVE#4.10 | implementation_choice |  |  |  |  |
+| 03_DATA-CUMULATIVE#4.11 | supported_contract | deferred | DATA-PROV-4-11 |  |  |
+| 03_DATA-CUMULATIVE#4.12 | supported_contract | deferred | DATA-PROV-4-12 |  |  |
+| 03_DATA-CUMULATIVE#4.13 | supported_contract | deferred | DATA-PROV-4-13 |  |  |
+| 03_DATA-CUMULATIVE#4.14 | supported_contract | deferred | DATA-PROV-4-14 |  |  |
+| 03_DATA-CUMULATIVE#4.15 | supported_contract | deferred | DATA-PROV-4-15 |  |  |
+| 03_DATA-CUMULATIVE#4.16 | supported_contract | deferred | DATA-PROV-4-16 |  |  |
+| 03_DATA-CUMULATIVE#4.17 | supported_contract | partial | DATA-PROV-4-17, DATA-EXP-PROTECTED-00 | data-provision-4-17-route-boundary, data-expanded-protected-00 | exact, invariant |
+| 03_DATA-CUMULATIVE#4.18 | implementation_choice |  |  |  |  |
+| 03_DATA-CUMULATIVE#5.1 | supported_contract | deferred | DATA-PROV-5-1 |  |  |
+| 03_DATA-CUMULATIVE#5.2 | implementation_choice |  |  |  |  |
+| 03_DATA-CUMULATIVE#5.3 | supported_contract | deferred | DATA-PROV-5-3 |  |  |
+| 03_DATA-CUMULATIVE#5.4 | supported_contract | deferred | DATA-PROV-5-4 |  |  |
+| 03_DATA-CUMULATIVE#5.5 | supported_contract | deferred | DATA-PROV-5-5 |  |  |
+| 03_DATA-CUMULATIVE#5.6 | supported_contract | deferred | DATA-PROV-5-6 |  |  |
+| 03_DATA-CUMULATIVE#6.1 | supported_contract | deferred | DATA-PROV-6-1 |  |  |
+| 03_DATA-CUMULATIVE#6.2 | supported_contract | deferred | DATA-PROV-6-2 |  |  |
+| 03_DATA-CUMULATIVE#6.3 | supported_contract | deferred | DATA-PROV-6-3 |  |  |
+| 03_DATA-CUMULATIVE#6.4 | supported_contract | deferred | DATA-PROV-6-4 |  |  |
+| 03_DATA-CUMULATIVE#6.5 | supported_contract | deferred | DATA-PROV-6-5 |  |  |
+| 03_DATA-CUMULATIVE#6.6 | supported_contract | deferred | DATA-PROV-6-6 |  |  |
+| 03_DATA-CUMULATIVE#6.7 | supported_contract | deferred | DATA-PROV-6-7 |  |  |
+| 03_DATA-CUMULATIVE#6.8 | supported_contract | deferred | DATA-PROV-6-8 |  |  |
+| 03_DATA-CUMULATIVE#6.9 | supported_contract | deferred | DATA-PROV-6-9 |  |  |
+| 03_DATA-CUMULATIVE#6.10 | supported_contract | deferred | DATA-PROV-6-10 |  |  |
+| 03_DATA-CUMULATIVE#6.11 | supported_contract | deferred | DATA-PROV-6-11 |  |  |
+| 03_DATA-CUMULATIVE#6.12 | supported_contract | deferred | DATA-PROV-6-12 |  |  |
+| 03_DATA-CUMULATIVE#6.13 | supported_contract | deferred | DATA-PROV-6-13 |  |  |
+| 03_DATA-CUMULATIVE#6.14 | supported_contract | deferred | DATA-PROV-6-14 |  |  |
+| 03_DATA-CUMULATIVE#6.15 | supported_contract | deferred | DATA-PROV-6-15 |  |  |
+| 03_DATA-CUMULATIVE#6.16 | supported_contract | deferred | DATA-PROV-6-16 |  |  |
+| 03_DATA-CUMULATIVE#6.17 | supported_contract | deferred | DATA-PROV-6-17 |  |  |
+| 03_DATA-CUMULATIVE#6.18 | supported_contract | deferred | DATA-PROV-6-18 |  |  |
+| 03_DATA-CUMULATIVE#6.19 | supported_contract | deferred | DATA-PROV-6-19 |  |  |
+| 03_DATA-CUMULATIVE#6.20 | supported_contract | deferred | DATA-PROV-6-20 |  |  |
+| 03_DATA-CUMULATIVE#6.21 | supported_contract | deferred | DATA-PROV-6-21 |  |  |
+| 03_DATA-CUMULATIVE#6.22 | supported_contract | deferred | DATA-CURRENT-6-22 |  |  |
+| 03_DATA-CUMULATIVE#6.23 | unresolved_reference |  |  |  |  |
+| 03_DATA-CUMULATIVE#6.23(a) | supported_contract | deferred | DATA-CURRENT-6-23-a |  |  |
+| 03_DATA-CUMULATIVE#6.23(b) | supported_contract | deferred | DATA-CURRENT-6-23-b |  |  |
+| 03_DATA-CUMULATIVE#6.24 | supported_contract | deferred | DATA-PROV-6-24 |  |  |
+| 03_DATA-CUMULATIVE#6.25 | supported_contract | deferred | DATA-PROV-6-25 |  |  |
+| 03_DATA-CUMULATIVE#6.26 | unresolved_reference |  |  |  |  |
+| 03_DATA-CUMULATIVE#6.26(a) | supported_contract | deferred | DATA-CURRENT-6-26-a |  |  |
+| 03_DATA-CUMULATIVE#6.26(b) | supported_contract | deferred | DATA-CURRENT-6-26-b |  |  |
+| 03_DATA-CUMULATIVE#6.27 | supported_contract | deferred | DATA-PROV-6-27 |  |  |
+| 03_DATA-CUMULATIVE#6.28 | supported_contract | deferred | DATA-PROV-6-28 |  |  |
+| 03_DATA-CUMULATIVE#6.29 | supported_contract | deferred | DATA-PROV-6-29 |  |  |
+| 03_DATA-CUMULATIVE#7.1 | supported_contract | deferred | DATA-PROV-7-1 |  |  |
+| 03_DATA-CUMULATIVE#7.2 | supported_contract | deferred | DATA-PROV-7-2 |  |  |
+| 03_DATA-CUMULATIVE#7.3 | supported_contract | deferred, partial | DATA-PROV-7-3, DATA-EXP-PROTECTED-09 | data-expanded-protected-09 | exact, invariant |
+| 03_DATA-CUMULATIVE#7.4 | supported_contract | deferred | DATA-PROV-7-4 |  |  |
+| 03_DATA-CUMULATIVE#7.5 | supported_contract | deferred | DATA-PROV-7-5 |  |  |
+| 03_DATA-CUMULATIVE#7.6 | supported_contract | deferred | DATA-PROV-7-6 |  |  |
+| 03_DATA-CUMULATIVE#7.7 | supported_contract | deferred | DATA-PROV-7-7 |  |  |
+| 03_DATA-CUMULATIVE#7.8 | supported_contract | deferred | DATA-PROV-7-8 |  |  |
+| 03_DATA-CUMULATIVE#7.9 | supported_contract | deferred | DATA-PROV-7-9 |  |  |
+| 03_DATA-CUMULATIVE#7.10 | supported_contract | deferred | DATA-PROV-7-10 |  |  |
+| 03_DATA-CUMULATIVE#8.1 | supported_contract | deferred | DATA-PROV-8-1 |  |  |
+| 03_DATA-CUMULATIVE#8.2 | supported_contract | deferred | DATA-PROV-8-2 |  |  |
+| 03_DATA-CUMULATIVE#8.2(a) | supported_contract | deferred | DATA-PROV-8-2 |  |  |
+| 03_DATA-CUMULATIVE#8.2(b) | supported_contract | deferred | DATA-PROV-8-2 |  |  |
+| 03_DATA-CUMULATIVE#8.3 | supported_contract | partial | DATA-PROV-8-3 | data-served-roots | exact |
+| 03_DATA-CUMULATIVE#8.3[city311] | supported_contract | partial | DATA-PROV-8-3 | data-served-roots | exact |
+| 03_DATA-CUMULATIVE#8.3[gateway] | supported_contract | partial | DATA-PROV-8-3 | data-served-roots | exact |
+| 03_DATA-CUMULATIVE#8.3[documentation] | supported_contract | partial | DATA-PROV-8-3 | data-served-roots | exact |
+| 03_DATA-CUMULATIVE#8.3[system] | supported_contract | partial | DATA-PROV-8-3 | data-served-roots | exact |
+| 03_DATA-CUMULATIVE#8.3[compose] | supported_contract | partial | DATA-PROV-8-3 | data-served-roots | exact |
+| 03_DATA-CUMULATIVE#8.3[automation] | supported_contract | partial | DATA-PROV-8-3 | data-served-roots | exact |
+| 03_DATA-CUMULATIVE#8.3[federation] | supported_contract | partial | DATA-PROV-8-3 | data-served-roots | exact |
+| 03_DATA-CUMULATIVE#8.3[discovery] | supported_contract | partial | DATA-PROV-8-3 | data-served-roots | exact |
+| 03_DATA-CUMULATIVE#8.4 | supported_contract | active | DATA-PROV-8-4 | data-unserved-roots | exact |
+| 03_DATA-CUMULATIVE#8.5 | supported_contract | partial | DATA-PROV-8-5, DATA-EXP-PROTECTED-00, DATA-EXP-PROTECTED-01, DATA-EXP-PROTECTED-02, DATA-EXP-PROTECTED-03, DATA-EXP-PROTECTED-04, DATA-EXP-PROTECTED-05, DATA-EXP-PROTECTED-06, DATA-EXP-PROTECTED-07, DATA-EXP-PROTECTED-08, DATA-EXP-PROTECTED-09 | data-served-roots, data-expanded-protected-00, data-expanded-protected-01, data-expanded-protected-02, data-expanded-protected-03, data-expanded-protected-04, data-expanded-protected-05, data-expanded-protected-06, data-expanded-protected-07, data-expanded-protected-08, data-expanded-protected-09 | invariant, exact |
+| 03_DATA-CUMULATIVE#8.6 | supported_contract | deferred | DATA-PROV-8-6 |  |  |
+| 03_DATA-CUMULATIVE#8.7 | supported_contract | deferred | DATA-PROV-8-7 |  |  |
+| 03_DATA-CUMULATIVE#8.8 | supported_contract | deferred | DATA-PROV-8-8 |  |  |
+| 03_DATA-CUMULATIVE#8.9 | supported_contract | deferred | DATA-PROV-8-9 |  |  |
+| 03_DATA-CUMULATIVE#8.10 | supported_contract | deferred | DATA-PROV-8-10 |  |  |
+| 03_DATA-CUMULATIVE#8.11 | supported_contract | deferred | DATA-PROV-8-11 |  |  |
+| 03_DATA-CUMULATIVE#8.12 | supported_contract | deferred | DATA-PROV-8-12 |  |  |
+| 03_DATA-CUMULATIVE#8.13 | supported_contract | deferred | DATA-PROV-8-13 |  |  |
+| 03_DATA-CUMULATIVE#8.14 | supported_contract | deferred | DATA-PROV-8-14 |  |  |
+| 03_DATA-CUMULATIVE#8.15 | supported_contract | deferred | DATA-PROV-8-15 |  |  |
+| 03_DATA-CUMULATIVE#9.1 | supported_contract | deferred | DATA-PROV-9-1 |  |  |
+| 03_DATA-CUMULATIVE#9.2 | supported_contract | deferred | DATA-PROV-9-2 |  |  |
+| 03_DATA-CUMULATIVE#9.3 | supported_contract | deferred | DATA-PROV-9-3 |  |  |
+| 03_DATA-CUMULATIVE#9.4 | supported_contract | deferred | DATA-PROV-9-4 |  |  |
+| 03_DATA-CUMULATIVE#9.5 | supported_contract | deferred | DATA-PROV-9-5 |  |  |
+| 03_DATA-CUMULATIVE#9.6 | supported_contract | deferred | DATA-PROV-9-6 |  |  |
+| 03_DATA-CUMULATIVE#9.7 | supported_contract | deferred | DATA-PROV-9-7 |  |  |
+| 03_DATA-CUMULATIVE#9.8 | supported_contract | deferred | DATA-PROV-9-8 |  |  |
+| 03_DATA-CUMULATIVE#9.9 | supported_contract | deferred | DATA-PROV-9-9 |  |  |
+| 03_DATA-CUMULATIVE#9.10 | supported_contract | partial | DATA-PROV-9-10, DATA-EXP-PROTECTED-01 | data-provision-9-10-route-boundary, data-expanded-protected-01 | exact, invariant |
+| 03_DATA-CUMULATIVE#9.11 | supported_contract | deferred | DATA-PROV-9-11 |  |  |
+| 03_DATA-CUMULATIVE#9.12 | supported_contract | deferred | DATA-PROV-9-12 |  |  |
+| 03_DATA-CUMULATIVE#9.13 | supported_contract | deferred | DATA-PROV-9-13 |  |  |
+| 03_DATA-CUMULATIVE#9.14 | supported_contract | deferred | DATA-PROV-9-14 |  |  |
+| 03_DATA-CUMULATIVE#9.14(a) | supported_contract | deferred | DATA-PROV-9-14 |  |  |
+| 03_DATA-CUMULATIVE#9.14(b) | supported_contract | deferred | DATA-PROV-9-14 |  |  |
+| 03_DATA-CUMULATIVE#9.15 | supported_contract | deferred | DATA-PROV-9-15 |  |  |
+| 03_DATA-CUMULATIVE#9.16 | supported_contract | deferred | DATA-PROV-9-16 |  |  |
+| 03_DATA-CUMULATIVE#9.17 | supported_contract | deferred | DATA-PROV-9-17 |  |  |
+| 03_DATA-CUMULATIVE#9.17(a) | supported_contract | deferred | DATA-PROV-9-17 |  |  |
+| 03_DATA-CUMULATIVE#9.17(b) | supported_contract | deferred | DATA-PROV-9-17 |  |  |
+| 03_DATA-CUMULATIVE#9.18 | supported_contract | deferred | DATA-PROV-9-18 |  |  |
+| 03_DATA-CUMULATIVE#9.19 | supported_contract | deferred | DATA-PROV-9-19 |  |  |
+| 03_DATA-CUMULATIVE#9.19(a) | supported_contract | deferred | DATA-PROV-9-19 |  |  |
+| 03_DATA-CUMULATIVE#9.19(b) | supported_contract | deferred | DATA-PROV-9-19 |  |  |
+| 03_DATA-CUMULATIVE#9.20 | supported_contract | deferred | DATA-PROV-9-20 |  |  |
+| 03_DATA-CUMULATIVE#9.21 | supported_contract | deferred | DATA-PROV-9-21 |  |  |
+| 03_DATA-CUMULATIVE#9.21(a) | supported_contract | deferred | DATA-PROV-9-21 |  |  |
+| 03_DATA-CUMULATIVE#9.21(b) | supported_contract | deferred | DATA-PROV-9-21 |  |  |
+| 03_DATA-CUMULATIVE#9.21(c) | supported_contract | deferred | DATA-PROV-9-21 |  |  |
+| 03_DATA-CUMULATIVE#10.1 | supported_contract | deferred | DATA-PROV-10-1 |  |  |
+| 03_DATA-CUMULATIVE#10.2 | supported_contract | deferred | DATA-PROV-10-2 |  |  |
+| 03_DATA-CUMULATIVE#10.2(a) | supported_contract | deferred | DATA-PROV-10-2 |  |  |
+| 03_DATA-CUMULATIVE#10.2(b) | supported_contract | deferred | DATA-PROV-10-2 |  |  |
+| 03_DATA-CUMULATIVE#10.3 | supported_contract | deferred | DATA-PROV-10-3 |  |  |
+| 03_DATA-CUMULATIVE#10.4 | supported_contract | deferred | DATA-PROV-10-4 |  |  |
+| 03_DATA-CUMULATIVE#10.5 | supported_contract | deferred | DATA-PROV-10-5 |  |  |
+| 03_DATA-CUMULATIVE#10.6 | supported_contract | deferred | DATA-PROV-10-6 |  |  |
+| 03_DATA-CUMULATIVE#10.7 | supported_contract | deferred, partial | DATA-PROV-10-7, DATA-EXP-PROTECTED-02 | data-expanded-protected-02 | exact, invariant |
+| 03_DATA-CUMULATIVE#10.8 | supported_contract | deferred | DATA-PROV-10-8 |  |  |
+| 03_DATA-CUMULATIVE#10.9 | supported_contract | deferred | DATA-PROV-10-9 |  |  |
+| 03_DATA-CUMULATIVE#10.9(a) | supported_contract | deferred | DATA-PROV-10-9 |  |  |
+| 03_DATA-CUMULATIVE#10.9(b) | supported_contract | deferred | DATA-PROV-10-9 |  |  |
+| 03_DATA-CUMULATIVE#10.10 | supported_contract | deferred | DATA-PROV-10-10 |  |  |
+| 03_DATA-CUMULATIVE#11.1 | supported_contract | deferred, partial | DATA-PROV-11-1, DATA-EXP-SINK-NEAR-PAST, DATA-EXP-SINK-NEAR-FUTURE, DATA-REGISTERED-SIGNED-SINK-LIFECYCLE | data-expanded-sink-near-past, data-expanded-sink-near-future, data-signed-sink-lifecycle | exact, relational |
+| 03_DATA-CUMULATIVE#11.2 | supported_contract | deferred, partial | DATA-PROV-11-2, DATA-EXP-SINK-MISSING, DATA-EXP-SINK-MISSING-SIGNATURE, DATA-EXP-SINK-INVALID-HEX, DATA-EXP-SINK-MISSING-TIMESTAMP, DATA-REGISTERED-SIGNED-SINK-LIFECYCLE | data-expanded-sink-missing, data-expanded-sink-missing-signature, data-expanded-sink-invalid-hex, data-expanded-sink-missing-timestamp, data-signed-sink-lifecycle | exact, relational |
+| 03_DATA-CUMULATIVE#11.3 | supported_contract | deferred, partial | DATA-PROV-11-3, DATA-EXP-SINK-INVALID, DATA-EXP-SINK-EXPIRED, DATA-EXP-SINK-FUTURE, DATA-EXP-SINK-TAMPERED, DATA-EXP-SINK-NEAR-PAST, DATA-EXP-SINK-NEAR-FUTURE, DATA-REGISTERED-SIGNED-SINK-LIFECYCLE | data-expanded-sink-invalid, data-expanded-sink-expired, data-expanded-sink-future, data-expanded-sink-tampered, data-expanded-sink-near-past, data-expanded-sink-near-future, data-signed-sink-lifecycle | exact, relational |
+| 03_DATA-CUMULATIVE#11.4 | supported_contract | deferred, partial | DATA-PROV-11-4, DATA-EXP-SINK-INVALID, DATA-EXP-SINK-EXPIRED, DATA-EXP-SINK-FUTURE, DATA-EXP-SINK-TAMPERED, DATA-REGISTERED-SIGNED-SINK-LIFECYCLE | data-expanded-sink-invalid, data-expanded-sink-expired, data-expanded-sink-future, data-expanded-sink-tampered, data-signed-sink-lifecycle | exact, relational |
+| 03_DATA-CUMULATIVE#11.5 | supported_contract | deferred, partial | DATA-PROV-11-5, DATA-EXP-SINK-INVALID, DATA-EXP-SINK-EXPIRED, DATA-EXP-SINK-FUTURE, DATA-EXP-SINK-TAMPERED, DATA-EXP-SINK-MISSING, DATA-EXP-SINK-MISSING-SIGNATURE, DATA-EXP-SINK-INVALID-HEX, DATA-EXP-SINK-MISSING-TIMESTAMP, DATA-REGISTERED-SIGNED-SINK-LIFECYCLE | data-expanded-sink-invalid, data-expanded-sink-expired, data-expanded-sink-future, data-expanded-sink-tampered, data-expanded-sink-missing, data-expanded-sink-missing-signature, data-expanded-sink-invalid-hex, data-expanded-sink-missing-timestamp, data-signed-sink-lifecycle | exact, relational |
+| 03_DATA-CUMULATIVE#11.6 | supported_contract | deferred, partial | DATA-PROV-11-6, DATA-EXP-SINK-INVALID, DATA-EXP-SINK-EXPIRED, DATA-EXP-SINK-FUTURE, DATA-EXP-SINK-TAMPERED, DATA-EXP-SINK-NEAR-PAST, DATA-EXP-SINK-NEAR-FUTURE, DATA-REGISTERED-SIGNED-SINK-LIFECYCLE | data-expanded-sink-invalid, data-expanded-sink-expired, data-expanded-sink-future, data-expanded-sink-tampered, data-expanded-sink-near-past, data-expanded-sink-near-future, data-signed-sink-lifecycle | exact, relational |
+| 03_DATA-CUMULATIVE#11.7 | supported_contract | deferred | DATA-PROV-11-7 |  |  |
+| 03_DATA-CUMULATIVE#11.8 | supported_contract | deferred | DATA-PROV-11-8 |  |  |
+| 03_DATA-CUMULATIVE#11.9 | supported_contract | deferred | DATA-PROV-11-9 |  |  |
+| 03_DATA-CUMULATIVE#11.10 | supported_contract | deferred, partial | DATA-PROV-11-10, DATA-REGISTERED-SIGNED-SINK-LIFECYCLE | data-signed-sink-lifecycle | exact, relational |
+| 03_DATA-CUMULATIVE#11.11 | supported_contract | deferred, partial | DATA-PROV-11-11, DATA-REGISTERED-SIGNED-SINK-LIFECYCLE | data-signed-sink-lifecycle | exact, relational |
+| 03_DATA-CUMULATIVE#11.12 | supported_contract | deferred, partial | DATA-PROV-11-12, DATA-EXP-SINK-NEAR-PAST, DATA-EXP-SINK-NEAR-FUTURE, DATA-REGISTERED-SIGNED-SINK-LIFECYCLE | data-expanded-sink-near-past, data-expanded-sink-near-future, data-signed-sink-lifecycle | exact, relational |
+| 03_DATA-CUMULATIVE#11.13 | supported_contract | deferred, partial | DATA-PROV-11-13, DATA-REGISTERED-SIGNED-SINK-LIFECYCLE | data-signed-sink-lifecycle | exact, relational |
+| 03_DATA-CUMULATIVE#11.14 | supported_contract | deferred | DATA-PROV-11-14 |  |  |
+| 03_DATA-CUMULATIVE#11.15 | supported_contract | deferred, partial | DATA-PROV-11-15, DATA-EXP-PROTECTED-03 | data-expanded-protected-03 | exact, invariant |
+| 03_DATA-CUMULATIVE#11.16 | supported_contract | deferred | DATA-PROV-11-16 |  |  |
+| 03_DATA-CUMULATIVE#11.16(a) | supported_contract | deferred | DATA-PROV-11-16 |  |  |
+| 03_DATA-CUMULATIVE#11.16(b) | supported_contract | deferred | DATA-PROV-11-16 |  |  |
+| 03_DATA-CUMULATIVE#12.1 | supported_contract | deferred, partial | DATA-PROV-12-1, DATA-REGISTERED-OAUTH-EXPORT-BASIC | data-oauth-export-basic | exact, invariant |
+| 03_DATA-CUMULATIVE#12.2 | supported_contract | deferred | DATA-PROV-12-2 |  |  |
+| 03_DATA-CUMULATIVE#12.3 | supported_contract | deferred | DATA-PROV-12-3 |  |  |
+| 03_DATA-CUMULATIVE#12.4 | supported_contract | deferred | DATA-PROV-12-4 |  |  |
+| 03_DATA-CUMULATIVE#12.5 | supported_contract | deferred | DATA-PROV-12-5 |  |  |
+| 03_DATA-CUMULATIVE#12.6 | supported_contract | deferred | DATA-PROV-12-6 |  |  |
+| 03_DATA-CUMULATIVE#12.7 | supported_contract | deferred | DATA-PROV-12-7 |  |  |
+| 03_DATA-CUMULATIVE#12.8 | supported_contract | deferred | DATA-PROV-12-8 |  |  |
+| 03_DATA-CUMULATIVE#12.9 | supported_contract | deferred | DATA-PROV-12-9 |  |  |
+| 03_DATA-CUMULATIVE#12.10 | supported_contract | deferred | DATA-PROV-12-10 |  |  |
+| 03_DATA-CUMULATIVE#12.11 | supported_contract | deferred | DATA-PROV-12-11 |  |  |
+| 03_DATA-CUMULATIVE#12.12 | unresolved_reference |  |  |  |  |
+| 03_DATA-CUMULATIVE#12.12(a) | supported_contract | deferred | DATA-CURRENT-12-12-a |  |  |
+| 03_DATA-CUMULATIVE#12.12(b) | supported_contract | deferred | DATA-CURRENT-12-12-b |  |  |
+| 03_DATA-CUMULATIVE#12.13 | supported_contract | deferred | DATA-PROV-12-13 |  |  |
+| 03_DATA-CUMULATIVE#12.14 | supported_contract | deferred, partial | DATA-PROV-12-14, DATA-EXP-PROTECTED-04, DATA-EXP-PROTECTED-05, DATA-EXP-PROTECTED-06 | data-expanded-protected-04, data-expanded-protected-05, data-expanded-protected-06 | exact, invariant |
+| 03_DATA-CUMULATIVE#12.15 | supported_contract | deferred | DATA-PROV-12-15 |  |  |
+| 03_DATA-CUMULATIVE#12.16 | supported_contract | deferred | DATA-PROV-12-16 |  |  |
+| 03_DATA-CUMULATIVE#13.1 | supported_contract | deferred, partial | DATA-PROV-13-1, DATA-REGISTERED-OAUTH-EXPORT-BASIC | data-oauth-export-basic | exact, invariant |
+| 03_DATA-CUMULATIVE#13.2 | supported_contract | deferred, partial | DATA-PROV-13-2, DATA-REGISTERED-OAUTH-EXPORT-BASIC | data-oauth-export-basic | exact, invariant |
+| 03_DATA-CUMULATIVE#13.3 | supported_contract | deferred, partial | DATA-PROV-13-3, DATA-REGISTERED-OAUTH-EXPORT-BASIC | data-oauth-export-basic | exact, invariant |
+| 03_DATA-CUMULATIVE#13.4 | supported_contract | deferred | DATA-PROV-13-4 |  |  |
+| 03_DATA-CUMULATIVE#13.5 | supported_contract | deferred | DATA-PROV-13-5 |  |  |
+| 03_DATA-CUMULATIVE#13.6 | supported_contract | deferred | DATA-PROV-13-6 |  |  |
+| 03_DATA-CUMULATIVE#13.7 | supported_contract | deferred, partial | DATA-PROV-13-7, DATA-REGISTERED-OAUTH-EXPORT-BASIC | data-oauth-export-basic | exact, invariant |
+| 03_DATA-CUMULATIVE#13.8 | supported_contract | deferred | DATA-PROV-13-8 |  |  |
+| 03_DATA-CUMULATIVE#13.9 | supported_contract | deferred | DATA-PROV-13-9 |  |  |
+| 03_DATA-CUMULATIVE#13.10 | supported_contract | deferred | DATA-PROV-13-10 |  |  |
+| 03_DATA-CUMULATIVE#13.11 | supported_contract | deferred | DATA-PROV-13-11 |  |  |
+| 03_DATA-CUMULATIVE#13.12 | supported_contract | deferred | DATA-CURRENT-13-12 |  |  |
+| 03_DATA-CUMULATIVE#13.13 | supported_contract | deferred | DATA-CURRENT-13-13 |  |  |
+| 03_DATA-CUMULATIVE#13.14 | supported_contract | deferred | DATA-PROV-13-14 |  |  |
+| 03_DATA-CUMULATIVE#13.15 | supported_contract | deferred | DATA-PROV-13-15 |  |  |
+| 03_DATA-CUMULATIVE#13.16 | supported_contract | deferred | DATA-PROV-13-16 |  |  |
+| 03_DATA-CUMULATIVE#13.16(a) | supported_contract | deferred | DATA-PROV-13-16 |  |  |
+| 03_DATA-CUMULATIVE#13.16(b) | supported_contract | deferred | DATA-PROV-13-16 |  |  |
+| 03_DATA-CUMULATIVE#13.16(c) | supported_contract | deferred | DATA-PROV-13-16 |  |  |
+| 03_DATA-CUMULATIVE#14.1 | supported_contract | deferred | DATA-CURRENT-14-1 |  |  |
+| 03_DATA-CUMULATIVE#14.2 | supported_contract | deferred | DATA-PROV-14-2 |  |  |
+| 03_DATA-CUMULATIVE#14.3 | supported_contract | deferred | DATA-PROV-14-3 |  |  |
+| 03_DATA-CUMULATIVE#14.4 | supported_contract | deferred | DATA-PROV-14-4 |  |  |
+| 03_DATA-CUMULATIVE#14.5 | supported_contract | deferred | DATA-PROV-14-5 |  |  |
+| 03_DATA-CUMULATIVE#14.6 | supported_contract | deferred | DATA-PROV-14-6 |  |  |
+| 03_DATA-CUMULATIVE#14.7 | supported_contract | deferred | DATA-PROV-14-7 |  |  |
+| 03_DATA-CUMULATIVE#14.8 | supported_contract | deferred | DATA-PROV-14-8 |  |  |
+| 03_DATA-CUMULATIVE#14.9 | supported_contract | partial | DATA-PROV-14-9, DATA-EXP-PROTECTED-08 | data-provision-14-9-route-boundary, data-expanded-protected-08 | exact, invariant |
+| 03_DATA-CUMULATIVE#14.10 | supported_contract | partial | DATA-PROV-14-10, DATA-EXP-PROTECTED-07 | data-provision-14-10-route-boundary, data-expanded-protected-07 | exact, invariant |
+| 03_DATA-CUMULATIVE#15.1 | supported_contract | deferred | DATA-PROV-15-1 |  |  |
+| 03_DATA-CUMULATIVE#15.2 | supported_contract | deferred | DATA-PROV-15-2 |  |  |
+| 03_DATA-CUMULATIVE#15.3 | supported_contract | deferred | DATA-PROV-15-3 |  |  |
+| 03_DATA-CUMULATIVE#15.4 | supported_contract | deferred | DATA-PROV-15-4 |  |  |
+| 03_DATA-CUMULATIVE#15.5 | supported_contract | deferred | DATA-PROV-15-5 |  |  |
+| 03_DATA-CUMULATIVE#15.6 | supported_contract | deferred | DATA-PROV-15-6 |  |  |
+| 03_DATA-CUMULATIVE#15.7 | supported_contract | deferred | DATA-PROV-15-7 |  |  |
+| 03_DATA-CUMULATIVE#16.1 | supported_contract | partial | DATA-PROV-16-1, DATA-EXP-DOCS-STABILITY, DATA-EXP-DOCS-OPERATION-00, DATA-EXP-DOCS-OPERATION-01, DATA-EXP-DOCS-OPERATION-02, DATA-EXP-DOCS-OPERATION-03, DATA-EXP-DOCS-OPERATION-04, DATA-EXP-DOCS-OPERATION-05, DATA-EXP-DOCS-OPERATION-06, DATA-EXP-DOCS-OPERATION-07, DATA-EXP-DOCS-OPERATION-08, DATA-EXP-DOCS-OPERATION-09 | data-api-documentation, data-expanded-docs-stability, data-expanded-docs-operation-00, data-expanded-docs-operation-01, data-expanded-docs-operation-02, data-expanded-docs-operation-03, data-expanded-docs-operation-04, data-expanded-docs-operation-05, data-expanded-docs-operation-06, data-expanded-docs-operation-07, data-expanded-docs-operation-08, data-expanded-docs-operation-09 | exact, invariant, relational |
+| 03_DATA-CUMULATIVE#16.2 | supported_contract | deferred, partial | DATA-PROV-16-2, DATA-EXP-DOCS-OPERATION-00, DATA-EXP-DOCS-OPERATION-01, DATA-EXP-DOCS-OPERATION-02, DATA-EXP-DOCS-OPERATION-03, DATA-EXP-DOCS-OPERATION-04, DATA-EXP-DOCS-OPERATION-05, DATA-EXP-DOCS-OPERATION-06, DATA-EXP-DOCS-OPERATION-07, DATA-EXP-DOCS-OPERATION-08, DATA-EXP-DOCS-OPERATION-09 | data-expanded-docs-operation-00, data-expanded-docs-operation-01, data-expanded-docs-operation-02, data-expanded-docs-operation-03, data-expanded-docs-operation-04, data-expanded-docs-operation-05, data-expanded-docs-operation-06, data-expanded-docs-operation-07, data-expanded-docs-operation-08, data-expanded-docs-operation-09 | invariant |
+| 03_DATA-CUMULATIVE#16.3 | supported_contract | deferred | DATA-PROV-16-3 |  |  |
+| 03_DATA-CUMULATIVE#16.4 | supported_contract | active | DATA-PROV-16-4 | data-api-documentation | invariant |
+| 03_DATA-CUMULATIVE#16.5 | supported_contract | deferred, partial | DATA-PROV-16-5, DATA-EXP-DOCS-STABILITY | data-expanded-docs-stability | exact, relational |
+| 03_DATA-CUMULATIVE#16.6 | supported_contract | deferred | DATA-PROV-16-6 |  |  |
+| 03_DATA-CUMULATIVE#17.1 | supported_contract | active | DATA-PROV-17-1 | data-delivery-and-health | invariant |
+| 03_DATA-CUMULATIVE#17.2 | supported_contract | deferred, active | DATA-PROV-17-2, DATA-EXP-DELIVERY-DECLARATION | data-expanded-delivery-declaration | exact |
+| 03_DATA-CUMULATIVE#17.3 | supported_contract | deferred | DATA-PROV-17-3 |  |  |
+| 03_DATA-CUMULATIVE#17.4 | supported_contract | deferred | DATA-PROV-17-4 |  |  |
+| 03_DATA-CUMULATIVE#17.5 | supported_contract | deferred | DATA-PROV-17-5 |  |  |
+| 03_DATA-CUMULATIVE#17.6 | supported_contract | deferred | DATA-PROV-17-6 |  |  |
+| 03_DATA-CUMULATIVE#17.7 | supported_contract | deferred | DATA-PROV-17-7 |  |  |
+| 03_DATA-CUMULATIVE#17.8 | supported_contract | deferred, active | DATA-PROV-17-8, DATA-EXP-DELIVERY-DECLARATION | data-expanded-delivery-declaration | exact |
+| 03_DATA-CUMULATIVE#17.9 | supported_contract | deferred | DATA-PROV-17-9 |  |  |
+| 03_DATA-CUMULATIVE#17.10 | supported_contract | deferred | DATA-PROV-17-10 |  |  |
+| 03_DATA-CUMULATIVE#18.1 | implementation_choice |  |  |  |  |
+| 03_DATA-CUMULATIVE#18.2 | implementation_choice |  |  |  |  |
+| 03_DATA-CUMULATIVE#18.3 | implementation_choice |  |  |  |  |
+| 03_DATA-CUMULATIVE#18.4 | implementation_choice |  |  |  |  |
+| 03_DATA-CUMULATIVE#18.5 | implementation_choice |  |  |  |  |
+| 03_DATA-CUMULATIVE#18.6 | implementation_choice |  |  |  |  |
+| 03_DATA-CUMULATIVE#18.7 | implementation_choice |  |  |  |  |
+| 03_DATA-CUMULATIVE#18.8 | implementation_choice |  |  |  |  |
+| 03_DATA-CUMULATIVE#18.9 | supported_contract | deferred | DATA-PROV-18-9 |  |  |
+| 03_DATA-CUMULATIVE#18.10 | implementation_choice |  |  |  |  |
+| 03_DATA-CUMULATIVE#18.11 | implementation_choice |  |  |  |  |
+
+## Coverage metrics
+
+Percentages use unique source locators, not Contract Node counts. Executable association is not semantic completeness.
+
+Source inclusion: 100.0%; executable association: 35.12%; active declarations: 12.09%.
+
+## Validation errors
+
+None.

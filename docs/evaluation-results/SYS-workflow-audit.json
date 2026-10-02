@@ -1,0 +1,67 @@
+{
+  "schema": "workorder-pipeline-audit-v1",
+  "task_id": "C311-REF-SYS",
+  "config": "/Users/xiang/Documents/SRS-bench/chain_based_task/specification-first/episodes/C311-REF-SYS/evaluation/workflow.json",
+  "source": "/Users/xiang/Documents/SRS-bench/chain_based_task/specification-first/episodes/C311-REF-SYS/R/work-order.md",
+  "source_sha256": "cb8bd909a025ff50d5c146b3512d93939dfce76456d8ba390fd31568266213ce",
+  "gate": "FAIL",
+  "semantic_full_coverage_verified": false,
+  "source_locators": 417,
+  "dag_requirement_nodes": 417,
+  "cases": 86,
+  "coverage_declarations": {
+    "tested": 164,
+    "partial": 203,
+    "documented_context": 9,
+    "blocked_by_fixture": 41
+  },
+  "declared_full_locator_percent": 39.33,
+  "locators_with_runnable_case": 367,
+  "locators_with_runnable_case_percent": 88.01,
+  "denominator": "all source locators, including documented_context; this is a locator metric, not an assertion-weighted score",
+  "reports": [
+    {
+      "path": "/Users/xiang/Documents/SRS-bench/chain_based_task/docs/evaluation-results/SYS-reference-final.json",
+      "sha256": "4ddeab48258a71c7fc2cea819a923358e8cd2146f7fbe57984694235ed8fbcca",
+      "generated_at": "2026-10-01T14:10:47.872046+00:00",
+      "candidate": "/Users/xiang/Documents/SRS-bench/chain_based_task/specification-first/episodes/C311-REF-SYS/ref-answer/customer-system",
+      "definition_checks_pass": true,
+      "execution_receipt_verified": false,
+      "case_outcomes": {
+        "pass": 83,
+        "fail": 3
+      },
+      "declared_full_locators_with_all_linked_cases_pass": 157,
+      "locator_scope_verified": false,
+      "note": "A case failure may stop before later assertions; no per-locator failure is inferred from it."
+    },
+    {
+      "path": "/Users/xiang/Documents/SRS-bench/chain_based_task/docs/evaluation-results/SYS-baseline-final.json",
+      "sha256": "cdb7256d9a9af9e5685a4be435502c2c00f79f03e3acec156341849eff6ac1f7",
+      "generated_at": "2026-09-30T17:15:39.062959+00:00",
+      "candidate": "/Users/xiang/Documents/SRS-bench/chain_based_task/specification-first/episodes/C311-REF-SYS/B/customer-system",
+      "definition_checks_pass": false,
+      "execution_receipt_verified": false,
+      "case_outcomes": {
+        "fail": 71,
+        "blocked": 5,
+        "pass": 7
+      },
+      "declared_full_locators_with_all_linked_cases_pass": 9,
+      "locator_scope_verified": false,
+      "note": "A case failure may stop before later assertions; no per-locator failure is inferred from it."
+    }
+  ],
+  "errors": [
+    "report SYS-baseline-final.json: case inventory differs from current registries; case definition differs: SYS-MAIL-PREVIEW-SANITIZATION"
+  ],
+  "limitations": [
+    "Not all cases declare depends_on; implicit file order/shared-state prerequisites are not audited.",
+    "SYS-reference-final.json: legacy report has no executable/fixture execution receipt; freshness is checked only against source and case definitions",
+    "SYS-baseline-final.json: legacy report has no executable/fixture execution receipt; freshness is checked only against source and case definitions",
+    "The locator denominator is the configured main work order only; inherited and annex documents need separate reviewed inventories/adapters.",
+    "Inventory adapter agreement is not independent proof that unnumbered/multiline obligations and annex requirements were all extracted.",
+    "Callable bodies, assertion-set closure, fixture recovery and negative discrimination are not certified by this structural audit.",
+    "Coverage states are registry declarations; full semantic assertion coverage requires a reviewed obligation/assertion matrix."
+  ]
+}

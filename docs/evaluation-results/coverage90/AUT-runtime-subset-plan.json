@@ -1,0 +1,288 @@
+{
+  "schema": "coverage90-runtime-subset-plan-v1",
+  "task_id": "05_AUT-CUMULATIVE",
+  "scope": "diagnostic_sample_not_full_calibration",
+  "requested_primary_case_count": 16,
+  "requested_primary_aut_case_count": 12,
+  "selected_case_ids": [
+    "cmp-namespace-admin-and-staff-api",
+    "control-automation-designer-session",
+    "base-alternate-listen",
+    "base-database-down",
+    "base-database-up",
+    "base-initial-health",
+    "cov90-aut-module-fixture",
+    "cov90-aut-live-create-record",
+    "cov90-aut-live-create-record-restart",
+    "cov90-aut-http-accepted",
+    "cov90-aut-http-transient",
+    "cov90-aut-http-invalid-token-then-outage",
+    "cov90-aut-http-redirect",
+    "cov90-aut-oauth-revoked",
+    "cov90-aut-event-created",
+    "cov90-aut-enabled-gate",
+    "cov90-aut-inflight-interrupt",
+    "cov90-aut-clock-observation",
+    "cov90-aut-future-under-benchmark"
+  ],
+  "semantic_prerequisites": {
+    "cmp-namespace-admin-and-staff-api": "确保 staff fixture 的 platform_administrator 角色在创建独立 AUT module 前已建立"
+  },
+  "primary_cases": [
+    {
+      "id": "base-database-down",
+      "purpose": "停止依赖数据库并验证 outage 响应"
+    },
+    {
+      "id": "base-database-up",
+      "purpose": "立即恢复数据库及 healthy 观察"
+    },
+    {
+      "id": "base-initial-health",
+      "purpose": "恢复后独立 healthy 断言"
+    },
+    {
+      "id": "base-alternate-listen",
+      "purpose": "监听地址 variant 后恢复默认 listener"
+    },
+    {
+      "id": "cov90-aut-http-accepted",
+      "purpose": "真实 token 获取、POST envelope、idempotency key 与外部观察"
+    },
+    {
+      "id": "cov90-aut-http-redirect",
+      "purpose": "跨 origin redirect 的授权泄漏边界"
+    },
+    {
+      "id": "cov90-aut-http-transient",
+      "purpose": "503 重试时序与单一逻辑 effect"
+    },
+    {
+      "id": "cov90-aut-http-invalid-token-then-outage",
+      "purpose": "INVALID_TOKEN 重获取不消耗 503 retry budget"
+    },
+    {
+      "id": "cov90-aut-oauth-revoked",
+      "purpose": "/_control 撤销导致 token 获取失败且无外部 POST"
+    },
+    {
+      "id": "cov90-aut-event-created",
+      "purpose": "实际 record commit、snapshot、execution 和 restart 不重放"
+    },
+    {
+      "id": "cov90-aut-enabled-gate",
+      "purpose": "inactive/disabled 事件不回补，当前 enabled gate 生效"
+    },
+    {
+      "id": "cov90-aut-live-create-record",
+      "purpose": "实际 CREATE_RECORD 副作用和 durable execution"
+    },
+    {
+      "id": "cov90-aut-live-create-record-restart",
+      "purpose": "已完成 execution 重启后保持且不重发"
+    },
+    {
+      "id": "cov90-aut-inflight-interrupt",
+      "purpose": "处理中真实请求，重启后 INTERRUPTED/no resume"
+    },
+    {
+      "id": "cov90-aut-clock-observation",
+      "purpose": "known business-clock origin 与第二次写时钟推进"
+    },
+    {
+      "id": "cov90-aut-future-under-benchmark",
+      "purpose": "业务钟尚未到期但 host clock 已过去的 schedule 不触发"
+    }
+  ],
+  "capture_dependency_edges": [
+    {
+      "case_id": "cov90-aut-clock-observation",
+      "capture": "aut-designer-session",
+      "provider_case_id": "control-automation-designer-session"
+    },
+    {
+      "case_id": "cov90-aut-clock-observation",
+      "capture": "aut-designer-ready",
+      "provider_case_id": "control-automation-designer-session"
+    },
+    {
+      "case_id": "cov90-aut-event-created",
+      "capture": "cov90-aut-ns",
+      "provider_case_id": "cov90-aut-module-fixture"
+    },
+    {
+      "case_id": "cov90-aut-event-created",
+      "capture": "aut-designer-session",
+      "provider_case_id": "control-automation-designer-session"
+    },
+    {
+      "case_id": "cov90-aut-event-created",
+      "capture": "cov90-aut-module",
+      "provider_case_id": "cov90-aut-module-fixture"
+    },
+    {
+      "case_id": "cov90-aut-event-created",
+      "capture": "aut-designer-ready",
+      "provider_case_id": "control-automation-designer-session"
+    },
+    {
+      "case_id": "cov90-aut-live-create-record",
+      "capture": "cov90-aut-ns",
+      "provider_case_id": "cov90-aut-module-fixture"
+    },
+    {
+      "case_id": "cov90-aut-live-create-record",
+      "capture": "aut-designer-session",
+      "provider_case_id": "control-automation-designer-session"
+    },
+    {
+      "case_id": "cov90-aut-live-create-record",
+      "capture": "cov90-aut-module",
+      "provider_case_id": "cov90-aut-module-fixture"
+    },
+    {
+      "case_id": "cov90-aut-live-create-record",
+      "capture": "aut-designer-ready",
+      "provider_case_id": "control-automation-designer-session"
+    },
+    {
+      "case_id": "cov90-aut-inflight-interrupt",
+      "capture": "aut-designer-session",
+      "provider_case_id": "control-automation-designer-session"
+    },
+    {
+      "case_id": "cov90-aut-inflight-interrupt",
+      "capture": "aut-designer-ready",
+      "provider_case_id": "control-automation-designer-session"
+    },
+    {
+      "case_id": "cov90-aut-http-accepted",
+      "capture": "aut-designer-session",
+      "provider_case_id": "control-automation-designer-session"
+    },
+    {
+      "case_id": "cov90-aut-http-accepted",
+      "capture": "aut-designer-ready",
+      "provider_case_id": "control-automation-designer-session"
+    },
+    {
+      "case_id": "cov90-aut-enabled-gate",
+      "capture": "cov90-aut-ns",
+      "provider_case_id": "cov90-aut-module-fixture"
+    },
+    {
+      "case_id": "cov90-aut-enabled-gate",
+      "capture": "aut-designer-session",
+      "provider_case_id": "control-automation-designer-session"
+    },
+    {
+      "case_id": "cov90-aut-enabled-gate",
+      "capture": "cov90-aut-module",
+      "provider_case_id": "cov90-aut-module-fixture"
+    },
+    {
+      "case_id": "cov90-aut-enabled-gate",
+      "capture": "aut-designer-ready",
+      "provider_case_id": "control-automation-designer-session"
+    },
+    {
+      "case_id": "cov90-aut-http-redirect",
+      "capture": "aut-designer-session",
+      "provider_case_id": "control-automation-designer-session"
+    },
+    {
+      "case_id": "cov90-aut-http-redirect",
+      "capture": "aut-designer-ready",
+      "provider_case_id": "control-automation-designer-session"
+    },
+    {
+      "case_id": "cov90-aut-http-transient",
+      "capture": "aut-designer-session",
+      "provider_case_id": "control-automation-designer-session"
+    },
+    {
+      "case_id": "cov90-aut-http-transient",
+      "capture": "aut-designer-ready",
+      "provider_case_id": "control-automation-designer-session"
+    },
+    {
+      "case_id": "cov90-aut-oauth-revoked",
+      "capture": "aut-designer-session",
+      "provider_case_id": "control-automation-designer-session"
+    },
+    {
+      "case_id": "cov90-aut-oauth-revoked",
+      "capture": "aut-designer-ready",
+      "provider_case_id": "control-automation-designer-session"
+    },
+    {
+      "case_id": "cov90-aut-live-create-record-restart",
+      "capture": "aut-designer-session",
+      "provider_case_id": "control-automation-designer-session"
+    },
+    {
+      "case_id": "cov90-aut-live-create-record-restart",
+      "capture": "cov90-live-create-record-history",
+      "provider_case_id": "cov90-aut-live-create-record"
+    },
+    {
+      "case_id": "cov90-aut-live-create-record-restart",
+      "capture": "cov90-live-create-record-execution",
+      "provider_case_id": "cov90-aut-live-create-record"
+    },
+    {
+      "case_id": "cov90-aut-live-create-record-restart",
+      "capture": "cov90-aut-live-create-record-id",
+      "provider_case_id": "cov90-aut-live-create-record"
+    },
+    {
+      "case_id": "cov90-aut-live-create-record-restart",
+      "capture": "aut-designer-ready",
+      "provider_case_id": "control-automation-designer-session"
+    },
+    {
+      "case_id": "cov90-aut-future-under-benchmark",
+      "capture": "aut-designer-session",
+      "provider_case_id": "control-automation-designer-session"
+    },
+    {
+      "case_id": "cov90-aut-future-under-benchmark",
+      "capture": "aut-designer-ready",
+      "provider_case_id": "control-automation-designer-session"
+    },
+    {
+      "case_id": "cov90-aut-http-invalid-token-then-outage",
+      "capture": "aut-designer-session",
+      "provider_case_id": "control-automation-designer-session"
+    },
+    {
+      "case_id": "cov90-aut-http-invalid-token-then-outage",
+      "capture": "aut-designer-ready",
+      "provider_case_id": "control-automation-designer-session"
+    },
+    {
+      "case_id": "cov90-aut-module-fixture",
+      "capture": "aut-designer-session",
+      "provider_case_id": "control-automation-designer-session"
+    },
+    {
+      "case_id": "cov90-aut-module-fixture",
+      "capture": "aut-designer-ready",
+      "provider_case_id": "control-automation-designer-session"
+    }
+  ],
+  "unresolved_captures": [],
+  "expected_order_constraints": [
+    [
+      "base-database-down",
+      "base-database-up",
+      "base-initial-health"
+    ]
+  ],
+  "definition_fingerprints_at_planning": {
+    "cases.json": "6e6d1bf4f77e95d2862242a789db1d6d97c95b248e36865fa00e2d30a0e63ac7",
+    "manifest.json": "f163e16130f8aa716746cf77468bd33b752133d1f66db038a2ab3c0908e0d192",
+    "run.sh": "d5d3199a17291d83662848895f02b9d2338c7e98caa2194239757aa63f4a017f"
+  },
+  "not_started": true
+}

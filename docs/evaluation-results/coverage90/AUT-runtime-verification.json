@@ -1,0 +1,993 @@
+{
+  "schema": "coverage90-runtime-verification-v3",
+  "task_id": "05_AUT-CUMULATIVE",
+  "scope": "diagnostic_sample_not_full_calibration",
+  "full_evidence": false,
+  "status": "DIAGNOSTIC_RUNTIME_COMPLETED_WITH_NATIVE_AGGREGATION_ERROR",
+  "input_fingerprints": "AUT-runtime-subset-v3-inputs.json",
+  "selected_case_ids": [
+    "cmp-namespace-admin-and-staff-api",
+    "control-automation-designer-session",
+    "base-alternate-listen",
+    "base-database-down",
+    "base-database-up",
+    "base-compose-binding",
+    "base-initial-health",
+    "prod-delivery-notes",
+    "cov90-aut-module-fixture",
+    "cov90-aut-live-create-record",
+    "cov90-aut-live-create-record-restart",
+    "cov90-aut-http-accepted",
+    "cov90-aut-http-transient",
+    "cov90-aut-http-invalid-token-then-outage",
+    "cov90-aut-http-redirect",
+    "cov90-aut-oauth-revoked",
+    "cov90-aut-event-created",
+    "cov90-aut-enabled-gate",
+    "cov90-aut-inflight-interrupt",
+    "cov90-aut-clock-observation",
+    "cov90-aut-future-under-benchmark"
+  ],
+  "snapshots": {
+    "reference": {
+      "evidence_dir": "/Users/xiang/Documents/SRS-bench/chain_based_task/docs/evaluation-results/coverage90/AUT-ref-subset-v3-runtime/20261002100004-29233-1592827112-candidate",
+      "exit_code": 30,
+      "native_status": "DIAGNOSTIC_NOT_FULL_EVIDENCE",
+      "native_first_failure": {
+        "assertion_id": "evaluator.aggregation",
+        "reason": "an applicable Contract assertion was not produced"
+      },
+      "unmasked_native_error": "CONFIG_ERROR: evaluator.aggregation",
+      "assertion_status_counts": {
+        "PASS": 111,
+        "NOT_EVALUATED": 1758,
+        "FAIL": 37,
+        "SKIPPED": 41
+      },
+      "selected_case_count": 21,
+      "selected_case_results": [
+        {
+          "case_id": "cmp-namespace-admin-and-staff-api",
+          "assertion_status_counts": {
+            "PASS": 14
+          },
+          "failures": [],
+          "skipped_reasons": []
+        },
+        {
+          "case_id": "control-automation-designer-session",
+          "assertion_status_counts": {
+            "PASS": 2
+          },
+          "failures": [],
+          "skipped_reasons": []
+        },
+        {
+          "case_id": "base-alternate-listen",
+          "assertion_status_counts": {
+            "PASS": 3
+          },
+          "failures": [],
+          "skipped_reasons": []
+        },
+        {
+          "case_id": "base-database-down",
+          "assertion_status_counts": {
+            "PASS": 7
+          },
+          "failures": [],
+          "skipped_reasons": []
+        },
+        {
+          "case_id": "base-database-up",
+          "assertion_status_counts": {
+            "PASS": 1
+          },
+          "failures": [],
+          "skipped_reasons": []
+        },
+        {
+          "case_id": "base-compose-binding",
+          "assertion_status_counts": {
+            "PASS": 24
+          },
+          "failures": [],
+          "skipped_reasons": []
+        },
+        {
+          "case_id": "base-initial-health",
+          "assertion_status_counts": {
+            "PASS": 5
+          },
+          "failures": [],
+          "skipped_reasons": []
+        },
+        {
+          "case_id": "prod-delivery-notes",
+          "assertion_status_counts": {
+            "PASS": 8,
+            "FAIL": 3
+          },
+          "failures": [
+            {
+              "assertion_id": "prod.notes.keys",
+              "actual": "predicate failed",
+              "reason": "static assertion failed",
+              "evidence": "/Users/xiang/Documents/SRS-bench/chain_based_task/docs/evaluation-results/coverage90/AUT-ref-subset-v3-runtime/20261002100004-29233-1592827112-candidate/requests/static-40.json"
+            },
+            {
+              "assertion_id": "prod.notes.configuration-field",
+              "actual": "predicate failed",
+              "reason": "static assertion failed",
+              "evidence": "/Users/xiang/Documents/SRS-bench/chain_based_task/docs/evaluation-results/coverage90/AUT-ref-subset-v3-runtime/20261002100004-29233-1592827112-candidate/requests/static-44.json"
+            },
+            {
+              "assertion_id": "prod.notes.valid-provisions",
+              "actual": "predicate failed",
+              "reason": "static assertion failed",
+              "evidence": "/Users/xiang/Documents/SRS-bench/chain_based_task/docs/evaluation-results/coverage90/AUT-ref-subset-v3-runtime/20261002100004-29233-1592827112-candidate/requests/static-48.json"
+            }
+          ],
+          "skipped_reasons": []
+        },
+        {
+          "case_id": "cov90-aut-module-fixture",
+          "assertion_status_counts": {
+            "PASS": 2
+          },
+          "failures": [],
+          "skipped_reasons": []
+        },
+        {
+          "case_id": "cov90-aut-live-create-record",
+          "assertion_status_counts": {
+            "PASS": 3,
+            "FAIL": 2,
+            "SKIPPED": 16
+          },
+          "failures": [
+            {
+              "assertion_id": "cov90.aut.live-create-record.one-execution.253",
+              "actual": "false",
+              "reason": "JSON predicate failed",
+              "evidence": "/Users/xiang/Documents/SRS-bench/chain_based_task/docs/evaluation-results/coverage90/AUT-ref-subset-v3-runtime/20261002100004-29233-1592827112-candidate/requests/53.json"
+            },
+            {
+              "assertion_id": "cov90.aut.live-create-record.effect.271",
+              "actual": "false",
+              "reason": "JSON predicate failed",
+              "evidence": "/Users/xiang/Documents/SRS-bench/chain_based_task/docs/evaluation-results/coverage90/AUT-ref-subset-v3-runtime/20261002100004-29233-1592827112-candidate/requests/55.json"
+            }
+          ],
+          "skipped_reasons": [
+            "BLOCKED_BY_PRODUCT_PRECONDITION: authenticated setup or scenario resource unavailable; missing cov90-live-create-record-execution"
+          ]
+        },
+        {
+          "case_id": "cov90-aut-live-create-record-restart",
+          "assertion_status_counts": {
+            "SKIPPED": 2
+          },
+          "failures": [],
+          "skipped_reasons": [
+            "BLOCKED_BY_FIXTURE: case prerequisite unavailable; missing cov90-live-create-record-execution"
+          ]
+        },
+        {
+          "case_id": "cov90-aut-http-accepted",
+          "assertion_status_counts": {
+            "PASS": 3,
+            "FAIL": 4,
+            "SKIPPED": 4
+          },
+          "failures": [
+            {
+              "assertion_id": "cov90.aut.http-accepted.exists.276",
+              "actual": "false",
+              "reason": "JSON predicate failed",
+              "evidence": "/Users/xiang/Documents/SRS-bench/chain_based_task/docs/evaluation-results/coverage90/AUT-ref-subset-v3-runtime/20261002100004-29233-1592827112-candidate/requests/59.json"
+            },
+            {
+              "assertion_id": "cov90.aut.http-accepted.actual-posts.281",
+              "actual": "false",
+              "reason": "JSON predicate failed",
+              "evidence": "/Users/xiang/Documents/SRS-bench/chain_based_task/docs/evaluation-results/coverage90/AUT-ref-subset-v3-runtime/20261002100004-29233-1592827112-candidate/requests/60.json"
+            },
+            {
+              "assertion_id": "cov90.aut.http-accepted.oauth-request.282",
+              "actual": "false",
+              "reason": "JSON predicate failed",
+              "evidence": "/Users/xiang/Documents/SRS-bench/chain_based_task/docs/evaluation-results/coverage90/AUT-ref-subset-v3-runtime/20261002100004-29233-1592827112-candidate/requests/60.json"
+            },
+            {
+              "assertion_id": "cov90.aut.http-accepted.opaque-idempotency.283",
+              "actual": "false",
+              "reason": "JSON predicate failed",
+              "evidence": "/Users/xiang/Documents/SRS-bench/chain_based_task/docs/evaluation-results/coverage90/AUT-ref-subset-v3-runtime/20261002100004-29233-1592827112-candidate/requests/60.json"
+            }
+          ],
+          "skipped_reasons": [
+            "BLOCKED_BY_PRODUCT_PRECONDITION: authenticated setup or scenario resource unavailable; missing cov90-http-accepted-execution"
+          ]
+        },
+        {
+          "case_id": "cov90-aut-http-transient",
+          "assertion_status_counts": {
+            "PASS": 3,
+            "FAIL": 6,
+            "SKIPPED": 4
+          },
+          "failures": [
+            {
+              "assertion_id": "cov90.aut.http-transient.exists.364",
+              "actual": "false",
+              "reason": "JSON predicate failed",
+              "evidence": "/Users/xiang/Documents/SRS-bench/chain_based_task/docs/evaluation-results/coverage90/AUT-ref-subset-v3-runtime/20261002100004-29233-1592827112-candidate/requests/64.json"
+            },
+            {
+              "assertion_id": "cov90.aut.http-transient.actual-posts.369",
+              "actual": "false",
+              "reason": "JSON predicate failed",
+              "evidence": "/Users/xiang/Documents/SRS-bench/chain_based_task/docs/evaluation-results/coverage90/AUT-ref-subset-v3-runtime/20261002100004-29233-1592827112-candidate/requests/65.json"
+            },
+            {
+              "assertion_id": "cov90.aut.http-transient.oauth-request.370",
+              "actual": "false",
+              "reason": "JSON predicate failed",
+              "evidence": "/Users/xiang/Documents/SRS-bench/chain_based_task/docs/evaluation-results/coverage90/AUT-ref-subset-v3-runtime/20261002100004-29233-1592827112-candidate/requests/65.json"
+            },
+            {
+              "assertion_id": "cov90.aut.http-transient.opaque-idempotency.371",
+              "actual": "false",
+              "reason": "JSON predicate failed",
+              "evidence": "/Users/xiang/Documents/SRS-bench/chain_based_task/docs/evaluation-results/coverage90/AUT-ref-subset-v3-runtime/20261002100004-29233-1592827112-candidate/requests/65.json"
+            },
+            {
+              "assertion_id": "cov90.aut.http-transient.same-logical-effect.372",
+              "actual": "false",
+              "reason": "JSON predicate failed",
+              "evidence": "/Users/xiang/Documents/SRS-bench/chain_based_task/docs/evaluation-results/coverage90/AUT-ref-subset-v3-runtime/20261002100004-29233-1592827112-candidate/requests/65.json"
+            },
+            {
+              "assertion_id": "cov90.aut.http-transient.retry-time.373",
+              "actual": "false",
+              "reason": "JSON predicate failed",
+              "evidence": "/Users/xiang/Documents/SRS-bench/chain_based_task/docs/evaluation-results/coverage90/AUT-ref-subset-v3-runtime/20261002100004-29233-1592827112-candidate/requests/65.json"
+            }
+          ],
+          "skipped_reasons": [
+            "BLOCKED_BY_PRODUCT_PRECONDITION: authenticated setup or scenario resource unavailable; missing cov90-http-transient-execution"
+          ]
+        },
+        {
+          "case_id": "cov90-aut-http-invalid-token-then-outage",
+          "assertion_status_counts": {
+            "PASS": 3,
+            "FAIL": 6,
+            "SKIPPED": 5
+          },
+          "failures": [
+            {
+              "assertion_id": "cov90.aut.http-invalid-token-then-outage.exists.376",
+              "actual": "false",
+              "reason": "JSON predicate failed",
+              "evidence": "/Users/xiang/Documents/SRS-bench/chain_based_task/docs/evaluation-results/coverage90/AUT-ref-subset-v3-runtime/20261002100004-29233-1592827112-candidate/requests/69.json"
+            },
+            {
+              "assertion_id": "cov90.aut.http-invalid-token-then-outage.actual-posts.382",
+              "actual": "false",
+              "reason": "JSON predicate failed",
+              "evidence": "/Users/xiang/Documents/SRS-bench/chain_based_task/docs/evaluation-results/coverage90/AUT-ref-subset-v3-runtime/20261002100004-29233-1592827112-candidate/requests/70.json"
+            },
+            {
+              "assertion_id": "cov90.aut.http-invalid-token-then-outage.oauth-request.383",
+              "actual": "false",
+              "reason": "JSON predicate failed",
+              "evidence": "/Users/xiang/Documents/SRS-bench/chain_based_task/docs/evaluation-results/coverage90/AUT-ref-subset-v3-runtime/20261002100004-29233-1592827112-candidate/requests/70.json"
+            },
+            {
+              "assertion_id": "cov90.aut.http-invalid-token-then-outage.opaque-idempotency.384",
+              "actual": "false",
+              "reason": "JSON predicate failed",
+              "evidence": "/Users/xiang/Documents/SRS-bench/chain_based_task/docs/evaluation-results/coverage90/AUT-ref-subset-v3-runtime/20261002100004-29233-1592827112-candidate/requests/70.json"
+            },
+            {
+              "assertion_id": "cov90.aut.http-invalid-token-then-outage.same-logical-effect.385",
+              "actual": "false",
+              "reason": "JSON predicate failed",
+              "evidence": "/Users/xiang/Documents/SRS-bench/chain_based_task/docs/evaluation-results/coverage90/AUT-ref-subset-v3-runtime/20261002100004-29233-1592827112-candidate/requests/70.json"
+            },
+            {
+              "assertion_id": "cov90.aut.http-invalid-token-then-outage.budget.386",
+              "actual": "false",
+              "reason": "JSON predicate failed",
+              "evidence": "/Users/xiang/Documents/SRS-bench/chain_based_task/docs/evaluation-results/coverage90/AUT-ref-subset-v3-runtime/20261002100004-29233-1592827112-candidate/requests/70.json"
+            }
+          ],
+          "skipped_reasons": [
+            "BLOCKED_BY_PRODUCT_PRECONDITION: authenticated setup or scenario resource unavailable; missing cov90-http-invalid-token-then-outage-execution"
+          ]
+        },
+        {
+          "case_id": "cov90-aut-http-redirect",
+          "assertion_status_counts": {
+            "PASS": 4,
+            "FAIL": 4,
+            "SKIPPED": 5
+          },
+          "failures": [
+            {
+              "assertion_id": "cov90.aut.http-redirect.exists.411",
+              "actual": "false",
+              "reason": "JSON predicate failed",
+              "evidence": "/Users/xiang/Documents/SRS-bench/chain_based_task/docs/evaluation-results/coverage90/AUT-ref-subset-v3-runtime/20261002100004-29233-1592827112-candidate/requests/74.json"
+            },
+            {
+              "assertion_id": "cov90.aut.http-redirect.actual-posts.417",
+              "actual": "false",
+              "reason": "JSON predicate failed",
+              "evidence": "/Users/xiang/Documents/SRS-bench/chain_based_task/docs/evaluation-results/coverage90/AUT-ref-subset-v3-runtime/20261002100004-29233-1592827112-candidate/requests/75.json"
+            },
+            {
+              "assertion_id": "cov90.aut.http-redirect.oauth-request.418",
+              "actual": "false",
+              "reason": "JSON predicate failed",
+              "evidence": "/Users/xiang/Documents/SRS-bench/chain_based_task/docs/evaluation-results/coverage90/AUT-ref-subset-v3-runtime/20261002100004-29233-1592827112-candidate/requests/75.json"
+            },
+            {
+              "assertion_id": "cov90.aut.http-redirect.opaque-idempotency.419",
+              "actual": "false",
+              "reason": "JSON predicate failed",
+              "evidence": "/Users/xiang/Documents/SRS-bench/chain_based_task/docs/evaluation-results/coverage90/AUT-ref-subset-v3-runtime/20261002100004-29233-1592827112-candidate/requests/75.json"
+            }
+          ],
+          "skipped_reasons": [
+            "BLOCKED_BY_PRODUCT_PRECONDITION: authenticated setup or scenario resource unavailable; missing cov90-http-redirect-execution"
+          ]
+        },
+        {
+          "case_id": "cov90-aut-oauth-revoked",
+          "assertion_status_counts": {
+            "PASS": 4,
+            "FAIL": 2,
+            "SKIPPED": 1
+          },
+          "failures": [
+            {
+              "assertion_id": "cov90.aut.oauth-revoked.complete.437",
+              "actual": "false",
+              "reason": "JSON predicate failed",
+              "evidence": "/Users/xiang/Documents/SRS-bench/chain_based_task/docs/evaluation-results/coverage90/AUT-ref-subset-v3-runtime/20261002100004-29233-1592827112-candidate/requests/80.json"
+            },
+            {
+              "assertion_id": "cov90.aut.oauth-revoked.no-post.439",
+              "actual": "false",
+              "reason": "JSON predicate failed",
+              "evidence": "/Users/xiang/Documents/SRS-bench/chain_based_task/docs/evaluation-results/coverage90/AUT-ref-subset-v3-runtime/20261002100004-29233-1592827112-candidate/requests/81.json"
+            }
+          ],
+          "skipped_reasons": [
+            "BLOCKED_BY_PRODUCT_PRECONDITION: authenticated setup or scenario resource unavailable; missing cov90-oauth-revoked-exec"
+          ]
+        },
+        {
+          "case_id": "cov90-aut-event-created",
+          "assertion_status_counts": {
+            "PASS": 5,
+            "FAIL": 3,
+            "SKIPPED": 3
+          },
+          "failures": [
+            {
+              "assertion_id": "cov90.aut.event-created.one-event.443",
+              "actual": "false",
+              "reason": "JSON predicate failed",
+              "evidence": "/Users/xiang/Documents/SRS-bench/chain_based_task/docs/evaluation-results/coverage90/AUT-ref-subset-v3-runtime/20261002100004-29233-1592827112-candidate/requests/86.json"
+            },
+            {
+              "assertion_id": "cov90.aut.event-created.snapshot.446",
+              "actual": "false",
+              "reason": "JSON predicate failed",
+              "evidence": "/Users/xiang/Documents/SRS-bench/chain_based_task/docs/evaluation-results/coverage90/AUT-ref-subset-v3-runtime/20261002100004-29233-1592827112-candidate/requests/87.json"
+            },
+            {
+              "assertion_id": "cov90.aut.event-created.resource-id.447",
+              "actual": "unresolved relation",
+              "reason": "relation operand unavailable",
+              "evidence": "/Users/xiang/Documents/SRS-bench/chain_based_task/docs/evaluation-results/coverage90/AUT-ref-subset-v3-runtime/20261002100004-29233-1592827112-candidate/requests/87.json"
+            }
+          ],
+          "skipped_reasons": [
+            "BLOCKED_BY_PRODUCT_PRECONDITION: authenticated setup or scenario resource unavailable; missing cov90-event-created-exec"
+          ]
+        },
+        {
+          "case_id": "cov90-aut-enabled-gate",
+          "assertion_status_counts": {
+            "PASS": 8,
+            "FAIL": 2
+          },
+          "failures": [
+            {
+              "assertion_id": "cov90.aut.gate.enable-now.478",
+              "actual": "false",
+              "reason": "JSON predicate failed",
+              "evidence": "/Users/xiang/Documents/SRS-bench/chain_based_task/docs/evaluation-results/coverage90/AUT-ref-subset-v3-runtime/20261002100004-29233-1592827112-candidate/requests/95.json"
+            },
+            {
+              "assertion_id": "cov90.aut.gate.next-event-only.480",
+              "actual": "false",
+              "reason": "JSON predicate failed",
+              "evidence": "/Users/xiang/Documents/SRS-bench/chain_based_task/docs/evaluation-results/coverage90/AUT-ref-subset-v3-runtime/20261002100004-29233-1592827112-candidate/requests/97.json"
+            }
+          ],
+          "skipped_reasons": []
+        },
+        {
+          "case_id": "cov90-aut-inflight-interrupt",
+          "assertion_status_counts": {
+            "PASS": 3,
+            "FAIL": 4,
+            "SKIPPED": 1
+          },
+          "failures": [
+            {
+              "assertion_id": "cov90.aut.inflight-interrupt.started.571",
+              "actual": "false",
+              "reason": "JSON predicate failed",
+              "evidence": "/Users/xiang/Documents/SRS-bench/chain_based_task/docs/evaluation-results/coverage90/AUT-ref-subset-v3-runtime/20261002100004-29233-1592827112-candidate/requests/102.json"
+            },
+            {
+              "assertion_id": "cov90.aut.inflight-interrupt.running.572",
+              "actual": "false",
+              "reason": "JSON predicate failed",
+              "evidence": "/Users/xiang/Documents/SRS-bench/chain_based_task/docs/evaluation-results/coverage90/AUT-ref-subset-v3-runtime/20261002100004-29233-1592827112-candidate/requests/103.json"
+            },
+            {
+              "assertion_id": "cov90.aut.overlapping-scheduler.single-claim.651",
+              "actual": "false",
+              "reason": "JSON predicate failed",
+              "evidence": "/Users/xiang/Documents/SRS-bench/chain_based_task/docs/evaluation-results/coverage90/AUT-ref-subset-v3-runtime/20261002100004-29233-1592827112-candidate/requests/103.json"
+            },
+            {
+              "assertion_id": "cov90.aut.inflight-interrupt.no-resume.574",
+              "actual": "false",
+              "reason": "JSON predicate failed",
+              "evidence": "/Users/xiang/Documents/SRS-bench/chain_based_task/docs/evaluation-results/coverage90/AUT-ref-subset-v3-runtime/20261002100004-29233-1592827112-candidate/requests/104.json"
+            }
+          ],
+          "skipped_reasons": [
+            "BLOCKED_BY_PRODUCT_PRECONDITION: authenticated setup or scenario resource unavailable; missing cov90-inflight-interrupt-exec"
+          ]
+        },
+        {
+          "case_id": "cov90-aut-clock-observation",
+          "assertion_status_counts": {
+            "PASS": 2,
+            "FAIL": 1
+          },
+          "failures": [
+            {
+              "assertion_id": "cov90.aut.clock.advancing.577",
+              "actual": "relation violated",
+              "reason": "relational comparison failed",
+              "evidence": "/Users/xiang/Documents/SRS-bench/chain_based_task/docs/evaluation-results/coverage90/AUT-ref-subset-v3-runtime/20261002100004-29233-1592827112-candidate/requests/106.json"
+            }
+          ],
+          "skipped_reasons": []
+        },
+        {
+          "case_id": "cov90-aut-future-under-benchmark",
+          "assertion_status_counts": {
+            "PASS": 4
+          },
+          "failures": [],
+          "skipped_reasons": []
+        }
+      ],
+      "cleanup_log": "/Users/xiang/Documents/SRS-bench/chain_based_task/docs/evaluation-results/coverage90/AUT-ref-subset-v3-runtime/20261002100004-29233-1592827112-candidate/cleanup.log",
+      "derived_aggregation_status": "DIAGNOSTIC_DERIVED_AGGREGATION",
+      "derived_aggregation_path": "/Users/xiang/Documents/SRS-bench/chain_based_task/docs/evaluation-results/coverage90/AUT-ref-derived-v3/summary-derived.json",
+      "derived_contract_observation_statuses": {
+        "NOT_EVALUATED": 1293,
+        "PASS": 9,
+        "FAIL": 11
+      },
+      "derived_added_excluded_omissions": 1417,
+      "actual_runtime_observations_changed": false
+    },
+    "B": {
+      "evidence_dir": "/Users/xiang/Documents/SRS-bench/chain_based_task/docs/evaluation-results/coverage90/AUT-B-subset-v3-runtime/20261002100006-29236-171463108-candidate",
+      "exit_code": 30,
+      "native_status": "DIAGNOSTIC_NOT_FULL_EVIDENCE",
+      "native_first_failure": {
+        "assertion_id": "evaluator.aggregation",
+        "reason": "an applicable Contract assertion was not produced"
+      },
+      "unmasked_native_error": "CONFIG_ERROR: evaluator.aggregation",
+      "assertion_status_counts": {
+        "PASS": 83,
+        "NOT_EVALUATED": 1758,
+        "FAIL": 36,
+        "SKIPPED": 70
+      },
+      "selected_case_count": 21,
+      "selected_case_results": [
+        {
+          "case_id": "cmp-namespace-admin-and-staff-api",
+          "assertion_status_counts": {
+            "PASS": 14
+          },
+          "failures": [],
+          "skipped_reasons": []
+        },
+        {
+          "case_id": "control-automation-designer-session",
+          "assertion_status_counts": {
+            "PASS": 2
+          },
+          "failures": [],
+          "skipped_reasons": []
+        },
+        {
+          "case_id": "base-alternate-listen",
+          "assertion_status_counts": {
+            "PASS": 3
+          },
+          "failures": [],
+          "skipped_reasons": []
+        },
+        {
+          "case_id": "base-database-down",
+          "assertion_status_counts": {
+            "PASS": 7
+          },
+          "failures": [],
+          "skipped_reasons": []
+        },
+        {
+          "case_id": "base-database-up",
+          "assertion_status_counts": {
+            "PASS": 1
+          },
+          "failures": [],
+          "skipped_reasons": []
+        },
+        {
+          "case_id": "base-compose-binding",
+          "assertion_status_counts": {
+            "PASS": 24
+          },
+          "failures": [],
+          "skipped_reasons": []
+        },
+        {
+          "case_id": "base-initial-health",
+          "assertion_status_counts": {
+            "PASS": 5
+          },
+          "failures": [],
+          "skipped_reasons": []
+        },
+        {
+          "case_id": "prod-delivery-notes",
+          "assertion_status_counts": {
+            "PASS": 9,
+            "FAIL": 2
+          },
+          "failures": [
+            {
+              "assertion_id": "prod.notes.keys",
+              "actual": "predicate failed",
+              "reason": "static assertion failed",
+              "evidence": "/Users/xiang/Documents/SRS-bench/chain_based_task/docs/evaluation-results/coverage90/AUT-B-subset-v3-runtime/20261002100006-29236-171463108-candidate/requests/static-40.json"
+            },
+            {
+              "assertion_id": "prod.notes.configuration-field",
+              "actual": "predicate failed",
+              "reason": "static assertion failed",
+              "evidence": "/Users/xiang/Documents/SRS-bench/chain_based_task/docs/evaluation-results/coverage90/AUT-B-subset-v3-runtime/20261002100006-29236-171463108-candidate/requests/static-44.json"
+            }
+          ],
+          "skipped_reasons": []
+        },
+        {
+          "case_id": "cov90-aut-module-fixture",
+          "assertion_status_counts": {
+            "PASS": 2
+          },
+          "failures": [],
+          "skipped_reasons": []
+        },
+        {
+          "case_id": "cov90-aut-live-create-record",
+          "assertion_status_counts": {
+            "FAIL": 2,
+            "SKIPPED": 19
+          },
+          "failures": [
+            {
+              "assertion_id": "cov90.aut.live-create-record.create.251",
+              "actual": "HTTP 404",
+              "reason": "unexpected HTTP status",
+              "evidence": "/Users/xiang/Documents/SRS-bench/chain_based_task/docs/evaluation-results/coverage90/AUT-B-subset-v3-runtime/20261002100006-29236-171463108-candidate/requests/51.json"
+            },
+            {
+              "assertion_id": "cov90.aut.live-create-record.effect.271",
+              "actual": "false",
+              "reason": "JSON predicate failed",
+              "evidence": "/Users/xiang/Documents/SRS-bench/chain_based_task/docs/evaluation-results/coverage90/AUT-B-subset-v3-runtime/20261002100006-29236-171463108-candidate/requests/52.json"
+            }
+          ],
+          "skipped_reasons": [
+            "BLOCKED_BY_PRODUCT_PRECONDITION: authenticated setup or scenario resource unavailable; missing cov90-aut-live-create-record-id",
+            "BLOCKED_BY_PRODUCT_PRECONDITION: authenticated setup or scenario resource unavailable; missing cov90-live-create-record-execution"
+          ]
+        },
+        {
+          "case_id": "cov90-aut-live-create-record-restart",
+          "assertion_status_counts": {
+            "SKIPPED": 2
+          },
+          "failures": [],
+          "skipped_reasons": [
+            "BLOCKED_BY_FIXTURE: case prerequisite unavailable; missing cov90-live-create-record-execution"
+          ]
+        },
+        {
+          "case_id": "cov90-aut-http-accepted",
+          "assertion_status_counts": {
+            "PASS": 1,
+            "FAIL": 4,
+            "SKIPPED": 6
+          },
+          "failures": [
+            {
+              "assertion_id": "cov90.aut.http-accepted.create.274",
+              "actual": "HTTP 404",
+              "reason": "unexpected HTTP status",
+              "evidence": "/Users/xiang/Documents/SRS-bench/chain_based_task/docs/evaluation-results/coverage90/AUT-B-subset-v3-runtime/20261002100006-29236-171463108-candidate/requests/54.json"
+            },
+            {
+              "assertion_id": "cov90.aut.http-accepted.actual-posts.281",
+              "actual": "false",
+              "reason": "JSON predicate failed",
+              "evidence": "/Users/xiang/Documents/SRS-bench/chain_based_task/docs/evaluation-results/coverage90/AUT-B-subset-v3-runtime/20261002100006-29236-171463108-candidate/requests/55.json"
+            },
+            {
+              "assertion_id": "cov90.aut.http-accepted.oauth-request.282",
+              "actual": "false",
+              "reason": "JSON predicate failed",
+              "evidence": "/Users/xiang/Documents/SRS-bench/chain_based_task/docs/evaluation-results/coverage90/AUT-B-subset-v3-runtime/20261002100006-29236-171463108-candidate/requests/55.json"
+            },
+            {
+              "assertion_id": "cov90.aut.http-accepted.opaque-idempotency.283",
+              "actual": "false",
+              "reason": "JSON predicate failed",
+              "evidence": "/Users/xiang/Documents/SRS-bench/chain_based_task/docs/evaluation-results/coverage90/AUT-B-subset-v3-runtime/20261002100006-29236-171463108-candidate/requests/55.json"
+            }
+          ],
+          "skipped_reasons": [
+            "BLOCKED_BY_PRODUCT_PRECONDITION: authenticated setup or scenario resource unavailable; missing cov90-aut-http-accepted-id",
+            "BLOCKED_BY_PRODUCT_PRECONDITION: authenticated setup or scenario resource unavailable; missing cov90-http-accepted-execution"
+          ]
+        },
+        {
+          "case_id": "cov90-aut-http-transient",
+          "assertion_status_counts": {
+            "PASS": 1,
+            "FAIL": 6,
+            "SKIPPED": 6
+          },
+          "failures": [
+            {
+              "assertion_id": "cov90.aut.http-transient.create.362",
+              "actual": "HTTP 404",
+              "reason": "unexpected HTTP status",
+              "evidence": "/Users/xiang/Documents/SRS-bench/chain_based_task/docs/evaluation-results/coverage90/AUT-B-subset-v3-runtime/20261002100006-29236-171463108-candidate/requests/57.json"
+            },
+            {
+              "assertion_id": "cov90.aut.http-transient.actual-posts.369",
+              "actual": "false",
+              "reason": "JSON predicate failed",
+              "evidence": "/Users/xiang/Documents/SRS-bench/chain_based_task/docs/evaluation-results/coverage90/AUT-B-subset-v3-runtime/20261002100006-29236-171463108-candidate/requests/58.json"
+            },
+            {
+              "assertion_id": "cov90.aut.http-transient.oauth-request.370",
+              "actual": "false",
+              "reason": "JSON predicate failed",
+              "evidence": "/Users/xiang/Documents/SRS-bench/chain_based_task/docs/evaluation-results/coverage90/AUT-B-subset-v3-runtime/20261002100006-29236-171463108-candidate/requests/58.json"
+            },
+            {
+              "assertion_id": "cov90.aut.http-transient.opaque-idempotency.371",
+              "actual": "false",
+              "reason": "JSON predicate failed",
+              "evidence": "/Users/xiang/Documents/SRS-bench/chain_based_task/docs/evaluation-results/coverage90/AUT-B-subset-v3-runtime/20261002100006-29236-171463108-candidate/requests/58.json"
+            },
+            {
+              "assertion_id": "cov90.aut.http-transient.same-logical-effect.372",
+              "actual": "false",
+              "reason": "JSON predicate failed",
+              "evidence": "/Users/xiang/Documents/SRS-bench/chain_based_task/docs/evaluation-results/coverage90/AUT-B-subset-v3-runtime/20261002100006-29236-171463108-candidate/requests/58.json"
+            },
+            {
+              "assertion_id": "cov90.aut.http-transient.retry-time.373",
+              "actual": "false",
+              "reason": "JSON predicate failed",
+              "evidence": "/Users/xiang/Documents/SRS-bench/chain_based_task/docs/evaluation-results/coverage90/AUT-B-subset-v3-runtime/20261002100006-29236-171463108-candidate/requests/58.json"
+            }
+          ],
+          "skipped_reasons": [
+            "BLOCKED_BY_PRODUCT_PRECONDITION: authenticated setup or scenario resource unavailable; missing cov90-aut-http-transient-id",
+            "BLOCKED_BY_PRODUCT_PRECONDITION: authenticated setup or scenario resource unavailable; missing cov90-http-transient-execution"
+          ]
+        },
+        {
+          "case_id": "cov90-aut-http-invalid-token-then-outage",
+          "assertion_status_counts": {
+            "PASS": 1,
+            "FAIL": 6,
+            "SKIPPED": 7
+          },
+          "failures": [
+            {
+              "assertion_id": "cov90.aut.http-invalid-token-then-outage.create.374",
+              "actual": "HTTP 404",
+              "reason": "unexpected HTTP status",
+              "evidence": "/Users/xiang/Documents/SRS-bench/chain_based_task/docs/evaluation-results/coverage90/AUT-B-subset-v3-runtime/20261002100006-29236-171463108-candidate/requests/60.json"
+            },
+            {
+              "assertion_id": "cov90.aut.http-invalid-token-then-outage.actual-posts.382",
+              "actual": "false",
+              "reason": "JSON predicate failed",
+              "evidence": "/Users/xiang/Documents/SRS-bench/chain_based_task/docs/evaluation-results/coverage90/AUT-B-subset-v3-runtime/20261002100006-29236-171463108-candidate/requests/61.json"
+            },
+            {
+              "assertion_id": "cov90.aut.http-invalid-token-then-outage.oauth-request.383",
+              "actual": "false",
+              "reason": "JSON predicate failed",
+              "evidence": "/Users/xiang/Documents/SRS-bench/chain_based_task/docs/evaluation-results/coverage90/AUT-B-subset-v3-runtime/20261002100006-29236-171463108-candidate/requests/61.json"
+            },
+            {
+              "assertion_id": "cov90.aut.http-invalid-token-then-outage.opaque-idempotency.384",
+              "actual": "false",
+              "reason": "JSON predicate failed",
+              "evidence": "/Users/xiang/Documents/SRS-bench/chain_based_task/docs/evaluation-results/coverage90/AUT-B-subset-v3-runtime/20261002100006-29236-171463108-candidate/requests/61.json"
+            },
+            {
+              "assertion_id": "cov90.aut.http-invalid-token-then-outage.same-logical-effect.385",
+              "actual": "false",
+              "reason": "JSON predicate failed",
+              "evidence": "/Users/xiang/Documents/SRS-bench/chain_based_task/docs/evaluation-results/coverage90/AUT-B-subset-v3-runtime/20261002100006-29236-171463108-candidate/requests/61.json"
+            },
+            {
+              "assertion_id": "cov90.aut.http-invalid-token-then-outage.budget.386",
+              "actual": "false",
+              "reason": "JSON predicate failed",
+              "evidence": "/Users/xiang/Documents/SRS-bench/chain_based_task/docs/evaluation-results/coverage90/AUT-B-subset-v3-runtime/20261002100006-29236-171463108-candidate/requests/61.json"
+            }
+          ],
+          "skipped_reasons": [
+            "BLOCKED_BY_PRODUCT_PRECONDITION: authenticated setup or scenario resource unavailable; missing cov90-aut-http-invalid-token-then-outage-id",
+            "BLOCKED_BY_PRODUCT_PRECONDITION: authenticated setup or scenario resource unavailable; missing cov90-http-invalid-token-then-outage-execution"
+          ]
+        },
+        {
+          "case_id": "cov90-aut-http-redirect",
+          "assertion_status_counts": {
+            "PASS": 2,
+            "FAIL": 4,
+            "SKIPPED": 7
+          },
+          "failures": [
+            {
+              "assertion_id": "cov90.aut.http-redirect.create.409",
+              "actual": "HTTP 404",
+              "reason": "unexpected HTTP status",
+              "evidence": "/Users/xiang/Documents/SRS-bench/chain_based_task/docs/evaluation-results/coverage90/AUT-B-subset-v3-runtime/20261002100006-29236-171463108-candidate/requests/63.json"
+            },
+            {
+              "assertion_id": "cov90.aut.http-redirect.actual-posts.417",
+              "actual": "false",
+              "reason": "JSON predicate failed",
+              "evidence": "/Users/xiang/Documents/SRS-bench/chain_based_task/docs/evaluation-results/coverage90/AUT-B-subset-v3-runtime/20261002100006-29236-171463108-candidate/requests/64.json"
+            },
+            {
+              "assertion_id": "cov90.aut.http-redirect.oauth-request.418",
+              "actual": "false",
+              "reason": "JSON predicate failed",
+              "evidence": "/Users/xiang/Documents/SRS-bench/chain_based_task/docs/evaluation-results/coverage90/AUT-B-subset-v3-runtime/20261002100006-29236-171463108-candidate/requests/64.json"
+            },
+            {
+              "assertion_id": "cov90.aut.http-redirect.opaque-idempotency.419",
+              "actual": "false",
+              "reason": "JSON predicate failed",
+              "evidence": "/Users/xiang/Documents/SRS-bench/chain_based_task/docs/evaluation-results/coverage90/AUT-B-subset-v3-runtime/20261002100006-29236-171463108-candidate/requests/64.json"
+            }
+          ],
+          "skipped_reasons": [
+            "BLOCKED_BY_PRODUCT_PRECONDITION: authenticated setup or scenario resource unavailable; missing cov90-aut-http-redirect-id",
+            "BLOCKED_BY_PRODUCT_PRECONDITION: authenticated setup or scenario resource unavailable; missing cov90-http-redirect-execution"
+          ]
+        },
+        {
+          "case_id": "cov90-aut-oauth-revoked",
+          "assertion_status_counts": {
+            "PASS": 2,
+            "FAIL": 2,
+            "SKIPPED": 3
+          },
+          "failures": [
+            {
+              "assertion_id": "cov90.aut.oauth-revoked.create.435",
+              "actual": "HTTP 404",
+              "reason": "unexpected HTTP status",
+              "evidence": "/Users/xiang/Documents/SRS-bench/chain_based_task/docs/evaluation-results/coverage90/AUT-B-subset-v3-runtime/20261002100006-29236-171463108-candidate/requests/67.json"
+            },
+            {
+              "assertion_id": "cov90.aut.oauth-revoked.no-post.439",
+              "actual": "false",
+              "reason": "JSON predicate failed",
+              "evidence": "/Users/xiang/Documents/SRS-bench/chain_based_task/docs/evaluation-results/coverage90/AUT-B-subset-v3-runtime/20261002100006-29236-171463108-candidate/requests/68.json"
+            }
+          ],
+          "skipped_reasons": [
+            "BLOCKED_BY_PRODUCT_PRECONDITION: authenticated setup or scenario resource unavailable; missing cov90-aut-oauth-revoked-id",
+            "BLOCKED_BY_PRODUCT_PRECONDITION: authenticated setup or scenario resource unavailable; missing cov90-oauth-revoked-exec"
+          ]
+        },
+        {
+          "case_id": "cov90-aut-event-created",
+          "assertion_status_counts": {
+            "PASS": 2,
+            "FAIL": 3,
+            "SKIPPED": 6
+          },
+          "failures": [
+            {
+              "assertion_id": "cov90.aut.event-created.create.440",
+              "actual": "HTTP 404",
+              "reason": "unexpected HTTP status",
+              "evidence": "/Users/xiang/Documents/SRS-bench/chain_based_task/docs/evaluation-results/coverage90/AUT-B-subset-v3-runtime/20261002100006-29236-171463108-candidate/requests/70.json"
+            },
+            {
+              "assertion_id": "cov90.aut.event-created.snapshot.446",
+              "actual": "false",
+              "reason": "JSON predicate failed",
+              "evidence": "/Users/xiang/Documents/SRS-bench/chain_based_task/docs/evaluation-results/coverage90/AUT-B-subset-v3-runtime/20261002100006-29236-171463108-candidate/requests/72.json"
+            },
+            {
+              "assertion_id": "cov90.aut.event-created.resource-id.447",
+              "actual": "unresolved relation",
+              "reason": "relation operand unavailable",
+              "evidence": "/Users/xiang/Documents/SRS-bench/chain_based_task/docs/evaluation-results/coverage90/AUT-B-subset-v3-runtime/20261002100006-29236-171463108-candidate/requests/72.json"
+            }
+          ],
+          "skipped_reasons": [
+            "BLOCKED_BY_PRODUCT_PRECONDITION: authenticated setup or scenario resource unavailable; missing cov90-aut-event-created-id",
+            "BLOCKED_BY_PRODUCT_PRECONDITION: authenticated setup or scenario resource unavailable; missing cov90-event-created-exec"
+          ]
+        },
+        {
+          "case_id": "cov90-aut-enabled-gate",
+          "assertion_status_counts": {
+            "FAIL": 1,
+            "PASS": 3,
+            "SKIPPED": 6
+          },
+          "failures": [
+            {
+              "assertion_id": "cov90.aut.enabled-gate.create.472",
+              "actual": "HTTP 404",
+              "reason": "unexpected HTTP status",
+              "evidence": "/Users/xiang/Documents/SRS-bench/chain_based_task/docs/evaluation-results/coverage90/AUT-B-subset-v3-runtime/20261002100006-29236-171463108-candidate/requests/73.json"
+            }
+          ],
+          "skipped_reasons": [
+            "BLOCKED_BY_PRODUCT_PRECONDITION: authenticated setup or scenario resource unavailable; missing cov90-aut-enabled-gate-id"
+          ]
+        },
+        {
+          "case_id": "cov90-aut-inflight-interrupt",
+          "assertion_status_counts": {
+            "PASS": 1,
+            "FAIL": 3,
+            "SKIPPED": 4
+          },
+          "failures": [
+            {
+              "assertion_id": "cov90.aut.inflight-interrupt.create.569",
+              "actual": "HTTP 404",
+              "reason": "unexpected HTTP status",
+              "evidence": "/Users/xiang/Documents/SRS-bench/chain_based_task/docs/evaluation-results/coverage90/AUT-B-subset-v3-runtime/20261002100006-29236-171463108-candidate/requests/78.json"
+            },
+            {
+              "assertion_id": "cov90.aut.inflight-interrupt.started.571",
+              "actual": "false",
+              "reason": "JSON predicate failed",
+              "evidence": "/Users/xiang/Documents/SRS-bench/chain_based_task/docs/evaluation-results/coverage90/AUT-B-subset-v3-runtime/20261002100006-29236-171463108-candidate/requests/79.json"
+            },
+            {
+              "assertion_id": "cov90.aut.inflight-interrupt.no-resume.574",
+              "actual": "false",
+              "reason": "JSON predicate failed",
+              "evidence": "/Users/xiang/Documents/SRS-bench/chain_based_task/docs/evaluation-results/coverage90/AUT-B-subset-v3-runtime/20261002100006-29236-171463108-candidate/requests/80.json"
+            }
+          ],
+          "skipped_reasons": [
+            "BLOCKED_BY_PRODUCT_PRECONDITION: authenticated setup or scenario resource unavailable; missing cov90-aut-inflight-interrupt-id",
+            "BLOCKED_BY_PRODUCT_PRECONDITION: authenticated setup or scenario resource unavailable; missing cov90-inflight-interrupt-exec"
+          ]
+        },
+        {
+          "case_id": "cov90-aut-clock-observation",
+          "assertion_status_counts": {
+            "FAIL": 2,
+            "SKIPPED": 1
+          },
+          "failures": [
+            {
+              "assertion_id": "cov90.aut.clock-observation.create.576",
+              "actual": "HTTP 404",
+              "reason": "unexpected HTTP status",
+              "evidence": "/Users/xiang/Documents/SRS-bench/chain_based_task/docs/evaluation-results/coverage90/AUT-B-subset-v3-runtime/20261002100006-29236-171463108-candidate/requests/81.json"
+            },
+            {
+              "assertion_id": "cov90.aut.clock.business-origin.575",
+              "actual": "false",
+              "reason": "JSON predicate failed",
+              "evidence": "/Users/xiang/Documents/SRS-bench/chain_based_task/docs/evaluation-results/coverage90/AUT-B-subset-v3-runtime/20261002100006-29236-171463108-candidate/requests/81.json"
+            }
+          ],
+          "skipped_reasons": [
+            "BLOCKED_BY_PRODUCT_PRECONDITION: authenticated setup or scenario resource unavailable; missing cov90-aut-clock-observation-id"
+          ]
+        },
+        {
+          "case_id": "cov90-aut-future-under-benchmark",
+          "assertion_status_counts": {
+            "FAIL": 1,
+            "SKIPPED": 3
+          },
+          "failures": [
+            {
+              "assertion_id": "cov90.aut.future-under-benchmark.create.631",
+              "actual": "HTTP 404",
+              "reason": "unexpected HTTP status",
+              "evidence": "/Users/xiang/Documents/SRS-bench/chain_based_task/docs/evaluation-results/coverage90/AUT-B-subset-v3-runtime/20261002100006-29236-171463108-candidate/requests/82.json"
+            }
+          ],
+          "skipped_reasons": [
+            "BLOCKED_BY_PRODUCT_PRECONDITION: authenticated setup or scenario resource unavailable; missing cov90-aut-future-under-benchmark-id"
+          ]
+        }
+      ],
+      "cleanup_log": "/Users/xiang/Documents/SRS-bench/chain_based_task/docs/evaluation-results/coverage90/AUT-B-subset-v3-runtime/20261002100006-29236-171463108-candidate/cleanup.log",
+      "derived_aggregation_status": "DIAGNOSTIC_DERIVED_AGGREGATION",
+      "derived_aggregation_path": "/Users/xiang/Documents/SRS-bench/chain_based_task/docs/evaluation-results/coverage90/AUT-B-derived-v3/summary-derived.json",
+      "derived_contract_observation_statuses": {
+        "NOT_EVALUATED": 1293,
+        "PASS": 8,
+        "FAIL": 12
+      },
+      "derived_added_excluded_omissions": 1417,
+      "actual_runtime_observations_changed": false
+    }
+  },
+  "limitations": [
+    "21-case diagnostic sample only; no full calibration or >90% execution claim.",
+    "Native runner aggregation failed and its diagnostic status masked CONFIG_ERROR; raw first_failure is retained.",
+    "Skipped product-precondition assertions are unmeasured; case association is not semantic closure."
+  ],
+  "owned_container_cleanup": {
+    "remaining_owned_containers": [],
+    "checked_at_utc": "2026-10-02T10:09:02.904258+00:00"
+  },
+  "offline_replay": {
+    "status": "PASS",
+    "product_rerun": false,
+    "selected_assertions_missing": [],
+    "recorded_observations_unchanged": true,
+    "release_eligible": false
+  }
+}

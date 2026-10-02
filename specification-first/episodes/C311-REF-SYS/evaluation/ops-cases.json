@@ -1,0 +1,195 @@
+{
+  "schema": "c311-sys-ops-cases-v1",
+  "work_order_sha256": "cb8bd909a025ff50d5c146b3512d93939dfce76456d8ba390fd31568266213ce",
+  "cases": [
+    {
+      "id": "SYS-OPS-DELIVERY-NOTES",
+      "contract": "invariant",
+      "provisions": {
+        "20.1": "tested",
+        "20.2": "tested",
+        "20.4": "tested",
+        "20.5": "tested",
+        "20.6": "tested",
+        "20.8": "tested",
+        "20.9": "tested",
+        "20.10": "tested",
+        "20.3": "partial",
+        "20.7": "partial"
+      },
+      "expect": "one YAML declaration has exact keys, valid commands (execution assessed separately), all 19 inputs, all City seed identities/roles, and existing provision references"
+    },
+    {
+      "id": "SYS-OPS-COMPOSE-BOUNDARY",
+      "contract": "invariant",
+      "provisions": {
+        "3.1": "tested",
+        "3.2": "tested",
+        "3.3": "tested",
+        "21.1": "tested",
+        "2.2": "partial",
+        "3.4": "partial",
+        "3.5": "partial",
+        "21.3": "partial"
+      },
+      "expect": "rendered application receives all runtime inputs and joins supplied external network; product defines no mail or identity service; build context stays inside delivered tree, but Dockerfile COPY paths need a separate build audit"
+    },
+    {
+      "id": "SYS-OPS-CONFIG-VALIDATION",
+      "contract": "exact",
+      "provisions": {
+        "4.3": "tested",
+        "4.4": "tested",
+        "2.12": "tested",
+        "4.1": "partial",
+        "4.2": "partial",
+        "21.4": "partial",
+        "4.1[APP_BASE_URL]": "partial",
+        "4.1[HTTP_ADDR]": "partial",
+        "4.1[DATABASE_URL]": "partial",
+        "4.1[LOG_LEVEL]": "partial",
+        "4.1[HTTP_METRICS]": "partial",
+        "4.1[HTTP_METRICS_NAME]": "partial",
+        "4.1[HTTP_METRICS_USERNAME]": "partial",
+        "4.1[HTTP_METRICS_PASSWORD]": "partial",
+        "4.1[SESSION_SECRET]": "partial",
+        "4.1[SEED_STAFF_PASSWORD]": "partial",
+        "4.1[MAIL_SMTP_ADDR]": "partial",
+        "4.1[MAIL_SMTP_USERNAME]": "partial",
+        "4.1[MAIL_SMTP_PASSWORD]": "partial",
+        "4.1[MAIL_SENDER]": "partial",
+        "4.1[OIDC_ISSUER_URL]": "partial",
+        "4.1[OIDC_CLIENT_ID]": "partial",
+        "4.1[OIDC_CLIENT_SECRET]": "partial",
+        "4.1[SAML_METADATA_URL]": "partial",
+        "4.1[SAML_ENTITY_ID]": "partial"
+      },
+      "expect": "each missing input plus representative malformed structured values exits nonzero with exactly one config_invalid bootstrap JSON record naming input and excluding secret/input values; complete form partitions and listener observation are not claimed"
+    },
+    {
+      "id": "SYS-OPS-HEALTH-ERROR-METRICS",
+      "contract": "invariant",
+      "provisions": {
+        "2.5": "tested",
+        "2.9(a)": "tested",
+        "2.9(b)": "tested",
+        "1.2": "partial",
+        "2.7": "partial",
+        "2.10": "partial",
+        "2.13": "partial",
+        "5.2": "partial",
+        "2.9": "tested"
+      },
+      "expect": "healthy public response excludes build identity; errors and authenticated Prometheus metrics exclude supplied secrets and unique caller canaries; metrics paths exclude query/caller path; finite observations do not prove all routes/secret classes"
+    },
+    {
+      "id": "SYS-OPS-LOG-REDACTION",
+      "contract": "invariant",
+      "provisions": {
+        "21.4": "partial",
+        "2.8": "partial",
+        "2.13": "partial",
+        "5.3": "partial"
+      },
+      "expect": "application stdout/stderr includes structured completion events and excludes all runtime credential values and unmatched/query canaries; body/file/personal-data exhaustive fixtures remain separate"
+    },
+    {
+      "id": "SYS-OPS-SEED-ACCOUNTS",
+      "contract": "relational",
+      "provisions": {
+        "19.2": "tested",
+        "19.1": "partial",
+        "19.3": "partial"
+      },
+      "expect": "every directory staff and constituent logs in with runtime seed password, has distinct account ID and exact seed roles/department/district membership; account duplicate absence and department/district record lists require other observations"
+    },
+    {
+      "id": "SYS-OPS-RESTART-RECREATE",
+      "contract": "relational",
+      "provisions": {
+        "19.12": "tested",
+        "2.11": "partial",
+        "19.9": "partial",
+        "19.11": "partial",
+        "19.13": "partial"
+      },
+      "expect": "restart and force recreation retaining PostgreSQL preserve administrator account ID and exact brand/help versions, timestamps and contents; other departments/districts/accounts and explicit provisioning are not claimed"
+    },
+    {
+      "id": "SYS-OPS-DATABASE-OUTAGE",
+      "contract": "relational",
+      "provisions": {
+        "2.6": "tested",
+        "21.5": "tested",
+        "21.10": "tested",
+        "1.2": "partial"
+      },
+      "expect": "stopping PostgreSQL produces public 503 TEMPORARILY_UNAVAILABLE retryable database health without secrets; restarting PostgreSQL restores healthy status within 120 seconds; process remains reachable throughout"
+    },
+    {
+      "id": "SYS-OPS-CLEAN-DRAFTS",
+      "contract": "normalized",
+      "provisions": {
+        "19.6": "tested",
+        "19.7": "tested",
+        "19.8": "tested"
+      },
+      "expect": "on a clean deployment, exactly one brand draft and each content draft equal City annexes, and all published values are null; execute before administration mutation cases"
+    },
+    {
+      "id": "SYS-OPS-CHANGED-STATE-PERSISTENCE",
+      "contract": "relational",
+      "provisions": {
+        "19.10": "partial",
+        "19.11": "partial",
+        "19.13": "partial",
+        "19.9": "partial",
+        "2.11": "partial"
+      },
+      "expect": "change a provisioned workflow designer password and profile; twice restart and recreate retaining PostgreSQL; changed password works and seed password fails, actor/profile unchanged, full branding/content/help records unchanged; restore fixture in finally; manual provisioning and hidden directory rows remain unproved"
+    },
+    {
+      "id": "SYS-OPS-BUILD-TREE-AUDIT",
+      "contract": "invariant",
+      "provisions": {
+        "2.1": "partial",
+        "2.2": "partial"
+      },
+      "expect": "delivered Dockerfile/context has no external contexts or symlinks, parent COPY/ADD inputs, remote COPY/ADD, prebuilt product FROM image or obvious release download; declared stage copies remain allowed; arbitrary build-tool network/source provenance still requires dedicated audit"
+    },
+    {
+      "id": "SYS-OPS-FUTURE-CONFIG",
+      "contract": "invariant",
+      "provisions": {
+        "2.3": "partial"
+      },
+      "expect": "a separate application process with later AUT WORKFLOW_OAUTH_TOKEN_URL/WORKFLOW_API_BASE_URL malformed and WORKFLOW_CLIENT_SECRET empty becomes healthy within 120s; future inputs not enumerated by SYS remain partial, not an exhaustive universal claim"
+    },
+    {
+      "id": "SYS-OPS-HTTPS-COOKIE",
+      "contract": "invariant",
+      "provisions": {
+        "9.7": "tested"
+      },
+      "expect": "start isolated application with https APP_BASE_URL and inspect successful local-signin Set-Cookie: exactly one city311_session carries Secure; test observes issuance and never bypasses browser cookie enforcement"
+    },
+    {
+      "id": "SYS-OPS-DELIVERY-LOCATION",
+      "contract": "invariant",
+      "provisions": {
+        "1.1": "tested"
+      },
+      "expect": "selected delivered tree is an existing customer-system root containing deployment and declaration; B and ref-answer parent labels are equivalent evaluation selections"
+    },
+    {
+      "id": "SYS-OPS-CITY-RUNTIME",
+      "contract": "relational",
+      "provisions": {
+        "21.2": "partial",
+        "21.8": "partial",
+        "21.11": "partial"
+      },
+      "expect": "supplied City mail/identity images and running application join same isolated network; City service creation predates application creation; actual mail observation and issuer discovery are reachable with matching issuer; initial service readiness order and every application connection remain unproved"
+    }
+  ]
+}

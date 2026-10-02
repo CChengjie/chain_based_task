@@ -1,0 +1,22 @@
+{
+  "schema": "workorder-source-precedence-v1",
+  "rules": [
+    {
+      "source": "03_DATA-CUMULATIVE#17.2",
+      "superseded_by": "04_CMP-CUMULATIVE#19.2",
+      "scope": "delivery-notes top-level declaration schema",
+      "reason": "CMP expressly replaces its declaration block with eight exact keys and adds compose/provisioned_modules; both source locators stay inventoried, only current schema is applied."
+    },
+    {
+      "source": "03_DATA-CUMULATIVE#8.3[compose] and #8.4",
+      "superseded_by": "04_CMP-CUMULATIVE#18.1",
+      "scope": "compose boundary now served, therefore excluded from currently-unserved probe set",
+      "removed_inapplicable_assertions": [
+        "data.unserved.compose-error",
+        "data.unserved.compose-status"
+      ],
+      "preserved_assertions": "system,automation,federation,discovery remain unserved according to this current snapshot; source locators retained in cumulative denominator"
+    }
+  ],
+  "runtime_results_transferred": false
+}

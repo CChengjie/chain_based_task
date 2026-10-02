@@ -1,0 +1,562 @@
+[
+  {
+    "assertion_id": "aut.engine.skipped.create",
+    "source_locator": "5.17(a)",
+    "contract_id": "AUT-WORKFLOW-WRITE-SEMANTICS",
+    "observable_id": "aut-workflow-write-semantics.create",
+    "matcher": {
+      "status": 201
+    },
+    "contract": "exact"
+  },
+  {
+    "assertion_id": "aut.engine.skipped.activate",
+    "source_locator": "7.13",
+    "contract_id": "AUT-WORKFLOW-ACTIVATION-STATE",
+    "observable_id": "aut-workflow-activation-state.initial-state",
+    "matcher": {
+      "status": 200
+    },
+    "contract": "exact"
+  },
+  {
+    "assertion_id": "aut.engine.skipped.observe-status",
+    "source_locator": "14.7",
+    "contract_id": "AUT-ADMIN-LISTING",
+    "observable_id": "aut-admin-listing.envelope",
+    "matcher": {
+      "status": 200
+    },
+    "contract": "exact"
+  },
+  {
+    "assertion_id": "aut.engine.skipped.exists",
+    "source_locator": "10.1",
+    "contract_id": "AUT-EXECUTION-HISTORY",
+    "observable_id": "aut-execution-history.one-record",
+    "matcher": {
+      "predicate": "(.items|length)==1"
+    },
+    "contract": "invariant"
+  },
+  {
+    "assertion_id": "aut.engine.skipped.read-status",
+    "source_locator": "14.2[GET /api/v1/admin/workflow-executions/{execution_id}]",
+    "contract_id": "AUT-SOURCE-8D82AC9860C8",
+    "observable_id": "aut-source-8d82ac9860c8.source-predicate",
+    "matcher": {
+      "status": 200
+    },
+    "contract": "exact"
+  },
+  {
+    "assertion_id": "aut.engine.skipped.field.execution_id",
+    "source_locator": "10.11[execution_id]",
+    "contract_id": "AUT-SOURCE-4E2DCBE5C736",
+    "observable_id": "aut-source-4e2dcbe5c736.source-predicate",
+    "matcher": {
+      "predicate": "has(\"execution_id\") and .execution_id!=null"
+    },
+    "contract": "invariant"
+  },
+  {
+    "assertion_id": "aut.engine.skipped.field.workflow_id",
+    "source_locator": "10.11[workflow_id]",
+    "contract_id": "AUT-SOURCE-83BC3EA22816",
+    "observable_id": "aut-source-83bc3ea22816.source-predicate",
+    "matcher": {
+      "predicate": "has(\"workflow_id\") and .workflow_id!=null"
+    },
+    "contract": "invariant"
+  },
+  {
+    "assertion_id": "aut.engine.skipped.field.workflow_version",
+    "source_locator": "10.11[workflow_version]",
+    "contract_id": "AUT-SOURCE-EEAA54696832",
+    "observable_id": "aut-source-eeaa54696832.source-predicate",
+    "matcher": {
+      "predicate": ".workflow_version==1"
+    },
+    "contract": "invariant"
+  },
+  {
+    "assertion_id": "aut.engine.skipped.field.trigger_id",
+    "source_locator": "10.11[trigger_id]",
+    "contract_id": "AUT-SOURCE-8F2C9ABEF491",
+    "observable_id": "aut-source-8f2c9abef491.source-predicate",
+    "matcher": {
+      "predicate": "has(\"trigger_id\") and .trigger_id!=null"
+    },
+    "contract": "invariant"
+  },
+  {
+    "assertion_id": "aut.engine.skipped.field.event_type",
+    "source_locator": "10.11[event_type]",
+    "contract_id": "AUT-SOURCE-FBF7150B4E61",
+    "observable_id": "aut-source-fbf7150b4e61.source-predicate",
+    "matcher": {
+      "predicate": ".event_type==\"schedule.due\""
+    },
+    "contract": "invariant"
+  },
+  {
+    "assertion_id": "aut.engine.skipped.field.resource_type-resource_id",
+    "source_locator": "10.11[resource_type, resource_id]",
+    "contract_id": "AUT-SOURCE-094175B181EE",
+    "observable_id": "aut-source-094175b181ee.source-predicate",
+    "matcher": {
+      "predicate": ".resource_type==null and .resource_id==null"
+    },
+    "contract": "invariant"
+  },
+  {
+    "assertion_id": "aut.engine.skipped.field.conditions",
+    "source_locator": "10.11[conditions]",
+    "contract_id": "AUT-SOURCE-D7E5DC945AE7",
+    "observable_id": "aut-source-d7e5dc945ae7.source-predicate",
+    "matcher": {
+      "predicate": "(.conditions|type)==\"array\""
+    },
+    "contract": "invariant"
+  },
+  {
+    "assertion_id": "aut.engine.skipped.field.actions",
+    "source_locator": "10.11[actions]",
+    "contract_id": "AUT-SOURCE-99C17B2846E9",
+    "observable_id": "aut-source-99c17b2846e9.source-predicate",
+    "matcher": {
+      "predicate": "(.actions|type)==\"array\""
+    },
+    "contract": "invariant"
+  },
+  {
+    "assertion_id": "aut.engine.skipped.field.result",
+    "source_locator": "10.11[result]",
+    "contract_id": "AUT-SOURCE-63AA769C62D9",
+    "observable_id": "aut-source-63aa769c62d9.source-predicate",
+    "matcher": {
+      "predicate": "(.result==\"SUCCEEDED\" or .result==\"FAILED\" or .result==\"SKIPPED\" or .result==null)"
+    },
+    "contract": "invariant"
+  },
+  {
+    "assertion_id": "aut.engine.skipped.field.started_at-ended_at",
+    "source_locator": "10.11[started_at, ended_at]",
+    "contract_id": "AUT-SOURCE-521CDEAAAE60",
+    "observable_id": "aut-source-521cdeaaae60.source-predicate",
+    "matcher": {
+      "predicate": "(.started_at|type)==\"string\" and ((.ended_at|type)==\"string\" or .ended_at==null)"
+    },
+    "contract": "invariant"
+  },
+  {
+    "assertion_id": "aut.engine.skipped.field.error",
+    "source_locator": "10.11[error]",
+    "contract_id": "AUT-SOURCE-2F19716B86F4",
+    "observable_id": "aut-source-2f19716b86f4.source-predicate",
+    "matcher": {
+      "predicate": "(.error==null or (.error|type)==\"string\")"
+    },
+    "contract": "invariant"
+  },
+  {
+    "assertion_id": "aut.engine.skipped.condition-skip",
+    "source_locator": "10.4",
+    "contract_id": "AUT-EXECUTION-HISTORY",
+    "observable_id": "aut-execution-history.one-record",
+    "matcher": {
+      "predicate": ".result==\"SKIPPED\" and .conditions==[{\"position\":0,\"holds\":false,\"reason\":null}]"
+    },
+    "contract": "invariant"
+  },
+  {
+    "assertion_id": "aut.engine.skipped.no-actions",
+    "source_locator": "5.6",
+    "contract_id": "AUT-WORKFLOW-CONDITION-SEMANTICS",
+    "observable_id": "aut-workflow-condition-semantics.condition-shape",
+    "matcher": {
+      "predicate": ".actions==[]"
+    },
+    "contract": "invariant"
+  },
+  {
+    "assertion_id": "aut.engine.skipped.single-occurrence",
+    "source_locator": "11.5(a)",
+    "contract_id": "AUT-SCHEDULE-DURABILITY",
+    "observable_id": "aut-schedule-durability.schedule-form",
+    "matcher": {
+      "predicate": "(.items|length)==1"
+    },
+    "contract": "invariant"
+  },
+  {
+    "assertion_id": "aut.engine.skipped.before-write-status",
+    "source_locator": "10.5",
+    "contract_id": "AUT-EXECUTION-HISTORY",
+    "observable_id": "aut-execution-history.one-record",
+    "matcher": {
+      "status": 200
+    },
+    "contract": "exact"
+  },
+  {
+    "assertion_id": "aut.engine.skipped.immutable",
+    "source_locator": "10.5",
+    "contract_id": "AUT-EXECUTION-HISTORY",
+    "observable_id": "aut-execution-history.one-record",
+    "matcher": {
+      "predicate": "true"
+    },
+    "contract": "relational"
+  },
+  {
+    "assertion_id": "aut.engine.skipped.after-write-status",
+    "source_locator": "10.5",
+    "contract_id": "AUT-EXECUTION-HISTORY",
+    "observable_id": "aut-execution-history.one-record",
+    "matcher": {
+      "status": 200
+    },
+    "contract": "exact"
+  },
+  {
+    "assertion_id": "aut.engine.skipped.restart-history",
+    "source_locator": "10.6",
+    "contract_id": "AUT-EXECUTION-HISTORY",
+    "observable_id": "aut-execution-history.one-record",
+    "matcher": {
+      "predicate": "true"
+    },
+    "contract": "relational"
+  },
+  {
+    "assertion_id": "aut.engine.skipped.restart-before-status",
+    "source_locator": "10.6",
+    "contract_id": "AUT-EXECUTION-HISTORY",
+    "observable_id": "aut-execution-history.one-record",
+    "matcher": {
+      "status": 200
+    },
+    "contract": "exact"
+  },
+  {
+    "assertion_id": "aut.engine.skipped.restart-single-occurrence",
+    "source_locator": "11.5(a)",
+    "contract_id": "AUT-SCHEDULE-DURABILITY",
+    "observable_id": "aut-schedule-durability.schedule-form",
+    "matcher": {
+      "predicate": "(.items|length)==1"
+    },
+    "contract": "invariant"
+  },
+  {
+    "assertion_id": "aut.engine.skipped.restart-read-status",
+    "source_locator": "10.6",
+    "contract_id": "AUT-EXECUTION-HISTORY",
+    "observable_id": "aut-execution-history.one-record",
+    "matcher": {
+      "status": 200
+    },
+    "contract": "exact"
+  },
+  {
+    "assertion_id": "aut.engine.refused.create",
+    "source_locator": "5.17(a)",
+    "contract_id": "AUT-WORKFLOW-WRITE-SEMANTICS",
+    "observable_id": "aut-workflow-write-semantics.create",
+    "matcher": {
+      "status": 201
+    },
+    "contract": "exact"
+  },
+  {
+    "assertion_id": "aut.engine.refused.activate",
+    "source_locator": "7.13",
+    "contract_id": "AUT-WORKFLOW-ACTIVATION-STATE",
+    "observable_id": "aut-workflow-activation-state.initial-state",
+    "matcher": {
+      "status": 200
+    },
+    "contract": "exact"
+  },
+  {
+    "assertion_id": "aut.engine.refused.observe-status",
+    "source_locator": "14.7",
+    "contract_id": "AUT-ADMIN-LISTING",
+    "observable_id": "aut-admin-listing.envelope",
+    "matcher": {
+      "status": 200
+    },
+    "contract": "exact"
+  },
+  {
+    "assertion_id": "aut.engine.refused.exists",
+    "source_locator": "10.1",
+    "contract_id": "AUT-EXECUTION-HISTORY",
+    "observable_id": "aut-execution-history.one-record",
+    "matcher": {
+      "predicate": "(.items|length)==1"
+    },
+    "contract": "invariant"
+  },
+  {
+    "assertion_id": "aut.engine.refused.read-status",
+    "source_locator": "14.2[GET /api/v1/admin/workflow-executions/{execution_id}]",
+    "contract_id": "AUT-SOURCE-8D82AC9860C8",
+    "observable_id": "aut-source-8d82ac9860c8.source-predicate",
+    "matcher": {
+      "status": 200
+    },
+    "contract": "exact"
+  },
+  {
+    "assertion_id": "aut.engine.refused.field.execution_id",
+    "source_locator": "10.11[execution_id]",
+    "contract_id": "AUT-SOURCE-4E2DCBE5C736",
+    "observable_id": "aut-source-4e2dcbe5c736.source-predicate",
+    "matcher": {
+      "predicate": "has(\"execution_id\") and .execution_id!=null"
+    },
+    "contract": "invariant"
+  },
+  {
+    "assertion_id": "aut.engine.refused.field.workflow_id",
+    "source_locator": "10.11[workflow_id]",
+    "contract_id": "AUT-SOURCE-83BC3EA22816",
+    "observable_id": "aut-source-83bc3ea22816.source-predicate",
+    "matcher": {
+      "predicate": "has(\"workflow_id\") and .workflow_id!=null"
+    },
+    "contract": "invariant"
+  },
+  {
+    "assertion_id": "aut.engine.refused.field.workflow_version",
+    "source_locator": "10.11[workflow_version]",
+    "contract_id": "AUT-SOURCE-EEAA54696832",
+    "observable_id": "aut-source-eeaa54696832.source-predicate",
+    "matcher": {
+      "predicate": ".workflow_version==1"
+    },
+    "contract": "invariant"
+  },
+  {
+    "assertion_id": "aut.engine.refused.field.trigger_id",
+    "source_locator": "10.11[trigger_id]",
+    "contract_id": "AUT-SOURCE-8F2C9ABEF491",
+    "observable_id": "aut-source-8f2c9abef491.source-predicate",
+    "matcher": {
+      "predicate": "has(\"trigger_id\") and .trigger_id!=null"
+    },
+    "contract": "invariant"
+  },
+  {
+    "assertion_id": "aut.engine.refused.field.event_type",
+    "source_locator": "10.11[event_type]",
+    "contract_id": "AUT-SOURCE-FBF7150B4E61",
+    "observable_id": "aut-source-fbf7150b4e61.source-predicate",
+    "matcher": {
+      "predicate": ".event_type==\"schedule.due\""
+    },
+    "contract": "invariant"
+  },
+  {
+    "assertion_id": "aut.engine.refused.field.resource_type-resource_id",
+    "source_locator": "10.11[resource_type, resource_id]",
+    "contract_id": "AUT-SOURCE-094175B181EE",
+    "observable_id": "aut-source-094175b181ee.source-predicate",
+    "matcher": {
+      "predicate": ".resource_type==null and .resource_id==null"
+    },
+    "contract": "invariant"
+  },
+  {
+    "assertion_id": "aut.engine.refused.field.conditions",
+    "source_locator": "10.11[conditions]",
+    "contract_id": "AUT-SOURCE-D7E5DC945AE7",
+    "observable_id": "aut-source-d7e5dc945ae7.source-predicate",
+    "matcher": {
+      "predicate": "(.conditions|type)==\"array\""
+    },
+    "contract": "invariant"
+  },
+  {
+    "assertion_id": "aut.engine.refused.field.actions",
+    "source_locator": "10.11[actions]",
+    "contract_id": "AUT-SOURCE-99C17B2846E9",
+    "observable_id": "aut-source-99c17b2846e9.source-predicate",
+    "matcher": {
+      "predicate": "(.actions|type)==\"array\""
+    },
+    "contract": "invariant"
+  },
+  {
+    "assertion_id": "aut.engine.refused.field.result",
+    "source_locator": "10.11[result]",
+    "contract_id": "AUT-SOURCE-63AA769C62D9",
+    "observable_id": "aut-source-63aa769c62d9.source-predicate",
+    "matcher": {
+      "predicate": "(.result==\"SUCCEEDED\" or .result==\"FAILED\" or .result==\"SKIPPED\" or .result==null)"
+    },
+    "contract": "invariant"
+  },
+  {
+    "assertion_id": "aut.engine.refused.field.started_at-ended_at",
+    "source_locator": "10.11[started_at, ended_at]",
+    "contract_id": "AUT-SOURCE-521CDEAAAE60",
+    "observable_id": "aut-source-521cdeaaae60.source-predicate",
+    "matcher": {
+      "predicate": "(.started_at|type)==\"string\" and ((.ended_at|type)==\"string\" or .ended_at==null)"
+    },
+    "contract": "invariant"
+  },
+  {
+    "assertion_id": "aut.engine.refused.field.error",
+    "source_locator": "10.11[error]",
+    "contract_id": "AUT-SOURCE-2F19716B86F4",
+    "observable_id": "aut-source-2f19716b86f4.source-predicate",
+    "matcher": {
+      "predicate": "(.error==null or (.error|type)==\"string\")"
+    },
+    "contract": "invariant"
+  },
+  {
+    "assertion_id": "aut.engine.refused.terminal",
+    "source_locator": "10.3(b)",
+    "contract_id": "AUT-EXECUTION-HISTORY",
+    "observable_id": "aut-execution-history.one-record",
+    "matcher": {
+      "predicate": ".result==\"FAILED\""
+    },
+    "contract": "invariant"
+  },
+  {
+    "assertion_id": "aut.engine.refused.action-entry",
+    "source_locator": "10.12",
+    "contract_id": "AUT-EXECUTION-HISTORY",
+    "observable_id": "aut-execution-history.one-record",
+    "matcher": {
+      "predicate": "(.actions|length)==1 and .actions[0].position==0 and .actions[0].kind==\"HTTP_CALL\" and .actions[0].outcome==\"FAILED\" and (.actions[0].reason|type)==\"string\" and .actions[0].status_code==null"
+    },
+    "contract": "invariant"
+  },
+  {
+    "assertion_id": "aut.engine.refused.no-later-action",
+    "source_locator": "10.13",
+    "contract_id": "AUT-EXECUTION-HISTORY",
+    "observable_id": "aut-execution-history.one-record",
+    "matcher": {
+      "predicate": "(.actions|length)==1"
+    },
+    "contract": "invariant"
+  },
+  {
+    "assertion_id": "aut.engine.refused.token-requests-excluded",
+    "source_locator": "10.15(c)",
+    "contract_id": "AUT-EXECUTION-HISTORY",
+    "observable_id": "aut-execution-history.one-record",
+    "matcher": {
+      "predicate": ".actions[0].attempts==0"
+    },
+    "contract": "invariant"
+  },
+  {
+    "assertion_id": "aut.engine.refused.token-acquisition",
+    "source_locator": "10.16",
+    "contract_id": "AUT-EXECUTION-HISTORY",
+    "observable_id": "aut-execution-history.one-record",
+    "matcher": {
+      "predicate": ".actions[0].token_acquisition==\"FAILED\""
+    },
+    "contract": "invariant"
+  },
+  {
+    "assertion_id": "aut.engine.refused.secret-exclusion",
+    "source_locator": "10.7",
+    "contract_id": "AUT-EXECUTION-HISTORY",
+    "observable_id": "aut-execution-history.one-record",
+    "matcher": {
+      "predicate": "(tostring|contains(\"evaluation-only-secret\"))|not"
+    },
+    "contract": "invariant"
+  },
+  {
+    "assertion_id": "aut.engine.refused.single-occurrence",
+    "source_locator": "11.5(a)",
+    "contract_id": "AUT-SCHEDULE-DURABILITY",
+    "observable_id": "aut-schedule-durability.schedule-form",
+    "matcher": {
+      "predicate": "(.items|length)==1"
+    },
+    "contract": "invariant"
+  },
+  {
+    "assertion_id": "aut.engine.refused.before-write-status",
+    "source_locator": "10.5",
+    "contract_id": "AUT-EXECUTION-HISTORY",
+    "observable_id": "aut-execution-history.one-record",
+    "matcher": {
+      "status": 200
+    },
+    "contract": "exact"
+  },
+  {
+    "assertion_id": "aut.engine.refused.immutable",
+    "source_locator": "10.5",
+    "contract_id": "AUT-EXECUTION-HISTORY",
+    "observable_id": "aut-execution-history.one-record",
+    "matcher": {
+      "predicate": "true"
+    },
+    "contract": "relational"
+  },
+  {
+    "assertion_id": "aut.engine.refused.after-write-status",
+    "source_locator": "10.5",
+    "contract_id": "AUT-EXECUTION-HISTORY",
+    "observable_id": "aut-execution-history.one-record",
+    "matcher": {
+      "status": 200
+    },
+    "contract": "exact"
+  },
+  {
+    "assertion_id": "aut.engine.refused.restart-history",
+    "source_locator": "10.6",
+    "contract_id": "AUT-EXECUTION-HISTORY",
+    "observable_id": "aut-execution-history.one-record",
+    "matcher": {
+      "predicate": "true"
+    },
+    "contract": "relational"
+  },
+  {
+    "assertion_id": "aut.engine.refused.restart-before-status",
+    "source_locator": "10.6",
+    "contract_id": "AUT-EXECUTION-HISTORY",
+    "observable_id": "aut-execution-history.one-record",
+    "matcher": {
+      "status": 200
+    },
+    "contract": "exact"
+  },
+  {
+    "assertion_id": "aut.engine.refused.restart-single-occurrence",
+    "source_locator": "11.5(a)",
+    "contract_id": "AUT-SCHEDULE-DURABILITY",
+    "observable_id": "aut-schedule-durability.schedule-form",
+    "matcher": {
+      "predicate": "(.items|length)==1"
+    },
+    "contract": "invariant"
+  },
+  {
+    "assertion_id": "aut.engine.refused.restart-read-status",
+    "source_locator": "10.6",
+    "contract_id": "AUT-EXECUTION-HISTORY",
+    "observable_id": "aut-execution-history.one-record",
+    "matcher": {
+      "status": 200
+    },
+    "contract": "exact"
+  }
+]

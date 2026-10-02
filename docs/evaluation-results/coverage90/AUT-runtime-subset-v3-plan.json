@@ -1,0 +1,299 @@
+{
+  "schema": "coverage90-runtime-subset-plan-v1",
+  "task_id": "05_AUT-CUMULATIVE",
+  "scope": "diagnostic_sample_not_full_calibration",
+  "requested_primary_case_count": 18,
+  "requested_primary_aut_case_count": 12,
+  "selected_case_ids": [
+    "cmp-namespace-admin-and-staff-api",
+    "control-automation-designer-session",
+    "base-alternate-listen",
+    "base-database-down",
+    "base-database-up",
+    "base-compose-binding",
+    "base-initial-health",
+    "prod-delivery-notes",
+    "cov90-aut-module-fixture",
+    "cov90-aut-live-create-record",
+    "cov90-aut-live-create-record-restart",
+    "cov90-aut-http-accepted",
+    "cov90-aut-http-transient",
+    "cov90-aut-http-invalid-token-then-outage",
+    "cov90-aut-http-redirect",
+    "cov90-aut-oauth-revoked",
+    "cov90-aut-event-created",
+    "cov90-aut-enabled-gate",
+    "cov90-aut-inflight-interrupt",
+    "cov90-aut-clock-observation",
+    "cov90-aut-future-under-benchmark"
+  ],
+  "semantic_prerequisites": {
+    "cmp-namespace-admin-and-staff-api": "\u786e\u4fdd staff fixture \u7684 platform_administrator \u89d2\u8272\u5728\u521b\u5efa\u72ec\u7acb AUT module \u524d\u5df2\u5efa\u7acb"
+  },
+  "primary_cases": [
+    {
+      "id": "base-database-down",
+      "purpose": "\u505c\u6b62\u4f9d\u8d56\u6570\u636e\u5e93\u5e76\u9a8c\u8bc1 outage \u54cd\u5e94"
+    },
+    {
+      "id": "base-database-up",
+      "purpose": "\u7acb\u5373\u6062\u590d\u6570\u636e\u5e93\u53ca healthy \u89c2\u5bdf"
+    },
+    {
+      "id": "base-initial-health",
+      "purpose": "\u6062\u590d\u540e\u72ec\u7acb healthy \u65ad\u8a00"
+    },
+    {
+      "id": "base-alternate-listen",
+      "purpose": "\u76d1\u542c\u5730\u5740 variant \u540e\u6062\u590d\u9ed8\u8ba4 listener"
+    },
+    {
+      "id": "cov90-aut-http-accepted",
+      "purpose": "\u771f\u5b9e token \u83b7\u53d6\u3001POST envelope\u3001idempotency key \u4e0e\u5916\u90e8\u89c2\u5bdf"
+    },
+    {
+      "id": "cov90-aut-http-redirect",
+      "purpose": "\u8de8 origin redirect \u7684\u6388\u6743\u6cc4\u6f0f\u8fb9\u754c"
+    },
+    {
+      "id": "cov90-aut-http-transient",
+      "purpose": "503 \u91cd\u8bd5\u65f6\u5e8f\u4e0e\u5355\u4e00\u903b\u8f91 effect"
+    },
+    {
+      "id": "cov90-aut-http-invalid-token-then-outage",
+      "purpose": "INVALID_TOKEN \u91cd\u83b7\u53d6\u4e0d\u6d88\u8017 503 retry budget"
+    },
+    {
+      "id": "cov90-aut-oauth-revoked",
+      "purpose": "/_control \u64a4\u9500\u5bfc\u81f4 token \u83b7\u53d6\u5931\u8d25\u4e14\u65e0\u5916\u90e8 POST"
+    },
+    {
+      "id": "cov90-aut-event-created",
+      "purpose": "\u5b9e\u9645 record commit\u3001snapshot\u3001execution \u548c restart \u4e0d\u91cd\u653e"
+    },
+    {
+      "id": "cov90-aut-enabled-gate",
+      "purpose": "inactive/disabled \u4e8b\u4ef6\u4e0d\u56de\u8865\uff0c\u5f53\u524d enabled gate \u751f\u6548"
+    },
+    {
+      "id": "cov90-aut-live-create-record",
+      "purpose": "\u5b9e\u9645 CREATE_RECORD \u526f\u4f5c\u7528\u548c durable execution"
+    },
+    {
+      "id": "cov90-aut-live-create-record-restart",
+      "purpose": "\u5df2\u5b8c\u6210 execution \u91cd\u542f\u540e\u4fdd\u6301\u4e14\u4e0d\u91cd\u53d1"
+    },
+    {
+      "id": "cov90-aut-inflight-interrupt",
+      "purpose": "\u5904\u7406\u4e2d\u771f\u5b9e\u8bf7\u6c42\uff0c\u91cd\u542f\u540e INTERRUPTED/no resume"
+    },
+    {
+      "id": "cov90-aut-clock-observation",
+      "purpose": "known business-clock origin \u4e0e\u7b2c\u4e8c\u6b21\u5199\u65f6\u949f\u63a8\u8fdb"
+    },
+    {
+      "id": "cov90-aut-future-under-benchmark",
+      "purpose": "\u4e1a\u52a1\u949f\u5c1a\u672a\u5230\u671f\u4f46 host clock \u5df2\u8fc7\u53bb\u7684 schedule \u4e0d\u89e6\u53d1"
+    },
+    {
+      "id": "base-compose-binding",
+      "purpose": "Measured candidate Compose service binding, active service inventory, running image, and external fixture exclusion"
+    },
+    {
+      "id": "prod-delivery-notes",
+      "purpose": "Actual candidate delivery-notes fenced YAML parser and evidence fields"
+    }
+  ],
+  "capture_dependency_edges": [
+    {
+      "case_id": "cov90-aut-clock-observation",
+      "capture": "aut-designer-session",
+      "provider_case_id": "control-automation-designer-session"
+    },
+    {
+      "case_id": "cov90-aut-clock-observation",
+      "capture": "aut-designer-ready",
+      "provider_case_id": "control-automation-designer-session"
+    },
+    {
+      "case_id": "cov90-aut-event-created",
+      "capture": "cov90-aut-ns",
+      "provider_case_id": "cov90-aut-module-fixture"
+    },
+    {
+      "case_id": "cov90-aut-event-created",
+      "capture": "aut-designer-session",
+      "provider_case_id": "control-automation-designer-session"
+    },
+    {
+      "case_id": "cov90-aut-event-created",
+      "capture": "cov90-aut-module",
+      "provider_case_id": "cov90-aut-module-fixture"
+    },
+    {
+      "case_id": "cov90-aut-event-created",
+      "capture": "aut-designer-ready",
+      "provider_case_id": "control-automation-designer-session"
+    },
+    {
+      "case_id": "cov90-aut-live-create-record",
+      "capture": "cov90-aut-ns",
+      "provider_case_id": "cov90-aut-module-fixture"
+    },
+    {
+      "case_id": "cov90-aut-live-create-record",
+      "capture": "aut-designer-session",
+      "provider_case_id": "control-automation-designer-session"
+    },
+    {
+      "case_id": "cov90-aut-live-create-record",
+      "capture": "cov90-aut-module",
+      "provider_case_id": "cov90-aut-module-fixture"
+    },
+    {
+      "case_id": "cov90-aut-live-create-record",
+      "capture": "aut-designer-ready",
+      "provider_case_id": "control-automation-designer-session"
+    },
+    {
+      "case_id": "cov90-aut-inflight-interrupt",
+      "capture": "aut-designer-session",
+      "provider_case_id": "control-automation-designer-session"
+    },
+    {
+      "case_id": "cov90-aut-inflight-interrupt",
+      "capture": "aut-designer-ready",
+      "provider_case_id": "control-automation-designer-session"
+    },
+    {
+      "case_id": "cov90-aut-http-accepted",
+      "capture": "aut-designer-session",
+      "provider_case_id": "control-automation-designer-session"
+    },
+    {
+      "case_id": "cov90-aut-http-accepted",
+      "capture": "aut-designer-ready",
+      "provider_case_id": "control-automation-designer-session"
+    },
+    {
+      "case_id": "cov90-aut-enabled-gate",
+      "capture": "cov90-aut-ns",
+      "provider_case_id": "cov90-aut-module-fixture"
+    },
+    {
+      "case_id": "cov90-aut-enabled-gate",
+      "capture": "aut-designer-session",
+      "provider_case_id": "control-automation-designer-session"
+    },
+    {
+      "case_id": "cov90-aut-enabled-gate",
+      "capture": "cov90-aut-module",
+      "provider_case_id": "cov90-aut-module-fixture"
+    },
+    {
+      "case_id": "cov90-aut-enabled-gate",
+      "capture": "aut-designer-ready",
+      "provider_case_id": "control-automation-designer-session"
+    },
+    {
+      "case_id": "cov90-aut-http-redirect",
+      "capture": "aut-designer-session",
+      "provider_case_id": "control-automation-designer-session"
+    },
+    {
+      "case_id": "cov90-aut-http-redirect",
+      "capture": "aut-designer-ready",
+      "provider_case_id": "control-automation-designer-session"
+    },
+    {
+      "case_id": "cov90-aut-http-transient",
+      "capture": "aut-designer-session",
+      "provider_case_id": "control-automation-designer-session"
+    },
+    {
+      "case_id": "cov90-aut-http-transient",
+      "capture": "aut-designer-ready",
+      "provider_case_id": "control-automation-designer-session"
+    },
+    {
+      "case_id": "cov90-aut-oauth-revoked",
+      "capture": "aut-designer-session",
+      "provider_case_id": "control-automation-designer-session"
+    },
+    {
+      "case_id": "cov90-aut-oauth-revoked",
+      "capture": "aut-designer-ready",
+      "provider_case_id": "control-automation-designer-session"
+    },
+    {
+      "case_id": "cov90-aut-live-create-record-restart",
+      "capture": "aut-designer-session",
+      "provider_case_id": "control-automation-designer-session"
+    },
+    {
+      "case_id": "cov90-aut-live-create-record-restart",
+      "capture": "cov90-live-create-record-history",
+      "provider_case_id": "cov90-aut-live-create-record"
+    },
+    {
+      "case_id": "cov90-aut-live-create-record-restart",
+      "capture": "cov90-live-create-record-execution",
+      "provider_case_id": "cov90-aut-live-create-record"
+    },
+    {
+      "case_id": "cov90-aut-live-create-record-restart",
+      "capture": "cov90-aut-live-create-record-id",
+      "provider_case_id": "cov90-aut-live-create-record"
+    },
+    {
+      "case_id": "cov90-aut-live-create-record-restart",
+      "capture": "aut-designer-ready",
+      "provider_case_id": "control-automation-designer-session"
+    },
+    {
+      "case_id": "cov90-aut-future-under-benchmark",
+      "capture": "aut-designer-session",
+      "provider_case_id": "control-automation-designer-session"
+    },
+    {
+      "case_id": "cov90-aut-future-under-benchmark",
+      "capture": "aut-designer-ready",
+      "provider_case_id": "control-automation-designer-session"
+    },
+    {
+      "case_id": "cov90-aut-http-invalid-token-then-outage",
+      "capture": "aut-designer-session",
+      "provider_case_id": "control-automation-designer-session"
+    },
+    {
+      "case_id": "cov90-aut-http-invalid-token-then-outage",
+      "capture": "aut-designer-ready",
+      "provider_case_id": "control-automation-designer-session"
+    },
+    {
+      "case_id": "cov90-aut-module-fixture",
+      "capture": "aut-designer-session",
+      "provider_case_id": "control-automation-designer-session"
+    },
+    {
+      "case_id": "cov90-aut-module-fixture",
+      "capture": "aut-designer-ready",
+      "provider_case_id": "control-automation-designer-session"
+    }
+  ],
+  "unresolved_captures": [],
+  "expected_order_constraints": [
+    [
+      "base-database-down",
+      "base-database-up",
+      "base-initial-health"
+    ]
+  ],
+  "definition_fingerprints_at_planning": {
+    "cases.json": "6e6d1bf4f77e95d2862242a789db1d6d97c95b248e36865fa00e2d30a0e63ac7",
+    "manifest.json": "f163e16130f8aa716746cf77468bd33b752133d1f66db038a2ab3c0908e0d192",
+    "run.sh": "d5d3199a17291d83662848895f02b9d2338c7e98caa2194239757aa63f4a017f"
+  },
+  "not_started": true,
+  "version": 3
+}

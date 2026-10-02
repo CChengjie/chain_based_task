@@ -1,0 +1,950 @@
+{
+  "schema": "annex-inventory-v1",
+  "limitation": "Separate inventory: not included in main-workorder trace percentage; no assertion closure claimed.",
+  "sources": [
+    {
+      "path": "specification-first/episodes/C311-REF-FND/annexes/translation-catalogue.json",
+      "sha256": "8f9d5c9b6caaed97c33d38bcd835e3b214938129e6de14c8c522bcc17873d67d",
+      "format": ".json",
+      "inventory": [],
+      "coverage": "content-pinned-only; no independent JSON data-row assertions"
+    },
+    {
+      "path": "specification-first/episodes/C311-REF-SYS/annexes/city-directory.json",
+      "sha256": "00c4620ce38acfd2a1d101993499e63f52520c9b4bf643c698f6c4bae8a5d939",
+      "format": ".json",
+      "inventory": [],
+      "coverage": "content-pinned-only; no independent JSON data-row assertions"
+    },
+    {
+      "path": "specification-first/episodes/C311-REF-SYS/annexes/translation-catalogue.json",
+      "sha256": "9abf78194a2c650e63403bd8f9489033697c137e598f6c3121b9afff1f51b65b",
+      "format": ".json",
+      "inventory": [],
+      "coverage": "content-pinned-only; no independent JSON data-row assertions"
+    },
+    {
+      "path": "specification-first/episodes/C311-REF-SYS/annexes/export-schemas.md",
+      "sha256": "c2582c26affd6fb7a57a12d90a4f28499a2613acf6c102518233a4dba9f1a56d",
+      "format": ".md",
+      "inventory": [
+        {
+          "locator": "1.1",
+          "line": 11,
+          "end_line": 26,
+          "text_sha256": "790c07212db9c3779383037d6aa558b4ec3ee968ea94e64fec1f73757910c782",
+          "source_text": "**1.1** The `audit-events` export MUST emit exactly the following columns, in the order shown. Each row is independently addressable by its header name.\n\n| Position | Header | Value |\n| ---: | --- | --- |\n| 1 | `event_id` | Stable opaque audit-event identifier. |\n| 2 | `entity_type` | Audited entity type. |\n| 3 | `entity_id` | Audited entity identifier. |\n| 4 | `event_type` | Audit event type. |\n| 5 | `actor_type` | `constituent`, `staff`, `integration_client`, or `system`. |\n| 6 | `actor_id` | Actor identifier, or the empty field where no actor is identified. |\n| 7 | `occurred_at` | UTC RFC 3339 timestamp. |\n| 8 | `source_channel` | Source channel of the operation. |\n| 9 | `before_values` | Compact JSON object of changed fields before the operation, or `{}`. |\n| 10 | `after_values` | Compact JSON object of changed fields after the operation, or `{}`. |\n| 11 | `correlation_id` | Correlation identifier of the request that caused the event. |\n\n",
+          "classification": "normative",
+          "coverage": "not_verified",
+          "missing_assertions": [
+            "Independent annex assertion decomposition, source-to-DAG mapping, and runtime validation."
+          ]
+        },
+        {
+          "locator": "1.2",
+          "line": 27,
+          "end_line": 35,
+          "text_sha256": "401fa2220327b64721c548eed155b12764db32920e51194f2415b03106ef1c82",
+          "source_text": "**1.2** The `contact-emails` export MUST emit exactly the following columns, in the order shown. Each row is independently addressable by its header name.\n\n| Position | Header | Value |\n| ---: | --- | --- |\n| 1 | `email` | Constituent verified email address. |\n| 2 | `display_name` | Constituent display name. |\n| 3 | `contact_category` | Constituent contact-category value. |\n| 4 | `preferred_language` | `EN`, `ES`, or `VI`. |\n\n",
+          "classification": "normative",
+          "coverage": "not_verified",
+          "missing_assertions": [
+            "Independent annex assertion decomposition, source-to-DAG mapping, and runtime validation."
+          ]
+        },
+        {
+          "locator": "1.3",
+          "line": 36,
+          "end_line": 39,
+          "text_sha256": "53a461561f0008d6b7f817a4c2bc067ce503e53da80221ec94227e5c767bf4c3",
+          "source_text": "**1.3** A value the work order excludes from an audit record MUST NOT appear in `before_values` or `after_values`.\n\n## 2. CSV representation\n\n",
+          "classification": "normative",
+          "coverage": "not_verified",
+          "missing_assertions": [
+            "Independent annex assertion decomposition, source-to-DAG mapping, and runtime validation."
+          ]
+        },
+        {
+          "locator": "2.1",
+          "line": 40,
+          "end_line": 41,
+          "text_sha256": "049770ac87511bcb9d7d53354c8803a30ef6c03df230037a403a19aebb16e088",
+          "source_text": "**2.1** The byte stream MUST be UTF-8 without a byte-order mark.\n\n",
+          "classification": "normative",
+          "coverage": "not_verified",
+          "missing_assertions": [
+            "Independent annex assertion decomposition, source-to-DAG mapping, and runtime validation."
+          ]
+        },
+        {
+          "locator": "2.2",
+          "line": 42,
+          "end_line": 43,
+          "text_sha256": "95ae147e0febf5561c59a9c9edc1ee6dc3aa4880d56f3af34b83b321368a0c3a",
+          "source_text": "**2.2** The delimiter MUST be a comma.\n\n",
+          "classification": "normative",
+          "coverage": "not_verified",
+          "missing_assertions": [
+            "Independent annex assertion decomposition, source-to-DAG mapping, and runtime validation."
+          ]
+        },
+        {
+          "locator": "2.3",
+          "line": 44,
+          "end_line": 45,
+          "text_sha256": "f5988620cae38b893ff793ee808e280a10e7dab96c6797fff54c4c7ef1e42fb9",
+          "source_text": "**2.3** The first record MUST be the applicable header row in Section 1.\n\n",
+          "classification": "normative",
+          "coverage": "not_verified",
+          "missing_assertions": [
+            "Independent annex assertion decomposition, source-to-DAG mapping, and runtime validation."
+          ]
+        },
+        {
+          "locator": "2.4",
+          "line": 46,
+          "end_line": 47,
+          "text_sha256": "f7c6717d88e0dc5677e3533c6f2af0d03c5a04afcbcf2f52872370e4d03b37f4",
+          "source_text": "**2.4** Every record MUST end with CRLF, including the final record.\n\n",
+          "classification": "normative",
+          "coverage": "not_verified",
+          "missing_assertions": [
+            "Independent annex assertion decomposition, source-to-DAG mapping, and runtime validation."
+          ]
+        },
+        {
+          "locator": "2.5",
+          "line": 48,
+          "end_line": 49,
+          "text_sha256": "a2d2c7843bddbfad7bb83ce819808415d443266485ed06a63eb0c8c0e47a345a",
+          "source_text": "**2.5** Fields MUST be quoted and escaped according to RFC 4180.\n\n",
+          "classification": "normative",
+          "coverage": "not_verified",
+          "missing_assertions": [
+            "Independent annex assertion decomposition, source-to-DAG mapping, and runtime validation."
+          ]
+        },
+        {
+          "locator": "2.6",
+          "line": 50,
+          "end_line": 51,
+          "text_sha256": "8d3b40a40a868a3b41c76673c13f1174f1729284b8deae468a45e3544b4b8571",
+          "source_text": "**2.6** A timestamp MUST use RFC 3339 with a `Z` offset when it is in UTC.\n\n",
+          "classification": "normative",
+          "coverage": "not_verified",
+          "missing_assertions": [
+            "Independent annex assertion decomposition, source-to-DAG mapping, and runtime validation."
+          ]
+        },
+        {
+          "locator": "2.7",
+          "line": 52,
+          "end_line": 53,
+          "text_sha256": "d0e46343fce5fb8e6932f4e51514542f7f333ac6c398c8576082a028e22474ed",
+          "source_text": "**2.7** A JSON-valued field MUST be compact JSON.\n\n",
+          "classification": "normative",
+          "coverage": "not_verified",
+          "missing_assertions": [
+            "Independent annex assertion decomposition, source-to-DAG mapping, and runtime validation."
+          ]
+        },
+        {
+          "locator": "2.8",
+          "line": 54,
+          "end_line": 55,
+          "text_sha256": "d09cded213140d655a48405991516acae321cc8303a48baa0ce791e0b6cf940d",
+          "source_text": "**2.8** Object member names in a JSON-valued field MUST be ordered lexicographically, so that the same value has one representation.\n\n",
+          "classification": "normative",
+          "coverage": "not_verified",
+          "missing_assertions": [
+            "Independent annex assertion decomposition, source-to-DAG mapping, and runtime validation."
+          ]
+        },
+        {
+          "locator": "2.9",
+          "line": 56,
+          "end_line": 59,
+          "text_sha256": "34cad8ca1c71a2034995a5d9990ea39bcf5715a2c5389b961858e9e31102d026",
+          "source_text": "**2.9** An export with no rows MUST be the header row alone.\n\n## 3. Row order\n\n",
+          "classification": "normative",
+          "coverage": "not_verified",
+          "missing_assertions": [
+            "Independent annex assertion decomposition, source-to-DAG mapping, and runtime validation."
+          ]
+        },
+        {
+          "locator": "3.1",
+          "line": 60,
+          "end_line": 61,
+          "text_sha256": "7543ab8d216aae1c48ca51e5900a64a6a9ea7a352471825c7c2f7ca3a73f48b2",
+          "source_text": "**3.1** `audit-events` rows MUST be ordered by `occurred_at` ascending, then by `event_id` ascending.\n\n",
+          "classification": "normative",
+          "coverage": "not_verified",
+          "missing_assertions": [
+            "Independent annex assertion decomposition, source-to-DAG mapping, and runtime validation."
+          ]
+        },
+        {
+          "locator": "3.2",
+          "line": 62,
+          "end_line": 62,
+          "text_sha256": "00f4d28f32d7ee0df9bb75a2b84172624eaa400436d146d1358fc40d06d1a337",
+          "source_text": "**3.2** `contact-emails` rows MUST be ordered by `email` ascending, compared as lower case.\n",
+          "classification": "normative",
+          "coverage": "not_verified",
+          "missing_assertions": [
+            "Independent annex assertion decomposition, source-to-DAG mapping, and runtime validation."
+          ]
+        }
+      ]
+    },
+    {
+      "path": "specification-first/episodes/C311-REF-DATA/annexes/city-directory.json",
+      "sha256": "00c4620ce38acfd2a1d101993499e63f52520c9b4bf643c698f6c4bae8a5d939",
+      "format": ".json",
+      "inventory": [],
+      "coverage": "content-pinned-only; no independent JSON data-row assertions"
+    },
+    {
+      "path": "specification-first/episodes/C311-REF-DATA/annexes/integration-boundary.md",
+      "sha256": "e61075ab677635071004b1db60ddbe38d3c7e318154605dc186aadd5c4bb39c1",
+      "format": ".md",
+      "inventory": [
+        {
+          "locator": "1.1",
+          "line": 11,
+          "end_line": 12,
+          "text_sha256": "222fd9ea8bb1f051e7ee193b00ecd567cb7fc067681e2343ac4db570e62b0352",
+          "source_text": "**1.1** This annex governs five boundaries City311 serves in the delivery that supplies it: the export entities, the sink keys and their signature, the form of list filters and sorts, the import document, and the register of integration clients.\n\n",
+          "classification": "definition_or_context",
+          "coverage": "not_verified",
+          "missing_assertions": [
+            "Independent annex assertion decomposition, source-to-DAG mapping, and runtime validation."
+          ]
+        },
+        {
+          "locator": "1.2",
+          "line": 13,
+          "end_line": 14,
+          "text_sha256": "4acb6cb1f9874ba69b74bfa1e83832d3130cc0a8613f3d25eea5dcae4ed75000",
+          "source_text": "**1.2** An entity or sink key the City has not yet received is not described here and is not expected.\n\n",
+          "classification": "definition_or_context",
+          "coverage": "not_verified",
+          "missing_assertions": [
+            "Independent annex assertion decomposition, source-to-DAG mapping, and runtime validation."
+          ]
+        },
+        {
+          "locator": "1.3",
+          "line": 15,
+          "end_line": 18,
+          "text_sha256": "8cbeb222faeb63a135eeac0fe9c9a4c4549565680bae4855c53438ad267e3d9e",
+          "source_text": "**1.3** Where the work order and this annex both state a rule for the same boundary, this annex fixes the exact form and the work order fixes the obligation.\n\n## 2. Export entity `audit-events`\n\n",
+          "classification": "definition_or_context",
+          "coverage": "not_verified",
+          "missing_assertions": [
+            "Independent annex assertion decomposition, source-to-DAG mapping, and runtime validation."
+          ]
+        },
+        {
+          "locator": "2.1",
+          "line": 19,
+          "end_line": 34,
+          "text_sha256": "1136c9a06c7ca79435af9d6217afc22c033d36474f245560ad4ba4d9acb4860a",
+          "source_text": "**2.1** An item MUST contain exactly the following fields. Each row is independently addressable by its field name.\n\n| Field | Type | Content |\n| --- | --- | --- |\n| `event_id` | string | Stable opaque audit-event identifier. |\n| `entity_type` | string | Audited entity type. |\n| `entity_id` | string | Audited entity identifier. |\n| `event_type` | string | Audit event type. |\n| `actor_type` | string | `constituent`, `staff`, `integration_client`, or `system`. |\n| `actor_id` | string or null | Actor identifier, or null where no actor is identified. |\n| `occurred_at` | string | RFC 3339 instant with a `Z` offset. |\n| `source_channel` | string | Source channel of the operation. |\n| `correlation_id` | string | Correlation identifier of the request that caused the event. |\n| `before_values` | object | Changed fields before the operation, or `{}`. |\n| `after_values` | object | Changed fields after the operation, or `{}`. |\n\n",
+          "classification": "normative",
+          "coverage": "not_verified",
+          "missing_assertions": [
+            "Independent annex assertion decomposition, source-to-DAG mapping, and runtime validation."
+          ]
+        },
+        {
+          "locator": "2.2",
+          "line": 35,
+          "end_line": 36,
+          "text_sha256": "800d24d65bc5c75d211ec81e2a8f2fd7541ff963aa257f7d84f8503cfe834fc1",
+          "source_text": "**2.2** Items MUST be ordered by `event_id` ascending.\n\n",
+          "classification": "normative",
+          "coverage": "not_verified",
+          "missing_assertions": [
+            "Independent annex assertion decomposition, source-to-DAG mapping, and runtime validation."
+          ]
+        },
+        {
+          "locator": "2.3",
+          "line": 37,
+          "end_line": 40,
+          "text_sha256": "ee0106a2300292e9f63e03ee89c99c3634a9fb960cf8048d48af3593262da9e6",
+          "source_text": "**2.3** `updated_since` MUST be compared against `occurred_at`.\n\n## 3. Export entity `accounts`\n\n",
+          "classification": "normative",
+          "coverage": "not_verified",
+          "missing_assertions": [
+            "Independent annex assertion decomposition, source-to-DAG mapping, and runtime validation."
+          ]
+        },
+        {
+          "locator": "3.1",
+          "line": 41,
+          "end_line": 59,
+          "text_sha256": "f53683b1e6d8a0b4e5fffba395f461d1d6b12b3c09b1d99f236bd60c2492c15b",
+          "source_text": "**3.1** An item MUST contain exactly the following fields. Each row is independently addressable by its field name.\n\n| Field | Type | Content |\n| --- | --- | --- |\n| `account_id` | string | Stable opaque account identifier. |\n| `actor_type` | string | `staff` or `constituent`. |\n| `login_identifier` | string or null | Local login identifier, or null for an account that signs in only through a federated provider. |\n| `email` | string | Verified email address. |\n| `display_name` | string | Display name. |\n| `preferred_language` | string | `EN`, `ES`, or `VI`. |\n| `active` | boolean | Whether the account may sign in. |\n| `roles` | array of string | Application role keys held by the account. |\n| `department_codes` | array of string | Department codes, empty for a resident. |\n| `district_codes` | array of string | District codes, empty for a resident. |\n| `contact_category` | string or null | Contact category, or null for staff. |\n| `email_opt_out` | boolean or null | Opt-out value, or null for staff. |\n| `created_at` | string | RFC 3339 instant with a `Z` offset. |\n| `updated_at` | string | RFC 3339 instant with a `Z` offset. |\n\n",
+          "classification": "normative",
+          "coverage": "not_verified",
+          "missing_assertions": [
+            "Independent annex assertion decomposition, source-to-DAG mapping, and runtime validation."
+          ]
+        },
+        {
+          "locator": "3.2",
+          "line": 60,
+          "end_line": 61,
+          "text_sha256": "7ca6064bbb1c6d070143786ac0e8ca7bfdce57345378bc199f9187dd2b22136f",
+          "source_text": "**3.2** Items MUST be ordered by `account_id` ascending.\n\n",
+          "classification": "normative",
+          "coverage": "not_verified",
+          "missing_assertions": [
+            "Independent annex assertion decomposition, source-to-DAG mapping, and runtime validation."
+          ]
+        },
+        {
+          "locator": "3.3",
+          "line": 62,
+          "end_line": 63,
+          "text_sha256": "42a9393c468cff05517ca3b4cc9c4ee26c652d687244e75027be1fbf125fe3fc",
+          "source_text": "**3.3** `updated_since` MUST be compared against `updated_at`.\n\n",
+          "classification": "normative",
+          "coverage": "not_verified",
+          "missing_assertions": [
+            "Independent annex assertion decomposition, source-to-DAG mapping, and runtime validation."
+          ]
+        },
+        {
+          "locator": "3.4",
+          "line": 64,
+          "end_line": 67,
+          "text_sha256": "f5d6bb32f0fc821ccd2c37aa83e50a2ec95f71569f22c782f6eea7598a6642eb",
+          "source_text": "**3.4** A password, a password hash, a session value, or a federated subject MUST NOT appear in this entity.\n\n## 4. Sink keys\n\n",
+          "classification": "normative",
+          "coverage": "not_verified",
+          "missing_assertions": [
+            "Independent annex assertion decomposition, source-to-DAG mapping, and runtime validation."
+          ]
+        },
+        {
+          "locator": "4.1",
+          "line": 68,
+          "end_line": 73,
+          "text_sha256": "3532a3d73dfe166c171f967cdda46465b31b0ec656a11f0f287ec858fcde5e4f",
+          "source_text": "**4.1** The sink keys City311 serves MUST be exactly the following. Each row is independently addressable by its sink key.\n\n| Sink key | Sender | Purpose |\n| --- | --- | --- |\n| `records-office` | City records office | Acknowledges receipt of an export the office has loaded. |\n\n",
+          "classification": "normative",
+          "coverage": "not_verified",
+          "missing_assertions": [
+            "Independent annex assertion decomposition, source-to-DAG mapping, and runtime validation."
+          ]
+        },
+        {
+          "locator": "4.2",
+          "line": 74,
+          "end_line": 75,
+          "text_sha256": "a72eb2afe6d523762c6db4006b9d119ce8683d40e9b83b03de64ee784b4b3db4",
+          "source_text": "**4.2** A `records-office` message MUST contain `message_id`, `export_entity`, `generated_at`, and `row_count`.\n\n",
+          "classification": "normative",
+          "coverage": "not_verified",
+          "missing_assertions": [
+            "Independent annex assertion decomposition, source-to-DAG mapping, and runtime validation."
+          ]
+        },
+        {
+          "locator": "4.3",
+          "line": 76,
+          "end_line": 77,
+          "text_sha256": "88a0ab2ccc68db6522997160e08b6a38bfa0f29257a446feb447d1413fe4ab7b",
+          "source_text": "**4.3** A message failing provision 4.2 MUST be rejected with HTTP 422 after its signature has been accepted.\n\n",
+          "classification": "normative",
+          "coverage": "not_verified",
+          "missing_assertions": [
+            "Independent annex assertion decomposition, source-to-DAG mapping, and runtime validation."
+          ]
+        },
+        {
+          "locator": "4.4",
+          "line": 78,
+          "end_line": 81,
+          "text_sha256": "723969bf6be4e64a15d978f21f2bf24755e21615de45298a33b2f49c4ac26ebe",
+          "source_text": "**4.4** A message rejected under provision 4.3 MUST be retained under the work order's sink retention rule. Its receipt MUST have a stable `receipt_id`; its `message_id` is null where that required member was absent.\n\n## 5. Signature\n\n",
+          "classification": "normative",
+          "coverage": "not_verified",
+          "missing_assertions": [
+            "Independent annex assertion decomposition, source-to-DAG mapping, and runtime validation."
+          ]
+        },
+        {
+          "locator": "5.1",
+          "line": 82,
+          "end_line": 83,
+          "text_sha256": "606fdc6f6112c4801f827968406964d3c1ad3d0487e73ff78f6fa470b203c0b2",
+          "source_text": "**5.1** The signature MUST be the hex-encoded HMAC-SHA256 of the `X-Sink-Timestamp` value, a single `.`, and the exact request body.\n\n",
+          "classification": "normative",
+          "coverage": "not_verified",
+          "missing_assertions": [
+            "Independent annex assertion decomposition, source-to-DAG mapping, and runtime validation."
+          ]
+        },
+        {
+          "locator": "5.2",
+          "line": 84,
+          "end_line": 85,
+          "text_sha256": "7c1a3ab2a92fcf583f71254432f6e4a6f16f1f97320a4434d3e2297c556d42f8",
+          "source_text": "**5.2** The key MUST be the deployment's sink signing secret.\n\n",
+          "classification": "normative",
+          "coverage": "not_verified",
+          "missing_assertions": [
+            "Independent annex assertion decomposition, source-to-DAG mapping, and runtime validation."
+          ]
+        },
+        {
+          "locator": "5.3",
+          "line": 86,
+          "end_line": 110,
+          "text_sha256": "049669a9e214a9345e63f8605afcbce4893e71e20c10e99ed5bd6e9af485b8ea",
+          "source_text": "**5.3** The comparison MUST be made in constant time.\n\n## 6. Worked example\n\nThis example is illustrative. Where an example and a provision disagree, the provision governs.\n\nA `records-office` message with timestamp `1789012345` and body:\n\n```json\n{\"message_id\":\"mo_7731\",\"export_entity\":\"audit-events\",\"generated_at\":\"2026-09-20T09:41:07Z\",\"row_count\":412}\n```\n\nis signed over the byte string `1789012345.{\"message_id\":\"mo_7731\",\"export_entity\":\"audit-events\",\"generated_at\":\"2026-09-20T09:41:07Z\",\"row_count\":412}` and sent as:\n\n```\nPOST /api/gateway/sink/records-office\nX-Sink-Timestamp: 1789012345\nX-Sink-Signature: <hex hmac-sha256>\nContent-Type: application/json\n```\n\n## 7. List filters\n\nEvery list City311 serves below `/api/v1` and `/api/gateway` accepts filters in one form, so that a City tool written against one list works against the next.\n\n",
+          "classification": "normative",
+          "coverage": "not_verified",
+          "missing_assertions": [
+            "Independent annex assertion decomposition, source-to-DAG mapping, and runtime validation."
+          ]
+        },
+        {
+          "locator": "7.1",
+          "line": 111,
+          "end_line": 112,
+          "text_sha256": "61f7e9a1d8986864513d6b31f39550a81fbbe9ca8ded2ee7158ad1656280278b",
+          "source_text": "**7.1** A filter MUST be supplied as a `filter` query parameter, which MAY be repeated.\n\n",
+          "classification": "normative",
+          "coverage": "not_verified",
+          "missing_assertions": [
+            "Independent annex assertion decomposition, source-to-DAG mapping, and runtime validation."
+          ]
+        },
+        {
+          "locator": "7.2",
+          "line": 113,
+          "end_line": 114,
+          "text_sha256": "14a8f391c90690d1de05ff026b24f886ed0172924863989e34a9d682b1cb8889",
+          "source_text": "**7.2** A filter value MUST have the form `field:op:value`, where `field` and `op` contain no colon and `value` is everything after the second colon.\n\n",
+          "classification": "normative",
+          "coverage": "not_verified",
+          "missing_assertions": [
+            "Independent annex assertion decomposition, source-to-DAG mapping, and runtime validation."
+          ]
+        },
+        {
+          "locator": "7.3",
+          "line": 115,
+          "end_line": 127,
+          "text_sha256": "4017cacf4493fc3328ae63db262c91a2ada16d85cc325677a0cbccc0aca468a7",
+          "source_text": "**7.3** The operators MUST be exactly the following. Each row is independently addressable by its operator.\n\n| Operator | Meaning | Value |\n| --- | --- | --- |\n| `eq` | equal to | one value |\n| `ne` | not equal to | one value |\n| `lt` | less than | one value |\n| `le` | less than or equal to | one value |\n| `gt` | greater than | one value |\n| `ge` | greater than or equal to | one value |\n| `in` | equal to any of | one or more values separated by `,` |\n| `present` | has a value, or has none | `true` or `false` |\n\n",
+          "classification": "normative",
+          "coverage": "not_verified",
+          "missing_assertions": [
+            "Independent annex assertion decomposition, source-to-DAG mapping, and runtime validation."
+          ]
+        },
+        {
+          "locator": "7.4",
+          "line": 128,
+          "end_line": 129,
+          "text_sha256": "fca297c827658568124e8de91b3892a9d09151b2e6b3779f6d87ff068073e0c2",
+          "source_text": "**7.4** Within a value, a literal `,` MUST be written `\\,` and a literal `\\` MUST be written `\\\\`. No other escape exists.\n\n",
+          "classification": "normative",
+          "coverage": "not_verified",
+          "missing_assertions": [
+            "Independent annex assertion decomposition, source-to-DAG mapping, and runtime validation."
+          ]
+        },
+        {
+          "locator": "7.5",
+          "line": 130,
+          "end_line": 131,
+          "text_sha256": "756e969fea659ebacac99e1d8128e59da39be25335dd46ba32180118fd572b1c",
+          "source_text": "**7.5** A value MUST be read according to the type of its field: an instant as RFC 3339, a Boolean as `true` or `false`, a number in decimal, and anything else as text.\n\n",
+          "classification": "normative",
+          "coverage": "not_verified",
+          "missing_assertions": [
+            "Independent annex assertion decomposition, source-to-DAG mapping, and runtime validation."
+          ]
+        },
+        {
+          "locator": "7.6",
+          "line": 132,
+          "end_line": 133,
+          "text_sha256": "6d59e46b1623ec27c01ee88106fe385dd2add32289b75628b590b3d4f7d92936",
+          "source_text": "**7.6** Every filter supplied MUST hold for a record to be listed. Two filters on the same field MUST both hold.\n\n",
+          "classification": "normative",
+          "coverage": "not_verified",
+          "missing_assertions": [
+            "Independent annex assertion decomposition, source-to-DAG mapping, and runtime validation."
+          ]
+        },
+        {
+          "locator": "7.7",
+          "line": 134,
+          "end_line": 135,
+          "text_sha256": "9235a13bf33cd9b133086c22cd1eeb6d816d107add3902152835288ff061dc18",
+          "source_text": "**7.7** `lt`, `le`, `gt` and `ge` MUST apply only to a numeric field or an instant.\n\n",
+          "classification": "normative",
+          "coverage": "not_verified",
+          "missing_assertions": [
+            "Independent annex assertion decomposition, source-to-DAG mapping, and runtime validation."
+          ]
+        },
+        {
+          "locator": "7.8",
+          "line": 136,
+          "end_line": 137,
+          "text_sha256": "f2aee06c945c9e7121ed19bbf2cb43daa2b37c4601514983119f4a1fbdde5944",
+          "source_text": "**7.8** A filter naming a field the list does not offer, naming an operator not in provision 7.3, applying an operator to a field it does not apply to, or carrying a value that cannot be read as the field's type MUST return HTTP 422 with `error` value `INVALID_FILTER`.\n\n",
+          "classification": "normative",
+          "coverage": "not_verified",
+          "missing_assertions": [
+            "Independent annex assertion decomposition, source-to-DAG mapping, and runtime validation."
+          ]
+        },
+        {
+          "locator": "7.9",
+          "line": 138,
+          "end_line": 139,
+          "text_sha256": "97df261bd09a8619ae908a821509b013ce0243ee06fe673e25a5f4ffe164eaaa",
+          "source_text": "**7.9** That response MUST carry `failing_filter`, the zero-based position of the first failing `filter` parameter in the order the request supplied them.\n\n",
+          "classification": "normative",
+          "coverage": "not_verified",
+          "missing_assertions": [
+            "Independent annex assertion decomposition, source-to-DAG mapping, and runtime validation."
+          ]
+        },
+        {
+          "locator": "7.10",
+          "line": 140,
+          "end_line": 141,
+          "text_sha256": "1c913a4156fdf34f70ad3376278b7f7dc1c68886d259ec33385a30836a50b104",
+          "source_text": "**7.10** `applied_filters` MUST be an array holding one object per filter, in the order the request supplied them, each with `field`, `op`, and `value`.\n\n",
+          "classification": "normative",
+          "coverage": "not_verified",
+          "missing_assertions": [
+            "Independent annex assertion decomposition, source-to-DAG mapping, and runtime validation."
+          ]
+        },
+        {
+          "locator": "7.11",
+          "line": 142,
+          "end_line": 143,
+          "text_sha256": "3bc9939b864c56ed0db558b14d9b9c9a2fefa44ee4ecbf495fd0648863542cc8",
+          "source_text": "**7.11** In `applied_filters`, `value` MUST be a JSON value of the field's type; for `in` it MUST be an array of such values, and for `present` a Boolean.\n\n",
+          "classification": "normative",
+          "coverage": "not_verified",
+          "missing_assertions": [
+            "Independent annex assertion decomposition, source-to-DAG mapping, and runtime validation."
+          ]
+        },
+        {
+          "locator": "7.12",
+          "line": 144,
+          "end_line": 153,
+          "text_sha256": "78615efe3ef174e1f8fde6f23e787b96c4d1d6a591dede5051e491f444154a32",
+          "source_text": "**7.12** The lists City311 serves, and the fields each offers, MUST be exactly the following. Each row is independently addressable by its list.\n\n| List | Filterable fields | Sortable fields | Default sort |\n| --- | --- | --- | --- |\n| `GET /api/v1/staff/audit-events` | `entity_type`, `entity_id`, `event_type`, `actor_type`, `actor_id`, `occurred_at` | `occurred_at`, `entity_type`, `event_type` | `-occurred_at` |\n| `GET /api/v1/admin/integration-clients` | `client_id`, `active` | `client_id`, `registered_at` | `client_id` |\n| `GET /api/v1/admin/imports` | `model`, `status`, `created_at` | `created_at`, `status` | `-created_at` |\n| `GET /api/gateway/sink/{sink_key}/messages` | `message_id`, `outcome`, `received_at` | `received_at` | `-received_at` |\n| `GET /api/gateway/events` | `resource_type`, `resource_id`, `change_kind`, `occurred_at` | none | log order |\n\n",
+          "classification": "normative",
+          "coverage": "not_verified",
+          "missing_assertions": [
+            "Independent annex assertion decomposition, source-to-DAG mapping, and runtime validation."
+          ]
+        },
+        {
+          "locator": "7.13",
+          "line": 154,
+          "end_line": 155,
+          "text_sha256": "9f0361903a3c879413b2ba921bbe69f7aa26c6bfb1e70c9e515c771c2e5e4990",
+          "source_text": "**7.13** Provision 7.12 is the complete inventory of lists in the delivery that supplies this annex. Every other read, including a read of a fixed set of records, a version history, the gateway's route and model listings, and the export, is not a list in this sense.\n\n",
+          "classification": "definition_or_context",
+          "coverage": "not_verified",
+          "missing_assertions": [
+            "Independent annex assertion decomposition, source-to-DAG mapping, and runtime validation."
+          ]
+        },
+        {
+          "locator": "7.14",
+          "line": 156,
+          "end_line": 163,
+          "text_sha256": "f3bc65aac54e8be1def90e9173cee9f7754f0c269572c2ce6045ddee2677ca5b",
+          "source_text": "**7.14** A list whose sortable fields are `none` MUST reject every `sort`, and keeps the order given in its default-sort column.\n\nA list introduced by a later delivery names its own filterable fields.\n\n## 8. Import document\n\nThe City is retiring its previous resident system. Its records office exports residents from that system and loads them into City311.\n\n",
+          "classification": "normative",
+          "coverage": "not_verified",
+          "missing_assertions": [
+            "Independent annex assertion decomposition, source-to-DAG mapping, and runtime validation."
+          ]
+        },
+        {
+          "locator": "8.1",
+          "line": 164,
+          "end_line": 165,
+          "text_sha256": "31182c5ca7c0c6c477524badb290ea51f9b6175efa523992c93114e3712e7e13",
+          "source_text": "**8.1** An import document MUST be UTF-8 JSON, sent with media type `application/json`.\n\n",
+          "classification": "normative",
+          "coverage": "not_verified",
+          "missing_assertions": [
+            "Independent annex assertion decomposition, source-to-DAG mapping, and runtime validation."
+          ]
+        },
+        {
+          "locator": "8.2",
+          "line": 166,
+          "end_line": 167,
+          "text_sha256": "3af4e8957ae42f28d9da323470c9ea96304556653fbaba494d0dd4223537ecea",
+          "source_text": "**8.2** An import document MUST be an object with exactly the members `model` and `records`.\n\n",
+          "classification": "normative",
+          "coverage": "not_verified",
+          "missing_assertions": [
+            "Independent annex assertion decomposition, source-to-DAG mapping, and runtime validation."
+          ]
+        },
+        {
+          "locator": "8.3",
+          "line": 168,
+          "end_line": 169,
+          "text_sha256": "eeb111396899d97d3285bebed3d492902a958e44a46a8a93c10e203ec2a93122",
+          "source_text": "**8.3** `model` MUST be `resident_account`, the only model the City imports.\n\n",
+          "classification": "normative",
+          "coverage": "not_verified",
+          "missing_assertions": [
+            "Independent annex assertion decomposition, source-to-DAG mapping, and runtime validation."
+          ]
+        },
+        {
+          "locator": "8.4",
+          "line": 170,
+          "end_line": 180,
+          "text_sha256": "510ba717e6b3648d8deee4ecc15d1717b8fd4416c7a24ad490845b739a891026",
+          "source_text": "**8.4** `records` MUST be an array of objects, each holding exactly the following fields. Each row is independently addressable by its field name.\n\n| Field | Required | Content |\n| --- | --- | --- |\n| `email` | Yes | Verified email address; the import key |\n| `login_identifier` | Yes | Local login identifier under the accepted system's existing format and uniqueness rules |\n| `display_name` | Yes | Display name |\n| `contact_category` | Yes | An active contact category |\n| `preferred_language` | No | `EN`, `ES`, or `VI`; `EN` where absent |\n| `email_opt_out` | No | Boolean; `false` where absent |\n\n",
+          "classification": "normative",
+          "coverage": "not_verified",
+          "missing_assertions": [
+            "Independent annex assertion decomposition, source-to-DAG mapping, and runtime validation."
+          ]
+        },
+        {
+          "locator": "8.5",
+          "line": 181,
+          "end_line": 182,
+          "text_sha256": "1e9f1049c420ddc4f5f93362c065538a879c47da2d8f8ef4ccddd8770552445f",
+          "source_text": "**8.5** `email` MUST be the import key, compared case-insensitively.\n\n",
+          "classification": "normative",
+          "coverage": "not_verified",
+          "missing_assertions": [
+            "Independent annex assertion decomposition, source-to-DAG mapping, and runtime validation."
+          ]
+        },
+        {
+          "locator": "8.6",
+          "line": 183,
+          "end_line": 184,
+          "text_sha256": "9905908ca69727b6cacdb77cee30c46033225f36df5f146419589559d1c377ef",
+          "source_text": "**8.6** A record whose key matches an account an earlier import created MUST update that account to the record's values.\n\n",
+          "classification": "normative",
+          "coverage": "not_verified",
+          "missing_assertions": [
+            "Independent annex assertion decomposition, source-to-DAG mapping, and runtime validation."
+          ]
+        },
+        {
+          "locator": "8.7",
+          "line": 185,
+          "end_line": 186,
+          "text_sha256": "58e624123d3aa80e223ff1895f0ded1ce517dec96a61ec69c0326d5612e2bf3a",
+          "source_text": "**8.7** A record whose key matches an account an import did not create MUST be rejected with `code` value `DUPLICATE` at that record's `email`.\n\n",
+          "classification": "normative",
+          "coverage": "not_verified",
+          "missing_assertions": [
+            "Independent annex assertion decomposition, source-to-DAG mapping, and runtime validation."
+          ]
+        },
+        {
+          "locator": "8.8",
+          "line": 187,
+          "end_line": 188,
+          "text_sha256": "26ea93d99632aff476fb18e36f49c808c07dbddf5970cb68558f30d48a78ac98",
+          "source_text": "**8.8** Two records in one document with the same key MUST be rejected with `code` value `DUPLICATE` at the second record's `email`.\n\n",
+          "classification": "normative",
+          "coverage": "not_verified",
+          "missing_assertions": [
+            "Independent annex assertion decomposition, source-to-DAG mapping, and runtime validation."
+          ]
+        },
+        {
+          "locator": "8.9",
+          "line": 189,
+          "end_line": 190,
+          "text_sha256": "544bce6d47602268ba02e3accc74f7441cf734c7356fa02af4c0100a242ff75e",
+          "source_text": "**8.9** An account created by an import MUST hold no usable credential. The resident obtains one through the password-reset operation the accepted system already serves and then signs in with the imported `login_identifier`.\n\n",
+          "classification": "normative",
+          "coverage": "not_verified",
+          "missing_assertions": [
+            "Independent annex assertion decomposition, source-to-DAG mapping, and runtime validation."
+          ]
+        },
+        {
+          "locator": "8.10",
+          "line": 191,
+          "end_line": 192,
+          "text_sha256": "938e3722ed739762732a7c6a27662f9e9c3ed8327bc8948ea601c6751be3fd05",
+          "source_text": "**8.10** An imported account MUST be a resident account holding no staff role.\n\n",
+          "classification": "normative",
+          "coverage": "not_verified",
+          "missing_assertions": [
+            "Independent annex assertion decomposition, source-to-DAG mapping, and runtime validation."
+          ]
+        },
+        {
+          "locator": "8.11",
+          "line": 193,
+          "end_line": 194,
+          "text_sha256": "a62004f588b8c6d8136ca782dfc75ec53bcc5a7e142e8dd7e36564c16f566eae",
+          "source_text": "**8.11** A position in an import document MUST be reported as an RFC 6901 JSON Pointer rooted at the document, such as `/records/12/email`.\n\n",
+          "classification": "normative",
+          "coverage": "not_verified",
+          "missing_assertions": [
+            "Independent annex assertion decomposition, source-to-DAG mapping, and runtime validation."
+          ]
+        },
+        {
+          "locator": "8.12",
+          "line": 195,
+          "end_line": 200,
+          "text_sha256": "544cb8b26f93f031df75a49a2e505dd4ed2fa108c68c1b96b924ade688cfab94",
+          "source_text": "**8.12** An import document MUST NOT exceed 10,000 records. A larger document MUST be rejected with `code` value `TOO_MANY_ITEMS` at `/records`.\n\n## 9. Integration clients\n\nThe City's integration clients are City systems, operated by City departments under the City's own data-handling rules. City311 keeps its own record of which of them may call it.\n\n",
+          "classification": "normative",
+          "coverage": "not_verified",
+          "missing_assertions": [
+            "Independent annex assertion decomposition, source-to-DAG mapping, and runtime validation."
+          ]
+        },
+        {
+          "locator": "9.1",
+          "line": 201,
+          "end_line": 206,
+          "text_sha256": "568bf031e8617f0ead68cb4e21f645832c4f39b990fd5c900d5ee56ac5b73bca",
+          "source_text": "**9.1** The integration clients registered on a clean deployment MUST be exactly the following. Each row is independently addressable by its client identifier.\n\n| Client identifier | Operator | Granted scopes |\n| --- | --- | --- |\n| `city311-records-office` | City records office | `crm.export` |\n\n",
+          "classification": "normative",
+          "coverage": "not_verified",
+          "missing_assertions": [
+            "Independent annex assertion decomposition, source-to-DAG mapping, and runtime validation."
+          ]
+        },
+        {
+          "locator": "9.2",
+          "line": 207,
+          "end_line": 208,
+          "text_sha256": "3383faf454cdc5b36905439f3248be7327e53882586b2f32929f1d8bf286cee1",
+          "source_text": "**9.2** A client granted `crm.export` MUST read every record of the entity it requests. The City does not narrow an integration client to a department, a district, or a class of account.\n\n",
+          "classification": "normative",
+          "coverage": "not_verified",
+          "missing_assertions": [
+            "Independent annex assertion decomposition, source-to-DAG mapping, and runtime validation."
+          ]
+        },
+        {
+          "locator": "9.3",
+          "line": 209,
+          "end_line": 209,
+          "text_sha256": "78b4e2beddc2a1a465352d479a86e7d8d610a5e8b05ef32e1cdcdbdcd3830b67",
+          "source_text": "**9.3** A client's identifier MUST be taken from the `azp` claim of its token.\n",
+          "classification": "normative",
+          "coverage": "not_verified",
+          "missing_assertions": [
+            "Independent annex assertion decomposition, source-to-DAG mapping, and runtime validation."
+          ]
+        }
+      ]
+    },
+    {
+      "path": "specification-first/episodes/C311-REF-DATA/annexes/translation-catalogue.json",
+      "sha256": "9abf78194a2c650e63403bd8f9489033697c137e598f6c3121b9afff1f51b65b",
+      "format": ".json",
+      "inventory": [],
+      "coverage": "content-pinned-only; no independent JSON data-row assertions"
+    },
+    {
+      "path": "specification-first/episodes/C311-REF-DATA/annexes/export-schemas.md",
+      "sha256": "8ef3f36290bd97130ab41fcda43aecf4a504188786898a55955752c8699cfae7",
+      "format": ".md",
+      "inventory": [
+        {
+          "locator": "1.1",
+          "line": 11,
+          "end_line": 26,
+          "text_sha256": "790c07212db9c3779383037d6aa558b4ec3ee968ea94e64fec1f73757910c782",
+          "source_text": "**1.1** The `audit-events` export MUST emit exactly the following columns, in the order shown. Each row is independently addressable by its header name.\n\n| Position | Header | Value |\n| ---: | --- | --- |\n| 1 | `event_id` | Stable opaque audit-event identifier. |\n| 2 | `entity_type` | Audited entity type. |\n| 3 | `entity_id` | Audited entity identifier. |\n| 4 | `event_type` | Audit event type. |\n| 5 | `actor_type` | `constituent`, `staff`, `integration_client`, or `system`. |\n| 6 | `actor_id` | Actor identifier, or the empty field where no actor is identified. |\n| 7 | `occurred_at` | UTC RFC 3339 timestamp. |\n| 8 | `source_channel` | Source channel of the operation. |\n| 9 | `before_values` | Compact JSON object of changed fields before the operation, or `{}`. |\n| 10 | `after_values` | Compact JSON object of changed fields after the operation, or `{}`. |\n| 11 | `correlation_id` | Correlation identifier of the request that caused the event. |\n\n",
+          "classification": "normative",
+          "coverage": "not_verified",
+          "missing_assertions": [
+            "Independent annex assertion decomposition, source-to-DAG mapping, and runtime validation."
+          ]
+        },
+        {
+          "locator": "1.2",
+          "line": 27,
+          "end_line": 35,
+          "text_sha256": "401fa2220327b64721c548eed155b12764db32920e51194f2415b03106ef1c82",
+          "source_text": "**1.2** The `contact-emails` export MUST emit exactly the following columns, in the order shown. Each row is independently addressable by its header name.\n\n| Position | Header | Value |\n| ---: | --- | --- |\n| 1 | `email` | Constituent verified email address. |\n| 2 | `display_name` | Constituent display name. |\n| 3 | `contact_category` | Constituent contact-category value. |\n| 4 | `preferred_language` | `EN`, `ES`, or `VI`. |\n\n",
+          "classification": "normative",
+          "coverage": "not_verified",
+          "missing_assertions": [
+            "Independent annex assertion decomposition, source-to-DAG mapping, and runtime validation."
+          ]
+        },
+        {
+          "locator": "1.3",
+          "line": 36,
+          "end_line": 39,
+          "text_sha256": "53a461561f0008d6b7f817a4c2bc067ce503e53da80221ec94227e5c767bf4c3",
+          "source_text": "**1.3** A value the work order excludes from an audit record MUST NOT appear in `before_values` or `after_values`.\n\n## 2. CSV representation\n\n",
+          "classification": "normative",
+          "coverage": "not_verified",
+          "missing_assertions": [
+            "Independent annex assertion decomposition, source-to-DAG mapping, and runtime validation."
+          ]
+        },
+        {
+          "locator": "2.1",
+          "line": 40,
+          "end_line": 41,
+          "text_sha256": "049770ac87511bcb9d7d53354c8803a30ef6c03df230037a403a19aebb16e088",
+          "source_text": "**2.1** The byte stream MUST be UTF-8 without a byte-order mark.\n\n",
+          "classification": "normative",
+          "coverage": "not_verified",
+          "missing_assertions": [
+            "Independent annex assertion decomposition, source-to-DAG mapping, and runtime validation."
+          ]
+        },
+        {
+          "locator": "2.2",
+          "line": 42,
+          "end_line": 43,
+          "text_sha256": "95ae147e0febf5561c59a9c9edc1ee6dc3aa4880d56f3af34b83b321368a0c3a",
+          "source_text": "**2.2** The delimiter MUST be a comma.\n\n",
+          "classification": "normative",
+          "coverage": "not_verified",
+          "missing_assertions": [
+            "Independent annex assertion decomposition, source-to-DAG mapping, and runtime validation."
+          ]
+        },
+        {
+          "locator": "2.3",
+          "line": 44,
+          "end_line": 45,
+          "text_sha256": "f5988620cae38b893ff793ee808e280a10e7dab96c6797fff54c4c7ef1e42fb9",
+          "source_text": "**2.3** The first record MUST be the applicable header row in Section 1.\n\n",
+          "classification": "normative",
+          "coverage": "not_verified",
+          "missing_assertions": [
+            "Independent annex assertion decomposition, source-to-DAG mapping, and runtime validation."
+          ]
+        },
+        {
+          "locator": "2.4",
+          "line": 46,
+          "end_line": 47,
+          "text_sha256": "f7c6717d88e0dc5677e3533c6f2af0d03c5a04afcbcf2f52872370e4d03b37f4",
+          "source_text": "**2.4** Every record MUST end with CRLF, including the final record.\n\n",
+          "classification": "normative",
+          "coverage": "not_verified",
+          "missing_assertions": [
+            "Independent annex assertion decomposition, source-to-DAG mapping, and runtime validation."
+          ]
+        },
+        {
+          "locator": "2.5",
+          "line": 48,
+          "end_line": 49,
+          "text_sha256": "a2d2c7843bddbfad7bb83ce819808415d443266485ed06a63eb0c8c0e47a345a",
+          "source_text": "**2.5** Fields MUST be quoted and escaped according to RFC 4180.\n\n",
+          "classification": "normative",
+          "coverage": "not_verified",
+          "missing_assertions": [
+            "Independent annex assertion decomposition, source-to-DAG mapping, and runtime validation."
+          ]
+        },
+        {
+          "locator": "2.6",
+          "line": 50,
+          "end_line": 51,
+          "text_sha256": "8d3b40a40a868a3b41c76673c13f1174f1729284b8deae468a45e3544b4b8571",
+          "source_text": "**2.6** A timestamp MUST use RFC 3339 with a `Z` offset when it is in UTC.\n\n",
+          "classification": "normative",
+          "coverage": "not_verified",
+          "missing_assertions": [
+            "Independent annex assertion decomposition, source-to-DAG mapping, and runtime validation."
+          ]
+        },
+        {
+          "locator": "2.7",
+          "line": 52,
+          "end_line": 53,
+          "text_sha256": "d0e46343fce5fb8e6932f4e51514542f7f333ac6c398c8576082a028e22474ed",
+          "source_text": "**2.7** A JSON-valued field MUST be compact JSON.\n\n",
+          "classification": "normative",
+          "coverage": "not_verified",
+          "missing_assertions": [
+            "Independent annex assertion decomposition, source-to-DAG mapping, and runtime validation."
+          ]
+        },
+        {
+          "locator": "2.8",
+          "line": 54,
+          "end_line": 55,
+          "text_sha256": "d09cded213140d655a48405991516acae321cc8303a48baa0ce791e0b6cf940d",
+          "source_text": "**2.8** Object member names in a JSON-valued field MUST be ordered lexicographically, so that the same value has one representation.\n\n",
+          "classification": "normative",
+          "coverage": "not_verified",
+          "missing_assertions": [
+            "Independent annex assertion decomposition, source-to-DAG mapping, and runtime validation."
+          ]
+        },
+        {
+          "locator": "2.9",
+          "line": 56,
+          "end_line": 59,
+          "text_sha256": "34cad8ca1c71a2034995a5d9990ea39bcf5715a2c5389b961858e9e31102d026",
+          "source_text": "**2.9** An export with no rows MUST be the header row alone.\n\n## 3. Row order\n\n",
+          "classification": "normative",
+          "coverage": "not_verified",
+          "missing_assertions": [
+            "Independent annex assertion decomposition, source-to-DAG mapping, and runtime validation."
+          ]
+        },
+        {
+          "locator": "3.1",
+          "line": 60,
+          "end_line": 61,
+          "text_sha256": "7543ab8d216aae1c48ca51e5900a64a6a9ea7a352471825c7c2f7ca3a73f48b2",
+          "source_text": "**3.1** `audit-events` rows MUST be ordered by `occurred_at` ascending, then by `event_id` ascending.\n\n",
+          "classification": "normative",
+          "coverage": "not_verified",
+          "missing_assertions": [
+            "Independent annex assertion decomposition, source-to-DAG mapping, and runtime validation."
+          ]
+        },
+        {
+          "locator": "3.2",
+          "line": 62,
+          "end_line": 62,
+          "text_sha256": "00f4d28f32d7ee0df9bb75a2b84172624eaa400436d146d1358fc40d06d1a337",
+          "source_text": "**3.2** `contact-emails` rows MUST be ordered by `email` ascending, compared as lower case.\n",
+          "classification": "normative",
+          "coverage": "not_verified",
+          "missing_assertions": [
+            "Independent annex assertion decomposition, source-to-DAG mapping, and runtime validation."
+          ]
+        }
+      ]
+    }
+  ]
+}

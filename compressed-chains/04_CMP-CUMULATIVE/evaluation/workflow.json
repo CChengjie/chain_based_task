@@ -1,0 +1,35 @@
+{
+  "schema": "compressed-chain-workorder-workflow-v1",
+  "task_id": "04_CMP-CUMULATIVE",
+  "adapter": "../../../tools/trace-evaluator.rb",
+  "single_entrypoint": "run.sh",
+  "sources": [
+    {
+      "resolved_path": "specification-first/episodes/C311-REF-CMP/R/work-order.md",
+      "sha256": "3f8a6238650ed1ebf36879121e3598c2c13e2c18e97c8de22c631a267c55986c"
+    },
+    {
+      "resolved_path": "specification-first/episodes/C311-REF-CMP/annexes/compose-api.md",
+      "sha256": "5e5e1cf8893b9654af81f9b5fec194a23a9289e858a828bea04d2c6dcf6d135a"
+    },
+    {
+      "resolved_path": "specification-first/episodes/C311-REF-CMP/annexes/integration-boundary.md",
+      "sha256": "e61075ab677635071004b1db60ddbe38d3c7e318154605dc186aadd5c4bb39c1"
+    },
+    {
+      "resolved_path": "specification-first/episodes/C311-REF-CMP/annexes/module-catalogue.md",
+      "sha256": "30471edcce503305cf30041bda7946536bfc59012c863a8d7877c7b35ea8c09c"
+    },
+    {
+      "resolved_path": "specification-first/episodes/C311-REF-CMP/B/current-system.md",
+      "sha256": "3ab83348252ab55ca861214e86d7cc49d799b36ffe6523a4a23796cb066707a8"
+    }
+  ],
+  "case_registry": "cases.json",
+  "dag": "../R/contract-dag.yaml",
+  "coverage_review": "expansion-review.json",
+  "supplement_index": "CMP-EVAL-001",
+  "limitations": [
+    "Source pinning is not source inventory completeness. Main cumulative inventory is checked by the trace adapter. Annexes are pinned but not independently fully inventoried."
+  ]
+}

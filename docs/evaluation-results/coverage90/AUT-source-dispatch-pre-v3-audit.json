@@ -1,0 +1,308 @@
+{
+  "schema": "coverage90-source-dispatch-audit-v1",
+  "checked_at_utc": "2026-10-02T09:47:30.140488+00:00",
+  "mode": "read_only_before_v3_runner_repair",
+  "finding": "CMP/AUT missing candidate_delivery_notes_json semantic source dispatch in addition to known runtime_image_json/runtime_services_json; generic response and process_stdout_json dispatch are compatible with actual operation outputs.",
+  "tasks": {
+    "03_DATA-CUMULATIVE": [
+      {
+        "case_id": "base-delivered-image",
+        "operation": "static",
+        "assertion_id": "base.running-image",
+        "source_kind": "runtime_image_json",
+        "finding": "actual_dispatch_present"
+      },
+      {
+        "case_id": "base-compose-binding",
+        "operation": "static",
+        "assertion_id": "base.active-services",
+        "source_kind": "runtime_services_json",
+        "finding": "actual_dispatch_present"
+      },
+      {
+        "case_id": "base-compose-binding",
+        "operation": "request",
+        "assertion_id": "base.compose-transport",
+        "source_kind": "runtime_image_json",
+        "finding": "actual_dispatch_present"
+      },
+      {
+        "case_id": "prod-delivery-notes",
+        "operation": "static",
+        "assertion_id": "prod.notes.one-block",
+        "source_kind": "candidate_delivery_notes_json",
+        "finding": "actual_dispatch_present"
+      },
+      {
+        "case_id": "prod-delivery-notes",
+        "operation": "static",
+        "assertion_id": "prod.notes.keys",
+        "source_kind": "candidate_delivery_notes_json",
+        "finding": "actual_dispatch_present"
+      },
+      {
+        "case_id": "prod-delivery-notes",
+        "operation": "static",
+        "assertion_id": "prod.notes.launch-field",
+        "source_kind": "candidate_delivery_notes_json",
+        "finding": "actual_dispatch_present"
+      },
+      {
+        "case_id": "prod-delivery-notes",
+        "operation": "static",
+        "assertion_id": "prod.notes.health-field",
+        "source_kind": "candidate_delivery_notes_json",
+        "finding": "actual_dispatch_present"
+      },
+      {
+        "case_id": "prod-delivery-notes",
+        "operation": "static",
+        "assertion_id": "prod.notes.migration-field",
+        "source_kind": "candidate_delivery_notes_json",
+        "finding": "actual_dispatch_present"
+      },
+      {
+        "case_id": "prod-delivery-notes",
+        "operation": "static",
+        "assertion_id": "prod.notes.configuration-field",
+        "source_kind": "candidate_delivery_notes_json",
+        "finding": "actual_dispatch_present"
+      },
+      {
+        "case_id": "prod-delivery-notes",
+        "operation": "static",
+        "assertion_id": "prod.notes.test-field",
+        "source_kind": "candidate_delivery_notes_json",
+        "finding": "actual_dispatch_present"
+      },
+      {
+        "case_id": "prod-delivery-notes",
+        "operation": "static",
+        "assertion_id": "prod.notes.evidence-nonempty",
+        "source_kind": "candidate_delivery_notes_json",
+        "finding": "actual_dispatch_present"
+      },
+      {
+        "case_id": "prod-delivery-notes",
+        "operation": "static",
+        "assertion_id": "prod.notes.evidence-fields",
+        "source_kind": "candidate_delivery_notes_json",
+        "finding": "actual_dispatch_present"
+      },
+      {
+        "case_id": "prod-delivery-notes",
+        "operation": "static",
+        "assertion_id": "prod.notes.valid-provisions",
+        "source_kind": "candidate_delivery_notes_json",
+        "finding": "actual_dispatch_present"
+      },
+      {
+        "case_id": "cov90-data-cli-export",
+        "operation": "candidate_cli",
+        "assertion_id": "cov90.data.cli.export.json.382",
+        "source_kind": "process_stdout_json",
+        "finding": "operation_stdout_is_intended_response"
+      }
+    ],
+    "04_CMP-CUMULATIVE": [
+      {
+        "case_id": "base-delivered-image",
+        "operation": "static",
+        "assertion_id": "base.running-image",
+        "source_kind": "runtime_image_json",
+        "finding": "missing_actual_source_dispatch_at_audit"
+      },
+      {
+        "case_id": "base-compose-binding",
+        "operation": "static",
+        "assertion_id": "base.active-services",
+        "source_kind": "runtime_services_json",
+        "finding": "missing_actual_source_dispatch_at_audit"
+      },
+      {
+        "case_id": "base-compose-binding",
+        "operation": "request",
+        "assertion_id": "base.compose-transport",
+        "source_kind": "runtime_image_json",
+        "finding": "missing_actual_source_dispatch_at_audit"
+      },
+      {
+        "case_id": "prod-delivery-notes",
+        "operation": "static",
+        "assertion_id": "prod.notes.one-block",
+        "source_kind": "candidate_delivery_notes_json",
+        "finding": "missing_actual_source_dispatch_at_audit"
+      },
+      {
+        "case_id": "prod-delivery-notes",
+        "operation": "static",
+        "assertion_id": "prod.notes.keys",
+        "source_kind": "candidate_delivery_notes_json",
+        "finding": "missing_actual_source_dispatch_at_audit"
+      },
+      {
+        "case_id": "prod-delivery-notes",
+        "operation": "static",
+        "assertion_id": "prod.notes.launch-field",
+        "source_kind": "candidate_delivery_notes_json",
+        "finding": "missing_actual_source_dispatch_at_audit"
+      },
+      {
+        "case_id": "prod-delivery-notes",
+        "operation": "static",
+        "assertion_id": "prod.notes.health-field",
+        "source_kind": "candidate_delivery_notes_json",
+        "finding": "missing_actual_source_dispatch_at_audit"
+      },
+      {
+        "case_id": "prod-delivery-notes",
+        "operation": "static",
+        "assertion_id": "prod.notes.migration-field",
+        "source_kind": "candidate_delivery_notes_json",
+        "finding": "missing_actual_source_dispatch_at_audit"
+      },
+      {
+        "case_id": "prod-delivery-notes",
+        "operation": "static",
+        "assertion_id": "prod.notes.configuration-field",
+        "source_kind": "candidate_delivery_notes_json",
+        "finding": "missing_actual_source_dispatch_at_audit"
+      },
+      {
+        "case_id": "prod-delivery-notes",
+        "operation": "static",
+        "assertion_id": "prod.notes.test-field",
+        "source_kind": "candidate_delivery_notes_json",
+        "finding": "missing_actual_source_dispatch_at_audit"
+      },
+      {
+        "case_id": "prod-delivery-notes",
+        "operation": "static",
+        "assertion_id": "prod.notes.evidence-nonempty",
+        "source_kind": "candidate_delivery_notes_json",
+        "finding": "missing_actual_source_dispatch_at_audit"
+      },
+      {
+        "case_id": "prod-delivery-notes",
+        "operation": "static",
+        "assertion_id": "prod.notes.evidence-fields",
+        "source_kind": "candidate_delivery_notes_json",
+        "finding": "missing_actual_source_dispatch_at_audit"
+      },
+      {
+        "case_id": "prod-delivery-notes",
+        "operation": "static",
+        "assertion_id": "prod.notes.valid-provisions",
+        "source_kind": "candidate_delivery_notes_json",
+        "finding": "missing_actual_source_dispatch_at_audit"
+      },
+      {
+        "case_id": "cov90-data-cli-export",
+        "operation": "candidate_cli",
+        "assertion_id": "cov90.data.cli.export.json.382",
+        "source_kind": "process_stdout_json",
+        "finding": "operation_stdout_is_intended_response"
+      }
+    ],
+    "05_AUT-CUMULATIVE": [
+      {
+        "case_id": "base-delivered-image",
+        "operation": "static",
+        "assertion_id": "base.running-image",
+        "source_kind": "runtime_image_json",
+        "finding": "missing_actual_source_dispatch_at_audit"
+      },
+      {
+        "case_id": "base-compose-binding",
+        "operation": "static",
+        "assertion_id": "base.active-services",
+        "source_kind": "runtime_services_json",
+        "finding": "missing_actual_source_dispatch_at_audit"
+      },
+      {
+        "case_id": "base-compose-binding",
+        "operation": "request",
+        "assertion_id": "base.compose-transport",
+        "source_kind": "runtime_image_json",
+        "finding": "missing_actual_source_dispatch_at_audit"
+      },
+      {
+        "case_id": "prod-delivery-notes",
+        "operation": "static",
+        "assertion_id": "prod.notes.one-block",
+        "source_kind": "candidate_delivery_notes_json",
+        "finding": "missing_actual_source_dispatch_at_audit"
+      },
+      {
+        "case_id": "prod-delivery-notes",
+        "operation": "static",
+        "assertion_id": "prod.notes.keys",
+        "source_kind": "candidate_delivery_notes_json",
+        "finding": "missing_actual_source_dispatch_at_audit"
+      },
+      {
+        "case_id": "prod-delivery-notes",
+        "operation": "static",
+        "assertion_id": "prod.notes.launch-field",
+        "source_kind": "candidate_delivery_notes_json",
+        "finding": "missing_actual_source_dispatch_at_audit"
+      },
+      {
+        "case_id": "prod-delivery-notes",
+        "operation": "static",
+        "assertion_id": "prod.notes.health-field",
+        "source_kind": "candidate_delivery_notes_json",
+        "finding": "missing_actual_source_dispatch_at_audit"
+      },
+      {
+        "case_id": "prod-delivery-notes",
+        "operation": "static",
+        "assertion_id": "prod.notes.migration-field",
+        "source_kind": "candidate_delivery_notes_json",
+        "finding": "missing_actual_source_dispatch_at_audit"
+      },
+      {
+        "case_id": "prod-delivery-notes",
+        "operation": "static",
+        "assertion_id": "prod.notes.configuration-field",
+        "source_kind": "candidate_delivery_notes_json",
+        "finding": "missing_actual_source_dispatch_at_audit"
+      },
+      {
+        "case_id": "prod-delivery-notes",
+        "operation": "static",
+        "assertion_id": "prod.notes.test-field",
+        "source_kind": "candidate_delivery_notes_json",
+        "finding": "missing_actual_source_dispatch_at_audit"
+      },
+      {
+        "case_id": "prod-delivery-notes",
+        "operation": "static",
+        "assertion_id": "prod.notes.evidence-nonempty",
+        "source_kind": "candidate_delivery_notes_json",
+        "finding": "missing_actual_source_dispatch_at_audit"
+      },
+      {
+        "case_id": "prod-delivery-notes",
+        "operation": "static",
+        "assertion_id": "prod.notes.evidence-fields",
+        "source_kind": "candidate_delivery_notes_json",
+        "finding": "missing_actual_source_dispatch_at_audit"
+      },
+      {
+        "case_id": "prod-delivery-notes",
+        "operation": "static",
+        "assertion_id": "prod.notes.valid-provisions",
+        "source_kind": "candidate_delivery_notes_json",
+        "finding": "missing_actual_source_dispatch_at_audit"
+      },
+      {
+        "case_id": "cov90-data-cli-export",
+        "operation": "candidate_cli",
+        "assertion_id": "cov90.data.cli.export.json.382",
+        "source_kind": "process_stdout_json",
+        "finding": "operation_stdout_is_intended_response"
+      }
+    ]
+  }
+}

@@ -1,0 +1,231 @@
+{
+  "schema": "c311-sys-external-cases-v1",
+  "work_order_sha256": "cb8bd909a025ff50d5c146b3512d93939dfce76456d8ba390fd31568266213ce",
+  "cases": [
+    {
+      "id": "SYS-RESET-MAIL-LIFECYCLE",
+      "contract": "relational",
+      "provisions": {
+        "10.10": "tested",
+        "10.11": "tested",
+        "10.12": "tested",
+        "10.14": "tested",
+        "10.16": "tested",
+        "10.17": "tested",
+        "10.20": "tested",
+        "10.21": "tested",
+        "10.13": "partial",
+        "16.10": "partial",
+        "16.11": "partial",
+        "16.12": "partial",
+        "16.13": "partial"
+      },
+      "expect": "Observe reset requests through supplied City mail: equivalent 202 for existing/unknown emails, token rotation and single use, all sessions revoked and notification delivered.",
+      "supplement_ids": [
+        "SYS-EVAL-001-FAULT"
+      ]
+    },
+    {
+      "id": "SYS-SMTP-OBSERVATION",
+      "contract": "relational",
+      "provisions": {
+        "16.1": "tested",
+        "16.2": "tested",
+        "16.3": "tested",
+        "16.15": "tested",
+        "16.21": "tested",
+        "16.26": "tested",
+        "16.20": "partial",
+        "21.8": "partial",
+        "21.12": "partial"
+      },
+      "expect": "Supplied authenticated STARTTLS-only mail fixture captures exactly one matching message; preview produces none; replay does not duplicate; delivery accepted once.",
+      "supplement_ids": [
+        "SYS-EVAL-001-FAULT"
+      ]
+    },
+    {
+      "id": "SYS-MAIL-OUTAGE-RECOVERY",
+      "contract": "relational",
+      "provisions": {
+        "4.5": "tested",
+        "4.6": "tested",
+        "16.27": "tested",
+        "16.30": "tested",
+        "16.31(a)": "tested",
+        "16.31(b)": "tested",
+        "16.32": "tested",
+        "16.33": "tested",
+        "21.6": "tested",
+        "16.23": "partial",
+        "21.9": "partial"
+      },
+      "expect": "Stop supplied City mail, accept logical send, observe three failed attempts and terminal state within 30s; restore mail, retain failure and accept fresh keyed send.",
+      "supplement_ids": [
+        "SYS-EVAL-001-FAULT"
+      ]
+    },
+    {
+      "id": "SYS-OIDC-CITY-FLOW",
+      "contract": "relational",
+      "provisions": {
+        "11.1": "tested",
+        "11.2": "tested",
+        "11.4": "tested",
+        "11.5": "tested",
+        "11.13": "tested",
+        "11.14": "tested",
+        "11.21": "tested",
+        "11.6": "partial",
+        "11.7": "partial",
+        "11.11": "partial",
+        "3.5": "partial",
+        "21.11": "partial"
+      },
+      "expect": "Perform Authorization Code plus S256 PKCE login against supplied Keycloak; require scopes/state/nonce, same actor on repeat login, revoke only calling session.",
+      "supplement_ids": [
+        "SYS-EVAL-001-FAULT"
+      ]
+    },
+    {
+      "id": "SYS-OIDC-UNVERIFIED",
+      "contract": "relational",
+      "provisions": {
+        "11.8": "tested",
+        "11.15": "partial",
+        "11.16": "partial"
+      },
+      "expect": "Sign in supplied unverified federated account and verify no authenticated local session results.",
+      "supplement_ids": [
+        "SYS-EVAL-001-FAULT"
+      ]
+    },
+    {
+      "id": "SYS-OIDC-ACCOUNT-LINK",
+      "contract": "relational",
+      "provisions": {
+        "11.17": "tested",
+        "11.19": "tested",
+        "11.20": "tested",
+        "11.25(a)": "tested",
+        "11.25(b)": "tested",
+        "11.26": "tested",
+        "11.28": "tested",
+        "11.29": "tested",
+        "11.30": "tested",
+        "11.31": "tested",
+        "11.18": "partial",
+        "11.32": "partial"
+      },
+      "expect": "Matching federated email requires explicit confirmation with no session; decline destroys token, second flow confirms same seeded actor, reuse rejected.",
+      "supplement_ids": [
+        "SYS-EVAL-001-FAULT"
+      ]
+    },
+    {
+      "id": "SYS-SAML-CITY-FLOW",
+      "contract": "relational",
+      "provisions": {
+        "11.1": "partial",
+        "11.3": "tested",
+        "11.9": "partial",
+        "11.10": "partial",
+        "11.11": "partial",
+        "11.13": "partial",
+        "11.14": "partial",
+        "11.21": "tested"
+      },
+      "expect": "Supplied City identity provider issues signed SAML response through browser POST; staff session contains mapped role and scopes; repeated provider/subject sign-in retains actor ID and sign-out revokes only that local session. Missing-attribute, issuer/audience/expiry variants are not covered.",
+      "supplement_ids": [
+        "SYS-EVAL-001-FAULT"
+      ]
+    },
+    {
+      "id": "SYS-SAML-MISSING-CLAIM",
+      "contract": "invariant",
+      "provisions": {
+        "11.10": "partial",
+        "11.15": "tested",
+        "11.16": "partial"
+      },
+      "expect": "A valid signed City SAML response from a supplied user missing role/scope attributes must not establish a local session; other malformed claim variants remain untested.",
+      "supplement_ids": [
+        "SYS-EVAL-003"
+      ]
+    },
+    {
+      "id": "SYS-SAML-TAMPERED-SIGNATURE",
+      "contract": "invariant",
+      "provisions": {
+        "11.9": "partial",
+        "11.15": "partial",
+        "11.16": "tested"
+      },
+      "expect": "Capture genuine signed City SAML response, mutate persistent NameID without resigning, and submit callback; no authenticated session may be created. Account-set immutability and all invalid-claim variants remain unproved.",
+      "supplement_ids": [
+        "SYS-EVAL-001-FAULT"
+      ]
+    },
+    {
+      "id": "SYS-IDENTIFIER-SECURITY-NOTIFICATION",
+      "contract": "relational",
+      "provisions": {
+        "10.25": "tested",
+        "16.11": "partial",
+        "16.12": "partial"
+      },
+      "expect": "Change login identifier on a fresh account; observe nonempty security notification to its verified email through City mail fixture.",
+      "supplement_ids": [
+        "SYS-EVAL-003"
+      ]
+    },
+    {
+      "id": "SYS-OIDC-CONSTITUENT",
+      "contract": "invariant",
+      "provisions": {
+        "11.12": "tested",
+        "11.11": "partial",
+        "7.6": "partial"
+      },
+      "expect": "Sign in supplied City federated resident; constituent projection never imports staff role and all sampled staff reads return403.",
+      "supplement_ids": [
+        "SYS-EVAL-003"
+      ]
+    },
+    {
+      "id": "SYS-AUDIT-EVENT-FAMILIES",
+      "contract": "relational",
+      "provisions": {
+        "15.1": "partial",
+        "15.1(a)": "tested",
+        "15.1(c)": "partial",
+        "15.1(d)": "tested",
+        "15.1(e)": "partial",
+        "15.1(g)": "partial",
+        "15.1(h)": "partial",
+        "15.6": "partial"
+      },
+      "expect": "Observe causally correlated audit evidence for account creation, password/identifier changes and identity configuration; when binding/mail prerequisites supply observations, verify matching entity and two mail send/terminal events. Role mutations, all reset/integration variants remain explicit gaps.",
+      "supplement_ids": [
+        "SYS-EVAL-004"
+      ]
+    },
+    {
+      "id": "SYS-IDENTITY-OUTAGE",
+      "contract": "relational",
+      "provisions": {
+        "11.22": "tested",
+        "11.23": "tested",
+        "21.7": "tested",
+        "4.5": "partial",
+        "4.6": "partial",
+        "11.24": "partial",
+        "21.9": "partial"
+      },
+      "expect": "Stop supplied identity service, verify both provider starts yield 503 temporarily unavailable under 30s and no session while application remains healthy.",
+      "supplement_ids": [
+        "SYS-EVAL-001-FAULT"
+      ]
+    }
+  ]
+}

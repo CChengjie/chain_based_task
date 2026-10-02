@@ -2,7 +2,13 @@
   "name": "city311-chain-based-task",
   "private": true,
   "scripts": {
-    "verify:contract-slices": "node tools/verify-contract-slices.mjs"
+    "verify:contract-slices": "node tools/verify-contract-slices.mjs",
+    "test:trace-evaluator": "ruby tools/trace-evaluator-test.rb",
+    "verify:sys-trace": "ruby tools/trace-evaluator.rb --task compressed-chains/02_SYS-CUMULATIVE",
+    "test:workorder-pipeline": "python3 tools/test-workorder-pipeline.py",
+    "verify:sys-workflow": "python3 tools/workorder-pipeline.py --config specification-first/episodes/C311-REF-SYS/evaluation/workflow.json",
+    "test:inherit-workorder-inventory": "python3 tools/test-inherit-workorder-inventory.py",
+    "report:cumulative-coverage": "python3 tools/report-cumulative-workorder-coverage.py"
   },
   "type": "module",
   "devDependencies": {

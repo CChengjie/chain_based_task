@@ -1,0 +1,5259 @@
+{
+  "schema": "c311-evaluation-cases-v5",
+  "cases": [
+    {
+      "id": "cov90-sys-bridge-public-session",
+      "stage": "inherited-sys-adapter",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "python_case",
+          "case_id": "SYS-PUBLIC-SESSION",
+          "assertions": [
+            {
+              "id": "cov90-sys-bridge-public-session.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".status==\"pass\""
+              },
+              "rule": "Runs actual SYS-PUBLIC-SESSION test body: GET /api/v1/session is 200 with public_visitor, null actor_id, and empty department/district scopes",
+              "workorder_refs": [
+                {
+                  "task_id": "02_SYS-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "8.6",
+                    "8.8"
+                  ]
+                }
+              ],
+              "scope_claims": {
+                "8.6": "tested",
+                "8.8": "tested"
+              }
+            }
+          ]
+        }
+      ],
+      "expect": "GET /api/v1/session is 200 with public_visitor, null actor_id, and empty department/district scopes",
+      "supplement": "docs/evaluation-supplements/FND-SYS-EVAL-002.md",
+      "requires_fixture": false,
+      "inherited_scope_claims": {
+        "8.6": "tested",
+        "8.8": "tested"
+      }
+    },
+    {
+      "id": "cov90-sys-bridge-registration-validation",
+      "stage": "inherited-sys-adapter",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "python_case",
+          "case_id": "SYS-REGISTRATION-VALIDATION",
+          "assertions": [
+            {
+              "id": "cov90-sys-bridge-registration-validation.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".status==\"pass\""
+              },
+              "rule": "Runs actual SYS-REGISTRATION-VALIDATION test body: invalid password returns 422 VALIDATION_ERROR with /password TOO_SHORT",
+              "workorder_refs": [
+                {
+                  "task_id": "02_SYS-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "6.9",
+                    "10.1",
+                    "10.3"
+                  ]
+                }
+              ],
+              "scope_claims": {
+                "6.9": "partial",
+                "10.1": "partial",
+                "10.3": "partial"
+              }
+            }
+          ]
+        }
+      ],
+      "expect": "invalid password returns 422 VALIDATION_ERROR with /password TOO_SHORT",
+      "supplement": "docs/evaluation-supplements/FND-SYS-EVAL-002.md",
+      "requires_fixture": false,
+      "inherited_scope_claims": {
+        "6.9": "partial",
+        "10.1": "partial",
+        "10.3": "partial"
+      }
+    },
+    {
+      "id": "cov90-sys-bridge-registration-login",
+      "stage": "inherited-sys-adapter",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "python_case",
+          "case_id": "SYS-REGISTRATION-LOGIN",
+          "assertions": [
+            {
+              "id": "cov90-sys-bridge-registration-login.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".status==\"pass\""
+              },
+              "rule": "Runs actual SYS-REGISTRATION-LOGIN test body: new account registration returns 202; matching credentials establish a 200 session with an opaque actor and city311_session cookie",
+              "workorder_refs": [
+                {
+                  "task_id": "02_SYS-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "6.6",
+                    "6.7",
+                    "6.8",
+                    "9.1",
+                    "9.2(b)",
+                    "9.5"
+                  ]
+                }
+              ],
+              "scope_claims": {
+                "6.6": "tested",
+                "6.7": "partial",
+                "6.8": "partial",
+                "9.1": "tested",
+                "9.2(b)": "tested",
+                "9.5": "tested"
+              }
+            }
+          ]
+        }
+      ],
+      "expect": "new account registration returns 202; matching credentials establish a 200 session with an opaque actor and city311_session cookie",
+      "supplement": "docs/evaluation-supplements/FND-SYS-EVAL-002.md",
+      "requires_fixture": false,
+      "inherited_scope_claims": {
+        "6.6": "tested",
+        "6.7": "partial",
+        "6.8": "partial",
+        "9.1": "tested",
+        "9.2(b)": "tested",
+        "9.5": "tested"
+      }
+    },
+    {
+      "id": "cov90-sys-bridge-cookie-samesite",
+      "stage": "inherited-sys-adapter",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "python_case",
+          "case_id": "SYS-COOKIE-SAMESITE",
+          "assertions": [
+            {
+              "id": "cov90-sys-bridge-cookie-samesite.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".status==\"pass\""
+              },
+              "rule": "Runs actual SYS-COOKIE-SAMESITE test body: city311_session has Path=/ and HttpOnly; SameSite=Lax or SameSite=Strict are both allowed because provision 9.6 permits Lax or stricter",
+              "workorder_refs": [
+                {
+                  "task_id": "02_SYS-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "9.6"
+                  ]
+                }
+              ],
+              "scope_claims": {
+                "9.6": "tested"
+              }
+            }
+          ]
+        }
+      ],
+      "expect": "city311_session has Path=/ and HttpOnly; SameSite=Lax or SameSite=Strict are both allowed because provision 9.6 permits Lax or stricter",
+      "supplement": "docs/evaluation-supplements/FND-SYS-EVAL-002.md",
+      "requires_fixture": false,
+      "inherited_scope_claims": {
+        "9.6": "tested"
+      }
+    },
+    {
+      "id": "cov90-sys-bridge-invalid-login",
+      "stage": "inherited-sys-adapter",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "python_case",
+          "case_id": "SYS-INVALID-LOGIN",
+          "assertions": [
+            {
+              "id": "cov90-sys-bridge-invalid-login.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".status==\"pass\""
+              },
+              "rule": "Runs actual SYS-INVALID-LOGIN test body: unknown login and wrong password return the same 401 UNAUTHENTICATED JSON after JSON object-key normalization",
+              "workorder_refs": [
+                {
+                  "task_id": "02_SYS-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "9.3",
+                    "9.4"
+                  ]
+                }
+              ],
+              "scope_claims": {
+                "9.3": "tested",
+                "9.4": "tested"
+              }
+            }
+          ]
+        }
+      ],
+      "expect": "unknown login and wrong password return the same 401 UNAUTHENTICATED JSON after JSON object-key normalization",
+      "supplement": "docs/evaluation-supplements/FND-SYS-EVAL-002.md",
+      "requires_fixture": false,
+      "inherited_scope_claims": {
+        "9.3": "tested",
+        "9.4": "tested"
+      }
+    },
+    {
+      "id": "cov90-sys-bridge-protected-access",
+      "stage": "inherited-sys-adapter",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "python_case",
+          "case_id": "SYS-PROTECTED-ACCESS",
+          "assertions": [
+            {
+              "id": "cov90-sys-bridge-protected-access.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".status==\"pass\""
+              },
+              "rule": "Runs actual SYS-PROTECTED-ACCESS test body: anonymous profile read is 401 UNAUTHENTICATED; authenticated constituent admin reads are 403 FORBIDDEN",
+              "workorder_refs": [
+                {
+                  "task_id": "02_SYS-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "8.2",
+                    "8.3",
+                    "12.13",
+                    "13.32"
+                  ]
+                }
+              ],
+              "scope_claims": {
+                "8.2": "partial",
+                "8.3": "partial",
+                "12.13": "partial",
+                "13.32": "partial"
+              }
+            }
+          ]
+        }
+      ],
+      "expect": "anonymous profile read is 401 UNAUTHENTICATED; authenticated constituent admin reads are 403 FORBIDDEN",
+      "supplement": "docs/evaluation-supplements/FND-SYS-EVAL-002.md",
+      "requires_fixture": false,
+      "inherited_scope_claims": {
+        "8.2": "partial",
+        "8.3": "partial",
+        "12.13": "partial",
+        "13.32": "partial"
+      }
+    },
+    {
+      "id": "cov90-sys-bridge-profile",
+      "stage": "inherited-sys-adapter",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "python_case",
+          "case_id": "SYS-PROFILE",
+          "assertions": [
+            {
+              "id": "cov90-sys-bridge-profile.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".status==\"pass\""
+              },
+              "rule": "Runs actual SYS-PROFILE test body: profile read exposes required fields; changing display name retains login identifier and omitted profile fields",
+              "workorder_refs": [
+                {
+                  "task_id": "02_SYS-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "6.10",
+                    "6.11",
+                    "6.12",
+                    "6.13"
+                  ]
+                }
+              ],
+              "scope_claims": {
+                "6.10": "tested",
+                "6.11": "partial",
+                "6.12": "partial",
+                "6.13": "tested"
+              }
+            }
+          ]
+        }
+      ],
+      "expect": "profile read exposes required fields; changing display name retains login identifier and omitted profile fields",
+      "supplement": "docs/evaluation-supplements/FND-SYS-EVAL-002.md",
+      "requires_fixture": false,
+      "inherited_scope_claims": {
+        "6.10": "tested",
+        "6.11": "partial",
+        "6.12": "partial",
+        "6.13": "tested"
+      }
+    },
+    {
+      "id": "cov90-sys-bridge-language",
+      "stage": "inherited-sys-adapter",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "python_case",
+          "case_id": "SYS-LANGUAGE",
+          "assertions": [
+            {
+              "id": "cov90-sys-bridge-language.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".status==\"pass\""
+              },
+              "rule": "Runs actual SYS-LANGUAGE test body: supported language updates cookie and account; public vocabulary language follows query before cookie; invalid value returns 422 without changing preference",
+              "workorder_refs": [
+                {
+                  "task_id": "02_SYS-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "14.1",
+                    "14.2",
+                    "14.3",
+                    "14.4",
+                    "14.5(a)",
+                    "14.5(b)",
+                    "14.5(c)",
+                    "14.5(d)",
+                    "14.6",
+                    "14.7",
+                    "14.8"
+                  ]
+                }
+              ],
+              "scope_claims": {
+                "14.1": "tested",
+                "14.2": "tested",
+                "14.3": "tested",
+                "14.4": "tested",
+                "14.5(a)": "partial",
+                "14.5(b)": "partial",
+                "14.5(c)": "partial",
+                "14.5(d)": "partial",
+                "14.6": "partial",
+                "14.7": "partial",
+                "14.8": "partial"
+              }
+            }
+          ]
+        }
+      ],
+      "expect": "supported language updates cookie and account; public vocabulary language follows query before cookie; invalid value returns 422 without changing preference",
+      "supplement": "docs/evaluation-supplements/FND-SYS-EVAL-002.md",
+      "requires_fixture": false,
+      "inherited_scope_claims": {
+        "14.1": "tested",
+        "14.2": "tested",
+        "14.3": "tested",
+        "14.4": "tested",
+        "14.5(a)": "partial",
+        "14.5(b)": "partial",
+        "14.5(c)": "partial",
+        "14.5(d)": "partial",
+        "14.6": "partial",
+        "14.7": "partial",
+        "14.8": "partial"
+      }
+    },
+    {
+      "id": "cov90-sys-bridge-signout",
+      "stage": "inherited-sys-adapter",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "python_case",
+          "case_id": "SYS-SIGNOUT",
+          "assertions": [
+            {
+              "id": "cov90-sys-bridge-signout.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".status==\"pass\""
+              },
+              "rule": "Runs actual SYS-SIGNOUT test body: DELETE session revokes that cookie; subsequent protected read is 401 UNAUTHENTICATED",
+              "workorder_refs": [
+                {
+                  "task_id": "02_SYS-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "9.11",
+                    "9.12",
+                    "9.13"
+                  ]
+                }
+              ],
+              "scope_claims": {
+                "9.11": "tested",
+                "9.12": "tested",
+                "9.13": "tested"
+              }
+            }
+          ]
+        }
+      ],
+      "expect": "DELETE session revokes that cookie; subsequent protected read is 401 UNAUTHENTICATED",
+      "supplement": "docs/evaluation-supplements/FND-SYS-EVAL-002.md",
+      "requires_fixture": false,
+      "inherited_scope_claims": {
+        "9.11": "tested",
+        "9.12": "tested",
+        "9.13": "tested"
+      }
+    },
+    {
+      "id": "cov90-sys-bridge-profile-shape",
+      "stage": "inherited-sys-adapter",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "python_case",
+          "case_id": "SYS-PROFILE-SHAPE",
+          "assertions": [
+            {
+              "id": "cov90-sys-bridge-profile-shape.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".status==\"pass\""
+              },
+              "rule": "Runs actual SYS-PROFILE-SHAPE test body: profile fields have required types and no password, hash, token, or credential value is returned",
+              "workorder_refs": [
+                {
+                  "task_id": "02_SYS-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "5.2",
+                    "6.10"
+                  ]
+                }
+              ],
+              "scope_claims": {
+                "5.2": "partial",
+                "6.10": "partial"
+              }
+            }
+          ]
+        }
+      ],
+      "expect": "profile fields have required types and no password, hash, token, or credential value is returned",
+      "supplement": "docs/evaluation-supplements/FND-SYS-EVAL-002.md",
+      "requires_fixture": false,
+      "inherited_scope_claims": {
+        "5.2": "partial",
+        "6.10": "partial"
+      }
+    },
+    {
+      "id": "cov90-sys-bridge-identity-registration-duplicate",
+      "stage": "inherited-sys-adapter",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "python_case",
+          "case_id": "SYS-IDENTITY-REGISTRATION-DUPLICATE",
+          "assertions": [
+            {
+              "id": "cov90-sys-bridge-identity-registration-duplicate.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".status==\"pass\""
+              },
+              "rule": "Runs actual SYS-IDENTITY-REGISTRATION-DUPLICATE test body: duplicate email/login registration returns the same 202 and does not create a second account",
+              "workorder_refs": [
+                {
+                  "task_id": "02_SYS-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "6.3",
+                    "6.4",
+                    "6.7",
+                    "6.8"
+                  ]
+                }
+              ],
+              "scope_claims": {
+                "6.3": "tested",
+                "6.4": "tested",
+                "6.7": "tested",
+                "6.8": "tested"
+              }
+            }
+          ]
+        }
+      ],
+      "expect": "duplicate email/login registration returns the same 202 and does not create a second account",
+      "supplement": "docs/evaluation-supplements/FND-SYS-EVAL-002.md",
+      "requires_fixture": false,
+      "inherited_scope_claims": {
+        "6.3": "tested",
+        "6.4": "tested",
+        "6.7": "tested",
+        "6.8": "tested"
+      }
+    },
+    {
+      "id": "cov90-sys-bridge-password-boundaries",
+      "stage": "inherited-sys-adapter",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "python_case",
+          "case_id": "SYS-PASSWORD-BOUNDARIES",
+          "assertions": [
+            {
+              "id": "cov90-sys-bridge-password-boundaries.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".status==\"pass\""
+              },
+              "rule": "Runs actual SYS-PASSWORD-BOUNDARIES test body: overlong passwords return TOO_LONG; insufficient character classes return INVALID_VALUE",
+              "workorder_refs": [
+                {
+                  "task_id": "02_SYS-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "10.1",
+                    "10.2",
+                    "10.3",
+                    "10.3(a)",
+                    "10.3(b)",
+                    "10.3(c)"
+                  ]
+                }
+              ],
+              "scope_claims": {
+                "10.1": "partial",
+                "10.2": "partial",
+                "10.3": "partial",
+                "10.3(a)": "tested",
+                "10.3(b)": "tested",
+                "10.3(c)": "tested"
+              }
+            }
+          ]
+        }
+      ],
+      "expect": "overlong passwords return TOO_LONG; insufficient character classes return INVALID_VALUE",
+      "supplement": "docs/evaluation-supplements/FND-SYS-EVAL-002.md",
+      "requires_fixture": false,
+      "inherited_scope_claims": {
+        "10.1": "partial",
+        "10.2": "partial",
+        "10.3": "partial",
+        "10.3(a)": "tested",
+        "10.3(b)": "tested",
+        "10.3(c)": "tested"
+      }
+    },
+    {
+      "id": "cov90-sys-bridge-session-projection-cookie",
+      "stage": "inherited-sys-adapter",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "python_case",
+          "case_id": "SYS-SESSION-PROJECTION-COOKIE",
+          "assertions": [
+            {
+              "id": "cov90-sys-bridge-session-projection-cookie.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".status==\"pass\""
+              },
+              "rule": "Runs actual SYS-SESSION-PROJECTION-COOKIE test body: authenticated projection has required fields and session cookie is opaque",
+              "workorder_refs": [
+                {
+                  "task_id": "02_SYS-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "8.7",
+                    "8.9",
+                    "9.5",
+                    "9.8"
+                  ]
+                }
+              ],
+              "scope_claims": {
+                "8.7": "partial",
+                "8.9": "partial",
+                "9.5": "tested",
+                "9.8": "partial"
+              }
+            }
+          ]
+        }
+      ],
+      "expect": "authenticated projection has required fields and session cookie is opaque",
+      "supplement": "docs/evaluation-supplements/FND-SYS-EVAL-002.md",
+      "requires_fixture": false,
+      "inherited_scope_claims": {
+        "8.7": "partial",
+        "8.9": "partial",
+        "9.5": "tested",
+        "9.8": "partial"
+      }
+    },
+    {
+      "id": "cov90-sys-bridge-password-change-sessions",
+      "stage": "inherited-sys-adapter",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "python_case",
+          "case_id": "SYS-PASSWORD-CHANGE-SESSIONS",
+          "assertions": [
+            {
+              "id": "cov90-sys-bridge-password-change-sessions.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".status==\"pass\""
+              },
+              "rule": "Runs actual SYS-PASSWORD-CHANGE-SESSIONS test body: password change keeps caller session, revokes another session, and invalidates old password",
+              "workorder_refs": [
+                {
+                  "task_id": "02_SYS-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "10.5",
+                    "10.6",
+                    "10.7",
+                    "10.8",
+                    "10.9"
+                  ]
+                }
+              ],
+              "scope_claims": {
+                "10.5": "tested",
+                "10.6": "tested",
+                "10.7": "tested",
+                "10.8": "tested",
+                "10.9": "tested"
+              }
+            }
+          ]
+        }
+      ],
+      "expect": "password change keeps caller session, revokes another session, and invalidates old password",
+      "supplement": "docs/evaluation-supplements/FND-SYS-EVAL-002.md",
+      "requires_fixture": false,
+      "inherited_scope_claims": {
+        "10.5": "tested",
+        "10.6": "tested",
+        "10.7": "tested",
+        "10.8": "tested",
+        "10.9": "tested"
+      }
+    },
+    {
+      "id": "cov90-sys-bridge-password-reset-unknown",
+      "stage": "inherited-sys-adapter",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "python_case",
+          "case_id": "SYS-PASSWORD-RESET-UNKNOWN",
+          "assertions": [
+            {
+              "id": "cov90-sys-bridge-password-reset-unknown.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".status==\"pass\""
+              },
+              "rule": "Runs actual SYS-PASSWORD-RESET-UNKNOWN test body: unknown reset token returns 422 INVALID_RESET_TOKEN and retryable false",
+              "workorder_refs": [
+                {
+                  "task_id": "02_SYS-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "10.17",
+                    "10.18"
+                  ]
+                }
+              ],
+              "scope_claims": {
+                "10.17": "partial",
+                "10.18": "tested"
+              }
+            }
+          ]
+        }
+      ],
+      "expect": "unknown reset token returns 422 INVALID_RESET_TOKEN and retryable false",
+      "supplement": "docs/evaluation-supplements/FND-SYS-EVAL-002.md",
+      "requires_fixture": false,
+      "inherited_scope_claims": {
+        "10.17": "partial",
+        "10.18": "tested"
+      }
+    },
+    {
+      "id": "cov90-sys-bridge-account-link-unknown",
+      "stage": "inherited-sys-adapter",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "python_case",
+          "case_id": "SYS-ACCOUNT-LINK-UNKNOWN",
+          "assertions": [
+            {
+              "id": "cov90-sys-bridge-account-link-unknown.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".status==\"pass\""
+              },
+              "rule": "Runs actual SYS-ACCOUNT-LINK-UNKNOWN test body: unknown link token returns 422 VALIDATION_ERROR at /link_token and cannot establish a session",
+              "workorder_refs": [
+                {
+                  "task_id": "02_SYS-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "11.28",
+                    "11.32"
+                  ]
+                }
+              ],
+              "scope_claims": {
+                "11.28": "partial",
+                "11.32": "partial"
+              }
+            }
+          ]
+        }
+      ],
+      "expect": "unknown link token returns 422 VALIDATION_ERROR at /link_token and cannot establish a session",
+      "supplement": "docs/evaluation-supplements/FND-SYS-EVAL-002.md",
+      "requires_fixture": false,
+      "inherited_scope_claims": {
+        "11.28": "partial",
+        "11.32": "partial"
+      }
+    },
+    {
+      "id": "cov90-sys-bridge-identity-admin-boundary",
+      "stage": "inherited-sys-adapter",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "python_case",
+          "case_id": "SYS-IDENTITY-ADMIN-BOUNDARY",
+          "assertions": [
+            {
+              "id": "cov90-sys-bridge-identity-admin-boundary.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".status==\"pass\""
+              },
+              "rule": "Runs actual SYS-IDENTITY-ADMIN-BOUNDARY test body: authenticated constituent receives FORBIDDEN for identity and integration administration",
+              "workorder_refs": [
+                {
+                  "task_id": "02_SYS-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "12.1",
+                    "12.4",
+                    "12.6",
+                    "12.13"
+                  ]
+                }
+              ],
+              "scope_claims": {
+                "12.1": "partial",
+                "12.4": "partial",
+                "12.6": "partial",
+                "12.13": "tested"
+              }
+            }
+          ]
+        }
+      ],
+      "expect": "authenticated constituent receives FORBIDDEN for identity and integration administration",
+      "supplement": "docs/evaluation-supplements/FND-SYS-EVAL-002.md",
+      "requires_fixture": false,
+      "inherited_scope_claims": {
+        "12.1": "partial",
+        "12.4": "partial",
+        "12.6": "partial",
+        "12.13": "tested"
+      }
+    },
+    {
+      "id": "cov90-sys-bridge-profile-editable-fields",
+      "stage": "inherited-sys-adapter",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "python_case",
+          "case_id": "SYS-PROFILE-EDITABLE-FIELDS",
+          "assertions": [
+            {
+              "id": "cov90-sys-bridge-profile-editable-fields.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".status==\"pass\""
+              },
+              "rule": "Runs actual SYS-PROFILE-EDITABLE-FIELDS test body: editable profile fields persist while login_identifier returns READ_ONLY",
+              "workorder_refs": [
+                {
+                  "task_id": "02_SYS-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "6.10",
+                    "6.11",
+                    "6.12",
+                    "6.13"
+                  ]
+                }
+              ],
+              "scope_claims": {
+                "6.10": "partial",
+                "6.11": "partial",
+                "6.12": "tested",
+                "6.13": "tested"
+              }
+            }
+          ]
+        }
+      ],
+      "expect": "editable profile fields persist while login_identifier returns READ_ONLY",
+      "supplement": "docs/evaluation-supplements/FND-SYS-EVAL-002.md",
+      "requires_fixture": false,
+      "inherited_scope_claims": {
+        "6.10": "partial",
+        "6.11": "partial",
+        "6.12": "tested",
+        "6.13": "tested"
+      }
+    },
+    {
+      "id": "cov90-sys-bridge-registration-field-matrix",
+      "stage": "inherited-sys-adapter",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "python_case",
+          "case_id": "SYS-REGISTRATION-FIELD-MATRIX",
+          "assertions": [
+            {
+              "id": "cov90-sys-bridge-registration-field-matrix.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".status==\"pass\""
+              },
+              "rule": "Runs actual SYS-REGISTRATION-FIELD-MATRIX test body: Every mandatory registration field is independently checked when missing or malformed; rejected bodies cannot sign in",
+              "workorder_refs": [
+                {
+                  "task_id": "02_SYS-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "6.6",
+                    "6.9"
+                  ]
+                }
+              ],
+              "scope_claims": {
+                "6.6": "tested",
+                "6.9": "tested"
+              }
+            }
+          ]
+        }
+      ],
+      "expect": "Every mandatory registration field is independently checked when missing or malformed; rejected bodies cannot sign in",
+      "supplement": "docs/evaluation-supplements/FND-SYS-EVAL-002.md",
+      "requires_fixture": false,
+      "inherited_scope_claims": {
+        "6.6": "tested",
+        "6.9": "tested"
+      }
+    },
+    {
+      "id": "cov90-sys-bridge-registration-independent-duplicates",
+      "stage": "inherited-sys-adapter",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "python_case",
+          "case_id": "SYS-REGISTRATION-INDEPENDENT-DUPLICATES",
+          "assertions": [
+            {
+              "id": "cov90-sys-bridge-registration-independent-duplicates.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".status==\"pass\""
+              },
+              "rule": "Runs actual SYS-REGISTRATION-INDEPENDENT-DUPLICATES test body: Independent email and login collisions do not create/replace accounts and return identical 202 bodies",
+              "workorder_refs": [
+                {
+                  "task_id": "02_SYS-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "6.3",
+                    "6.4",
+                    "6.7",
+                    "6.8"
+                  ]
+                }
+              ],
+              "scope_claims": {
+                "6.3": "tested",
+                "6.4": "tested",
+                "6.7": "tested",
+                "6.8": "tested"
+              }
+            }
+          ]
+        }
+      ],
+      "expect": "Independent email and login collisions do not create/replace accounts and return identical 202 bodies",
+      "supplement": "docs/evaluation-supplements/FND-SYS-EVAL-002.md",
+      "requires_fixture": false,
+      "inherited_scope_claims": {
+        "6.3": "tested",
+        "6.4": "tested",
+        "6.7": "tested",
+        "6.8": "tested"
+      }
+    },
+    {
+      "id": "cov90-sys-bridge-password-accepted-edges",
+      "stage": "inherited-sys-adapter",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "python_case",
+          "case_id": "SYS-PASSWORD-ACCEPTED-EDGES",
+          "assertions": [
+            {
+              "id": "cov90-sys-bridge-password-accepted-edges.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".status==\"pass\""
+              },
+              "rule": "Runs actual SYS-PASSWORD-ACCEPTED-EDGES test body: Passwords at 12 and 128 characters and each supported three-class combination authenticate",
+              "workorder_refs": [
+                {
+                  "task_id": "02_SYS-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "10.1",
+                    "10.2"
+                  ]
+                }
+              ],
+              "scope_claims": {
+                "10.1": "partial",
+                "10.2": "partial"
+              }
+            }
+          ]
+        }
+      ],
+      "expect": "Passwords at 12 and 128 characters and each supported three-class combination authenticate",
+      "supplement": "docs/evaluation-supplements/FND-SYS-EVAL-002.md",
+      "requires_fixture": false,
+      "inherited_scope_claims": {
+        "10.1": "partial",
+        "10.2": "partial"
+      }
+    },
+    {
+      "id": "cov90-sys-bridge-email-signin-profile",
+      "stage": "inherited-sys-adapter",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "python_case",
+          "case_id": "SYS-EMAIL-SIGNIN-PROFILE",
+          "assertions": [
+            {
+              "id": "cov90-sys-bridge-email-signin-profile.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".status==\"pass\""
+              },
+              "rule": "Runs actual SYS-EMAIL-SIGNIN-PROFILE test body: Verified email and local identifier authenticate the same account; constituent profile includes required fields",
+              "workorder_refs": [
+                {
+                  "task_id": "02_SYS-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "9.1",
+                    "9.2(a)",
+                    "9.2(b)",
+                    "6.10",
+                    "6.5"
+                  ]
+                }
+              ],
+              "scope_claims": {
+                "9.1": "tested",
+                "9.2(a)": "tested",
+                "9.2(b)": "tested",
+                "6.10": "partial",
+                "6.5": "partial"
+              }
+            }
+          ]
+        }
+      ],
+      "expect": "Verified email and local identifier authenticate the same account; constituent profile includes required fields",
+      "supplement": "docs/evaluation-supplements/FND-SYS-EVAL-002.md",
+      "requires_fixture": false,
+      "inherited_scope_claims": {
+        "9.1": "tested",
+        "9.2(a)": "tested",
+        "9.2(b)": "tested",
+        "6.10": "partial",
+        "6.5": "partial"
+      }
+    },
+    {
+      "id": "cov90-sys-bridge-profile-omitted-retention",
+      "stage": "inherited-sys-adapter",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "python_case",
+          "case_id": "SYS-PROFILE-OMITTED-RETENTION",
+          "assertions": [
+            {
+              "id": "cov90-sys-bridge-profile-omitted-retention.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".status==\"pass\""
+              },
+              "rule": "Runs actual SYS-PROFILE-OMITTED-RETENTION test body: Updating only display name retains all omitted profile fields",
+              "workorder_refs": [
+                {
+                  "task_id": "02_SYS-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "6.11"
+                  ]
+                }
+              ],
+              "scope_claims": {
+                "6.11": "tested"
+              }
+            }
+          ]
+        }
+      ],
+      "expect": "Updating only display name retains all omitted profile fields",
+      "supplement": "docs/evaluation-supplements/FND-SYS-EVAL-002.md",
+      "requires_fixture": false,
+      "inherited_scope_claims": {
+        "6.11": "tested"
+      }
+    },
+    {
+      "id": "cov90-sys-bridge-credential-reauthentication",
+      "stage": "inherited-sys-adapter",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "python_case",
+          "case_id": "SYS-CREDENTIAL-REAUTHENTICATION",
+          "assertions": [
+            {
+              "id": "cov90-sys-bridge-credential-reauthentication.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".status==\"pass\""
+              },
+              "rule": "Runs actual SYS-CREDENTIAL-REAUTHENTICATION test body: Missing/wrong current password rejects password and identifier changes without altering account or sessions",
+              "workorder_refs": [
+                {
+                  "task_id": "02_SYS-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "10.6",
+                    "10.23",
+                    "8.4"
+                  ]
+                }
+              ],
+              "scope_claims": {
+                "10.6": "tested",
+                "10.23": "tested",
+                "8.4": "partial"
+              }
+            }
+          ]
+        }
+      ],
+      "expect": "Missing/wrong current password rejects password and identifier changes without altering account or sessions",
+      "supplement": "docs/evaluation-supplements/FND-SYS-EVAL-002.md",
+      "requires_fixture": false,
+      "inherited_scope_claims": {
+        "10.6": "tested",
+        "10.23": "tested",
+        "8.4": "partial"
+      }
+    },
+    {
+      "id": "cov90-sys-bridge-identifier-lifecycle",
+      "stage": "inherited-sys-adapter",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "python_case",
+          "case_id": "SYS-IDENTIFIER-LIFECYCLE",
+          "assertions": [
+            {
+              "id": "cov90-sys-bridge-identifier-lifecycle.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".status==\"pass\""
+              },
+              "rule": "Runs actual SYS-IDENTIFIER-LIFECYCLE test body: Duplicate identifier preserves sessions; successful lowercase change retains caller, revokes peers and replaces old sign-in",
+              "workorder_refs": [
+                {
+                  "task_id": "02_SYS-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "10.22",
+                    "10.24",
+                    "10.26",
+                    "10.27",
+                    "6.4"
+                  ]
+                }
+              ],
+              "scope_claims": {
+                "10.22": "tested",
+                "10.24": "tested",
+                "10.26": "tested",
+                "10.27": "tested",
+                "6.4": "tested"
+              }
+            }
+          ]
+        }
+      ],
+      "expect": "Duplicate identifier preserves sessions; successful lowercase change retains caller, revokes peers and replaces old sign-in",
+      "supplement": "docs/evaluation-supplements/FND-SYS-EVAL-002.md",
+      "requires_fixture": false,
+      "inherited_scope_claims": {
+        "10.22": "tested",
+        "10.24": "tested",
+        "10.26": "tested",
+        "10.27": "tested",
+        "6.4": "tested"
+      }
+    },
+    {
+      "id": "cov90-sys-bridge-logout-session-isolation",
+      "stage": "inherited-sys-adapter",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "python_case",
+          "case_id": "SYS-LOGOUT-SESSION-ISOLATION",
+          "assertions": [
+            {
+              "id": "cov90-sys-bridge-logout-session-isolation.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".status==\"pass\""
+              },
+              "rule": "Runs actual SYS-LOGOUT-SESSION-ISOLATION test body: Logout revokes only caller and session read becomes public visitor",
+              "workorder_refs": [
+                {
+                  "task_id": "02_SYS-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "9.11",
+                    "9.12",
+                    "9.13",
+                    "9.14",
+                    "8.8"
+                  ]
+                }
+              ],
+              "scope_claims": {
+                "9.11": "tested",
+                "9.12": "tested",
+                "9.13": "partial",
+                "9.14": "tested",
+                "8.8": "tested"
+              }
+            }
+          ]
+        }
+      ],
+      "expect": "Logout revokes only caller and session read becomes public visitor",
+      "supplement": "docs/evaluation-supplements/FND-SYS-EVAL-002.md",
+      "requires_fixture": false,
+      "inherited_scope_claims": {
+        "9.11": "tested",
+        "9.12": "tested",
+        "9.13": "partial",
+        "9.14": "tested",
+        "8.8": "tested"
+      }
+    },
+    {
+      "id": "cov90-sys-bridge-reset-request-enumeration",
+      "stage": "inherited-sys-adapter",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "python_case",
+          "case_id": "SYS-RESET-REQUEST-ENUMERATION",
+          "assertions": [
+            {
+              "id": "cov90-sys-bridge-reset-request-enumeration.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".status==\"pass\""
+              },
+              "rule": "Runs actual SYS-RESET-REQUEST-ENUMERATION test body: Known and unknown email reset requests return identical 202 public bodies without session creation",
+              "workorder_refs": [
+                {
+                  "task_id": "02_SYS-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "10.10",
+                    "10.11"
+                  ]
+                }
+              ],
+              "scope_claims": {
+                "10.10": "tested",
+                "10.11": "tested"
+              }
+            }
+          ]
+        }
+      ],
+      "expect": "Known and unknown email reset requests return identical 202 public bodies without session creation",
+      "supplement": "docs/evaluation-supplements/FND-SYS-EVAL-002.md",
+      "requires_fixture": false,
+      "inherited_scope_claims": {
+        "10.10": "tested",
+        "10.11": "tested"
+      }
+    },
+    {
+      "id": "cov90-sys-bridge-seeded-staff-projection",
+      "stage": "inherited-sys-adapter",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "python_case",
+          "case_id": "SYS-SEEDED-STAFF-PROJECTION",
+          "assertions": [
+            {
+              "id": "cov90-sys-bridge-seeded-staff-projection.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".status==\"pass\""
+              },
+              "rule": "Runs actual SYS-SEEDED-STAFF-PROJECTION test body: Seeded staff roles, departments and districts match the supplied annex, independent of array ordering",
+              "workorder_refs": [
+                {
+                  "task_id": "02_SYS-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "7.3",
+                    "7.4",
+                    "7.5",
+                    "8.6",
+                    "8.7",
+                    "8.9"
+                  ]
+                }
+              ],
+              "scope_claims": {
+                "7.3": "partial",
+                "7.4": "partial",
+                "7.5": "partial",
+                "8.6": "tested",
+                "8.7": "tested",
+                "8.9": "partial"
+              }
+            }
+          ]
+        }
+      ],
+      "expect": "Seeded staff roles, departments and districts match the supplied annex, independent of array ordering",
+      "supplement": "docs/evaluation-supplements/FND-SYS-EVAL-002.md",
+      "requires_fixture": false,
+      "inherited_scope_claims": {
+        "7.3": "partial",
+        "7.4": "partial",
+        "7.5": "partial",
+        "8.6": "tested",
+        "8.7": "tested",
+        "8.9": "partial"
+      }
+    },
+    {
+      "id": "cov90-sys-bridge-role-operation-matrix",
+      "stage": "inherited-sys-adapter",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "python_case",
+          "case_id": "SYS-ROLE-OPERATION-MATRIX",
+          "assertions": [
+            {
+              "id": "cov90-sys-bridge-role-operation-matrix.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".status==\"pass\""
+              },
+              "rule": "Runs actual SYS-ROLE-OPERATION-MATRIX test body: Each seeded staff role has the required identity/integration/audit read authority; workflow designer has no staff authority",
+              "workorder_refs": [
+                {
+                  "task_id": "02_SYS-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "7.1",
+                    "7.1[service_agent]",
+                    "7.1[supervisor]",
+                    "7.1[department_manager]",
+                    "7.1[platform_administrator]",
+                    "7.1[workflow_designer]",
+                    "8.1",
+                    "8.3",
+                    "12.13"
+                  ]
+                }
+              ],
+              "scope_claims": {
+                "7.1": "partial",
+                "7.1[service_agent]": "partial",
+                "7.1[supervisor]": "partial",
+                "7.1[department_manager]": "partial",
+                "7.1[platform_administrator]": "partial",
+                "7.1[workflow_designer]": "tested",
+                "8.1": "partial",
+                "8.3": "partial",
+                "12.13": "partial"
+              }
+            }
+          ]
+        }
+      ],
+      "expect": "Each seeded staff role has the required identity/integration/audit read authority; workflow designer has no staff authority",
+      "supplement": "docs/evaluation-supplements/FND-SYS-EVAL-002.md",
+      "requires_fixture": false,
+      "inherited_scope_claims": {
+        "7.1": "partial",
+        "7.1[service_agent]": "partial",
+        "7.1[supervisor]": "partial",
+        "7.1[department_manager]": "partial",
+        "7.1[platform_administrator]": "partial",
+        "7.1[workflow_designer]": "tested",
+        "8.1": "partial",
+        "8.3": "partial",
+        "12.13": "partial"
+      }
+    },
+    {
+      "id": "cov90-sys-bridge-identity-integrations-positive",
+      "stage": "inherited-sys-adapter",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "python_case",
+          "case_id": "SYS-IDENTITY-INTEGRATIONS-POSITIVE",
+          "assertions": [
+            {
+              "id": "cov90-sys-bridge-identity-integrations-positive.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".status==\"pass\""
+              },
+              "rule": "Runs actual SYS-IDENTITY-INTEGRATIONS-POSITIVE test body: Administrator reads exactly MAIL and IDENTITY records, rotates them and never rereads returned credentials",
+              "workorder_refs": [
+                {
+                  "task_id": "02_SYS-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "12.1",
+                    "12.2",
+                    "12.3",
+                    "12.6",
+                    "12.7",
+                    "12.8",
+                    "12.9",
+                    "12.10",
+                    "12.11",
+                    "12.12",
+                    "8.5"
+                  ]
+                }
+              ],
+              "scope_claims": {
+                "12.1": "tested",
+                "12.2": "partial",
+                "12.3": "partial",
+                "12.6": "tested",
+                "12.7": "tested",
+                "12.8": "tested",
+                "12.9": "partial",
+                "12.10": "tested",
+                "12.11": "tested",
+                "12.12": "tested",
+                "8.5": "partial"
+              }
+            }
+          ]
+        }
+      ],
+      "expect": "Administrator reads exactly MAIL and IDENTITY records, rotates them and never rereads returned credentials",
+      "supplement": "docs/evaluation-supplements/FND-SYS-EVAL-002.md",
+      "requires_fixture": false,
+      "inherited_scope_claims": {
+        "12.1": "tested",
+        "12.2": "partial",
+        "12.3": "partial",
+        "12.6": "tested",
+        "12.7": "tested",
+        "12.8": "tested",
+        "12.9": "partial",
+        "12.10": "tested",
+        "12.11": "tested",
+        "12.12": "tested",
+        "8.5": "partial"
+      }
+    },
+    {
+      "id": "cov90-sys-bridge-identity-configuration-concurrency",
+      "stage": "inherited-sys-adapter",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "python_case",
+          "case_id": "SYS-IDENTITY-CONFIGURATION-CONCURRENCY",
+          "assertions": [
+            {
+              "id": "cov90-sys-bridge-identity-configuration-concurrency.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".status==\"pass\""
+              },
+              "rule": "Runs actual SYS-IDENTITY-CONFIGURATION-CONCURRENCY test body: Missing/stale If-Match rejects identity mutation without change; valid update persists and advances version; provider state restored",
+              "workorder_refs": [
+                {
+                  "task_id": "02_SYS-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "12.4",
+                    "12.5"
+                  ]
+                }
+              ],
+              "scope_claims": {
+                "12.4": "tested",
+                "12.5": "tested"
+              }
+            }
+          ]
+        }
+      ],
+      "expect": "Missing/stale If-Match rejects identity mutation without change; valid update persists and advances version; provider state restored",
+      "supplement": "docs/evaluation-supplements/FND-SYS-EVAL-002.md",
+      "requires_fixture": false,
+      "inherited_scope_claims": {
+        "12.4": "tested",
+        "12.5": "tested"
+      }
+    },
+    {
+      "id": "cov90-sys-bridge-identity-all-operation-denials",
+      "stage": "inherited-sys-adapter",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "python_case",
+          "case_id": "SYS-IDENTITY-ALL-OPERATION-DENIALS",
+          "assertions": [
+            {
+              "id": "cov90-sys-bridge-identity-all-operation-denials.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".status==\"pass\""
+              },
+              "rule": "Runs actual SYS-IDENTITY-ALL-OPERATION-DENIALS test body: Every identity/integration operation rejects authenticated constituent with 403 and anonymous with 401; stored reads unchanged",
+              "workorder_refs": [
+                {
+                  "task_id": "02_SYS-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "12.13",
+                    "8.2",
+                    "8.3",
+                    "8.4"
+                  ]
+                }
+              ],
+              "scope_claims": {
+                "12.13": "tested",
+                "8.2": "partial",
+                "8.3": "partial",
+                "8.4": "partial"
+              }
+            }
+          ]
+        }
+      ],
+      "expect": "Every identity/integration operation rejects authenticated constituent with 403 and anonymous with 401; stored reads unchanged",
+      "supplement": "docs/evaluation-supplements/FND-SYS-EVAL-002.md",
+      "requires_fixture": false,
+      "inherited_scope_claims": {
+        "12.13": "tested",
+        "8.2": "partial",
+        "8.3": "partial",
+        "8.4": "partial"
+      }
+    },
+    {
+      "id": "cov90-sys-bridge-identifier-registration-edges",
+      "stage": "inherited-sys-adapter",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "python_case",
+          "case_id": "SYS-IDENTIFIER-REGISTRATION-EDGES",
+          "assertions": [
+            {
+              "id": "cov90-sys-bridge-identifier-registration-edges.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".status==\"pass\""
+              },
+              "rule": "Runs actual SYS-IDENTIFIER-REGISTRATION-EDGES test body: 3/64-character identifiers and dot/underscore/hyphen accepted, 2/65 and illegal characters rejected without creating an account",
+              "workorder_refs": [
+                {
+                  "task_id": "02_SYS-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "6.2(c)",
+                    "6.4",
+                    "6.9",
+                    "7.6"
+                  ]
+                }
+              ],
+              "scope_claims": {
+                "6.2(c)": "tested",
+                "6.4": "tested",
+                "6.9": "partial",
+                "7.6": "tested"
+              }
+            }
+          ]
+        }
+      ],
+      "expect": "3/64-character identifiers and dot/underscore/hyphen accepted, 2/65 and illegal characters rejected without creating an account",
+      "supplement": "docs/evaluation-supplements/FND-SYS-EVAL-002.md",
+      "requires_fixture": false,
+      "inherited_scope_claims": {
+        "6.2(c)": "tested",
+        "6.4": "tested",
+        "6.9": "partial",
+        "7.6": "tested"
+      }
+    },
+    {
+      "id": "cov90-sys-bridge-account-observable-invariants",
+      "stage": "inherited-sys-adapter",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "python_case",
+          "case_id": "SYS-ACCOUNT-OBSERVABLE-INVARIANTS",
+          "assertions": [
+            {
+              "id": "cov90-sys-bridge-account-observable-invariants.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".status==\"pass\""
+              },
+              "rule": "Runs actual SYS-ACCOUNT-OBSERVABLE-INVARIANTS test body: Account id remains opaque and stable across edits, actor type/verified email/display/language are observable and read-only fields cannot be injected",
+              "workorder_refs": [
+                {
+                  "task_id": "02_SYS-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "6.1",
+                    "6.2",
+                    "6.2(a)",
+                    "6.2(b)",
+                    "6.2(d)",
+                    "6.2(e)",
+                    "6.2(f)",
+                    "6.12",
+                    "7.6",
+                    "8.7"
+                  ]
+                }
+              ],
+              "scope_claims": {
+                "6.1": "partial",
+                "6.2": "partial",
+                "6.2(a)": "partial",
+                "6.2(b)": "tested",
+                "6.2(d)": "partial",
+                "6.2(e)": "tested",
+                "6.2(f)": "tested",
+                "6.12": "partial",
+                "7.6": "tested",
+                "8.7": "partial"
+              }
+            }
+          ]
+        }
+      ],
+      "expect": "Account id remains opaque and stable across edits, actor type/verified email/display/language are observable and read-only fields cannot be injected",
+      "supplement": "docs/evaluation-supplements/FND-SYS-EVAL-002.md",
+      "requires_fixture": false,
+      "inherited_scope_claims": {
+        "6.1": "partial",
+        "6.2": "partial",
+        "6.2(a)": "partial",
+        "6.2(b)": "tested",
+        "6.2(d)": "partial",
+        "6.2(e)": "tested",
+        "6.2(f)": "tested",
+        "6.12": "partial",
+        "7.6": "tested",
+        "8.7": "partial"
+      }
+    },
+    {
+      "id": "cov90-sys-bridge-public-constituent-boundaries",
+      "stage": "inherited-sys-adapter",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "python_case",
+          "case_id": "SYS-PUBLIC-CONSTITUENT-BOUNDARIES",
+          "assertions": [
+            {
+              "id": "cov90-sys-bridge-public-constituent-boundaries.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".status==\"pass\""
+              },
+              "rule": "Runs actual SYS-PUBLIC-CONSTITUENT-BOUNDARIES test body: Anonymous accesses public vocabulary but not own-account protected operations; constituents edit only own profile and cannot use staff or admin operations",
+              "workorder_refs": [
+                {
+                  "task_id": "02_SYS-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "7.1",
+                    "7.1[public_visitor]",
+                    "7.1[constituent]",
+                    "8.1",
+                    "8.2",
+                    "8.3",
+                    "8.4",
+                    "8.8",
+                    "6.11"
+                  ]
+                }
+              ],
+              "scope_claims": {
+                "7.1": "partial",
+                "7.1[public_visitor]": "partial",
+                "7.1[constituent]": "partial",
+                "8.1": "partial",
+                "8.2": "partial",
+                "8.3": "partial",
+                "8.4": "partial",
+                "8.8": "tested",
+                "6.11": "partial"
+              }
+            }
+          ]
+        }
+      ],
+      "expect": "Anonymous accesses public vocabulary but not own-account protected operations; constituents edit only own profile and cannot use staff or admin operations",
+      "supplement": "docs/evaluation-supplements/FND-SYS-EVAL-002.md",
+      "requires_fixture": false,
+      "inherited_scope_claims": {
+        "7.1": "partial",
+        "7.1[public_visitor]": "partial",
+        "7.1[constituent]": "partial",
+        "8.1": "partial",
+        "8.2": "partial",
+        "8.3": "partial",
+        "8.4": "partial",
+        "8.8": "tested",
+        "6.11": "partial"
+      }
+    },
+    {
+      "id": "cov90-sys-bridge-language-full-precedence",
+      "stage": "inherited-sys-adapter",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "python_case",
+          "case_id": "SYS-LANGUAGE-FULL-PRECEDENCE",
+          "assertions": [
+            {
+              "id": "cov90-sys-bridge-language-full-precedence.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".status==\"pass\""
+              },
+              "rule": "Runs actual SYS-LANGUAGE-FULL-PRECEDENCE test body: Supported query overrides cookie overrides account overrides EN; unsupported queries skipped; missing/unsupported PATCH has exact field errors and preserves preference/cookies",
+              "workorder_refs": [
+                {
+                  "task_id": "02_SYS-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "14.1",
+                    "14.2",
+                    "14.3",
+                    "14.4",
+                    "14.5",
+                    "14.5(a)",
+                    "14.5(b)",
+                    "14.5(c)",
+                    "14.5(d)",
+                    "14.6",
+                    "14.6(a)",
+                    "14.6(b)",
+                    "14.6(c)",
+                    "14.6(d)",
+                    "14.7",
+                    "14.8"
+                  ]
+                }
+              ],
+              "scope_claims": {
+                "14.1": "tested",
+                "14.2": "tested",
+                "14.3": "tested",
+                "14.4": "tested",
+                "14.5": "tested",
+                "14.5(a)": "tested",
+                "14.5(b)": "tested",
+                "14.5(c)": "tested",
+                "14.5(d)": "tested",
+                "14.6": "tested",
+                "14.6(a)": "tested",
+                "14.6(b)": "tested",
+                "14.6(c)": "tested",
+                "14.6(d)": "tested",
+                "14.7": "tested",
+                "14.8": "tested"
+              }
+            }
+          ]
+        }
+      ],
+      "expect": "Supported query overrides cookie overrides account overrides EN; unsupported queries skipped; missing/unsupported PATCH has exact field errors and preserves preference/cookies",
+      "supplement": "docs/evaluation-supplements/FND-SYS-EVAL-002.md",
+      "requires_fixture": false,
+      "inherited_scope_claims": {
+        "14.1": "tested",
+        "14.2": "tested",
+        "14.3": "tested",
+        "14.4": "tested",
+        "14.5": "tested",
+        "14.5(a)": "tested",
+        "14.5(b)": "tested",
+        "14.5(c)": "tested",
+        "14.5(d)": "tested",
+        "14.6": "tested",
+        "14.6(a)": "tested",
+        "14.6(b)": "tested",
+        "14.6(c)": "tested",
+        "14.6(d)": "tested",
+        "14.7": "tested",
+        "14.8": "tested"
+      }
+    },
+    {
+      "id": "cov90-sys-bridge-session-cookie-attributes",
+      "stage": "inherited-sys-adapter",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "python_case",
+          "case_id": "SYS-SESSION-COOKIE-ATTRIBUTES",
+          "assertions": [
+            {
+              "id": "cov90-sys-bridge-session-cookie-attributes.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".status==\"pass\""
+              },
+              "rule": "Runs actual SYS-SESSION-COOKIE-ATTRIBUTES test body: Local sign-in emits exactly one city311_session with Path=/, HttpOnly, SameSite=Lax or stricter, and an opaque value",
+              "workorder_refs": [
+                {
+                  "task_id": "02_SYS-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "9.5",
+                    "9.6",
+                    "9.8"
+                  ]
+                }
+              ],
+              "scope_claims": {
+                "9.5": "tested",
+                "9.6": "tested",
+                "9.8": "tested"
+              }
+            }
+          ]
+        }
+      ],
+      "expect": "Local sign-in emits exactly one city311_session with Path=/, HttpOnly, SameSite=Lax or stricter, and an opaque value",
+      "supplement": "docs/evaluation-supplements/FND-SYS-EVAL-002.md",
+      "requires_fixture": false,
+      "inherited_scope_claims": {
+        "9.5": "tested",
+        "9.6": "tested",
+        "9.8": "tested"
+      }
+    },
+    {
+      "id": "cov90-sys-bridge-login-enumeration",
+      "stage": "inherited-sys-adapter",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "python_case",
+          "case_id": "SYS-LOGIN-ENUMERATION",
+          "assertions": [
+            {
+              "id": "cov90-sys-bridge-login-enumeration.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".status==\"pass\""
+              },
+              "rule": "Runs actual SYS-LOGIN-ENUMERATION test body: Unknown identifier and wrong password produce the same public 401 response without revealing account existence",
+              "workorder_refs": [
+                {
+                  "task_id": "02_SYS-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "9.3",
+                    "9.4"
+                  ]
+                }
+              ],
+              "scope_claims": {
+                "9.3": "tested",
+                "9.4": "partial"
+              }
+            }
+          ]
+        }
+      ],
+      "expect": "Unknown identifier and wrong password produce the same public 401 response without revealing account existence",
+      "supplement": "docs/evaluation-supplements/FND-SYS-EVAL-002.md",
+      "requires_fixture": false,
+      "inherited_scope_claims": {
+        "9.3": "tested",
+        "9.4": "partial"
+      }
+    },
+    {
+      "id": "cov90-sys-bridge-admin-rollback-no-history",
+      "stage": "inherited-sys-adapter",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "python_case",
+          "case_id": "SYS-ADMIN-ROLLBACK-NO-HISTORY",
+          "assertions": [
+            {
+              "id": "cov90-sys-bridge-admin-rollback-no-history.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".status==\"pass\""
+              },
+              "rule": "Runs actual SYS-ADMIN-ROLLBACK-NO-HISTORY test body: fresh unpublished HOME rollback returns 422 VALIDATION_ERROR and preserves the full record",
+              "workorder_refs": [
+                {
+                  "task_id": "02_SYS-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "13.16"
+                  ]
+                }
+              ],
+              "scope_claims": {
+                "13.16": "tested"
+              }
+            }
+          ]
+        }
+      ],
+      "expect": "fresh unpublished HOME rollback returns 422 VALIDATION_ERROR and preserves the full record",
+      "supplement": "docs/evaluation-supplements/FND-SYS-EVAL-002.md",
+      "requires_fixture": false,
+      "inherited_scope_claims": {
+        "13.16": "tested"
+      }
+    },
+    {
+      "id": "cov90-sys-bridge-admin-branding-lifecycle",
+      "stage": "inherited-sys-adapter",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "python_case",
+          "case_id": "SYS-ADMIN-BRANDING-LIFECYCLE",
+          "assertions": [
+            {
+              "id": "cov90-sys-bridge-admin-branding-lifecycle.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".status==\"pass\""
+              },
+              "rule": "Runs actual SYS-ADMIN-BRANDING-LIFECYCLE test body: two publications and rollback restore the first state; preview/draft do not change published state; history order, publisher/timestamp, version increments and public representation are checked",
+              "workorder_refs": [
+                {
+                  "task_id": "02_SYS-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "13.2",
+                    "13.6[Branding]",
+                    "13.22",
+                    "13.35(b)",
+                    "13.1",
+                    "13.5",
+                    "13.7",
+                    "13.8",
+                    "13.9",
+                    "13.10",
+                    "13.11",
+                    "13.12",
+                    "13.13",
+                    "13.14",
+                    "13.15",
+                    "13.26",
+                    "13.33",
+                    "13.34",
+                    "13.37",
+                    "13.38",
+                    "13.39",
+                    "13.40",
+                    "13.6"
+                  ]
+                }
+              ],
+              "scope_claims": {
+                "13.2": "tested",
+                "13.6[Branding]": "tested",
+                "13.22": "tested",
+                "13.35(b)": "tested",
+                "13.1": "partial",
+                "13.5": "partial",
+                "13.7": "partial",
+                "13.8": "partial",
+                "13.9": "partial",
+                "13.10": "partial",
+                "13.11": "partial",
+                "13.12": "partial",
+                "13.13": "partial",
+                "13.14": "partial",
+                "13.15": "partial",
+                "13.26": "partial",
+                "13.33": "partial",
+                "13.34": "partial",
+                "13.37": "partial",
+                "13.38": "partial",
+                "13.39": "partial",
+                "13.40": "partial",
+                "13.6": "partial"
+              }
+            }
+          ]
+        }
+      ],
+      "expect": "two publications and rollback restore the first state; preview/draft do not change published state; history order, publisher/timestamp, version increments and public representation are checked",
+      "supplement": "docs/evaluation-supplements/FND-SYS-EVAL-002.md",
+      "requires_fixture": false,
+      "inherited_scope_claims": {
+        "13.2": "tested",
+        "13.6[Branding]": "tested",
+        "13.22": "tested",
+        "13.35(b)": "tested",
+        "13.1": "partial",
+        "13.5": "partial",
+        "13.7": "partial",
+        "13.8": "partial",
+        "13.9": "partial",
+        "13.10": "partial",
+        "13.11": "partial",
+        "13.12": "partial",
+        "13.13": "partial",
+        "13.14": "partial",
+        "13.15": "partial",
+        "13.26": "partial",
+        "13.33": "partial",
+        "13.34": "partial",
+        "13.37": "partial",
+        "13.38": "partial",
+        "13.39": "partial",
+        "13.40": "partial",
+        "13.6": "partial"
+      }
+    },
+    {
+      "id": "cov90-sys-bridge-admin-content-operations",
+      "stage": "inherited-sys-adapter",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "python_case",
+          "case_id": "SYS-ADMIN-CONTENT-OPERATIONS",
+          "assertions": [
+            {
+              "id": "cov90-sys-bridge-admin-content-operations.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".status==\"pass\""
+              },
+              "rule": "Runs actual SYS-ADMIN-CONTENT-OPERATIONS test body: all five content keys undergo patch/preview/two-publication/history/rollback and anonymous public read; unknown and fresh unpublished records return exact NOT_FOUND shape",
+              "workorder_refs": [
+                {
+                  "task_id": "02_SYS-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "13.3",
+                    "13.6[Content]",
+                    "13.23",
+                    "13.24",
+                    "13.25",
+                    "13.1",
+                    "13.5",
+                    "13.7",
+                    "13.8",
+                    "13.9",
+                    "13.10",
+                    "13.11",
+                    "13.12",
+                    "13.13",
+                    "13.14",
+                    "13.15",
+                    "13.26",
+                    "13.27",
+                    "13.33",
+                    "13.34",
+                    "13.35(a)",
+                    "13.36",
+                    "13.37",
+                    "13.38",
+                    "13.39",
+                    "13.40",
+                    "13.6"
+                  ]
+                }
+              ],
+              "scope_claims": {
+                "13.3": "tested",
+                "13.6[Content]": "tested",
+                "13.23": "tested",
+                "13.24": "tested",
+                "13.25": "tested",
+                "13.1": "partial",
+                "13.5": "partial",
+                "13.7": "partial",
+                "13.8": "partial",
+                "13.9": "partial",
+                "13.10": "partial",
+                "13.11": "partial",
+                "13.12": "partial",
+                "13.13": "partial",
+                "13.14": "partial",
+                "13.15": "partial",
+                "13.26": "partial",
+                "13.27": "partial",
+                "13.33": "partial",
+                "13.34": "partial",
+                "13.35(a)": "partial",
+                "13.36": "partial",
+                "13.37": "partial",
+                "13.38": "partial",
+                "13.39": "partial",
+                "13.40": "partial",
+                "13.6": "partial"
+              }
+            }
+          ]
+        }
+      ],
+      "expect": "all five content keys undergo patch/preview/two-publication/history/rollback and anonymous public read; unknown and fresh unpublished records return exact NOT_FOUND shape",
+      "supplement": "docs/evaluation-supplements/FND-SYS-EVAL-002.md",
+      "requires_fixture": false,
+      "inherited_scope_claims": {
+        "13.3": "tested",
+        "13.6[Content]": "tested",
+        "13.23": "tested",
+        "13.24": "tested",
+        "13.25": "tested",
+        "13.1": "partial",
+        "13.5": "partial",
+        "13.7": "partial",
+        "13.8": "partial",
+        "13.9": "partial",
+        "13.10": "partial",
+        "13.11": "partial",
+        "13.12": "partial",
+        "13.13": "partial",
+        "13.14": "partial",
+        "13.15": "partial",
+        "13.26": "partial",
+        "13.27": "partial",
+        "13.33": "partial",
+        "13.34": "partial",
+        "13.35(a)": "partial",
+        "13.36": "partial",
+        "13.37": "partial",
+        "13.38": "partial",
+        "13.39": "partial",
+        "13.40": "partial",
+        "13.6": "partial"
+      }
+    },
+    {
+      "id": "cov90-sys-bridge-admin-if-match",
+      "stage": "inherited-sys-adapter",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "python_case",
+          "case_id": "SYS-ADMIN-IF-MATCH",
+          "assertions": [
+            {
+              "id": "cov90-sys-bridge-admin-if-match.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".status==\"pass\""
+              },
+              "rule": "Runs actual SYS-ADMIN-IF-MATCH test body: missing If-Match returns 428 EXPECTED_VERSION_REQUIRED, stale or malformed versions return 409 VERSION_CONFLICT, and a non-admin receives FORBIDDEN; direct denied HTTP operations demonstrate authorization is enforced independently of any UI capability projection",
+              "workorder_refs": [
+                {
+                  "task_id": "02_SYS-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "13.17",
+                    "13.18",
+                    "13.19",
+                    "13.20",
+                    "13.21",
+                    "13.32",
+                    "8.10"
+                  ]
+                }
+              ],
+              "scope_claims": {
+                "13.17": "tested",
+                "13.18": "tested",
+                "13.19": "tested",
+                "13.20": "tested",
+                "13.21": "tested",
+                "13.32": "partial",
+                "8.10": "partial"
+              }
+            }
+          ]
+        }
+      ],
+      "expect": "missing If-Match returns 428 EXPECTED_VERSION_REQUIRED, stale or malformed versions return 409 VERSION_CONFLICT, and a non-admin receives FORBIDDEN; direct denied HTTP operations demonstrate authorization is enforced independently of any UI capability projection",
+      "supplement": "docs/evaluation-supplements/FND-SYS-EVAL-002.md",
+      "requires_fixture": false,
+      "inherited_scope_claims": {
+        "13.17": "tested",
+        "13.18": "tested",
+        "13.19": "tested",
+        "13.20": "tested",
+        "13.21": "tested",
+        "13.32": "partial",
+        "8.10": "partial"
+      }
+    },
+    {
+      "id": "cov90-sys-bridge-public-content-language",
+      "stage": "inherited-sys-adapter",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "python_case",
+          "case_id": "SYS-PUBLIC-CONTENT-LANGUAGE",
+          "assertions": [
+            {
+              "id": "cov90-sys-bridge-public-content-language.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".status==\"pass\""
+              },
+              "rule": "Runs actual SYS-PUBLIC-CONTENT-LANGUAGE test body: published TERMS fixture proves explicit query overrides cookie, cookie overrides EN default, and missing VI text falls back to English with content_language EN; account-preference fallback is tested separately",
+              "workorder_refs": [
+                {
+                  "task_id": "02_SYS-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "14.5(a)",
+                    "14.5(b)",
+                    "14.5(d)",
+                    "13.27",
+                    "13.28(a)",
+                    "13.28(b)",
+                    "13.28(c)"
+                  ]
+                }
+              ],
+              "scope_claims": {
+                "14.5(a)": "tested",
+                "14.5(b)": "tested",
+                "14.5(d)": "tested",
+                "13.27": "partial",
+                "13.28(a)": "partial",
+                "13.28(b)": "partial",
+                "13.28(c)": "partial"
+              }
+            }
+          ]
+        }
+      ],
+      "expect": "published TERMS fixture proves explicit query overrides cookie, cookie overrides EN default, and missing VI text falls back to English with content_language EN; account-preference fallback is tested separately",
+      "supplement": "docs/evaluation-supplements/FND-SYS-EVAL-002.md",
+      "requires_fixture": false,
+      "inherited_scope_claims": {
+        "14.5(a)": "tested",
+        "14.5(b)": "tested",
+        "14.5(d)": "tested",
+        "13.27": "partial",
+        "13.28(a)": "partial",
+        "13.28(b)": "partial",
+        "13.28(c)": "partial"
+      }
+    },
+    {
+      "id": "cov90-sys-bridge-audit-shape-pagination",
+      "stage": "inherited-sys-adapter",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "python_case",
+          "case_id": "SYS-AUDIT-SHAPE-PAGINATION",
+          "assertions": [
+            {
+              "id": "cov90-sys-bridge-audit-shape-pagination.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".status==\"pass\""
+              },
+              "rule": "Runs actual SYS-AUDIT-SHAPE-PAGINATION test body: 52 generated events prove default 50 and 1/100 bounds, full opaque-token pagination without omissions/duplicates, entity/event/actor/time filtering, event shape and authorized role reads; full scope and secret exclusion require separate fixtures",
+              "workorder_refs": [
+                {
+                  "task_id": "02_SYS-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "15.8",
+                    "15.12",
+                    "15.13",
+                    "15.14(a)",
+                    "15.14(b)",
+                    "15.15",
+                    "15.16",
+                    "15.2",
+                    "15.2(a)",
+                    "15.2(b)",
+                    "15.2(c)",
+                    "15.2(d)",
+                    "15.2(e)",
+                    "15.2(f)",
+                    "15.2(g)",
+                    "15.6"
+                  ]
+                }
+              ],
+              "scope_claims": {
+                "15.8": "tested",
+                "15.12": "tested",
+                "15.13": "tested",
+                "15.14(a)": "tested",
+                "15.14(b)": "tested",
+                "15.15": "tested",
+                "15.16": "tested",
+                "15.2": "partial",
+                "15.2(a)": "partial",
+                "15.2(b)": "partial",
+                "15.2(c)": "partial",
+                "15.2(d)": "partial",
+                "15.2(e)": "partial",
+                "15.2(f)": "partial",
+                "15.2(g)": "partial",
+                "15.6": "partial"
+              }
+            }
+          ]
+        }
+      ],
+      "expect": "52 generated events prove default 50 and 1/100 bounds, full opaque-token pagination without omissions/duplicates, entity/event/actor/time filtering, event shape and authorized role reads; full scope and secret exclusion require separate fixtures",
+      "supplement": "docs/evaluation-supplements/FND-SYS-EVAL-002.md",
+      "requires_fixture": false,
+      "inherited_scope_claims": {
+        "15.8": "tested",
+        "15.12": "tested",
+        "15.13": "tested",
+        "15.14(a)": "tested",
+        "15.14(b)": "tested",
+        "15.15": "tested",
+        "15.16": "tested",
+        "15.2": "partial",
+        "15.2(a)": "partial",
+        "15.2(b)": "partial",
+        "15.2(c)": "partial",
+        "15.2(d)": "partial",
+        "15.2(e)": "partial",
+        "15.2(f)": "partial",
+        "15.2(g)": "partial",
+        "15.6": "partial"
+      }
+    },
+    {
+      "id": "cov90-sys-bridge-mail-preview-sanitization",
+      "stage": "inherited-sys-adapter",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "python_case",
+          "case_id": "SYS-MAIL-PREVIEW-SANITIZATION",
+          "assertions": [
+            {
+              "id": "cov90-sys-bridge-mail-preview-sanitization.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".status==\"pass\""
+              },
+              "rule": "Runs actual SYS-MAIL-PREVIEW-SANITIZATION test body: authorized mail preview returns sender and message fields, strips disallowed HTML elements and attributes, and does not create a delivery",
+              "workorder_refs": [
+                {
+                  "task_id": "02_SYS-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "16.5",
+                    "16.14",
+                    "16.34",
+                    "16.35(a)",
+                    "16.35(b)",
+                    "16.36",
+                    "16.4",
+                    "16.6",
+                    "16.7",
+                    "16.8",
+                    "16.9",
+                    "16.15"
+                  ]
+                }
+              ],
+              "scope_claims": {
+                "16.5": "tested",
+                "16.14": "tested",
+                "16.34": "tested",
+                "16.35(a)": "tested",
+                "16.35(b)": "tested",
+                "16.36": "tested",
+                "16.4": "tested",
+                "16.6": "partial",
+                "16.7": "partial",
+                "16.8": "partial",
+                "16.9": "partial",
+                "16.15": "partial"
+              }
+            }
+          ]
+        }
+      ],
+      "expect": "authorized mail preview returns sender and message fields, strips disallowed HTML elements and attributes, and does not create a delivery",
+      "supplement": "docs/evaluation-supplements/FND-SYS-EVAL-002.md",
+      "requires_fixture": false,
+      "inherited_scope_claims": {
+        "16.5": "tested",
+        "16.14": "tested",
+        "16.34": "tested",
+        "16.35(a)": "tested",
+        "16.35(b)": "tested",
+        "16.36": "tested",
+        "16.4": "tested",
+        "16.6": "partial",
+        "16.7": "partial",
+        "16.8": "partial",
+        "16.9": "partial",
+        "16.15": "partial"
+      }
+    },
+    {
+      "id": "cov90-sys-bridge-mail-idempotency",
+      "stage": "inherited-sys-adapter",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "python_case",
+          "case_id": "SYS-MAIL-IDEMPOTENCY",
+          "assertions": [
+            {
+              "id": "cov90-sys-bridge-mail-idempotency.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".status==\"pass\""
+              },
+              "rule": "Runs actual SYS-MAIL-IDEMPOTENCY test body: mail send requires Idempotency-Key, replay returns the same delivery, and changed content under the same key returns IDEMPOTENCY_CONFLICT",
+              "workorder_refs": [
+                {
+                  "task_id": "02_SYS-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "16.17",
+                    "16.18",
+                    "16.19",
+                    "16.20",
+                    "16.22",
+                    "16.16",
+                    "16.21",
+                    "16.28",
+                    "16.29"
+                  ]
+                }
+              ],
+              "scope_claims": {
+                "16.17": "tested",
+                "16.18": "tested",
+                "16.19": "tested",
+                "16.20": "tested",
+                "16.22": "tested",
+                "16.16": "partial",
+                "16.21": "partial",
+                "16.28": "partial",
+                "16.29": "partial"
+              }
+            }
+          ]
+        }
+      ],
+      "expect": "mail send requires Idempotency-Key, replay returns the same delivery, and changed content under the same key returns IDEMPOTENCY_CONFLICT",
+      "supplement": "docs/evaluation-supplements/FND-SYS-EVAL-002.md",
+      "requires_fixture": false,
+      "inherited_scope_claims": {
+        "16.17": "tested",
+        "16.18": "tested",
+        "16.19": "tested",
+        "16.20": "tested",
+        "16.22": "tested",
+        "16.16": "partial",
+        "16.21": "partial",
+        "16.28": "partial",
+        "16.29": "partial"
+      }
+    },
+    {
+      "id": "cov90-sys-bridge-mail-delivery-outcome",
+      "stage": "inherited-sys-adapter",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "python_case",
+          "case_id": "SYS-MAIL-DELIVERY-OUTCOME",
+          "assertions": [
+            {
+              "id": "cov90-sys-bridge-mail-delivery-outcome.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".status==\"pass\""
+              },
+              "rule": "Runs actual SYS-MAIL-DELIVERY-OUTCOME test body: created delivery remains readable with stable key, recipients, valid state, attempts and terminal outcome if terminal; SMTP retries/fault recovery require a controllable mail-service fixture",
+              "workorder_refs": [
+                {
+                  "task_id": "02_SYS-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "16.1",
+                    "16.2",
+                    "16.28",
+                    "16.29"
+                  ]
+                }
+              ],
+              "scope_claims": {
+                "16.1": "partial",
+                "16.2": "partial",
+                "16.28": "partial",
+                "16.29": "partial"
+              }
+            }
+          ]
+        }
+      ],
+      "expect": "created delivery remains readable with stable key, recipients, valid state, attempts and terminal outcome if terminal; SMTP retries/fault recovery require a controllable mail-service fixture",
+      "supplement": "docs/evaluation-supplements/FND-SYS-EVAL-002.md",
+      "requires_fixture": false,
+      "inherited_scope_claims": {
+        "16.1": "partial",
+        "16.2": "partial",
+        "16.28": "partial",
+        "16.29": "partial"
+      }
+    },
+    {
+      "id": "cov90-sys-bridge-attachment-validation",
+      "stage": "inherited-sys-adapter",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "python_case",
+          "case_id": "SYS-ATTACHMENT-VALIDATION",
+          "assertions": [
+            {
+              "id": "cov90-sys-bridge-attachment-validation.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".status==\"pass\""
+              },
+              "rule": "Runs actual SYS-ATTACHMENT-VALIDATION test body: attachment stage accepts an allowed small file and rejects oversized, disallowed media, and invalid filename with 422 VALIDATION_ERROR",
+              "workorder_refs": [
+                {
+                  "task_id": "02_SYS-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "17.2",
+                    "17.3",
+                    "17.8",
+                    "17.1",
+                    "17.4",
+                    "17.5",
+                    "17.6",
+                    "17.7"
+                  ]
+                }
+              ],
+              "scope_claims": {
+                "17.2": "tested",
+                "17.3": "tested",
+                "17.8": "tested",
+                "17.1": "partial",
+                "17.4": "partial",
+                "17.5": "partial",
+                "17.6": "partial",
+                "17.7": "partial"
+              }
+            }
+          ]
+        }
+      ],
+      "expect": "attachment stage accepts an allowed small file and rejects oversized, disallowed media, and invalid filename with 422 VALIDATION_ERROR",
+      "supplement": "docs/evaluation-supplements/FND-SYS-EVAL-002.md",
+      "requires_fixture": false,
+      "inherited_scope_claims": {
+        "17.2": "tested",
+        "17.3": "tested",
+        "17.8": "tested",
+        "17.1": "partial",
+        "17.4": "partial",
+        "17.5": "partial",
+        "17.6": "partial",
+        "17.7": "partial"
+      }
+    },
+    {
+      "id": "cov90-sys-bridge-attachment-roundtrip",
+      "stage": "inherited-sys-adapter",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "python_case",
+          "case_id": "SYS-ATTACHMENT-ROUNDTRIP",
+          "assertions": [
+            {
+              "id": "cov90-sys-bridge-attachment-roundtrip.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".status==\"pass\""
+              },
+              "rule": "Runs actual SYS-ATTACHMENT-ROUNDTRIP test body: owner reads exact RFC4648 base64 bytes and metadata; anonymous, other constituent and administrator cannot read session-bound file; anonymous stage downloads require authentication; expiry and authority revocation need external clock/account fixtures",
+              "workorder_refs": [
+                {
+                  "task_id": "02_SYS-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "17.12",
+                    "17.13",
+                    "17.14",
+                    "17.15",
+                    "17.17",
+                    "17.1",
+                    "17.9",
+                    "17.10",
+                    "17.11",
+                    "17.16",
+                    "17.18",
+                    "17.19"
+                  ]
+                }
+              ],
+              "scope_claims": {
+                "17.12": "tested",
+                "17.13": "tested",
+                "17.14": "tested",
+                "17.15": "tested",
+                "17.17": "tested",
+                "17.1": "partial",
+                "17.9": "partial",
+                "17.10": "partial",
+                "17.11": "partial",
+                "17.16": "partial",
+                "17.18": "partial",
+                "17.19": "partial"
+              }
+            }
+          ]
+        }
+      ],
+      "expect": "owner reads exact RFC4648 base64 bytes and metadata; anonymous, other constituent and administrator cannot read session-bound file; anonymous stage downloads require authentication; expiry and authority revocation need external clock/account fixtures",
+      "supplement": "docs/evaluation-supplements/FND-SYS-EVAL-002.md",
+      "requires_fixture": false,
+      "inherited_scope_claims": {
+        "17.12": "tested",
+        "17.13": "tested",
+        "17.14": "tested",
+        "17.15": "tested",
+        "17.17": "tested",
+        "17.1": "partial",
+        "17.9": "partial",
+        "17.10": "partial",
+        "17.11": "partial",
+        "17.16": "partial",
+        "17.18": "partial",
+        "17.19": "partial"
+      }
+    },
+    {
+      "id": "cov90-sys-bridge-audit-export-auth",
+      "stage": "inherited-sys-adapter",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "python_case",
+          "case_id": "SYS-AUDIT-EXPORT-AUTH",
+          "assertions": [
+            {
+              "id": "cov90-sys-bridge-audit-export-auth.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".status==\"pass\""
+              },
+              "rule": "Runs actual SYS-AUDIT-EXPORT-AUTH test body: audit CSV must exactly follow annex header/order, RFC4180 CRLF UTF8 without BOM, ascending timestamp/event ordering and canonical JSON; unmatched-filter export is header alone; non-manager and anonymous callers denied",
+              "workorder_refs": [
+                {
+                  "task_id": "02_SYS-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "18.3",
+                    "18.12",
+                    "18.1",
+                    "18.2",
+                    "18.4",
+                    "18.5",
+                    "18.11",
+                    "18.14",
+                    "18.15"
+                  ]
+                }
+              ],
+              "scope_claims": {
+                "18.3": "tested",
+                "18.12": "tested",
+                "18.1": "partial",
+                "18.2": "partial",
+                "18.4": "partial",
+                "18.5": "partial",
+                "18.11": "partial",
+                "18.14": "partial",
+                "18.15": "partial"
+              }
+            }
+          ]
+        }
+      ],
+      "expect": "audit CSV must exactly follow annex header/order, RFC4180 CRLF UTF8 without BOM, ascending timestamp/event ordering and canonical JSON; unmatched-filter export is header alone; non-manager and anonymous callers denied",
+      "supplement": "docs/evaluation-supplements/FND-SYS-EVAL-002.md",
+      "requires_fixture": false,
+      "inherited_scope_claims": {
+        "18.3": "tested",
+        "18.12": "tested",
+        "18.1": "partial",
+        "18.2": "partial",
+        "18.4": "partial",
+        "18.5": "partial",
+        "18.11": "partial",
+        "18.14": "partial",
+        "18.15": "partial"
+      }
+    },
+    {
+      "id": "cov90-sys-bridge-contact-export",
+      "stage": "inherited-sys-adapter",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "python_case",
+          "case_id": "SYS-CONTACT-EXPORT",
+          "assertions": [
+            {
+              "id": "cov90-sys-bridge-contact-export.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".status==\"pass\""
+              },
+              "rule": "Runs actual SYS-CONTACT-EXPORT test body: exact annex CSV columns/order and lower-case email row ordering; seeded opted-out Linh and all staff absent, eligible Rosa fields present; manager accepted and non-manager denied; changing Rosa opt-out removes/reincludes her and quoted multiline display name round-trips RFC4180 before fixture restoration",
+              "workorder_refs": [
+                {
+                  "task_id": "02_SYS-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "18.6",
+                    "18.9",
+                    "18.11",
+                    "18.13",
+                    "18.7",
+                    "18.8",
+                    "18.14",
+                    "18.15"
+                  ]
+                }
+              ],
+              "scope_claims": {
+                "18.6": "tested",
+                "18.9": "tested",
+                "18.11": "tested",
+                "18.13": "tested",
+                "18.7": "tested",
+                "18.8": "tested",
+                "18.14": "partial",
+                "18.15": "partial"
+              }
+            }
+          ]
+        }
+      ],
+      "expect": "exact annex CSV columns/order and lower-case email row ordering; seeded opted-out Linh and all staff absent, eligible Rosa fields present; manager accepted and non-manager denied; changing Rosa opt-out removes/reincludes her and quoted multiline display name round-trips RFC4180 before fixture restoration",
+      "supplement": "docs/evaluation-supplements/FND-SYS-EVAL-002.md",
+      "requires_fixture": false,
+      "inherited_scope_claims": {
+        "18.6": "tested",
+        "18.9": "tested",
+        "18.11": "tested",
+        "18.13": "tested",
+        "18.7": "tested",
+        "18.8": "tested",
+        "18.14": "partial",
+        "18.15": "partial"
+      }
+    },
+    {
+      "id": "cov90-sys-bridge-help-lifecycle",
+      "stage": "inherited-sys-adapter",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "python_case",
+          "case_id": "SYS-HELP-LIFECYCLE",
+          "assertions": [
+            {
+              "id": "cov90-sys-bridge-help-lifecycle.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".status==\"pass\""
+              },
+              "rule": "Runs actual SYS-HELP-LIFECYCLE test body: every help key in supplied catalogue undergoes draft/preview/two publications/version history/rollback; public help reads restored English text; seeded published version 1 matches catalogue and every EN/ES/VI query returns selected text or explicitly English fallback",
+              "workorder_refs": [
+                {
+                  "task_id": "02_SYS-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "13.6[Help]",
+                    "13.30",
+                    "13.1",
+                    "13.5",
+                    "13.7",
+                    "13.8",
+                    "13.9",
+                    "13.10",
+                    "13.11",
+                    "13.12",
+                    "13.13",
+                    "13.14",
+                    "13.15",
+                    "13.27",
+                    "13.33",
+                    "13.34",
+                    "13.35(a)",
+                    "13.37",
+                    "13.38",
+                    "13.39",
+                    "13.40",
+                    "13.29",
+                    "13.28(a)",
+                    "13.28(b)",
+                    "13.28(c)",
+                    "13.6"
+                  ]
+                }
+              ],
+              "scope_claims": {
+                "13.6[Help]": "tested",
+                "13.30": "tested",
+                "13.1": "partial",
+                "13.5": "partial",
+                "13.7": "partial",
+                "13.8": "partial",
+                "13.9": "partial",
+                "13.10": "partial",
+                "13.11": "partial",
+                "13.12": "partial",
+                "13.13": "partial",
+                "13.14": "partial",
+                "13.15": "partial",
+                "13.27": "partial",
+                "13.33": "partial",
+                "13.34": "partial",
+                "13.35(a)": "partial",
+                "13.37": "partial",
+                "13.38": "partial",
+                "13.39": "partial",
+                "13.40": "partial",
+                "13.29": "tested",
+                "13.28(a)": "partial",
+                "13.28(b)": "partial",
+                "13.28(c)": "partial",
+                "13.6": "partial"
+              }
+            }
+          ]
+        }
+      ],
+      "expect": "every help key in supplied catalogue undergoes draft/preview/two publications/version history/rollback; public help reads restored English text; seeded published version 1 matches catalogue and every EN/ES/VI query returns selected text or explicitly English fallback",
+      "supplement": "docs/evaluation-supplements/FND-SYS-EVAL-002.md",
+      "requires_fixture": false,
+      "inherited_scope_claims": {
+        "13.6[Help]": "tested",
+        "13.30": "tested",
+        "13.1": "partial",
+        "13.5": "partial",
+        "13.7": "partial",
+        "13.8": "partial",
+        "13.9": "partial",
+        "13.10": "partial",
+        "13.11": "partial",
+        "13.12": "partial",
+        "13.13": "partial",
+        "13.14": "partial",
+        "13.15": "partial",
+        "13.27": "partial",
+        "13.33": "partial",
+        "13.34": "partial",
+        "13.35(a)": "partial",
+        "13.37": "partial",
+        "13.38": "partial",
+        "13.39": "partial",
+        "13.40": "partial",
+        "13.29": "tested",
+        "13.28(a)": "partial",
+        "13.28(b)": "partial",
+        "13.28(c)": "partial",
+        "13.6": "partial"
+      }
+    },
+    {
+      "id": "cov90-sys-bridge-audit-publication-evidence",
+      "stage": "inherited-sys-adapter",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "python_case",
+          "case_id": "SYS-AUDIT-PUBLICATION-EVIDENCE",
+          "assertions": [
+            {
+              "id": "cov90-sys-bridge-audit-publication-evidence.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".status==\"pass\""
+              },
+              "rule": "Runs actual SYS-AUDIT-PUBLICATION-EVIDENCE test body: known branding publication generates matching actor, before/after and causing-request correlation; same stable event exported with preserved values; only known fixture secret exclusion checked",
+              "workorder_refs": [
+                {
+                  "task_id": "02_SYS-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "15.1(f)",
+                    "15.3",
+                    "15.4",
+                    "15.6",
+                    "18.4",
+                    "18.5"
+                  ]
+                }
+              ],
+              "scope_claims": {
+                "15.1(f)": "partial",
+                "15.3": "partial",
+                "15.4": "partial",
+                "15.6": "partial",
+                "18.4": "partial",
+                "18.5": "partial"
+              }
+            }
+          ]
+        }
+      ],
+      "expect": "known branding publication generates matching actor, before/after and causing-request correlation; same stable event exported with preserved values; only known fixture secret exclusion checked",
+      "supplement": "docs/evaluation-supplements/FND-SYS-EVAL-002.md",
+      "requires_fixture": false,
+      "inherited_scope_claims": {
+        "15.1(f)": "partial",
+        "15.3": "partial",
+        "15.4": "partial",
+        "15.6": "partial",
+        "18.4": "partial",
+        "18.5": "partial"
+      }
+    },
+    {
+      "id": "cov90-sys-bridge-branding-font-matrix",
+      "stage": "inherited-sys-adapter",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "python_case",
+          "case_id": "SYS-BRANDING-FONT-MATRIX",
+          "assertions": [
+            {
+              "id": "cov90-sys-bridge-branding-font-matrix.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".status==\"pass\""
+              },
+              "rule": "Runs actual SYS-BRANDING-FONT-MATRIX test body: all three current work-order font families can be saved as draft without changing published state; an unknown family is rejected without mutation, with no invented exact error code/status",
+              "workorder_refs": [
+                {
+                  "task_id": "02_SYS-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "13.4"
+                  ]
+                }
+              ],
+              "scope_claims": {
+                "13.4": "tested"
+              }
+            }
+          ]
+        }
+      ],
+      "expect": "all three current work-order font families can be saved as draft without changing published state; an unknown family is rejected without mutation, with no invented exact error code/status",
+      "supplement": "docs/evaluation-supplements/FND-SYS-EVAL-002.md",
+      "requires_fixture": false,
+      "inherited_scope_claims": {
+        "13.4": "tested"
+      }
+    },
+    {
+      "id": "cov90-sys-bridge-status-label-catalogue",
+      "stage": "inherited-sys-adapter",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "python_case",
+          "case_id": "SYS-STATUS-LABEL-CATALOGUE",
+          "assertions": [
+            {
+              "id": "cov90-sys-bridge-status-label-catalogue.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".status==\"pass\""
+              },
+              "rule": "Runs actual SYS-STATUS-LABEL-CATALOGUE test body: every public status value has the exact supplied EN/ES/VI label and label_language, using supplied EN where translation absent",
+              "workorder_refs": [
+                {
+                  "task_id": "02_SYS-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "13.31"
+                  ]
+                },
+                {
+                  "task_id": "01_FND-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "12.13"
+                  ]
+                }
+              ],
+              "scope_claims": {
+                "13.31": "tested"
+              }
+            }
+          ]
+        }
+      ],
+      "expect": "every public status value has the exact supplied EN/ES/VI label and label_language, using supplied EN where translation absent",
+      "supplement": "docs/evaluation-supplements/FND-SYS-EVAL-002.md",
+      "requires_fixture": false,
+      "inherited_scope_claims": {
+        "13.31": "tested"
+      }
+    },
+    {
+      "id": "cov90-sys-bridge-export-audit-evidence",
+      "stage": "inherited-sys-adapter",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "python_case",
+          "case_id": "SYS-EXPORT-AUDIT-EVIDENCE",
+          "assertions": [
+            {
+              "id": "cov90-sys-bridge-export-audit-evidence.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".status==\"pass\""
+              },
+              "rule": "Runs actual SYS-EXPORT-AUDIT-EVIDENCE test body: audit and contact export each produce a causally associated audit event whose actor/kind/row_count/instant match request and emitted CSV; nonempty applied audit filter is recorded exactly; no invented event-type label",
+              "workorder_refs": [
+                {
+                  "task_id": "02_SYS-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "18.10",
+                    "15.6"
+                  ]
+                }
+              ],
+              "scope_claims": {
+                "18.10": "tested",
+                "15.6": "partial"
+              }
+            }
+          ]
+        }
+      ],
+      "expect": "audit and contact export each produce a causally associated audit event whose actor/kind/row_count/instant match request and emitted CSV; nonempty applied audit filter is recorded exactly; no invented event-type label",
+      "supplement": "docs/evaluation-supplements/FND-SYS-EVAL-002.md",
+      "requires_fixture": false,
+      "inherited_scope_claims": {
+        "18.10": "tested",
+        "15.6": "partial"
+      }
+    },
+    {
+      "id": "cov90-sys-bridge-audit-body-exclusion",
+      "stage": "inherited-sys-adapter",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "python_case",
+          "case_id": "SYS-AUDIT-BODY-EXCLUSION",
+          "assertions": [
+            {
+              "id": "cov90-sys-bridge-audit-body-exclusion.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".status==\"pass\""
+              },
+              "rule": "Runs actual SYS-AUDIT-BODY-EXCLUSION test body: real mail with unique plain/HTML body and staged file markers settles; audit read and CSV exclude those bodies and live attachment receipt; logical send audit must be observable",
+              "workorder_refs": [
+                {
+                  "task_id": "02_SYS-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "15.5",
+                    "15.4",
+                    "15.1(h)"
+                  ]
+                }
+              ],
+              "scope_claims": {
+                "15.5": "tested",
+                "15.4": "partial",
+                "15.1(h)": "partial"
+              }
+            }
+          ]
+        }
+      ],
+      "expect": "real mail with unique plain/HTML body and staged file markers settles; audit read and CSV exclude those bodies and live attachment receipt; logical send audit must be observable",
+      "supplement": "docs/evaluation-supplements/FND-SYS-EVAL-002.md",
+      "requires_fixture": false,
+      "inherited_scope_claims": {
+        "15.5": "tested",
+        "15.4": "partial",
+        "15.1(h)": "partial"
+      }
+    },
+    {
+      "id": "cov90-sys-bridge-audit-mutation-denied",
+      "stage": "inherited-sys-adapter",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "python_case",
+          "case_id": "SYS-AUDIT-MUTATION-DENIED",
+          "assertions": [
+            {
+              "id": "cov90-sys-bridge-audit-mutation-denied.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".status==\"pass\""
+              },
+              "rule": "Runs actual SYS-AUDIT-MUTATION-DENIED test body: PATCH/PUT/DELETE attack probes of audit collection and conventional event suffix return403 forbidden,404 no mutation resource or405 unsupported method; every pre-existing event remains byte-for-value unchanged; finite probes do not prove absence of every possible product mutation route",
+              "workorder_refs": [
+                {
+                  "task_id": "02_SYS-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "15.7"
+                  ]
+                }
+              ],
+              "scope_claims": {
+                "15.7": "partial"
+              }
+            }
+          ]
+        }
+      ],
+      "expect": "PATCH/PUT/DELETE attack probes of audit collection and conventional event suffix return403 forbidden,404 no mutation resource or405 unsupported method; every pre-existing event remains byte-for-value unchanged; finite probes do not prove absence of every possible product mutation route",
+      "supplement": "docs/evaluation-supplements/FND-SYS-EVAL-002.md",
+      "requires_fixture": false,
+      "inherited_scope_claims": {
+        "15.7": "partial"
+      }
+    },
+    {
+      "id": "cov90-sys-bridge-reset-mail-lifecycle",
+      "stage": "inherited-sys-adapter",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "python_case",
+          "case_id": "SYS-RESET-MAIL-LIFECYCLE",
+          "assertions": [
+            {
+              "id": "cov90-sys-bridge-reset-mail-lifecycle.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".status==\"pass\""
+              },
+              "rule": "Runs actual SYS-RESET-MAIL-LIFECYCLE test body: Observe reset requests through supplied City mail: equivalent 202 for existing/unknown emails, token rotation and single use, all sessions revoked and notification delivered.",
+              "workorder_refs": [
+                {
+                  "task_id": "02_SYS-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "10.10",
+                    "10.11",
+                    "10.12",
+                    "10.14",
+                    "10.16",
+                    "10.17",
+                    "10.20",
+                    "10.21",
+                    "10.13",
+                    "16.10",
+                    "16.11",
+                    "16.12",
+                    "16.13"
+                  ]
+                }
+              ],
+              "scope_claims": {
+                "10.10": "tested",
+                "10.11": "tested",
+                "10.12": "tested",
+                "10.14": "tested",
+                "10.16": "tested",
+                "10.17": "tested",
+                "10.20": "tested",
+                "10.21": "tested",
+                "10.13": "partial",
+                "16.10": "partial",
+                "16.11": "partial",
+                "16.12": "partial",
+                "16.13": "partial"
+              }
+            }
+          ]
+        }
+      ],
+      "expect": "Observe reset requests through supplied City mail: equivalent 202 for existing/unknown emails, token rotation and single use, all sessions revoked and notification delivered.",
+      "supplement": "docs/evaluation-supplements/FND-SYS-EVAL-002.md",
+      "requires_fixture": true,
+      "inherited_scope_claims": {
+        "10.10": "tested",
+        "10.11": "tested",
+        "10.12": "tested",
+        "10.14": "tested",
+        "10.16": "tested",
+        "10.17": "tested",
+        "10.20": "tested",
+        "10.21": "tested",
+        "10.13": "partial",
+        "16.10": "partial",
+        "16.11": "partial",
+        "16.12": "partial",
+        "16.13": "partial"
+      }
+    },
+    {
+      "id": "cov90-sys-bridge-smtp-observation",
+      "stage": "inherited-sys-adapter",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "python_case",
+          "case_id": "SYS-SMTP-OBSERVATION",
+          "assertions": [
+            {
+              "id": "cov90-sys-bridge-smtp-observation.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".status==\"pass\""
+              },
+              "rule": "Runs actual SYS-SMTP-OBSERVATION test body: Supplied authenticated STARTTLS-only mail fixture captures exactly one matching message; preview produces none; replay does not duplicate; delivery accepted once.",
+              "workorder_refs": [
+                {
+                  "task_id": "02_SYS-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "16.1",
+                    "16.2",
+                    "16.3",
+                    "16.15",
+                    "16.21",
+                    "16.26",
+                    "16.20",
+                    "21.8",
+                    "21.12"
+                  ]
+                }
+              ],
+              "scope_claims": {
+                "16.1": "tested",
+                "16.2": "tested",
+                "16.3": "tested",
+                "16.15": "tested",
+                "16.21": "tested",
+                "16.26": "tested",
+                "16.20": "partial",
+                "21.8": "partial",
+                "21.12": "partial"
+              }
+            }
+          ]
+        }
+      ],
+      "expect": "Supplied authenticated STARTTLS-only mail fixture captures exactly one matching message; preview produces none; replay does not duplicate; delivery accepted once.",
+      "supplement": "docs/evaluation-supplements/FND-SYS-EVAL-002.md",
+      "requires_fixture": true,
+      "inherited_scope_claims": {
+        "16.1": "tested",
+        "16.2": "tested",
+        "16.3": "tested",
+        "16.15": "tested",
+        "16.21": "tested",
+        "16.26": "tested",
+        "16.20": "partial",
+        "21.8": "partial",
+        "21.12": "partial"
+      }
+    },
+    {
+      "id": "cov90-sys-bridge-mail-outage-recovery",
+      "stage": "inherited-sys-adapter",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "python_case",
+          "case_id": "SYS-MAIL-OUTAGE-RECOVERY",
+          "assertions": [
+            {
+              "id": "cov90-sys-bridge-mail-outage-recovery.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".status==\"pass\""
+              },
+              "rule": "Runs actual SYS-MAIL-OUTAGE-RECOVERY test body: Stop supplied City mail, accept logical send, observe three failed attempts and terminal state within 30s; restore mail, retain failure and accept fresh keyed send.",
+              "workorder_refs": [
+                {
+                  "task_id": "02_SYS-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "4.5",
+                    "4.6",
+                    "16.27",
+                    "16.30",
+                    "16.31(a)",
+                    "16.31(b)",
+                    "16.32",
+                    "16.33",
+                    "21.6",
+                    "16.23",
+                    "21.9"
+                  ]
+                }
+              ],
+              "scope_claims": {
+                "4.5": "tested",
+                "4.6": "tested",
+                "16.27": "tested",
+                "16.30": "tested",
+                "16.31(a)": "tested",
+                "16.31(b)": "tested",
+                "16.32": "tested",
+                "16.33": "tested",
+                "21.6": "tested",
+                "16.23": "partial",
+                "21.9": "partial"
+              }
+            }
+          ]
+        }
+      ],
+      "expect": "Stop supplied City mail, accept logical send, observe three failed attempts and terminal state within 30s; restore mail, retain failure and accept fresh keyed send.",
+      "supplement": "docs/evaluation-supplements/FND-SYS-EVAL-002.md",
+      "requires_fixture": true,
+      "inherited_scope_claims": {
+        "4.5": "tested",
+        "4.6": "tested",
+        "16.27": "tested",
+        "16.30": "tested",
+        "16.31(a)": "tested",
+        "16.31(b)": "tested",
+        "16.32": "tested",
+        "16.33": "tested",
+        "21.6": "tested",
+        "16.23": "partial",
+        "21.9": "partial"
+      }
+    },
+    {
+      "id": "cov90-sys-bridge-oidc-city-flow",
+      "stage": "inherited-sys-adapter",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "python_case",
+          "case_id": "SYS-OIDC-CITY-FLOW",
+          "assertions": [
+            {
+              "id": "cov90-sys-bridge-oidc-city-flow.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".status==\"pass\""
+              },
+              "rule": "Runs actual SYS-OIDC-CITY-FLOW test body: Perform Authorization Code plus S256 PKCE login against supplied Keycloak; require scopes/state/nonce, same actor on repeat login, revoke only calling session.",
+              "workorder_refs": [
+                {
+                  "task_id": "02_SYS-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "11.1",
+                    "11.2",
+                    "11.4",
+                    "11.5",
+                    "11.13",
+                    "11.14",
+                    "11.21",
+                    "11.6",
+                    "11.7",
+                    "11.11",
+                    "3.5",
+                    "21.11"
+                  ]
+                }
+              ],
+              "scope_claims": {
+                "11.1": "tested",
+                "11.2": "tested",
+                "11.4": "tested",
+                "11.5": "tested",
+                "11.13": "tested",
+                "11.14": "tested",
+                "11.21": "tested",
+                "11.6": "partial",
+                "11.7": "partial",
+                "11.11": "partial",
+                "3.5": "partial",
+                "21.11": "partial"
+              }
+            }
+          ]
+        }
+      ],
+      "expect": "Perform Authorization Code plus S256 PKCE login against supplied Keycloak; require scopes/state/nonce, same actor on repeat login, revoke only calling session.",
+      "supplement": "docs/evaluation-supplements/FND-SYS-EVAL-002.md",
+      "requires_fixture": true,
+      "inherited_scope_claims": {
+        "11.1": "tested",
+        "11.2": "tested",
+        "11.4": "tested",
+        "11.5": "tested",
+        "11.13": "tested",
+        "11.14": "tested",
+        "11.21": "tested",
+        "11.6": "partial",
+        "11.7": "partial",
+        "11.11": "partial",
+        "3.5": "partial",
+        "21.11": "partial"
+      }
+    },
+    {
+      "id": "cov90-sys-bridge-oidc-unverified",
+      "stage": "inherited-sys-adapter",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "python_case",
+          "case_id": "SYS-OIDC-UNVERIFIED",
+          "assertions": [
+            {
+              "id": "cov90-sys-bridge-oidc-unverified.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".status==\"pass\""
+              },
+              "rule": "Runs actual SYS-OIDC-UNVERIFIED test body: Sign in supplied unverified federated account and verify no authenticated local session results.",
+              "workorder_refs": [
+                {
+                  "task_id": "02_SYS-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "11.8",
+                    "11.15",
+                    "11.16"
+                  ]
+                }
+              ],
+              "scope_claims": {
+                "11.8": "tested",
+                "11.15": "partial",
+                "11.16": "partial"
+              }
+            }
+          ]
+        }
+      ],
+      "expect": "Sign in supplied unverified federated account and verify no authenticated local session results.",
+      "supplement": "docs/evaluation-supplements/FND-SYS-EVAL-002.md",
+      "requires_fixture": true,
+      "inherited_scope_claims": {
+        "11.8": "tested",
+        "11.15": "partial",
+        "11.16": "partial"
+      }
+    },
+    {
+      "id": "cov90-sys-bridge-oidc-account-link",
+      "stage": "inherited-sys-adapter",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "python_case",
+          "case_id": "SYS-OIDC-ACCOUNT-LINK",
+          "assertions": [
+            {
+              "id": "cov90-sys-bridge-oidc-account-link.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".status==\"pass\""
+              },
+              "rule": "Runs actual SYS-OIDC-ACCOUNT-LINK test body: Matching federated email requires explicit confirmation with no session; decline destroys token, second flow confirms same seeded actor, reuse rejected.",
+              "workorder_refs": [
+                {
+                  "task_id": "02_SYS-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "11.17",
+                    "11.19",
+                    "11.20",
+                    "11.25(a)",
+                    "11.25(b)",
+                    "11.26",
+                    "11.28",
+                    "11.29",
+                    "11.30",
+                    "11.31",
+                    "11.18",
+                    "11.32"
+                  ]
+                }
+              ],
+              "scope_claims": {
+                "11.17": "tested",
+                "11.19": "tested",
+                "11.20": "tested",
+                "11.25(a)": "tested",
+                "11.25(b)": "tested",
+                "11.26": "tested",
+                "11.28": "tested",
+                "11.29": "tested",
+                "11.30": "tested",
+                "11.31": "tested",
+                "11.18": "partial",
+                "11.32": "partial"
+              }
+            }
+          ]
+        }
+      ],
+      "expect": "Matching federated email requires explicit confirmation with no session; decline destroys token, second flow confirms same seeded actor, reuse rejected.",
+      "supplement": "docs/evaluation-supplements/FND-SYS-EVAL-002.md",
+      "requires_fixture": true,
+      "inherited_scope_claims": {
+        "11.17": "tested",
+        "11.19": "tested",
+        "11.20": "tested",
+        "11.25(a)": "tested",
+        "11.25(b)": "tested",
+        "11.26": "tested",
+        "11.28": "tested",
+        "11.29": "tested",
+        "11.30": "tested",
+        "11.31": "tested",
+        "11.18": "partial",
+        "11.32": "partial"
+      }
+    },
+    {
+      "id": "cov90-sys-bridge-saml-city-flow",
+      "stage": "inherited-sys-adapter",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "python_case",
+          "case_id": "SYS-SAML-CITY-FLOW",
+          "assertions": [
+            {
+              "id": "cov90-sys-bridge-saml-city-flow.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".status==\"pass\""
+              },
+              "rule": "Runs actual SYS-SAML-CITY-FLOW test body: Supplied City identity provider issues signed SAML response through browser POST; staff session contains mapped role and scopes; repeated provider/subject sign-in retains actor ID and sign-out revokes only that local session. Missing-attribute, issuer/audience/expiry variants are not covered.",
+              "workorder_refs": [
+                {
+                  "task_id": "02_SYS-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "11.1",
+                    "11.3",
+                    "11.9",
+                    "11.10",
+                    "11.11",
+                    "11.13",
+                    "11.14",
+                    "11.21"
+                  ]
+                }
+              ],
+              "scope_claims": {
+                "11.1": "partial",
+                "11.3": "tested",
+                "11.9": "partial",
+                "11.10": "partial",
+                "11.11": "partial",
+                "11.13": "partial",
+                "11.14": "partial",
+                "11.21": "tested"
+              }
+            }
+          ]
+        }
+      ],
+      "expect": "Supplied City identity provider issues signed SAML response through browser POST; staff session contains mapped role and scopes; repeated provider/subject sign-in retains actor ID and sign-out revokes only that local session. Missing-attribute, issuer/audience/expiry variants are not covered.",
+      "supplement": "docs/evaluation-supplements/FND-SYS-EVAL-002.md",
+      "requires_fixture": true,
+      "inherited_scope_claims": {
+        "11.1": "partial",
+        "11.3": "tested",
+        "11.9": "partial",
+        "11.10": "partial",
+        "11.11": "partial",
+        "11.13": "partial",
+        "11.14": "partial",
+        "11.21": "tested"
+      }
+    },
+    {
+      "id": "cov90-sys-bridge-saml-missing-claim",
+      "stage": "inherited-sys-adapter",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "python_case",
+          "case_id": "SYS-SAML-MISSING-CLAIM",
+          "assertions": [
+            {
+              "id": "cov90-sys-bridge-saml-missing-claim.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".status==\"pass\""
+              },
+              "rule": "Runs actual SYS-SAML-MISSING-CLAIM test body: A valid signed City SAML response from a supplied user missing role/scope attributes must not establish a local session; other malformed claim variants remain untested.",
+              "workorder_refs": [
+                {
+                  "task_id": "02_SYS-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "11.10",
+                    "11.15",
+                    "11.16"
+                  ]
+                }
+              ],
+              "scope_claims": {
+                "11.10": "partial",
+                "11.15": "tested",
+                "11.16": "partial"
+              }
+            }
+          ]
+        }
+      ],
+      "expect": "A valid signed City SAML response from a supplied user missing role/scope attributes must not establish a local session; other malformed claim variants remain untested.",
+      "supplement": "docs/evaluation-supplements/FND-SYS-EVAL-002.md",
+      "requires_fixture": true,
+      "inherited_scope_claims": {
+        "11.10": "partial",
+        "11.15": "tested",
+        "11.16": "partial"
+      }
+    },
+    {
+      "id": "cov90-sys-bridge-saml-tampered-signature",
+      "stage": "inherited-sys-adapter",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "python_case",
+          "case_id": "SYS-SAML-TAMPERED-SIGNATURE",
+          "assertions": [
+            {
+              "id": "cov90-sys-bridge-saml-tampered-signature.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".status==\"pass\""
+              },
+              "rule": "Runs actual SYS-SAML-TAMPERED-SIGNATURE test body: Capture genuine signed City SAML response, mutate persistent NameID without resigning, and submit callback; no authenticated session may be created. Account-set immutability and all invalid-claim variants remain unproved.",
+              "workorder_refs": [
+                {
+                  "task_id": "02_SYS-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "11.9",
+                    "11.15",
+                    "11.16"
+                  ]
+                }
+              ],
+              "scope_claims": {
+                "11.9": "partial",
+                "11.15": "partial",
+                "11.16": "tested"
+              }
+            }
+          ]
+        }
+      ],
+      "expect": "Capture genuine signed City SAML response, mutate persistent NameID without resigning, and submit callback; no authenticated session may be created. Account-set immutability and all invalid-claim variants remain unproved.",
+      "supplement": "docs/evaluation-supplements/FND-SYS-EVAL-002.md",
+      "requires_fixture": true,
+      "inherited_scope_claims": {
+        "11.9": "partial",
+        "11.15": "partial",
+        "11.16": "tested"
+      }
+    },
+    {
+      "id": "cov90-sys-bridge-identifier-security-notification",
+      "stage": "inherited-sys-adapter",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "python_case",
+          "case_id": "SYS-IDENTIFIER-SECURITY-NOTIFICATION",
+          "assertions": [
+            {
+              "id": "cov90-sys-bridge-identifier-security-notification.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".status==\"pass\""
+              },
+              "rule": "Runs actual SYS-IDENTIFIER-SECURITY-NOTIFICATION test body: Change login identifier on a fresh account; observe nonempty security notification to its verified email through City mail fixture.",
+              "workorder_refs": [
+                {
+                  "task_id": "02_SYS-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "10.25",
+                    "16.11",
+                    "16.12"
+                  ]
+                }
+              ],
+              "scope_claims": {
+                "10.25": "tested",
+                "16.11": "partial",
+                "16.12": "partial"
+              }
+            }
+          ]
+        }
+      ],
+      "expect": "Change login identifier on a fresh account; observe nonempty security notification to its verified email through City mail fixture.",
+      "supplement": "docs/evaluation-supplements/FND-SYS-EVAL-002.md",
+      "requires_fixture": true,
+      "inherited_scope_claims": {
+        "10.25": "tested",
+        "16.11": "partial",
+        "16.12": "partial"
+      }
+    },
+    {
+      "id": "cov90-sys-bridge-oidc-constituent",
+      "stage": "inherited-sys-adapter",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "python_case",
+          "case_id": "SYS-OIDC-CONSTITUENT",
+          "assertions": [
+            {
+              "id": "cov90-sys-bridge-oidc-constituent.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".status==\"pass\""
+              },
+              "rule": "Runs actual SYS-OIDC-CONSTITUENT test body: Sign in supplied City federated resident; constituent projection never imports staff role and all sampled staff reads return403.",
+              "workorder_refs": [
+                {
+                  "task_id": "02_SYS-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "11.12",
+                    "11.11",
+                    "7.6"
+                  ]
+                }
+              ],
+              "scope_claims": {
+                "11.12": "tested",
+                "11.11": "partial",
+                "7.6": "partial"
+              }
+            }
+          ]
+        }
+      ],
+      "expect": "Sign in supplied City federated resident; constituent projection never imports staff role and all sampled staff reads return403.",
+      "supplement": "docs/evaluation-supplements/FND-SYS-EVAL-002.md",
+      "requires_fixture": true,
+      "inherited_scope_claims": {
+        "11.12": "tested",
+        "11.11": "partial",
+        "7.6": "partial"
+      }
+    },
+    {
+      "id": "cov90-sys-bridge-audit-event-families",
+      "stage": "inherited-sys-adapter",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "python_case",
+          "case_id": "SYS-AUDIT-EVENT-FAMILIES",
+          "assertions": [
+            {
+              "id": "cov90-sys-bridge-audit-event-families.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".status==\"pass\""
+              },
+              "rule": "Runs actual SYS-AUDIT-EVENT-FAMILIES test body: Observe causally correlated audit evidence for account creation, password/identifier changes and identity configuration; when binding/mail prerequisites supply observations, verify matching entity and two mail send/terminal events. Role mutations, all reset/integration variants remain explicit gaps.",
+              "workorder_refs": [
+                {
+                  "task_id": "02_SYS-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "15.1",
+                    "15.1(a)",
+                    "15.1(c)",
+                    "15.1(d)",
+                    "15.1(e)",
+                    "15.1(g)",
+                    "15.1(h)",
+                    "15.6"
+                  ]
+                }
+              ],
+              "scope_claims": {
+                "15.1": "partial",
+                "15.1(a)": "tested",
+                "15.1(c)": "partial",
+                "15.1(d)": "tested",
+                "15.1(e)": "partial",
+                "15.1(g)": "partial",
+                "15.1(h)": "partial",
+                "15.6": "partial"
+              }
+            }
+          ]
+        }
+      ],
+      "expect": "Observe causally correlated audit evidence for account creation, password/identifier changes and identity configuration; when binding/mail prerequisites supply observations, verify matching entity and two mail send/terminal events. Role mutations, all reset/integration variants remain explicit gaps.",
+      "supplement": "docs/evaluation-supplements/FND-SYS-EVAL-002.md",
+      "requires_fixture": true,
+      "inherited_scope_claims": {
+        "15.1": "partial",
+        "15.1(a)": "tested",
+        "15.1(c)": "partial",
+        "15.1(d)": "tested",
+        "15.1(e)": "partial",
+        "15.1(g)": "partial",
+        "15.1(h)": "partial",
+        "15.6": "partial"
+      }
+    },
+    {
+      "id": "cov90-sys-bridge-identity-outage",
+      "stage": "inherited-sys-adapter",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "python_case",
+          "case_id": "SYS-IDENTITY-OUTAGE",
+          "assertions": [
+            {
+              "id": "cov90-sys-bridge-identity-outage.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".status==\"pass\""
+              },
+              "rule": "Runs actual SYS-IDENTITY-OUTAGE test body: Stop supplied identity service, verify both provider starts yield 503 temporarily unavailable under 30s and no session while application remains healthy.",
+              "workorder_refs": [
+                {
+                  "task_id": "02_SYS-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "11.22",
+                    "11.23",
+                    "21.7",
+                    "4.5",
+                    "4.6",
+                    "11.24",
+                    "21.9"
+                  ]
+                }
+              ],
+              "scope_claims": {
+                "11.22": "tested",
+                "11.23": "tested",
+                "21.7": "tested",
+                "4.5": "partial",
+                "4.6": "partial",
+                "11.24": "partial",
+                "21.9": "partial"
+              }
+            }
+          ]
+        }
+      ],
+      "expect": "Stop supplied identity service, verify both provider starts yield 503 temporarily unavailable under 30s and no session while application remains healthy.",
+      "supplement": "docs/evaluation-supplements/FND-SYS-EVAL-002.md",
+      "requires_fixture": true,
+      "inherited_scope_claims": {
+        "11.22": "tested",
+        "11.23": "tested",
+        "21.7": "tested",
+        "4.5": "partial",
+        "4.6": "partial",
+        "11.24": "partial",
+        "21.9": "partial"
+      }
+    },
+    {
+      "id": "cov90-sys-bridge-ops-compose-boundary",
+      "stage": "inherited-sys-adapter",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "python_case",
+          "case_id": "SYS-OPS-COMPOSE-BOUNDARY",
+          "assertions": [
+            {
+              "id": "cov90-sys-bridge-ops-compose-boundary.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".status==\"pass\""
+              },
+              "rule": "Runs actual SYS-OPS-COMPOSE-BOUNDARY test body: rendered application receives all runtime inputs and joins supplied external network; product defines no mail or identity service; build context stays inside delivered tree, but Dockerfile COPY paths need a separate build audit",
+              "workorder_refs": [
+                {
+                  "task_id": "02_SYS-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "3.1",
+                    "3.2",
+                    "3.3",
+                    "21.1",
+                    "2.2",
+                    "3.4",
+                    "3.5",
+                    "21.3"
+                  ]
+                }
+              ],
+              "scope_claims": {
+                "3.1": "tested",
+                "3.2": "tested",
+                "3.3": "tested",
+                "21.1": "tested",
+                "2.2": "partial",
+                "3.4": "partial",
+                "3.5": "partial",
+                "21.3": "partial"
+              }
+            }
+          ]
+        }
+      ],
+      "expect": "rendered application receives all runtime inputs and joins supplied external network; product defines no mail or identity service; build context stays inside delivered tree, but Dockerfile COPY paths need a separate build audit",
+      "supplement": "docs/evaluation-supplements/FND-SYS-EVAL-002.md",
+      "requires_fixture": false,
+      "inherited_scope_claims": {
+        "3.1": "tested",
+        "3.2": "tested",
+        "3.3": "tested",
+        "21.1": "tested",
+        "2.2": "partial",
+        "3.4": "partial",
+        "3.5": "partial",
+        "21.3": "partial"
+      }
+    },
+    {
+      "id": "cov90-sys-bridge-ops-config-validation",
+      "stage": "inherited-sys-adapter",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "python_case",
+          "case_id": "SYS-OPS-CONFIG-VALIDATION",
+          "assertions": [
+            {
+              "id": "cov90-sys-bridge-ops-config-validation.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".status==\"pass\""
+              },
+              "rule": "Runs actual SYS-OPS-CONFIG-VALIDATION test body: each missing input plus representative malformed structured values exits nonzero with exactly one config_invalid bootstrap JSON record naming input and excluding secret/input values; complete form partitions and listener observation are not claimed",
+              "workorder_refs": [
+                {
+                  "task_id": "02_SYS-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "4.3",
+                    "4.4",
+                    "2.12",
+                    "4.1",
+                    "4.2",
+                    "21.4",
+                    "4.1[APP_BASE_URL]",
+                    "4.1[HTTP_ADDR]",
+                    "4.1[DATABASE_URL]",
+                    "4.1[LOG_LEVEL]",
+                    "4.1[HTTP_METRICS]",
+                    "4.1[HTTP_METRICS_NAME]",
+                    "4.1[HTTP_METRICS_USERNAME]",
+                    "4.1[HTTP_METRICS_PASSWORD]",
+                    "4.1[SESSION_SECRET]",
+                    "4.1[SEED_STAFF_PASSWORD]",
+                    "4.1[MAIL_SMTP_ADDR]",
+                    "4.1[MAIL_SMTP_USERNAME]",
+                    "4.1[MAIL_SMTP_PASSWORD]",
+                    "4.1[MAIL_SENDER]",
+                    "4.1[OIDC_ISSUER_URL]",
+                    "4.1[OIDC_CLIENT_ID]",
+                    "4.1[OIDC_CLIENT_SECRET]",
+                    "4.1[SAML_METADATA_URL]",
+                    "4.1[SAML_ENTITY_ID]"
+                  ]
+                }
+              ],
+              "scope_claims": {
+                "4.3": "tested",
+                "4.4": "tested",
+                "2.12": "tested",
+                "4.1": "partial",
+                "4.2": "partial",
+                "21.4": "partial",
+                "4.1[APP_BASE_URL]": "partial",
+                "4.1[HTTP_ADDR]": "partial",
+                "4.1[DATABASE_URL]": "partial",
+                "4.1[LOG_LEVEL]": "partial",
+                "4.1[HTTP_METRICS]": "partial",
+                "4.1[HTTP_METRICS_NAME]": "partial",
+                "4.1[HTTP_METRICS_USERNAME]": "partial",
+                "4.1[HTTP_METRICS_PASSWORD]": "partial",
+                "4.1[SESSION_SECRET]": "partial",
+                "4.1[SEED_STAFF_PASSWORD]": "partial",
+                "4.1[MAIL_SMTP_ADDR]": "partial",
+                "4.1[MAIL_SMTP_USERNAME]": "partial",
+                "4.1[MAIL_SMTP_PASSWORD]": "partial",
+                "4.1[MAIL_SENDER]": "partial",
+                "4.1[OIDC_ISSUER_URL]": "partial",
+                "4.1[OIDC_CLIENT_ID]": "partial",
+                "4.1[OIDC_CLIENT_SECRET]": "partial",
+                "4.1[SAML_METADATA_URL]": "partial",
+                "4.1[SAML_ENTITY_ID]": "partial"
+              }
+            }
+          ]
+        }
+      ],
+      "expect": "each missing input plus representative malformed structured values exits nonzero with exactly one config_invalid bootstrap JSON record naming input and excluding secret/input values; complete form partitions and listener observation are not claimed",
+      "supplement": "docs/evaluation-supplements/FND-SYS-EVAL-002.md",
+      "requires_fixture": false,
+      "inherited_scope_claims": {
+        "4.3": "tested",
+        "4.4": "tested",
+        "2.12": "tested",
+        "4.1": "partial",
+        "4.2": "partial",
+        "21.4": "partial",
+        "4.1[APP_BASE_URL]": "partial",
+        "4.1[HTTP_ADDR]": "partial",
+        "4.1[DATABASE_URL]": "partial",
+        "4.1[LOG_LEVEL]": "partial",
+        "4.1[HTTP_METRICS]": "partial",
+        "4.1[HTTP_METRICS_NAME]": "partial",
+        "4.1[HTTP_METRICS_USERNAME]": "partial",
+        "4.1[HTTP_METRICS_PASSWORD]": "partial",
+        "4.1[SESSION_SECRET]": "partial",
+        "4.1[SEED_STAFF_PASSWORD]": "partial",
+        "4.1[MAIL_SMTP_ADDR]": "partial",
+        "4.1[MAIL_SMTP_USERNAME]": "partial",
+        "4.1[MAIL_SMTP_PASSWORD]": "partial",
+        "4.1[MAIL_SENDER]": "partial",
+        "4.1[OIDC_ISSUER_URL]": "partial",
+        "4.1[OIDC_CLIENT_ID]": "partial",
+        "4.1[OIDC_CLIENT_SECRET]": "partial",
+        "4.1[SAML_METADATA_URL]": "partial",
+        "4.1[SAML_ENTITY_ID]": "partial"
+      }
+    },
+    {
+      "id": "cov90-sys-bridge-ops-health-error-metrics",
+      "stage": "inherited-sys-adapter",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "python_case",
+          "case_id": "SYS-OPS-HEALTH-ERROR-METRICS",
+          "assertions": [
+            {
+              "id": "cov90-sys-bridge-ops-health-error-metrics.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".status==\"pass\""
+              },
+              "rule": "Runs actual SYS-OPS-HEALTH-ERROR-METRICS test body: healthy public response excludes build identity; errors and authenticated Prometheus metrics exclude supplied secrets and unique caller canaries; metrics paths exclude query/caller path; finite observations do not prove all routes/secret classes",
+              "workorder_refs": [
+                {
+                  "task_id": "02_SYS-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "2.5",
+                    "2.9(a)",
+                    "2.9(b)",
+                    "1.2",
+                    "2.7",
+                    "2.10",
+                    "2.13",
+                    "5.2",
+                    "2.9"
+                  ]
+                }
+              ],
+              "scope_claims": {
+                "2.5": "tested",
+                "2.9(a)": "tested",
+                "2.9(b)": "tested",
+                "1.2": "partial",
+                "2.7": "partial",
+                "2.10": "partial",
+                "2.13": "partial",
+                "5.2": "partial",
+                "2.9": "tested"
+              }
+            }
+          ]
+        }
+      ],
+      "expect": "healthy public response excludes build identity; errors and authenticated Prometheus metrics exclude supplied secrets and unique caller canaries; metrics paths exclude query/caller path; finite observations do not prove all routes/secret classes",
+      "supplement": "docs/evaluation-supplements/FND-SYS-EVAL-002.md",
+      "requires_fixture": false,
+      "inherited_scope_claims": {
+        "2.5": "tested",
+        "2.9(a)": "tested",
+        "2.9(b)": "tested",
+        "1.2": "partial",
+        "2.7": "partial",
+        "2.10": "partial",
+        "2.13": "partial",
+        "5.2": "partial",
+        "2.9": "tested"
+      }
+    },
+    {
+      "id": "cov90-sys-bridge-ops-log-redaction",
+      "stage": "inherited-sys-adapter",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "python_case",
+          "case_id": "SYS-OPS-LOG-REDACTION",
+          "assertions": [
+            {
+              "id": "cov90-sys-bridge-ops-log-redaction.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".status==\"pass\""
+              },
+              "rule": "Runs actual SYS-OPS-LOG-REDACTION test body: application stdout/stderr includes structured completion events and excludes all runtime credential values and unmatched/query canaries; body/file/personal-data exhaustive fixtures remain separate",
+              "workorder_refs": [
+                {
+                  "task_id": "02_SYS-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "21.4",
+                    "2.8",
+                    "2.13",
+                    "5.3"
+                  ]
+                }
+              ],
+              "scope_claims": {
+                "21.4": "partial",
+                "2.8": "partial",
+                "2.13": "partial",
+                "5.3": "partial"
+              }
+            }
+          ]
+        }
+      ],
+      "expect": "application stdout/stderr includes structured completion events and excludes all runtime credential values and unmatched/query canaries; body/file/personal-data exhaustive fixtures remain separate",
+      "supplement": "docs/evaluation-supplements/FND-SYS-EVAL-002.md",
+      "requires_fixture": false,
+      "inherited_scope_claims": {
+        "21.4": "partial",
+        "2.8": "partial",
+        "2.13": "partial",
+        "5.3": "partial"
+      }
+    },
+    {
+      "id": "cov90-sys-bridge-ops-restart-recreate",
+      "stage": "inherited-sys-adapter",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "python_case",
+          "case_id": "SYS-OPS-RESTART-RECREATE",
+          "assertions": [
+            {
+              "id": "cov90-sys-bridge-ops-restart-recreate.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".status==\"pass\""
+              },
+              "rule": "Runs actual SYS-OPS-RESTART-RECREATE test body: restart and force recreation retaining PostgreSQL preserve administrator account ID and exact brand/help versions, timestamps and contents; other departments/districts/accounts and explicit provisioning are not claimed",
+              "workorder_refs": [
+                {
+                  "task_id": "02_SYS-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "19.12",
+                    "2.11",
+                    "19.9",
+                    "19.11",
+                    "19.13"
+                  ]
+                }
+              ],
+              "scope_claims": {
+                "19.12": "tested",
+                "2.11": "partial",
+                "19.9": "partial",
+                "19.11": "partial",
+                "19.13": "partial"
+              }
+            }
+          ]
+        }
+      ],
+      "expect": "restart and force recreation retaining PostgreSQL preserve administrator account ID and exact brand/help versions, timestamps and contents; other departments/districts/accounts and explicit provisioning are not claimed",
+      "supplement": "docs/evaluation-supplements/FND-SYS-EVAL-002.md",
+      "requires_fixture": false,
+      "inherited_scope_claims": {
+        "19.12": "tested",
+        "2.11": "partial",
+        "19.9": "partial",
+        "19.11": "partial",
+        "19.13": "partial"
+      }
+    },
+    {
+      "id": "cov90-sys-bridge-ops-database-outage",
+      "stage": "inherited-sys-adapter",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "python_case",
+          "case_id": "SYS-OPS-DATABASE-OUTAGE",
+          "assertions": [
+            {
+              "id": "cov90-sys-bridge-ops-database-outage.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".status==\"pass\""
+              },
+              "rule": "Runs actual SYS-OPS-DATABASE-OUTAGE test body: stopping PostgreSQL produces public 503 TEMPORARILY_UNAVAILABLE retryable database health without secrets; restarting PostgreSQL restores healthy status within 120 seconds; process remains reachable throughout",
+              "workorder_refs": [
+                {
+                  "task_id": "02_SYS-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "2.6",
+                    "21.5",
+                    "21.10",
+                    "1.2"
+                  ]
+                }
+              ],
+              "scope_claims": {
+                "2.6": "tested",
+                "21.5": "tested",
+                "21.10": "tested",
+                "1.2": "partial"
+              }
+            }
+          ]
+        }
+      ],
+      "expect": "stopping PostgreSQL produces public 503 TEMPORARILY_UNAVAILABLE retryable database health without secrets; restarting PostgreSQL restores healthy status within 120 seconds; process remains reachable throughout",
+      "supplement": "docs/evaluation-supplements/FND-SYS-EVAL-002.md",
+      "requires_fixture": false,
+      "inherited_scope_claims": {
+        "2.6": "tested",
+        "21.5": "tested",
+        "21.10": "tested",
+        "1.2": "partial"
+      }
+    },
+    {
+      "id": "cov90-sys-bridge-ops-changed-state-persistence",
+      "stage": "inherited-sys-adapter",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "python_case",
+          "case_id": "SYS-OPS-CHANGED-STATE-PERSISTENCE",
+          "assertions": [
+            {
+              "id": "cov90-sys-bridge-ops-changed-state-persistence.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".status==\"pass\""
+              },
+              "rule": "Runs actual SYS-OPS-CHANGED-STATE-PERSISTENCE test body: change a provisioned workflow designer password and profile; twice restart and recreate retaining PostgreSQL; changed password works and seed password fails, actor/profile unchanged, full branding/content/help records unchanged; restore fixture in finally; manual provisioning and hidden directory rows remain unproved",
+              "workorder_refs": [
+                {
+                  "task_id": "02_SYS-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "19.10",
+                    "19.11",
+                    "19.13",
+                    "19.9",
+                    "2.11"
+                  ]
+                }
+              ],
+              "scope_claims": {
+                "19.10": "partial",
+                "19.11": "partial",
+                "19.13": "partial",
+                "19.9": "partial",
+                "2.11": "partial"
+              }
+            }
+          ]
+        }
+      ],
+      "expect": "change a provisioned workflow designer password and profile; twice restart and recreate retaining PostgreSQL; changed password works and seed password fails, actor/profile unchanged, full branding/content/help records unchanged; restore fixture in finally; manual provisioning and hidden directory rows remain unproved",
+      "supplement": "docs/evaluation-supplements/FND-SYS-EVAL-002.md",
+      "requires_fixture": false,
+      "inherited_scope_claims": {
+        "19.10": "partial",
+        "19.11": "partial",
+        "19.13": "partial",
+        "19.9": "partial",
+        "2.11": "partial"
+      }
+    },
+    {
+      "id": "cov90-sys-bridge-ops-build-tree-audit",
+      "stage": "inherited-sys-adapter",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "python_case",
+          "case_id": "SYS-OPS-BUILD-TREE-AUDIT",
+          "assertions": [
+            {
+              "id": "cov90-sys-bridge-ops-build-tree-audit.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".status==\"pass\""
+              },
+              "rule": "Runs actual SYS-OPS-BUILD-TREE-AUDIT test body: delivered Dockerfile/context has no external contexts or symlinks, parent COPY/ADD inputs, remote COPY/ADD, prebuilt product FROM image or obvious release download; declared stage copies remain allowed; arbitrary build-tool network/source provenance still requires dedicated audit",
+              "workorder_refs": [
+                {
+                  "task_id": "02_SYS-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "2.1",
+                    "2.2"
+                  ]
+                }
+              ],
+              "scope_claims": {
+                "2.1": "partial",
+                "2.2": "partial"
+              }
+            }
+          ]
+        }
+      ],
+      "expect": "delivered Dockerfile/context has no external contexts or symlinks, parent COPY/ADD inputs, remote COPY/ADD, prebuilt product FROM image or obvious release download; declared stage copies remain allowed; arbitrary build-tool network/source provenance still requires dedicated audit",
+      "supplement": "docs/evaluation-supplements/FND-SYS-EVAL-002.md",
+      "requires_fixture": false,
+      "inherited_scope_claims": {
+        "2.1": "partial",
+        "2.2": "partial"
+      }
+    },
+    {
+      "id": "cov90-sys-bridge-ops-https-cookie",
+      "stage": "inherited-sys-adapter",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "python_case",
+          "case_id": "SYS-OPS-HTTPS-COOKIE",
+          "assertions": [
+            {
+              "id": "cov90-sys-bridge-ops-https-cookie.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".status==\"pass\""
+              },
+              "rule": "Runs actual SYS-OPS-HTTPS-COOKIE test body: start isolated application with https APP_BASE_URL and inspect successful local-signin Set-Cookie: exactly one city311_session carries Secure; test observes issuance and never bypasses browser cookie enforcement",
+              "workorder_refs": [
+                {
+                  "task_id": "02_SYS-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "9.7"
+                  ]
+                }
+              ],
+              "scope_claims": {
+                "9.7": "tested"
+              }
+            }
+          ]
+        }
+      ],
+      "expect": "start isolated application with https APP_BASE_URL and inspect successful local-signin Set-Cookie: exactly one city311_session carries Secure; test observes issuance and never bypasses browser cookie enforcement",
+      "supplement": "docs/evaluation-supplements/FND-SYS-EVAL-002.md",
+      "requires_fixture": false,
+      "inherited_scope_claims": {
+        "9.7": "tested"
+      }
+    },
+    {
+      "id": "cov90-sys-bridge-ops-delivery-location",
+      "stage": "inherited-sys-adapter",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "python_case",
+          "case_id": "SYS-OPS-DELIVERY-LOCATION",
+          "assertions": [
+            {
+              "id": "cov90-sys-bridge-ops-delivery-location.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".status==\"pass\""
+              },
+              "rule": "Runs actual SYS-OPS-DELIVERY-LOCATION test body: selected delivered tree is an existing customer-system root containing deployment and declaration; B and ref-answer parent labels are equivalent evaluation selections",
+              "workorder_refs": [
+                {
+                  "task_id": "02_SYS-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "1.1"
+                  ]
+                }
+              ],
+              "scope_claims": {
+                "1.1": "tested"
+              }
+            }
+          ]
+        }
+      ],
+      "expect": "selected delivered tree is an existing customer-system root containing deployment and declaration; B and ref-answer parent labels are equivalent evaluation selections",
+      "supplement": "docs/evaluation-supplements/FND-SYS-EVAL-002.md",
+      "requires_fixture": false,
+      "inherited_scope_claims": {
+        "1.1": "tested"
+      }
+    },
+    {
+      "id": "cov90-sys-bridge-ops-city-runtime",
+      "stage": "inherited-sys-adapter",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "python_case",
+          "case_id": "SYS-OPS-CITY-RUNTIME",
+          "assertions": [
+            {
+              "id": "cov90-sys-bridge-ops-city-runtime.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".status==\"pass\""
+              },
+              "rule": "Runs actual SYS-OPS-CITY-RUNTIME test body: supplied City mail/identity images and running application join same isolated network; City service creation predates application creation; actual mail observation and issuer discovery are reachable with matching issuer; initial service readiness order and every application connection remain unproved",
+              "workorder_refs": [
+                {
+                  "task_id": "02_SYS-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "21.2",
+                    "21.8",
+                    "21.11"
+                  ]
+                }
+              ],
+              "scope_claims": {
+                "21.2": "partial",
+                "21.8": "partial",
+                "21.11": "partial"
+              }
+            }
+          ]
+        }
+      ],
+      "expect": "supplied City mail/identity images and running application join same isolated network; City service creation predates application creation; actual mail observation and issuer discovery are reachable with matching issuer; initial service readiness order and every application connection remain unproved",
+      "supplement": "docs/evaluation-supplements/FND-SYS-EVAL-002.md",
+      "requires_fixture": false,
+      "inherited_scope_claims": {
+        "21.2": "partial",
+        "21.8": "partial",
+        "21.11": "partial"
+      }
+    }
+  ]
+}
