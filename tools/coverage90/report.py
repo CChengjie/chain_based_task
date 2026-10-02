@@ -6,6 +6,9 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from integrate import ROOT, TASKS, assertions
 
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools'))
+from evaluation_layout import path as evaluation_path, relative as evaluation_relative
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('--threshold',type=float,default=90);ap.add_argument('--skip-native-validation',action='store_true');args=ap.parse_args()
     out=ROOT/'docs/evaluation-results/coverage90';out.mkdir(parents=True,exist_ok=True)
@@ -22,7 +25,7 @@ def main():
         p=ROOT/'compressed-chains'/task;e=p/'evaluation';trace=out/(task+'-trace.json')
         validation=validations.get(task)
         subprocess.run(['ruby',str(ROOT/'tools/trace-evaluator.rb'),'--task',str(p),'--json',str(trace),'--markdown',str(trace.with_suffix('.md'))],check=True,capture_output=True,text=True)
-        tr=json.loads(trace.read_text());cases=json.loads((e/'cases.json').read_text());direct=defaultdict(dict)
+        tr=json.loads(trace.read_text());cases=json.loads((evaluation_path(e, 'cases.json')).read_text());direct=defaultdict(dict)
         for case in cases['cases']:
             for a in assertions(case):
                 refs=a.get('workorder_refs',[])+(a.get('source',{}).get('provisions',[]) if isinstance(a.get('source',{}).get('provisions',[]),list) else [])
@@ -35,7 +38,7 @@ def main():
             record={**row,'precise_assertions':linked,'has_precise_case':bool(linked),'full_semantic_closure':'not_certified'}
             rows.append(record);sources[key[0]].append(record)
         metric=lambda rs:{'total':len(rs),'with_precise_cases':sum(r['has_precise_case'] for r in rs),'percent':round(100*sum(r['has_precise_case'] for r in rs)/len(rs),2),'gate':sum(r['has_precise_case'] for r in rs)/len(rs)*100>args.threshold}
-        entry={'task_id':task,'current':metric(sources[task]),'cumulative':metric(rows),'per_source':{t:metric(rs) for t,rs in sources.items()},'case_count':len(cases['cases']),'assertion_count':sum(len(list(assertions(c))) for c in cases['cases']),'native_validation':{'exit_code':validation.returncode,'output':validation.stdout.strip()+validation.stderr.strip()} if validation else 'not_run','definition_sha256':{f:hashlib.sha256((e/f).read_bytes()).hexdigest() for f in ['cases.json','manifest.json','contract-evaluators.json','run.sh']},'ledger':str((out/(task+'-ledger.json')).relative_to(ROOT))}
+        entry={'task_id':task,'current':metric(sources[task]),'cumulative':metric(rows),'per_source':{t:metric(rs) for t,rs in sources.items()},'case_count':len(cases['cases']),'assertion_count':sum(len(list(assertions(c))) for c in cases['cases']),'native_validation':{'exit_code':validation.returncode,'output':validation.stdout.strip()+validation.stderr.strip()} if validation else 'not_run','definition_sha256':{f:hashlib.sha256((evaluation_path(e, f)).read_bytes()).hexdigest() for f in ['cases.json','manifest.json','contract-evaluators.json','run.sh']},'ledger':str((out/(task+'-ledger.json')).relative_to(ROOT))}
         result['tasks'].append(entry)
         (out/(task+'-ledger.json')).write_text(json.dumps({'task_id':task,'rows':rows},ensure_ascii=False,indent=2)+'\n')
     result['target_met']=all(r['current']['gate'] and r['cumulative']['gate'] and (args.skip_native_validation or r['native_validation']['exit_code']==0) for r in result['tasks'])

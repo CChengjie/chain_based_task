@@ -25,7 +25,9 @@ abort 'missing --task' unless options[:task]
 task_dir = File.expand_path(options[:task])
 dag_path = File.join(task_dir, 'R/contract-dag.yaml')
 evaluation_dir = File.join(task_dir, 'evaluation')
-read_json = ->(name) { JSON.parse(File.read(File.join(evaluation_dir, name))) }
+layout_file = File.join(evaluation_dir, 'config/layout.json')
+layout = File.file?(layout_file) ? JSON.parse(File.read(layout_file)).fetch('paths') : {}
+read_json = ->(name) { JSON.parse(File.read(File.join(evaluation_dir, layout.fetch(name, name)))) }
 dag = YAML.safe_load(File.read(dag_path), permitted_classes: [Date, Time], aliases: true)
 manifest = read_json.call('manifest.json')
 projection = read_json.call('contract-evaluators.json')

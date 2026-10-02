@@ -6,11 +6,11 @@ export LC_ALL=C
 
 EVAL_ROOT="$(cd "$(dirname "$0")" && pwd)"
 TASK_ROOT="$(cd "$EVAL_ROOT/.." && pwd)"
-MANIFEST_FILE="$EVAL_ROOT/manifest.json"
-CASES_FILE="$EVAL_ROOT/cases.json"
-POLICY_FILE="$EVAL_ROOT/policy.json"
-BASELINE_FILE="$EVAL_ROOT/baseline.json"
-CONTRACT_EVALUATORS_FILE="$EVAL_ROOT/contract-evaluators.json"
+MANIFEST_FILE="$EVAL_ROOT/config/manifest.json"
+CASES_FILE="$EVAL_ROOT/config/cases.json"
+POLICY_FILE="$EVAL_ROOT/config/policy.json"
+BASELINE_FILE="$EVAL_ROOT/config/baseline.json"
+CONTRACT_EVALUATORS_FILE="$EVAL_ROOT/config/contract-evaluators.json"
 EVIDENCE_ROOT_DEFAULT="$EVAL_ROOT/evidence"
 MODE=candidate
 CANDIDATE_ROOT=
@@ -168,7 +168,7 @@ validate_config() {
     (.health_path|type=="string" and length>0) and (.readiness_path|type=="string") and
     (.case_order|type=="array") and (.current_cases|type=="array") and (.inherited_cases|type=="array") and (.control_cases|type=="array") and
     (([.current_cases[],.inherited_cases[],.control_cases[]]|length) == ([.current_cases[],.inherited_cases[],.control_cases[]]|unique|length)) and
-    (.reference_hash|type=="object") and .contract_evaluators=="contract-evaluators.json" and
+    (.reference_hash|type=="object") and .contract_evaluators=="config/contract-evaluators.json" and
     .behavior=="R/work-order.md" and .contract_dag=="R/contract-dag.yaml" and
     .contract_evaluators_sha256==$contract_hash and .runner_sha256==$runner_hash and .policy_sha256==$policy_hash
   ' "$MANIFEST_FILE" >/dev/null || return 1
@@ -488,7 +488,7 @@ validate_config_v5() {
     (.case_order|type=="array") and (.current_cases|type=="array") and (.inherited_cases|type=="array") and (.control_cases|type=="array") and
     (([.current_cases[],.inherited_cases[],.control_cases[]]|length)==([.current_cases[],.inherited_cases[],.control_cases[]]|unique|length)) and
     (([.case_order[]]|sort)==([.current_cases[],.inherited_cases[],.control_cases[]]|sort)) and
-    (.contract_evaluators=="contract-evaluators.json") and (.behavior==null or (.behavior|safe_path)) and (.contract_dag|safe_path) and
+    (.contract_evaluators=="config/contract-evaluators.json") and (.behavior==null or (.behavior|safe_path)) and (.contract_dag|safe_path) and
     (.contract_evaluators_sha256==$contract_hash) and (.runner_sha256==$runner_hash) and (.policy_sha256==$policy_hash) and
     (.reference_hash|type=="object")
   ' "$MANIFEST_FILE" >/dev/null || return 1
@@ -896,7 +896,7 @@ validate_config_v5() {
   [[ "$(jq -r '.sources.dag.sha256' "$CONTRACT_EVALUATORS_FILE")" == "$(file_hash "$TASK_ROOT/$dag_path")" ]] || return 1
   [[ "$(jq -r '.source_hashes.behavior' "$BASELINE_FILE")" == "$(jq -r '.sources.behavior.sha256' "$CONTRACT_EVALUATORS_FILE")" ]] || return 1
   [[ "$(jq -r '.source_hashes.dag' "$BASELINE_FILE")" == "$(jq -r '.sources.dag.sha256' "$CONTRACT_EVALUATORS_FILE")" ]] || return 1
-  [[ "$(jq -r '.evaluator_artifacts_sha256["parse_delivery_notes.rb"]' "$MANIFEST_FILE")" == "$(file_hash "$EVAL_ROOT/parse_delivery_notes.rb")" ]] || return 1
+  [[ "$(jq -r '.evaluator_artifacts_sha256["runtime/parse_delivery_notes.rb"]' "$MANIFEST_FILE")" == "$(file_hash "$EVAL_ROOT/runtime/parse_delivery_notes.rb")" ]] || return 1
   # coverage90 helper binding: altered adapters invalidate saved evidence.
   while IFS=$'\t' read -r artifact digest; do
     [[ "$artifact" != /* && "$artifact" != *..* && "$digest" == "$(file_hash "$EVAL_ROOT/$artifact")" ]] || return 1
@@ -1268,7 +1268,7 @@ validate_legacy_config() {
     ((.control_cases // [])|type=="array") and
     (([.current_cases[],.inherited_cases[],(.control_cases // [])[]]|length)==
       ([.current_cases[],.inherited_cases[],(.control_cases // [])[]]|unique|length)) and
-    (.contract_evaluators=="contract-evaluators.json") and
+    (.contract_evaluators=="config/contract-evaluators.json") and
     (.behavior|type=="string" and length>0 and ((startswith("/")|not)) and ((contains("..")|not))) and
     (.contract_dag|type=="string" and length>0 and ((startswith("/")|not)) and ((contains("..")|not))) and
     (.contract_evaluators_sha256==$contract_hash) and (.runner_sha256==$runner_hash) and
@@ -2174,7 +2174,7 @@ EOF
   runtime_source_compose_file="$compose_file"
   # Deployment resources belong exclusively to this run.
   compose_run config --format json > "$work_dir/coverage90-original-compose.json" || { note_failure 3 runtime.compose "cannot resolve deployment"; exit 20; }
-  python3 "$EVAL_ROOT/prepare_compose.py" "$work_dir/coverage90-original-compose.json" "$work_dir/coverage90-compose.json" "$project" --fixture "$EVAL_ROOT/workflow_target.py" || { note_failure 3 runtime.compose "cannot prepare owned deployment"; exit 20; }
+  python3 "$EVAL_ROOT/runtime/prepare_compose.py" "$work_dir/coverage90-original-compose.json" "$work_dir/coverage90-compose.json" "$project" --fixture "$EVAL_ROOT/runtime/workflow_target.py" || { note_failure 3 runtime.compose "cannot prepare owned deployment"; exit 20; }
   compose_file="$work_dir/coverage90-compose.json"
   workflow_fixture_port=
   compose_services() { compose_run config --services 2>/dev/null; }
@@ -2403,7 +2403,7 @@ EOF
     local poll_bindings="$work_dir/poll-predicate-bindings.json"
     printf '%s\n' '{}' > "$poll_bindings"
     if [[ "$poll_predicate" == *'{{'* ]]; then
-      poll_predicate="$(python3 "$EVAL_ROOT/predicate_adapter.py" --predicate "$poll_predicate" --saved-dir "$work_dir" --generated "$work_dir/generated-predicate-values.json" --bindings-file "$poll_bindings" 2> "$work_dir/poll-adapter.err")" || { last_error="blocked_by_fixture: poll saved observation unavailable"; return 1; }
+      poll_predicate="$(python3 "$EVAL_ROOT/runtime/predicate_adapter.py" --predicate "$poll_predicate" --saved-dir "$work_dir" --generated "$work_dir/generated-predicate-values.json" --bindings-file "$poll_bindings" 2> "$work_dir/poll-adapter.err")" || { last_error="blocked_by_fixture: poll saved observation unavailable"; return 1; }
     fi
     last_poll_elapsed=0
     [[ -z "$poll_seconds" ]] || poll_deadline=$((poll_started + poll_seconds))
@@ -2426,7 +2426,7 @@ EOF
     if [[ "$body" == *'{{fixture.base64_over_attachment_limit}}'* ]]; then
       body_file="$work_dir/attachment-oversize-$sequence.json"
       printf '%s' "$body" > "$work_dir/attachment-template.json"
-      python3 "$EVAL_ROOT/fixture_payload.py" --template "$work_dir/attachment-template.json" --output "$body_file" --limit "${ATTACHMENT_MAX_BYTES:-26214400}" || { last_error="blocked_by_fixture: attachment payload generation failed"; return 1; }
+      python3 "$EVAL_ROOT/runtime/fixture_payload.py" --template "$work_dir/attachment-template.json" --output "$body_file" --limit "${ATTACHMENT_MAX_BYTES:-26214400}" || { last_error="blocked_by_fixture: attachment payload generation failed"; return 1; }
       body=
     fi
     [[ -n "$body" ]] && body="$(expand_runtime_value "$body")" || { [[ -z "$body" ]] || return 1; }
@@ -2479,7 +2479,7 @@ EOF
     local sink_mode sink_headers auth_fixture token_file bearer_token
     sink_mode="$(jq -r '.request.sink_signature // empty' <<< "$step")"
     if [[ -n "$sink_mode" ]]; then
-      sink_headers="$(printf '%s' "$body" | ruby "$EVAL_ROOT/sink-signature.rb" "$sink_mode")" || { last_error="sink signature fixture unavailable"; return 1; }
+      sink_headers="$(printf '%s' "$body" | ruby "$EVAL_ROOT/runtime/sink-signature.rb" "$sink_mode")" || { last_error="sink signature fixture unavailable"; return 1; }
       while IFS=$'\t' read -r header_name header_value; do
         set -- "$@" --header "$header_name: $header_value"
       done < <(jq -r 'to_entries[] | [.key,.value] | @tsv' <<< "$sink_headers")
@@ -2833,7 +2833,7 @@ EOF
         fi
         # coverage90 variant deployment isolation: initial and alternate
         # deployments share owned network keys/names and workflow bindings.
-        python3 "$EVAL_ROOT/prepare_compose.py" "$variant_config_raw" "$work_dir/startup-variant-$sequence-owned.json" "$project" --fixture "$EVAL_ROOT/workflow_target.py" || {
+        python3 "$EVAL_ROOT/runtime/prepare_compose.py" "$variant_config_raw" "$work_dir/startup-variant-$sequence-owned.json" "$project" --fixture "$EVAL_ROOT/runtime/workflow_target.py" || {
           last_process_state=compose_config_failed
           last_process_exit_code=1
           last_status=1
@@ -3207,7 +3207,7 @@ EOF
     local predicate_bindings="$work_dir/assertion-predicate-$sequence-bindings.json"
     printf '%s\n' '{}' > "$predicate_bindings"
     if [[ "$predicate" == *'{{'* ]]; then
-      if ! predicate="$(python3 "$EVAL_ROOT/predicate_adapter.py" --predicate "$predicate" --saved-dir "$work_dir" --generated "$work_dir/generated-predicate-values.json" --bindings-file "$predicate_bindings" 2> "$work_dir/predicate-adapter.err")"; then
+      if ! predicate="$(python3 "$EVAL_ROOT/runtime/predicate_adapter.py" --predicate "$predicate" --saved-dir "$work_dir" --generated "$work_dir/generated-predicate-values.json" --bindings-file "$predicate_bindings" 2> "$work_dir/predicate-adapter.err")"; then
         record "$id" SKIPPED "$stage" "required typed observation" "unavailable" "BLOCKED_BY_FIXTURE: predicate saved observation unavailable or unsupported" false
         return 0
       fi
@@ -3712,7 +3712,7 @@ RUBY
           expected="$predicate"
           if [[ "$(jq -r '.source.parser // empty' <<< "$assertion")" == fenced_yaml ]]; then
             yaml_json="$work_dir/delivery-notes-parsed.json"
-            if ruby "$EVAL_ROOT/parse_delivery_notes.rb" "$last_static_target" > "$yaml_json" && jq -e "$predicate" "$yaml_json" >/dev/null 2>&1; then matched=true; actual="fenced YAML predicate satisfied"; else actual="fenced YAML predicate failed"; fi
+            if ruby "$EVAL_ROOT/runtime/parse_delivery_notes.rb" "$last_static_target" > "$yaml_json" && jq -e "$predicate" "$yaml_json" >/dev/null 2>&1; then matched=true; actual="fenced YAML predicate satisfied"; else actual="fenced YAML predicate failed"; fi
           elif [[ -f "$last_static_target" ]] && jq -e "$predicate" "$last_static_target" >/dev/null 2>&1; then matched=true; actual="predicate satisfied"; else actual="predicate failed"; fi
           ;;
         *) record "$id" ERROR "$stage" "path, text, or json" "$type" "unsupported static assertion type" true; note_failure 5 "$id" "unsupported static assertion type"; return ;;
@@ -3748,43 +3748,43 @@ RUBY
     current_effective_hard="$hard"
     type="$(jq -r '.type // empty' <<< "$assertion")"
     assertion_source_kind="$(jq -r '.source.kind // empty' <<< "$assertion")"
-    if [[ "$current_case" == cov90-data-docs-* && "$type" == json && "$last_status" == 200 ]] && [[ "$(printf '%s' "$last_body" | ruby "$EVAL_ROOT/docs-observation.rb" "$last_status")" == blocked_by_observation ]]; then
+    if [[ "$current_case" == cov90-data-docs-* && "$type" == json && "$last_status" == 200 ]] && [[ "$(printf '%s' "$last_body" | ruby "$EVAL_ROOT/runtime/docs-observation.rb" "$last_status")" == blocked_by_observation ]]; then
       record "$id2" SKIPPED "$stage" "supported documentation observation adapter" "alternative legal format" "BLOCKED_BY_OBSERVATION: unsupported documentation format" false
       return 0
     fi
-    if [[ "$current_case" == cov90-data-docs-* && "$type" == json && "$last_status" == 200 ]] && [[ "$(printf '%s' "$last_body" | ruby "$EVAL_ROOT/docs-observation.rb" "$last_status")" == blocked_by_observation ]]; then
+    if [[ "$current_case" == cov90-data-docs-* && "$type" == json && "$last_status" == 200 ]] && [[ "$(printf '%s' "$last_body" | ruby "$EVAL_ROOT/runtime/docs-observation.rb" "$last_status")" == blocked_by_observation ]]; then
       record "$id2" SKIPPED "$stage" "supported documentation observation adapter" "alternative legal format" "BLOCKED_BY_OBSERVATION: unsupported documentation format" false
       return 0
     fi
-    if [[ "$current_case" == cov90-data-docs-* && "$type" == json && "$last_status" == 200 ]] && [[ "$(printf '%s' "$last_body" | ruby "$EVAL_ROOT/docs-observation.rb" "$last_status")" == blocked_by_observation ]]; then
+    if [[ "$current_case" == cov90-data-docs-* && "$type" == json && "$last_status" == 200 ]] && [[ "$(printf '%s' "$last_body" | ruby "$EVAL_ROOT/runtime/docs-observation.rb" "$last_status")" == blocked_by_observation ]]; then
       record "$id2" SKIPPED "$stage" "supported documentation observation adapter" "alternative legal format" "BLOCKED_BY_OBSERVATION: unsupported documentation format" false
       return 0
     fi
-    if [[ "$current_case" == cov90-data-docs-* && "$type" == json && "$last_status" == 200 ]] && [[ "$(printf '%s' "$last_body" | ruby "$EVAL_ROOT/docs-observation.rb" "$last_status")" == blocked_by_observation ]]; then
+    if [[ "$current_case" == cov90-data-docs-* && "$type" == json && "$last_status" == 200 ]] && [[ "$(printf '%s' "$last_body" | ruby "$EVAL_ROOT/runtime/docs-observation.rb" "$last_status")" == blocked_by_observation ]]; then
       record "$id2" SKIPPED "$stage" "supported documentation observation adapter" "alternative legal format" "BLOCKED_BY_OBSERVATION: unsupported documentation format" false
       return 0
     fi
-    if [[ "$current_case" == cov90-data-docs-* && "$type" == json && "$last_status" == 200 ]] && [[ "$(printf '%s' "$last_body" | ruby "$EVAL_ROOT/docs-observation.rb" "$last_status")" == blocked_by_observation ]]; then
+    if [[ "$current_case" == cov90-data-docs-* && "$type" == json && "$last_status" == 200 ]] && [[ "$(printf '%s' "$last_body" | ruby "$EVAL_ROOT/runtime/docs-observation.rb" "$last_status")" == blocked_by_observation ]]; then
       record "$id2" SKIPPED "$stage" "supported documentation observation adapter" "alternative legal format" "BLOCKED_BY_OBSERVATION: unsupported documentation format" false
       return 0
     fi
-    if [[ "$current_case" == cov90-data-docs-* && "$type" == json && "$last_status" == 200 ]] && [[ "$(printf '%s' "$last_body" | ruby "$EVAL_ROOT/docs-observation.rb" "$last_status")" == blocked_by_observation ]]; then
+    if [[ "$current_case" == cov90-data-docs-* && "$type" == json && "$last_status" == 200 ]] && [[ "$(printf '%s' "$last_body" | ruby "$EVAL_ROOT/runtime/docs-observation.rb" "$last_status")" == blocked_by_observation ]]; then
       record "$id2" SKIPPED "$stage" "supported documentation observation adapter" "alternative legal format" "BLOCKED_BY_OBSERVATION: unsupported documentation format" false
       return 0
     fi
-    if [[ "$current_case" == cov90-data-docs-* && "$type" == json && "$last_status" == 200 ]] && [[ "$(printf '%s' "$last_body" | ruby "$EVAL_ROOT/docs-observation.rb" "$last_status")" == blocked_by_observation ]]; then
+    if [[ "$current_case" == cov90-data-docs-* && "$type" == json && "$last_status" == 200 ]] && [[ "$(printf '%s' "$last_body" | ruby "$EVAL_ROOT/runtime/docs-observation.rb" "$last_status")" == blocked_by_observation ]]; then
       record "$id2" SKIPPED "$stage" "supported documentation observation adapter" "alternative legal format" "BLOCKED_BY_OBSERVATION: unsupported documentation format" false
       return 0
     fi
-    if [[ "$current_case" == cov90-data-docs-* && "$type" == json && "$last_status" == 200 ]] && [[ "$(printf '%s' "$last_body" | ruby "$EVAL_ROOT/docs-observation.rb" "$last_status")" == blocked_by_observation ]]; then
+    if [[ "$current_case" == cov90-data-docs-* && "$type" == json && "$last_status" == 200 ]] && [[ "$(printf '%s' "$last_body" | ruby "$EVAL_ROOT/runtime/docs-observation.rb" "$last_status")" == blocked_by_observation ]]; then
       record "$id2" SKIPPED "$stage" "supported documentation observation adapter" "alternative legal format" "BLOCKED_BY_OBSERVATION: unsupported documentation format" false
       return 0
     fi
-    if [[ "$current_case" == cov90-data-docs-* && "$type" == json && "$last_status" == 200 ]] && [[ "$(printf '%s' "$last_body" | ruby "$EVAL_ROOT/docs-observation.rb" "$last_status")" == blocked_by_observation ]]; then
+    if [[ "$current_case" == cov90-data-docs-* && "$type" == json && "$last_status" == 200 ]] && [[ "$(printf '%s' "$last_body" | ruby "$EVAL_ROOT/runtime/docs-observation.rb" "$last_status")" == blocked_by_observation ]]; then
       record "$id2" SKIPPED "$stage" "supported documentation observation adapter" "alternative legal format" "BLOCKED_BY_OBSERVATION: unsupported documentation format" false
       return 0
     fi
-    if [[ "$current_case" == cov90-data-docs-* && "$type" == json && "$last_status" == 200 ]] && [[ "$(printf '%s' "$last_body" | ruby "$EVAL_ROOT/docs-observation.rb" "$last_status")" == blocked_by_observation ]]; then
+    if [[ "$current_case" == cov90-data-docs-* && "$type" == json && "$last_status" == 200 ]] && [[ "$(printf '%s' "$last_body" | ruby "$EVAL_ROOT/runtime/docs-observation.rb" "$last_status")" == blocked_by_observation ]]; then
       record "$id2" SKIPPED "$stage" "supported documentation observation adapter" "alternative legal format" "BLOCKED_BY_OBSERVATION: unsupported documentation format" false
       return 0
     fi
@@ -4010,7 +4010,7 @@ RUBY
       local state_bindings="$work_dir/state-predicate-bindings.json"
       printf '%s\n' '{}' > "$state_bindings"
       if [[ "$state_predicate" == *'{{'* ]]; then
-        state_predicate="$(python3 "$EVAL_ROOT/predicate_adapter.py" --predicate "$state_predicate" --saved-dir "$work_dir" --generated "$work_dir/generated-predicate-values.json" --bindings-file "$state_bindings" 2> "$work_dir/state-adapter.err")" || { record_unrun_request "$step" "BLOCKED_BY_FIXTURE: terminal-state saved observation unavailable"; return 0; }
+        state_predicate="$(python3 "$EVAL_ROOT/runtime/predicate_adapter.py" --predicate "$state_predicate" --saved-dir "$work_dir" --generated "$work_dir/generated-predicate-values.json" --bindings-file "$state_bindings" 2> "$work_dir/state-adapter.err")" || { record_unrun_request "$step" "BLOCKED_BY_FIXTURE: terminal-state saved observation unavailable"; return 0; }
       fi
       if [[ -n "$state_predicate" && "$last_status" == 200 ]] && ! jq -e --slurpfile bindings "$state_bindings" "$state_predicate" "$last_response_file" >/dev/null 2>&1; then
         record_unrun_request "$step" "BLOCKED_BY_OBSERVATION_BUDGET: required terminal state was not observed; this budget is not a product SLA"
@@ -4025,7 +4025,7 @@ RUBY
 
   advance_benchmark_clock() {
     [[ "$TASK_ID" == 05_AUT-CUMULATIVE ]] || return 0
-    python3 "$EVAL_ROOT/compose_clock.py" --project "$project" --file "$compose_file" --app "$app_service" --benchmark-base "$initial_benchmark_now" --started-at-monotonic "$benchmark_clock_origin" --owned-root "$work_dir" --advance-only >> "$evidence_dir/business-clock-observations.jsonl" || { note_failure 3 fixture.clock "cannot advance owned business clock"; return 1; }
+    python3 "$EVAL_ROOT/runtime/compose_clock.py" --project "$project" --file "$compose_file" --app "$app_service" --benchmark-base "$initial_benchmark_now" --started-at-monotonic "$benchmark_clock_origin" --owned-root "$work_dir" --advance-only >> "$evidence_dir/business-clock-observations.jsonl" || { note_failure 3 fixture.clock "cannot advance owned business clock"; return 1; }
   }
 
   database_snapshot_psql() {
@@ -4303,10 +4303,10 @@ end
           last_request_file="$requests_dir/python-case-$sequence.json"
           jq -n --arg candidate "$candidate_physical" --arg project "$project" --arg compose "$compose_file" '{candidate:$candidate,compose:["docker","compose","--project-name",$project,"--file",$compose],network:($project+"-default"),env:env}' > "$work_dir/foundation-context.json"
           if [[ "$TASK_ID" == 05_AUT-CUMULATIVE ]]; then
-            jq --arg helper "$EVAL_ROOT/compose_clock.py" --arg project "$project" --arg file "$compose_file" --arg app "$app_service" --arg base "$initial_benchmark_now" --arg started "$benchmark_clock_origin" --arg owned "$work_dir" '.compose=["python3",$helper,"--project",$project,"--file",$file,"--app",$app,"--benchmark-base",$base,"--started-at-monotonic",$started,"--owned-root",$owned,"--"]' "$work_dir/foundation-context.json" > "$work_dir/foundation-context.tmp"
+            jq --arg helper "$EVAL_ROOT/runtime/compose_clock.py" --arg project "$project" --arg file "$compose_file" --arg app "$app_service" --arg base "$initial_benchmark_now" --arg started "$benchmark_clock_origin" --arg owned "$work_dir" '.compose=["python3",$helper,"--project",$project,"--file",$file,"--app",$app,"--benchmark-base",$base,"--started-at-monotonic",$started,"--owned-root",$owned,"--"]' "$work_dir/foundation-context.json" > "$work_dir/foundation-context.tmp"
             mv "$work_dir/foundation-context.tmp" "$work_dir/foundation-context.json"
           fi
-          if ! python3 "$EVAL_ROOT/foundation/sys_case_adapter.py" --case-id "$(jq -r '.case_id' <<< "$step")" --base-url "http://127.0.0.1:$port" --context-json "$work_dir/foundation-context.json" > "$last_response_file" 2> "$work_dir/python-case-$sequence.err"; then
+          if ! python3 "$EVAL_ROOT/runtime/foundation/sys_case_adapter.py" --case-id "$(jq -r '.case_id' <<< "$step")" --base-url "http://127.0.0.1:$port" --context-json "$work_dir/foundation-context.json" > "$last_response_file" 2> "$work_dir/python-case-$sequence.err"; then
             printf '%s\n' '{"status":"error","detail":"SYS adapter rejected case or failed; see redacted stderr receipt"}' > "$last_response_file"
           fi
           last_body="$(cat "$last_response_file")";last_status=200;last_error=

@@ -70,6 +70,8 @@ def audit(config_path, report_paths=()):
     config_path = Path(config_path).resolve()
     config = read(config_path)
     base = config_path.parent
+    if base.name == "config" and (base / "layout.json").is_file():
+        base = base.parent
     resolve = lambda value: (base / value).resolve()
     errors, warnings = [], []
     require = lambda condition, message: errors.append(message) if not condition else None

@@ -8,7 +8,7 @@
 
 向执行者提供节点目录、当前 workorder、继承来源、reference/B，以及允许使用的运行环境。可使用仓库 skill `.agents/skills/workorder-evaluator/SKILL.md`，或复制 [可复用任务指令](templates/workorder-evaluator/task-prompt.md)。
 
-新节点从 [workflow.example.json](templates/workorder-evaluator/workflow.example.json) 复制配置到自己的 `evaluation/workflow.json`，按实际文档声明独立表格和 registry。不要复制 SYS 的 417 项、接口、role 或 case ID。已有格式不同的 DAG 先写 adapter，禁止仅改哈希宣称已迁移。
+新节点从 [workflow.example.json](templates/workorder-evaluator/workflow.example.json) 复制配置到自己的 `evaluation/config/workflow.json`（按节点目录规范设置路径基准），按实际文档声明独立表格和 registry。不要复制 SYS 的 417 项、接口、role 或 case ID。已有格式不同的 DAG 先写 adapter，禁止仅改哈希宣称已迁移。
 
 ```mermaid
 flowchart LR
@@ -32,7 +32,7 @@ flowchart LR
 | 环境 | 启动入口、外部服务、网络、可用时钟/故障/数据/权限夹具、资源预算 |
 | 旧评测 | registry、DAG、账本、报告；保留其版本，先查是否仍对应当前来源 |
 
-建议每个节点有 `evaluation/workflow.json`、`contract-dag.json`、`coverage-plan.json/md`、case registries、执行 adapter 和单一 `run.sh`。若仓库已有自己的 schema，保留并用 adapter 接入。共享的补充索引和结果文档放在 `docs/`；历史报告与当前报告分开。
+建议每个节点将 workflow、契约与 case registries 放在 `evaluation/config/`，coverage-plan 放在 `evaluation/review/`，执行 adapter 放在 `evaluation/runtime/`，保留单一 `evaluation/run.sh`。若仓库已有自己的 schema，保留并用 adapter 接入。共享的补充索引和结果文档放在 `docs/`；历史报告与当前报告分开。
 
 ## 1. 固定来源和适用范围
 
@@ -120,7 +120,7 @@ Case 记录 `depends_on`、`fixture_ids`、真实 callable/entrypoint、`mutates
 
 ```sh
 python3 tools/workorder-pipeline.py \
-  --config specification-first/episodes/C311-REF-SYS/evaluation/workflow.json \
+  --config specification-first/episodes/C311-REF-SYS/evaluation/config/workflow.json \
   --report docs/evaluation-results/SYS-reference-final.json \
   --json /tmp/sys-workflow-audit.json \
   --markdown /tmp/sys-workflow-audit.md
@@ -229,3 +229,6 @@ CMP、AUT 按各自目录替换，不改执行入口。外部 token/服务由本
 来源关联列表必须排序，连续两次生成 cases、manifest 和 projection 应得到相同指纹。CASE90 的验证记录在 `docs/evaluation-results/coverage90/canonical-build-verification.json`；固定来源顺序不能改变请求、判定条件或执行顺序。
 
 `patch_runners.py` 已接入 `diagnostic_aggregation_patch.py`。离线重汇总只允许为**未选 case**补充 NOT_EVALUATED；选中断言无真实收据时必须拒绝，不能补 PASS。保留原始聚合错误、运行指纹和断言文件；派生结果另写，不覆盖原始结果。实际产品执行后只修统计或来源顺序时，不把历史指纹结果冒充最新定义的全量校准。
+
+
+节点内部目录规范见 [NODE-EVAL-LAYOUT-001](node-evaluation-layout.md)。evaluation 保留在各节点原目录中，根目录保留 run.sh，文件按 config/runtime/tools/review/history 分类。

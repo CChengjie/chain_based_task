@@ -8,9 +8,9 @@ ROOT = Path(__file__).resolve().parents[3]
 PACKAGE = ROOT / 'compressed-chains/05_AUT-CUMULATIVE'
 OUT = Path(__file__).resolve().parent
 TASK = PACKAGE.name
-review = json.loads((PACKAGE/'evaluation/locator-assertion-review.json').read_text())
+review = json.loads((PACKAGE/'evaluation/review/locator-assertion-review.json').read_text())
 sources = {r['locator']:r['source'] for r in review['rows']}
-projection = json.loads((PACKAGE/'evaluation/contract-evaluators.json').read_text())
+projection = json.loads((PACKAGE/'evaluation/config/contract-evaluators.json').read_text())
 owners = {}
 for n in projection['nodes']:
     for ref in n.get('requirement_source_refs',[]):
@@ -690,7 +690,7 @@ def write():
         if b['case_id'] is None:raise ValueError('Unassigned assertion '+b['assertion_id'])
     (OUT/'cases.json').write_text(json.dumps({'schema':'c311-evaluation-cases-v5','task_id':TASK,'cases':cases},ensure_ascii=False,indent=2)+'\n')
     reuse=[]
-    existing=json.loads((PACKAGE/'evaluation/cases.json').read_text())
+    existing=json.loads((PACKAGE/'evaluation/config/cases.json').read_text())
     for c in existing['cases']:
         for s in c['steps']:
             for r in s.get('requests',[s]):

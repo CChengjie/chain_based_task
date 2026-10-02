@@ -1,53 +1,17 @@
-# SYS work-order-bound evaluator
+# 节点评测目录
 
-`run.sh` remains the single entry point:
+评测包保留在原节点的 `evaluation/` 中。从节点目录运行 `bash evaluation/run.sh`；原有参数保持有效。
 
-```sh
-./evaluation/run.sh --validate-only
-./evaluation/run.sh --candidate ref-answer/customer-system
-./evaluation/run.sh --candidate B/customer-system
-```
+| 目录 | 用途 |
+| --- | --- |
+| config/ | cases、契约/DAG、manifest、policy、baseline、workflow 和文件路径索引 |
+| runtime/ | 执行代码、适配器及 foundation 复用包 |
+| tools/ | case 生成、绑定刷新和本地自检工具 |
+| review/ | 覆盖清单、补充关联、迁移与审查记录、原说明文档 |
+| history/ | 历史配置快照，内部文件内容原样保留 |
+| fixtures/ | 评测自有测试夹具 |
+| evidence/ | 实际运行证据 |
 
-Run from the SYS episode root. Candidate evaluation requires Docker and Python3
-with PyYAML. The evaluator launches an isolated candidate plus the supplied
-Mailpit/Keycloak fixtures on a private network with allocated ports. It cleans
-only its own containers/volumes/network. City certificates and realm claims are
-retained; callback addresses are relocated for isolation. See uniquely numbered
-`docs/evaluation-supplements/SYS-EVAL-001.md`, `002.md`, `003.md`, and `004.md`.
+分类目录按节点实际内容创建。`config/layout.json` 记录原根目录文件名与新路径。
 
-The gate checks the current work-order SHA, all 417 source locators, executable
-case IDs independently of registries, annex bindings, DAG structure, reciprocal
-links, registry fingerprints, ledger consistency and supplemental-index existence.
-Any changed work order/registry requires review and regeneration with
-`python3 evaluation/build_coverage_plan.py`. Generation does not certify coverage.
-
-`coverage-plan.md` lists every obligation's case, comparison type, source and
-specific remaining gap. JSON and `contract-dag.json` contain the corresponding
-machine-readable graph. Structural parent/child links do not transfer proof.
-`tested` is a complete-coverage declaration; `partial` is limited executable
-coverage; `planned` has no assertion; `blocked_by_fixture` names an absent control
-or observation. Raw old `deferred` case metadata is retained for audit, while the
-assessment distinguishes scoped evidence from a precise fixture blocker.
-`documented_context` is a definition or structural introduction, never a product pass.
-
-Reports keep declarations separate from pass/fail/blocked execution. An expanded
-reference can fail a stricter correct case: do not weaken a contract to force a
-pass. No full SYS score or 100-point claim is emitted. `--base-url` examines an
-already isolated deployment; operations needing Docker or City fixtures are
-blocked in that mode. `--report PATH` selects an output, otherwise ignored
-`evaluation/evidence/` is used.
-
-Checks include account boundaries, language precedence, role matrices, publication
-and rollback, CSV byte/field/order rules, actual reset messages, SMTP acceptance
-and outage/recovery, OIDC and signed SAML, seed state and password persistence,
-startup configuration, metrics/log secrecy, and database recovery. Exact expiry,
-all role revocation/scope changes, arbitrary network egress, hostile signed claim
-matrices and selected SMTP response codes still require stated fixtures.
-
-
-The reusable workflow is documented in `docs/workorder-evaluator-pipeline.md`.
-`workflow.json` configures the shared read-only trace/report audit. Future runs
-record a run ID and evaluator/source/fixture fingerprints before execution and
-check for changes afterward. Historical reports are never backfilled. Candidate
-content, live/transformed runtime, assertion scope and explicit execution
-prerequisites still require separate evidence; the legacy runner order is retained.
+本次整理不增加需求或改变 case 判断条件；历史证据不被改写为新版本通过证明。原详细说明位于 `review/previous-readme.md`，其中历史计数和运行结果应按原版本理解。

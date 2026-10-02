@@ -14,7 +14,7 @@ def patch_startup_variants(text, fixture=False):
         # then apply exactly the same ownership transform as initial startup.
         variant = variant.replace(marker, '''        # coverage90 variant deployment isolation: initial and alternate
         # deployments share owned network keys/names and workflow bindings.
-        python3 "$EVAL_ROOT/prepare_compose.py" "$variant_config_raw" "$work_dir/startup-variant-$sequence-owned.json" "$project"''' + (' --fixture "$EVAL_ROOT/workflow_target.py"' if fixture else '') + ''' || {
+        python3 "$EVAL_ROOT/runtime/prepare_compose.py" "$variant_config_raw" "$work_dir/startup-variant-$sequence-owned.json" "$project"''' + (' --fixture "$EVAL_ROOT/runtime/workflow_target.py"' if fixture else '') + ''' || {
           last_process_state=compose_config_failed
           last_process_exit_code=1
           last_status=1

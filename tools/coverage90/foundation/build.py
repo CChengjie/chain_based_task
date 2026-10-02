@@ -4,7 +4,7 @@ import json,copy,re,hashlib
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[3]
 OUT=Path(__file__).parent
-D=json.loads((ROOT/'compressed-chains/03_DATA-CUMULATIVE/evaluation/cases.json').read_text())
+D=json.loads((ROOT/'compressed-chains/03_DATA-CUMULATIVE/evaluation/config/cases.json').read_text())
 old={c['id']:c for c in D['cases']}
 new=[]; reused={}; mapping={}
 F='01_FND-CUMULATIVE'; S='02_SYS-CUMULATIVE'

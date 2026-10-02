@@ -4,7 +4,7 @@ bridgecases=[]
 SKIP={'SYS-OPS-DELIVERY-NOTES-FORMAT','SYS-OPS-DELIVERY-NOTES-SEED-ACCOUNTS','SYS-OPS-DELIVERY-NOTES-PROVISIONS','SYS-OPS-CLEAN-DRAFTS','SYS-OPS-SEED-ACCOUNTS','SYS-OPS-FUTURE-CONFIG-INDEPENDENCE','SYS-OPS-DELIVERY-NOTES','SYS-OPS-FUTURE-CONFIG'}
 EV=ROOT/'specification-first/episodes/C311-REF-SYS/evaluation'
 for name in ['cases.json','identity-cases.json','service-cases.json','external-cases.json','ops-cases.json']:
- for original in json.loads((EV/name).read_text())['cases']:
+ for original in json.loads((EV/'config'/name).read_text())['cases']:
   if original['id'] in SKIP:continue
   locs=[l for l,claim in original['provisions'].items() if claim!='deferred']
   if not locs:continue

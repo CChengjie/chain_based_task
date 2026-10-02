@@ -13,6 +13,9 @@ from pathlib import Path
 import yaml
 
 
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
+from evaluation_layout import path as evaluation_path, relative as evaluation_relative
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
@@ -50,8 +53,8 @@ def migrate(parent, child):
         if key not in edges:
             cd['edges'].append(copy.deepcopy(edge)); edges.add(key)
     cd['snapshot']['predecessor'] = {'task_id': pd['task_id'], 'contract_dag_sha256': parent_hash}
-    cd['generation']['inherited_inventory_migration'] = 'evaluation/inherited-source-migration.json'
-    projection_path = child / 'evaluation/contract-evaluators.json'
+    cd['generation']['inherited_inventory_migration'] = 'evaluation/' + evaluation_relative(child / 'evaluation', 'inherited-source-migration.json')
+    projection_path = evaluation_path(child / 'evaluation', 'contract-evaluators.json')
     projection = json.loads(projection_path.read_text())
     projected = {n['contract_id']: n for n in projection['nodes']}
     for node in cd['nodes']:
@@ -98,19 +101,21 @@ def main():
         if hashlib.sha256(parent_bytes).hexdigest() != report['parent_dag_sha256'] or digest(args.child / 'R/contract-dag.yaml') != report['old_child_dag_sha256']:
             raise ValueError('source DAG changed before apply; retry with frozen inputs')
         evaluation = args.child / 'evaluation'
-        archive = evaluation / 'historical-pre-inheritance'
+        archive = evaluation_path(evaluation, 'historical-pre-inheritance')
         archive.mkdir(exist_ok=True)
-        for path in (args.child / 'R/contract-dag.yaml', evaluation / 'contract-evaluators.json'):
+        for path in (args.child / 'R/contract-dag.yaml', evaluation_path(evaluation, 'contract-evaluators.json')):
             dest = archive / path.name
             if not dest.exists(): dest.write_bytes(path.read_bytes())
         dag_path = args.child / 'R/contract-dag.yaml'
         dag_path.write_text(yaml.safe_dump(dag, sort_keys=False, allow_unicode=True, width=1000))
         projection['sources']['dag']['sha256'] = digest(dag_path)
-        (evaluation / 'contract-evaluators.json').write_text(json.dumps(projection, indent=2, ensure_ascii=False) + '\n')
-        parent_snapshot = evaluation / ('inherited-parent-' + report['parent_dag_sha256'] + '.yaml')
+        (evaluation_path(evaluation, 'contract-evaluators.json')).write_text(json.dumps(projection, indent=2, ensure_ascii=False) + '\n')
+        snapshot_root = evaluation / 'history' if (evaluation / 'config/layout.json').is_file() else evaluation
+        snapshot_root.mkdir(exist_ok=True)
+        parent_snapshot = snapshot_root / ('inherited-parent-' + report['parent_dag_sha256'] + '.yaml')
         if not parent_snapshot.exists(): parent_snapshot.write_bytes(parent_bytes)
-        report['parent_snapshot_file'] = parent_snapshot.name
-        (evaluation / 'inherited-source-migration.json').write_text(json.dumps(report, indent=2, ensure_ascii=False) + '\n')
+        report['parent_snapshot_file'] = str(parent_snapshot.relative_to(evaluation))
+        (evaluation_path(evaluation, 'inherited-source-migration.json')).write_text(json.dumps(report, indent=2, ensure_ascii=False) + '\n')
     print(json.dumps({'applied': args.apply, **report}, ensure_ascii=False, indent=2))
 
 

@@ -6,6 +6,9 @@ import json
 from pathlib import Path
 import subprocess
 
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
+from evaluation_layout import path as evaluation_path, relative as evaluation_relative
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -27,8 +30,8 @@ def main():
         trace = json.loads(trace_path.read_text())
         summary = trace['summary']
         sources = summary['per_source_locator_metrics']
-        inputs = [task/'R/contract-dag.yaml', *(task/'evaluation'/f for f in ['run.sh','manifest.json','cases.json','contract-evaluators.json','policy.json'])]
-        inputs += [p for p in (task/'evaluation').iterdir() if p.is_file() and p.suffix in {'.py','.rb','.sh'}]
+        inputs = [task/'R/contract-dag.yaml', *(evaluation_path(task/'evaluation', f) for f in ['run.sh','manifest.json','cases.json','contract-evaluators.json','policy.json'])]
+        inputs += [p for p in (task/'evaluation/runtime').rglob('*') if p.is_file() and p.suffix in {'.py','.rb','.sh'}]
         hashes = {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest() for p in inputs}
         reports.append({'task_id':task_id,'gate':trace['status'],'errors':trace['errors'],
             'cases':summary['cases'],'assertions':summary['assertions'],
@@ -43,7 +46,7 @@ def main():
     for row in reports:
         stage = row['task_id'].split('_',1)[1].split('-',1)[0]
         task = ROOT/'compressed-chains'/row['task_id']
-        manifest = json.loads((task/'evaluation/manifest.json').read_text())
+        manifest = json.loads((evaluation_path(task/'evaluation', 'manifest.json')).read_text())
         for role, suffix in zip(('reference','B'), names.get(stage, ())):
             path = output/f'{stage}-{suffix}.json'
             if not path.exists(): continue

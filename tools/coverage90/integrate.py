@@ -5,6 +5,9 @@ from collections import defaultdict
 from pathlib import Path
 import yaml
 
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools'))
+from evaluation_layout import path as evaluation_path, relative as evaluation_relative
 ROOT = Path(__file__).resolve().parents[2]
 BASE = Path(__file__).resolve().parent
 TASKS = ['03_DATA-CUMULATIVE', '04_CMP-CUMULATIVE', '05_AUT-CUMULATIVE']
@@ -55,11 +58,11 @@ def bundle(cases, mapping, source=None):
 def integrate(task):
     stage = task.split('_')[1].split('-')[0]
     p=ROOT/'compressed-chains'/task; e=p/'evaluation'
-    archive=e/'historical-before-coverage90'
+    archive=evaluation_path(e, 'historical-before-coverage90')
     if not archive.exists():
         archive.mkdir()
         for name in ['cases.json','manifest.json','contract-evaluators.json','baseline.json','run.sh']:
-            shutil.copy2(e/name, archive/name)
+            shutil.copy2(evaluation_path(e, name), archive/name)
         shutil.copy2(p/'R/contract-dag.yaml', archive/'contract-dag.yaml')
     # Rebuild from the preserved input snapshot so removed/superseded bundle
     # cases do not survive repeated integrations.
@@ -92,7 +95,7 @@ def integrate(task):
     if not password:
         # Passwords must follow candidate fixture contracts, never a new product rule.
         password={'DATA':'SysEval!Staff2026','CMP':'correct-password','AUT':'correct-password'}[stage]
-    inherited_env=load(ROOT/'compressed-chains/03_DATA-CUMULATIVE/evaluation/manifest.json')['runtime']['env_defaults']
+    inherited_env=load(ROOT/'compressed-chains/03_DATA-CUMULATIVE/evaluation/config/manifest.json')['runtime']['env_defaults']
     for k,v in inherited_env.items():
         m['runtime']['env_defaults'].setdefault(k,v)
         if k not in m['runtime']['allowed_environment_keys']:m['runtime']['allowed_environment_keys'].append(k)
@@ -239,20 +242,21 @@ def integrate(task):
                 if key=='BUILD_VERSION' and key not in m['runtime']['allowed_build_args']:m['runtime']['allowed_build_args'].append(key)
     (p/'R/contract-dag.yaml').write_text(yaml.safe_dump(dag,sort_keys=False,allow_unicode=True))
     proj['sources']['dag']['sha256']=hashlib.sha256((p/'R/contract-dag.yaml').read_bytes()).hexdigest()
-    write(e/'cases.json',c);write(e/'manifest.json',m);write(e/'contract-evaluators.json',proj)
-    write(e/'coverage90-bindings.json',{'schema':'coverage90-integrated-bindings-v1','task_id':task,'bindings':links,'semantic_complete':False})
-    write(e/'coverage90-unresolved-bindings.json',{'bindings':unresolved,'reason':'Absent or ambiguous assertion identities are not counted as direct case coverage.'})
-    write(e/'coverage90-supersession.json',{'removed_case_ids':superseded,'reason':'Later workorders serve compose/automation roots; earlier unserved-root 404 scenarios are withdrawn at those later stages. Source denominator remains visible.'})
-    artifacts=m.setdefault('evaluator_artifacts_sha256',{})
+    write(evaluation_path(e, 'cases.json'),c);write(evaluation_path(e, 'manifest.json'),m);write(evaluation_path(e, 'contract-evaluators.json'),proj)
+    write(evaluation_path(e, 'coverage90-bindings.json'),{'schema':'coverage90-integrated-bindings-v1','task_id':task,'bindings':links,'semantic_complete':False})
+    write(evaluation_path(e, 'coverage90-unresolved-bindings.json'),{'bindings':unresolved,'reason':'Absent or ambiguous assertion identities are not counted as direct case coverage.'})
+    write(evaluation_path(e, 'coverage90-supersession.json'),{'removed_case_ids':superseded,'reason':'Later workorders serve compose/automation roots; earlier unserved-root 404 scenarios are withdrawn at those later stages. Source denominator remains visible.'})
+    artifacts={evaluation_relative(e,k):v for k,v in m.get('evaluator_artifacts_sha256',{}).items()}; m['evaluator_artifacts_sha256']=artifacts
+    m['contract_evaluators']=evaluation_relative(e,'contract-evaluators.json')
     for name in ['prepare_compose.py','compose_clock.py','fixture_payload.py','predicate_adapter.py','workflow_target.py','sys_case_adapter.py','sink-signature.rb','docs-observation.rb','notes_schema.rb','parse_delivery_notes.rb']:
-        if (e/name).exists():artifacts[name]=hashlib.sha256((e/name).read_bytes()).hexdigest()
-    for file in (e/'sys_bridge').glob('*') if (e/'sys_bridge').exists() else []:
+        if (evaluation_path(e, name)).exists():artifacts[evaluation_relative(e,name)]=hashlib.sha256((evaluation_path(e, name)).read_bytes()).hexdigest()
+    for file in (evaluation_path(e, 'sys_bridge')).glob('*') if (evaluation_path(e, 'sys_bridge')).exists() else []:
         if file.is_file():artifacts[str(file.relative_to(e))]=hashlib.sha256(file.read_bytes()).hexdigest()
-    for file in (e/'foundation').rglob('*'):
+    for file in (evaluation_path(e, 'foundation')).rglob('*'):
         if file.is_file() and '__pycache__' not in str(file):artifacts[str(file.relative_to(e))]=hashlib.sha256(file.read_bytes()).hexdigest()
-    write(e/'manifest.json',m)
+    write(evaluation_path(e, 'manifest.json'),m)
     refresh={'DATA':'refresh-bindings.py','CMP':'refresh_definition_bindings.py','AUT':'refresh_expectations.py'}[stage]
-    subprocess.run(['python3',str(e/refresh)],check=True)
+    subprocess.run(['python3',str(evaluation_path(e, refresh))],check=True)
     print(task, 'added',len(newcases),'cases',sum(len(list(assertions(x))) for x in newcases),'assertions')
 if __name__=='__main__':
     ap=argparse.ArgumentParser();ap.add_argument('--tasks',nargs='+',default=TASKS)

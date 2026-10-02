@@ -6,6 +6,9 @@ from diagnostic_selection_patch import patch_diagnostic_selection
 from runtime_observation_patch import patch_runtime_observation
 from diagnostic_aggregation_patch import patch_runner as patch_diagnostic_aggregation
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools'))
+from evaluation_layout import path as evaluation_path, relative as evaluation_relative
 BASE=Path(__file__).resolve().parent;ROOT=BASE.parents[1]
 es=[ROOT/'compressed-chains'/t/'evaluation' for t in ['03_DATA-CUMULATIVE','04_CMP-CUMULATIVE','05_AUT-CUMULATIVE']]
 data=(es[0]/'run.sh').read_text();aut=(es[2]/'run.sh').read_text()
@@ -21,7 +24,7 @@ if 'poll-predicate-bindings.json' not in http:
     http=http.replace('    last_poll_elapsed=0','''    local poll_bindings="$work_dir/poll-predicate-bindings.json"
     printf '%s\\n' '{}' > "$poll_bindings"
     if [[ "$poll_predicate" == *'{{'* ]]; then
-      poll_predicate="$(python3 "$EVAL_ROOT/predicate_adapter.py" --predicate "$poll_predicate" --saved-dir "$work_dir" --generated "$work_dir/generated-predicate-values.json" --bindings-file "$poll_bindings" 2> "$work_dir/poll-adapter.err")" || { last_error="blocked_by_fixture: poll saved observation unavailable"; return 1; }
+      poll_predicate="$(python3 "$EVAL_ROOT/runtime/predicate_adapter.py" --predicate "$poll_predicate" --saved-dir "$work_dir" --generated "$work_dir/generated-predicate-values.json" --bindings-file "$poll_bindings" 2> "$work_dir/poll-adapter.err")" || { last_error="blocked_by_fixture: poll saved observation unavailable"; return 1; }
     fi
     last_poll_elapsed=0''',1)
     http=http.replace('jq -e "$poll_predicate"','jq -e --slurpfile bindings "$poll_bindings" "$poll_predicate"')
@@ -40,7 +43,7 @@ if 'fixture_payload.py' not in http:
     http=http.replace('    [[ -n "$body" ]] && body="$(expand_runtime_value "$body")"', '''    if [[ "$body" == *'{{fixture.base64_over_attachment_limit}}'* ]]; then
       body_file="$work_dir/attachment-oversize-$sequence.json"
       printf '%s' "$body" > "$work_dir/attachment-template.json"
-      python3 "$EVAL_ROOT/fixture_payload.py" --template "$work_dir/attachment-template.json" --output "$body_file" --limit "${ATTACHMENT_MAX_BYTES:-26214400}" || { last_error="blocked_by_fixture: attachment payload generation failed"; return 1; }
+      python3 "$EVAL_ROOT/runtime/fixture_payload.py" --template "$work_dir/attachment-template.json" --output "$body_file" --limit "${ATTACHMENT_MAX_BYTES:-26214400}" || { last_error="blocked_by_fixture: attachment payload generation failed"; return 1; }
       body=
     fi
     [[ -n "$body" ]] && body="$(expand_runtime_value "$body")"''',1)
@@ -67,7 +70,7 @@ if 'state-predicate-bindings.json' not in wrapper:
     wrapper=wrapper.replace('      if [[ -n "$state_predicate"','''      local state_bindings="$work_dir/state-predicate-bindings.json"
       printf '%s\\n' '{}' > "$state_bindings"
       if [[ "$state_predicate" == *'{{'* ]]; then
-        state_predicate="$(python3 "$EVAL_ROOT/predicate_adapter.py" --predicate "$state_predicate" --saved-dir "$work_dir" --generated "$work_dir/generated-predicate-values.json" --bindings-file "$state_bindings" 2> "$work_dir/state-adapter.err")" || { record_unrun_request "$step" "BLOCKED_BY_FIXTURE: terminal-state saved observation unavailable"; return 0; }
+        state_predicate="$(python3 "$EVAL_ROOT/runtime/predicate_adapter.py" --predicate "$state_predicate" --saved-dir "$work_dir" --generated "$work_dir/generated-predicate-values.json" --bindings-file "$state_bindings" 2> "$work_dir/state-adapter.err")" || { record_unrun_request "$step" "BLOCKED_BY_FIXTURE: terminal-state saved observation unavailable"; return 0; }
       fi
       if [[ -n "$state_predicate"''',1)
     wrapper=wrapper.replace('jq -e "$state_predicate"','jq -e --slurpfile bindings "$state_bindings" "$state_predicate"')
@@ -107,9 +110,9 @@ if 'candidate_cli' not in entry:
     last_response_file="$output_file"''',1)
 prepare='''  # Deployment resources belong exclusively to this run.
   compose_run config --format json > "$work_dir/coverage90-original-compose.json" || { note_failure 3 runtime.compose "cannot resolve deployment"; exit 20; }
-  python3 "$EVAL_ROOT/prepare_compose.py" "$work_dir/coverage90-original-compose.json" "$work_dir/coverage90-compose.json" "$project" '''
+  python3 "$EVAL_ROOT/runtime/prepare_compose.py" "$work_dir/coverage90-original-compose.json" "$work_dir/coverage90-compose.json" "$project" '''
 for e in es:
-    text=patch_diagnostic_selection(patch_startup_variants(patch_runtime_observation((e/'run.sh').read_text(), data), fixture=e==es[2]))
+    text=patch_diagnostic_selection(patch_startup_variants(patch_runtime_observation((evaluation_path(e, 'run.sh')).read_text(), data), fixture=e==es[2]))
     # The current FND shutdown observer sends only TERM, measures actual HTTP
     # rejection and process exit, and never hides a forced stop in its window.
     service_control=get((ROOT/'compressed-chains/01_FND-CUMULATIVE/evaluation/run.sh').read_text(),'run_service_control')
@@ -145,16 +148,16 @@ for e in es:
   initial_benchmark_now="${BENCHMARK_NOW:-}"''',1)
         advance='''  advance_benchmark_clock() {
     [[ "$TASK_ID" == 05_AUT-CUMULATIVE ]] || return 0
-    python3 "$EVAL_ROOT/compose_clock.py" --project "$project" --file "$compose_file" --app "$app_service" --benchmark-base "$initial_benchmark_now" --started-at-monotonic "$benchmark_clock_origin" --owned-root "$work_dir" --advance-only >> "$evidence_dir/business-clock-observations.jsonl" || { note_failure 3 fixture.clock "cannot advance owned business clock"; return 1; }
+    python3 "$EVAL_ROOT/runtime/compose_clock.py" --project "$project" --file "$compose_file" --app "$app_service" --benchmark-base "$initial_benchmark_now" --started-at-monotonic "$benchmark_clock_origin" --owned-root "$work_dir" --advance-only >> "$evidence_dir/business-clock-observations.jsonl" || { note_failure 3 fixture.clock "cannot advance owned business clock"; return 1; }
   }'''
         text=put(text,'advance_benchmark_clock',advance)
         for func in ['restart_service','ensure_app_ready']:
             body=get(text,func)
             body=body.replace('    compose_run up --detach --force-recreate --no-deps "$app_service"','    advance_benchmark_clock || return 1\n    compose_run up --detach --force-recreate --no-deps "$app_service"',1)
             text=put(text,func,body)
-        marker='          if ! python3 "$EVAL_ROOT/foundation/sys_case_adapter.py"'
+        marker='          if ! python3 "$EVAL_ROOT/runtime/foundation/sys_case_adapter.py"'
         text=text.replace(marker,'''          if [[ "$TASK_ID" == 05_AUT-CUMULATIVE ]]; then
-            jq --arg helper "$EVAL_ROOT/compose_clock.py" --arg project "$project" --arg file "$compose_file" --arg app "$app_service" --arg base "$initial_benchmark_now" --arg started "$benchmark_clock_origin" --arg owned "$work_dir" '.compose=["python3",$helper,"--project",$project,"--file",$file,"--app",$app,"--benchmark-base",$base,"--started-at-monotonic",$started,"--owned-root",$owned,"--"]' "$work_dir/foundation-context.json" > "$work_dir/foundation-context.tmp"
+            jq --arg helper "$EVAL_ROOT/runtime/compose_clock.py" --arg project "$project" --arg file "$compose_file" --arg app "$app_service" --arg base "$initial_benchmark_now" --arg started "$benchmark_clock_origin" --arg owned "$work_dir" '.compose=["python3",$helper,"--project",$project,"--file",$file,"--app",$app,"--benchmark-base",$base,"--started-at-monotonic",$started,"--owned-root",$owned,"--"]' "$work_dir/foundation-context.json" > "$work_dir/foundation-context.tmp"
             mv "$work_dir/foundation-context.tmp" "$work_dir/foundation-context.json"
           fi
 '''+marker,1)
@@ -167,7 +170,7 @@ for e in es:
         original=original.replace('    if [[ -n "$last_error" ]]; then','''    local predicate_bindings="$work_dir/assertion-predicate-$sequence-bindings.json"
     printf '%s\\n' '{}' > "$predicate_bindings"
     if [[ "$predicate" == *'{{'* ]]; then
-      if ! predicate="$(python3 "$EVAL_ROOT/predicate_adapter.py" --predicate "$predicate" --saved-dir "$work_dir" --generated "$work_dir/generated-predicate-values.json" --bindings-file "$predicate_bindings" 2> "$work_dir/predicate-adapter.err")"; then
+      if ! predicate="$(python3 "$EVAL_ROOT/runtime/predicate_adapter.py" --predicate "$predicate" --saved-dir "$work_dir" --generated "$work_dir/generated-predicate-values.json" --bindings-file "$predicate_bindings" 2> "$work_dir/predicate-adapter.err")"; then
         record "$id" SKIPPED "$stage" "required typed observation" "unavailable" "BLOCKED_BY_FIXTURE: predicate saved observation unavailable or unsupported" false
         return 0
       fi
@@ -185,11 +188,11 @@ for e in es:
     text=text.replace('metrics_password|build_version))','metrics_password|build_version|app_base_url))')
     text=text.replace('generated.build_version|generated.app_base_url)', 'generated.build_version|generated.app_base_url|fixture.base64_over_attachment_limit)')
     text=text.replace('build_version|app_base_url))','build_version|app_base_url)|fixture\\\\.base64_over_attachment_limit))')
-    text=text.replace('$EVAL_ROOT/sys_case_adapter.py','$EVAL_ROOT/foundation/sys_case_adapter.py')
+    text=text.replace('$EVAL_ROOT/sys_case_adapter.py','$EVAL_ROOT/runtime/foundation/sys_case_adapter.py')
     text=text.replace('"$current_case" == data-expanded-docs-*','( "$current_case" == data-expanded-docs-* || "$current_case" == cov90-data-docs-* )')
     if 'Documentation format is open' not in text:
         text=text.replace('    assertion_source_kind="$(jq -r \'.source.kind // empty\' <<< "$assertion")"','''    assertion_source_kind="$(jq -r '.source.kind // empty' <<< "$assertion")"
-    if [[ "$current_case" == cov90-data-docs-* && "$type" == json && "$last_status" == 200 ]] && [[ "$(printf '%s' "$last_body" | ruby "$EVAL_ROOT/docs-observation.rb" "$last_status")" == blocked_by_observation ]]; then
+    if [[ "$current_case" == cov90-data-docs-* && "$type" == json && "$last_status" == 200 ]] && [[ "$(printf '%s' "$last_body" | ruby "$EVAL_ROOT/runtime/docs-observation.rb" "$last_status")" == blocked_by_observation ]]; then
       record "$id2" SKIPPED "$stage" "supported documentation observation adapter" "alternative legal format" "BLOCKED_BY_OBSERVATION: unsupported documentation format" false
       return 0
     fi''',1)
@@ -270,7 +273,7 @@ for e in es:
               assert_one "$assertion" "$stage"
             done 8< <(jq -c '.assertions[]?' <<< "$request_step") </dev/null''','''            run_request_step "$request_step"''',1)
     if 'coverage90-original-compose.json' not in text:
-        extra='--fixture "$EVAL_ROOT/workflow_target.py"' if e==es[2] else ''
+        extra='--fixture "$EVAL_ROOT/runtime/workflow_target.py"' if e==es[2] else ''
         replacement=prepare+extra+''' || { note_failure 3 runtime.compose "cannot prepare owned deployment"; exit 20; }
   compose_file="$work_dir/coverage90-compose.json"
   workflow_fixture_port=
@@ -295,14 +298,14 @@ for e in es:
 '''
         assert marker in text
         text=text.replace(marker,check+marker,1)
-    (e/'run.sh').write_text(patch_diagnostic_aggregation(text))
-    for f in ['prepare_compose.py','compose_clock.py','fixture_payload.py','predicate_adapter.py']:shutil.copy2(BASE/f,e/f)
+    (evaluation_path(e, 'run.sh')).write_text(patch_diagnostic_aggregation(text))
+    for f in ['prepare_compose.py','compose_clock.py','fixture_payload.py','predicate_adapter.py']:shutil.copy2(BASE/f,evaluation_path(e, f))
     for f in ['sink-signature.rb','docs-observation.rb']:
-        if e!=es[0]:shutil.copy2(es[0]/f,e/f)
+        if e!=es[0]:shutil.copy2(evaluation_path(es[0], f),evaluation_path(e, f))
     for f in ['refresh-bindings.py','refresh_definition_bindings.py','refresh_expectations.py']:
-        if not (e/f).exists():continue
-        s=(e/f).read_text().replace("'health_path','readiness_path']","'health_path','readiness_path','evaluator_artifacts_sha256']").replace('runtime,health_path,readiness_path}', 'runtime,health_path,readiness_path,evaluator_artifacts_sha256}')
+        if not (evaluation_path(e, f)).exists():continue
+        s=(evaluation_path(e, f)).read_text().replace("'health_path','readiness_path']","'health_path','readiness_path','evaluator_artifacts_sha256']").replace('runtime,health_path,readiness_path}', 'runtime,health_path,readiness_path,evaluator_artifacts_sha256}')
         # AUT's helper binding must preserve adapter entries added by integration.
         s=s.replace("m['evaluator_artifacts_sha256']={'parse_delivery_notes.rb':sha((p/'parse_delivery_notes.rb').read_bytes())}","m.setdefault('evaluator_artifacts_sha256',{})['parse_delivery_notes.rb']=sha((p/'parse_delivery_notes.rb').read_bytes())")
-        (e/f).write_text(s)
+        (evaluation_path(e, f)).write_text(s)
 print('Bounded HTTP, cookie jars, fixed fixture origin and owned networks installed.')

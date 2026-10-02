@@ -6,11 +6,11 @@ export LC_ALL=C
 
 EVAL_ROOT="$(cd "$(dirname "$0")" && pwd)"
 TASK_ROOT="$(cd "$EVAL_ROOT/.." && pwd)"
-MANIFEST_FILE="$EVAL_ROOT/manifest.json"
-CASES_FILE="$EVAL_ROOT/cases.json"
-POLICY_FILE="$EVAL_ROOT/policy.json"
-BASELINE_FILE="$EVAL_ROOT/baseline.json"
-CONTRACT_EVALUATORS_FILE="$EVAL_ROOT/contract-evaluators.json"
+MANIFEST_FILE="$EVAL_ROOT/config/manifest.json"
+CASES_FILE="$EVAL_ROOT/config/cases.json"
+POLICY_FILE="$EVAL_ROOT/config/policy.json"
+BASELINE_FILE="$EVAL_ROOT/config/baseline.json"
+CONTRACT_EVALUATORS_FILE="$EVAL_ROOT/config/contract-evaluators.json"
 EVIDENCE_ROOT_DEFAULT="$EVAL_ROOT/evidence"
 MODE=candidate
 CANDIDATE_ROOT=
@@ -164,7 +164,7 @@ validate_config() {
     (.health_path|type=="string" and length>0) and (.readiness_path|type=="string") and
     (.case_order|type=="array") and (.current_cases|type=="array") and (.inherited_cases|type=="array") and (.control_cases|type=="array") and
     (([.current_cases[],.inherited_cases[],.control_cases[]]|length) == ([.current_cases[],.inherited_cases[],.control_cases[]]|unique|length)) and
-    (.reference_hash|type=="object") and .contract_evaluators=="contract-evaluators.json" and
+    (.reference_hash|type=="object") and .contract_evaluators=="config/contract-evaluators.json" and
     .behavior=="R/work-order.md" and .contract_dag=="R/contract-dag.yaml" and
     .contract_evaluators_sha256==$contract_hash and .runner_sha256==$runner_hash and .policy_sha256==$policy_hash
   ' "$MANIFEST_FILE" >/dev/null || return 1
@@ -531,7 +531,7 @@ validate_config_v5() {
     (.case_order|type=="array") and (.current_cases|type=="array") and (.inherited_cases|type=="array") and (.control_cases|type=="array") and
     (([.current_cases[],.inherited_cases[],.control_cases[]]|length)==([.current_cases[],.inherited_cases[],.control_cases[]]|unique|length)) and
     (([.case_order[]]|sort)==([.current_cases[],.inherited_cases[],.control_cases[]]|sort)) and
-    (.contract_evaluators=="contract-evaluators.json") and (.behavior==null or (.behavior|safe_path)) and (.contract_dag|safe_path) and
+    (.contract_evaluators=="config/contract-evaluators.json") and (.behavior==null or (.behavior|safe_path)) and (.contract_dag|safe_path) and
     (.contract_evaluators_sha256==$contract_hash) and (.runner_sha256==$runner_hash) and (.policy_sha256==$policy_hash) and
     (.reference_hash|type=="object")
   ' "$MANIFEST_FILE" >/dev/null || return 1
@@ -1307,7 +1307,7 @@ validate_legacy_config() {
     ((.control_cases // [])|type=="array") and
     (([.current_cases[],.inherited_cases[],(.control_cases // [])[]]|length)==
       ([.current_cases[],.inherited_cases[],(.control_cases // [])[]]|unique|length)) and
-    (.contract_evaluators=="contract-evaluators.json") and
+    (.contract_evaluators=="config/contract-evaluators.json") and
     (.behavior|type=="string" and length>0 and ((startswith("/")|not)) and ((contains("..")|not))) and
     (.contract_dag|type=="string" and length>0 and ((startswith("/")|not)) and ((contains("..")|not))) and
     (.contract_evaluators_sha256==$contract_hash) and (.runner_sha256==$runner_hash) and
