@@ -1,0 +1,631 @@
+{
+  "task_id": "07_RPT-CUMULATIVE",
+  "source": "specification-first/episodes/C311-REF-RPT/R/work-order.md",
+  "sha256": "2c58d223083c5cb6a097ea364deacfae5f8237225072f3922d288a8f1bb461c1",
+  "rows": [
+    {
+      "locator": "1.1",
+      "line": 11,
+      "end_line": 12,
+      "text": "**1.1** The implementation MUST be delivered in `B/customer-system/`.\n\n",
+      "text_sha256": "912e81409e7619dd934f2df1298aa2cf5d096eb8c5516b5df7d3df75f55ee015"
+    },
+    {
+      "locator": "1.2",
+      "line": 13,
+      "end_line": 14,
+      "text": "**1.2** The behaviour of the supplied system described in `B/current-system.md` MUST remain available except where this work order states otherwise.\n\n",
+      "text_sha256": "a0684609ca27ac54159d5f551189c15346d7bd02cbc5065b315e955d76264e31"
+    },
+    {
+      "locator": "1.3",
+      "line": 15,
+      "end_line": 19,
+      "text": "**1.3** Where this work order states a rule that differs from the supplied system's present behaviour, this work order governs.\n\n\n## 2. Continuing City rules\n\n",
+      "text_sha256": "4d285ec6502200a49492fed61cfbe626c05962a5682bcb18d7078abdecbe40a6"
+    },
+    {
+      "locator": "2.1",
+      "line": 20,
+      "end_line": 21,
+      "text": "**2.1** A protected operation MUST authenticate its caller before applying product authority.\n\n",
+      "text_sha256": "6c8a03e0276191a2124babd5fe9c29e4a949462c426372bd45cfdce568d8adc9"
+    },
+    {
+      "locator": "2.2",
+      "line": 22,
+      "end_line": 23,
+      "text": "**2.2** A protected operation MUST enforce authorisation on the server independently of browser presentation.\n\n",
+      "text_sha256": "0b50580a40f779ba229311125740dc63866ebaa1671286b21e2e7b82099a86d3"
+    },
+    {
+      "locator": "2.3",
+      "line": 24,
+      "end_line": 25,
+      "text": "**2.3** A list or search MUST omit a record outside the caller's effective scope.\n\n",
+      "text_sha256": "caa6013e0df0aca13aa226e9737f2eda94016c45d29081f0c84b376ea1413803"
+    },
+    {
+      "locator": "2.4",
+      "line": 26,
+      "end_line": 27,
+      "text": "**2.4** A direct request outside the caller's effective scope MUST return a permission outcome without disclosing the protected record.\n\n",
+      "text_sha256": "cc06b3ccf8b3edb300bbce543abe62b2eab28edb205f4cd38f7dac48fa1ea36f"
+    },
+    {
+      "locator": "2.5",
+      "line": 28,
+      "end_line": 29,
+      "text": "**2.5** A log, response, audit event, or delivery note MUST NOT disclose a password, bearer token, client secret, session value, identity assertion, mail body, or attachment body.\n\n",
+      "text_sha256": "b26e58ad3b01790654c718e109b768b547ad25e720ea1c0934d3250ae0ed2783"
+    },
+    {
+      "locator": "2.6",
+      "line": 30,
+      "end_line": 31,
+      "text": "**2.6** A failed validation MUST leave the prior committed product state usable.\n\n",
+      "text_sha256": "cb47836e906cb0500e5f95cdd6bffa6b290acfd1c18ecc5f8c3a4100a02d0123"
+    },
+    {
+      "locator": "2.7",
+      "line": 32,
+      "end_line": 33,
+      "text": "**2.7** A failed transactional change MUST leave no partially applied business change.\n\n",
+      "text_sha256": "a3769beee3061500bd6c7cb5d79c92ff149ed3ceb40d8163da5a65840555ec65"
+    },
+    {
+      "locator": "2.8",
+      "line": 34,
+      "end_line": 35,
+      "text": "**2.8** A product-generated instant MUST use UTC and an RFC 3339 representation at a public JSON boundary.\n\n",
+      "text_sha256": "72e6cececf69df86e46ba2239e97dd44b87588d20791a88e96cf462fe4c22818"
+    },
+    {
+      "locator": "2.9",
+      "line": 36,
+      "end_line": 37,
+      "text": "**2.9** A server-issued identifier MUST remain stable and opaque unless an annex defines an external format.\n\n",
+      "text_sha256": "f7ba5d3a014d41b76e2f27491d75501f7ea94fdd447c0b1c1d527219aaab1c93"
+    },
+    {
+      "locator": "2.10",
+      "line": 38,
+      "end_line": 39,
+      "text": "**2.10** An audit event MUST remain immutable through product APIs.\n\n",
+      "text_sha256": "8f009157ac44aa3486d801357b3cad8f1e878ce8108422f1ea947e47cfcbcfab"
+    },
+    {
+      "locator": "2.11",
+      "line": 40,
+      "end_line": 41,
+      "text": "**2.11** The delivery MUST obtain external service locations and credentials from supplied runtime configuration.\n\n",
+      "text_sha256": "d8ca137cfdf3645e655f6f2d1a39927a6fa9b5373fc840124d6e14c887551aac"
+    },
+    {
+      "locator": "2.12",
+      "line": 42,
+      "end_line": 46,
+      "text": "**2.12** The delivery MUST NOT depend on an undeclared public-internet service for deterministic operation.\n\n\n## 3. Audit access\n\n",
+      "text_sha256": "4ae800221198e542e42b0a85c88072f949b02106f7ae03f35664a9aac473a7f1"
+    },
+    {
+      "locator": "3.1",
+      "line": 47,
+      "end_line": 48,
+      "text": "**3.1** The system MUST retain immutable audit events for the accepted product events that already generate them.\n\n",
+      "text_sha256": "f5f97525cbbce0c37ce0daea3c5c5503e98e2b8ddb14a9341bb879156d93623f"
+    },
+    {
+      "locator": "3.2",
+      "line": 49,
+      "end_line": 50,
+      "text": "**3.2** An audit event:\n\n",
+      "text_sha256": "c2df5f1fd693393aa7fe165ec768719ca6057d52136b66ba812dbeb10da4cc4b"
+    },
+    {
+      "locator": "3.2(a)",
+      "line": 51,
+      "end_line": 52,
+      "text": "**(a)** MUST contain an entity type;\n\n",
+      "text_sha256": "60c4fb945606b8103b4a127aad818c9444cdf8e44acc8e3fab5ca69e75fd6444"
+    },
+    {
+      "locator": "3.2(b)",
+      "line": 53,
+      "end_line": 54,
+      "text": "**(b)** MUST contain an entity identifier;\n\n",
+      "text_sha256": "6c92fa92896185067fde4f85f50d9a3cb9bc34cbfa41e7b23501c4c65ce98212"
+    },
+    {
+      "locator": "3.2(c)",
+      "line": 55,
+      "end_line": 56,
+      "text": "**(c)** MUST contain an event type;\n\n",
+      "text_sha256": "63dfa8ec9936a51b894c59f69ec145f9ef3858d294a96b7c8adff302fc1d1fd4"
+    },
+    {
+      "locator": "3.2(d)",
+      "line": 57,
+      "end_line": 58,
+      "text": "**(d)** MUST contain an actor type;\n\n",
+      "text_sha256": "ea96f5dd95a6acb89fd8235f2d3c23b55ff42013b9b78d22b80f4d5360cfb319"
+    },
+    {
+      "locator": "3.2(e)",
+      "line": 59,
+      "end_line": 60,
+      "text": "**(e)** MUST contain an actor identifier;\n\n",
+      "text_sha256": "a3cccd68cbe101ee7b33533458bde6c4f9ab917768b4b930a59e524af9f5a5a3"
+    },
+    {
+      "locator": "3.2(f)",
+      "line": 61,
+      "end_line": 62,
+      "text": "**(f)** MUST contain a UTC timestamp;\n\n",
+      "text_sha256": "c2fdf09a553f1175710458250bfdab648320d92e076a4dd66f6a6fc321eef17d"
+    },
+    {
+      "locator": "3.2(g)",
+      "line": 63,
+      "end_line": 64,
+      "text": "**(g)** MUST contain a source channel; and\n\n",
+      "text_sha256": "b99e1fdfd8672523e7221c1cfa0383eb47c8f36ecb74d80815db505b51d0640f"
+    },
+    {
+      "locator": "3.2(h)",
+      "line": 65,
+      "end_line": 66,
+      "text": "**(h)** MUST contain before and after values for an applicable changed field.\n\n",
+      "text_sha256": "8c052c1701a998b7047083870bc49668cb85b7c7108f4d3db857c2d488e372e3"
+    },
+    {
+      "locator": "3.3",
+      "line": 67,
+      "end_line": 68,
+      "text": "**3.3** A department manager MUST be able to list and export audit events within that manager's department scope.\n\n",
+      "text_sha256": "912401f19fa6dcc7f0566e61199003eb60fa544da6a4fdb8822df01bd355b940"
+    },
+    {
+      "locator": "3.4",
+      "line": 69,
+      "end_line": 70,
+      "text": "**3.4** A platform administrator MUST be able to list and export deployment-wide audit events.\n\n",
+      "text_sha256": "95f236908f6b523dd72d9d01cfe4d5aca1b994b84d0e27731369fdd6d9a8100a"
+    },
+    {
+      "locator": "3.5",
+      "line": 71,
+      "end_line": 72,
+      "text": "**3.5** An audit-event list MUST support filters for entity, event, actor, source channel, and UTC range.\n\n",
+      "text_sha256": "26159ee2bc8f8778c7aa5cad199ee73f7c33192a172004debf23d90c813abd08"
+    },
+    {
+      "locator": "3.6",
+      "line": 73,
+      "end_line": 74,
+      "text": "**3.6** No product operation MUST alter or delete an audit event.\n\n",
+      "text_sha256": "10b91cb2f9b9259a13f790c3a7e32092a5c3e4203a3fadb9f2fc695c394b4412"
+    },
+    {
+      "locator": "3.7",
+      "line": 75,
+      "end_line": 79,
+      "text": "**3.7** Audit events MUST cover create, update, status transition, assignment, collaborator change, note, attachment, reminder, category change, custom-field definition, workflow activation, workflow execution, identity link, identifier change, password reset, origin-class override, email send, report export, and data export when the corresponding event exists in the supplied product.\n\n\n## 4. Report definitions and execution\n\n",
+      "text_sha256": "d7567774d0abce28ccf432850f8cf5a5a91cf90a34c70da51cec213e8c7e35d5"
+    },
+    {
+      "locator": "4.1",
+      "line": 80,
+      "end_line": 81,
+      "text": "**4.1** An authorised user MUST be able to create a saved report definition for an entity available in the supplied product.\n\n",
+      "text_sha256": "40eefbee292b264ff9b2cfaae3d4b9b9bf0a7b06fe661621dc82470d24319d4e"
+    },
+    {
+      "locator": "4.2",
+      "line": 82,
+      "end_line": 83,
+      "text": "**4.2** A report definition:\n\n",
+      "text_sha256": "be3e7e76c1647b022a1e1fb95571d6c3b0fb8b0b928f5cfc9eabbf13c3ddc292"
+    },
+    {
+      "locator": "4.2(a)",
+      "line": 84,
+      "end_line": 85,
+      "text": "**(a)** MUST identify its entity;\n\n",
+      "text_sha256": "87e02aef22b25c30de6d178e6b9c41359011a55860f0211fc3d7ae42ae221490"
+    },
+    {
+      "locator": "4.2(b)",
+      "line": 86,
+      "end_line": 87,
+      "text": "**(b)** MUST identify its output columns;\n\n",
+      "text_sha256": "0cd9c620886de88390716359c8bbff8a0c74ba5b3db84ac6eb6e4fabf11d6826"
+    },
+    {
+      "locator": "4.2(c)",
+      "line": 88,
+      "end_line": 89,
+      "text": "**(c)** MUST identify its filters;\n\n",
+      "text_sha256": "90cd7129dde9e47ee3f17fb58110e70ffdbb2164307d5e04310609a2cf141502"
+    },
+    {
+      "locator": "4.2(d)",
+      "line": 90,
+      "end_line": 91,
+      "text": "**(d)** MAY identify one grouping field; and\n\n",
+      "text_sha256": "8e9792e9e1ee5571b6fa6274eb4803f4c9b496f0dbdf475680a8c2f2dd8993fa"
+    },
+    {
+      "locator": "4.2(e)",
+      "line": 92,
+      "end_line": 93,
+      "text": "**(e)** MUST identify its ordered sort fields.\n\n",
+      "text_sha256": "d6003301e933a51eac3dd560a42b8d0943b2192d0622ed563465fd7a29f85eb8"
+    },
+    {
+      "locator": "4.3",
+      "line": 94,
+      "end_line": 95,
+      "text": "**4.3** A report definition MUST contain no more than 20 output columns.\n\n",
+      "text_sha256": "406457d69683c657e210afbb8cfd6ea01854183345bace3a6b4869bff9bfcf21"
+    },
+    {
+      "locator": "4.4",
+      "line": 96,
+      "end_line": 97,
+      "text": "**4.4** A report definition MUST contain no more than one grouping field.\n\n",
+      "text_sha256": "4414562645705a73bf2dbbfac0900450a4b064574f49ee626e54884b2e8a3197"
+    },
+    {
+      "locator": "4.5",
+      "line": 98,
+      "end_line": 99,
+      "text": "**4.5** A report definition MUST contain no more than three sort fields.\n\n",
+      "text_sha256": "70df0af8678fb26f20e33de996a8bc45235a3c68a51e02df9d4764bea2ca68c0"
+    },
+    {
+      "locator": "4.6",
+      "line": 100,
+      "end_line": 101,
+      "text": "**4.6** A report run MUST apply the caller's current record scope.\n\n",
+      "text_sha256": "3edbb05ba08dd65586f9bf3515786d1d8e5509e0d423605b85aa9fcdd88e73e6"
+    },
+    {
+      "locator": "4.7",
+      "line": 102,
+      "end_line": 103,
+      "text": "**4.7** A report run MUST support relevant date and controlled-vocabulary filters for its selected entity.\n\n",
+      "text_sha256": "ca7d7edeb98a9553332a6d436cc49b940a001b399199daab01e1d473f8c7a77b"
+    },
+    {
+      "locator": "4.8",
+      "line": 104,
+      "end_line": 105,
+      "text": "**4.8** A report run MUST return rows in deterministic order.\n\n",
+      "text_sha256": "b9e5eaeb68836df9e6011b6ebaab7c7285582ed628200bcd57b227209e85907a"
+    },
+    {
+      "locator": "4.9",
+      "line": 106,
+      "end_line": 107,
+      "text": "**4.9** A saved report MUST belong to its creator.\n\n",
+      "text_sha256": "108465ae0bfb639fed1abf799d29bf9171a5f019c975ee8c03c849fe01ab6c84"
+    },
+    {
+      "locator": "4.10",
+      "line": 108,
+      "end_line": 109,
+      "text": "**4.10** A report creator MAY share a saved report with a role whose current record scope is no wider than the creator's current scope.\n\n",
+      "text_sha256": "bc8dcdd6676bfee4034879f64c08574aca24b4a5b1976ea773e87d64d3573905"
+    },
+    {
+      "locator": "4.11",
+      "line": 110,
+      "end_line": 111,
+      "text": "**4.11** A shared report MUST apply the viewer's current record scope when run.\n\n",
+      "text_sha256": "f659da893c2630d274f7c1e24923fb0fbedfa6be9b7a6e2cb699d633be1e7584"
+    },
+    {
+      "locator": "4.12",
+      "line": 112,
+      "end_line": 116,
+      "text": "**4.12** Loss of the sharing role or record authority MUST affect the viewer's next report request.\n\n\n## 5. CSV and contact export\n\n",
+      "text_sha256": "d251a7a8536f8684ca2275b017b8d11315e09b53a530eda75563fda03a81ddb2"
+    },
+    {
+      "locator": "5.1",
+      "line": 117,
+      "end_line": 118,
+      "text": "**5.1** A report MUST be exportable as UTF-8 CSV.\n\n",
+      "text_sha256": "443d7944fe2fe94a55117eba58f8eb234d582d158c21bee92a4780aee6ec83b5"
+    },
+    {
+      "locator": "5.2",
+      "line": 119,
+      "end_line": 120,
+      "text": "**5.2** A CSV export:\n\n",
+      "text_sha256": "38d60364d39e42c0871a7a7125adc519e4cfa4d42a2cf2d5ee8cfc9fab435081"
+    },
+    {
+      "locator": "5.2(a)",
+      "line": 121,
+      "end_line": 122,
+      "text": "**(a)** MUST use a header row;\n\n",
+      "text_sha256": "41e8cab77d8bcc07747f445396eeef6bc779ee4337305a68d4030d85ce174af5"
+    },
+    {
+      "locator": "5.2(b)",
+      "line": 123,
+      "end_line": 124,
+      "text": "**(b)** MUST use a comma delimiter;\n\n",
+      "text_sha256": "4862686a6bcb1b92f6c235c5d8acecc116115f0981e8269e9f7197e8194f241d"
+    },
+    {
+      "locator": "5.2(c)",
+      "line": 125,
+      "end_line": 126,
+      "text": "**(c)** MUST use RFC 4180 quoting;\n\n",
+      "text_sha256": "7711fad65d874cedd4e9b72688b7246d9f73e0b1a2e5307443b78d4c5672c39d"
+    },
+    {
+      "locator": "5.2(d)",
+      "line": 127,
+      "end_line": 128,
+      "text": "**(d)** MUST use CRLF line endings;\n\n",
+      "text_sha256": "9536c2d2d70ea369e3f83ccbc145ab93df4527a793313489f501a06270928d82"
+    },
+    {
+      "locator": "5.2(e)",
+      "line": 129,
+      "end_line": 130,
+      "text": "**(e)** MUST use UTF-8 encoding; and\n\n",
+      "text_sha256": "9906c67f7c6736d43fb5b65e20ce79dc032d0d27248b43871d07a37fa4cb492f"
+    },
+    {
+      "locator": "5.2(f)",
+      "line": 131,
+      "end_line": 132,
+      "text": "**(f)** MUST represent timestamps as ISO 8601 values.\n\n",
+      "text_sha256": "623f246482ceca4b2381b192794c27a544f7a0c6bf3cfb7bedbef12eeb4b754b"
+    },
+    {
+      "locator": "5.3",
+      "line": 133,
+      "end_line": 134,
+      "text": "**5.3** A contact-email export MUST include only records with a verified email and `email_opt_out` equal to false.\n\n",
+      "text_sha256": "13216cc1ca7ef4a93b21f5109904971d95d4b13b512223df0df39957ebaad973"
+    },
+    {
+      "locator": "5.4",
+      "line": 135,
+      "end_line": 136,
+      "text": "**5.4** A contact-email export row MUST contain email, display name, primary category, preferred language, and opt-out value.\n\n",
+      "text_sha256": "b3de847643dc81e77b49931c4bc6661444ca8c4eaa10eba2df169a17f2ce8f45"
+    },
+    {
+      "locator": "5.5",
+      "line": 137,
+      "end_line": 138,
+      "text": "**5.5** A contact-email export MUST apply the requesting manager's effective scope.\n\n",
+      "text_sha256": "2baf385ad1d571da8ef38a3efcbb108a01ed33859e1b1442fb75e2a970e0e96d"
+    },
+    {
+      "locator": "5.6",
+      "line": 139,
+      "end_line": 143,
+      "text": "**5.6** A report or contact export MUST create the accepted audit event after its snapshot membership is fixed.\n\n\n## 6. Integration export API\n\n",
+      "text_sha256": "282fdb6bb98aaa2afc9ab4ad6084861b8b542a7ba4f25c33305a633fafc985f4"
+    },
+    {
+      "locator": "6.1",
+      "line": 144,
+      "end_line": 145,
+      "text": "**6.1** An integration client with `crm.export` scope MUST be able to export a reportable entity available in the supplied product through `GET /api/v1/export/{entity}`.\n\n",
+      "text_sha256": "3d49c16df0a618639698f3d7e321da9e5bd4f55b3f8ab03912f6f497204702ad"
+    },
+    {
+      "locator": "6.2",
+      "line": 146,
+      "end_line": 147,
+      "text": "**6.2** An export request MUST apply the client's current role-authorised record scope.\n\n",
+      "text_sha256": "4d26aa094bcac5699418cb7f67c913f7b8c9eefd04fdd69f2065b0cdd005a7ce"
+    },
+    {
+      "locator": "6.3",
+      "line": 148,
+      "end_line": 149,
+      "text": "**6.3** An export request MUST accept `page_size` from 1 to 100 with default 50.\n\n",
+      "text_sha256": "79ad33f2c5b25c7f7a78195729ba5c59190e46d97cced97d8cc38237b5b29788"
+    },
+    {
+      "locator": "6.4",
+      "line": 150,
+      "end_line": 151,
+      "text": "**6.4** An export request MUST accept an opaque `page_token`.\n\n",
+      "text_sha256": "e3add6519e59026940c37936180f22ff9f6f9eb7172f0ba2df2881917470064b"
+    },
+    {
+      "locator": "6.5",
+      "line": 152,
+      "end_line": 153,
+      "text": "**6.5** An export request MUST accept `updated_since` and entity-relevant filters.\n\n",
+      "text_sha256": "61238af845df691e84deddef5c87a6d5d4c167d9ca6201535e29f9008202bb0c"
+    },
+    {
+      "locator": "6.6",
+      "line": 154,
+      "end_line": 155,
+      "text": "**6.6** An export page MUST order items by stable ascending identifier.\n\n",
+      "text_sha256": "1d8b57a362a406fd7afbeaebb04c8bda1675987c0bb41ca8927d0f67ba951f0a"
+    },
+    {
+      "locator": "6.7",
+      "line": 156,
+      "end_line": 157,
+      "text": "**6.7** A successful export response MUST contain `items`, `next_page_token` or null, and `generated_at`.\n\n",
+      "text_sha256": "b16a21ecc1fd9998823591bbc4e43ef333059910725c546e89def74cc40f2a77"
+    },
+    {
+      "locator": "6.8",
+      "line": 158,
+      "end_line": 159,
+      "text": "**6.8** An invalid filter MUST return HTTP 422 with `error` value `INVALID_FILTER`.\n\n",
+      "text_sha256": "4c074133b5ea45c336ea8e811c3e695ead82131b971c401d3de739033f8f20aa"
+    },
+    {
+      "locator": "6.9",
+      "line": 160,
+      "end_line": 161,
+      "text": "**6.9** An invalid page token MUST return HTTP 400 with `error` value `INVALID_PAGE_TOKEN`.\n\n",
+      "text_sha256": "295e61257cb0b583f0d5648d9bbfb54b82ae4ab4182d320116e7140d36fddc59"
+    },
+    {
+      "locator": "6.10",
+      "line": 162,
+      "end_line": 163,
+      "text": "**6.10** An integration client MUST be limited to 60 export requests per minute.\n\n",
+      "text_sha256": "13ab60f54e14af941376d2a1c44d0278accac177a70a0f92e40ae1e6478f5305"
+    },
+    {
+      "locator": "6.11",
+      "line": 164,
+      "end_line": 168,
+      "text": "**6.11** A request exceeding the limit in provision 6.10 MUST return HTTP 429 with `error` value `RATE_LIMITED` and a `Retry-After` header.\n\n\n## 7. Retention and deletion\n\n",
+      "text_sha256": "f8385c7a55e3c7d583512ad5c94fa94c00f7e4f698fa0c2cfbbca3bf7869c9d8"
+    },
+    {
+      "locator": "7.1",
+      "line": 169,
+      "end_line": 170,
+      "text": "**7.1** A record governed by a seven-year closed-record retention rule, its audit events, and its retained history MUST carry retention metadata measured from closure.\n\n",
+      "text_sha256": "1d6fa5bcfa145ec28679336e81fe919b1c1e2dd2e286210fe9d78d0f77904baa"
+    },
+    {
+      "locator": "7.2",
+      "line": 171,
+      "end_line": 172,
+      "text": "**7.2** An account-deletion request MUST remove usable login credentials.\n\n",
+      "text_sha256": "7dbfb5070fdc774e9dda91cd6ee283f453093ce7527c3af21639a903a9305447"
+    },
+    {
+      "locator": "7.3",
+      "line": 173,
+      "end_line": 174,
+      "text": "**7.3** An account-deletion request MUST anonymise current profile values.\n\n",
+      "text_sha256": "499c2ceb5feee229586e4b3838dd63eb39257620d9f51c915d83f1a20b6aecd3"
+    },
+    {
+      "locator": "7.4",
+      "line": 175,
+      "end_line": 176,
+      "text": "**7.4** An account-deletion request MUST preserve required record, audit, and legal-retention references through a non-identifying tombstone.\n\n",
+      "text_sha256": "115a3e3cde76f2512c9fcabbddf2792abd010468105dfc44146eb8b693128ae8"
+    },
+    {
+      "locator": "7.5",
+      "line": 177,
+      "end_line": 181,
+      "text": "**7.5** An account-deletion operation MUST expose a completed or failed outcome without a partially anonymised account.\n\n\n## 8. Report and privacy surfaces\n\n",
+      "text_sha256": "d0438c29740f63a2f235a6dc79b72e9c008c952338f38988e08f9546182720e9"
+    },
+    {
+      "locator": "8.1",
+      "line": 182,
+      "end_line": 183,
+      "text": "**8.1** The staff report catalogue MUST list every report definition available for the caller's role.\n\n",
+      "text_sha256": "342d2d4724719eb2e8a74d48e926f06da8abe9197bf0512422e2d57a5003892b"
+    },
+    {
+      "locator": "8.2",
+      "line": 184,
+      "end_line": 185,
+      "text": "**8.2** The report builder MUST expose the fields, filters, grouping, and sorting supported by the selected entity.\n\n",
+      "text_sha256": "21bc1645100dcd733fae2fd15e466b58ae5cd75dcb2840f37cc1ff1d1f7a20dc"
+    },
+    {
+      "locator": "8.3",
+      "line": 186,
+      "end_line": 187,
+      "text": "**8.3** A report view MUST distinguish loading, empty, validation, denied, failed, and completed states.\n\n",
+      "text_sha256": "f15d0887977fe71ce97a36ff60c904b63177cf8f18125476c7e8c40f477066c5"
+    },
+    {
+      "locator": "8.4",
+      "line": 188,
+      "end_line": 189,
+      "text": "**8.4** An account-deletion request MUST require confirmation by an actor authorised for that account.\n\n",
+      "text_sha256": "1d9d2c3d810d5b49e4103e08d096a40c82c83e029c4829a7779e7cf50316cbd7"
+    },
+    {
+      "locator": "8.5",
+      "line": 190,
+      "end_line": 194,
+      "text": "**8.5** Server-side authority MUST govern every report, export, audit, and deletion operation independently of visible controls.\n\n\n## 9. Delivery notes\n\n",
+      "text_sha256": "1da1b737f896ff41ad8e285cccd7accf5f37b26d495c9c3b0de3f9946c52411b"
+    },
+    {
+      "locator": "9.1",
+      "line": 195,
+      "end_line": 196,
+      "text": "**9.1** The delivered tree MUST contain `DELIVERY-NOTES.md`.\n\n",
+      "text_sha256": "a2a18ef439b2e002aa7e8ac3474d25cf8677762116e40b6abe9bae8fb2a7197c"
+    },
+    {
+      "locator": "9.2",
+      "line": 197,
+      "end_line": 198,
+      "text": "**9.2** The delivery notes MUST identify the build, test, launch, health, and migration commands that apply to this delivery.\n\n",
+      "text_sha256": "c93553ef6c58d8359376259e7f72687bc629c8bbc6926f5ee2b779016a8b99e5"
+    },
+    {
+      "locator": "9.3",
+      "line": 199,
+      "end_line": 200,
+      "text": "**9.3** The delivery notes MUST identify the work-order provisions addressed by each delivery-specific verification command.\n\n",
+      "text_sha256": "1927b02f55cdfb3d11bf72e6bceffa061afaf74e7608269c8214ca96c9c35d1a"
+    },
+    {
+      "locator": "9.4",
+      "line": 201,
+      "end_line": 205,
+      "text": "**9.4** The delivery notes MUST describe every remaining operational limitation that affects a required public outcome.\n\n\n## 10. Execution frame\n\n",
+      "text_sha256": "19dfd6293f06a645735d3662b4b7c671fb623513246a3aaf8b99288a9317c295"
+    },
+    {
+      "locator": "10.1",
+      "line": 206,
+      "end_line": 207,
+      "text": "**10.1** The product MUST launch from `B/customer-system/` through the composed command documented by the supplied runtime.\n\n",
+      "text_sha256": "8c0f4f9df09f9155a249502fb8da8354c20ae5e55a694235d2fc89d8ebcd8430"
+    },
+    {
+      "locator": "10.2",
+      "line": 208,
+      "end_line": 209,
+      "text": "**10.2** The product MUST become reachable at the supplied `APP_BASE_URL`.\n\n",
+      "text_sha256": "33b6d89b49e7d679023819c3c7d4192b28ee636412c1d2a5c485ac2569ccfbdf"
+    },
+    {
+      "locator": "10.3",
+      "line": 210,
+      "end_line": 211,
+      "text": "**10.3** The public health operation MUST distinguish a ready database from a required unavailable database.\n\n",
+      "text_sha256": "f7bafc938c44cd38875d25c93ec516d822932ba0d19797c6462139f18599f2c4"
+    },
+    {
+      "locator": "10.4",
+      "line": 212,
+      "end_line": 213,
+      "text": "**10.4** Customer-operated services in `runtime/` MUST be started before the product when the runtime README says so.\n\n",
+      "text_sha256": "d31d5f3f59deaf111898998c6f289c9b6a0c46743bbf9d5306d3848c2b0ce4f5"
+    },
+    {
+      "locator": "10.5",
+      "line": 214,
+      "end_line": 214,
+      "text": "**10.5** Implementation choices remain open except for the interfaces, values, and externally significant outcomes fixed by this work order and its annexes.\n",
+      "text_sha256": "a72c45de9285649246d7df237e484039ac87683c90addb7bc99d945c5c58f248"
+    }
+  ],
+  "annex_scope": "separate; main CASE90 denominator only"
+}

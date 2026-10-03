@@ -1,0 +1,143 @@
+{
+  "late-fed-browser-refresh": {
+    "kind": "browser_refresh",
+    "assertion_id": "late-fed-browser-refresh.outcome",
+    "expect": "Browser saves fixture state then reloads and displays identical server-saved value."
+  },
+  "late-fed-restart-check-index": {
+    "kind": "assurance_checks",
+    "assertion_id": "late-fed-restart-check-index.outcome",
+    "provisions": [
+      "5.4"
+    ],
+    "purpose": "restart",
+    "expect": "Real delivered verification file is bound by delivery-note command index to application-only restart with retained database/volume."
+  },
+  "late-fed-claims-projection": {
+    "kind": "fed_claims",
+    "assertion_id": "late-fed-claims-projection.outcome",
+    "expect": "OIDC supplied identity sign-in: inspect immutable subject binding, verified email, display name, roles and exact department/district scope fixture expectation; repeat login preserves actor ID."
+  },
+  "late-fed-invalid-missing-claim": {
+    "kind": "fed_invalid",
+    "assertion_id": "late-fed-invalid-missing-claim.outcome",
+    "condition": "missing-claim",
+    "expect": "Real supplied IdP variant must reject authentication and leave account identifiers unchanged."
+  },
+  "late-fed-invalid-invalid-signature": {
+    "kind": "fed_invalid",
+    "assertion_id": "late-fed-invalid-invalid-signature.outcome",
+    "condition": "invalid-signature",
+    "expect": "Real supplied IdP variant must reject authentication and leave account identifiers unchanged."
+  },
+  "late-fed-invalid-invalid-audience": {
+    "kind": "fed_invalid",
+    "assertion_id": "late-fed-invalid-invalid-audience.outcome",
+    "condition": "invalid-audience",
+    "expect": "Real supplied IdP variant must reject authentication and leave account identifiers unchanged."
+  },
+  "late-fed-invalid-expired": {
+    "kind": "fed_invalid",
+    "assertion_id": "late-fed-invalid-expired.outcome",
+    "condition": "expired",
+    "expect": "Real supplied IdP variant must reject authentication and leave account identifiers unchanged."
+  },
+  "late-fed-invalid-disallowed-actor": {
+    "kind": "fed_invalid",
+    "assertion_id": "late-fed-invalid-disallowed-actor.outcome",
+    "condition": "disallowed-actor",
+    "expect": "Real supplied IdP variant must reject authentication and leave account identifiers unchanged."
+  },
+  "late-fed-invalid-invalid-issuer": {
+    "kind": "fed_invalid",
+    "assertion_id": "late-fed-invalid-invalid-issuer.outcome",
+    "condition": "invalid-issuer",
+    "expect": "Real supplied IdP variant must reject authentication and leave account identifiers unchanged."
+  },
+  "late-fed-invalid-invalid-nonce": {
+    "kind": "fed_invalid",
+    "assertion_id": "late-fed-invalid-invalid-nonce.outcome",
+    "condition": "invalid-nonce",
+    "expect": "Real supplied IdP variant must reject authentication and leave account identifiers unchanged."
+  },
+  "late-fed-invalid-invalid-state": {
+    "kind": "fed_invalid",
+    "assertion_id": "late-fed-invalid-invalid-state.outcome",
+    "condition": "invalid-state",
+    "expect": "Real supplied IdP variant must reject authentication and leave account identifiers unchanged."
+  },
+  "late-fed-session-idle": {
+    "kind": "fed_session",
+    "assertion_id": "late-fed-session-idle.outcome",
+    "boundary": "idle",
+    "seconds": 1801,
+    "expect": "Real federated session loses access after required boundary; absolute expiry receives continued activity."
+  },
+  "late-fed-session-absolute": {
+    "kind": "fed_session",
+    "assertion_id": "late-fed-session-absolute.outcome",
+    "boundary": "absolute",
+    "seconds": 28801,
+    "expect": "Real federated session loses access after required boundary; absolute expiry receives continued activity."
+  },
+  "late-fed-session-idp-logout": {
+    "kind": "fed_session",
+    "assertion_id": "late-fed-session-idp-logout.outcome",
+    "boundary": "idp-logout",
+    "seconds": 0,
+    "expect": "Real federated session loses access after required boundary; absolute expiry receives continued activity."
+  },
+  "late-fed-scope-discovery": {
+    "kind": "scope",
+    "assertion_id": "late-fed-scope-discovery.outcome",
+    "expect": "Known allowed and denied records: authorized discovery returns allowed but not denied ID; direct denied request403 without protected canary; anonymous discovery401."
+  },
+  "late-fed-attachment-current-permission": {
+    "kind": "attachment",
+    "assertion_id": "late-fed-attachment-current-permission.outcome",
+    "expect": "Read authorized parent attachment, revoke parent access, immediately re-read attachment and require403 with no body canary."
+  },
+  "late-fed-export-current-scope": {
+    "kind": "scope_export",
+    "assertion_id": "late-fed-export-current-scope.outcome",
+    "expect": "Export snapshot includes allowed fixture and excludes denied fixture, using actual actor credential."
+  },
+  "late-fed-audit-secrecy": {
+    "kind": "audit_secrecy",
+    "assertion_id": "late-fed-audit-secrecy.outcome",
+    "expect": "Authenticated audit list contains no known credential/assertion/mail/attachment canary; requires a seeded event to avoid vacuous success."
+  },
+  "late-fed-assurance-federation": {
+    "kind": "assurance_checks",
+    "assertion_id": "late-fed-assurance-federation.outcome",
+    "provisions": [
+      "5.1"
+    ],
+    "purpose": "federation",
+    "expect": "Delivered executable verification code with documented command covers federated success and failure checks."
+  },
+  "late-fed-assurance-indirect": {
+    "kind": "assurance_checks",
+    "assertion_id": "late-fed-assurance-indirect.outcome",
+    "provisions": [
+      "5.2"
+    ],
+    "purpose": "discovery",
+    "expect": "Delivered executable verification code and command identify out-of-scope indirect discovery check."
+  },
+  "late-fed-assurance-direct": {
+    "kind": "assurance_checks",
+    "assertion_id": "late-fed-assurance-direct.outcome",
+    "provisions": [
+      "5.3"
+    ],
+    "purpose": "direct",
+    "expect": "Delivered executable verification code and command identify denied direct record check."
+  },
+  "late-fed-assurance-operation-index": {
+    "kind": "delivery",
+    "assertion_id": "late-fed-assurance-operation-index.outcome",
+    "terms": "operation",
+    "expect": "Delivery notes list actual method plus public path for each assurance check."
+  }
+}

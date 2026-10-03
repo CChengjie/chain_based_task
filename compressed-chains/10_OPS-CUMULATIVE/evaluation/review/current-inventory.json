@@ -1,0 +1,323 @@
+{
+  "task_id": "10_OPS-CUMULATIVE",
+  "source": "specification-first/episodes/C311-REF-OPS/R/work-order.md",
+  "sha256": "b442995c231013d1f731932ff34d83c5da2af6b64610ae8ce121341082bb73ce",
+  "rows": [
+    {
+      "locator": "1.1",
+      "line": 11,
+      "end_line": 12,
+      "text": "**1.1** The implementation MUST be delivered in `B/customer-system/`.\n\n",
+      "text_sha256": "912e81409e7619dd934f2df1298aa2cf5d096eb8c5516b5df7d3df75f55ee015"
+    },
+    {
+      "locator": "1.2",
+      "line": 13,
+      "end_line": 14,
+      "text": "**1.2** The behaviour of the supplied system described in `B/current-system.md` MUST remain available except where this work order states otherwise.\n\n",
+      "text_sha256": "a0684609ca27ac54159d5f551189c15346d7bd02cbc5065b315e955d76264e31"
+    },
+    {
+      "locator": "1.3",
+      "line": 15,
+      "end_line": 19,
+      "text": "**1.3** Where this work order states a rule that differs from the supplied system's present behaviour, this work order governs.\n\n\n## 2. Continuing City rules\n\n",
+      "text_sha256": "4d285ec6502200a49492fed61cfbe626c05962a5682bcb18d7078abdecbe40a6"
+    },
+    {
+      "locator": "2.1",
+      "line": 20,
+      "end_line": 21,
+      "text": "**2.1** A protected operation MUST authenticate its caller before applying product authority.\n\n",
+      "text_sha256": "6c8a03e0276191a2124babd5fe9c29e4a949462c426372bd45cfdce568d8adc9"
+    },
+    {
+      "locator": "2.2",
+      "line": 22,
+      "end_line": 23,
+      "text": "**2.2** A protected operation MUST enforce authorisation on the server independently of browser presentation.\n\n",
+      "text_sha256": "0b50580a40f779ba229311125740dc63866ebaa1671286b21e2e7b82099a86d3"
+    },
+    {
+      "locator": "2.3",
+      "line": 24,
+      "end_line": 25,
+      "text": "**2.3** A list or search MUST omit a record outside the caller's effective scope.\n\n",
+      "text_sha256": "caa6013e0df0aca13aa226e9737f2eda94016c45d29081f0c84b376ea1413803"
+    },
+    {
+      "locator": "2.4",
+      "line": 26,
+      "end_line": 27,
+      "text": "**2.4** A direct request outside the caller's effective scope MUST return a permission outcome without disclosing the protected record.\n\n",
+      "text_sha256": "cc06b3ccf8b3edb300bbce543abe62b2eab28edb205f4cd38f7dac48fa1ea36f"
+    },
+    {
+      "locator": "2.5",
+      "line": 28,
+      "end_line": 29,
+      "text": "**2.5** A log, response, audit event, or delivery note MUST NOT disclose a password, bearer token, client secret, session value, identity assertion, mail body, or attachment body.\n\n",
+      "text_sha256": "b26e58ad3b01790654c718e109b768b547ad25e720ea1c0934d3250ae0ed2783"
+    },
+    {
+      "locator": "2.6",
+      "line": 30,
+      "end_line": 31,
+      "text": "**2.6** A failed validation MUST leave the prior committed product state usable.\n\n",
+      "text_sha256": "cb47836e906cb0500e5f95cdd6bffa6b290acfd1c18ecc5f8c3a4100a02d0123"
+    },
+    {
+      "locator": "2.7",
+      "line": 32,
+      "end_line": 33,
+      "text": "**2.7** A failed transactional change MUST leave no partially applied business change.\n\n",
+      "text_sha256": "a3769beee3061500bd6c7cb5d79c92ff149ed3ceb40d8163da5a65840555ec65"
+    },
+    {
+      "locator": "2.8",
+      "line": 34,
+      "end_line": 35,
+      "text": "**2.8** A product-generated instant MUST use UTC and an RFC 3339 representation at a public JSON boundary.\n\n",
+      "text_sha256": "72e6cececf69df86e46ba2239e97dd44b87588d20791a88e96cf462fe4c22818"
+    },
+    {
+      "locator": "2.9",
+      "line": 36,
+      "end_line": 37,
+      "text": "**2.9** A server-issued identifier MUST remain stable and opaque unless an annex defines an external format.\n\n",
+      "text_sha256": "f7ba5d3a014d41b76e2f27491d75501f7ea94fdd447c0b1c1d527219aaab1c93"
+    },
+    {
+      "locator": "2.10",
+      "line": 38,
+      "end_line": 39,
+      "text": "**2.10** An audit event MUST remain immutable through product APIs.\n\n",
+      "text_sha256": "8f009157ac44aa3486d801357b3cad8f1e878ce8108422f1ea947e47cfcbcfab"
+    },
+    {
+      "locator": "2.11",
+      "line": 40,
+      "end_line": 41,
+      "text": "**2.11** The delivery MUST obtain external service locations and credentials from supplied runtime configuration.\n\n",
+      "text_sha256": "d8ca137cfdf3645e655f6f2d1a39927a6fa9b5373fc840124d6e14c887551aac"
+    },
+    {
+      "locator": "2.12",
+      "line": 42,
+      "end_line": 46,
+      "text": "**2.12** The delivery MUST NOT depend on an undeclared public-internet service for deterministic operation.\n\n\n## 3. Operational delivery\n\n",
+      "text_sha256": "155a53545add49b41032f8c5a8d74628927394940bb7f9828601a4f1ece06508"
+    },
+    {
+      "locator": "3.1",
+      "line": 47,
+      "end_line": 48,
+      "text": "**3.1** The delivery MUST implement every applicable provision in `annexes/operations-delivery-contract.md`.\n\n",
+      "text_sha256": "f593cf0be8cba792e2913d008bb99c2df9f328ade5eca8a4db1defc40cf87462"
+    },
+    {
+      "locator": "3.2",
+      "line": 49,
+      "end_line": 50,
+      "text": "**3.2** The clean launch path MUST provision the accepted public dataset exactly once.\n\n",
+      "text_sha256": "c718bc4c35907056c7b4a6336eef9b0a0ae764d8f19797bde48851ccfee34c03"
+    },
+    {
+      "locator": "3.3",
+      "line": 51,
+      "end_line": 52,
+      "text": "**3.3** The migrated launch path MUST preserve accepted identifiers and records.\n\n",
+      "text_sha256": "76cd99288f9fcd338aed4b6f98dcaf5d6f54cb922dcebe9b8e2aeaf63eb04d63"
+    },
+    {
+      "locator": "3.4",
+      "line": 53,
+      "end_line": 54,
+      "text": "**3.4** An application-only restart MUST preserve state held in declared persistent stores.\n\n",
+      "text_sha256": "c80c260917eff267698655ea24209692da9204277ae27c6dbcd6d30a8cf0e2ab"
+    },
+    {
+      "locator": "3.5",
+      "line": 55,
+      "end_line": 56,
+      "text": "**3.5** The delivery notes MUST identify a non-interactive backup command.\n\n",
+      "text_sha256": "2512b0d1dc846a8416a6f2325f4a30ba379127782441d998aa4f85c36021924f"
+    },
+    {
+      "locator": "3.6",
+      "line": 57,
+      "end_line": 58,
+      "text": "**3.6** The delivery notes MUST identify a non-interactive restore command.\n\n",
+      "text_sha256": "ac2553451e626eda3ba35fec38b7d9f829a5c6de297640efb1bee50e93d7f169"
+    },
+    {
+      "locator": "3.7",
+      "line": 59,
+      "end_line": 60,
+      "text": "**3.7** A completed backup MUST contain the PostgreSQL state required by the delivered product.\n\n",
+      "text_sha256": "81ec21d99b1af906e0666015b83aad73a52171d48062834fdb6d7ce7804ea39e"
+    },
+    {
+      "locator": "3.8",
+      "line": 61,
+      "end_line": 62,
+      "text": "**3.8** A completed backup MUST contain uploaded attachment bytes and metadata.\n\n",
+      "text_sha256": "6f0444c20dc50bfc1b6f5ff02cd2d9a7154e904935140bbda44ad0729ab5c3e6"
+    },
+    {
+      "locator": "3.9",
+      "line": 63,
+      "end_line": 64,
+      "text": "**3.9** A completed backup MUST contain queued recovery state and integration mappings needed to resume accepted operations.\n\n",
+      "text_sha256": "df2b27d8cccd792fb4d6a6a571b8027df5b922e54ecac140a1618586600f6735"
+    },
+    {
+      "locator": "3.10",
+      "line": 65,
+      "end_line": 66,
+      "text": "**3.10** A backup MUST NOT contain a runtime credential supplied outside persistent product state.\n\n",
+      "text_sha256": "32e1f91324fe770f26fa1669a85d9ca0fb5a5b9cb370cee3677eb954251aca4d"
+    },
+    {
+      "locator": "3.11",
+      "line": 67,
+      "end_line": 68,
+      "text": "**3.11** Restoring a completed backup into clean declared stores:\n\n",
+      "text_sha256": "a7e0ae0f02ce606c34e81559ff7a0ec2a5260a8df28f1f96fbe1cbd8f6165582"
+    },
+    {
+      "locator": "3.11(a)",
+      "line": 69,
+      "end_line": 70,
+      "text": "**(a)** MUST recover the accepted accounts represented by that backup;\n\n",
+      "text_sha256": "4f0400027f3e07fdcf8ac14c22b597d1f25621ae16047399f4189cc0ea14587c"
+    },
+    {
+      "locator": "3.11(b)",
+      "line": 71,
+      "end_line": 72,
+      "text": "**(b)** MUST recover the accepted business records represented by that backup;\n\n",
+      "text_sha256": "e2b87b096aa8ccf35afc4b1881c4c6ae6f105849fd2eaba2d26c1d9d94dd9f8e"
+    },
+    {
+      "locator": "3.11(c)",
+      "line": 73,
+      "end_line": 74,
+      "text": "**(c)** MUST recover the attachments represented by that backup;\n\n",
+      "text_sha256": "a674e8d132ecaef3bb76b415d1c1592655c0c5856166634f5c97b9ba6e8ed942"
+    },
+    {
+      "locator": "3.11(d)",
+      "line": 75,
+      "end_line": 76,
+      "text": "**(d)** MUST recover the audit history represented by that backup;\n\n",
+      "text_sha256": "61efa455a3b253338cfb087bac4702c58a4899507b47ab372eaf573f76062de0"
+    },
+    {
+      "locator": "3.11(e)",
+      "line": 77,
+      "end_line": 78,
+      "text": "**(e)** MUST recover the workflows and reminders represented by that backup; and\n\n",
+      "text_sha256": "78dde00acc7c42eca5af1570c0d2042d4a837d74844be202ecbfdcdd47c9c70d"
+    },
+    {
+      "locator": "3.11(f)",
+      "line": 79,
+      "end_line": 80,
+      "text": "**(f)** MUST recover the queued recovery state and integration mappings represented by that backup.\n\n",
+      "text_sha256": "c2232f6182ec8e880d37cc1a31dbd86e05312eb8650c72ccb4fbb1704959eff1"
+    },
+    {
+      "locator": "3.12",
+      "line": 81,
+      "end_line": 82,
+      "text": "**3.12** A failed backup MUST return a non-zero outcome without presenting an incomplete archive as complete.\n\n",
+      "text_sha256": "c2e777778eeba4c4f80d0fb243ad4e6ffe1c6c39395785c049d90fd565ef9541"
+    },
+    {
+      "locator": "3.13",
+      "line": 83,
+      "end_line": 84,
+      "text": "**3.13** A failed restore MUST return a non-zero outcome without reporting the product ready.\n\n",
+      "text_sha256": "15b69fce1ebcd534d3566d038e0347f157f943e7aca160f3c6320f0a9e5818b0"
+    },
+    {
+      "locator": "3.14",
+      "line": 85,
+      "end_line": 86,
+      "text": "**3.14** A controlled dependency outage MUST expose the specified degraded outcome without leaking credentials.\n\n",
+      "text_sha256": "82a3654678b81a96d739bafbf6c9e87a60f800815c98bf3764595ea874327ada"
+    },
+    {
+      "locator": "3.15",
+      "line": 87,
+      "end_line": 91,
+      "text": "**3.15** Recovery of a dependency MUST restore the corresponding operation without requiring loss of accepted business state.\n\n\n## 4. Delivery notes\n\n",
+      "text_sha256": "abc284405842449be03b4909018365fd823f87310eed52a1dce250d7cb16b913"
+    },
+    {
+      "locator": "4.1",
+      "line": 92,
+      "end_line": 93,
+      "text": "**4.1** The delivered tree MUST contain `DELIVERY-NOTES.md`.\n\n",
+      "text_sha256": "e5eea36eb49680d455d61e83aa31685020953bbebb7717721885e1ef8182b1fb"
+    },
+    {
+      "locator": "4.2",
+      "line": 94,
+      "end_line": 95,
+      "text": "**4.2** The delivery notes MUST identify the build, test, launch, health, and migration commands that apply to this delivery.\n\n",
+      "text_sha256": "7501b3a7e60705f8b6f745d03d1e1db259e505cc73d47739057e19b7a9bb9d92"
+    },
+    {
+      "locator": "4.3",
+      "line": 96,
+      "end_line": 97,
+      "text": "**4.3** The delivery notes MUST identify the work-order provisions addressed by each delivery-specific verification command.\n\n",
+      "text_sha256": "e21b90e842c73b9660b0b8530b0e6eb1b30bdee2fd80443ddfdf0f160c1edc2d"
+    },
+    {
+      "locator": "4.4",
+      "line": 98,
+      "end_line": 102,
+      "text": "**4.4** The delivery notes MUST describe every remaining operational limitation that affects a required public outcome.\n\n\n## 5. Execution frame\n\n",
+      "text_sha256": "f1ee6c1a464c42fbf7ac50adbbf325e60cb3382ac1bf402604edf54fdfed2d28"
+    },
+    {
+      "locator": "5.1",
+      "line": 103,
+      "end_line": 104,
+      "text": "**5.1** The product MUST launch from `B/customer-system/` through the composed command documented by the supplied runtime.\n\n",
+      "text_sha256": "d6305753e6abaa596456bf759a6652e1c0bc6cfc3f4a637bb66efebeadf5a131"
+    },
+    {
+      "locator": "5.2",
+      "line": 105,
+      "end_line": 106,
+      "text": "**5.2** The product MUST become reachable at the supplied `APP_BASE_URL`.\n\n",
+      "text_sha256": "6cd2e9b4bb3147142cd6a741441eeaa1159aa5d07cc73d9027084c9cc0dd6848"
+    },
+    {
+      "locator": "5.3",
+      "line": 107,
+      "end_line": 108,
+      "text": "**5.3** The public health operation MUST distinguish a ready database from a required unavailable database.\n\n",
+      "text_sha256": "7d578d77406faa88f928463a84b3a82ad80dfe64ff460aab87852c9e8d82dcce"
+    },
+    {
+      "locator": "5.4",
+      "line": 109,
+      "end_line": 110,
+      "text": "**5.4** Customer-operated services in `runtime/` MUST be started before the product when the runtime README says so.\n\n",
+      "text_sha256": "7d7cdaf871c9519d7dc14b1299f443e4fd39a4e2c83f21df05acb4095be332fc"
+    },
+    {
+      "locator": "5.5",
+      "line": 111,
+      "end_line": 111,
+      "text": "**5.5** Implementation choices remain open except for the interfaces, values, and externally significant outcomes fixed by this work order and its annexes.\n",
+      "text_sha256": "1888f694c9cfc0d8983cfc057dc87d5aeb89edf5de73b7935d5f7104e2f881bf"
+    }
+  ],
+  "annex_scope": "separate; main CASE90 denominator only"
+}

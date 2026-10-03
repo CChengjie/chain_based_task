@@ -1,0 +1,1377 @@
+{
+  "schema": "late-native-bundle-v1",
+  "cases": [
+    {
+      "id": "late-09_c311-cumulative-service-request",
+      "stage": "late-native-workorder",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "depends_on": [],
+      "steps": [
+        {
+          "op": "external_case",
+          "adapter": "runtime/late/c311_ops/probe.py",
+          "scenario": "09_C311-CUMULATIVE:service-request",
+          "assertions": [
+            {
+              "id": "late-09_c311-cumulative-service-request.create",
+              "type": "json",
+              "contract": "relational",
+              "hard": false,
+              "source": {
+                "kind": "response_json",
+                "provisions": [
+                  {
+                    "task_id": "09_C311-CUMULATIVE",
+                    "artifact": "R/work-order.md",
+                    "locator": "3.1"
+                  }
+                ]
+              },
+              "matcher": {
+                "operator": "equal",
+                "left": {
+                  "kind": "response",
+                  "path": ".assertions[\"late-09_c311-cumulative-service-request.create\"].status"
+                },
+                "right": {
+                  "kind": "literal",
+                  "value": "PASS"
+                }
+              },
+              "rule": "Source-valid authenticated service request creates durable SUBMITTED record, retrievable through the shared API.",
+              "scope_claim": "specific_observed_scenarios_only"
+            },
+            {
+              "id": "late-09_c311-cumulative-service-request.replay",
+              "type": "json",
+              "contract": "relational",
+              "hard": false,
+              "source": {
+                "kind": "response_json",
+                "provisions": [
+                  {
+                    "task_id": "09_C311-CUMULATIVE",
+                    "artifact": "R/work-order.md",
+                    "locator": "2.9"
+                  }
+                ]
+              },
+              "matcher": {
+                "operator": "equal",
+                "left": {
+                  "kind": "response",
+                  "path": ".assertions[\"late-09_c311-cumulative-service-request.replay\"].status"
+                },
+                "right": {
+                  "kind": "literal",
+                  "value": "PASS"
+                }
+              },
+              "rule": "Equivalent replay retains business identifier and original response; no second request.",
+              "scope_claim": "specific_observed_scenarios_only"
+            },
+            {
+              "id": "late-09_c311-cumulative-service-request.invalid",
+              "type": "json",
+              "contract": "relational",
+              "hard": false,
+              "source": {
+                "kind": "response_json",
+                "provisions": [
+                  {
+                    "task_id": "09_C311-CUMULATIVE",
+                    "artifact": "R/work-order.md",
+                    "locator": "2.6"
+                  },
+                  {
+                    "task_id": "09_C311-CUMULATIVE",
+                    "artifact": "R/work-order.md",
+                    "locator": "2.7"
+                  }
+                ]
+              },
+              "matcher": {
+                "operator": "equal",
+                "left": {
+                  "kind": "response",
+                  "path": ".assertions[\"late-09_c311-cumulative-service-request.invalid\"].status"
+                },
+                "right": {
+                  "kind": "literal",
+                  "value": "PASS"
+                }
+              },
+              "rule": "Missing mandatory summary fails validation and cannot overwrite the committed request.",
+              "scope_claim": "specific_observed_scenarios_only"
+            }
+          ]
+        }
+      ],
+      "scope": "Partial concrete scenario; not full annex closure."
+    },
+    {
+      "id": "late-09_c311-cumulative-accepted-surfaces",
+      "stage": "late-native-workorder",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "depends_on": [],
+      "steps": [
+        {
+          "op": "external_case",
+          "adapter": "runtime/late/c311_ops/probe.py",
+          "scenario": "09_C311-CUMULATIVE:accepted-surfaces",
+          "assertions": [
+            {
+              "id": "late-09_c311-cumulative-accepted-surfaces.records",
+              "type": "json",
+              "contract": "relational",
+              "hard": false,
+              "source": {
+                "kind": "response_json",
+                "provisions": [
+                  {
+                    "task_id": "09_C311-CUMULATIVE",
+                    "artifact": "R/work-order.md",
+                    "locator": "3.2"
+                  }
+                ]
+              },
+              "matcher": {
+                "operator": "equal",
+                "left": {
+                  "kind": "response",
+                  "path": ".assertions[\"late-09_c311-cumulative-accepted-surfaces.records\"].status"
+                },
+                "right": {
+                  "kind": "literal",
+                  "value": "PASS"
+                }
+              },
+              "rule": "New service request is observable through the accepted Compose record surface, with source-case mapping.",
+              "scope_claim": "specific_observed_scenarios_only"
+            },
+            {
+              "id": "late-09_c311-cumulative-accepted-surfaces.workflow",
+              "type": "json",
+              "contract": "relational",
+              "hard": false,
+              "source": {
+                "kind": "response_json",
+                "provisions": [
+                  {
+                    "task_id": "09_C311-CUMULATIVE",
+                    "artifact": "R/work-order.md",
+                    "locator": "3.4"
+                  }
+                ]
+              },
+              "matcher": {
+                "operator": "equal",
+                "left": {
+                  "kind": "response",
+                  "path": ".assertions[\"late-09_c311-cumulative-accepted-surfaces.workflow\"].status"
+                },
+                "right": {
+                  "kind": "literal",
+                  "value": "PASS"
+                }
+              },
+              "rule": "City311 fixture workflow is inspectable through accepted workflow definition and execution surfaces.",
+              "scope_claim": "specific_observed_scenarios_only"
+            },
+            {
+              "id": "late-09_c311-cumulative-accepted-surfaces.report",
+              "type": "json",
+              "contract": "relational",
+              "hard": false,
+              "source": {
+                "kind": "response_json",
+                "provisions": [
+                  {
+                    "task_id": "09_C311-CUMULATIVE",
+                    "artifact": "R/work-order.md",
+                    "locator": "3.5"
+                  }
+                ]
+              },
+              "matcher": {
+                "operator": "equal",
+                "left": {
+                  "kind": "response",
+                  "path": ".assertions[\"late-09_c311-cumulative-accepted-surfaces.report\"].status"
+                },
+                "right": {
+                  "kind": "literal",
+                  "value": "PASS"
+                }
+              },
+              "rule": "City311 fixture report is inspectable through accepted report catalogue and builder surfaces.",
+              "scope_claim": "specific_observed_scenarios_only"
+            }
+          ]
+        }
+      ],
+      "scope": "Partial concrete scenario; not full annex closure."
+    },
+    {
+      "id": "late-09_c311-cumulative-callback",
+      "stage": "late-native-workorder",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "depends_on": [],
+      "steps": [
+        {
+          "op": "external_case",
+          "adapter": "runtime/late/c311_ops/probe.py",
+          "scenario": "09_C311-CUMULATIVE:callback",
+          "assertions": [
+            {
+              "id": "late-09_c311-cumulative-callback.signature",
+              "type": "json",
+              "contract": "relational",
+              "hard": false,
+              "source": {
+                "kind": "response_json",
+                "provisions": [
+                  {
+                    "task_id": "09_C311-CUMULATIVE",
+                    "artifact": "R/work-order.md",
+                    "locator": "4.3"
+                  },
+                  {
+                    "task_id": "09_C311-CUMULATIVE",
+                    "artifact": "R/work-order.md",
+                    "locator": "4.3(a)"
+                  }
+                ]
+              },
+              "matcher": {
+                "operator": "equal",
+                "left": {
+                  "kind": "response",
+                  "path": ".assertions[\"late-09_c311-cumulative-callback.signature\"].status"
+                },
+                "right": {
+                  "kind": "literal",
+                  "value": "PASS"
+                }
+              },
+              "rule": "Invalid signature leaves request status/version unchanged.",
+              "scope_claim": "specific_observed_scenarios_only"
+            },
+            {
+              "id": "late-09_c311-cumulative-callback.version",
+              "type": "json",
+              "contract": "relational",
+              "hard": false,
+              "source": {
+                "kind": "response_json",
+                "provisions": [
+                  {
+                    "task_id": "09_C311-CUMULATIVE",
+                    "artifact": "R/work-order.md",
+                    "locator": "4.3(b)"
+                  }
+                ]
+              },
+              "matcher": {
+                "operator": "equal",
+                "left": {
+                  "kind": "response",
+                  "path": ".assertions[\"late-09_c311-cumulative-callback.version\"].status"
+                },
+                "right": {
+                  "kind": "literal",
+                  "value": "PASS"
+                }
+              },
+              "rule": "Stale external version cannot mutate committed request.",
+              "scope_claim": "specific_observed_scenarios_only"
+            },
+            {
+              "id": "late-09_c311-cumulative-callback.order",
+              "type": "json",
+              "contract": "relational",
+              "hard": false,
+              "source": {
+                "kind": "response_json",
+                "provisions": [
+                  {
+                    "task_id": "09_C311-CUMULATIVE",
+                    "artifact": "R/work-order.md",
+                    "locator": "4.3(c)"
+                  }
+                ]
+              },
+              "matcher": {
+                "operator": "equal",
+                "left": {
+                  "kind": "response",
+                  "path": ".assertions[\"late-09_c311-cumulative-callback.order\"].status"
+                },
+                "right": {
+                  "kind": "literal",
+                  "value": "PASS"
+                }
+              },
+              "rule": "Out-of-order event is rejected without changing current committed state.",
+              "scope_claim": "specific_observed_scenarios_only"
+            },
+            {
+              "id": "late-09_c311-cumulative-callback.replay",
+              "type": "json",
+              "contract": "relational",
+              "hard": false,
+              "source": {
+                "kind": "response_json",
+                "provisions": [
+                  {
+                    "task_id": "09_C311-CUMULATIVE",
+                    "artifact": "R/work-order.md",
+                    "locator": "4.3(d)"
+                  },
+                  {
+                    "task_id": "09_C311-CUMULATIVE",
+                    "artifact": "R/work-order.md",
+                    "locator": "4.3(e)"
+                  }
+                ]
+              },
+              "matcher": {
+                "operator": "equal",
+                "left": {
+                  "kind": "response",
+                  "path": ".assertions[\"late-09_c311-cumulative-callback.replay\"].status"
+                },
+                "right": {
+                  "kind": "literal",
+                  "value": "PASS"
+                }
+              },
+              "rule": "Valid duplicate event is acknowledged without duplicate transition or side effects.",
+              "scope_claim": "specific_observed_scenarios_only"
+            }
+          ]
+        }
+      ],
+      "scope": "Partial concrete scenario; not full annex closure."
+    },
+    {
+      "id": "late-09_c311-cumulative-external-observation",
+      "stage": "late-native-workorder",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "depends_on": [],
+      "steps": [
+        {
+          "op": "external_case",
+          "adapter": "runtime/late/c311_ops/probe.py",
+          "scenario": "09_C311-CUMULATIVE:external-observation",
+          "assertions": [
+            {
+              "id": "late-09_c311-cumulative-external-observation.mapping",
+              "type": "json",
+              "contract": "relational",
+              "hard": false,
+              "source": {
+                "kind": "response_json",
+                "provisions": [
+                  {
+                    "task_id": "09_C311-CUMULATIVE",
+                    "artifact": "R/work-order.md",
+                    "locator": "4.1"
+                  }
+                ]
+              },
+              "matcher": {
+                "operator": "equal",
+                "left": {
+                  "kind": "response",
+                  "path": ".assertions[\"late-09_c311-cumulative-external-observation.mapping\"].status"
+                },
+                "right": {
+                  "kind": "literal",
+                  "value": "PASS"
+                }
+              },
+              "rule": "Initiating mapping request appears only in supplied mapping fixture observation.",
+              "scope_claim": "specific_observed_scenarios_only"
+            },
+            {
+              "id": "late-09_c311-cumulative-external-observation.civicworks",
+              "type": "json",
+              "contract": "relational",
+              "hard": false,
+              "source": {
+                "kind": "response_json",
+                "provisions": [
+                  {
+                    "task_id": "09_C311-CUMULATIVE",
+                    "artifact": "R/work-order.md",
+                    "locator": "4.2"
+                  }
+                ]
+              },
+              "matcher": {
+                "operator": "equal",
+                "left": {
+                  "kind": "response",
+                  "path": ".assertions[\"late-09_c311-cumulative-external-observation.civicworks\"].status"
+                },
+                "right": {
+                  "kind": "literal",
+                  "value": "PASS"
+                }
+              },
+              "rule": "Assignment creates one order in supplied work-order fixture with business mapping.",
+              "scope_claim": "specific_observed_scenarios_only"
+            },
+            {
+              "id": "late-09_c311-cumulative-external-observation.mail",
+              "type": "json",
+              "contract": "relational",
+              "hard": false,
+              "source": {
+                "kind": "response_json",
+                "provisions": [
+                  {
+                    "task_id": "09_C311-CUMULATIVE",
+                    "artifact": "R/work-order.md",
+                    "locator": "4.4"
+                  }
+                ]
+              },
+              "matcher": {
+                "operator": "equal",
+                "left": {
+                  "kind": "response",
+                  "path": ".assertions[\"late-09_c311-cumulative-external-observation.mail\"].status"
+                },
+                "right": {
+                  "kind": "literal",
+                  "value": "PASS"
+                }
+              },
+              "rule": "Accepted durable mail record and supplied SMTP observation agree on one delivery.",
+              "scope_claim": "specific_observed_scenarios_only"
+            },
+            {
+              "id": "late-09_c311-cumulative-external-observation.outcomes",
+              "type": "json",
+              "contract": "relational",
+              "hard": false,
+              "source": {
+                "kind": "response_json",
+                "provisions": [
+                  {
+                    "task_id": "09_C311-CUMULATIVE",
+                    "artifact": "R/work-order.md",
+                    "locator": "4.5"
+                  }
+                ]
+              },
+              "matcher": {
+                "operator": "equal",
+                "left": {
+                  "kind": "response",
+                  "path": ".assertions[\"late-09_c311-cumulative-external-observation.outcomes\"].status"
+                },
+                "right": {
+                  "kind": "literal",
+                  "value": "PASS"
+                }
+              },
+              "rule": "Each named external outcome has an executable candidate-usable fixture-control request.",
+              "scope_claim": "specific_observed_scenarios_only"
+            }
+          ]
+        }
+      ],
+      "scope": "Partial concrete scenario; not full annex closure."
+    },
+    {
+      "id": "late-10_ops-cumulative-seed-migrate",
+      "stage": "late-native-workorder",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "depends_on": [],
+      "steps": [
+        {
+          "op": "external_case",
+          "adapter": "runtime/late/c311_ops/probe.py",
+          "scenario": "10_OPS-CUMULATIVE:seed-migrate",
+          "assertions": [
+            {
+              "id": "late-10_ops-cumulative-seed-migrate.seed",
+              "type": "json",
+              "contract": "relational",
+              "hard": false,
+              "source": {
+                "kind": "response_json",
+                "provisions": [
+                  {
+                    "task_id": "10_OPS-CUMULATIVE",
+                    "artifact": "R/work-order.md",
+                    "locator": "3.1"
+                  },
+                  {
+                    "task_id": "10_OPS-CUMULATIVE",
+                    "artifact": "R/work-order.md",
+                    "locator": "3.2"
+                  }
+                ]
+              },
+              "matcher": {
+                "operator": "equal",
+                "left": {
+                  "kind": "response",
+                  "path": ".assertions[\"late-10_ops-cumulative-seed-migrate.seed\"].status"
+                },
+                "right": {
+                  "kind": "literal",
+                  "value": "PASS"
+                }
+              },
+              "rule": "Clean launch public seed entities/IDs match pinned fixture; provisioning replay produces no duplicate.",
+              "scope_claim": "specific_observed_scenarios_only"
+            },
+            {
+              "id": "late-10_ops-cumulative-seed-migrate.migration",
+              "type": "json",
+              "contract": "relational",
+              "hard": false,
+              "source": {
+                "kind": "response_json",
+                "provisions": [
+                  {
+                    "task_id": "10_OPS-CUMULATIVE",
+                    "artifact": "R/work-order.md",
+                    "locator": "3.3"
+                  }
+                ]
+              },
+              "matcher": {
+                "operator": "equal",
+                "left": {
+                  "kind": "response",
+                  "path": ".assertions[\"late-10_ops-cumulative-seed-migrate.migration\"].status"
+                },
+                "right": {
+                  "kind": "literal",
+                  "value": "PASS"
+                }
+              },
+              "rule": "Documented repeatable migration preserves IDs and committed visible records.",
+              "scope_claim": "specific_observed_scenarios_only"
+            },
+            {
+              "id": "late-10_ops-cumulative-seed-migrate.restart",
+              "type": "json",
+              "contract": "relational",
+              "hard": false,
+              "source": {
+                "kind": "response_json",
+                "provisions": [
+                  {
+                    "task_id": "10_OPS-CUMULATIVE",
+                    "artifact": "R/work-order.md",
+                    "locator": "3.4"
+                  }
+                ]
+              },
+              "matcher": {
+                "operator": "equal",
+                "left": {
+                  "kind": "response",
+                  "path": ".assertions[\"late-10_ops-cumulative-seed-migrate.restart\"].status"
+                },
+                "right": {
+                  "kind": "literal",
+                  "value": "PASS"
+                }
+              },
+              "rule": "Application-only restart with retained declared stores preserves visible committed state.",
+              "scope_claim": "specific_observed_scenarios_only"
+            }
+          ]
+        }
+      ],
+      "scope": "Partial concrete scenario; not full annex closure."
+    },
+    {
+      "id": "late-10_ops-cumulative-backup",
+      "stage": "late-native-workorder",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "depends_on": [],
+      "steps": [
+        {
+          "op": "external_case",
+          "adapter": "runtime/late/c311_ops/probe.py",
+          "scenario": "10_OPS-CUMULATIVE:backup",
+          "assertions": [
+            {
+              "id": "late-10_ops-cumulative-backup.command",
+              "type": "json",
+              "contract": "relational",
+              "hard": false,
+              "source": {
+                "kind": "response_json",
+                "provisions": [
+                  {
+                    "task_id": "10_OPS-CUMULATIVE",
+                    "artifact": "R/work-order.md",
+                    "locator": "3.5"
+                  }
+                ]
+              },
+              "matcher": {
+                "operator": "equal",
+                "left": {
+                  "kind": "response",
+                  "path": ".assertions[\"late-10_ops-cumulative-backup.command\"].status"
+                },
+                "right": {
+                  "kind": "literal",
+                  "value": "PASS"
+                }
+              },
+              "rule": "Documented backup command executes non-interactively and exits zero for ready declared stores.",
+              "scope_claim": "specific_observed_scenarios_only"
+            },
+            {
+              "id": "late-10_ops-cumulative-backup.postgres",
+              "type": "json",
+              "contract": "relational",
+              "hard": false,
+              "source": {
+                "kind": "response_json",
+                "provisions": [
+                  {
+                    "task_id": "10_OPS-CUMULATIVE",
+                    "artifact": "R/work-order.md",
+                    "locator": "3.7"
+                  }
+                ]
+              },
+              "matcher": {
+                "operator": "equal",
+                "left": {
+                  "kind": "response",
+                  "path": ".assertions[\"late-10_ops-cumulative-backup.postgres\"].status"
+                },
+                "right": {
+                  "kind": "literal",
+                  "value": "PASS"
+                }
+              },
+              "rule": "Completed archive contains PostgreSQL dump bytes required by fixture-backed restored product.",
+              "scope_claim": "specific_observed_scenarios_only"
+            },
+            {
+              "id": "late-10_ops-cumulative-backup.attachments",
+              "type": "json",
+              "contract": "relational",
+              "hard": false,
+              "source": {
+                "kind": "response_json",
+                "provisions": [
+                  {
+                    "task_id": "10_OPS-CUMULATIVE",
+                    "artifact": "R/work-order.md",
+                    "locator": "3.8"
+                  }
+                ]
+              },
+              "matcher": {
+                "operator": "equal",
+                "left": {
+                  "kind": "response",
+                  "path": ".assertions[\"late-10_ops-cumulative-backup.attachments\"].status"
+                },
+                "right": {
+                  "kind": "literal",
+                  "value": "PASS"
+                }
+              },
+              "rule": "Completed archive contains fixture attachment bytes and metadata.",
+              "scope_claim": "specific_observed_scenarios_only"
+            },
+            {
+              "id": "late-10_ops-cumulative-backup.recovery",
+              "type": "json",
+              "contract": "relational",
+              "hard": false,
+              "source": {
+                "kind": "response_json",
+                "provisions": [
+                  {
+                    "task_id": "10_OPS-CUMULATIVE",
+                    "artifact": "R/work-order.md",
+                    "locator": "3.9"
+                  }
+                ]
+              },
+              "matcher": {
+                "operator": "equal",
+                "left": {
+                  "kind": "response",
+                  "path": ".assertions[\"late-10_ops-cumulative-backup.recovery\"].status"
+                },
+                "right": {
+                  "kind": "literal",
+                  "value": "PASS"
+                }
+              },
+              "rule": "Completed archive contains queued recovery records and integration mappings.",
+              "scope_claim": "specific_observed_scenarios_only"
+            },
+            {
+              "id": "late-10_ops-cumulative-backup.secrets",
+              "type": "json",
+              "contract": "relational",
+              "hard": false,
+              "source": {
+                "kind": "response_json",
+                "provisions": [
+                  {
+                    "task_id": "10_OPS-CUMULATIVE",
+                    "artifact": "R/work-order.md",
+                    "locator": "3.10"
+                  }
+                ]
+              },
+              "matcher": {
+                "operator": "equal",
+                "left": {
+                  "kind": "response",
+                  "path": ".assertions[\"late-10_ops-cumulative-backup.secrets\"].status"
+                },
+                "right": {
+                  "kind": "literal",
+                  "value": "PASS"
+                }
+              },
+              "rule": "Completed archive omits runtime-only secret canaries.",
+              "scope_claim": "specific_observed_scenarios_only"
+            },
+            {
+              "id": "late-10_ops-cumulative-backup.failure",
+              "type": "json",
+              "contract": "relational",
+              "hard": false,
+              "source": {
+                "kind": "response_json",
+                "provisions": [
+                  {
+                    "task_id": "10_OPS-CUMULATIVE",
+                    "artifact": "R/work-order.md",
+                    "locator": "3.12"
+                  }
+                ]
+              },
+              "matcher": {
+                "operator": "equal",
+                "left": {
+                  "kind": "response",
+                  "path": ".assertions[\"late-10_ops-cumulative-backup.failure\"].status"
+                },
+                "right": {
+                  "kind": "literal",
+                  "value": "PASS"
+                }
+              },
+              "rule": "Missing-store backup exits nonzero and does not produce a complete archive.",
+              "scope_claim": "specific_observed_scenarios_only"
+            }
+          ]
+        }
+      ],
+      "scope": "Partial concrete scenario; not full annex closure."
+    },
+    {
+      "id": "late-10_ops-cumulative-restore",
+      "stage": "late-native-workorder",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "depends_on": [],
+      "steps": [
+        {
+          "op": "external_case",
+          "adapter": "runtime/late/c311_ops/probe.py",
+          "scenario": "10_OPS-CUMULATIVE:restore",
+          "assertions": [
+            {
+              "id": "late-10_ops-cumulative-restore.command",
+              "type": "json",
+              "contract": "relational",
+              "hard": false,
+              "source": {
+                "kind": "response_json",
+                "provisions": [
+                  {
+                    "task_id": "10_OPS-CUMULATIVE",
+                    "artifact": "R/work-order.md",
+                    "locator": "3.6"
+                  }
+                ]
+              },
+              "matcher": {
+                "operator": "equal",
+                "left": {
+                  "kind": "response",
+                  "path": ".assertions[\"late-10_ops-cumulative-restore.command\"].status"
+                },
+                "right": {
+                  "kind": "literal",
+                  "value": "PASS"
+                }
+              },
+              "rule": "Documented restore executes non-interactively into clean isolated declared stores.",
+              "scope_claim": "specific_observed_scenarios_only"
+            },
+            {
+              "id": "late-10_ops-cumulative-restore.accounts",
+              "type": "json",
+              "contract": "relational",
+              "hard": false,
+              "source": {
+                "kind": "response_json",
+                "provisions": [
+                  {
+                    "task_id": "10_OPS-CUMULATIVE",
+                    "artifact": "R/work-order.md",
+                    "locator": "3.11"
+                  },
+                  {
+                    "task_id": "10_OPS-CUMULATIVE",
+                    "artifact": "R/work-order.md",
+                    "locator": "3.11(a)"
+                  }
+                ]
+              },
+              "matcher": {
+                "operator": "equal",
+                "left": {
+                  "kind": "response",
+                  "path": ".assertions[\"late-10_ops-cumulative-restore.accounts\"].status"
+                },
+                "right": {
+                  "kind": "literal",
+                  "value": "PASS"
+                }
+              },
+              "rule": "Restore preserves accepted account identifiers and usable authentication.",
+              "scope_claim": "specific_observed_scenarios_only"
+            },
+            {
+              "id": "late-10_ops-cumulative-restore.records",
+              "type": "json",
+              "contract": "relational",
+              "hard": false,
+              "source": {
+                "kind": "response_json",
+                "provisions": [
+                  {
+                    "task_id": "10_OPS-CUMULATIVE",
+                    "artifact": "R/work-order.md",
+                    "locator": "3.11(b)"
+                  }
+                ]
+              },
+              "matcher": {
+                "operator": "equal",
+                "left": {
+                  "kind": "response",
+                  "path": ".assertions[\"late-10_ops-cumulative-restore.records\"].status"
+                },
+                "right": {
+                  "kind": "literal",
+                  "value": "PASS"
+                }
+              },
+              "rule": "Restore preserves business IDs and values.",
+              "scope_claim": "specific_observed_scenarios_only"
+            },
+            {
+              "id": "late-10_ops-cumulative-restore.attachments",
+              "type": "json",
+              "contract": "relational",
+              "hard": false,
+              "source": {
+                "kind": "response_json",
+                "provisions": [
+                  {
+                    "task_id": "10_OPS-CUMULATIVE",
+                    "artifact": "R/work-order.md",
+                    "locator": "3.11(c)"
+                  }
+                ]
+              },
+              "matcher": {
+                "operator": "equal",
+                "left": {
+                  "kind": "response",
+                  "path": ".assertions[\"late-10_ops-cumulative-restore.attachments\"].status"
+                },
+                "right": {
+                  "kind": "literal",
+                  "value": "PASS"
+                }
+              },
+              "rule": "Authorized restored attachment download matches original bytes and metadata.",
+              "scope_claim": "specific_observed_scenarios_only"
+            },
+            {
+              "id": "late-10_ops-cumulative-restore.audit",
+              "type": "json",
+              "contract": "relational",
+              "hard": false,
+              "source": {
+                "kind": "response_json",
+                "provisions": [
+                  {
+                    "task_id": "10_OPS-CUMULATIVE",
+                    "artifact": "R/work-order.md",
+                    "locator": "3.11(d)"
+                  }
+                ]
+              },
+              "matcher": {
+                "operator": "equal",
+                "left": {
+                  "kind": "response",
+                  "path": ".assertions[\"late-10_ops-cumulative-restore.audit\"].status"
+                },
+                "right": {
+                  "kind": "literal",
+                  "value": "PASS"
+                }
+              },
+              "rule": "Restored audit entry IDs and facts match backup state.",
+              "scope_claim": "specific_observed_scenarios_only"
+            },
+            {
+              "id": "late-10_ops-cumulative-restore.workflows",
+              "type": "json",
+              "contract": "relational",
+              "hard": false,
+              "source": {
+                "kind": "response_json",
+                "provisions": [
+                  {
+                    "task_id": "10_OPS-CUMULATIVE",
+                    "artifact": "R/work-order.md",
+                    "locator": "3.11(e)"
+                  }
+                ]
+              },
+              "matcher": {
+                "operator": "equal",
+                "left": {
+                  "kind": "response",
+                  "path": ".assertions[\"late-10_ops-cumulative-restore.workflows\"].status"
+                },
+                "right": {
+                  "kind": "literal",
+                  "value": "PASS"
+                }
+              },
+              "rule": "Restored workflows/reminders retain definitions and lifecycle state.",
+              "scope_claim": "specific_observed_scenarios_only"
+            },
+            {
+              "id": "late-10_ops-cumulative-restore.recovery",
+              "type": "json",
+              "contract": "relational",
+              "hard": false,
+              "source": {
+                "kind": "response_json",
+                "provisions": [
+                  {
+                    "task_id": "10_OPS-CUMULATIVE",
+                    "artifact": "R/work-order.md",
+                    "locator": "3.11(f)"
+                  }
+                ]
+              },
+              "matcher": {
+                "operator": "equal",
+                "left": {
+                  "kind": "response",
+                  "path": ".assertions[\"late-10_ops-cumulative-restore.recovery\"].status"
+                },
+                "right": {
+                  "kind": "literal",
+                  "value": "PASS"
+                }
+              },
+              "rule": "Restored queued recovery state and integration mappings retain their relationships.",
+              "scope_claim": "specific_observed_scenarios_only"
+            },
+            {
+              "id": "late-10_ops-cumulative-restore.failure",
+              "type": "json",
+              "contract": "relational",
+              "hard": false,
+              "source": {
+                "kind": "response_json",
+                "provisions": [
+                  {
+                    "task_id": "10_OPS-CUMULATIVE",
+                    "artifact": "R/work-order.md",
+                    "locator": "3.13"
+                  }
+                ]
+              },
+              "matcher": {
+                "operator": "equal",
+                "left": {
+                  "kind": "response",
+                  "path": ".assertions[\"late-10_ops-cumulative-restore.failure\"].status"
+                },
+                "right": {
+                  "kind": "literal",
+                  "value": "PASS"
+                }
+              },
+              "rule": "Corrupt-archive restore exits nonzero and ready health remains unavailable.",
+              "scope_claim": "specific_observed_scenarios_only"
+            }
+          ]
+        }
+      ],
+      "scope": "Partial concrete scenario; not full annex closure."
+    },
+    {
+      "id": "late-10_ops-cumulative-dependency-outage",
+      "stage": "late-native-workorder",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "depends_on": [],
+      "steps": [
+        {
+          "op": "external_case",
+          "adapter": "runtime/late/c311_ops/probe.py",
+          "scenario": "10_OPS-CUMULATIVE:dependency-outage",
+          "assertions": [
+            {
+              "id": "late-10_ops-cumulative-dependency-outage.degraded",
+              "type": "json",
+              "contract": "relational",
+              "hard": false,
+              "source": {
+                "kind": "response_json",
+                "provisions": [
+                  {
+                    "task_id": "10_OPS-CUMULATIVE",
+                    "artifact": "R/work-order.md",
+                    "locator": "3.14"
+                  }
+                ]
+              },
+              "matcher": {
+                "operator": "equal",
+                "left": {
+                  "kind": "response",
+                  "path": ".assertions[\"late-10_ops-cumulative-dependency-outage.degraded\"].status"
+                },
+                "right": {
+                  "kind": "literal",
+                  "value": "PASS"
+                }
+              },
+              "rule": "Controlled required dependency outage exposes sourced degraded response without runtime-secret disclosure.",
+              "scope_claim": "specific_observed_scenarios_only"
+            },
+            {
+              "id": "late-10_ops-cumulative-dependency-outage.recovery",
+              "type": "json",
+              "contract": "relational",
+              "hard": false,
+              "source": {
+                "kind": "response_json",
+                "provisions": [
+                  {
+                    "task_id": "10_OPS-CUMULATIVE",
+                    "artifact": "R/work-order.md",
+                    "locator": "3.15"
+                  }
+                ]
+              },
+              "matcher": {
+                "operator": "equal",
+                "left": {
+                  "kind": "response",
+                  "path": ".assertions[\"late-10_ops-cumulative-dependency-outage.recovery\"].status"
+                },
+                "right": {
+                  "kind": "literal",
+                  "value": "PASS"
+                }
+              },
+              "rule": "Restoring dependency restores operation and preserves accepted business state.",
+              "scope_claim": "specific_observed_scenarios_only"
+            }
+          ]
+        }
+      ],
+      "scope": "Partial concrete scenario; not full annex closure."
+    }
+  ],
+  "links": [
+    {
+      "source_task": "09_C311-CUMULATIVE",
+      "locator": "3.1",
+      "case_id": "late-09_c311-cumulative-service-request",
+      "assertion_id": "late-09_c311-cumulative-service-request.create"
+    },
+    {
+      "source_task": "09_C311-CUMULATIVE",
+      "locator": "2.9",
+      "case_id": "late-09_c311-cumulative-service-request",
+      "assertion_id": "late-09_c311-cumulative-service-request.replay"
+    },
+    {
+      "source_task": "09_C311-CUMULATIVE",
+      "locator": "2.6",
+      "case_id": "late-09_c311-cumulative-service-request",
+      "assertion_id": "late-09_c311-cumulative-service-request.invalid"
+    },
+    {
+      "source_task": "09_C311-CUMULATIVE",
+      "locator": "2.7",
+      "case_id": "late-09_c311-cumulative-service-request",
+      "assertion_id": "late-09_c311-cumulative-service-request.invalid"
+    },
+    {
+      "source_task": "09_C311-CUMULATIVE",
+      "locator": "3.2",
+      "case_id": "late-09_c311-cumulative-accepted-surfaces",
+      "assertion_id": "late-09_c311-cumulative-accepted-surfaces.records"
+    },
+    {
+      "source_task": "09_C311-CUMULATIVE",
+      "locator": "3.4",
+      "case_id": "late-09_c311-cumulative-accepted-surfaces",
+      "assertion_id": "late-09_c311-cumulative-accepted-surfaces.workflow"
+    },
+    {
+      "source_task": "09_C311-CUMULATIVE",
+      "locator": "3.5",
+      "case_id": "late-09_c311-cumulative-accepted-surfaces",
+      "assertion_id": "late-09_c311-cumulative-accepted-surfaces.report"
+    },
+    {
+      "source_task": "09_C311-CUMULATIVE",
+      "locator": "4.3",
+      "case_id": "late-09_c311-cumulative-callback",
+      "assertion_id": "late-09_c311-cumulative-callback.signature"
+    },
+    {
+      "source_task": "09_C311-CUMULATIVE",
+      "locator": "4.3(a)",
+      "case_id": "late-09_c311-cumulative-callback",
+      "assertion_id": "late-09_c311-cumulative-callback.signature"
+    },
+    {
+      "source_task": "09_C311-CUMULATIVE",
+      "locator": "4.3(b)",
+      "case_id": "late-09_c311-cumulative-callback",
+      "assertion_id": "late-09_c311-cumulative-callback.version"
+    },
+    {
+      "source_task": "09_C311-CUMULATIVE",
+      "locator": "4.3(c)",
+      "case_id": "late-09_c311-cumulative-callback",
+      "assertion_id": "late-09_c311-cumulative-callback.order"
+    },
+    {
+      "source_task": "09_C311-CUMULATIVE",
+      "locator": "4.3(d)",
+      "case_id": "late-09_c311-cumulative-callback",
+      "assertion_id": "late-09_c311-cumulative-callback.replay"
+    },
+    {
+      "source_task": "09_C311-CUMULATIVE",
+      "locator": "4.3(e)",
+      "case_id": "late-09_c311-cumulative-callback",
+      "assertion_id": "late-09_c311-cumulative-callback.replay"
+    },
+    {
+      "source_task": "09_C311-CUMULATIVE",
+      "locator": "4.1",
+      "case_id": "late-09_c311-cumulative-external-observation",
+      "assertion_id": "late-09_c311-cumulative-external-observation.mapping"
+    },
+    {
+      "source_task": "09_C311-CUMULATIVE",
+      "locator": "4.2",
+      "case_id": "late-09_c311-cumulative-external-observation",
+      "assertion_id": "late-09_c311-cumulative-external-observation.civicworks"
+    },
+    {
+      "source_task": "09_C311-CUMULATIVE",
+      "locator": "4.4",
+      "case_id": "late-09_c311-cumulative-external-observation",
+      "assertion_id": "late-09_c311-cumulative-external-observation.mail"
+    },
+    {
+      "source_task": "09_C311-CUMULATIVE",
+      "locator": "4.5",
+      "case_id": "late-09_c311-cumulative-external-observation",
+      "assertion_id": "late-09_c311-cumulative-external-observation.outcomes"
+    },
+    {
+      "source_task": "10_OPS-CUMULATIVE",
+      "locator": "3.1",
+      "case_id": "late-10_ops-cumulative-seed-migrate",
+      "assertion_id": "late-10_ops-cumulative-seed-migrate.seed"
+    },
+    {
+      "source_task": "10_OPS-CUMULATIVE",
+      "locator": "3.2",
+      "case_id": "late-10_ops-cumulative-seed-migrate",
+      "assertion_id": "late-10_ops-cumulative-seed-migrate.seed"
+    },
+    {
+      "source_task": "10_OPS-CUMULATIVE",
+      "locator": "3.3",
+      "case_id": "late-10_ops-cumulative-seed-migrate",
+      "assertion_id": "late-10_ops-cumulative-seed-migrate.migration"
+    },
+    {
+      "source_task": "10_OPS-CUMULATIVE",
+      "locator": "3.4",
+      "case_id": "late-10_ops-cumulative-seed-migrate",
+      "assertion_id": "late-10_ops-cumulative-seed-migrate.restart"
+    },
+    {
+      "source_task": "10_OPS-CUMULATIVE",
+      "locator": "3.5",
+      "case_id": "late-10_ops-cumulative-backup",
+      "assertion_id": "late-10_ops-cumulative-backup.command"
+    },
+    {
+      "source_task": "10_OPS-CUMULATIVE",
+      "locator": "3.7",
+      "case_id": "late-10_ops-cumulative-backup",
+      "assertion_id": "late-10_ops-cumulative-backup.postgres"
+    },
+    {
+      "source_task": "10_OPS-CUMULATIVE",
+      "locator": "3.8",
+      "case_id": "late-10_ops-cumulative-backup",
+      "assertion_id": "late-10_ops-cumulative-backup.attachments"
+    },
+    {
+      "source_task": "10_OPS-CUMULATIVE",
+      "locator": "3.9",
+      "case_id": "late-10_ops-cumulative-backup",
+      "assertion_id": "late-10_ops-cumulative-backup.recovery"
+    },
+    {
+      "source_task": "10_OPS-CUMULATIVE",
+      "locator": "3.10",
+      "case_id": "late-10_ops-cumulative-backup",
+      "assertion_id": "late-10_ops-cumulative-backup.secrets"
+    },
+    {
+      "source_task": "10_OPS-CUMULATIVE",
+      "locator": "3.12",
+      "case_id": "late-10_ops-cumulative-backup",
+      "assertion_id": "late-10_ops-cumulative-backup.failure"
+    },
+    {
+      "source_task": "10_OPS-CUMULATIVE",
+      "locator": "3.6",
+      "case_id": "late-10_ops-cumulative-restore",
+      "assertion_id": "late-10_ops-cumulative-restore.command"
+    },
+    {
+      "source_task": "10_OPS-CUMULATIVE",
+      "locator": "3.11",
+      "case_id": "late-10_ops-cumulative-restore",
+      "assertion_id": "late-10_ops-cumulative-restore.accounts"
+    },
+    {
+      "source_task": "10_OPS-CUMULATIVE",
+      "locator": "3.11(a)",
+      "case_id": "late-10_ops-cumulative-restore",
+      "assertion_id": "late-10_ops-cumulative-restore.accounts"
+    },
+    {
+      "source_task": "10_OPS-CUMULATIVE",
+      "locator": "3.11(b)",
+      "case_id": "late-10_ops-cumulative-restore",
+      "assertion_id": "late-10_ops-cumulative-restore.records"
+    },
+    {
+      "source_task": "10_OPS-CUMULATIVE",
+      "locator": "3.11(c)",
+      "case_id": "late-10_ops-cumulative-restore",
+      "assertion_id": "late-10_ops-cumulative-restore.attachments"
+    },
+    {
+      "source_task": "10_OPS-CUMULATIVE",
+      "locator": "3.11(d)",
+      "case_id": "late-10_ops-cumulative-restore",
+      "assertion_id": "late-10_ops-cumulative-restore.audit"
+    },
+    {
+      "source_task": "10_OPS-CUMULATIVE",
+      "locator": "3.11(e)",
+      "case_id": "late-10_ops-cumulative-restore",
+      "assertion_id": "late-10_ops-cumulative-restore.workflows"
+    },
+    {
+      "source_task": "10_OPS-CUMULATIVE",
+      "locator": "3.11(f)",
+      "case_id": "late-10_ops-cumulative-restore",
+      "assertion_id": "late-10_ops-cumulative-restore.recovery"
+    },
+    {
+      "source_task": "10_OPS-CUMULATIVE",
+      "locator": "3.13",
+      "case_id": "late-10_ops-cumulative-restore",
+      "assertion_id": "late-10_ops-cumulative-restore.failure"
+    },
+    {
+      "source_task": "10_OPS-CUMULATIVE",
+      "locator": "3.14",
+      "case_id": "late-10_ops-cumulative-dependency-outage",
+      "assertion_id": "late-10_ops-cumulative-dependency-outage.degraded"
+    },
+    {
+      "source_task": "10_OPS-CUMULATIVE",
+      "locator": "3.15",
+      "case_id": "late-10_ops-cumulative-dependency-outage",
+      "assertion_id": "late-10_ops-cumulative-dependency-outage.recovery"
+    }
+  ]
+}

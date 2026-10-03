@@ -1,0 +1,16 @@
+{
+  "schema": "c311-sys-pilot-cases-v1",
+  "work_order_sha256": "cb8bd909a025ff50d5c146b3512d93939dfce76456d8ba390fd31568266213ce",
+  "cases": [
+    {"id":"SYS-PUBLIC-SESSION","contract":"exact","provisions":{"8.6":"tested","8.8":"tested"},"expect":"GET /api/v1/session is 200 with public_visitor, null actor_id, and empty department/district scopes"},
+    {"id":"SYS-REGISTRATION-VALIDATION","contract":"exact","provisions":{"6.9":"partial","10.1":"partial","10.3":"partial"},"expect":"invalid password returns 422 VALIDATION_ERROR with /password TOO_SHORT"},
+    {"id":"SYS-REGISTRATION-LOGIN","contract":"relational","provisions":{"6.6":"tested","6.7":"partial","6.8":"partial","9.1":"tested","9.2(b)":"tested","9.5":"tested"},"expect":"new account registration returns 202; matching credentials establish a 200 session with an opaque actor and city311_session cookie"},
+    {"id":"SYS-COOKIE-SAMESITE","contract":"alternative","provisions":{"9.6":"tested"},"expect":"city311_session has Path=/ and HttpOnly; SameSite=Lax or SameSite=Strict are both allowed because provision 9.6 permits Lax or stricter"},
+    {"id":"SYS-INVALID-LOGIN","contract":"normalized","provisions":{"9.3":"tested","9.4":"tested"},"expect":"unknown login and wrong password return the same 401 UNAUTHENTICATED JSON after JSON object-key normalization"},
+    {"id":"SYS-PROTECTED-ACCESS","contract":"exact","provisions":{"8.2":"partial","8.3":"partial","12.13":"partial","13.32":"partial"},"expect":"anonymous profile read is 401 UNAUTHENTICATED; authenticated constituent admin reads are 403 FORBIDDEN"},
+    {"id":"SYS-PROFILE","contract":"relational","provisions":{"6.10":"tested","6.11":"partial","6.12":"partial","6.13":"tested"},"expect":"profile read exposes required fields; changing display name retains login identifier and omitted profile fields"},
+    {"id":"SYS-LANGUAGE","contract":"relational","provisions":{"14.1":"tested","14.2":"tested","14.3":"tested","14.4":"tested","14.5(a)":"partial","14.5(b)":"partial","14.5(c)":"partial","14.5(d)":"partial","14.6":"partial","14.7":"partial","14.8":"partial"},"expect":"supported language updates cookie and account; public vocabulary language follows query before cookie; invalid value returns 422 without changing preference"},
+    {"id":"SYS-SIGNOUT","contract":"relational","provisions":{"9.11":"tested","9.12":"tested","9.13":"tested"},"expect":"DELETE session revokes that cookie; subsequent protected read is 401 UNAUTHENTICATED"},
+    {"id":"SYS-PROFILE-SHAPE","contract":"invariant","provisions":{"5.2":"partial","6.10":"partial"},"expect":"profile fields have required types and no password, hash, token, or credential value is returned"}
+  ]
+}

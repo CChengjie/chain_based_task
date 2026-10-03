@@ -1,0 +1,295 @@
+[
+  {
+    "path": "specification-first/episodes/C311-REF-OPS/annexes/operations-delivery-contract.md",
+    "sha256": "ecbd17dffc9d3810ae1f7bcf559972e6e4b31581c12494ff124349cf39d89f97",
+    "coverage": "not_independently_certified",
+    "normative_lines": [
+      {
+        "line": 9,
+        "text": "**1.1** Every protected server operation MUST authenticate its request independently of browser presentation.",
+        "classification": "not_independently_certified"
+      },
+      {
+        "line": 11,
+        "text": "**1.2** Every protected server operation MUST authorise its request independently of browser presentation.",
+        "classification": "not_independently_certified"
+      },
+      {
+        "line": 13,
+        "text": "**1.3** A protected session API without a valid actor MUST return HTTP 401 `UNAUTHENTICATED`.",
+        "classification": "not_independently_certified"
+      },
+      {
+        "line": 15,
+        "text": "**1.4** A protected session API used by an actor without authority MUST return HTTP 403 `FORBIDDEN`.",
+        "classification": "not_independently_certified"
+      },
+      {
+        "line": 17,
+        "text": "**1.5** A public account or lookup flow MUST apply its privacy rule before returning identifying information.",
+        "classification": "not_independently_certified"
+      },
+      {
+        "line": 19,
+        "text": "**1.6** A session cookie MUST be `HttpOnly`.",
+        "classification": "not_independently_certified"
+      },
+      {
+        "line": 21,
+        "text": "**1.7** A session cookie MUST use `SameSite=Lax` or stricter.",
+        "classification": "not_independently_certified"
+      },
+      {
+        "line": 23,
+        "text": "**1.8** A production session cookie MUST be `Secure`.",
+        "classification": "not_independently_certified"
+      },
+      {
+        "line": 25,
+        "text": "**1.9** Administrator-authored rich HTML MUST be sanitised before storage or display.",
+        "classification": "not_independently_certified"
+      },
+      {
+        "line": 27,
+        "text": "**1.10** Public errors, audit payloads, generated browser assets, and ordinary logs MUST exclude passwords, tokens, connection strings, raw attachment content, and unnecessary personal data.",
+        "classification": "not_independently_certified"
+      },
+      {
+        "line": 29,
+        "text": "**1.11** Localised-label fallback MUST remain within the current deployment and tenant.",
+        "classification": "not_independently_certified"
+      },
+      {
+        "line": 31,
+        "text": "**1.12** Rich HTML, including administrator-authored content and composed mail, MUST be sanitised before storage or rendering to elements `p`, `br`, `strong`, `em`, `ul`, `ol`, `li`, `a`, `table`, `thead`, `tbody`, `tr`, `th`, and `td`, with attributes limited to `href`, `title`, `colspan`, and `rowspan`.",
+        "classification": "not_independently_certified"
+      },
+      {
+        "line": 33,
+        "text": "**1.13** Application state MUST survive browser refresh.",
+        "classification": "not_independently_certified"
+      },
+      {
+        "line": 35,
+        "text": "**1.14** Committed application state MUST survive application-container restart when declared database and storage volumes are retained.",
+        "classification": "not_independently_certified"
+      },
+      {
+        "line": 37,
+        "text": "**1.15** A repeated migration MUST preserve stable identifiers, request numbers, ownership, relationships, attachment links, history, workflow definitions, and external mappings already present in the supplied system.",
+        "classification": "not_independently_certified"
+      },
+      {
+        "line": 39,
+        "text": "**1.16** An interrupted transaction MUST leave either the complete intended change or the prior committed state.",
+        "classification": "not_independently_certified"
+      },
+      {
+        "line": 44,
+        "text": "**2.1** An existing documented client MUST continue to receive a representation it can process for the lifetime of the applicable contract version.",
+        "classification": "not_independently_certified"
+      },
+      {
+        "line": 48,
+        "text": "**2.3** Removing or renaming an operation, changing a required field, narrowing an accepted value, or changing an established access or error semantic MUST require an express contract amendment.",
+        "classification": "not_independently_certified"
+      },
+      {
+        "line": 50,
+        "text": "**2.4** Generated server documents and generated client types MUST be projections of the same public definition.",
+        "classification": "not_independently_certified"
+      },
+      {
+        "line": 52,
+        "text": "**2.5** Regeneration from unchanged sources MUST produce equivalent output.",
+        "classification": "not_independently_certified"
+      },
+      {
+        "line": 57,
+        "text": "**3.1** A runtime input MUST be read when its relevant component starts.",
+        "classification": "not_independently_certified"
+      },
+      {
+        "line": 59,
+        "text": "**3.2** A secret runtime input MUST remain server-side.",
+        "classification": "not_independently_certified"
+      },
+      {
+        "line": 61,
+        "text": "**3.3** Required public runtime inputs and activation points MUST follow this table. Each row is independently addressable by input key.",
+        "classification": "not_independently_certified"
+      },
+      {
+        "line": 90,
+        "text": "**3.4** A malformed or missing active required input MUST prevent ready health.",
+        "classification": "not_independently_certified"
+      },
+      {
+        "line": 92,
+        "text": "**3.5** The application MUST emit an operator diagnostic for that input failure.",
+        "classification": "not_independently_certified"
+      },
+      {
+        "line": 98,
+        "text": "**3.8** An administration read MUST NOT expose a secret value.",
+        "classification": "not_independently_certified"
+      },
+      {
+        "line": 100,
+        "text": "**3.9** Application records MUST be persisted in PostgreSQL.",
+        "classification": "not_independently_certified"
+      },
+      {
+        "line": 102,
+        "text": "**3.10** Uploaded attachment bytes MUST use declared persistent storage.",
+        "classification": "not_independently_certified"
+      },
+      {
+        "line": 104,
+        "text": "**3.11** Restarting the application container with its declared storage retained MUST preserve accounts, requests, drafts, workflows, audit entries, attachments, reminders, queued recovery state, and integration mappings already delivered.",
+        "classification": "not_independently_certified"
+      },
+      {
+        "line": 106,
+        "text": "**3.12** A fresh composed deployment MUST initialise an empty PostgreSQL database to the usable state required by the current delivery.",
+        "classification": "not_independently_certified"
+      },
+      {
+        "line": 108,
+        "text": "**3.13** Recreating the application container with its declared PostgreSQL storage retained MUST preserve committed database contents.",
+        "classification": "not_independently_certified"
+      },
+      {
+        "line": 110,
+        "text": "**3.14** The launch command MUST start the application both with a clean database and with a database already migrated by an earlier launch or delivery.",
+        "classification": "not_independently_certified"
+      },
+      {
+        "line": 112,
+        "text": "**3.15** A schema change MUST use a declared repeatable migration.",
+        "classification": "not_independently_certified"
+      },
+      {
+        "line": 114,
+        "text": "**3.16** Reapplying a completed migration MUST preserve the valid database state.",
+        "classification": "not_independently_certified"
+      },
+      {
+        "line": 116,
+        "text": "**3.17** Migration from an earlier delivery MUST preserve:",
+        "classification": "not_independently_certified"
+      },
+      {
+        "line": 134,
+        "text": "**3.18** Required migrations MUST be applied automatically at startup or by a documented non-interactive startup step invoked by the composed runtime.",
+        "classification": "not_independently_certified"
+      },
+      {
+        "line": 136,
+        "text": "**3.19** Applying migrations to an already migrated database MUST preserve the existing record set and its identifiers.",
+        "classification": "not_independently_certified"
+      },
+      {
+        "line": 138,
+        "text": "**3.20** Provisioning MUST create its named public dataset once.",
+        "classification": "not_independently_certified"
+      },
+      {
+        "line": 140,
+        "text": "**3.21** Repeated provisioning MUST avoid duplicate users, roles, requests, workflows, and integration registrations.",
+        "classification": "not_independently_certified"
+      },
+      {
+        "line": 142,
+        "text": "**3.22** Database and storage mutations declared as one domain operation MUST commit together or leave the prior state.",
+        "classification": "not_independently_certified"
+      },
+      {
+        "line": 144,
+        "text": "**3.23** A clean provisioned deployment MUST contain the public seed supplied by the episode runtime for the capabilities already delivered.",
+        "classification": "not_independently_certified"
+      },
+      {
+        "line": 146,
+        "text": "**3.24** A clean launch MUST begin from the supplied public seed.",
+        "classification": "not_independently_certified"
+      },
+      {
+        "line": 148,
+        "text": "**3.25** A structured operational event MUST contain time, level, component, event name, and correlation identifier when applicable.",
+        "classification": "not_independently_certified"
+      },
+      {
+        "line": 150,
+        "text": "**3.26** A request correlation identifier MUST follow related queued and integration work.",
+        "classification": "not_independently_certified"
+      },
+      {
+        "line": 152,
+        "text": "**3.27** Public errors and ordinary logs MUST exclude passwords, tokens, cookie values, connection strings, raw attachments, full mail bodies, and identity assertions.",
+        "classification": "not_independently_certified"
+      },
+      {
+        "line": 154,
+        "text": "**3.28** An audit entry MUST retain the business facts required for accountability.",
+        "classification": "not_independently_certified"
+      },
+      {
+        "line": 156,
+        "text": "**3.29** An audit entry MUST exclude runtime secrets and binary content.",
+        "classification": "not_independently_certified"
+      },
+      {
+        "line": 158,
+        "text": "**3.30** A configuration error MUST fail before ready health.",
+        "classification": "not_independently_certified"
+      },
+      {
+        "line": 160,
+        "text": "**3.31** An HTTP client MUST continue to receive the established stable error for an accepted API operation.",
+        "classification": "not_independently_certified"
+      },
+      {
+        "line": 162,
+        "text": "**3.32** A metric label MUST exclude constituent name, email, request description, attachment name, and credential values.",
+        "classification": "not_independently_certified"
+      },
+      {
+        "line": 164,
+        "text": "**3.33** The application MUST expose a request-count metric when the metrics capability becomes active.",
+        "classification": "not_independently_certified"
+      },
+      {
+        "line": 166,
+        "text": "**3.34** The operational metrics endpoint MUST require the supplied metrics credentials.",
+        "classification": "not_independently_certified"
+      },
+      {
+        "line": 168,
+        "text": "**3.35** The common HTTP request counter MUST use `chi_requests_total` with `code`, `method`, `path`, and `service` labels.",
+        "classification": "not_independently_certified"
+      },
+      {
+        "line": 170,
+        "text": "**3.36** Graceful shutdown MUST stop acceptance of new work.",
+        "classification": "not_independently_certified"
+      },
+      {
+        "line": 172,
+        "text": "**3.37** Graceful shutdown MUST allow bounded in-flight work to settle.",
+        "classification": "not_independently_certified"
+      },
+      {
+        "line": 174,
+        "text": "**3.38** Graceful shutdown MUST leave unfinished queued work recoverable.",
+        "classification": "not_independently_certified"
+      },
+      {
+        "line": 176,
+        "text": "**3.39** Restart processing MUST NOT repeat a completed external side effect.",
+        "classification": "not_independently_certified"
+      }
+    ],
+    "note": "line-level catalogue only, not reviewed atomic annex denominator or case coverage"
+  }
+]

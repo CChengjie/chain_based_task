@@ -8,7 +8,9 @@
     "test:workorder-pipeline": "python3 tools/test-workorder-pipeline.py",
     "verify:sys-workflow": "python3 tools/workorder-pipeline.py --config specification-first/episodes/C311-REF-SYS/evaluation/config/workflow.json",
     "test:inherit-workorder-inventory": "python3 tools/test-inherit-workorder-inventory.py",
-    "report:cumulative-coverage": "python3 tools/report-cumulative-workorder-coverage.py"
+    "report:cumulative-coverage": "python3 tools/report-cumulative-workorder-coverage.py",
+    "build:late-evaluation": "python3 tools/coverage90/late/build.py && python3 tools/coverage90/late/review.py",
+    "verify:late-evaluation": "python3 tools/coverage90/report.py --tasks 06_FED-CUMULATIVE 07_RPT-CUMULATIVE 08_WEB-CUMULATIVE 09_C311-CUMULATIVE 10_OPS-CUMULATIVE --output-dir docs/evaluation-results/late-coverage90"
   },
   "type": "module",
   "devDependencies": {

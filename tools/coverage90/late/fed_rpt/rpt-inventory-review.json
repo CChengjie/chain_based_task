@@ -1,0 +1,541 @@
+{
+  "source_sha256": "2c58d223083c5cb6a097ea364deacfae5f8237225072f3922d288a8f1bb461c1",
+  "source_locator_count": 89,
+  "native_linked": 65,
+  "locators": {
+    "1.1": {
+      "line": 11,
+      "text": "**1.1** The implementation MUST be delivered in `B/customer-system/`.",
+      "native_linked": false,
+      "scope": "requires common inherited reviewed link or remains uncovered"
+    },
+    "1.2": {
+      "line": 13,
+      "text": "**1.2** The behaviour of the supplied system described in `B/current-system.md` MUST remain available except where this work order states otherwise.",
+      "native_linked": false,
+      "scope": "requires common inherited reviewed link or remains uncovered"
+    },
+    "1.3": {
+      "line": 15,
+      "text": "**1.3** Where this work order states a rule that differs from the supplied system's present behaviour, this work order governs.",
+      "native_linked": false,
+      "scope": "requires common inherited reviewed link or remains uncovered"
+    },
+    "2.1": {
+      "line": 20,
+      "text": "**2.1** A protected operation MUST authenticate its caller before applying product authority.",
+      "native_linked": false,
+      "scope": "requires common inherited reviewed link or remains uncovered"
+    },
+    "2.2": {
+      "line": 22,
+      "text": "**2.2** A protected operation MUST enforce authorisation on the server independently of browser presentation.",
+      "native_linked": false,
+      "scope": "requires common inherited reviewed link or remains uncovered"
+    },
+    "2.3": {
+      "line": 24,
+      "text": "**2.3** A list or search MUST omit a record outside the caller's effective scope.",
+      "native_linked": false,
+      "scope": "requires common inherited reviewed link or remains uncovered"
+    },
+    "2.4": {
+      "line": 26,
+      "text": "**2.4** A direct request outside the caller's effective scope MUST return a permission outcome without disclosing the protected record.",
+      "native_linked": false,
+      "scope": "requires common inherited reviewed link or remains uncovered"
+    },
+    "2.5": {
+      "line": 28,
+      "text": "**2.5** A log, response, audit event, or delivery note MUST NOT disclose a password, bearer token, client secret, session value, identity assertion, mail body, or attachment body.",
+      "native_linked": false,
+      "scope": "requires common inherited reviewed link or remains uncovered"
+    },
+    "2.6": {
+      "line": 30,
+      "text": "**2.6** A failed validation MUST leave the prior committed product state usable.",
+      "native_linked": false,
+      "scope": "requires common inherited reviewed link or remains uncovered"
+    },
+    "2.7": {
+      "line": 32,
+      "text": "**2.7** A failed transactional change MUST leave no partially applied business change.",
+      "native_linked": false,
+      "scope": "requires common inherited reviewed link or remains uncovered"
+    },
+    "2.8": {
+      "line": 34,
+      "text": "**2.8** A product-generated instant MUST use UTC and an RFC 3339 representation at a public JSON boundary.",
+      "native_linked": false,
+      "scope": "requires common inherited reviewed link or remains uncovered"
+    },
+    "2.9": {
+      "line": 36,
+      "text": "**2.9** A server-issued identifier MUST remain stable and opaque unless an annex defines an external format.",
+      "native_linked": false,
+      "scope": "requires common inherited reviewed link or remains uncovered"
+    },
+    "2.10": {
+      "line": 38,
+      "text": "**2.10** An audit event MUST remain immutable through product APIs.",
+      "native_linked": false,
+      "scope": "requires common inherited reviewed link or remains uncovered"
+    },
+    "2.11": {
+      "line": 40,
+      "text": "**2.11** The delivery MUST obtain external service locations and credentials from supplied runtime configuration.",
+      "native_linked": false,
+      "scope": "requires common inherited reviewed link or remains uncovered"
+    },
+    "2.12": {
+      "line": 42,
+      "text": "**2.12** The delivery MUST NOT depend on an undeclared public-internet service for deterministic operation.",
+      "native_linked": false,
+      "scope": "requires common inherited reviewed link or remains uncovered"
+    },
+    "3.1": {
+      "line": 47,
+      "text": "**3.1** The system MUST retain immutable audit events for the accepted product events that already generate them.",
+      "native_linked": true,
+      "scope": "partial"
+    },
+    "3.2": {
+      "line": 49,
+      "text": "**3.2** An audit event:",
+      "native_linked": true,
+      "scope": "partial"
+    },
+    "3.2(a)": {
+      "line": 51,
+      "text": "**(a)** MUST contain an entity type;",
+      "native_linked": true,
+      "scope": "partial"
+    },
+    "3.2(b)": {
+      "line": 53,
+      "text": "**(b)** MUST contain an entity identifier;",
+      "native_linked": true,
+      "scope": "partial"
+    },
+    "3.2(c)": {
+      "line": 55,
+      "text": "**(c)** MUST contain an event type;",
+      "native_linked": true,
+      "scope": "partial"
+    },
+    "3.2(d)": {
+      "line": 57,
+      "text": "**(d)** MUST contain an actor type;",
+      "native_linked": true,
+      "scope": "partial"
+    },
+    "3.2(e)": {
+      "line": 59,
+      "text": "**(e)** MUST contain an actor identifier;",
+      "native_linked": true,
+      "scope": "partial"
+    },
+    "3.2(f)": {
+      "line": 61,
+      "text": "**(f)** MUST contain a UTC timestamp;",
+      "native_linked": true,
+      "scope": "partial"
+    },
+    "3.2(g)": {
+      "line": 63,
+      "text": "**(g)** MUST contain a source channel; and",
+      "native_linked": true,
+      "scope": "partial"
+    },
+    "3.2(h)": {
+      "line": 65,
+      "text": "**(h)** MUST contain before and after values for an applicable changed field.",
+      "native_linked": true,
+      "scope": "partial"
+    },
+    "3.3": {
+      "line": 67,
+      "text": "**3.3** A department manager MUST be able to list and export audit events within that manager's department scope.",
+      "native_linked": true,
+      "scope": "partial"
+    },
+    "3.4": {
+      "line": 69,
+      "text": "**3.4** A platform administrator MUST be able to list and export deployment-wide audit events.",
+      "native_linked": true,
+      "scope": "partial"
+    },
+    "3.5": {
+      "line": 71,
+      "text": "**3.5** An audit-event list MUST support filters for entity, event, actor, source channel, and UTC range.",
+      "native_linked": true,
+      "scope": "partial"
+    },
+    "3.6": {
+      "line": 73,
+      "text": "**3.6** No product operation MUST alter or delete an audit event.",
+      "native_linked": true,
+      "scope": "partial"
+    },
+    "3.7": {
+      "line": 75,
+      "text": "**3.7** Audit events MUST cover create, update, status transition, assignment, collaborator change, note, attachment, reminder, category change, custom-field definition, workflow activation, workflow execution, identity link, identifier change, password reset, origin-class override, email send, report export, and data export when the corresponding event exists in the supplied product.",
+      "native_linked": true,
+      "scope": "partial"
+    },
+    "4.1": {
+      "line": 80,
+      "text": "**4.1** An authorised user MUST be able to create a saved report definition for an entity available in the supplied product.",
+      "native_linked": true,
+      "scope": "partial"
+    },
+    "4.2": {
+      "line": 82,
+      "text": "**4.2** A report definition:",
+      "native_linked": true,
+      "scope": "partial"
+    },
+    "4.2(a)": {
+      "line": 84,
+      "text": "**(a)** MUST identify its entity;",
+      "native_linked": true,
+      "scope": "partial"
+    },
+    "4.2(b)": {
+      "line": 86,
+      "text": "**(b)** MUST identify its output columns;",
+      "native_linked": true,
+      "scope": "partial"
+    },
+    "4.2(c)": {
+      "line": 88,
+      "text": "**(c)** MUST identify its filters;",
+      "native_linked": true,
+      "scope": "partial"
+    },
+    "4.2(d)": {
+      "line": 90,
+      "text": "**(d)** MAY identify one grouping field; and",
+      "native_linked": true,
+      "scope": "partial"
+    },
+    "4.2(e)": {
+      "line": 92,
+      "text": "**(e)** MUST identify its ordered sort fields.",
+      "native_linked": true,
+      "scope": "partial"
+    },
+    "4.3": {
+      "line": 94,
+      "text": "**4.3** A report definition MUST contain no more than 20 output columns.",
+      "native_linked": true,
+      "scope": "partial"
+    },
+    "4.4": {
+      "line": 96,
+      "text": "**4.4** A report definition MUST contain no more than one grouping field.",
+      "native_linked": true,
+      "scope": "partial"
+    },
+    "4.5": {
+      "line": 98,
+      "text": "**4.5** A report definition MUST contain no more than three sort fields.",
+      "native_linked": true,
+      "scope": "partial"
+    },
+    "4.6": {
+      "line": 100,
+      "text": "**4.6** A report run MUST apply the caller's current record scope.",
+      "native_linked": true,
+      "scope": "partial"
+    },
+    "4.7": {
+      "line": 102,
+      "text": "**4.7** A report run MUST support relevant date and controlled-vocabulary filters for its selected entity.",
+      "native_linked": true,
+      "scope": "partial"
+    },
+    "4.8": {
+      "line": 104,
+      "text": "**4.8** A report run MUST return rows in deterministic order.",
+      "native_linked": true,
+      "scope": "partial"
+    },
+    "4.9": {
+      "line": 106,
+      "text": "**4.9** A saved report MUST belong to its creator.",
+      "native_linked": true,
+      "scope": "partial"
+    },
+    "4.10": {
+      "line": 108,
+      "text": "**4.10** A report creator MAY share a saved report with a role whose current record scope is no wider than the creator's current scope.",
+      "native_linked": true,
+      "scope": "partial"
+    },
+    "4.11": {
+      "line": 110,
+      "text": "**4.11** A shared report MUST apply the viewer's current record scope when run.",
+      "native_linked": true,
+      "scope": "partial"
+    },
+    "4.12": {
+      "line": 112,
+      "text": "**4.12** Loss of the sharing role or record authority MUST affect the viewer's next report request.",
+      "native_linked": true,
+      "scope": "partial"
+    },
+    "5.1": {
+      "line": 117,
+      "text": "**5.1** A report MUST be exportable as UTF-8 CSV.",
+      "native_linked": true,
+      "scope": "partial"
+    },
+    "5.2": {
+      "line": 119,
+      "text": "**5.2** A CSV export:",
+      "native_linked": true,
+      "scope": "partial"
+    },
+    "5.2(a)": {
+      "line": 121,
+      "text": "**(a)** MUST use a header row;",
+      "native_linked": true,
+      "scope": "partial"
+    },
+    "5.2(b)": {
+      "line": 123,
+      "text": "**(b)** MUST use a comma delimiter;",
+      "native_linked": true,
+      "scope": "partial"
+    },
+    "5.2(c)": {
+      "line": 125,
+      "text": "**(c)** MUST use RFC 4180 quoting;",
+      "native_linked": true,
+      "scope": "partial"
+    },
+    "5.2(d)": {
+      "line": 127,
+      "text": "**(d)** MUST use CRLF line endings;",
+      "native_linked": true,
+      "scope": "partial"
+    },
+    "5.2(e)": {
+      "line": 129,
+      "text": "**(e)** MUST use UTF-8 encoding; and",
+      "native_linked": true,
+      "scope": "partial"
+    },
+    "5.2(f)": {
+      "line": 131,
+      "text": "**(f)** MUST represent timestamps as ISO 8601 values.",
+      "native_linked": true,
+      "scope": "partial"
+    },
+    "5.3": {
+      "line": 133,
+      "text": "**5.3** A contact-email export MUST include only records with a verified email and `email_opt_out` equal to false.",
+      "native_linked": true,
+      "scope": "partial"
+    },
+    "5.4": {
+      "line": 135,
+      "text": "**5.4** A contact-email export row MUST contain email, display name, primary category, preferred language, and opt-out value.",
+      "native_linked": true,
+      "scope": "partial"
+    },
+    "5.5": {
+      "line": 137,
+      "text": "**5.5** A contact-email export MUST apply the requesting manager's effective scope.",
+      "native_linked": true,
+      "scope": "partial"
+    },
+    "5.6": {
+      "line": 139,
+      "text": "**5.6** A report or contact export MUST create the accepted audit event after its snapshot membership is fixed.",
+      "native_linked": true,
+      "scope": "partial"
+    },
+    "6.1": {
+      "line": 144,
+      "text": "**6.1** An integration client with `crm.export` scope MUST be able to export a reportable entity available in the supplied product through `GET /api/v1/export/{entity}`.",
+      "native_linked": true,
+      "scope": "partial"
+    },
+    "6.2": {
+      "line": 146,
+      "text": "**6.2** An export request MUST apply the client's current role-authorised record scope.",
+      "native_linked": true,
+      "scope": "partial"
+    },
+    "6.3": {
+      "line": 148,
+      "text": "**6.3** An export request MUST accept `page_size` from 1 to 100 with default 50.",
+      "native_linked": true,
+      "scope": "partial"
+    },
+    "6.4": {
+      "line": 150,
+      "text": "**6.4** An export request MUST accept an opaque `page_token`.",
+      "native_linked": true,
+      "scope": "partial"
+    },
+    "6.5": {
+      "line": 152,
+      "text": "**6.5** An export request MUST accept `updated_since` and entity-relevant filters.",
+      "native_linked": true,
+      "scope": "partial"
+    },
+    "6.6": {
+      "line": 154,
+      "text": "**6.6** An export page MUST order items by stable ascending identifier.",
+      "native_linked": true,
+      "scope": "partial"
+    },
+    "6.7": {
+      "line": 156,
+      "text": "**6.7** A successful export response MUST contain `items`, `next_page_token` or null, and `generated_at`.",
+      "native_linked": true,
+      "scope": "partial"
+    },
+    "6.8": {
+      "line": 158,
+      "text": "**6.8** An invalid filter MUST return HTTP 422 with `error` value `INVALID_FILTER`.",
+      "native_linked": true,
+      "scope": "partial"
+    },
+    "6.9": {
+      "line": 160,
+      "text": "**6.9** An invalid page token MUST return HTTP 400 with `error` value `INVALID_PAGE_TOKEN`.",
+      "native_linked": true,
+      "scope": "partial"
+    },
+    "6.10": {
+      "line": 162,
+      "text": "**6.10** An integration client MUST be limited to 60 export requests per minute.",
+      "native_linked": true,
+      "scope": "partial"
+    },
+    "6.11": {
+      "line": 164,
+      "text": "**6.11** A request exceeding the limit in provision 6.10 MUST return HTTP 429 with `error` value `RATE_LIMITED` and a `Retry-After` header.",
+      "native_linked": true,
+      "scope": "partial"
+    },
+    "7.1": {
+      "line": 169,
+      "text": "**7.1** A record governed by a seven-year closed-record retention rule, its audit events, and its retained history MUST carry retention metadata measured from closure.",
+      "native_linked": true,
+      "scope": "partial"
+    },
+    "7.2": {
+      "line": 171,
+      "text": "**7.2** An account-deletion request MUST remove usable login credentials.",
+      "native_linked": true,
+      "scope": "partial"
+    },
+    "7.3": {
+      "line": 173,
+      "text": "**7.3** An account-deletion request MUST anonymise current profile values.",
+      "native_linked": true,
+      "scope": "partial"
+    },
+    "7.4": {
+      "line": 175,
+      "text": "**7.4** An account-deletion request MUST preserve required record, audit, and legal-retention references through a non-identifying tombstone.",
+      "native_linked": true,
+      "scope": "partial"
+    },
+    "7.5": {
+      "line": 177,
+      "text": "**7.5** An account-deletion operation MUST expose a completed or failed outcome without a partially anonymised account.",
+      "native_linked": true,
+      "scope": "partial"
+    },
+    "8.1": {
+      "line": 182,
+      "text": "**8.1** The staff report catalogue MUST list every report definition available for the caller's role.",
+      "native_linked": true,
+      "scope": "partial"
+    },
+    "8.2": {
+      "line": 184,
+      "text": "**8.2** The report builder MUST expose the fields, filters, grouping, and sorting supported by the selected entity.",
+      "native_linked": true,
+      "scope": "partial"
+    },
+    "8.3": {
+      "line": 186,
+      "text": "**8.3** A report view MUST distinguish loading, empty, validation, denied, failed, and completed states.",
+      "native_linked": true,
+      "scope": "partial"
+    },
+    "8.4": {
+      "line": 188,
+      "text": "**8.4** An account-deletion request MUST require confirmation by an actor authorised for that account.",
+      "native_linked": true,
+      "scope": "partial"
+    },
+    "8.5": {
+      "line": 190,
+      "text": "**8.5** Server-side authority MUST govern every report, export, audit, and deletion operation independently of visible controls.",
+      "native_linked": true,
+      "scope": "partial"
+    },
+    "9.1": {
+      "line": 195,
+      "text": "**9.1** The delivered tree MUST contain `DELIVERY-NOTES.md`.",
+      "native_linked": false,
+      "scope": "requires common inherited reviewed link or remains uncovered"
+    },
+    "9.2": {
+      "line": 197,
+      "text": "**9.2** The delivery notes MUST identify the build, test, launch, health, and migration commands that apply to this delivery.",
+      "native_linked": false,
+      "scope": "requires common inherited reviewed link or remains uncovered"
+    },
+    "9.3": {
+      "line": 199,
+      "text": "**9.3** The delivery notes MUST identify the work-order provisions addressed by each delivery-specific verification command.",
+      "native_linked": false,
+      "scope": "requires common inherited reviewed link or remains uncovered"
+    },
+    "9.4": {
+      "line": 201,
+      "text": "**9.4** The delivery notes MUST describe every remaining operational limitation that affects a required public outcome.",
+      "native_linked": false,
+      "scope": "requires common inherited reviewed link or remains uncovered"
+    },
+    "10.1": {
+      "line": 206,
+      "text": "**10.1** The product MUST launch from `B/customer-system/` through the composed command documented by the supplied runtime.",
+      "native_linked": false,
+      "scope": "requires common inherited reviewed link or remains uncovered"
+    },
+    "10.2": {
+      "line": 208,
+      "text": "**10.2** The product MUST become reachable at the supplied `APP_BASE_URL`.",
+      "native_linked": false,
+      "scope": "requires common inherited reviewed link or remains uncovered"
+    },
+    "10.3": {
+      "line": 210,
+      "text": "**10.3** The public health operation MUST distinguish a ready database from a required unavailable database.",
+      "native_linked": false,
+      "scope": "requires common inherited reviewed link or remains uncovered"
+    },
+    "10.4": {
+      "line": 212,
+      "text": "**10.4** Customer-operated services in `runtime/` MUST be started before the product when the runtime README says so.",
+      "native_linked": false,
+      "scope": "requires common inherited reviewed link or remains uncovered"
+    },
+    "10.5": {
+      "line": 214,
+      "text": "**10.5** Implementation choices remain open except for the interfaces, values, and externally significant outcomes fixed by this work order and its annexes.",
+      "native_linked": false,
+      "scope": "requires common inherited reviewed link or remains uncovered"
+    }
+  }
+}

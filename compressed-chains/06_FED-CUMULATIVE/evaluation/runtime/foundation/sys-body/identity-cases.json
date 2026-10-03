@@ -1,0 +1,339 @@
+{
+  "schema": "c311-sys-identity-cases-v1",
+  "source": "R/work-order.md",
+  "work_order_sha256": "cb8bd909a025ff50d5c146b3512d93939dfce76456d8ba390fd31568266213ce",
+  "cases": [
+    {
+      "id": "SYS-IDENTITY-REGISTRATION-DUPLICATE",
+      "contract": "relational",
+      "provisions": {
+        "6.3": "tested",
+        "6.4": "tested",
+        "6.7": "tested",
+        "6.8": "tested"
+      },
+      "expect": "duplicate email/login registration returns the same 202 and does not create a second account"
+    },
+    {
+      "id": "SYS-PASSWORD-BOUNDARIES",
+      "contract": "exact",
+      "provisions": {
+        "10.1": "partial",
+        "10.2": "partial",
+        "10.3": "partial",
+        "10.3(a)": "tested",
+        "10.3(b)": "tested",
+        "10.3(c)": "tested"
+      },
+      "expect": "overlong passwords return TOO_LONG; insufficient character classes return INVALID_VALUE"
+    },
+    {
+      "id": "SYS-SESSION-PROJECTION-COOKIE",
+      "contract": "invariant",
+      "provisions": {
+        "8.7": "partial",
+        "8.9": "partial",
+        "9.5": "tested",
+        "9.8": "partial"
+      },
+      "expect": "authenticated projection has required fields and session cookie is opaque"
+    },
+    {
+      "id": "SYS-PASSWORD-CHANGE-SESSIONS",
+      "contract": "relational",
+      "provisions": {
+        "10.5": "tested",
+        "10.6": "tested",
+        "10.7": "tested",
+        "10.8": "tested",
+        "10.9": "tested"
+      },
+      "expect": "password change keeps caller session, revokes another session, and invalidates old password"
+    },
+    {
+      "id": "SYS-PASSWORD-RESET-UNKNOWN",
+      "contract": "exact",
+      "provisions": {
+        "10.17": "partial",
+        "10.18": "tested"
+      },
+      "expect": "unknown reset token returns 422 INVALID_RESET_TOKEN and retryable false"
+    },
+    {
+      "id": "SYS-ACCOUNT-LINK-UNKNOWN",
+      "contract": "exact",
+      "provisions": {
+        "11.28": "partial",
+        "11.32": "partial"
+      },
+      "expect": "unknown link token returns 422 VALIDATION_ERROR at /link_token and cannot establish a session"
+    },
+    {
+      "id": "SYS-IDENTITY-ADMIN-BOUNDARY",
+      "contract": "exact",
+      "provisions": {
+        "12.1": "partial",
+        "12.4": "partial",
+        "12.6": "partial",
+        "12.13": "tested"
+      },
+      "expect": "authenticated constituent receives FORBIDDEN for identity and integration administration"
+    },
+    {
+      "id": "SYS-PROFILE-EDITABLE-FIELDS",
+      "contract": "relational",
+      "provisions": {
+        "6.10": "partial",
+        "6.11": "partial",
+        "6.12": "tested",
+        "6.13": "tested"
+      },
+      "expect": "editable profile fields persist while login_identifier returns READ_ONLY"
+    },
+    {
+      "id": "SYS-REGISTRATION-FIELD-MATRIX",
+      "contract": "exact",
+      "provisions": {
+        "6.6": "tested",
+        "6.9": "tested"
+      },
+      "expect": "Every mandatory registration field is independently checked when missing or malformed; rejected bodies cannot sign in"
+    },
+    {
+      "id": "SYS-REGISTRATION-INDEPENDENT-DUPLICATES",
+      "contract": "relational",
+      "provisions": {
+        "6.3": "tested",
+        "6.4": "tested",
+        "6.7": "tested",
+        "6.8": "tested"
+      },
+      "expect": "Independent email and login collisions do not create/replace accounts and return identical 202 bodies"
+    },
+    {
+      "id": "SYS-PASSWORD-ACCEPTED-EDGES",
+      "contract": "exact",
+      "provisions": {
+        "10.1": "partial",
+        "10.2": "partial"
+      },
+      "expect": "Passwords at 12 and 128 characters and each supported three-class combination authenticate"
+    },
+    {
+      "id": "SYS-EMAIL-SIGNIN-PROFILE",
+      "contract": "relational",
+      "provisions": {
+        "9.1": "tested",
+        "9.2(a)": "tested",
+        "9.2(b)": "tested",
+        "6.10": "partial",
+        "6.5": "partial"
+      },
+      "expect": "Verified email and local identifier authenticate the same account; constituent profile includes required fields"
+    },
+    {
+      "id": "SYS-PROFILE-OMITTED-RETENTION",
+      "contract": "relational",
+      "provisions": {
+        "6.11": "tested"
+      },
+      "expect": "Updating only display name retains all omitted profile fields"
+    },
+    {
+      "id": "SYS-CREDENTIAL-REAUTHENTICATION",
+      "contract": "relational",
+      "provisions": {
+        "10.6": "tested",
+        "10.23": "tested",
+        "8.4": "partial"
+      },
+      "expect": "Missing/wrong current password rejects password and identifier changes without altering account or sessions"
+    },
+    {
+      "id": "SYS-IDENTIFIER-LIFECYCLE",
+      "contract": "relational",
+      "provisions": {
+        "10.22": "tested",
+        "10.24": "tested",
+        "10.26": "tested",
+        "10.27": "tested",
+        "6.4": "tested"
+      },
+      "expect": "Duplicate identifier preserves sessions; successful lowercase change retains caller, revokes peers and replaces old sign-in"
+    },
+    {
+      "id": "SYS-LOGOUT-SESSION-ISOLATION",
+      "contract": "relational",
+      "provisions": {
+        "9.11": "tested",
+        "9.12": "tested",
+        "9.13": "partial",
+        "9.14": "tested",
+        "8.8": "tested"
+      },
+      "expect": "Logout revokes only caller and session read becomes public visitor"
+    },
+    {
+      "id": "SYS-RESET-REQUEST-ENUMERATION",
+      "contract": "normalized",
+      "provisions": {
+        "10.10": "tested",
+        "10.11": "tested"
+      },
+      "expect": "Known and unknown email reset requests return identical 202 public bodies without session creation"
+    },
+    {
+      "id": "SYS-SEEDED-STAFF-PROJECTION",
+      "contract": "normalized",
+      "provisions": {
+        "7.3": "partial",
+        "7.4": "partial",
+        "7.5": "partial",
+        "8.6": "tested",
+        "8.7": "tested",
+        "8.9": "partial"
+      },
+      "expect": "Seeded staff roles, departments and districts match the supplied annex, independent of array ordering"
+    },
+    {
+      "id": "SYS-ROLE-OPERATION-MATRIX",
+      "contract": "exact",
+      "provisions": {
+        "7.1": "partial",
+        "7.1[service_agent]": "partial",
+        "7.1[supervisor]": "partial",
+        "7.1[department_manager]": "partial",
+        "7.1[platform_administrator]": "partial",
+        "7.1[workflow_designer]": "tested",
+        "8.1": "partial",
+        "8.3": "partial",
+        "12.13": "partial"
+      },
+      "expect": "Each seeded staff role has the required identity/integration/audit read authority; workflow designer has no staff authority"
+    },
+    {
+      "id": "SYS-IDENTITY-INTEGRATIONS-POSITIVE",
+      "contract": "relational",
+      "provisions": {
+        "12.1": "tested",
+        "12.2": "partial",
+        "12.3": "partial",
+        "12.6": "tested",
+        "12.7": "tested",
+        "12.8": "tested",
+        "12.9": "partial",
+        "12.10": "tested",
+        "12.11": "tested",
+        "12.12": "tested",
+        "8.5": "partial"
+      },
+      "expect": "Administrator reads exactly MAIL and IDENTITY records, rotates them and never rereads returned credentials"
+    },
+    {
+      "id": "SYS-IDENTITY-CONFIGURATION-CONCURRENCY",
+      "contract": "relational",
+      "provisions": {
+        "12.4": "tested",
+        "12.5": "tested"
+      },
+      "expect": "Missing/stale If-Match rejects identity mutation without change; valid update persists and advances version; provider state restored"
+    },
+    {
+      "id": "SYS-IDENTITY-ALL-OPERATION-DENIALS",
+      "contract": "exact",
+      "provisions": {
+        "12.13": "tested",
+        "8.2": "partial",
+        "8.3": "partial",
+        "8.4": "partial"
+      },
+      "expect": "Every identity/integration operation rejects authenticated constituent with 403 and anonymous with 401; stored reads unchanged"
+    },
+    {
+      "id": "SYS-IDENTIFIER-REGISTRATION-EDGES",
+      "contract": "exact",
+      "provisions": {
+        "6.2(c)": "tested",
+        "6.4": "tested",
+        "6.9": "partial",
+        "7.6": "tested"
+      },
+      "expect": "3/64-character identifiers and dot/underscore/hyphen accepted, 2/65 and illegal characters rejected without creating an account"
+    },
+    {
+      "id": "SYS-ACCOUNT-OBSERVABLE-INVARIANTS",
+      "contract": "relational",
+      "provisions": {
+        "6.1": "partial",
+        "6.2": "partial",
+        "6.2(a)": "partial",
+        "6.2(b)": "tested",
+        "6.2(d)": "partial",
+        "6.2(e)": "tested",
+        "6.2(f)": "tested",
+        "6.12": "partial",
+        "7.6": "tested",
+        "8.7": "partial"
+      },
+      "expect": "Account id remains opaque and stable across edits, actor type/verified email/display/language are observable and read-only fields cannot be injected"
+    },
+    {
+      "id": "SYS-PUBLIC-CONSTITUENT-BOUNDARIES",
+      "contract": "relational",
+      "provisions": {
+        "7.1": "partial",
+        "7.1[public_visitor]": "partial",
+        "7.1[constituent]": "partial",
+        "8.1": "partial",
+        "8.2": "partial",
+        "8.3": "partial",
+        "8.4": "partial",
+        "8.8": "tested",
+        "6.11": "partial"
+      },
+      "expect": "Anonymous accesses public vocabulary but not own-account protected operations; constituents edit only own profile and cannot use staff or admin operations"
+    },
+    {
+      "id": "SYS-LANGUAGE-FULL-PRECEDENCE",
+      "contract": "relational",
+      "provisions": {
+        "14.1": "tested",
+        "14.2": "tested",
+        "14.3": "tested",
+        "14.4": "tested",
+        "14.5": "tested",
+        "14.5(a)": "tested",
+        "14.5(b)": "tested",
+        "14.5(c)": "tested",
+        "14.5(d)": "tested",
+        "14.6": "tested",
+        "14.6(a)": "tested",
+        "14.6(b)": "tested",
+        "14.6(c)": "tested",
+        "14.6(d)": "tested",
+        "14.7": "tested",
+        "14.8": "tested"
+      },
+      "expect": "Supported query overrides cookie overrides account overrides EN; unsupported queries skipped; missing/unsupported PATCH has exact field errors and preserves preference/cookies"
+    },
+    {
+      "id": "SYS-SESSION-COOKIE-ATTRIBUTES",
+      "contract": "invariant",
+      "provisions": {
+        "9.5": "tested",
+        "9.6": "tested",
+        "9.8": "tested"
+      },
+      "expect": "Local sign-in emits exactly one city311_session with Path=/, HttpOnly, SameSite=Lax or stricter, and an opaque value"
+    },
+    {
+      "id": "SYS-LOGIN-ENUMERATION",
+      "contract": "normalized",
+      "provisions": {
+        "9.3": "tested",
+        "9.4": "partial"
+      },
+      "expect": "Unknown identifier and wrong password produce the same public 401 response without revealing account existence"
+    }
+  ]
+}

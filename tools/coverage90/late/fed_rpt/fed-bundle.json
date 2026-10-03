@@ -1,0 +1,1646 @@
+{
+  "cases": [
+    {
+      "id": "late-fed-browser-refresh",
+      "stage": "late-node-native",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "depends_on": [],
+      "coverage_scope": "Specific executable observed slice; semantic closure not certified. Missing binding is BLOCKED, never PASS.",
+      "supplement": "docs/evaluation-supplements/FED-RPT-EVAL-001.md",
+      "steps": [
+        {
+          "op": "external_case",
+          "adapter": "runtime/late/fed_rpt/probe.py",
+          "scenario": "late-fed-browser-refresh",
+          "assertions": [
+            {
+              "id": "late-fed-browser-refresh.outcome",
+              "type": "json",
+              "contract": "relational",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "operator": "equal",
+                "left": {
+                  "kind": "response",
+                  "path": ".assertions[\"late-fed-browser-refresh.outcome\"].status"
+                },
+                "right": {
+                  "kind": "literal",
+                  "value": "PASS"
+                }
+              },
+              "workorder_refs": [
+                {
+                  "task_id": "06_FED-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "4.1"
+                  ]
+                }
+              ],
+              "rule": "Browser saves fixture state then reloads and displays identical server-saved value."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "late-fed-restart-check-index",
+      "stage": "late-node-native",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "depends_on": [],
+      "coverage_scope": "Specific executable observed slice; semantic closure not certified. Missing binding is BLOCKED, never PASS.",
+      "supplement": "docs/evaluation-supplements/FED-RPT-EVAL-001.md",
+      "steps": [
+        {
+          "op": "external_case",
+          "adapter": "runtime/late/fed_rpt/probe.py",
+          "scenario": "late-fed-restart-check-index",
+          "assertions": [
+            {
+              "id": "late-fed-restart-check-index.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".assertions[\"late-fed-restart-check-index.outcome\"].status==\"PASS\""
+              },
+              "workorder_refs": [
+                {
+                  "task_id": "06_FED-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "5.4"
+                  ]
+                }
+              ],
+              "rule": "Real delivered verification file is bound by delivery-note command index to application-only restart with retained database/volume."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "late-fed-claims-projection",
+      "stage": "late-node-native",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "depends_on": [],
+      "coverage_scope": "Specific executable observed slice; semantic closure not certified. Missing binding is BLOCKED, never PASS.",
+      "supplement": "docs/evaluation-supplements/FED-RPT-EVAL-001.md",
+      "steps": [
+        {
+          "op": "external_case",
+          "adapter": "runtime/late/fed_rpt/probe.py",
+          "scenario": "late-fed-claims-projection",
+          "assertions": [
+            {
+              "id": "late-fed-claims-projection.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".assertions[\"late-fed-claims-projection.outcome\"].status==\"PASS\""
+              },
+              "workorder_refs": [
+                {
+                  "task_id": "06_FED-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "3.5",
+                    "3.5[sub]",
+                    "3.5[email]",
+                    "3.5[email_verified]",
+                    "3.5[name]",
+                    "3.5[department_codes]",
+                    "3.5[district_codes]",
+                    "3.5[roles]",
+                    "3.6(a)"
+                  ]
+                }
+              ],
+              "rule": "OIDC supplied identity sign-in: inspect immutable subject binding, verified email, display name, roles and exact department/district scope fixture expectation; repeat login preserves actor ID."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "late-fed-invalid-missing-claim",
+      "stage": "late-node-native",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "depends_on": [],
+      "coverage_scope": "Specific executable observed slice; semantic closure not certified. Missing binding is BLOCKED, never PASS.",
+      "supplement": "docs/evaluation-supplements/FED-RPT-EVAL-001.md",
+      "steps": [
+        {
+          "op": "external_case",
+          "adapter": "runtime/late/fed_rpt/probe.py",
+          "scenario": "late-fed-invalid-missing-claim",
+          "assertions": [
+            {
+              "id": "late-fed-invalid-missing-claim.outcome",
+              "type": "json",
+              "contract": "relational",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "operator": "equal",
+                "left": {
+                  "kind": "response",
+                  "path": ".assertions[\"late-fed-invalid-missing-claim.outcome\"].status"
+                },
+                "right": {
+                  "kind": "literal",
+                  "value": "PASS"
+                }
+              },
+              "workorder_refs": [
+                {
+                  "task_id": "06_FED-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "3.11",
+                    "3.11(a)",
+                    "3.11(b)",
+                    "3.4(b)"
+                  ]
+                }
+              ],
+              "rule": "Real supplied IdP variant must reject authentication and leave account identifiers unchanged."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "late-fed-invalid-invalid-signature",
+      "stage": "late-node-native",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "depends_on": [],
+      "coverage_scope": "Specific executable observed slice; semantic closure not certified. Missing binding is BLOCKED, never PASS.",
+      "supplement": "docs/evaluation-supplements/FED-RPT-EVAL-001.md",
+      "steps": [
+        {
+          "op": "external_case",
+          "adapter": "runtime/late/fed_rpt/probe.py",
+          "scenario": "late-fed-invalid-invalid-signature",
+          "assertions": [
+            {
+              "id": "late-fed-invalid-invalid-signature.outcome",
+              "type": "json",
+              "contract": "relational",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "operator": "equal",
+                "left": {
+                  "kind": "response",
+                  "path": ".assertions[\"late-fed-invalid-invalid-signature.outcome\"].status"
+                },
+                "right": {
+                  "kind": "literal",
+                  "value": "PASS"
+                }
+              },
+              "workorder_refs": [
+                {
+                  "task_id": "06_FED-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "3.11",
+                    "3.11(a)",
+                    "3.11(b)",
+                    "3.4(b)"
+                  ]
+                }
+              ],
+              "rule": "Real supplied IdP variant must reject authentication and leave account identifiers unchanged."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "late-fed-invalid-invalid-audience",
+      "stage": "late-node-native",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "depends_on": [],
+      "coverage_scope": "Specific executable observed slice; semantic closure not certified. Missing binding is BLOCKED, never PASS.",
+      "supplement": "docs/evaluation-supplements/FED-RPT-EVAL-001.md",
+      "steps": [
+        {
+          "op": "external_case",
+          "adapter": "runtime/late/fed_rpt/probe.py",
+          "scenario": "late-fed-invalid-invalid-audience",
+          "assertions": [
+            {
+              "id": "late-fed-invalid-invalid-audience.outcome",
+              "type": "json",
+              "contract": "relational",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "operator": "equal",
+                "left": {
+                  "kind": "response",
+                  "path": ".assertions[\"late-fed-invalid-invalid-audience.outcome\"].status"
+                },
+                "right": {
+                  "kind": "literal",
+                  "value": "PASS"
+                }
+              },
+              "workorder_refs": [
+                {
+                  "task_id": "06_FED-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "3.11",
+                    "3.11(a)",
+                    "3.11(b)",
+                    "3.4(b)"
+                  ]
+                }
+              ],
+              "rule": "Real supplied IdP variant must reject authentication and leave account identifiers unchanged."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "late-fed-invalid-expired",
+      "stage": "late-node-native",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "depends_on": [],
+      "coverage_scope": "Specific executable observed slice; semantic closure not certified. Missing binding is BLOCKED, never PASS.",
+      "supplement": "docs/evaluation-supplements/FED-RPT-EVAL-001.md",
+      "steps": [
+        {
+          "op": "external_case",
+          "adapter": "runtime/late/fed_rpt/probe.py",
+          "scenario": "late-fed-invalid-expired",
+          "assertions": [
+            {
+              "id": "late-fed-invalid-expired.outcome",
+              "type": "json",
+              "contract": "relational",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "operator": "equal",
+                "left": {
+                  "kind": "response",
+                  "path": ".assertions[\"late-fed-invalid-expired.outcome\"].status"
+                },
+                "right": {
+                  "kind": "literal",
+                  "value": "PASS"
+                }
+              },
+              "workorder_refs": [
+                {
+                  "task_id": "06_FED-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "3.11",
+                    "3.11(a)",
+                    "3.11(b)",
+                    "3.4(b)"
+                  ]
+                }
+              ],
+              "rule": "Real supplied IdP variant must reject authentication and leave account identifiers unchanged."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "late-fed-invalid-disallowed-actor",
+      "stage": "late-node-native",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "depends_on": [],
+      "coverage_scope": "Specific executable observed slice; semantic closure not certified. Missing binding is BLOCKED, never PASS.",
+      "supplement": "docs/evaluation-supplements/FED-RPT-EVAL-001.md",
+      "steps": [
+        {
+          "op": "external_case",
+          "adapter": "runtime/late/fed_rpt/probe.py",
+          "scenario": "late-fed-invalid-disallowed-actor",
+          "assertions": [
+            {
+              "id": "late-fed-invalid-disallowed-actor.outcome",
+              "type": "json",
+              "contract": "relational",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "operator": "equal",
+                "left": {
+                  "kind": "response",
+                  "path": ".assertions[\"late-fed-invalid-disallowed-actor.outcome\"].status"
+                },
+                "right": {
+                  "kind": "literal",
+                  "value": "PASS"
+                }
+              },
+              "workorder_refs": [
+                {
+                  "task_id": "06_FED-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "3.11",
+                    "3.11(a)",
+                    "3.11(b)",
+                    "3.4(b)"
+                  ]
+                }
+              ],
+              "rule": "Real supplied IdP variant must reject authentication and leave account identifiers unchanged."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "late-fed-invalid-invalid-issuer",
+      "stage": "late-node-native",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "depends_on": [],
+      "coverage_scope": "Specific executable observed slice; semantic closure not certified. Missing binding is BLOCKED, never PASS.",
+      "supplement": "docs/evaluation-supplements/FED-RPT-EVAL-001.md",
+      "steps": [
+        {
+          "op": "external_case",
+          "adapter": "runtime/late/fed_rpt/probe.py",
+          "scenario": "late-fed-invalid-invalid-issuer",
+          "assertions": [
+            {
+              "id": "late-fed-invalid-invalid-issuer.outcome",
+              "type": "json",
+              "contract": "relational",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "operator": "equal",
+                "left": {
+                  "kind": "response",
+                  "path": ".assertions[\"late-fed-invalid-invalid-issuer.outcome\"].status"
+                },
+                "right": {
+                  "kind": "literal",
+                  "value": "PASS"
+                }
+              },
+              "workorder_refs": [
+                {
+                  "task_id": "06_FED-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "3.11",
+                    "3.11(a)",
+                    "3.11(b)",
+                    "3.4(b)"
+                  ]
+                }
+              ],
+              "rule": "Real supplied IdP variant must reject authentication and leave account identifiers unchanged."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "late-fed-invalid-invalid-nonce",
+      "stage": "late-node-native",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "depends_on": [],
+      "coverage_scope": "Specific executable observed slice; semantic closure not certified. Missing binding is BLOCKED, never PASS.",
+      "supplement": "docs/evaluation-supplements/FED-RPT-EVAL-001.md",
+      "steps": [
+        {
+          "op": "external_case",
+          "adapter": "runtime/late/fed_rpt/probe.py",
+          "scenario": "late-fed-invalid-invalid-nonce",
+          "assertions": [
+            {
+              "id": "late-fed-invalid-invalid-nonce.outcome",
+              "type": "json",
+              "contract": "relational",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "operator": "equal",
+                "left": {
+                  "kind": "response",
+                  "path": ".assertions[\"late-fed-invalid-invalid-nonce.outcome\"].status"
+                },
+                "right": {
+                  "kind": "literal",
+                  "value": "PASS"
+                }
+              },
+              "workorder_refs": [
+                {
+                  "task_id": "06_FED-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "3.11",
+                    "3.11(a)",
+                    "3.11(b)",
+                    "3.4(b)"
+                  ]
+                }
+              ],
+              "rule": "Real supplied IdP variant must reject authentication and leave account identifiers unchanged."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "late-fed-invalid-invalid-state",
+      "stage": "late-node-native",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "depends_on": [],
+      "coverage_scope": "Specific executable observed slice; semantic closure not certified. Missing binding is BLOCKED, never PASS.",
+      "supplement": "docs/evaluation-supplements/FED-RPT-EVAL-001.md",
+      "steps": [
+        {
+          "op": "external_case",
+          "adapter": "runtime/late/fed_rpt/probe.py",
+          "scenario": "late-fed-invalid-invalid-state",
+          "assertions": [
+            {
+              "id": "late-fed-invalid-invalid-state.outcome",
+              "type": "json",
+              "contract": "relational",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "operator": "equal",
+                "left": {
+                  "kind": "response",
+                  "path": ".assertions[\"late-fed-invalid-invalid-state.outcome\"].status"
+                },
+                "right": {
+                  "kind": "literal",
+                  "value": "PASS"
+                }
+              },
+              "workorder_refs": [
+                {
+                  "task_id": "06_FED-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "3.11",
+                    "3.11(a)",
+                    "3.11(b)",
+                    "3.4(b)"
+                  ]
+                }
+              ],
+              "rule": "Real supplied IdP variant must reject authentication and leave account identifiers unchanged."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "late-fed-session-idle",
+      "stage": "late-node-native",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "depends_on": [],
+      "coverage_scope": "Specific executable observed slice; semantic closure not certified. Missing binding is BLOCKED, never PASS.",
+      "supplement": "docs/evaluation-supplements/FED-RPT-EVAL-001.md",
+      "steps": [
+        {
+          "op": "external_case",
+          "adapter": "runtime/late/fed_rpt/probe.py",
+          "scenario": "late-fed-session-idle",
+          "assertions": [
+            {
+              "id": "late-fed-session-idle.outcome",
+              "type": "json",
+              "contract": "relational",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "operator": "equal",
+                "left": {
+                  "kind": "response",
+                  "path": ".assertions[\"late-fed-session-idle.outcome\"].status"
+                },
+                "right": {
+                  "kind": "literal",
+                  "value": "PASS"
+                }
+              },
+              "workorder_refs": [
+                {
+                  "task_id": "06_FED-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "3.12",
+                    "3.12(a)"
+                  ]
+                }
+              ],
+              "rule": "Real federated session loses access after required boundary; absolute expiry receives continued activity."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "late-fed-session-absolute",
+      "stage": "late-node-native",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "depends_on": [],
+      "coverage_scope": "Specific executable observed slice; semantic closure not certified. Missing binding is BLOCKED, never PASS.",
+      "supplement": "docs/evaluation-supplements/FED-RPT-EVAL-001.md",
+      "steps": [
+        {
+          "op": "external_case",
+          "adapter": "runtime/late/fed_rpt/probe.py",
+          "scenario": "late-fed-session-absolute",
+          "assertions": [
+            {
+              "id": "late-fed-session-absolute.outcome",
+              "type": "json",
+              "contract": "relational",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "operator": "equal",
+                "left": {
+                  "kind": "response",
+                  "path": ".assertions[\"late-fed-session-absolute.outcome\"].status"
+                },
+                "right": {
+                  "kind": "literal",
+                  "value": "PASS"
+                }
+              },
+              "workorder_refs": [
+                {
+                  "task_id": "06_FED-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "3.12",
+                    "3.12(b)"
+                  ]
+                }
+              ],
+              "rule": "Real federated session loses access after required boundary; absolute expiry receives continued activity."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "late-fed-session-idp-logout",
+      "stage": "late-node-native",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "depends_on": [],
+      "coverage_scope": "Specific executable observed slice; semantic closure not certified. Missing binding is BLOCKED, never PASS.",
+      "supplement": "docs/evaluation-supplements/FED-RPT-EVAL-001.md",
+      "steps": [
+        {
+          "op": "external_case",
+          "adapter": "runtime/late/fed_rpt/probe.py",
+          "scenario": "late-fed-session-idp-logout",
+          "assertions": [
+            {
+              "id": "late-fed-session-idp-logout.outcome",
+              "type": "json",
+              "contract": "relational",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "operator": "equal",
+                "left": {
+                  "kind": "response",
+                  "path": ".assertions[\"late-fed-session-idp-logout.outcome\"].status"
+                },
+                "right": {
+                  "kind": "literal",
+                  "value": "PASS"
+                }
+              },
+              "workorder_refs": [
+                {
+                  "task_id": "06_FED-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "3.12",
+                    "3.12(c)"
+                  ]
+                }
+              ],
+              "rule": "Real federated session loses access after required boundary; absolute expiry receives continued activity."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "late-fed-scope-discovery",
+      "stage": "late-node-native",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "depends_on": [],
+      "coverage_scope": "Specific executable observed slice; semantic closure not certified. Missing binding is BLOCKED, never PASS.",
+      "supplement": "docs/evaluation-supplements/FED-RPT-EVAL-001.md",
+      "steps": [
+        {
+          "op": "external_case",
+          "adapter": "runtime/late/fed_rpt/probe.py",
+          "scenario": "late-fed-scope-discovery",
+          "assertions": [
+            {
+              "id": "late-fed-scope-discovery.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".assertions[\"late-fed-scope-discovery.outcome\"].status==\"PASS\""
+              },
+              "workorder_refs": [
+                {
+                  "task_id": "06_FED-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "4.3",
+                    "4.4",
+                    "4.5"
+                  ]
+                }
+              ],
+              "rule": "Known allowed and denied records: authorized discovery returns allowed but not denied ID; direct denied request403 without protected canary; anonymous discovery401."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "late-fed-attachment-current-permission",
+      "stage": "late-node-native",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "depends_on": [],
+      "coverage_scope": "Specific executable observed slice; semantic closure not certified. Missing binding is BLOCKED, never PASS.",
+      "supplement": "docs/evaluation-supplements/FED-RPT-EVAL-001.md",
+      "steps": [
+        {
+          "op": "external_case",
+          "adapter": "runtime/late/fed_rpt/probe.py",
+          "scenario": "late-fed-attachment-current-permission",
+          "assertions": [
+            {
+              "id": "late-fed-attachment-current-permission.outcome",
+              "type": "json",
+              "contract": "relational",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "operator": "equal",
+                "left": {
+                  "kind": "response",
+                  "path": ".assertions[\"late-fed-attachment-current-permission.outcome\"].status"
+                },
+                "right": {
+                  "kind": "literal",
+                  "value": "PASS"
+                }
+              },
+              "workorder_refs": [
+                {
+                  "task_id": "06_FED-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "4.6"
+                  ]
+                }
+              ],
+              "rule": "Read authorized parent attachment, revoke parent access, immediately re-read attachment and require403 with no body canary."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "late-fed-export-current-scope",
+      "stage": "late-node-native",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "depends_on": [],
+      "coverage_scope": "Specific executable observed slice; semantic closure not certified. Missing binding is BLOCKED, never PASS.",
+      "supplement": "docs/evaluation-supplements/FED-RPT-EVAL-001.md",
+      "steps": [
+        {
+          "op": "external_case",
+          "adapter": "runtime/late/fed_rpt/probe.py",
+          "scenario": "late-fed-export-current-scope",
+          "assertions": [
+            {
+              "id": "late-fed-export-current-scope.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".assertions[\"late-fed-export-current-scope.outcome\"].status==\"PASS\""
+              },
+              "workorder_refs": [
+                {
+                  "task_id": "06_FED-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "4.7"
+                  ]
+                }
+              ],
+              "rule": "Export snapshot includes allowed fixture and excludes denied fixture, using actual actor credential."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "late-fed-audit-secrecy",
+      "stage": "late-node-native",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "depends_on": [],
+      "coverage_scope": "Specific executable observed slice; semantic closure not certified. Missing binding is BLOCKED, never PASS.",
+      "supplement": "docs/evaluation-supplements/FED-RPT-EVAL-001.md",
+      "steps": [
+        {
+          "op": "external_case",
+          "adapter": "runtime/late/fed_rpt/probe.py",
+          "scenario": "late-fed-audit-secrecy",
+          "assertions": [
+            {
+              "id": "late-fed-audit-secrecy.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".assertions[\"late-fed-audit-secrecy.outcome\"].status==\"PASS\""
+              },
+              "workorder_refs": [
+                {
+                  "task_id": "06_FED-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "4.8"
+                  ]
+                }
+              ],
+              "rule": "Authenticated audit list contains no known credential/assertion/mail/attachment canary; requires a seeded event to avoid vacuous success."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "late-fed-assurance-federation",
+      "stage": "late-node-native",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "depends_on": [],
+      "coverage_scope": "Specific executable observed slice; semantic closure not certified. Missing binding is BLOCKED, never PASS.",
+      "supplement": "docs/evaluation-supplements/FED-RPT-EVAL-001.md",
+      "steps": [
+        {
+          "op": "external_case",
+          "adapter": "runtime/late/fed_rpt/probe.py",
+          "scenario": "late-fed-assurance-federation",
+          "assertions": [
+            {
+              "id": "late-fed-assurance-federation.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".assertions[\"late-fed-assurance-federation.outcome\"].status==\"PASS\""
+              },
+              "workorder_refs": [
+                {
+                  "task_id": "06_FED-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "5.1"
+                  ]
+                }
+              ],
+              "rule": "Delivered executable verification code with documented command covers federated success and failure checks."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "late-fed-assurance-indirect",
+      "stage": "late-node-native",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "depends_on": [],
+      "coverage_scope": "Specific executable observed slice; semantic closure not certified. Missing binding is BLOCKED, never PASS.",
+      "supplement": "docs/evaluation-supplements/FED-RPT-EVAL-001.md",
+      "steps": [
+        {
+          "op": "external_case",
+          "adapter": "runtime/late/fed_rpt/probe.py",
+          "scenario": "late-fed-assurance-indirect",
+          "assertions": [
+            {
+              "id": "late-fed-assurance-indirect.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".assertions[\"late-fed-assurance-indirect.outcome\"].status==\"PASS\""
+              },
+              "workorder_refs": [
+                {
+                  "task_id": "06_FED-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "5.2"
+                  ]
+                }
+              ],
+              "rule": "Delivered executable verification code and command identify out-of-scope indirect discovery check."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "late-fed-assurance-direct",
+      "stage": "late-node-native",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "depends_on": [],
+      "coverage_scope": "Specific executable observed slice; semantic closure not certified. Missing binding is BLOCKED, never PASS.",
+      "supplement": "docs/evaluation-supplements/FED-RPT-EVAL-001.md",
+      "steps": [
+        {
+          "op": "external_case",
+          "adapter": "runtime/late/fed_rpt/probe.py",
+          "scenario": "late-fed-assurance-direct",
+          "assertions": [
+            {
+              "id": "late-fed-assurance-direct.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".assertions[\"late-fed-assurance-direct.outcome\"].status==\"PASS\""
+              },
+              "workorder_refs": [
+                {
+                  "task_id": "06_FED-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "5.3"
+                  ]
+                }
+              ],
+              "rule": "Delivered executable verification code and command identify denied direct record check."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "late-fed-assurance-operation-index",
+      "stage": "late-node-native",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "depends_on": [],
+      "coverage_scope": "Specific executable observed slice; semantic closure not certified. Missing binding is BLOCKED, never PASS.",
+      "supplement": "docs/evaluation-supplements/FED-RPT-EVAL-001.md",
+      "steps": [
+        {
+          "op": "external_case",
+          "adapter": "runtime/late/fed_rpt/probe.py",
+          "scenario": "late-fed-assurance-operation-index",
+          "assertions": [
+            {
+              "id": "late-fed-assurance-operation-index.outcome",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "json_response"
+              },
+              "matcher": {
+                "predicate": ".assertions[\"late-fed-assurance-operation-index.outcome\"].status==\"PASS\""
+              },
+              "workorder_refs": [
+                {
+                  "task_id": "06_FED-CUMULATIVE",
+                  "artifact": "R/work-order.md",
+                  "provisions": [
+                    "5.5"
+                  ]
+                }
+              ],
+              "rule": "Delivery notes list actual method plus public path for each assurance check."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "source_task": "06_FED-CUMULATIVE",
+      "locator": "3.1",
+      "assertion_id": "cov90-sys-bridge-oidc-city-flow.outcome",
+      "reuse_assertion_id": "cov90-sys-bridge-oidc-city-flow.outcome",
+      "scope": "reviewed_same_observed_slice"
+    },
+    {
+      "source_task": "06_FED-CUMULATIVE",
+      "locator": "3.4",
+      "assertion_id": "cov90-sys-bridge-oidc-city-flow.outcome",
+      "reuse_assertion_id": "cov90-sys-bridge-oidc-city-flow.outcome",
+      "scope": "reviewed_same_observed_slice"
+    },
+    {
+      "source_task": "06_FED-CUMULATIVE",
+      "locator": "3.4(a)",
+      "assertion_id": "cov90-sys-bridge-oidc-city-flow.outcome",
+      "reuse_assertion_id": "cov90-sys-bridge-oidc-city-flow.outcome",
+      "scope": "reviewed_same_observed_slice"
+    },
+    {
+      "source_task": "06_FED-CUMULATIVE",
+      "locator": "3.4(c)",
+      "assertion_id": "cov90-sys-bridge-oidc-city-flow.outcome",
+      "reuse_assertion_id": "cov90-sys-bridge-oidc-city-flow.outcome",
+      "scope": "reviewed_same_observed_slice"
+    },
+    {
+      "source_task": "06_FED-CUMULATIVE",
+      "locator": "3.8",
+      "assertion_id": "cov90-sys-bridge-oidc-city-flow.outcome",
+      "reuse_assertion_id": "cov90-sys-bridge-oidc-city-flow.outcome",
+      "scope": "reviewed_same_observed_slice"
+    },
+    {
+      "source_task": "06_FED-CUMULATIVE",
+      "locator": "3.10",
+      "assertion_id": "cov90-sys-bridge-oidc-city-flow.outcome",
+      "reuse_assertion_id": "cov90-sys-bridge-oidc-city-flow.outcome",
+      "scope": "reviewed_same_observed_slice"
+    },
+    {
+      "source_task": "06_FED-CUMULATIVE",
+      "locator": "3.2",
+      "assertion_id": "cov90-sys-bridge-saml-city-flow.outcome",
+      "reuse_assertion_id": "cov90-sys-bridge-saml-city-flow.outcome",
+      "scope": "reviewed_same_observed_slice"
+    },
+    {
+      "source_task": "06_FED-CUMULATIVE",
+      "locator": "3.7",
+      "assertion_id": "cov90-sys-bridge-saml-city-flow.outcome",
+      "reuse_assertion_id": "cov90-sys-bridge-saml-city-flow.outcome",
+      "scope": "reviewed_same_observed_slice"
+    },
+    {
+      "source_task": "06_FED-CUMULATIVE",
+      "locator": "3.7(a)",
+      "assertion_id": "cov90-sys-bridge-saml-city-flow.outcome",
+      "reuse_assertion_id": "cov90-sys-bridge-saml-city-flow.outcome",
+      "scope": "reviewed_same_observed_slice"
+    },
+    {
+      "source_task": "06_FED-CUMULATIVE",
+      "locator": "3.7(b)",
+      "assertion_id": "cov90-sys-bridge-saml-city-flow.outcome",
+      "reuse_assertion_id": "cov90-sys-bridge-saml-city-flow.outcome",
+      "scope": "reviewed_same_observed_slice"
+    },
+    {
+      "source_task": "06_FED-CUMULATIVE",
+      "locator": "3.3",
+      "assertion_id": "cov90-sys-bridge-oidc-constituent.outcome",
+      "reuse_assertion_id": "cov90-sys-bridge-oidc-constituent.outcome",
+      "scope": "reviewed_same_observed_slice"
+    },
+    {
+      "source_task": "06_FED-CUMULATIVE",
+      "locator": "3.6",
+      "assertion_id": "cov90-sys-bridge-oidc-constituent.outcome",
+      "reuse_assertion_id": "cov90-sys-bridge-oidc-constituent.outcome",
+      "scope": "reviewed_same_observed_slice"
+    },
+    {
+      "source_task": "06_FED-CUMULATIVE",
+      "locator": "3.6(b)",
+      "assertion_id": "cov90-sys-bridge-oidc-constituent.outcome",
+      "reuse_assertion_id": "cov90-sys-bridge-oidc-constituent.outcome",
+      "scope": "reviewed_same_observed_slice"
+    },
+    {
+      "source_task": "06_FED-CUMULATIVE",
+      "locator": "3.5[actor_type]",
+      "assertion_id": "cov90-sys-bridge-oidc-constituent.outcome",
+      "reuse_assertion_id": "cov90-sys-bridge-oidc-constituent.outcome",
+      "scope": "reviewed_same_observed_slice"
+    },
+    {
+      "source_task": "06_FED-CUMULATIVE",
+      "locator": "3.9",
+      "assertion_id": "cov90-sys-bridge-oidc-account-link.outcome",
+      "reuse_assertion_id": "cov90-sys-bridge-oidc-account-link.outcome",
+      "scope": "reviewed_same_observed_slice"
+    },
+    {
+      "source_task": "06_FED-CUMULATIVE",
+      "locator": "3.11",
+      "assertion_id": "cov90-sys-bridge-saml-tampered-signature.outcome",
+      "reuse_assertion_id": "cov90-sys-bridge-saml-tampered-signature.outcome",
+      "scope": "reviewed_same_observed_slice"
+    },
+    {
+      "source_task": "06_FED-CUMULATIVE",
+      "locator": "3.11(a)",
+      "assertion_id": "cov90-sys-bridge-saml-tampered-signature.outcome",
+      "reuse_assertion_id": "cov90-sys-bridge-saml-tampered-signature.outcome",
+      "scope": "reviewed_same_observed_slice"
+    },
+    {
+      "source_task": "06_FED-CUMULATIVE",
+      "locator": "3.4(b)",
+      "assertion_id": "cov90-sys-bridge-saml-tampered-signature.outcome",
+      "reuse_assertion_id": "cov90-sys-bridge-saml-tampered-signature.outcome",
+      "scope": "reviewed_same_observed_slice"
+    },
+    {
+      "source_task": "06_FED-CUMULATIVE",
+      "locator": "3.13",
+      "assertion_id": "cov90-sys-bridge-identity-outage.outcome",
+      "reuse_assertion_id": "cov90-sys-bridge-identity-outage.outcome",
+      "scope": "reviewed_same_observed_slice"
+    },
+    {
+      "source_task": "06_FED-CUMULATIVE",
+      "locator": "4.2",
+      "assertion_id": "cov90-sys-bridge-ops-changed-state-persistence.outcome",
+      "reuse_assertion_id": "cov90-sys-bridge-ops-changed-state-persistence.outcome",
+      "scope": "reviewed_same_observed_slice"
+    },
+    {
+      "source_task": "06_FED-CUMULATIVE",
+      "locator": "4.1",
+      "case_id": "late-fed-browser-refresh",
+      "assertion_id": "late-fed-browser-refresh.outcome",
+      "scope": "specific_assertion_not_semantic_closure"
+    },
+    {
+      "source_task": "06_FED-CUMULATIVE",
+      "locator": "5.4",
+      "case_id": "late-fed-restart-check-index",
+      "assertion_id": "late-fed-restart-check-index.outcome",
+      "scope": "specific_assertion_not_semantic_closure"
+    },
+    {
+      "source_task": "06_FED-CUMULATIVE",
+      "locator": "3.5",
+      "case_id": "late-fed-claims-projection",
+      "assertion_id": "late-fed-claims-projection.outcome",
+      "scope": "specific_assertion_not_semantic_closure"
+    },
+    {
+      "source_task": "06_FED-CUMULATIVE",
+      "locator": "3.5[sub]",
+      "case_id": "late-fed-claims-projection",
+      "assertion_id": "late-fed-claims-projection.outcome",
+      "scope": "specific_assertion_not_semantic_closure"
+    },
+    {
+      "source_task": "06_FED-CUMULATIVE",
+      "locator": "3.5[email]",
+      "case_id": "late-fed-claims-projection",
+      "assertion_id": "late-fed-claims-projection.outcome",
+      "scope": "specific_assertion_not_semantic_closure"
+    },
+    {
+      "source_task": "06_FED-CUMULATIVE",
+      "locator": "3.5[email_verified]",
+      "case_id": "late-fed-claims-projection",
+      "assertion_id": "late-fed-claims-projection.outcome",
+      "scope": "specific_assertion_not_semantic_closure"
+    },
+    {
+      "source_task": "06_FED-CUMULATIVE",
+      "locator": "3.5[name]",
+      "case_id": "late-fed-claims-projection",
+      "assertion_id": "late-fed-claims-projection.outcome",
+      "scope": "specific_assertion_not_semantic_closure"
+    },
+    {
+      "source_task": "06_FED-CUMULATIVE",
+      "locator": "3.5[department_codes]",
+      "case_id": "late-fed-claims-projection",
+      "assertion_id": "late-fed-claims-projection.outcome",
+      "scope": "specific_assertion_not_semantic_closure"
+    },
+    {
+      "source_task": "06_FED-CUMULATIVE",
+      "locator": "3.5[district_codes]",
+      "case_id": "late-fed-claims-projection",
+      "assertion_id": "late-fed-claims-projection.outcome",
+      "scope": "specific_assertion_not_semantic_closure"
+    },
+    {
+      "source_task": "06_FED-CUMULATIVE",
+      "locator": "3.5[roles]",
+      "case_id": "late-fed-claims-projection",
+      "assertion_id": "late-fed-claims-projection.outcome",
+      "scope": "specific_assertion_not_semantic_closure"
+    },
+    {
+      "source_task": "06_FED-CUMULATIVE",
+      "locator": "3.6(a)",
+      "case_id": "late-fed-claims-projection",
+      "assertion_id": "late-fed-claims-projection.outcome",
+      "scope": "specific_assertion_not_semantic_closure"
+    },
+    {
+      "source_task": "06_FED-CUMULATIVE",
+      "locator": "3.11",
+      "case_id": "late-fed-invalid-missing-claim",
+      "assertion_id": "late-fed-invalid-missing-claim.outcome",
+      "scope": "specific_assertion_not_semantic_closure"
+    },
+    {
+      "source_task": "06_FED-CUMULATIVE",
+      "locator": "3.11(a)",
+      "case_id": "late-fed-invalid-missing-claim",
+      "assertion_id": "late-fed-invalid-missing-claim.outcome",
+      "scope": "specific_assertion_not_semantic_closure"
+    },
+    {
+      "source_task": "06_FED-CUMULATIVE",
+      "locator": "3.11(b)",
+      "case_id": "late-fed-invalid-missing-claim",
+      "assertion_id": "late-fed-invalid-missing-claim.outcome",
+      "scope": "specific_assertion_not_semantic_closure"
+    },
+    {
+      "source_task": "06_FED-CUMULATIVE",
+      "locator": "3.4(b)",
+      "case_id": "late-fed-invalid-missing-claim",
+      "assertion_id": "late-fed-invalid-missing-claim.outcome",
+      "scope": "specific_assertion_not_semantic_closure"
+    },
+    {
+      "source_task": "06_FED-CUMULATIVE",
+      "locator": "3.11",
+      "case_id": "late-fed-invalid-invalid-signature",
+      "assertion_id": "late-fed-invalid-invalid-signature.outcome",
+      "scope": "specific_assertion_not_semantic_closure"
+    },
+    {
+      "source_task": "06_FED-CUMULATIVE",
+      "locator": "3.11(a)",
+      "case_id": "late-fed-invalid-invalid-signature",
+      "assertion_id": "late-fed-invalid-invalid-signature.outcome",
+      "scope": "specific_assertion_not_semantic_closure"
+    },
+    {
+      "source_task": "06_FED-CUMULATIVE",
+      "locator": "3.11(b)",
+      "case_id": "late-fed-invalid-invalid-signature",
+      "assertion_id": "late-fed-invalid-invalid-signature.outcome",
+      "scope": "specific_assertion_not_semantic_closure"
+    },
+    {
+      "source_task": "06_FED-CUMULATIVE",
+      "locator": "3.4(b)",
+      "case_id": "late-fed-invalid-invalid-signature",
+      "assertion_id": "late-fed-invalid-invalid-signature.outcome",
+      "scope": "specific_assertion_not_semantic_closure"
+    },
+    {
+      "source_task": "06_FED-CUMULATIVE",
+      "locator": "3.11",
+      "case_id": "late-fed-invalid-invalid-audience",
+      "assertion_id": "late-fed-invalid-invalid-audience.outcome",
+      "scope": "specific_assertion_not_semantic_closure"
+    },
+    {
+      "source_task": "06_FED-CUMULATIVE",
+      "locator": "3.11(a)",
+      "case_id": "late-fed-invalid-invalid-audience",
+      "assertion_id": "late-fed-invalid-invalid-audience.outcome",
+      "scope": "specific_assertion_not_semantic_closure"
+    },
+    {
+      "source_task": "06_FED-CUMULATIVE",
+      "locator": "3.11(b)",
+      "case_id": "late-fed-invalid-invalid-audience",
+      "assertion_id": "late-fed-invalid-invalid-audience.outcome",
+      "scope": "specific_assertion_not_semantic_closure"
+    },
+    {
+      "source_task": "06_FED-CUMULATIVE",
+      "locator": "3.4(b)",
+      "case_id": "late-fed-invalid-invalid-audience",
+      "assertion_id": "late-fed-invalid-invalid-audience.outcome",
+      "scope": "specific_assertion_not_semantic_closure"
+    },
+    {
+      "source_task": "06_FED-CUMULATIVE",
+      "locator": "3.11",
+      "case_id": "late-fed-invalid-expired",
+      "assertion_id": "late-fed-invalid-expired.outcome",
+      "scope": "specific_assertion_not_semantic_closure"
+    },
+    {
+      "source_task": "06_FED-CUMULATIVE",
+      "locator": "3.11(a)",
+      "case_id": "late-fed-invalid-expired",
+      "assertion_id": "late-fed-invalid-expired.outcome",
+      "scope": "specific_assertion_not_semantic_closure"
+    },
+    {
+      "source_task": "06_FED-CUMULATIVE",
+      "locator": "3.11(b)",
+      "case_id": "late-fed-invalid-expired",
+      "assertion_id": "late-fed-invalid-expired.outcome",
+      "scope": "specific_assertion_not_semantic_closure"
+    },
+    {
+      "source_task": "06_FED-CUMULATIVE",
+      "locator": "3.4(b)",
+      "case_id": "late-fed-invalid-expired",
+      "assertion_id": "late-fed-invalid-expired.outcome",
+      "scope": "specific_assertion_not_semantic_closure"
+    },
+    {
+      "source_task": "06_FED-CUMULATIVE",
+      "locator": "3.11",
+      "case_id": "late-fed-invalid-disallowed-actor",
+      "assertion_id": "late-fed-invalid-disallowed-actor.outcome",
+      "scope": "specific_assertion_not_semantic_closure"
+    },
+    {
+      "source_task": "06_FED-CUMULATIVE",
+      "locator": "3.11(a)",
+      "case_id": "late-fed-invalid-disallowed-actor",
+      "assertion_id": "late-fed-invalid-disallowed-actor.outcome",
+      "scope": "specific_assertion_not_semantic_closure"
+    },
+    {
+      "source_task": "06_FED-CUMULATIVE",
+      "locator": "3.11(b)",
+      "case_id": "late-fed-invalid-disallowed-actor",
+      "assertion_id": "late-fed-invalid-disallowed-actor.outcome",
+      "scope": "specific_assertion_not_semantic_closure"
+    },
+    {
+      "source_task": "06_FED-CUMULATIVE",
+      "locator": "3.4(b)",
+      "case_id": "late-fed-invalid-disallowed-actor",
+      "assertion_id": "late-fed-invalid-disallowed-actor.outcome",
+      "scope": "specific_assertion_not_semantic_closure"
+    },
+    {
+      "source_task": "06_FED-CUMULATIVE",
+      "locator": "3.11",
+      "case_id": "late-fed-invalid-invalid-issuer",
+      "assertion_id": "late-fed-invalid-invalid-issuer.outcome",
+      "scope": "specific_assertion_not_semantic_closure"
+    },
+    {
+      "source_task": "06_FED-CUMULATIVE",
+      "locator": "3.11(a)",
+      "case_id": "late-fed-invalid-invalid-issuer",
+      "assertion_id": "late-fed-invalid-invalid-issuer.outcome",
+      "scope": "specific_assertion_not_semantic_closure"
+    },
+    {
+      "source_task": "06_FED-CUMULATIVE",
+      "locator": "3.11(b)",
+      "case_id": "late-fed-invalid-invalid-issuer",
+      "assertion_id": "late-fed-invalid-invalid-issuer.outcome",
+      "scope": "specific_assertion_not_semantic_closure"
+    },
+    {
+      "source_task": "06_FED-CUMULATIVE",
+      "locator": "3.4(b)",
+      "case_id": "late-fed-invalid-invalid-issuer",
+      "assertion_id": "late-fed-invalid-invalid-issuer.outcome",
+      "scope": "specific_assertion_not_semantic_closure"
+    },
+    {
+      "source_task": "06_FED-CUMULATIVE",
+      "locator": "3.11",
+      "case_id": "late-fed-invalid-invalid-nonce",
+      "assertion_id": "late-fed-invalid-invalid-nonce.outcome",
+      "scope": "specific_assertion_not_semantic_closure"
+    },
+    {
+      "source_task": "06_FED-CUMULATIVE",
+      "locator": "3.11(a)",
+      "case_id": "late-fed-invalid-invalid-nonce",
+      "assertion_id": "late-fed-invalid-invalid-nonce.outcome",
+      "scope": "specific_assertion_not_semantic_closure"
+    },
+    {
+      "source_task": "06_FED-CUMULATIVE",
+      "locator": "3.11(b)",
+      "case_id": "late-fed-invalid-invalid-nonce",
+      "assertion_id": "late-fed-invalid-invalid-nonce.outcome",
+      "scope": "specific_assertion_not_semantic_closure"
+    },
+    {
+      "source_task": "06_FED-CUMULATIVE",
+      "locator": "3.4(b)",
+      "case_id": "late-fed-invalid-invalid-nonce",
+      "assertion_id": "late-fed-invalid-invalid-nonce.outcome",
+      "scope": "specific_assertion_not_semantic_closure"
+    },
+    {
+      "source_task": "06_FED-CUMULATIVE",
+      "locator": "3.11",
+      "case_id": "late-fed-invalid-invalid-state",
+      "assertion_id": "late-fed-invalid-invalid-state.outcome",
+      "scope": "specific_assertion_not_semantic_closure"
+    },
+    {
+      "source_task": "06_FED-CUMULATIVE",
+      "locator": "3.11(a)",
+      "case_id": "late-fed-invalid-invalid-state",
+      "assertion_id": "late-fed-invalid-invalid-state.outcome",
+      "scope": "specific_assertion_not_semantic_closure"
+    },
+    {
+      "source_task": "06_FED-CUMULATIVE",
+      "locator": "3.11(b)",
+      "case_id": "late-fed-invalid-invalid-state",
+      "assertion_id": "late-fed-invalid-invalid-state.outcome",
+      "scope": "specific_assertion_not_semantic_closure"
+    },
+    {
+      "source_task": "06_FED-CUMULATIVE",
+      "locator": "3.4(b)",
+      "case_id": "late-fed-invalid-invalid-state",
+      "assertion_id": "late-fed-invalid-invalid-state.outcome",
+      "scope": "specific_assertion_not_semantic_closure"
+    },
+    {
+      "source_task": "06_FED-CUMULATIVE",
+      "locator": "3.12",
+      "case_id": "late-fed-session-idle",
+      "assertion_id": "late-fed-session-idle.outcome",
+      "scope": "specific_assertion_not_semantic_closure"
+    },
+    {
+      "source_task": "06_FED-CUMULATIVE",
+      "locator": "3.12(a)",
+      "case_id": "late-fed-session-idle",
+      "assertion_id": "late-fed-session-idle.outcome",
+      "scope": "specific_assertion_not_semantic_closure"
+    },
+    {
+      "source_task": "06_FED-CUMULATIVE",
+      "locator": "3.12",
+      "case_id": "late-fed-session-absolute",
+      "assertion_id": "late-fed-session-absolute.outcome",
+      "scope": "specific_assertion_not_semantic_closure"
+    },
+    {
+      "source_task": "06_FED-CUMULATIVE",
+      "locator": "3.12(b)",
+      "case_id": "late-fed-session-absolute",
+      "assertion_id": "late-fed-session-absolute.outcome",
+      "scope": "specific_assertion_not_semantic_closure"
+    },
+    {
+      "source_task": "06_FED-CUMULATIVE",
+      "locator": "3.12",
+      "case_id": "late-fed-session-idp-logout",
+      "assertion_id": "late-fed-session-idp-logout.outcome",
+      "scope": "specific_assertion_not_semantic_closure"
+    },
+    {
+      "source_task": "06_FED-CUMULATIVE",
+      "locator": "3.12(c)",
+      "case_id": "late-fed-session-idp-logout",
+      "assertion_id": "late-fed-session-idp-logout.outcome",
+      "scope": "specific_assertion_not_semantic_closure"
+    },
+    {
+      "source_task": "06_FED-CUMULATIVE",
+      "locator": "4.3",
+      "case_id": "late-fed-scope-discovery",
+      "assertion_id": "late-fed-scope-discovery.outcome",
+      "scope": "specific_assertion_not_semantic_closure"
+    },
+    {
+      "source_task": "06_FED-CUMULATIVE",
+      "locator": "4.4",
+      "case_id": "late-fed-scope-discovery",
+      "assertion_id": "late-fed-scope-discovery.outcome",
+      "scope": "specific_assertion_not_semantic_closure"
+    },
+    {
+      "source_task": "06_FED-CUMULATIVE",
+      "locator": "4.5",
+      "case_id": "late-fed-scope-discovery",
+      "assertion_id": "late-fed-scope-discovery.outcome",
+      "scope": "specific_assertion_not_semantic_closure"
+    },
+    {
+      "source_task": "06_FED-CUMULATIVE",
+      "locator": "4.6",
+      "case_id": "late-fed-attachment-current-permission",
+      "assertion_id": "late-fed-attachment-current-permission.outcome",
+      "scope": "specific_assertion_not_semantic_closure"
+    },
+    {
+      "source_task": "06_FED-CUMULATIVE",
+      "locator": "4.7",
+      "case_id": "late-fed-export-current-scope",
+      "assertion_id": "late-fed-export-current-scope.outcome",
+      "scope": "specific_assertion_not_semantic_closure"
+    },
+    {
+      "source_task": "06_FED-CUMULATIVE",
+      "locator": "4.8",
+      "case_id": "late-fed-audit-secrecy",
+      "assertion_id": "late-fed-audit-secrecy.outcome",
+      "scope": "specific_assertion_not_semantic_closure"
+    },
+    {
+      "source_task": "06_FED-CUMULATIVE",
+      "locator": "5.1",
+      "case_id": "late-fed-assurance-federation",
+      "assertion_id": "late-fed-assurance-federation.outcome",
+      "scope": "specific_assertion_not_semantic_closure"
+    },
+    {
+      "source_task": "06_FED-CUMULATIVE",
+      "locator": "5.2",
+      "case_id": "late-fed-assurance-indirect",
+      "assertion_id": "late-fed-assurance-indirect.outcome",
+      "scope": "specific_assertion_not_semantic_closure"
+    },
+    {
+      "source_task": "06_FED-CUMULATIVE",
+      "locator": "5.3",
+      "case_id": "late-fed-assurance-direct",
+      "assertion_id": "late-fed-assurance-direct.outcome",
+      "scope": "specific_assertion_not_semantic_closure"
+    },
+    {
+      "source_task": "06_FED-CUMULATIVE",
+      "locator": "5.5",
+      "case_id": "late-fed-assurance-operation-index",
+      "assertion_id": "late-fed-assurance-operation-index.outcome",
+      "scope": "specific_assertion_not_semantic_closure"
+    }
+  ]
+}

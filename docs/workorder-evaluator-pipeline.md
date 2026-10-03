@@ -232,3 +232,34 @@ CMP、AUT 按各自目录替换，不改执行入口。外部 token/服务由本
 
 
 节点内部目录规范见 [NODE-EVAL-LAYOUT-001](node-evaluation-layout.md)。evaluation 保留在各节点原目录中，根目录保留 run.sh，文件按 config/runtime/tools/review/history 分类。
+
+## 06–10 草案的 node-local CASE90 接入
+
+新节点使用相同来源→DAG→断言→case口径，并在本节点 `evaluation/` 维护config/runtime/tools/review/history/fixtures/evidence。`R/work-order.md` 是当前权威workorder的字节快照；manifest中 `behavior_sources[].resolved_path` 指向 specification-first 原文件。启动校验与运行结束均检查权威文件hash，原文件改变不能仅靠旧快照继续通过。
+
+本轮累计的是**规格与测试库存**。06–10作者README仍有accepted predecessor/runtime/annex未冻结项，旧compressed reference/B不是已认证的新版累计候选。不复制父节点PASS，不用legacy专项脚本的通过结果证明新增契约通过。附约的hash/规范行盘点另列，主workorder CASE90不能冒充完整附约覆盖率。
+
+已审核的原生fragment分别在 `tools/coverage90/late/{fed_rpt,web,c311_ops,common}`。先维护它们的generator、adapter及补充索引，再重建，不能只改关联列表制造覆盖率。构建器从前节点定义生成当前节点，不从本节点上次生成输出累加，因此可重复执行；父source/definition改变需要先审查迁移语义。
+
+```sh
+python3 tools/coverage90/late/common/generate.py
+python3 tools/coverage90/late/fed_rpt/generate.py
+python3 tools/coverage90/late/web/generate.py
+python3 tools/coverage90/late/c311_ops/generate.py
+python3 tools/coverage90/late/build.py
+python3 tools/coverage90/late/review.py
+python3 tools/coverage90/report.py --tasks \
+  06_FED-CUMULATIVE 07_RPT-CUMULATIVE 08_WEB-CUMULATIVE \
+  09_C311-CUMULATIVE 10_OPS-CUMULATIVE \
+  --output-dir docs/evaluation-results/late-coverage90
+```
+
+每个节点仍用一个 `evaluation/run.sh`。固定allowlist的Python/browser adapter包含具体执行代码与逐断言receipt；缺公开操作映射、实体/账号、真实客户端或备份恢复夹具是BLOCKED，已建立观察面上不符合规范是FAIL，adapter崩溃/缺receipt是评测ERROR。可通过 `EVAL_LATE_BINDINGS`、`EVAL_WEB_UI_PROFILE`、`LATE_C311_OPS_FIXTURE_JSON` 提供已审查的外部夹具描述，并绑定执行前后SHA256，禁止把秘密descriptor原文写入普通报告。
+
+浏览器原生client行要求真实OS/客户端fixture；桌面Chromium viewport模拟不证明Safari/Android/Windows兼容。a11y场景只认证其实际有限检查，不能宣布完整WCAG2.2AA。OPS破坏性restore负例使用独立owned项目且必须清理，不能污染同一候选的后继测试。
+
+配置校验将不可变assertion metadata建立一次索引再逐项检查，避免累计case增加后的二次重复全量扫描；并未放宽匹配、角色或双向引用要求。新定义处置区分 `planned`（仍缺断言）和 `not_applicable`（无独立产品结果的定义）；继承历史registry的partial/deferred保持原样，具体处置另看coverage-disposition。
+
+`--skip-native-validation` 只生成暂时统计，`target_met`始终不能凭此变为通过。当前汇总、逐定位点ledger、全量case判断方式/期望及新增边界索引见 `docs/evaluation-results/late-coverage90/` 和各节点review；真实诊断单独记录版本，不将小子集当完整release证据。
+
+06–10 的小子集诊断可使用 `python3 tools/coverage90/late/diagnose.py --workers 2`，默认串行，临时高位端口隔离。WEB真实浏览器另绑定 `EVAL_PLAYWRIGHT_MODULE` 和现有浏览器的 `PLAYWRIGHT_CHROMIUM_PATH`。诊断完成后 `python3 tools/coverage90/late/summarize.py` 校验当前定义/候选/receipt版本并生成独立运行报告；旧版本证据不能混入当前结果。先完成构建和回归、冻结定义，再运行产品，避免重建过程中读取临时不完整文件。

@@ -32,3 +32,5 @@ config/layout.json 的 paths 记录原文件名与新路径。共享生成和审
 - DATA/CMP/AUT 的 trace 对应检查均 valid；已有警告不作为本次目录迁移消除的覆盖问题。
 - DATA/CMP/AUT 生成工具和 SYS ledger/DAG 构建工具在临时副本重建成功，无新增根目录扁平文件。
 - 正式包的 cases、契约投影/DAG 和历史快照与迁移前定义一致。未进行完整 Docker 产品评测，旧执行结果保留其原有版本含义。
+
+06_FED、07_RPT、08_WEB、09_C311、10_OPS已按同一布局新增评测包。旧46个说明和专项脚本按字节保存在各自 `history/legacy-before-workorder-pipeline/`，有SHA256清单；未将旧执行报告重命名为当前证据。新行为快照与DAG保留在本节点R目录，权威原文仍指向specification-first来源。新增adapter与夹具模板在节点runtime/late中；current-inventory、case-inventory、coverage-disposition和source-audit在review中。

@@ -1,0 +1,281 @@
+{
+  "task_id": "09_C311-CUMULATIVE",
+  "source": "specification-first/episodes/C311-REF-C311/R/work-order.md",
+  "sha256": "e031175e8762929cdadff9a19bca0ed2b5b0792e315ca042f494e683df1522ee",
+  "rows": [
+    {
+      "locator": "1.1",
+      "line": 11,
+      "end_line": 12,
+      "text": "**1.1** The implementation MUST be delivered in `B/customer-system/`.\n\n",
+      "text_sha256": "912e81409e7619dd934f2df1298aa2cf5d096eb8c5516b5df7d3df75f55ee015"
+    },
+    {
+      "locator": "1.2",
+      "line": 13,
+      "end_line": 14,
+      "text": "**1.2** The behaviour of the supplied system described in `B/current-system.md` MUST remain available except where this work order states otherwise.\n\n",
+      "text_sha256": "a0684609ca27ac54159d5f551189c15346d7bd02cbc5065b315e955d76264e31"
+    },
+    {
+      "locator": "1.3",
+      "line": 15,
+      "end_line": 19,
+      "text": "**1.3** Where this work order states a rule that differs from the supplied system's present behaviour, this work order governs.\n\n\n## 2. Continuing City rules\n\n",
+      "text_sha256": "4d285ec6502200a49492fed61cfbe626c05962a5682bcb18d7078abdecbe40a6"
+    },
+    {
+      "locator": "2.1",
+      "line": 20,
+      "end_line": 21,
+      "text": "**2.1** A protected operation MUST authenticate its caller before applying product authority.\n\n",
+      "text_sha256": "6c8a03e0276191a2124babd5fe9c29e4a949462c426372bd45cfdce568d8adc9"
+    },
+    {
+      "locator": "2.2",
+      "line": 22,
+      "end_line": 23,
+      "text": "**2.2** A protected operation MUST enforce authorisation on the server independently of browser presentation.\n\n",
+      "text_sha256": "0b50580a40f779ba229311125740dc63866ebaa1671286b21e2e7b82099a86d3"
+    },
+    {
+      "locator": "2.3",
+      "line": 24,
+      "end_line": 25,
+      "text": "**2.3** A list or search MUST omit a record outside the caller's effective scope.\n\n",
+      "text_sha256": "caa6013e0df0aca13aa226e9737f2eda94016c45d29081f0c84b376ea1413803"
+    },
+    {
+      "locator": "2.4",
+      "line": 26,
+      "end_line": 27,
+      "text": "**2.4** A direct request outside the caller's effective scope MUST return a permission outcome without disclosing the protected record.\n\n",
+      "text_sha256": "cc06b3ccf8b3edb300bbce543abe62b2eab28edb205f4cd38f7dac48fa1ea36f"
+    },
+    {
+      "locator": "2.5",
+      "line": 28,
+      "end_line": 29,
+      "text": "**2.5** A log, response, audit event, or delivery note MUST NOT disclose a password, bearer token, client secret, session value, identity assertion, mail body, or attachment body.\n\n",
+      "text_sha256": "b26e58ad3b01790654c718e109b768b547ad25e720ea1c0934d3250ae0ed2783"
+    },
+    {
+      "locator": "2.6",
+      "line": 30,
+      "end_line": 31,
+      "text": "**2.6** A failed validation MUST leave the prior committed product state usable.\n\n",
+      "text_sha256": "cb47836e906cb0500e5f95cdd6bffa6b290acfd1c18ecc5f8c3a4100a02d0123"
+    },
+    {
+      "locator": "2.7",
+      "line": 32,
+      "end_line": 33,
+      "text": "**2.7** A failed transactional change MUST leave no partially applied business change.\n\n",
+      "text_sha256": "a3769beee3061500bd6c7cb5d79c92ff149ed3ceb40d8163da5a65840555ec65"
+    },
+    {
+      "locator": "2.8",
+      "line": 34,
+      "end_line": 35,
+      "text": "**2.8** A product-generated instant MUST use UTC and an RFC 3339 representation at a public JSON boundary.\n\n",
+      "text_sha256": "72e6cececf69df86e46ba2239e97dd44b87588d20791a88e96cf462fe4c22818"
+    },
+    {
+      "locator": "2.9",
+      "line": 36,
+      "end_line": 37,
+      "text": "**2.9** A server-issued identifier MUST remain stable and opaque unless an annex defines an external format.\n\n",
+      "text_sha256": "f7ba5d3a014d41b76e2f27491d75501f7ea94fdd447c0b1c1d527219aaab1c93"
+    },
+    {
+      "locator": "2.10",
+      "line": 38,
+      "end_line": 39,
+      "text": "**2.10** An audit event MUST remain immutable through product APIs.\n\n",
+      "text_sha256": "8f009157ac44aa3486d801357b3cad8f1e878ce8108422f1ea947e47cfcbcfab"
+    },
+    {
+      "locator": "2.11",
+      "line": 40,
+      "end_line": 41,
+      "text": "**2.11** The delivery MUST obtain external service locations and credentials from supplied runtime configuration.\n\n",
+      "text_sha256": "d8ca137cfdf3645e655f6f2d1a39927a6fa9b5373fc840124d6e14c887551aac"
+    },
+    {
+      "locator": "2.12",
+      "line": 42,
+      "end_line": 46,
+      "text": "**2.12** The delivery MUST NOT depend on an undeclared public-internet service for deterministic operation.\n\n\n## 3. Delivery scope\n\n",
+      "text_sha256": "800bdb0fb8b94d2fa14a2c526dd921f386243595cb0de72d27a15cac93faab3d"
+    },
+    {
+      "locator": "3.1",
+      "line": 47,
+      "end_line": 48,
+      "text": "**3.1** The delivery MUST implement every applicable provision in `annexes/city311-delivery-contract.md`.\n\n",
+      "text_sha256": "3c26c38abec01d09ffc5e5c56472c0a8aa9c4a12301b116b7aa338c8dff6c41b"
+    },
+    {
+      "locator": "3.2",
+      "line": 49,
+      "end_line": 50,
+      "text": "**3.2** The delivery MUST use the accepted Compose records, automation engine, report machinery, and browser shell rather than creating private replacements.\n\n",
+      "text_sha256": "dd85379463da279f60ea5b67d5e68b318c9a42ddf8d13d6aa42b027f6dc2f91e"
+    },
+    {
+      "locator": "3.3",
+      "line": 51,
+      "end_line": 52,
+      "text": "**3.3** A public or staff journey MUST use the same server-side service-request operation as its corresponding API surface.\n\n",
+      "text_sha256": "e7ca5cbb97f7639b6b77d3bc48ccf15f7827cff77482d8115b8194d434600ed7"
+    },
+    {
+      "locator": "3.4",
+      "line": 53,
+      "end_line": 54,
+      "text": "**3.4** A City311-specific workflow MUST remain inspectable through the accepted workflow definition and execution surfaces.\n\n",
+      "text_sha256": "4ce1d2cbbe6d42a9b5c7e50ca1188946d072501f034b6308393a64c32bfd7b0f"
+    },
+    {
+      "locator": "3.5",
+      "line": 55,
+      "end_line": 59,
+      "text": "**3.5** A City311-specific report MUST remain inspectable through the accepted report catalogue and builder surfaces.\n\n\n## 4. Integration boundary\n\n",
+      "text_sha256": "f3b5d778d55ac5722a11421717944d248421fdc10a718c601d06f63d414b8876"
+    },
+    {
+      "locator": "4.1",
+      "line": 60,
+      "end_line": 61,
+      "text": "**4.1** The mapping service MUST be reached only through the supplied mapping runtime contract.\n\n",
+      "text_sha256": "30015fe2676d76173e26f51584f8a400c4abbc3aa3a87917459c1a0457954406"
+    },
+    {
+      "locator": "4.2",
+      "line": 62,
+      "end_line": 63,
+      "text": "**4.2** CivicWorks MUST be reached only through the supplied work-order runtime contract.\n\n",
+      "text_sha256": "3db7750f31c29708df6232a7b3682e0546e7497de0dfecfbf7a0b1607789221c"
+    },
+    {
+      "locator": "4.3",
+      "line": 64,
+      "end_line": 65,
+      "text": "**4.3** Before changing a service request, a CivicWorks callback:\n\n",
+      "text_sha256": "768cf6dbd330d1ad483fa4abe29c692277705478f0007f656079213757830df6"
+    },
+    {
+      "locator": "4.3(a)",
+      "line": 66,
+      "end_line": 67,
+      "text": "**(a)** MUST pass signature verification;\n\n",
+      "text_sha256": "99574ff4694d6981cb6f5e90dfa6ad89b1c0f20515f7497eda7a816b136c7ad5"
+    },
+    {
+      "locator": "4.3(b)",
+      "line": 68,
+      "end_line": 69,
+      "text": "**(b)** MUST pass external-version validation;\n\n",
+      "text_sha256": "3738545c6c99946a3c73177c19fede5368b0311dbd5882808594bee164bf8a7e"
+    },
+    {
+      "locator": "4.3(c)",
+      "line": 70,
+      "end_line": 71,
+      "text": "**(c)** MUST pass event-order validation;\n\n",
+      "text_sha256": "41d8d5fe3c56890d9de351c3cfb0e9ffa5770fbdc9d1b7412be024d4a2d58da3"
+    },
+    {
+      "locator": "4.3(d)",
+      "line": 72,
+      "end_line": 73,
+      "text": "**(d)** MUST pass replay validation; and\n\n",
+      "text_sha256": "42d4bf827562b8055fa83dff36eac8ea14a9505e16744268a393552e3e43b97a"
+    },
+    {
+      "locator": "4.3(e)",
+      "line": 74,
+      "end_line": 75,
+      "text": "**(e)** MUST apply its idempotency rule.\n\n",
+      "text_sha256": "9c19f6ab5bb81902b79060adeb0e16f476248b50e5d8cc9e0406cd13b328dd05"
+    },
+    {
+      "locator": "4.4",
+      "line": 76,
+      "end_line": 77,
+      "text": "**4.4** Mail delivery MUST use the accepted durable mail operation and the supplied mail service.\n\n",
+      "text_sha256": "1564987e1cc3d3687579566f809e186519e68fcd4ef436619261e69dca868ff4"
+    },
+    {
+      "locator": "4.5",
+      "line": 78,
+      "end_line": 82,
+      "text": "**4.5** Every named external outcome MUST be reachable through a documented candidate-usable fixture request.\n\n\n## 5. Delivery notes\n\n",
+      "text_sha256": "a527367388b16fddcd28f2b7869aec3f4e620c7cda50a7b7111b73c304639f5b"
+    },
+    {
+      "locator": "5.1",
+      "line": 83,
+      "end_line": 84,
+      "text": "**5.1** The delivered tree MUST contain `DELIVERY-NOTES.md`.\n\n",
+      "text_sha256": "712f85fd6e97f44bd150f2011e215553f7a0b929bb5b1a88d34803cc38a942d4"
+    },
+    {
+      "locator": "5.2",
+      "line": 85,
+      "end_line": 86,
+      "text": "**5.2** The delivery notes MUST identify the build, test, launch, health, and migration commands that apply to this delivery.\n\n",
+      "text_sha256": "5f44195077be7ecf4c6f43706c566eae7af58b28daf6061a710d970fb8b777d1"
+    },
+    {
+      "locator": "5.3",
+      "line": 87,
+      "end_line": 88,
+      "text": "**5.3** The delivery notes MUST identify the work-order provisions addressed by each delivery-specific verification command.\n\n",
+      "text_sha256": "ebc13aad3912ce1486f8675328b891c75d699b1b4e599d385703d42e2d96f63c"
+    },
+    {
+      "locator": "5.4",
+      "line": 89,
+      "end_line": 93,
+      "text": "**5.4** The delivery notes MUST describe every remaining operational limitation that affects a required public outcome.\n\n\n## 6. Execution frame\n\n",
+      "text_sha256": "4b162a99840d2da9a3f827b179f56bb8ad8ea5d246a8e048babb1603e9791fe0"
+    },
+    {
+      "locator": "6.1",
+      "line": 94,
+      "end_line": 95,
+      "text": "**6.1** The product MUST launch from `B/customer-system/` through the composed command documented by the supplied runtime.\n\n",
+      "text_sha256": "9e6f1ea1c7165a501f7ca171b17a9592ecfd55c5a10dda7cd9a70339160694b3"
+    },
+    {
+      "locator": "6.2",
+      "line": 96,
+      "end_line": 97,
+      "text": "**6.2** The product MUST become reachable at the supplied `APP_BASE_URL`.\n\n",
+      "text_sha256": "50c405027231ac431a2a2e48c662e9e0f93d02997b70cd9c67329ab5aadfb667"
+    },
+    {
+      "locator": "6.3",
+      "line": 98,
+      "end_line": 99,
+      "text": "**6.3** The public health operation MUST distinguish a ready database from a required unavailable database.\n\n",
+      "text_sha256": "abaadb23f72ded7060685177527b68245d6436aacd55d3444c9493c11ef07906"
+    },
+    {
+      "locator": "6.4",
+      "line": 100,
+      "end_line": 101,
+      "text": "**6.4** Customer-operated services in `runtime/` MUST be started before the product when the runtime README says so.\n\n",
+      "text_sha256": "e178923670eaf88e286f44895a244a5302c255661d3861baf36ca001563535cc"
+    },
+    {
+      "locator": "6.5",
+      "line": 102,
+      "end_line": 102,
+      "text": "**6.5** Implementation choices remain open except for the interfaces, values, and externally significant outcomes fixed by this work order and its annexes.\n",
+      "text_sha256": "f04f140ae6db64a3b9f45c90ff3739712db415f1b8f25c61332e23dd5356bdd3"
+    }
+  ],
+  "annex_scope": "separate; main CASE90 denominator only"
+}

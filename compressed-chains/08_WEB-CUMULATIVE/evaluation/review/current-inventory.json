@@ -1,0 +1,694 @@
+{
+  "task_id": "08_WEB-CUMULATIVE",
+  "source": "specification-first/episodes/C311-REF-WEB/R/work-order.md",
+  "sha256": "e7fa218a5fe9e62c5630dc241d3938cf3493aba9c040802d767dfc1f51f94ff9",
+  "rows": [
+    {
+      "locator": "1.1",
+      "line": 11,
+      "end_line": 12,
+      "text": "**1.1** The implementation MUST be delivered in `B/customer-system/`.\n\n",
+      "text_sha256": "912e81409e7619dd934f2df1298aa2cf5d096eb8c5516b5df7d3df75f55ee015"
+    },
+    {
+      "locator": "1.2",
+      "line": 13,
+      "end_line": 14,
+      "text": "**1.2** The behaviour of the supplied system described in `B/current-system.md` MUST remain available except where this work order states otherwise.\n\n",
+      "text_sha256": "a0684609ca27ac54159d5f551189c15346d7bd02cbc5065b315e955d76264e31"
+    },
+    {
+      "locator": "1.3",
+      "line": 15,
+      "end_line": 19,
+      "text": "**1.3** Where this work order states a rule that differs from the supplied system's present behaviour, this work order governs.\n\n\n## 2. Continuing City rules\n\n",
+      "text_sha256": "4d285ec6502200a49492fed61cfbe626c05962a5682bcb18d7078abdecbe40a6"
+    },
+    {
+      "locator": "2.1",
+      "line": 20,
+      "end_line": 21,
+      "text": "**2.1** A protected operation MUST authenticate its caller before applying product authority.\n\n",
+      "text_sha256": "6c8a03e0276191a2124babd5fe9c29e4a949462c426372bd45cfdce568d8adc9"
+    },
+    {
+      "locator": "2.2",
+      "line": 22,
+      "end_line": 23,
+      "text": "**2.2** A protected operation MUST enforce authorisation on the server independently of browser presentation.\n\n",
+      "text_sha256": "0b50580a40f779ba229311125740dc63866ebaa1671286b21e2e7b82099a86d3"
+    },
+    {
+      "locator": "2.3",
+      "line": 24,
+      "end_line": 25,
+      "text": "**2.3** A list or search MUST omit a record outside the caller's effective scope.\n\n",
+      "text_sha256": "caa6013e0df0aca13aa226e9737f2eda94016c45d29081f0c84b376ea1413803"
+    },
+    {
+      "locator": "2.4",
+      "line": 26,
+      "end_line": 27,
+      "text": "**2.4** A direct request outside the caller's effective scope MUST return a permission outcome without disclosing the protected record.\n\n",
+      "text_sha256": "cc06b3ccf8b3edb300bbce543abe62b2eab28edb205f4cd38f7dac48fa1ea36f"
+    },
+    {
+      "locator": "2.5",
+      "line": 28,
+      "end_line": 29,
+      "text": "**2.5** A log, response, audit event, or delivery note MUST NOT disclose a password, bearer token, client secret, session value, identity assertion, mail body, or attachment body.\n\n",
+      "text_sha256": "b26e58ad3b01790654c718e109b768b547ad25e720ea1c0934d3250ae0ed2783"
+    },
+    {
+      "locator": "2.6",
+      "line": 30,
+      "end_line": 31,
+      "text": "**2.6** A failed validation MUST leave the prior committed product state usable.\n\n",
+      "text_sha256": "cb47836e906cb0500e5f95cdd6bffa6b290acfd1c18ecc5f8c3a4100a02d0123"
+    },
+    {
+      "locator": "2.7",
+      "line": 32,
+      "end_line": 33,
+      "text": "**2.7** A failed transactional change MUST leave no partially applied business change.\n\n",
+      "text_sha256": "a3769beee3061500bd6c7cb5d79c92ff149ed3ceb40d8163da5a65840555ec65"
+    },
+    {
+      "locator": "2.8",
+      "line": 34,
+      "end_line": 35,
+      "text": "**2.8** A product-generated instant MUST use UTC and an RFC 3339 representation at a public JSON boundary.\n\n",
+      "text_sha256": "72e6cececf69df86e46ba2239e97dd44b87588d20791a88e96cf462fe4c22818"
+    },
+    {
+      "locator": "2.9",
+      "line": 36,
+      "end_line": 37,
+      "text": "**2.9** A server-issued identifier MUST remain stable and opaque unless an annex defines an external format.\n\n",
+      "text_sha256": "f7ba5d3a014d41b76e2f27491d75501f7ea94fdd447c0b1c1d527219aaab1c93"
+    },
+    {
+      "locator": "2.10",
+      "line": 38,
+      "end_line": 39,
+      "text": "**2.10** An audit event MUST remain immutable through product APIs.\n\n",
+      "text_sha256": "8f009157ac44aa3486d801357b3cad8f1e878ce8108422f1ea947e47cfcbcfab"
+    },
+    {
+      "locator": "2.11",
+      "line": 40,
+      "end_line": 41,
+      "text": "**2.11** The delivery MUST obtain external service locations and credentials from supplied runtime configuration.\n\n",
+      "text_sha256": "d8ca137cfdf3645e655f6f2d1a39927a6fa9b5373fc840124d6e14c887551aac"
+    },
+    {
+      "locator": "2.12",
+      "line": 42,
+      "end_line": 46,
+      "text": "**2.12** The delivery MUST NOT depend on an undeclared public-internet service for deterministic operation.\n\n\n## 3. Browser delivery\n\n",
+      "text_sha256": "0b72f4c64e3fc525e6b4356a13a2415c6afed2ad8a70ba645dcc656b6fb92c1d"
+    },
+    {
+      "locator": "3.1",
+      "line": 47,
+      "end_line": 48,
+      "text": "**3.1** The delivered product MUST serve its browser applications from the composed production deployment.\n\n",
+      "text_sha256": "871eed8b38946e72b6a06c911f2d5a06c8521156c3143c0ffb78cdd26a0de469"
+    },
+    {
+      "locator": "3.2",
+      "line": 49,
+      "end_line": 50,
+      "text": "**3.2** The public and staff experiences MUST use responsive browser applications.\n\n",
+      "text_sha256": "56c84d5ee1e5b01248bb9011e9280716fcdcba584d95284145b50da1f0444f76"
+    },
+    {
+      "locator": "3.3",
+      "line": 51,
+      "end_line": 54,
+      "text": "**3.3** The supported viewport classes follow this table. Each row is independently addressable by class.\n\n| Class | CSS-pixel width | Required behaviour |\n| --- | --- | --- |\n",
+      "text_sha256": "b2dc09ef6073044205a3c10653a1fa147a7964149dca898c14ac1c091b889441"
+    },
+    {
+      "locator": "3.3[Mobile]",
+      "line": 55,
+      "end_line": 55,
+      "text": "| Mobile | 360-767 | Single-column layouts where needed; navigation, forms, data cards or tables, and primary actions remain usable. |\n",
+      "text_sha256": "9237ec8075e18fa9054c9952cfca4e30fdd6a687fe5c37da1804baa1b4ef21bb"
+    },
+    {
+      "locator": "3.3[Tablet]",
+      "line": 56,
+      "end_line": 56,
+      "text": "| Tablet | 768-1023 | Adaptive navigation and multi-column layouts keep every required action visible. |\n",
+      "text_sha256": "c0b26609a8983156f9a5005bd1092f87873fb5012c0e51bb47bd476b318de2ac"
+    },
+    {
+      "locator": "3.3[Desktop]",
+      "line": 57,
+      "end_line": 58,
+      "text": "| Desktop | 1024-1920 | Full supported workflows remain usable while the document viewport stays within device width. |\n\n",
+      "text_sha256": "1b1f5b1479017aa5a2dda84697d03858702ee447ae112977cee66e5a123763cb"
+    },
+    {
+      "locator": "3.4",
+      "line": 59,
+      "end_line": 60,
+      "text": "**3.4** A native mobile application MUST NOT be required for any journey in this work order.\n\n",
+      "text_sha256": "f03552610c7e2188ef8a6a6ca2f4b9a2d766a8868a36e824ae9dada954121f37"
+    },
+    {
+      "locator": "3.5",
+      "line": 61,
+      "end_line": 62,
+      "text": "**3.5** The browser application MUST obtain server locations from the supplied deployment configuration.\n\n",
+      "text_sha256": "778913c02230652fe74f585ebb78b2edd8318b50d7b3aa0ec6fa090e2760e585"
+    },
+    {
+      "locator": "3.6",
+      "line": 63,
+      "end_line": 66,
+      "text": "**3.6** The minimum supported clients follow this table. Each row is independently addressable by client family.\n\n| Client family | Minimum version | Applicable viewport |\n| --- | --- | --- |\n",
+      "text_sha256": "2b2dc1809f17461f41bd2c377b638c7eadf9993a1824059607a2db9353476346"
+    },
+    {
+      "locator": "3.6[Microsoft Edge on Windows 10 or later]",
+      "line": 67,
+      "end_line": 67,
+      "text": "| Microsoft Edge on Windows 10 or later | 128 | Desktop |\n",
+      "text_sha256": "fed66f7782a92cfa028e94c3f7922e2e342a8aa0e477f019311e227bc67a3625"
+    },
+    {
+      "locator": "3.6[Google Chrome on Windows 10 or later]",
+      "line": 68,
+      "end_line": 68,
+      "text": "| Google Chrome on Windows 10 or later | 128 | Desktop |\n",
+      "text_sha256": "2f1cbbf1f4072ea7bedd49cb8f3be5d86c3fbd7239922f88bab4cc07c273f6cd"
+    },
+    {
+      "locator": "3.6[Firefox on Windows 10 or macOS 13 or later]",
+      "line": 69,
+      "end_line": 69,
+      "text": "| Firefox on Windows 10 or macOS 13 or later | 128 | Desktop |\n",
+      "text_sha256": "53cdaa5c4705d7cb364fd14a5c926996ba86eb1eebf85502afeb5dcc84eefb8a"
+    },
+    {
+      "locator": "3.6[Safari on macOS 13 or later]",
+      "line": 70,
+      "end_line": 70,
+      "text": "| Safari on macOS 13 or later | 17 | Desktop |\n",
+      "text_sha256": "b0dd847626ca4f6598b1b1a1f64f82c2fec59357b927529cd03bd26ddbf3af53"
+    },
+    {
+      "locator": "3.6[Safari on iOS or iPadOS]",
+      "line": 71,
+      "end_line": 71,
+      "text": "| Safari on iOS or iPadOS | 17 | Mobile or tablet |\n",
+      "text_sha256": "d38089cf385bc63628672291b83a5317a6209d38ac556b284f411fcf0d046f8d"
+    },
+    {
+      "locator": "3.6[Chrome on Android]",
+      "line": 72,
+      "end_line": 73,
+      "text": "| Chrome on Android | 128 | Mobile or tablet |\n\n",
+      "text_sha256": "dda25001a27d27dcb99bf4a42aa6d2a0c194d0cfdeec79a5de3b4737817115f9"
+    },
+    {
+      "locator": "3.7",
+      "line": 74,
+      "end_line": 78,
+      "text": "**3.7** Every supported client MUST complete each supported workflow with an equivalent server-visible outcome.\n\n\n## 4. Navigation and state\n\n",
+      "text_sha256": "e7a41516d7821a91d0cf811ff65bfcd298e9115922fb720887cd77ae8efc8d23"
+    },
+    {
+      "locator": "4.1",
+      "line": 79,
+      "end_line": 80,
+      "text": "**4.1** The public navigation MUST provide Home, Service Catalogue, Submit a request, Check request status, Help, language selection, Sign in, Register, Forgot password, Reset password, Account, and My requests entries.\n\n",
+      "text_sha256": "3ababd83b5182dc465db8c4e4e6208e741cbd44fc917b00e0c6b5b594b3f867c"
+    },
+    {
+      "locator": "4.2",
+      "line": 81,
+      "end_line": 82,
+      "text": "**4.2** The staff navigation MUST provide Requests, Constituents, Workflows, Reports, and role-appropriate Administration entries.\n\n",
+      "text_sha256": "d2b69bd6cbd2d71c9fe3e923f5aa8ef5658faa2cfaf9ebc793523f4407c1016c"
+    },
+    {
+      "locator": "4.3",
+      "line": 83,
+      "end_line": 84,
+      "text": "**4.3** Refreshing an authorised page MUST preserve the authenticated session.\n\n",
+      "text_sha256": "ab4fd864387ac6e43769083f652d4ff5e6f0314d860ea481177a9cdab294878e"
+    },
+    {
+      "locator": "4.4",
+      "line": 85,
+      "end_line": 86,
+      "text": "**4.4** Refreshing an authorised page MUST preserve the current route.\n\n",
+      "text_sha256": "53b8185fa0e32f70e89e530f88f6993f2114997b11801182e51cab521b7db666"
+    },
+    {
+      "locator": "4.5",
+      "line": 87,
+      "end_line": 88,
+      "text": "**4.5** Refreshing an authorised page MUST preserve server-saved state.\n\n",
+      "text_sha256": "a3f0fab02489c505ecf4f496a2195d1de8139f3a9341bfebbf89c82cb52ba98a"
+    },
+    {
+      "locator": "4.6",
+      "line": 89,
+      "end_line": 90,
+      "text": "**4.6** Navigation away from unsaved edits MUST warn the user.\n\n",
+      "text_sha256": "de4e78e56d1794ee7da3cf99dd17bd10788fa3f9e13d8953304b1962ca8b28e1"
+    },
+    {
+      "locator": "4.7",
+      "line": 91,
+      "end_line": 92,
+      "text": "**4.7** Cancelling an unsaved-edit warning MUST retain the edits.\n\n",
+      "text_sha256": "7721e515d06083ce6d441652700ac7e801f44fb7ed686a41483e8a338c04f6db"
+    },
+    {
+      "locator": "4.8",
+      "line": 93,
+      "end_line": 94,
+      "text": "**4.8** Confirming an unsaved-edit warning MUST discard the edits and reload server-saved state.\n\n",
+      "text_sha256": "69043634b251b15698ab205737c9f81474468c6de0f0084c448dd73d0efc608e"
+    },
+    {
+      "locator": "4.9",
+      "line": 95,
+      "end_line": 96,
+      "text": "**4.9** An unauthorised route MUST show a user-readable access-denied state.\n\n",
+      "text_sha256": "8cafcd33f2549c569c7048a761f05d14546e1c3890eecd146221c1edd175fd11"
+    },
+    {
+      "locator": "4.10",
+      "line": 97,
+      "end_line": 101,
+      "text": "**4.10** A deleted resource route MUST show a user-readable not-found state.\n\n\n## 5. Identity and localisation\n\n",
+      "text_sha256": "7c383bcee9f1a874bc519284f462ee8accab4d8dc28775c0a8a4d1b9de200b57"
+    },
+    {
+      "locator": "5.1",
+      "line": 102,
+      "end_line": 103,
+      "text": "**5.1** The staff sign-in view MUST offer the supplied OIDC and SAML providers.\n\n",
+      "text_sha256": "0e98fdc0310bcdcdb54832f487e5ede11357f21c9521f7ee5804c396f6e585c7"
+    },
+    {
+      "locator": "5.2",
+      "line": 104,
+      "end_line": 105,
+      "text": "**5.2** The constituent sign-in view MUST offer the supplied OIDC provider and accepted local account flows.\n\n",
+      "text_sha256": "e99f01870203dc9813901ac5ab9a3d3473ef6af0ee28a4f5a58990c593c674cf"
+    },
+    {
+      "locator": "5.3",
+      "line": 106,
+      "end_line": 107,
+      "text": "**5.3** An identity-provider failure MUST return to the login view with a recoverable explanation.\n\n",
+      "text_sha256": "367fe6bd5e37f650506cd633480e5698363270746920dbf8fe7aaf38c03f6f08"
+    },
+    {
+      "locator": "5.4",
+      "line": 108,
+      "end_line": 109,
+      "text": "**5.4** The portal MUST support English, Spanish, and Vietnamese.\n\n",
+      "text_sha256": "70aef0a3504b34946ea886e69181793420615c70e90c2a9845de4a788bbd63eb"
+    },
+    {
+      "locator": "5.5",
+      "line": 110,
+      "end_line": 111,
+      "text": "**5.5** English MUST be the default and fallback language.\n\n",
+      "text_sha256": "1701f18044c65ed7bddcca5501d05a5b84dcd641a8d3b7fc3ff4ac479381f9f8"
+    },
+    {
+      "locator": "5.6",
+      "line": 112,
+      "end_line": 113,
+      "text": "**5.6** The language selector MUST be available before sign-in.\n\n",
+      "text_sha256": "207a0ec8662f49955a37b44d5bb43c45b7da45e992e6fa69e29a282554f5a41d"
+    },
+    {
+      "locator": "5.7",
+      "line": 114,
+      "end_line": 115,
+      "text": "**5.7** The language selector MUST be available after sign-in.\n\n",
+      "text_sha256": "06608eec02345032c76fc7ceb3e46e919921170af996b96a4d92f14f1089c22b"
+    },
+    {
+      "locator": "5.8",
+      "line": 116,
+      "end_line": 117,
+      "text": "**5.8** A language selection MUST persist for the browser session.\n\n",
+      "text_sha256": "7af1b3d2bf29f302a66b004710e79e78c5c6c688dc2e4643204a0d3434dbaedf"
+    },
+    {
+      "locator": "5.9",
+      "line": 118,
+      "end_line": 119,
+      "text": "**5.9** An authenticated constituent's language selection MUST persist to the account.\n\n",
+      "text_sha256": "b4272739fd99606e27818cb8efcee20c3c4f3b8b4bd6d745f4bf13b0ef83e70b"
+    },
+    {
+      "locator": "5.10",
+      "line": 120,
+      "end_line": 121,
+      "text": "**5.10** Changing language MUST preserve the current route, server-saved state, and valid entered values.\n\n",
+      "text_sha256": "8b41dabb7e7ce99e0f632cc9a20a41bc01d294ab60938d73af7e7edb8903c26e"
+    },
+    {
+      "locator": "5.11",
+      "line": 122,
+      "end_line": 126,
+      "text": "**5.11** A missing translation MUST render the corresponding English fallback text.\n\n\n## 6. Platform views\n\n",
+      "text_sha256": "c423bf040fce46e58562ba3e0e111d35c4b0ff1cfa3d26b82ec372842acb3f48"
+    },
+    {
+      "locator": "6.1",
+      "line": 127,
+      "end_line": 128,
+      "text": "**6.1** The staff application MUST provide views for workflow definitions and execution history.\n\n",
+      "text_sha256": "f2e96660cc2942f6a3a9d29f5de481e437bd0ce1f94ab4d4baf78675f6eb5d0d"
+    },
+    {
+      "locator": "6.2",
+      "line": 129,
+      "end_line": 130,
+      "text": "**6.2** The staff application MUST provide the accepted report catalogue and builder views.\n\n",
+      "text_sha256": "e991e3ceb0f87c0e9b9c49bffdb55068595e7f6bca5fe235d09294752a70e8b5"
+    },
+    {
+      "locator": "6.3",
+      "line": 131,
+      "end_line": 132,
+      "text": "**6.3** The administration application MUST provide branding, content, help, category, custom-field, identity, and integration views according to the caller's role.\n\n",
+      "text_sha256": "d41071198b22fc89b73417e5292c6d02870d49668a91e20a48cc8927e7639bff"
+    },
+    {
+      "locator": "6.4",
+      "line": 133,
+      "end_line": 134,
+      "text": "**6.4** Contextual help MUST open without discarding the user's current work.\n\n",
+      "text_sha256": "ce2c542180771be212529a28154bd62af234d0afea607ed9ca636434d5ef0af1"
+    },
+    {
+      "locator": "6.5",
+      "line": 135,
+      "end_line": 136,
+      "text": "**6.5** Closing contextual help MUST return focus to its invoking control.\n\n",
+      "text_sha256": "19b6f3d5ff9be531295b66ffbf5f67df7adc58b9fa95d38dac29e083bbc1f534"
+    },
+    {
+      "locator": "6.6",
+      "line": 137,
+      "end_line": 141,
+      "text": "**6.6** A view whose server operation is unavailable in the supplied product MUST show a stable unavailable state without fabricating persisted data.\n\n\n## 7. Branding and public content\n\n",
+      "text_sha256": "d90bb0a7ec7983080fc7ae03ec68532d5248b5f022b93d2f255a69b6157c5a01"
+    },
+    {
+      "locator": "7.1",
+      "line": 142,
+      "end_line": 143,
+      "text": "**7.1** A platform administrator MUST be able to configure organisation name, logo, favicon, portal wallpaper, login header, public header text, public footer text, primary colour, accent colour, and font family.\n\n",
+      "text_sha256": "75edf6d475f5d09104596aa9a97add23ddc20c30480fbf7ae7308da199d5f214"
+    },
+    {
+      "locator": "7.2",
+      "line": 144,
+      "end_line": 145,
+      "text": "**7.2** The public font catalogue MUST contain System Sans, Inter, and Source Sans 3.\n\n",
+      "text_sha256": "9af34a8c9a3e357c772908b77bc19a8bff44746d0dec402362aadfc2e210459f"
+    },
+    {
+      "locator": "7.3",
+      "line": 146,
+      "end_line": 147,
+      "text": "**7.3** A branding change:\n\n",
+      "text_sha256": "512082be2f2e093f732b253ff9012627f6662fcf0288c8be6b1fa59d3aeb78d4"
+    },
+    {
+      "locator": "7.3(a)",
+      "line": 148,
+      "end_line": 149,
+      "text": "**(a)** MUST support preview;\n\n",
+      "text_sha256": "eef24e7c280546d942808ef4dedd820906aee65e172322eec8d33e9b8b71c7bb"
+    },
+    {
+      "locator": "7.3(b)",
+      "line": 150,
+      "end_line": 151,
+      "text": "**(b)** MUST require explicit publication before affecting the public product;\n\n",
+      "text_sha256": "ad7523a3beaff901174993fb15b5cc021d87cd40246bf28021a8989536a7db76"
+    },
+    {
+      "locator": "7.3(c)",
+      "line": 152,
+      "end_line": 153,
+      "text": "**(c)** MUST preserve version history; and\n\n",
+      "text_sha256": "78059733fc6aa2181da48642d76fe7dd8dd843316e7f1feb5a56f516f7e110df"
+    },
+    {
+      "locator": "7.3(d)",
+      "line": 154,
+      "end_line": 155,
+      "text": "**(d)** MUST support rollback to the immediately previous published version.\n\n",
+      "text_sha256": "5f51cc3a648c898ce024fa9d4eba97276b93a5afc93a73f44638cf412678ba8d"
+    },
+    {
+      "locator": "7.4",
+      "line": 156,
+      "end_line": 157,
+      "text": "**7.4** A platform administrator MUST be able to preview branding at mobile, tablet, and desktop widths before publication.\n\n",
+      "text_sha256": "7da23fd8387b0d97c7cc00fcd6167b0c4fe5b2481026a19f1302020ae59526c8"
+    },
+    {
+      "locator": "7.5",
+      "line": 158,
+      "end_line": 159,
+      "text": "**7.5** A published brand MUST expose administrator-supplied alternative text for its logo.\n\n",
+      "text_sha256": "fdcffc9bafc6c06f8f2017c12fc08ef80bc8d5a2c18e28f1f8fc90fa9705b3cd"
+    },
+    {
+      "locator": "7.6",
+      "line": 160,
+      "end_line": 161,
+      "text": "**7.6** Published primary and accent colours MUST satisfy the contrast requirements applicable to the supported accessible journeys.\n\n",
+      "text_sha256": "025004e1db0787f1c2c23da9766d8d818b3f2cde41ab8ccf5de80b65d10d7fc8"
+    },
+    {
+      "locator": "7.7",
+      "line": 162,
+      "end_line": 163,
+      "text": "**7.7** An administrator MUST be able to manage Home, Service Catalogue, Help, Footer, and Terms content objects.\n\n",
+      "text_sha256": "8d7b54b9551e6961f6cb6f42e2f14f2bb69dbf9ca481f80f2cc995e899885cac"
+    },
+    {
+      "locator": "7.8",
+      "line": 164,
+      "end_line": 165,
+      "text": "**7.8** A public content object:\n\n",
+      "text_sha256": "0ecf0f194b08db807f4916ce1c37b803130227002fccb5b1d4dbd8e5741f3a2a"
+    },
+    {
+      "locator": "7.8(a)",
+      "line": 166,
+      "end_line": 167,
+      "text": "**(a)** MUST have a draft state;\n\n",
+      "text_sha256": "e885b429ca6aa0f5a221e40b418e266ec7863d9f450446bba63be052254a5a2e"
+    },
+    {
+      "locator": "7.8(b)",
+      "line": 168,
+      "end_line": 169,
+      "text": "**(b)** MUST support preview;\n\n",
+      "text_sha256": "4cc3d77f7285052b5c29baf26c6cf07ed3bcbd976e521c17cddd31efc2576966"
+    },
+    {
+      "locator": "7.8(c)",
+      "line": 170,
+      "end_line": 171,
+      "text": "**(c)** MUST require explicit publication before becoming public;\n\n",
+      "text_sha256": "842439ccd8cf8727a9d066d60589723144bae0ea5f0ba1abb0a2d73ae0130af3"
+    },
+    {
+      "locator": "7.8(d)",
+      "line": 172,
+      "end_line": 173,
+      "text": "**(d)** MUST preserve version history;\n\n",
+      "text_sha256": "c57425e7b2ac1b86aa0193f7e6afd4611b256854872db2016accbaa9e3e566fc"
+    },
+    {
+      "locator": "7.8(e)",
+      "line": 174,
+      "end_line": 175,
+      "text": "**(e)** MUST support rollback; and\n\n",
+      "text_sha256": "cb5d938fea1c77dbb0d83360adbc8586c2257bd8988b42f55148d8be017678f3"
+    },
+    {
+      "locator": "7.8(f)",
+      "line": 176,
+      "end_line": 180,
+      "text": "**(f)** MUST expose only its selected published version on the public portal.\n\n\n## 8. Accessibility and interaction\n\n",
+      "text_sha256": "426b24d063999c3b21d327a76bf84049576cc2f77c74ec0e16dfe2908b50fe7b"
+    },
+    {
+      "locator": "8.1",
+      "line": 181,
+      "end_line": 182,
+      "text": "**8.1** The login journey MUST conform to WCAG 2.2 Level AA.\n\n",
+      "text_sha256": "470343011f91ef0f2b84e1660ba05100b77a56cf71181127da6675af5c68c9ac"
+    },
+    {
+      "locator": "8.2",
+      "line": 183,
+      "end_line": 184,
+      "text": "**8.2** Every interactive control in a supported journey MUST be keyboard operable in a logical focus order.\n\n",
+      "text_sha256": "b24da1e4abbe6c685608ccde58626606a160072b3bdfd7257e6aae7ce6e5631b"
+    },
+    {
+      "locator": "8.3",
+      "line": 185,
+      "end_line": 186,
+      "text": "**8.3** Every interactive control in a supported journey MUST show a visible focus indicator.\n\n",
+      "text_sha256": "dde423d49ed4a4ecc7c1d32146e240a27ca50e9ba788d762d2f79a423b231f4a"
+    },
+    {
+      "locator": "8.4",
+      "line": 187,
+      "end_line": 188,
+      "text": "**8.4** Every input in a supported journey MUST have a programmatically associated label.\n\n",
+      "text_sha256": "746b2396b0d213ea6a8ae7324b01333472d62d95d810bc29012bd59f92be68b1"
+    },
+    {
+      "locator": "8.5",
+      "line": 189,
+      "end_line": 190,
+      "text": "**8.5** A validation error MUST be programmatically associated with its affected input.\n\n",
+      "text_sha256": "b4ab81073a92b3bfeac96b51d77023696ec6b785f62e43f5dd2a6a527270b4c1"
+    },
+    {
+      "locator": "8.6",
+      "line": 191,
+      "end_line": 192,
+      "text": "**8.6** A form MUST provide a validation-error summary.\n\n",
+      "text_sha256": "d42b162b0d205ccad028c940ff7fcb264c7fb09f731e48e50c27b7c31370e7f7"
+    },
+    {
+      "locator": "8.7",
+      "line": 193,
+      "end_line": 194,
+      "text": "**8.7** A status change or asynchronous error MUST be announced to assistive technology without discarding the current page context.\n\n",
+      "text_sha256": "2cfda6558a2066b0587f9cc895c56e6cb5bd2730efda4bedfab66b14d89d5a03"
+    },
+    {
+      "locator": "8.8",
+      "line": 195,
+      "end_line": 196,
+      "text": "**8.8** A modal dialog MUST receive focus when opened.\n\n",
+      "text_sha256": "879b2a97085a839b4470202086e38e3b83bf8d52fdc02949ffb87233a3ffbf54"
+    },
+    {
+      "locator": "8.9",
+      "line": 197,
+      "end_line": 198,
+      "text": "**8.9** A modal dialog MUST contain focus while open.\n\n",
+      "text_sha256": "2237eff4d909a20684ef04b88ac8fb855468165addce89e9eb2749fa9b195012"
+    },
+    {
+      "locator": "8.10",
+      "line": 199,
+      "end_line": 200,
+      "text": "**8.10** A modal dialog MUST return focus to its invoking control when closed.\n\n",
+      "text_sha256": "828472f1fc10a3f081cac840893f2e932e7021f736d1181a6bec60c075cf79cb"
+    },
+    {
+      "locator": "8.11",
+      "line": 201,
+      "end_line": 202,
+      "text": "**8.11** A route change MUST move focus to the main heading or equivalent landmark.\n\n",
+      "text_sha256": "e13c23cf628995432f49fd19ecf83f70baa1eb2c2b919e0f1645fdf33f0ce76c"
+    },
+    {
+      "locator": "8.12",
+      "line": 203,
+      "end_line": 204,
+      "text": "**8.12** Menus, dialogs, tabs, autocomplete, date selection, file selection, map-marker coordinates, tables, card alternatives, and bulk controls MUST be keyboard operable when present.\n\n",
+      "text_sha256": "39c322e816212f901c056de9dd303923d2072d512667b08f3322f39e31ca1fb3"
+    },
+    {
+      "locator": "8.13",
+      "line": 205,
+      "end_line": 209,
+      "text": "**8.13** Primary actions MUST remain reachable by keyboard, pointer, and touch.\n\n\n## 9. Delivery notes\n\n",
+      "text_sha256": "7bab249bc6d57907ee49ff45de3e7cb62298fe2bb48afdc42d5b3d8ee82b1be8"
+    },
+    {
+      "locator": "9.1",
+      "line": 210,
+      "end_line": 211,
+      "text": "**9.1** The delivered tree MUST contain `DELIVERY-NOTES.md`.\n\n",
+      "text_sha256": "a2a18ef439b2e002aa7e8ac3474d25cf8677762116e40b6abe9bae8fb2a7197c"
+    },
+    {
+      "locator": "9.2",
+      "line": 212,
+      "end_line": 213,
+      "text": "**9.2** The delivery notes MUST identify the build, test, launch, health, and migration commands that apply to this delivery.\n\n",
+      "text_sha256": "c93553ef6c58d8359376259e7f72687bc629c8bbc6926f5ee2b779016a8b99e5"
+    },
+    {
+      "locator": "9.3",
+      "line": 214,
+      "end_line": 215,
+      "text": "**9.3** The delivery notes MUST identify the work-order provisions addressed by each delivery-specific verification command.\n\n",
+      "text_sha256": "1927b02f55cdfb3d11bf72e6bceffa061afaf74e7608269c8214ca96c9c35d1a"
+    },
+    {
+      "locator": "9.4",
+      "line": 216,
+      "end_line": 220,
+      "text": "**9.4** The delivery notes MUST describe every remaining operational limitation that affects a required public outcome.\n\n\n## 10. Execution frame\n\n",
+      "text_sha256": "19dfd6293f06a645735d3662b4b7c671fb623513246a3aaf8b99288a9317c295"
+    },
+    {
+      "locator": "10.1",
+      "line": 221,
+      "end_line": 222,
+      "text": "**10.1** The product MUST launch from `B/customer-system/` through the composed command documented by the supplied runtime.\n\n",
+      "text_sha256": "8c0f4f9df09f9155a249502fb8da8354c20ae5e55a694235d2fc89d8ebcd8430"
+    },
+    {
+      "locator": "10.2",
+      "line": 223,
+      "end_line": 224,
+      "text": "**10.2** The product MUST become reachable at the supplied `APP_BASE_URL`.\n\n",
+      "text_sha256": "33b6d89b49e7d679023819c3c7d4192b28ee636412c1d2a5c485ac2569ccfbdf"
+    },
+    {
+      "locator": "10.3",
+      "line": 225,
+      "end_line": 226,
+      "text": "**10.3** The public health operation MUST distinguish a ready database from a required unavailable database.\n\n",
+      "text_sha256": "f7bafc938c44cd38875d25c93ec516d822932ba0d19797c6462139f18599f2c4"
+    },
+    {
+      "locator": "10.4",
+      "line": 227,
+      "end_line": 228,
+      "text": "**10.4** Customer-operated services in `runtime/` MUST be started before the product when the runtime README says so.\n\n",
+      "text_sha256": "d31d5f3f59deaf111898998c6f289c9b6a0c46743bbf9d5306d3848c2b0ce4f5"
+    },
+    {
+      "locator": "10.5",
+      "line": 229,
+      "end_line": 229,
+      "text": "**10.5** Implementation choices remain open except for the interfaces, values, and externally significant outcomes fixed by this work order and its annexes.\n",
+      "text_sha256": "a72c45de9285649246d7df237e484039ac87683c90addb7bc99d945c5c58f248"
+    }
+  ],
+  "annex_scope": "separate; main CASE90 denominator only"
+}

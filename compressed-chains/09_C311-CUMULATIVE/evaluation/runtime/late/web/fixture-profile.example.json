@@ -1,0 +1,18 @@
+{
+  "schema": "web-ui-observation-profile-v1",
+  "home": "/",
+  "accounts": {
+    "staff": {"actions": [{"action": "goto", "path": "/login"}, {"action": "fill", "selector": "[name=login_identifier]", "value_env": "EVAL_WEB_STAFF_LOGIN"}, {"action": "fill", "selector": "[name=password]", "value_env": "EVAL_WEB_STAFF_PASSWORD"}, {"action": "click", "selector": "button[type=submit]"}, {"action": "expect-visible", "selector": "[data-staff-home]"}]},
+    "admin": {"actions": [{"action": "goto", "path": "/login"}, {"action": "fill", "selector": "[name=login_identifier]", "value_env": "EVAL_WEB_ADMIN_LOGIN"}, {"action": "fill", "selector": "[name=password]", "value_env": "EVAL_WEB_ADMIN_PASSWORD"}, {"action": "click", "selector": "button[type=submit]"}, {"action": "expect-visible", "selector": "[data-admin-home]"}]}
+  },
+  "language_selector": "select[name=language]",
+  "language_values": {"en": "EN", "es": "ES", "vi": "VI"},
+  "refresh": {"role": "staff", "path": "/requests/FIXTURE_RECORD_ID", "authenticated_marker": "[data-account-menu]", "saved_selectors": ["[data-saved-summary]"]},
+  "unsaved": {"role": "staff", "setup": [{"action": "goto", "path": "/requests/FIXTURE_RECORD_ID/edit"}], "edit": "[name=summary]", "navigate": {"role": "link", "name": "Requests"}, "warning": "[role=dialog]", "cancel": {"role": "button", "name": "Cancel"}, "confirm": {"role": "button", "name": "Discard"}, "return_actions": [{"action": "goto", "path": "/requests/FIXTURE_RECORD_ID/edit"}]},
+  "routes": {},
+  "providers": {},
+  "views": {},
+  "clients": {},
+  "publication": {},
+  "accessibility": {}
+}

@@ -1,0 +1,171 @@
+{
+  "schema": "web-adapter-targeted-fixture-calibration-v1",
+  "scope": "synthetic positive/negative fixtures, not candidate product",
+  "generated_at": "2026-10-02T18:27:15.223051+00:00",
+  "adapter_sha256": "7a0c297b4acceda390f9401f06966b872f84e24192445cfbf4b87a1c8e4dc96b",
+  "bundle_sha256": "1d3806e60320dbe491d44d08b6042023bb57183198c2c41d7c2f2c1e2d872e72",
+  "results": [
+    {
+      "case": "late-web-shell",
+      "fixture_html": "<html lang=\"en\"><main><h1>Hello</h1><button>Action</button></main></html>",
+      "fixture_sha256": "a453a712736c7b547a6762f3ed6f1d3d1708b4c5aa83ba4ad83d790ed2aa7683",
+      "fixture_expected": "PASS",
+      "actual": "PASS",
+      "matched": true,
+      "result": {
+        "status": "pass",
+        "restoration": {
+          "status": "NOT_REQUIRED"
+        },
+        "assertions": {
+          "late.web.shell": {
+            "status": "PASS",
+            "reason": "Observed required browser relation"
+          }
+        }
+      }
+    },
+    {
+      "case": "late-web-shell",
+      "fixture_html": "<html lang=\"en\"><p>No application landmark</p></html>",
+      "fixture_sha256": "ed9aaa27c45b70c6525221d4abf25ff397dec2740da67946b1c17329abd683d1",
+      "fixture_expected": "FAIL",
+      "actual": "FAIL",
+      "matched": true,
+      "result": {
+        "status": "fail",
+        "restoration": {
+          "status": "NOT_REQUIRED"
+        },
+        "assertions": {
+          "late.web.shell": {
+            "status": "FAIL",
+            "reason": "No application main landmark"
+          }
+        }
+      }
+    },
+    {
+      "case": "late-web-labels",
+      "fixture_html": "<html lang=\"en\"><main><label for=\"email\">Email</label><input id=\"email\"></main></html>",
+      "fixture_sha256": "aad79ec0ff6d4f5ed14f5158a9cce529b04332ab34b97d67a999ea719af9b938",
+      "fixture_expected": "PASS",
+      "actual": "PASS",
+      "matched": true,
+      "result": {
+        "status": "pass",
+        "restoration": {
+          "status": "NOT_REQUIRED"
+        },
+        "assertions": {
+          "late.web.labels": {
+            "status": "PASS",
+            "reason": "Observed required browser relation"
+          }
+        }
+      }
+    },
+    {
+      "case": "late-web-labels",
+      "fixture_html": "<html lang=\"en\"><main><input id=\"email\"></main></html>",
+      "fixture_sha256": "fecb09b813f293a0fbe50073345d0acf19c5cba8215687c86ffde95af197d08b",
+      "fixture_expected": "FAIL",
+      "actual": "FAIL",
+      "matched": true,
+      "result": {
+        "status": "fail",
+        "restoration": {
+          "status": "NOT_REQUIRED"
+        },
+        "assertions": {
+          "late.web.labels": {
+            "status": "FAIL",
+            "reason": "Inputs lack programmatically associated labels"
+          }
+        }
+      }
+    },
+    {
+      "case": "late-web-viewport-360",
+      "fixture_html": "<html lang=\"en\"><style>*{box-sizing:border-box}body{margin:0}main{max-width:100%}</style><main><h1>Hello</h1><button>Action</button></main></html>",
+      "fixture_sha256": "78146702bfbc625358c00059a68d075937b960cb6303222d7d61390d3db6d61f",
+      "fixture_expected": "PASS",
+      "actual": "PASS",
+      "matched": true,
+      "result": {
+        "status": "pass",
+        "restoration": {
+          "status": "NOT_REQUIRED"
+        },
+        "assertions": {
+          "late.web.viewport-360": {
+            "status": "PASS",
+            "reason": "Observed required browser relation"
+          }
+        }
+      }
+    },
+    {
+      "case": "late-web-viewport-360",
+      "fixture_html": "<html lang=\"en\"><main style=\"width:900px\"><h1>Hello</h1><button>Action</button></main></html>",
+      "fixture_sha256": "cc186e697344a5f9d5f2ff8c10b1e9757b8561d178c6a3455c11feb6c403af7a",
+      "fixture_expected": "FAIL",
+      "actual": "FAIL",
+      "matched": true,
+      "result": {
+        "status": "fail",
+        "restoration": {
+          "status": "NOT_REQUIRED"
+        },
+        "assertions": {
+          "late.web.viewport-360": {
+            "status": "FAIL",
+            "reason": "Document overflows viewport"
+          }
+        }
+      }
+    },
+    {
+      "case": "late-web-brand-publication",
+      "fixture_html": "<html lang=\"en\"><main><div id=pub>old</div><button id=edit onclick=\"document.querySelector('#pub').textContent='new'\">Edit draft</button><button id=publish>Publish</button></main></html>",
+      "fixture_sha256": "98e8f9abf6ef99bdfc9b54fc7fa469bbe283d7196928dfbbe7b4263726fe4fe0",
+      "fixture_expected": "FAIL",
+      "actual": "FAIL",
+      "matched": true,
+      "result": {
+        "status": "fail",
+        "restoration": {
+          "status": "FAIL",
+          "reason": "Fixture restoration failed; discard isolated candidate deployment"
+        },
+        "assertions": {
+          "late.web.brand-publication": {
+            "status": "FAIL",
+            "reason": "Draft affected public product before publication"
+          }
+        }
+      }
+    },
+    {
+      "case": "late-web-brand-publication",
+      "fixture_html": "<html lang=\"en\"><main><div id=pub>old</div><button id=edit>Edit draft</button><button id=publish onclick=\"document.querySelector('#pub').textContent='new'\">Publish</button></main></html>",
+      "fixture_sha256": "b1e9c68efc52ad8f3ff06c95277292eec963a6edd3723a4d2fd7534611f75048",
+      "fixture_expected": "BLOCKED",
+      "actual": "BLOCKED",
+      "matched": true,
+      "result": {
+        "status": "blocked",
+        "restoration": {
+          "status": "FAIL",
+          "reason": "Fixture restoration failed; discard isolated candidate deployment"
+        },
+        "assertions": {
+          "late.web.brand-publication": {
+            "status": "BLOCKED",
+            "reason": "Required restoration failed after product observation"
+          }
+        }
+      }
+    }
+  ]
+}

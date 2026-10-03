@@ -1,0 +1,290 @@
+#!/usr/bin/env python3
+"""Real public-boundary FED/RPT probes. Configured fixture absence is BLOCKED.
+No fixture assertions or pre-recorded outcomes are accepted as PASS receipts.
+Operations are HTTP definitions, never shell commands; product state stays isolated.
+"""
+import argparse,json,pathlib,os,urllib.request,urllib.error,urllib.parse,http.cookiejar,csv,io,re,datetime,time,base64,subprocess
+HERE=pathlib.Path(__file__).resolve().parent
+SCENARIOS={}
+for name in ['fed','rpt']:SCENARIOS.update(json.loads((HERE/(name+'-scenarios.json')).read_text()))
+class Blocked(Exception):pass
+def require(v,why):
+ if not v:raise AssertionError(why)
+def fixture(v,why):
+ if v is None:raise Blocked(why)
+ return v
+def rows(body):
+ x=body.get('items',body.get('rows')) if isinstance(body,dict) else body
+ require(isinstance(x,list),'response must contain items or rows array');return x
+def ident(x):return x.get('id',x.get('actor_id',x.get('entity_id')))
+def nonempty(value,label):
+ if not isinstance(value,str) or not value:raise Blocked('nonempty fixture value required: '+label)
+ return value
+def partition(f,allowed,denied):
+ a=nonempty(f.get(allowed),allowed);d=nonempty(f.get(denied),denied)
+ if a==d:raise Blocked('scope/filter fixture must contain distinct positive and negative identifiers')
+ return a,d
+def expected_list(f,key,minimum=1):
+ value=f.get(key)
+ if not isinstance(value,list) or len(value)<minimum:raise Blocked('non-vacuous fixture list required: '+key)
+ return value
+def report_definition_fixture(f):
+ d=f.get('definition')
+ if not isinstance(d,dict):raise Blocked('complete saved report definition fixture required')
+ nonempty(d.get('entity'),'report entity');nonempty(f.get('creator_id'),'report creator_id')
+ for key in ['columns','filters','grouping','sort']:expected_list(d,key)
+ if len(d['grouping'])!=1:raise Blocked('roundtrip fixture must contain exactly one grouping field')
+ return d
+def csv_records(raw):
+ text=raw.decode('utf-8-sig');quoted=False;i=0
+ while i<len(text):
+  if text[i]=='"':
+   if quoted and i+1<len(text) and text[i+1]=='"':i+=2;continue
+   quoted=not quoted
+  if text[i]=='\n' and not quoted:require(i>0 and text[i-1]=='\r','CSV record separators require CRLF')
+  if text[i]=='\r' and not quoted:require(i+1<len(text) and text[i+1]=='\n','CSV record separators require CRLF')
+  i+=1
+ require(not quoted,'unterminated quoted CSV field')
+ require('\r\n' in text,'CSV must have CRLF record separator')
+ return list(csv.reader(io.StringIO(text,newline=''),strict=True))
+def exported_ids(response,f):
+ if isinstance(response[1],dict):return [ident(x) for x in rows(response[1])]
+ parsed=csv_records(response[3]);field=nonempty(f.get('export_id_field'),'audit CSV export_id_field')
+ require(parsed and field in parsed[0],'audit CSV export missing identifier column');index=parsed[0].index(field)
+ return [x[index] for x in parsed[1:]]
+def utc(x):
+ require(isinstance(x,str) and re.fullmatch(r'\d{4}-\d{2}-\d{2}T[^ ]+(Z|\+00:00)',x),'UTC RFC3339 instant required');datetime.datetime.fromisoformat(x.replace('Z','+00:00'))
+class Probe:
+ def __init__(self,base,ctx):
+  self.base=base.rstrip('/');self.ctx=ctx;self.env={**os.environ,**ctx.get('env',{})};self.jar=http.cookiejar.CookieJar();self.opener=urllib.request.build_opener(urllib.request.ProxyHandler({}),urllib.request.HTTPCookieProcessor(self.jar));self.saved={}
+  path=self.env.get('EVAL_LATE_BINDINGS');self.bind=json.loads(pathlib.Path(path).read_text()) if path else {'operations':{},'fixtures':{}}
+ def f(self,name):return fixture(self.bind.get('fixtures',{}).get(name),'missing isolated fixture binding: '+name)
+ def call(self,name,method=None,body=None,query='',role='admin',default=None):
+  spec=self.bind.get('operations',{}).get(name)
+  if spec is None:
+   if default is None:raise Blocked('public operation not specified in draft: bind operations.'+name)
+   spec={'path':default,'method':method or 'GET'}
+  path=spec['path'];method=method or spec.get('method','GET');headers={'Content-Type':'application/json',**self.bind.get('roles',{}).get(role,{}),**spec.get('headers',{})}
+  # Cookies can be acquired via explicit login operation; bearer values supplied only by caller.
+  if role=='anonymous':headers={'Content-Type':'application/json'}
+  if role not in ['anonymous'] and not self.bind.get('roles',{}).get(role) and not list(self.jar):
+   login=self.bind.get('operations',{}).get('login')
+   if login and name!='login':self.call('login',body=self.f('login'),role='anonymous')
+   else:raise Blocked('missing credential or login binding for '+role)
+  for key,val in self.saved.items():path=path.replace('{'+key+'}',urllib.parse.quote(str(val),safe=''))
+  if '{' in path:raise Blocked('operation path has unbound fixture identifier: '+name)
+  if isinstance(body,dict):
+   body={spec.get('body_keys',{}).get(k,k):v for k,v in body.items()}
+   grouping_key=spec.get('body_keys',{}).get('grouping','grouping')
+   if spec.get('grouping_representation')=='scalar' and isinstance(body.get(grouping_key),list) and len(body[grouping_key])<=1:body[grouping_key]=body[grouping_key][0] if body[grouping_key] else None
+  data=json.dumps(body).encode() if body is not None else None
+  origin=spec.get('fixture_base_url',self.base).rstrip('/')
+  if origin!=self.base:
+   address=urllib.parse.urlsplit(origin)
+   if address.scheme not in ['http','https'] or address.hostname not in ['127.0.0.1','localhost','::1']:raise Blocked('external operation must bind isolated loopback fixture, not public service')
+  req=urllib.request.Request(origin+path+query,data=data,headers=headers,method=method)
+  try:r=self.opener.open(req,timeout=10)
+  except urllib.error.HTTPError as e:r=e
+  with r:
+   raw=r.read(4*1024*1024);status=r.status;h=dict(r.headers)
+  try:j=json.loads(raw)
+  except (ValueError,UnicodeDecodeError):j=None
+  if isinstance(j,dict):
+   j={**j,**{canonical:j[actual] for canonical,actual in spec.get('response_keys',{}).items() if actual in j}}
+   if spec.get('grouping_representation')=='scalar' and j.get('grouping') is not None and not isinstance(j['grouping'],list):j['grouping']=[j['grouping']]
+  return status,j,h,raw
+ def ok(self,name,**kwargs):
+  r=self.call(name,**kwargs);require(200<=r[0]<300,name+' expected successful public operation, got HTTP '+str(r[0]));return r
+ def ids(self,name,**kw):return [ident(x) for x in rows(self.ok(name,**kw)[1])]
+ def scenario(self,s):
+  k=s['kind']
+  if k=='assurance_checks':
+   candidate=self.ctx.get('candidate') or self.ctx.get('candidate_dir') or self.env.get('EVAL_CANDIDATE_DIR');fixture(candidate,'candidate tree path required')
+   root=pathlib.Path(candidate).resolve();notes=root/'DELIVERY-NOTES.md';require(notes.is_file(),'delivery notes missing')
+   f=self.f('assurance_'+s['purpose']);file=(root/f['verification_file']).resolve();require(file.is_relative_to(root),'verification file escapes delivered tree');require(file.is_file(),'documented verification file missing');text=file.read_text();require(text.strip(),'verification file empty')
+   require(f['command'] in notes.read_text(),'verification command not documented');require(f['public_operation'] in notes.read_text(),'public assurance operation not disclosed')
+   for marker in f['assertion_markers']:require(marker in text,'delivered verification code lacks assertion marker '+marker)
+   require(bool(re.search(r'assert|expect|check|Test[A-Z]',text)),'verification file lacks executable assertion body');return
+  if k=='delivery':
+   candidate=self.ctx.get('candidate') or self.ctx.get('candidate_dir') or self.env.get('EVAL_CANDIDATE_DIR');fixture(candidate,'candidate path needed for actual delivery tree inspection')
+   p=pathlib.Path(candidate)/'DELIVERY-NOTES.md';require(p.is_file(),'DELIVERY-NOTES.md missing');t=p.read_text();terms=s.get('terms','').split()
+   for term in terms:require(re.search(re.escape(term),t,re.I), 'delivery notes omit '+term)
+   if set(terms)&{'build','test','launch','health','migration'}:require('```' in t or re.search(r'`[^`]+`',t),'commands must be actually documented')
+   if 'operation' in terms:require(re.search(r'(GET|POST|PATCH|DELETE|PUT)\s+/|https?://',t),'public assurance operation index missing')
+   return
+  if k in ['fed_claims','fed_invalid','fed_session']:
+   # Programmable IdP bindings drive real public callbacks; no receipt-only substitution.
+   if k=='fed_claims':
+    f=self.f('fed_claims');expected=f.get('expected_claims',{});mappings=f.get('claim_mappings',{})
+    claims=['sub','email','email_verified','name','actor_type','department_codes','district_codes','roles']
+    if set(expected)!=set(claims) or not all(key in mappings for key in claims):raise Blocked('complete eight-claim expectation and public observation mapping required; hidden provider subject needs binding-observation capability')
+    for key in ['sub','email','name']:nonempty(expected.get(key),'OIDC '+key)
+    if '@' not in expected['email'] or expected['email_verified'] is not True:raise Blocked('verified valid email fixture required')
+    if expected['actor_type'] not in ['staff','constituent']:raise Blocked('eligible actor_type fixture required')
+    for key in ['department_codes','district_codes','roles']:
+     values=expected_list(expected,key)
+     if not all(isinstance(v,str) and v for v in values):raise Blocked('nonempty code/role fixture strings required: '+key)
+    for key in claims:
+     mapping=mappings[key]
+     if isinstance(mapping,str):nonempty(mapping,'claim_mappings.'+key);continue
+     if not isinstance(mapping,dict) or not mapping.get('field') or not mapping.get('operation'):raise Blocked('actual public claim observation mapping missing: '+key)
+     if mapping['operation']!='profile' and mapping['operation'] not in self.bind.get('operations',{}):raise Blocked('missing subject/claim observation capability: '+mapping['operation'])
+    r=self.ok('fed_login',body=f['login'],role='anonymous');a=r[1];require(isinstance(a,dict),'federated session projection required');observations={'profile':self.ok('profile')[1]}
+    for key in claims:
+     mapping=mappings[key];operation='profile' if isinstance(mapping,str) else mapping['operation'];field=mapping if isinstance(mapping,str) else mapping['field']
+     if operation not in observations:observations[operation]=self.ok(operation)[1]
+     observed=observations[operation]
+     for segment in field.split('.'):
+      require(isinstance(observed,dict) and segment in observed,'required mapped claim observation absent: '+key);observed=observed[segment]
+     same=type(observed) is type(expected[key])
+     if key in ['department_codes','district_codes','roles']:
+      require(isinstance(observed,list) and all(isinstance(v,str) and v for v in observed),'mapped claim must contain nonempty code/role strings: '+key)
+      same=same and sorted(observed)==sorted(expected[key])
+     else:same=same and observed==expected[key]
+     require(same,'federated projection mismatch: '+key)
+    require(isinstance(a.get('actor_id'),str) and a['actor_id'],'actor identifier missing');first=a['actor_id'];require(self.ok('fed_login',body=f['login'],role='anonymous')[1].get('actor_id')==first,'provider subject account identity changed')
+    return
+   if k=='fed_invalid':
+    f=self.f('fed_invalid_'+s['condition']);before=self.ids('accounts',default='/api/v1/admin/accounts');r=self.call('fed_login',body=f['login'],role='anonymous');require(r[0]==401,'invalid identity must authenticate-fail');after=self.ids('accounts',default='/api/v1/admin/accounts');require(sorted(before)==sorted(after),'invalid assertion changed account set');return
+   f=self.f('fed_session');self.ok('fed_login',body=f['login'],role='anonymous');self.ok('profile');boundary=s['boundary']
+   if boundary=='idp-logout':self.ok('idp_logout',body=f.get('logout'))
+   else:
+    if 'clock_advance' not in self.bind.get('operations',{}):raise Blocked('controlled business-clock fixture missing; no 8-hour wall-clock wait')
+    increments=[60]*480+[1] if boundary=='absolute' else [s['seconds']]
+    elapsed=0
+    for delta in increments:
+     self.ok('clock_advance',body={'seconds':delta});elapsed+=delta
+     if boundary=='absolute' and elapsed<s['seconds']-1:require(self.call('profile')[0]==200,'active federated session expired before8-hour absolute boundary')
+   require(self.call('profile')[0]==401,'expired/logged-out federated session still authenticated');return
+  if k=='scope':
+   f=self.f('scope');partition(f,'allowed_id','denied_id');nonempty(f.get('protected_canary'),'protected_canary');ids=self.ids('discovery');require(f['allowed_id'] in ids and f['denied_id'] not in ids,'discovery violates scope');self.saved['id']=f['denied_id'];r=self.call('record');require(r[0]==403,'out-of-scope direct request must403');require(f['protected_canary'].encode() not in r[3],'protected record disclosed');require(self.call('discovery',role='anonymous')[0]==401,'discovery not authenticated');return
+  if k=='attachment':
+   f=self.f('attachment');self.saved.update(f['ids']);self.ok('attachment',role='viewer');self.ok('revoke_parent',body=f.get('revoke_body'));r=self.call('attachment',role='viewer');require(r[0]==403 and f['body_canary'].encode() not in r[3],'attachment ignores current parent permission');return
+  if k=='scope_export':
+   f=self.f('scope');partition(f,'allowed_id','denied_id');ids=self.ids('scoped_export',role='manager');require(f['allowed_id'] in ids and f['denied_id'] not in ids,'export scope mismatch');return
+  if k=='audit_secrecy':
+   f=self.f('audit_secrecy');expected_list(f,'canaries');r=self.ok('audit',default='/api/v1/staff/audit-events');require(rows(r[1]),'seeded audit event required, empty result cannot prove secrecy')
+   for c in f['canaries']:require(c.encode() not in r[3],'audit discloses protected canary')
+   return
+  if k=='audit':
+   f=self.f('audit_update');self.ok('profile_update',method='PATCH',body=f['body']);xs=rows(self.ok('audit',default='/api/v1/staff/audit-events')[1]);x=next((x for x in xs if x.get('entity_id')==f['entity_id'] and x.get('event_type')=='update'),None);require(x,'accepted update has no audit event')
+   for field in ['entity_type','entity_id','event_type','actor_type','actor_id','source_channel']:require(isinstance(x.get(field),str) and x[field],'audit missing typed '+field)
+   utc(x.get('occurred_at',x.get('timestamp')));require(x.get('before')!=x.get('after') and x.get('before') is not None and x.get('after') is not None,'changed values not retained');return
+  if k=='role_audit':
+   f=self.f('audit_scope');partition(f,'own_id','foreign_id');ids=self.ids('audit',role=s['role'],default='/api/v1/staff/audit-events');r=self.ok('audit_export',role=s['role']);require(f['own_id'] in ids,'own audit omitted');require((f['foreign_id'] in ids)==(s['role']=='admin'),'audit authority scope wrong');exported=exported_ids(r,f);require(f['own_id'] in exported,'own audit export omitted');require((f['foreign_id'] in exported)==(s['role']=='admin'),'audit export scope wrong');return
+  if k=='audit_filter':
+   f=self.f('audit_filter_'+s['field']);partition(f,'matching_id','nonmatching_id');nonempty(f.get('query'),'audit filter query');ids=self.ids('audit',default='/api/v1/staff/audit-events',query=f['query']);require(f['matching_id'] in ids and f['nonmatching_id'] not in ids,'audit filter membership wrong');return
+  if k=='audit_immutable':
+   self.saved['id']=self.f('audit_id');before=self.ok('audit_event')[1]
+   for method in ['PATCH','DELETE']:require(self.call('audit_event',method=method,body={'event_type':'tampered'} if method=='PATCH' else None)[0] in [403,404,405],'audit mutation accepted')
+   require(self.ok('audit_event')[1]==before,'audit altered or removed');return
+  if k=='audit_family':
+   f=self.f('audit_family_'+s['event']);before=set(self.ids('audit',default='/api/v1/staff/audit-events'));self.ok('event_'+s['event'],body=f.get('body'));after=rows(self.ok('audit',default='/api/v1/staff/audit-events')[1]);require(any(ident(x) not in before and x.get('event_type')==f.get('event_type',s['event']) for x in after),'accepted event missing audit family');return
+  if k.startswith('report_'):
+   f=self.f('report');self.saved.update(f.get('ids',{}))
+   if k=='report_definition':
+    definition=report_definition_fixture(f);x=self.ok('report_create',method='POST',body=definition)[1];require(ident(x),'saved report id missing');self.saved['id']=ident(x);y=self.ok('report_read')[1]
+    for field in ['entity','columns','filters','grouping','sort']:require(field in y and y[field]==definition[field],'saved definition mismatch '+field)
+    require(y.get('creator_id')==f['creator_id'],'report creator ownership missing');return
+   if k=='report_limit':
+    body=dict(f['definition']);body[s['field']]=self.f('report_'+s['field']+'_values')[:s['n']];require(len(body[s['field']])==s['n'],'boundary fixture lacks enough declared fields');before=self.ids('report_list');r=self.call('report_create',method='POST',body=body)
+    if s['n']<=s['limit']:require(200<=r[0]<300,'legal report maximum rejected')
+    else:require(r[0] in [400,422],'maximum+1 not rejected');require(self.ids('report_list')==before,'invalid definition partially persisted')
+    return
+   if k=='report_scope':
+    partition(f,'allowed_id','foreign_id');ids=self.ids('report_run',role='viewer');require(f['allowed_id'] in ids and f['foreign_id'] not in ids,'viewer report scope not applied');return
+   if k=='report_filter':
+    ff=self.f('report_filters')
+    if not isinstance(ff,list) or len(ff)<2:raise Blocked('date and controlled-vocabulary filter partitions required')
+    if {x.get('partition') for x in ff}!={'date','controlled_vocabulary'}:raise Blocked('both date and controlled-vocabulary filter fixtures required')
+    for filterset in ff:
+     partition(filterset,'matching_id','nonmatching_id');expected_list(filterset,'filters')
+     ids=[ident(x) for x in rows(self.ok('report_run',method='POST',body={'filters':filterset['filters']})[1])];require(filterset['matching_id'] in ids and filterset['nonmatching_id'] not in ids,'report filter ignored')
+    return
+   if k=='report_order':
+    first=rows(self.ok('report_run')[1]);second=rows(self.ok('report_run')[1]);require(len(first)>=2,'at least2 real rows required for deterministic-order test');require(first==second,'report order nondeterministic');return
+   if k=='report_share':
+    self.ok('report_share',method='POST',body={'role':f['narrow_role']});before=self.ok('report_read')[1];r=self.call('report_share',method='POST',body={'role':f['wide_role']});require(r[0]==403,'wider report share accepted');require(self.ok('report_read')[1]==before,'denied share mutated report');return
+   if k=='report_revoke':
+    nonempty(f.get('formerly_allowed_id'),'formerly_allowed_id');before=self.ids('report_run',role='viewer');require(f['formerly_allowed_id'] in before,'pre-revocation fixture record was not initially visible');self.ok('report_revoke_authority',method='POST',body=f['revoke']);r=self.call('report_run',role='viewer');require(r[0]==403 or (r[0]==200 and f['formerly_allowed_id'] not in [ident(x) for x in rows(r[1])]),'next report ignored lost authority');return
+  if k in ['csv','contact']:
+   f=self.f(k);r=self.ok('report_csv' if k=='csv' else 'contact_csv');parsed=csv_records(r[3]);require(len(parsed)>1,'nonempty CSV fixture required');require(parsed[0]==f['header'],'CSV header mismatch');require(all(len(x)==len(parsed[0]) for x in parsed),'RFC4180 row width mismatch')
+   if k=='csv':
+    values=expected_list(f,'escaping_values');expected_list(f,'timestamp_columns')
+    if not all(any(marker in value for value in values) for marker in [',','"','\n']):raise Blocked('CSV fixture must contain actual comma quote and newline values')
+    for value in values:require(any(value in row for row in parsed[1:]),'comma/quote/newline fixture failed CSV roundtrip')
+    for row in parsed[1:]:
+     for index in f.get('timestamp_columns',[]):datetime.datetime.fromisoformat(row[index].replace('Z','+00:00'))
+   else:
+    expected_list(f,'eligible_emails');expected_list(f,'excluded_emails');values={row[0] for row in parsed[1:]};require(not set(f['eligible_emails'])&set(f['excluded_emails']),'contact fixture eligibility overlap');require(values==set(f['eligible_emails']),'contact eligibility/scope mismatch');require(len(parsed[0])==5,'contact row must have5 fields')
+   return
+  if k=='export_audit':
+   f=self.f('export_snapshot');expected_list(f,'snapshot_ids');before=set(self.ids('audit',default='/api/v1/staff/audit-events'));x=self.ok('report_export')[1];snapshot=rows(x);after=rows(self.ok('audit',default='/api/v1/staff/audit-events')[1]);require(any(ident(a) not in before and a.get('event_type')=='report_export' for a in after),'report export missing audit event');require([ident(a) for a in snapshot]==f['snapshot_ids'],'export membership changed by audit');return
+  if k.startswith('integration'):
+   # DATA fixes these paths, so missing path returns FAIL after a valid token fixture is supplied.
+   entity=s.get('entity','accounts');self.saved['entity']=entity;default='/api/v1/export/'+entity
+   if k=='integration_error':
+    r=self.call('integration_export',default=default,query=s['suffix'],role='integration');require(r[0]==s['status'] and isinstance(r[1],dict) and r[1].get('error')==s['error'],'fixed export error contract mismatch');return
+   if k=='integration_rate':
+    self.f('fresh_rate_client')
+    for i in range(61):
+     r=self.call('integration_export',default=default,role='rate_client')
+     if i<60:require(r[0]==200,'fresh isolated client limited before60')
+     else:require(r[0]==429 and r[1].get('error')=='RATE_LIMITED' and any(x.lower()=='retry-after' for x in r[2]),'61st request lacks429 RATE_LIMITED Retry-After')
+    return
+   if k=='integration_size':
+    q='' if s['n'] is None else '?page_size='+str(s['n']);r=self.call('integration_export',default=default,query=q,role='integration')
+    if s['n'] in [0,101]:require(r[0] in [400,422],'out-of-range page size accepted')
+    else:require(r[0]==200,'valid export size rejected');require(len(rows(r[1]))<=(50 if s['n'] is None else s['n']),'page_size bound violated')
+    return
+   if k=='integration_cursor':
+    f=self.f('integration_cursor');first=self.ok('integration_export',default=default,query='?page_size=1',role='integration')[1];token=first.get('next_page_token');require(isinstance(token,str) and token,'multirow cursor fixture did not produce token');second=self.ok('integration_export',default=default,query='?page_size=1&page_token='+urllib.parse.quote(token),role='integration')[1];require(rows(first) and rows(second),'cursor requires2 nonempty pages');require(ident(rows(first)[0])!=ident(rows(second)[0]),'cursor repeated identifier');return
+   if k=='integration_filter':
+    f=self.f('integration_filter');partition(f,'matching_id','nonmatching_id');nonempty(f.get('query'),'integration filter query');ids=self.ids('integration_export',default=default,query=f['query'],role='integration');require(f['matching_id'] in ids and f['nonmatching_id'] not in ids,'updated_since/entity filter ignored');return
+   r=self.ok('integration_export',default=default,role='integration')[1];xs=rows(r);require('next_page_token' in r and (r['next_page_token'] is None or isinstance(r['next_page_token'],str)),'next_page_token missing/wrong type');utc(r.get('generated_at'));ids=[ident(x) for x in xs];require(all(isinstance(x,str) and x for x in ids) and ids==sorted(ids),'export identifiers unstable/unsorted');f=self.f('integration_scope');partition(f,'allowed_id','foreign_id');require(f['allowed_id'] in ids and f['foreign_id'] not in ids,'integration export role scope wrong');return
+  if k=='retention':
+   f=self.f('retention');nonempty(f.get('closed_at'),'closed_at');
+   if not isinstance(f.get('ids'),dict) or not f['ids']:raise Blocked('known closed record/audit/history identifiers required')
+   self.saved.update(f['ids']);closed=datetime.datetime.fromisoformat(f['closed_at'].replace('Z','+00:00'));year=closed.year+7
+   try:expected=closed.replace(year=year)
+   except ValueError:expected=closed.replace(year=year,day=28)
+   for op in ['retained_record','retained_audit','retained_history']:
+    x=self.ok(op)[1];actual=datetime.datetime.fromisoformat(x['retention_until'].replace('Z','+00:00'));require(actual==expected,'seven-year retention not measured from closure')
+   return
+  if k=='delete':
+   f=self.f('deletion');expected_list(f,'identifying_values');expected_list(f,'record_ids');expected_list(f,'audit_ids');self.saved.update(f['ids']);r=self.call('account_delete',method='POST',body={'confirmed':False});require(r[0] in [400,403,422],'unconfirmed deletion accepted');self.ok('account_delete',method='POST',body={'confirmed':True});require(self.call('deleted_login',method='POST',body=f['login'],role='anonymous')[0]==401,'deleted account still logs in');p=self.ok('deleted_profile')[1]
+   for secret in f['identifying_values']:require(secret not in json.dumps(p),'profile remains identifiable')
+   refs=self.ok('deleted_references')[1];require(refs.get('tombstone_id') and refs.get('record_ids')==f['record_ids'] and refs.get('audit_ids')==f['audit_ids'],'retained references missing tombstone');require(refs.get('deletion_status')=='completed','deletion not terminal/atomic');return
+  if k=='catalogue':
+   f=self.f('catalogue');expected_list(f,'allowed_ids');ids=self.ids('report_catalogue',role='viewer');require(set(ids)==set(f['allowed_ids']),'role report catalogue is incomplete or overbroad');return
+  if k=='builder':
+   f=self.f('builder');x=self.ok('report_builder')[1]
+   for name in ['fields','filters','grouping','sorting']:expected_list(f,name);require(x.get(name)==f[name],'builder supported '+name+' mismatch')
+   return
+  if k=='authority':
+   f=self.f('authority');expected_list(f,'canaries')
+   for name in ['report_run','report_export','audit','account_delete']:
+    for role,status in [('anonymous',401),('denied',403)]:
+     r=self.call(name,role=role);require(r[0]==status,'server authority missing for '+name)
+     for canary in f['canaries']:require(canary.encode() not in r[3],'denied response discloses protected body')
+   return
+  if k in ['ui_states','browser_refresh']:
+   f=self.f(k);node=self.env.get('NODE_BINARY','node')
+   try:r=subprocess.run([node,str(HERE/'browser.mjs')],input=json.dumps({'kind':k,'base':self.base,'fixture':f,'headers':self.bind.get('roles',{}).get('admin',{})}),text=True,capture_output=True,timeout=100)
+   except FileNotFoundError:raise Blocked('Node.js browser runtime unavailable')
+   except subprocess.TimeoutExpired:raise AssertionError('browser transitions exceeded evaluator observation budget')
+   if r.returncode:raise AssertionError('browser adapter process failed without valid assertion receipt')
+   try:receipt=json.loads(r.stdout.strip().splitlines()[-1])
+   except (ValueError,IndexError):raise AssertionError('browser adapter missing structured assertion receipt')
+   if receipt.get('status')=='BLOCKED':raise Blocked(receipt.get('reason','browser fixture blocked'))
+   require(receipt.get('status')=='PASS',receipt.get('reason','browser assertion failed'));return
+  raise RuntimeError('unimplemented declared scenario '+k)
+def main():
+ a=argparse.ArgumentParser();a.add_argument('--base-url');a.add_argument('--scenario');a.add_argument('--step-json');a.add_argument('--context-json');a.add_argument('--list-scenarios',action='store_true');args=a.parse_args()
+ if args.list_scenarios:print(json.dumps(sorted(SCENARIOS)));return
+ s=SCENARIOS[args.scenario];aid=s['assertion_id'];ctx=json.loads(pathlib.Path(args.context_json).read_text()) if args.context_json else {};status='PASS';reason='real public-boundary assertions satisfied'
+ try:Probe(args.base_url,ctx).scenario(s)
+ except Blocked as e:status='BLOCKED';reason=str(e)
+ except (AssertionError,KeyError,ValueError,UnicodeDecodeError,csv.Error,urllib.error.URLError,TimeoutError) as e:status='FAIL';reason=str(e)
+ print(json.dumps({'status':{'PASS':'pass','FAIL':'fail','BLOCKED':'blocked'}[status],'assertions':{aid:{'status':status,'reason':reason}}}))
+if __name__=='__main__':main()

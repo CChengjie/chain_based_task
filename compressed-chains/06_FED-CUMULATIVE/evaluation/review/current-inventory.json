@@ -1,0 +1,498 @@
+{
+  "task_id": "06_FED-CUMULATIVE",
+  "source": "specification-first/episodes/C311-REF-FED/R/work-order.md",
+  "sha256": "c92ea1e15dbfc29172174585e7d6a87ee449680e7f2a0982f1845361d4ac6e7a",
+  "rows": [
+    {
+      "locator": "1.1",
+      "line": 11,
+      "end_line": 12,
+      "text": "**1.1** The implementation MUST be delivered in `B/customer-system/`.\n\n",
+      "text_sha256": "912e81409e7619dd934f2df1298aa2cf5d096eb8c5516b5df7d3df75f55ee015"
+    },
+    {
+      "locator": "1.2",
+      "line": 13,
+      "end_line": 14,
+      "text": "**1.2** The behaviour of the supplied system described in `B/current-system.md` MUST remain available except where this work order states otherwise.\n\n",
+      "text_sha256": "a0684609ca27ac54159d5f551189c15346d7bd02cbc5065b315e955d76264e31"
+    },
+    {
+      "locator": "1.3",
+      "line": 15,
+      "end_line": 19,
+      "text": "**1.3** Where this work order states a rule that differs from the supplied system's present behaviour, this work order governs.\n\n\n## 2. Continuing City rules\n\n",
+      "text_sha256": "4d285ec6502200a49492fed61cfbe626c05962a5682bcb18d7078abdecbe40a6"
+    },
+    {
+      "locator": "2.1",
+      "line": 20,
+      "end_line": 21,
+      "text": "**2.1** A protected operation MUST authenticate its caller before applying product authority.\n\n",
+      "text_sha256": "6c8a03e0276191a2124babd5fe9c29e4a949462c426372bd45cfdce568d8adc9"
+    },
+    {
+      "locator": "2.2",
+      "line": 22,
+      "end_line": 23,
+      "text": "**2.2** A protected operation MUST enforce authorisation on the server independently of browser presentation.\n\n",
+      "text_sha256": "0b50580a40f779ba229311125740dc63866ebaa1671286b21e2e7b82099a86d3"
+    },
+    {
+      "locator": "2.3",
+      "line": 24,
+      "end_line": 25,
+      "text": "**2.3** A list or search MUST omit a record outside the caller's effective scope.\n\n",
+      "text_sha256": "caa6013e0df0aca13aa226e9737f2eda94016c45d29081f0c84b376ea1413803"
+    },
+    {
+      "locator": "2.4",
+      "line": 26,
+      "end_line": 27,
+      "text": "**2.4** A direct request outside the caller's effective scope MUST return a permission outcome without disclosing the protected record.\n\n",
+      "text_sha256": "cc06b3ccf8b3edb300bbce543abe62b2eab28edb205f4cd38f7dac48fa1ea36f"
+    },
+    {
+      "locator": "2.5",
+      "line": 28,
+      "end_line": 29,
+      "text": "**2.5** A log, response, audit event, or delivery note MUST NOT disclose a password, bearer token, client secret, session value, identity assertion, mail body, or attachment body.\n\n",
+      "text_sha256": "b26e58ad3b01790654c718e109b768b547ad25e720ea1c0934d3250ae0ed2783"
+    },
+    {
+      "locator": "2.6",
+      "line": 30,
+      "end_line": 31,
+      "text": "**2.6** A failed validation MUST leave the prior committed product state usable.\n\n",
+      "text_sha256": "cb47836e906cb0500e5f95cdd6bffa6b290acfd1c18ecc5f8c3a4100a02d0123"
+    },
+    {
+      "locator": "2.7",
+      "line": 32,
+      "end_line": 33,
+      "text": "**2.7** A failed transactional change MUST leave no partially applied business change.\n\n",
+      "text_sha256": "a3769beee3061500bd6c7cb5d79c92ff149ed3ceb40d8163da5a65840555ec65"
+    },
+    {
+      "locator": "2.8",
+      "line": 34,
+      "end_line": 35,
+      "text": "**2.8** A product-generated instant MUST use UTC and an RFC 3339 representation at a public JSON boundary.\n\n",
+      "text_sha256": "72e6cececf69df86e46ba2239e97dd44b87588d20791a88e96cf462fe4c22818"
+    },
+    {
+      "locator": "2.9",
+      "line": 36,
+      "end_line": 37,
+      "text": "**2.9** A server-issued identifier MUST remain stable and opaque unless an annex defines an external format.\n\n",
+      "text_sha256": "f7ba5d3a014d41b76e2f27491d75501f7ea94fdd447c0b1c1d527219aaab1c93"
+    },
+    {
+      "locator": "2.10",
+      "line": 38,
+      "end_line": 39,
+      "text": "**2.10** An audit event MUST remain immutable through product APIs.\n\n",
+      "text_sha256": "8f009157ac44aa3486d801357b3cad8f1e878ce8108422f1ea947e47cfcbcfab"
+    },
+    {
+      "locator": "2.11",
+      "line": 40,
+      "end_line": 41,
+      "text": "**2.11** The delivery MUST obtain external service locations and credentials from supplied runtime configuration.\n\n",
+      "text_sha256": "d8ca137cfdf3645e655f6f2d1a39927a6fa9b5373fc840124d6e14c887551aac"
+    },
+    {
+      "locator": "2.12",
+      "line": 42,
+      "end_line": 46,
+      "text": "**2.12** The delivery MUST NOT depend on an undeclared public-internet service for deterministic operation.\n\n\n## 3. Federated identity assurance\n\n",
+      "text_sha256": "4db9d17b99a9f9704263503186688955f8583a35821497a015119bd517a3b858"
+    },
+    {
+      "locator": "3.1",
+      "line": 47,
+      "end_line": 48,
+      "text": "**3.1** Staff MUST be able to sign in through the supplied OpenID Connect provider.\n\n",
+      "text_sha256": "c5d6e5b8c08a490f4720fcb6df51f5d9b6dae6d94d69778f19f7a7e8d934fa00"
+    },
+    {
+      "locator": "3.2",
+      "line": 49,
+      "end_line": 50,
+      "text": "**3.2** Staff MUST be able to sign in through the supplied SAML 2.0 provider.\n\n",
+      "text_sha256": "283f64799addb313b79b7ef10ace93355457a53e5536914b18f370440c4ab030"
+    },
+    {
+      "locator": "3.3",
+      "line": 51,
+      "end_line": 52,
+      "text": "**3.3** An external constituent MUST be able to sign in through the supplied OpenID Connect provider.\n\n",
+      "text_sha256": "40d8cecacf87b6c1a586a30282b1380b84083589734c08b76bef1d8fedf0e31e"
+    },
+    {
+      "locator": "3.4",
+      "line": 53,
+      "end_line": 54,
+      "text": "**3.4** OpenID Connect interactive login:\n\n",
+      "text_sha256": "7da7b77c42c6bd55584b89d1fee93a17bbe0c43ede9721cffcb51c601c609ea5"
+    },
+    {
+      "locator": "3.4(a)",
+      "line": 55,
+      "end_line": 56,
+      "text": "**(a)** MUST use Authorization Code with PKCE;\n\n",
+      "text_sha256": "5f3b65a7a00e29992db455ee2b62c645c717e505d91c94f14d72a9b113e5f79c"
+    },
+    {
+      "locator": "3.4(b)",
+      "line": 57,
+      "end_line": 58,
+      "text": "**(b)** MUST validate issuer, audience, signature, expiry, nonce, and state; and\n\n",
+      "text_sha256": "78e442bda91ddf4db4475e9afed86f677b6669231af1e8a414b988a676c889ac"
+    },
+    {
+      "locator": "3.4(c)",
+      "line": 59,
+      "end_line": 60,
+      "text": "**(c)** MUST request the `openid`, `profile`, and `email` scopes.\n\n",
+      "text_sha256": "2b44c9dc2509fc177fcd892121ff56af077bc0021c51644f313660eea57a82ec"
+    },
+    {
+      "locator": "3.5",
+      "line": 61,
+      "end_line": 64,
+      "text": "**3.5** The following OpenID Connect claims are required. Each row is independently addressable by claim key.\n\n| Claim key | Required value |\n| --- | --- |\n",
+      "text_sha256": "95601f5282f06ac0b0169aa00b828d18de4dee2c59f45f391978babdbc5620b7"
+    },
+    {
+      "locator": "3.5[sub]",
+      "line": 65,
+      "end_line": 65,
+      "text": "| `sub` | A non-empty immutable provider subject. |\n",
+      "text_sha256": "6f585043c233434f170d2e7c1d8188e1a2e2c0d7f246e0d5b7e554537a37f73d"
+    },
+    {
+      "locator": "3.5[email]",
+      "line": 66,
+      "end_line": 66,
+      "text": "| `email` | A non-empty email address. |\n",
+      "text_sha256": "1a7350c881133245473523d81a0b4a104107e1ab8776f73aa9dcd31b637a1fd7"
+    },
+    {
+      "locator": "3.5[email_verified]",
+      "line": 67,
+      "end_line": 67,
+      "text": "| `email_verified` | `true`. |\n",
+      "text_sha256": "a8ba6fabe38bc3989458125ba91a2a5f2dbc2fb9461eb06814380db781e119ca"
+    },
+    {
+      "locator": "3.5[name]",
+      "line": 68,
+      "end_line": 68,
+      "text": "| `name` | A non-empty display name. |\n",
+      "text_sha256": "0c1315a13c2795bb5dbe806d25ee450bd7378c6a087c16d643ad6c56b47bfefe"
+    },
+    {
+      "locator": "3.5[actor_type]",
+      "line": 69,
+      "end_line": 69,
+      "text": "| `actor_type` | `staff` or `constituent`, subject to provision 3.6. |\n",
+      "text_sha256": "05d4aa6e7927bb78054fe0cc234777b25d0b3722d76385b99cfc7f0cee2fed72"
+    },
+    {
+      "locator": "3.5[department_codes]",
+      "line": 70,
+      "end_line": 70,
+      "text": "| `department_codes` | The actor's supplied department codes. |\n",
+      "text_sha256": "49a78c2da69d5c4c2f90af8a78e690d792e6cf9668bcde9fa3a52b4a13ebc551"
+    },
+    {
+      "locator": "3.5[district_codes]",
+      "line": 71,
+      "end_line": 71,
+      "text": "| `district_codes` | The actor's supplied district codes. |\n",
+      "text_sha256": "f532fbccc832b2eada3e149255963ad22f1ece39dc4d91f27d3cca91f712dc88"
+    },
+    {
+      "locator": "3.5[roles]",
+      "line": 72,
+      "end_line": 73,
+      "text": "| `roles` | The actor's supplied role values. |\n\n",
+      "text_sha256": "d65fd009387eb0feb4315d214bf192458ff5e42f9904792325a706d860672afc"
+    },
+    {
+      "locator": "3.6",
+      "line": 74,
+      "end_line": 75,
+      "text": "**3.6** OpenID Connect actor mapping:\n\n",
+      "text_sha256": "450051875d9baf005db2421f361c05428fc7585e3cf9f5fdd8ae0687434f72b6"
+    },
+    {
+      "locator": "3.6(a)",
+      "line": 76,
+      "end_line": 77,
+      "text": "**(a)** MUST accept the staff role values `service_agent`, `supervisor`, `department_manager`, `workflow_designer`, and `platform_administrator`; and\n\n",
+      "text_sha256": "df19e6492a0ba80350f343caea9c8138407ad7980b60338e29f95a3727402d5f"
+    },
+    {
+      "locator": "3.6(b)",
+      "line": 78,
+      "end_line": 79,
+      "text": "**(b)** MUST require `actor_type=constituent` for a public account.\n\n",
+      "text_sha256": "bf4dc1acb4de2a982c410316c7ba3cccd6e62227573faaae3d044361b72b779c"
+    },
+    {
+      "locator": "3.7",
+      "line": 80,
+      "end_line": 81,
+      "text": "**3.7** SAML login:\n\n",
+      "text_sha256": "7b0b0d2f554f2c49ad0b6df4ecfb51965d6ce724022eccb4d6554db53d9e7fd4"
+    },
+    {
+      "locator": "3.7(a)",
+      "line": 82,
+      "end_line": 83,
+      "text": "**(a)** MUST consume a signed assertion using the supplied metadata; and\n\n",
+      "text_sha256": "b46d44f984f94422ae574a583ddf9dc3f608616d1913055c8ea1ebab0148ca8c"
+    },
+    {
+      "locator": "3.7(b)",
+      "line": 84,
+      "end_line": 85,
+      "text": "**(b)** MUST receive persistent `NameID`, `email`, `displayName`, `departmentCodes`, `districtCodes`, and `roles` attributes.\n\n",
+      "text_sha256": "fb994961c90888821b8ac0d6da9ce1ed76bf7a6106ef14e442cbfeff7ad212de"
+    },
+    {
+      "locator": "3.8",
+      "line": 86,
+      "end_line": 87,
+      "text": "**3.8** A first eligible federated sign-in MUST create one active local account bound to the asserted immutable provider subject.\n\n",
+      "text_sha256": "cb52c5f0a93c5cbcb9a09f0abbdc7d54beaff24d7be017dabd295ab4bc3030a5"
+    },
+    {
+      "locator": "3.9",
+      "line": 88,
+      "end_line": 89,
+      "text": "**3.9** A verified-email match with one existing local account MUST require explicit account-link confirmation before changing the account relationship.\n\n",
+      "text_sha256": "7fd0c3f2e6102a217ff753d05f6a75ba2062a794d6d49e32bb6427a3863917cd"
+    },
+    {
+      "locator": "3.10",
+      "line": 90,
+      "end_line": 91,
+      "text": "**3.10** A later federated sign-in MUST update the local account selected by the immutable provider subject.\n\n",
+      "text_sha256": "3bac8bb815054ac4bd00132897e66bed5a0a726006dec927315df2a5087ff3c8"
+    },
+    {
+      "locator": "3.11",
+      "line": 92,
+      "end_line": 93,
+      "text": "**3.11** A missing required claim, invalid signature, invalid audience, expired assertion, or disallowed actor type:\n\n",
+      "text_sha256": "a8d1fd407dfcb1b40630c7747c6db94c4e7e2da94238cabbb2c06faf19ec658d"
+    },
+    {
+      "locator": "3.11(a)",
+      "line": 94,
+      "end_line": 95,
+      "text": "**(a)** MUST return an authentication failure; and\n\n",
+      "text_sha256": "9a56a17155ae8526c90c12c9abc2e98c156cb7141f1296afadee79035b5d4da9"
+    },
+    {
+      "locator": "3.11(b)",
+      "line": 96,
+      "end_line": 97,
+      "text": "**(b)** MUST leave the persisted account set unchanged.\n\n",
+      "text_sha256": "658a2d60ce972a77c625a8366e1d7e8558eb014e938eee4523b5e9850fb51c65"
+    },
+    {
+      "locator": "3.12",
+      "line": 98,
+      "end_line": 99,
+      "text": "**3.12** A federated local session:\n\n",
+      "text_sha256": "198cb108598c51ce45fe106626d71b899166b5baa4f53a03d49ed0d50ec35ba7"
+    },
+    {
+      "locator": "3.12(a)",
+      "line": 100,
+      "end_line": 101,
+      "text": "**(a)** MUST expire after 30 minutes of inactivity;\n\n",
+      "text_sha256": "3a3176f3f4f4ce3f052e8ea2043cc8e9fdb2f540d0fafe8057c32e9d6919c2cf"
+    },
+    {
+      "locator": "3.12(b)",
+      "line": 102,
+      "end_line": 103,
+      "text": "**(b)** MUST expire eight hours after issue even where activity continues; and\n\n",
+      "text_sha256": "4e462c512b1aa880400dd7f833bdf12b1153424ac243854bef9a8f55b875e691"
+    },
+    {
+      "locator": "3.12(c)",
+      "line": 104,
+      "end_line": 105,
+      "text": "**(c)** MUST be invalidated immediately after a successful identity-provider logout.\n\n",
+      "text_sha256": "b1636310703cb008ba41bba79401fd97bf152b98d0e1ded331bff4fee1aee05b"
+    },
+    {
+      "locator": "3.13",
+      "line": 106,
+      "end_line": 110,
+      "text": "**3.13** An identity-provider error MUST return the user to the login surface with a recoverable explanation.\n\n\n## 4. Persistence and access-safe discovery\n\n",
+      "text_sha256": "ad64716a2f39cc571f3ef75c33cf69167f608f0fd9a141e1dd3a11bb2253403e"
+    },
+    {
+      "locator": "4.1",
+      "line": 111,
+      "end_line": 112,
+      "text": "**4.1** Browser refresh MUST preserve a server-saved change.\n\n",
+      "text_sha256": "c35a45cefe881793f93ef98b2f18cf35a6887cc92015995114f6d52bf98152ee"
+    },
+    {
+      "locator": "4.2",
+      "line": 113,
+      "end_line": 114,
+      "text": "**4.2** Application-container restart with the declared database and persistent volume retained MUST preserve accounts, requests, drafts, workflow definitions, audit entries, file metadata, and integration recovery state.\n\n",
+      "text_sha256": "6466601b1dd04e3c403a8168e254cd27da60c026e0d069cfea62525221edcd9e"
+    },
+    {
+      "locator": "4.3",
+      "line": 115,
+      "end_line": 116,
+      "text": "**4.3** A list, search result, discovery result, or feed MUST omit a record outside the caller's effective scope.\n\n",
+      "text_sha256": "839ab444db468097ae574aaf2c37e4acf559ca583696a92fea8caefef676f166"
+    },
+    {
+      "locator": "4.4",
+      "line": 117,
+      "end_line": 118,
+      "text": "**4.4** A direct request for a record outside the caller's effective scope MUST return the supplied system's permission outcome.\n\n",
+      "text_sha256": "608e8cbea37962219947110961422bd2d84dec5b3724238050985cbb64920c66"
+    },
+    {
+      "locator": "4.5",
+      "line": 119,
+      "end_line": 120,
+      "text": "**4.5** Every discovery or search operation MUST enforce authentication and authorisation on the server.\n\n",
+      "text_sha256": "9d6dbed7d5a11a64be0d6a15ef0b0b2e307c01a20544a193791449a1f88ec95b"
+    },
+    {
+      "locator": "4.6",
+      "line": 121,
+      "end_line": 122,
+      "text": "**4.6** An attachment read MUST apply the current permission of its parent resource.\n\n",
+      "text_sha256": "5d0f7489ec070f97552da92b77bcd46618e275b1a1fefd08c62e062594595b21"
+    },
+    {
+      "locator": "4.7",
+      "line": 123,
+      "end_line": 124,
+      "text": "**4.7** An export MUST apply the requesting actor's effective record scope at generation time.\n\n",
+      "text_sha256": "afcdf87e40ac9c35e58924fbf09e7dafcab6518dd2fa42e3502ecc99b133d3a0"
+    },
+    {
+      "locator": "4.8",
+      "line": 125,
+      "end_line": 129,
+      "text": "**4.8** An audit event MUST exclude credentials, identity assertions, mail bodies, and attachment bodies.\n\n\n## 5. Assurance evidence\n\n",
+      "text_sha256": "4ff7bdbf48fe5da4bd808c3bb914a8bcb9769ae4f3abc3466279b2403d57174b"
+    },
+    {
+      "locator": "5.1",
+      "line": 130,
+      "end_line": 131,
+      "text": "**5.1** The delivery MUST include repeatable checks for the federated success and failure outcomes in this work order.\n\n",
+      "text_sha256": "4aa5c5dd3ab17f7a69314893188a8ff88f951cf43ad2cc69aa344f8e3a97d08d"
+    },
+    {
+      "locator": "5.2",
+      "line": 132,
+      "end_line": 133,
+      "text": "**5.2** The delivery MUST include repeatable checks showing that an out-of-scope record is absent from indirect discovery.\n\n",
+      "text_sha256": "6e0eb0b7ad00db7e6b3f214462a3c7957f9d344b640e7cd36c1cc77e1348f485"
+    },
+    {
+      "locator": "5.3",
+      "line": 134,
+      "end_line": 135,
+      "text": "**5.3** The delivery MUST include repeatable checks showing that direct out-of-scope access is denied.\n\n",
+      "text_sha256": "4ec306b3e8b07ff302a412c4feb724988f82815ede53d6ea89cc2c75535bea74"
+    },
+    {
+      "locator": "5.4",
+      "line": 136,
+      "end_line": 137,
+      "text": "**5.4** The delivery MUST include repeatable checks showing that retained state survives an application-only restart.\n\n",
+      "text_sha256": "a175b2c69e6137f073bbaee6253c15603f6f3411a9422fdf4371027f92648a22"
+    },
+    {
+      "locator": "5.5",
+      "line": 138,
+      "end_line": 142,
+      "text": "**5.5** The delivery notes MUST identify the public operations used by each assurance check.\n\n\n## 6. Delivery notes\n\n",
+      "text_sha256": "c0030946ea1d6b3c91f1828f384335b60ef850bfc919cfb64a3fbe063451c09b"
+    },
+    {
+      "locator": "6.1",
+      "line": 143,
+      "end_line": 144,
+      "text": "**6.1** The delivered tree MUST contain `DELIVERY-NOTES.md`.\n\n",
+      "text_sha256": "5e7995521db3c243b5929bae9c260e9d129d7c0698365bad9a6cc4cea99ab3ef"
+    },
+    {
+      "locator": "6.2",
+      "line": 145,
+      "end_line": 146,
+      "text": "**6.2** The delivery notes MUST identify the build, test, launch, health, and migration commands that apply to this delivery.\n\n",
+      "text_sha256": "ed9b15ff044691ec660a0e8fa4e99e1f37cc3e35cedb11825a83379036e85b91"
+    },
+    {
+      "locator": "6.3",
+      "line": 147,
+      "end_line": 148,
+      "text": "**6.3** The delivery notes MUST identify the work-order provisions addressed by each delivery-specific verification command.\n\n",
+      "text_sha256": "61471f04d638f675d11fef44f6a4ef8cc666cff4f0a1c7d6ec69b7ad65eac1c2"
+    },
+    {
+      "locator": "6.4",
+      "line": 149,
+      "end_line": 153,
+      "text": "**6.4** The delivery notes MUST describe every remaining operational limitation that affects a required public outcome.\n\n\n## 7. Execution frame\n\n",
+      "text_sha256": "741c0040a85a5573b2f2898844f17e736500596375326cec690bb346689b8b9f"
+    },
+    {
+      "locator": "7.1",
+      "line": 154,
+      "end_line": 155,
+      "text": "**7.1** The product MUST launch from `B/customer-system/` through the composed command documented by the supplied runtime.\n\n",
+      "text_sha256": "80933acb78d18c69d2e8596ffd8bbffd0d526fc87d2c797407268d8c460ddd75"
+    },
+    {
+      "locator": "7.2",
+      "line": 156,
+      "end_line": 157,
+      "text": "**7.2** The product MUST become reachable at the supplied `APP_BASE_URL`.\n\n",
+      "text_sha256": "5281dcbd9f11dfc76c38e1538e1f7d2bcdd0caf1c6a5ce6ecc1360fecf2e790d"
+    },
+    {
+      "locator": "7.3",
+      "line": 158,
+      "end_line": 159,
+      "text": "**7.3** The public health operation MUST distinguish a ready database from a required unavailable database.\n\n",
+      "text_sha256": "534b4584bd1f7c1cd3c81782b0cdf12f6e19b64ee77e0f5789ff1866ae28ad6e"
+    },
+    {
+      "locator": "7.4",
+      "line": 160,
+      "end_line": 161,
+      "text": "**7.4** Customer-operated services in `runtime/` MUST be started before the product when the runtime README says so.\n\n",
+      "text_sha256": "bca16a960cbcd8875a141fc0e0dd6b05e1b4a0bd74fb8ac4adea626012208a35"
+    },
+    {
+      "locator": "7.5",
+      "line": 162,
+      "end_line": 162,
+      "text": "**7.5** Implementation choices remain open except for the interfaces, values, and externally significant outcomes fixed by this work order and its annexes.\n",
+      "text_sha256": "67668f0689fe675411038830e4113a8bacc72f4c4fdab7ddaaf600453f4e2f00"
+    }
+  ],
+  "annex_scope": "separate; main CASE90 denominator only"
+}
