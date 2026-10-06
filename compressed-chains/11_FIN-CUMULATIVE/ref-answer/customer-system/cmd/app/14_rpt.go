@@ -2,12 +2,14 @@ package main
 
 import (
 	"bytes"
+	"context"
 	"encoding/csv"
 	"encoding/json"
 	"fmt"
 	"net/http"
 	"os"
 	"strings"
+	"time"
 )
 
 type civicWorksReportItem struct {
@@ -22,6 +24,9 @@ type civicWorksReportItem struct {
 func init() { registrations = append(registrations, registerRPT) }
 
 func loadCivicWorksReport(r *http.Request) ([]civicWorksReportItem, error) {
+	ctx, cancel := context.WithTimeout(r.Context(), 5*time.Second)
+	defer cancel()
+	r = r.WithContext(ctx)
 	base := strings.TrimRight(os.Getenv("CIVICWORKS_BASE_URL"), "/")
 	if base == "" {
 		// Keep the isolated staged package runnable. External acceptance supplies
@@ -52,18 +57,33 @@ func loadCivicWorksReport(r *http.Request) ([]civicWorksReportItem, error) {
 	return out.Items, nil
 }
 
-func registerRPT(_ *state, mux *http.ServeMux) {
+func registerRPT(s *state, mux *http.ServeMux) {
+	authorize := func(w http.ResponseWriter, r *http.Request) bool {
+		s.mu.Lock()
+		defer s.mu.Unlock()
+		actor, ok := rptActor(s, w, r)
+		if !ok {
+			return false
+		}
+		// This external City catalogue has no verified mapping to local record scope.
+		// Keep it administrator-only; scoped reusable reports use the staff API.
+		if !rptAdmin(s, actor) {
+			apiError(w, 403, "FORBIDDEN", "external report authority required", false)
+			return false
+		}
+		return true
+	}
+
 	mux.HandleFunc("/api/v1/reports/service-requests", func(w http.ResponseWriter, r *http.Request) {
 		if !requireMethod(w, r, http.MethodGet) {
 			return
 		}
-		if r.Header.Get("Authorization") == "" {
-			jsonResponse(w, http.StatusUnauthorized, map[string]string{"error": "UNAUTHENTICATED"})
+		if !authorize(w, r) {
 			return
 		}
 		items, err := loadCivicWorksReport(r)
 		if err != nil {
-			jsonResponse(w, http.StatusBadGateway, map[string]string{"error": "EXTERNAL_SERVICE_UNAVAILABLE", "message": err.Error()})
+			jsonResponse(w, http.StatusBadGateway, map[string]string{"error": "EXTERNAL_SERVICE_UNAVAILABLE", "message": "configured report dependency unavailable"})
 			return
 		}
 		jsonResponse(w, http.StatusOK, map[string]any{"items": items, "total": len(items), "next_page_token": ""})
@@ -72,13 +92,12 @@ func registerRPT(_ *state, mux *http.ServeMux) {
 		if !requireMethod(w, r, http.MethodGet) {
 			return
 		}
-		if r.Header.Get("Authorization") == "" {
-			jsonResponse(w, http.StatusUnauthorized, map[string]string{"error": "UNAUTHENTICATED"})
+		if !authorize(w, r) {
 			return
 		}
 		items, err := loadCivicWorksReport(r)
 		if err != nil {
-			jsonResponse(w, http.StatusBadGateway, map[string]string{"error": "EXTERNAL_SERVICE_UNAVAILABLE", "message": err.Error()})
+			jsonResponse(w, http.StatusBadGateway, map[string]string{"error": "EXTERNAL_SERVICE_UNAVAILABLE", "message": "configured report dependency unavailable"})
 			return
 		}
 		w.Header().Set("Content-Type", "text/csv; charset=utf-8")
@@ -92,11 +111,13 @@ func registerRPT(_ *state, mux *http.ServeMux) {
 		writer.Flush()
 	})
 	mux.HandleFunc("/api/v1/reports/service-requests/distribute", func(w http.ResponseWriter, r *http.Request) {
+		ctx, cancel := context.WithTimeout(r.Context(), 10*time.Second)
+		defer cancel()
+		r = r.WithContext(ctx)
 		if !requireMethod(w, r, http.MethodPost) {
 			return
 		}
-		if r.Header.Get("Authorization") == "" {
-			jsonResponse(w, http.StatusUnauthorized, map[string]string{"error": "UNAUTHENTICATED"})
+		if !authorize(w, r) {
 			return
 		}
 		items, err := loadCivicWorksReport(r)

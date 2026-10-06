@@ -2,6 +2,9 @@
 """Concrete document/public instant predicates, independent of candidate internals."""
 import argparse,json,re,subprocess,urllib.request,urllib.error,datetime
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from rfc3339 import parse_rfc3339
 SCENARIOS=['utc','delivery-notes']
 def run(base,scenario,step,ctx):
  out={}
@@ -12,7 +15,7 @@ def run(base,scenario,step,ctx):
   try:
    req=urllib.request.urlopen(base+'/api/v1/public/help/public_request_submission',timeout=10)
    b=json.loads(req.read());s=b.get('updated_at','');valid=bool(re.fullmatch(r'\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|\+00:00)',s))
-   if valid:datetime.datetime.fromisoformat(s.replace('Z','+00:00'))
+   if valid:parse_rfc3339(s)
    record('instant','PASS' if valid else 'FAIL','Observe public help updated_at UTC/RFC3339 representation')
   except (urllib.error.HTTPError,ValueError,TypeError):record('instant','FAIL','Required accepted public help operation/instant invalid')
   except (OSError,urllib.error.URLError):record('instant','BLOCKED','Candidate transport unavailable')
@@ -30,10 +33,13 @@ def run(base,scenario,step,ctx):
    if r.returncode==0:
     try:data=json.loads(r.stdout)
     except ValueError:pass
-   if not data:
-    for key in ['build','test','launch','health','migration']:
-     m=re.search(r'(?im)^\s*(?:[-*]\s*)?'+key+r'(?:_command| command|s)?\s*:\s*`?([^\n`]+)',text)
-     if m:data[key+'_command']=m[1].strip()
+   # AUT requires exactly eight YAML keys; FED commands may therefore be
+   # documented in prose alongside the inherited block. Read missing purposes
+   # from Markdown without replacing or relaxing an explicit YAML declaration.
+   for key in ['build','test','launch','health','migration']:
+    if data.get(key+'_command'):continue
+    m=re.search(r'(?im)^\s*(?:[-*]\s*)?'+key+r'(?:_command| command|s)?\s*:\s*`?([^\n`]+)',text)
+    if m:data[key+'_command']=m[1].strip()
    keys=['build_command','test_command','launch_command','health_command','migration_command']
    values=[data.get(k) for k in keys]
    values[3]=values[3] or data.get('health_endpoint');values[4]=values[4] or data.get('migrations')

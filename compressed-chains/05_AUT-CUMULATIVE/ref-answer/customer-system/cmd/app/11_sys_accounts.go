@@ -87,10 +87,19 @@ func registerSYSAccounts(s *state, mux *http.ServeMux) {
 		if !requireMethod(w, r, http.MethodPost) {
 			return
 		}
+		rawBody, readErr := io.ReadAll(r.Body)
+		if readErr != nil {
+			sysValidationError(w, "body", "INVALID_FORMAT")
+			return
+		}
 		var body map[string]json.RawMessage
-		decoder := json.NewDecoder(r.Body)
+		decoder := json.NewDecoder(strings.NewReader(string(rawBody)))
 		if decoder.Decode(&body) != nil || body == nil || decoder.Decode(new(any)) != io.EOF {
 			sysValidationError(w, "body", "INVALID_FORMAT")
+			return
+		}
+		if issues := dataRegistrationIssues(string(rawBody), body); len(issues) > 0 {
+			jsonResponse(w, 422, map[string]any{"error": "VALIDATION_ERROR", "message": "invalid account", "retryable": false, "errors": issues})
 			return
 		}
 		fields := map[string]string{}
@@ -147,7 +156,7 @@ func registerSYSAccounts(s *state, mux *http.ServeMux) {
 			return
 		}
 		s.users[email] = user{ID: hex.EncodeToString(id), Email: email, PasswordHash: hash, LoginIdentifier: identifier, DisplayName: fields["display_name"], PreferredLanguage: "EN", ActorType: "constituent", ContactCategory: "RESIDENT", Active: true, CreatedAt: time.Now().UTC().Format(time.RFC3339)}
-		s.recordLocked(email, email, "account.registered", nil)
+		s.recordLocked(email, s.users[email].ID, "account.registered", sysRequestAuditMetadata(w, r, nil))
 		s.mu.Unlock()
 		jsonResponse(w, http.StatusAccepted, map[string]string{"status": "accepted"})
 	})

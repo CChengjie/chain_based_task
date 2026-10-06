@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-import importlib.util,json,os,tempfile,unittest
+import importlib.util,json,os,tempfile,unittest,subprocess,sys,time
 from pathlib import Path
 P=Path(__file__).with_name('compose_clock.py');spec=importlib.util.spec_from_file_location('compose_clock',P);M=importlib.util.module_from_spec(spec);spec.loader.exec_module(M)
 BASE='2026-09-23T00:00:00Z'
@@ -40,4 +40,54 @@ class Tests(unittest.TestCase):
   with self.assertRaises(ValueError):M.advance(self.file,'application',BASE,200,self.root,105)
  def test_startup_variant_not_advanced(self):
   self.assertFalse(M.should_advance(['run','--rm','-e','BENCHMARK_NOW=2026-01-01T00:00:00Z','application'],'application'));self.assertFalse(M.should_advance(['restart','postgresql'],'application'));self.assertTrue(M.should_advance(['restart','application'],'application'));self.assertTrue(M.should_advance(['up','-d','--no-deps','--force-recreate','application'],'application'))
+ def test_empty_variant_adopts_host_mode_without_rewinding_persisted_time(self):
+  result=M.adopt_host_clock(self.file,'application',self.root,now_wall='2026-10-04T00:00:00Z',now_monotonic=108)
+  self.assertEqual(result['reason'],'successful_explicit_empty_benchmark_variant')
+  # Restore the original older normal deployment after the real-time variant.
+  result=M.advance(self.file,'application',BASE,100,self.root,now_monotonic=115)
+  self.assertEqual(result['value'],'2026-10-04T00:00:09.000000Z')
+  self.assertEqual(result['anchor_source'],'explicit_empty_variant_host_anchor')
+  self.assertEqual((self.root/'.coverage90-clock-anchor.json').stat().st_mode&0o777,0o600)
+ def test_adoption_preserves_explicit_negative_override(self):
+  M.adopt_host_clock(self.file,'application',self.root,now_wall='2026-10-04T00:00:00Z',now_monotonic=108)
+  self.assertFalse(M.should_advance(['run','--env','BENCHMARK_NOW=2000-01-01T00:00:00Z','application'],'application'))
+  self.assertEqual(M.compose_commands(['run','--env','BENCHMARK_NOW=2000-01-01T00:00:00Z','application'],'application',self.doc),[['run','--env','BENCHMARK_NOW=2000-01-01T00:00:00Z','application']])
+ def test_owned_ledger_cannot_be_a_candidate_symlink(self):
+  target=self.root/'candidate-owned';target.write_text('{}')
+  (self.root/'.coverage90-clock-anchor.json').symlink_to(target)
+  with self.assertRaises(M.OwnershipError):M.adopt_host_clock(self.file,'application',self.root,now_wall=BASE,now_monotonic=108)
+ def test_ledger_rejects_wrong_app_and_future_monotonic_origin(self):
+  M.adopt_host_clock(self.file,'another-app',self.root,now_wall=BASE,now_monotonic=108)
+  with self.assertRaises(ValueError):self.call()
+  M.adopt_host_clock(self.file,'application',self.root,now_wall=BASE,now_monotonic=108)
+  with self.assertRaises(ValueError):M.advance(self.file,'application',BASE,100,self.root,now_monotonic=107)
+ def test_restart_and_start_apply_new_environment_by_recreating_only_app(self):
+  for verb in ('restart','start'):
+   self.assertTrue(M.should_advance([verb,'application'],'application'))
+   self.assertEqual(M.compose_commands([verb,'application'],'application',self.doc),[['up','--detach','--force-recreate','--no-deps','application']])
+   self.assertEqual(M.compose_commands([verb,'postgresql'],'application',self.doc),[[verb,'postgresql']])
+  self.assertEqual(M.compose_commands(['restart'],'application',self.doc),[['restart','postgresql'],['up','--detach','--force-recreate','--no-deps','application']])
+
+ def test_future_controlled_clock_not_rewound_by_empty_real_time_mode(self):
+  self.doc['services']['application']['environment']['BENCHMARK_NOW']='2030-01-01T00:00:00Z';self.write()
+  M.adopt_host_clock(self.file,'application',self.root,now_wall='2026-10-04T00:00:00Z',now_monotonic=108)
+  result=M.advance(self.file,'application','2030-01-01T00:00:00Z',100,self.root,now_monotonic=115)
+  self.assertEqual(result['value'],'2030-01-01T00:00:17.000000Z')
+  self.assertEqual(result['anchor_source'],'initial_controlled_anchor')
+
+ def test_monotonic_is_shared_across_separate_interpreters(self):
+  first=float(subprocess.check_output([sys.executable,str(P),'--read-monotonic'],text=True))
+  time.sleep(.2)
+  second=float(subprocess.check_output([sys.executable,str(P),'--read-monotonic'],text=True))
+  self.assertGreaterEqual(second-first,.18,'new interpreter reset the monotonic origin')
+  self.assertLess(second-first,5)
+ def test_mode_transition_anchor_is_read_by_later_interpreter(self):
+  origin=float(subprocess.check_output([sys.executable,str(P),'--read-monotonic'],text=True))
+  args=[sys.executable,str(P),'--project','isolated-probe','--file',str(self.file),'--app','application','--benchmark-base',BASE,'--started-at-monotonic',str(origin),'--owned-root',str(self.root)]
+  adopted=json.loads(subprocess.check_output(args+['--adopt-host-clock'],text=True))
+  time.sleep(.2)
+  result=json.loads(subprocess.check_output(args+['--advance-only'],text=True))
+  self.assertIn(result['status'],['advanced','unchanged'])
+  if result['status']=='advanced':self.assertGreaterEqual(result['elapsed_monotonic_seconds'],.18)
+
 if __name__=='__main__':unittest.main()

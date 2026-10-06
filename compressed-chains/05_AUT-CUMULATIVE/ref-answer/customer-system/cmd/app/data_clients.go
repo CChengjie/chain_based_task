@@ -15,7 +15,7 @@ func registerDATAClients(s *state, mux *http.ServeMux) {
 			apiError(w, http.StatusUnauthorized, "UNAUTHENTICATED", "authentication required", false)
 			return "", false
 		}
-		if s.users[actor].ActorType != "platform_administrator" {
+		if !s.permitted(actor, "platform_administrator") && s.users[actor].ActorType != "platform_administrator" {
 			apiError(w, http.StatusForbidden, "FORBIDDEN", "insufficient authority", false)
 			return "", false
 		}
@@ -34,7 +34,7 @@ func registerDATAClients(s *state, mux *http.ServeMux) {
 		for _, entry := range s.integrationClients {
 			items = append(items, entry)
 		}
-		jsonResponse(w, http.StatusOK, map[string]any{"items": items})
+		dataListResponse(w, r, dataListRows(items), dataListSpec{Fields: map[string]string{"client_id": "string", "active": "boolean"}, Sortable: map[string]bool{"client_id": true, "registered_at": true}, DefaultSort: "client_id", ID: "client_id"})
 	})
 	mux.HandleFunc("/api/v1/admin/integration-clients/", func(w http.ResponseWriter, r *http.Request) {
 		if !requireMethod(w, r, http.MethodPost) {
@@ -58,7 +58,7 @@ func registerDATAClients(s *state, mux *http.ServeMux) {
 		}
 		entry.Active = parts[1] == "reinstate"
 		s.integrationClients[parts[0]] = entry
-		s.recordLocked(actor, parts[0], "integration_client."+parts[1], nil)
+		s.recordLocked(actor, parts[0], "integration_client."+parts[1], sysRequestAuditMetadata(w, r, map[string]string{"entity_type": "integration_client", "after_values": sysAuditSnapshot(entry)}))
 		jsonResponse(w, http.StatusOK, entry)
 	})
 }

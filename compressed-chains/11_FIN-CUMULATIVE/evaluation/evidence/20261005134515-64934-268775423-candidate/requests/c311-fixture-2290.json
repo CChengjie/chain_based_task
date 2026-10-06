@@ -1,0 +1,60 @@
+{
+  "schema": "c311-real-preparation-provenance-v1",
+  "scenario": "09_C311-CUMULATIVE:service-request",
+  "bound_sections": [
+    "bearer_token",
+    "read_headers",
+    "schema",
+    "service_request_body"
+  ],
+  "descriptor_sha256": "1e50a1575ba0024f1b734904175b9d501cf2cd1de79f3d86ddb0a1fd7f95d986",
+  "provider_attestation": {
+    "active": true,
+    "scope": "crm.export email service_requests.write profile",
+    "audience": [
+      "city-311-crm",
+      "account"
+    ],
+    "client_id": "city311-records-office",
+    "token_sha256": "<REDACTED>"
+  },
+  "observations": [
+    {
+      "method": "POST",
+      "path": "/api/v1/session",
+      "status": 200,
+      "body_sha256": "17465e5f1dac016777ecb75e440bd09113277dc8958e33b4c890dad76a9ea3d6",
+      "coverage_credit": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/admin/integration-clients/city311-records-office/grants",
+      "status": 200,
+      "body_sha256": "d60a096daa477bd5f31fdeb61886585e8f32de73bab0d53052f6391aa8e7d3a7",
+      "coverage_credit": false
+    },
+    {
+      "method": "GET",
+      "path": "/owned-identity-control/clients",
+      "status": 200,
+      "body_sha256": "9f94d1e81705bff7d4bf411043487afe84faa4ede4fc758bab3aaec1741acf32",
+      "coverage_credit": false
+    },
+    {
+      "method": "GET",
+      "path": "/owned-identity-control/client-scopes",
+      "status": 200,
+      "body_sha256": "6bca3ecf4a2c298b5dea323c02820ffb1446d5333127e44490b8ffb972eecffb",
+      "coverage_credit": false
+    },
+    {
+      "method": "PUT",
+      "path": "/owned-identity-control/clients/a0593b0f-d1b1-445a-ace2-fe289e7c1786/optional-client-scopes/f8875011-74d1-4298-a148-f51cec0eeb7f",
+      "status": 204,
+      "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "coverage_credit": false
+    }
+  ],
+  "coverage_credit": false,
+  "unavailable": []
+}

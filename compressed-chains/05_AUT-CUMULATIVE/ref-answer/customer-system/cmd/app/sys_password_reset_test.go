@@ -4,6 +4,7 @@ import (
 	"errors"
 	"net/http"
 	"net/http/httptest"
+	"net/url"
 	"strings"
 	"testing"
 	"time"
@@ -11,6 +12,7 @@ import (
 
 func TestSYSPasswordResetLifecycle(t *testing.T) {
 	t.Setenv("TEST_MODE", "1")
+	t.Setenv("APP_BASE_URL", "https://city.example")
 	s := sysTestState(t)
 	hash, err := hashPassword("Aa1!validPassword")
 	if err != nil {
@@ -46,7 +48,7 @@ func TestSYSPasswordResetLifecycle(t *testing.T) {
 	if len(sent) != 1 {
 		t.Fatalf("expected one message, got %d", len(sent))
 	}
-	token := strings.TrimPrefix(strings.SplitN(sent[0], "|", 2)[1], "Reset token: ")
+	token := sysTestResetToken(t, sent[0])
 	if len(token) != 64 || s.resetTokens[token].Email != "" || s.resetTokens[resetTokenDigest(token)].Email != "owner@example.test" {
 		t.Fatal("reset token is predictable, absent, or stored in plaintext")
 	}
@@ -59,7 +61,7 @@ func TestSYSPasswordResetLifecycle(t *testing.T) {
 	if w := call(confirm, `{"token":"`+token+`","new_password":"Bb2!newValidPassword"}`); w.Code != 422 || !strings.Contains(w.Body.String(), "INVALID_RESET_TOKEN") {
 		t.Fatalf("earlier token remained usable: %d %s", w.Code, w.Body.String())
 	}
-	latest := strings.TrimPrefix(strings.SplitN(sent[1], "|", 2)[1], "Reset token: ")
+	latest := sysTestResetToken(t, sent[1])
 	reset := s.resetTokens[resetTokenDigest(latest)]
 	reset.ExpiresAt = time.Now().Add(-time.Second)
 	s.resetTokens[resetTokenDigest(latest)] = reset
@@ -67,7 +69,7 @@ func TestSYSPasswordResetLifecycle(t *testing.T) {
 		t.Fatalf("expired token remained usable: %d %s", w.Code, w.Body.String())
 	}
 	call(request, `{"email":"owner@example.test"}`)
-	latest = strings.TrimPrefix(strings.SplitN(sent[2], "|", 2)[1], "Reset token: ")
+	latest = sysTestResetToken(t, sent[2])
 	if w := call("/api/v1/auth/password/reset/confirm", `{"token":"`+latest+`","new_password":"Bb2!newValidPassword"}`); w.Code != 200 {
 		t.Fatalf("valid reset failed: %d %s", w.Code, w.Body.String())
 	}
@@ -93,4 +95,14 @@ func TestSYSFailedResetDeliveryLeavesNoUsableToken(t *testing.T) {
 	if w.Code != 202 || len(s.resetTokens) != 0 || strings.Contains(w.Body.String(), "unavailable") {
 		t.Fatalf("failed delivery exposed state: %d %s tokens=%v", w.Code, w.Body.String(), s.resetTokens)
 	}
+}
+
+func sysTestResetToken(t *testing.T, message string) string {
+	t.Helper()
+	fields := strings.Fields(message)
+	link, err := url.Parse(fields[len(fields)-1])
+	if err != nil || link.Scheme != "https" || link.Host != "city.example" || link.Path != "/auth/password-reset" {
+		t.Fatal("reset link is absent or has wrong supplied origin")
+	}
+	return link.Query().Get("token")
 }

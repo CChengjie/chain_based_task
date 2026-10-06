@@ -1,0 +1,63 @@
+{
+  "schema": "web-real-fixture-provenance-v1",
+  "scenario": "late-web-modal-focus",
+  "bound_sections": [
+    "accessibility",
+    "accounts",
+    "branding",
+    "branding_preview",
+    "font_catalogue",
+    "font_catalogue_auth",
+    "font_catalogue_setup",
+    "help",
+    "home",
+    "idp_failure",
+    "language",
+    "language_selector",
+    "language_values",
+    "login_paths",
+    "providers",
+    "refresh",
+    "routes",
+    "schema",
+    "unavailable",
+    "unsaved",
+    "views"
+  ],
+  "observations": [
+    {
+      "method": "POST",
+      "path": "/api/v1/session",
+      "status": 200,
+      "body_sha256": "fcde1aec5d7df95c0cf23fe5612f513f4d4058347b604a0128de131faee8aee6",
+      "coverage_credit": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/accounts",
+      "status": 202,
+      "body_sha256": "2df5de9000729506e6c423e4849c62052b96e5a70d851802bf1fd318ede19f1a",
+      "coverage_credit": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/session",
+      "status": 200,
+      "body_sha256": "b8bc5164b8d8347a1968c3a934f223d155ed114dd9760c34597bb749bcb1c93f",
+      "coverage_credit": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/account/profile",
+      "status": 200,
+      "body_sha256": "86b57b43d14f43947404d9c58008710345fc9981852f72bd91355f8fa6040982",
+      "coverage_credit": false
+    }
+  ],
+  "coverage_credit": false,
+  "unbound_conditions": [
+    "real six-family OS/version browser clients",
+    "alternate configured server",
+    "failing provider and unavailable operation until verified bindings"
+  ]
+}

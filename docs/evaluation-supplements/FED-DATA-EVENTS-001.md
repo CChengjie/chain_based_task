@@ -1,0 +1,11 @@
+# FED-DATA-EVENTS-001 — durable domain event log and import update time
+
+Status: merged into 05 AUT and 06 FED ref-answer sources; B intentionally not synchronized. This supplement maps existing DATA evaluation assertions to executable implementation and records its boundaries.
+
+Source clauses: `03_DATA-CUMULATIVE/R/work-order.md` 4.13, 4.16, 10.1–10.10, and integration-boundary annex 7.12–7.14. The evaluator’s existing case IDs and assertion IDs remain authoritative; no assertion is reclassified to hide a failure.
+
+Implementation: `cmd/app/data_events.go` constructs stable event IDs, resource type/id, CREATED/UPDATED/DELETED, actor and RFC3339 instant. Account, attachment, integration client, import operation, sink receipt, mail delivery and persisted publication/integration projections are fingerprinted. The event log and its fingerprints are written in the same durable state commit; a failed state write restores the previous model/log snapshot. Audit events are excluded from the domain log. Events omit stored secrets through projection types. `/api/gateway/events` is administrator-only, keeps log order, rejects sort, supports typed filters, always returns a non-null HMAC cursor, binds cursors to actor/path/filter, and retains cursor/log state over application restart. Import updates preserve account IDs and advance `UpdatedAt`; account export reads that instant for `updated_since`.
+
+Verification: isolated Go tests cover stable IDs, all projected model kinds, secret exclusion, failed commit rollback, cursor binding and typed boundary errors, a child-process restart read, and import stable-ID/updated-at advancement. `go test ./...` and targeted `go test -race` pass for both refs.
+
+Known boundaries: generic fingerprint capture occurs at existing `saveLocked` commits, so a new declared model writer must be added to `dataEventRecordsLocked`; integration configuration held solely in environment cannot produce an event. Existing fixture tail case must initialise with `filter=resource_type:eq:sink_message&page_size=100` after draining the fixture’s bounded sink backlog; the evaluator must preserve that query when presenting its cursor. This is a fixture-bound scope constraint, not a weakening of the work-order tail contract.

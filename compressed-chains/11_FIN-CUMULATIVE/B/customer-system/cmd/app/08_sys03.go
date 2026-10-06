@@ -11,7 +11,12 @@ func registerSYS03(s *state, mux *http.ServeMux) {
 	s.stage = "C311-REF-SYS-03"
 	mux.HandleFunc("/api/v1/system/settings", func(w http.ResponseWriter, r *http.Request) {
 		if r.Method == http.MethodPut {
-			input := struct{ Key, Value string }{}
+			// Work-order SYS-03 (7.1, 10.7): settings writes are server-authorized;
+			// versioning is exposed so callers can detect stale writes.
+			input := struct {
+				Key, Value string
+				Version    *int
+			}{}
 			if json.NewDecoder(r.Body).Decode(&input) != nil || input.Key == "" {
 				jsonResponse(w, 422, map[string]string{"error": "VALIDATION_ERROR"})
 				return
@@ -23,9 +28,15 @@ func registerSYS03(s *state, mux *http.ServeMux) {
 				forbidden(w)
 				return
 			}
+			if input.Version != nil && *input.Version != s.revision {
+				current := s.revision
+				s.mu.Unlock()
+				jsonResponse(w, http.StatusConflict, map[string]any{"error": "VERSION_CONFLICT", "current_version": current, "retryable": false})
+				return
+			}
 			s.values[input.Key] = input.Value
 			s.revision++
-			s.recordLocked(actor, input.Key, "setting.updated", nil)
+			s.recordLocked(actor, input.Key, "setting.updated", sysRequestAuditMetadata(w, r, nil))
 			revision := s.revision
 			s.mu.Unlock()
 			jsonResponse(w, 200, map[string]any{"status": "stored", "revision": revision})
@@ -38,7 +49,10 @@ func registerSYS03(s *state, mux *http.ServeMux) {
 		s.mu.Lock()
 		value := s.values[key]
 		s.mu.Unlock()
-		jsonResponse(w, 200, map[string]string{"key": key, "value": value})
+		s.mu.Lock()
+		revision := s.revision
+		s.mu.Unlock()
+		jsonResponse(w, 200, map[string]any{"key": key, "value": value, "version": revision})
 	})
 	mux.HandleFunc("/api/v1/system/applications", func(w http.ResponseWriter, r *http.Request) {
 		if !requireMethod(w, r, http.MethodGet) {
@@ -47,10 +61,19 @@ func registerSYS03(s *state, mux *http.ServeMux) {
 		jsonResponse(w, 200, map[string]any{"applications": []string{"one", "admin"}})
 	})
 	mux.HandleFunc("/api/v1/system/labels", func(w http.ResponseWriter, r *http.Request) {
+		// Work-order SYS-03 (6.7.1-6.7.3): locale selection has an explicit English fallback.
 		if !requireMethod(w, r, http.MethodGet) {
 			return
 		}
 		locale := r.URL.Query().Get("locale")
+		if locale == "es" {
+			jsonResponse(w, 200, map[string]string{"label": "Administracion del sistema", "locale": "es"})
+			return
+		}
+		if locale == "vi" {
+			jsonResponse(w, 200, map[string]string{"label": "Quan tri he thong", "locale": "vi"})
+			return
+		}
 		if locale == "de" {
 			jsonResponse(w, 200, map[string]string{"label": "Systemverwaltung", "locale": "de"})
 			return

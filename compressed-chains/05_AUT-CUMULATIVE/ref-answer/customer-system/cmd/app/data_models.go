@@ -82,7 +82,7 @@ func registerDATAModels(s *state, mux *http.ServeMux) {
 			apiError(w, http.StatusUnauthorized, "UNAUTHENTICATED", "authentication required", false)
 			return
 		}
-		if s.users[actor].ActorType != "platform_administrator" {
+		if !s.permitted(actor, "platform_administrator") && s.users[actor].ActorType != "platform_administrator" {
 			apiError(w, http.StatusForbidden, "FORBIDDEN", "insufficient authority", false)
 			return
 		}

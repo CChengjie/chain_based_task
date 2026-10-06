@@ -1,0 +1,2695 @@
+{
+  "schema": "c311-evaluation-baseline-v6",
+  "task_id": "01_FND-CUMULATIVE",
+  "profile": "customer_bound",
+  "evaluator_version": "c311-eval-v6",
+  "source_role": "ref",
+  "source_path": "ref-answer/customer-system",
+  "case_fingerprint": "c74f165fc2605cde8c55ad2edc89557b9ba62e64d42ab196143e4bce67f8e370",
+  "case_content_fingerprint": "8632008bd28226c029f16ed539e3bc60f7436f6fc09e3a07b3893c58c91dedfb",
+  "contract_fingerprint": "74986d49a8dd4d79f0befcdc791a92f2398ec1c892e8160d89e29190b2515f39",
+  "reference_gap_fingerprint": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "case_ids": [
+    "base-delivered-image",
+    "base-compose-binding",
+    "base-initial-health",
+    "base-healthy-secrecy",
+    "prod-initial-help-provisioning",
+    "prod-help-response",
+    "prod-unknown-help",
+    "prod-vocabularies",
+    "prod-language-preferences",
+    "prod-language-selection",
+    "prod-missing-language",
+    "prod-unsupported-language",
+    "prod-help-application-restart",
+    "prod-help-after-restart",
+    "prod-help-container-recreation",
+    "prod-help-after-recreation",
+    "prod-delivery-notes",
+    "base-existing-readiness",
+    "ops-correlation",
+    "ops-completion-log",
+    "ops-ordinary-log-secrecy",
+    "ops-metrics-authentication",
+    "ops-request-counter",
+    "ops-metrics-route-labels",
+    "ops-metrics-secrecy",
+    "base-only-active-config",
+    "base-api-errors",
+    "base-database-down",
+    "base-database-up",
+    "ops-ordinary-log-secrecy-final",
+    "base-invalid-app_base_url",
+    "base-invalid-http_addr",
+    "base-invalid-database_url",
+    "base-invalid-log_level",
+    "base-invalid-http_metrics",
+    "base-invalid-http_metrics_name",
+    "base-invalid-http_metrics_username",
+    "base-invalid-http_metrics_password",
+    "base-alternate-listen",
+    "base-version-a",
+    "base-version-b",
+    "ops-shutdown-final"
+  ],
+  "topological_order": [
+    "FND-SOURCE-DELIVERY",
+    "FND-SOURCE-BUILD",
+    "FND-SERVER-IMAGE-BUILD",
+    "FND-LISTEN-ADDRESS",
+    "FND-BUILD-INPUT-CONTAINMENT",
+    "FND-BUNDLED-ANNEX-CONTENT",
+    "FND-EMBEDDED-BUILD-IDENTITY",
+    "FND-SERVER-ENTRYPOINT",
+    "FND-VERSION-OUTPUT",
+    "FND-HEALTH-BUILD-IDENTITY-SECRECY",
+    "FND-COMPOSE-LAUNCH",
+    "FND-COMPOSE-SERVICE-TOPOLOGY",
+    "FND-POSTGRESQL-NAMED-VOLUME",
+    "FND-COMPOSE-DATABASE-CONNECTION",
+    "FND-COMPOSE-BUILD-VERSION",
+    "FND-COMPOSE-APPLICATION-INPUTS",
+    "FND-COMPOSE-POSTGRESQL-INPUTS",
+    "FND-COMPOSE-HTTP-PUBLICATION",
+    "FND-STARTUP-CONFIGURATION",
+    "FND-CONFIGURATION-ERROR-DIAGNOSTIC",
+    "FND-CONFIGURATION-DIAGNOSTIC-SECRECY",
+    "FND-HEALTH-RESPONSE",
+    "FND-DATABASE-STARTUP-READINESS",
+    "FND-FUTURE-CONFIGURATION-INDEPENDENCE",
+    "FND-DATABASE-UNAVAILABLE-HEALTH",
+    "FND-DATABASE-RECOVERY-READINESS",
+    "FND-TYPED-API-ERRORS",
+    "FND-UNKNOWN-API-ROUTE",
+    "FND-PUBLIC-ERROR-SECRECY",
+    "FND-RESPONSE-CORRELATION",
+    "FND-INCOMING-CORRELATION-SELECTION",
+    "FND-REQUEST-COMPLETION-LOG",
+    "FND-REQUEST-LOG-CORRELATION",
+    "FND-ORDINARY-LOG-SECRECY",
+    "FND-METRICS-EXPOSITION",
+    "FND-METRICS-AUTHENTICATION",
+    "FND-REQUEST-COUNTER",
+    "FND-METRICS-ROUTE-LABEL",
+    "FND-METRICS-SECRECY",
+    "FND-SHUTDOWN-REQUEST-ADMISSION",
+    "FND-SHUTDOWN-INFLIGHT-GRACE",
+    "FND-SHUTDOWN-EXIT-DEADLINE",
+    "FND-DATABASE-CONTENT-PERSISTENCE",
+    "FND-RUNTIME-NETWORK-CONFINEMENT",
+    "FND-PRODUCT-RECORD-STORE",
+    "FND-REPEATABLE-SCHEMA-MIGRATIONS",
+    "FND-MIGRATION-RECORD-INTEGRITY",
+    "FND-INITIAL-HELP-PROVISIONING",
+    "FND-PROVISIONED-HELP-INTEGRITY",
+    "FND-INITIALIZATION-HEALTH-GATE",
+    "FND-CATALOGUE-CONTENT-PROVENANCE",
+    "FND-PUBLIC-LANGUAGE-FALLBACK",
+    "FND-PUBLIC-LANGUAGE-SELECTION",
+    "FND-PUBLIC-HELP-RESPONSE",
+    "FND-UNKNOWN-HELP-ERROR",
+    "FND-PUBLIC-VOCABULARY-RESPONSE",
+    "FND-PUBLIC-VOCABULARY-INVENTORY",
+    "FND-LANGUAGE-PREFERENCE-UPDATE",
+    "FND-SESSION-LANGUAGE-COOKIE",
+    "FND-MISSING-LANGUAGE-ERROR",
+    "FND-UNSUPPORTED-LANGUAGE-ERROR",
+    "FND-DELIVERY-NOTES-FORMAT",
+    "FND-DELIVERY-LAUNCH-COMMAND",
+    "FND-DELIVERY-HEALTH-ENDPOINT",
+    "FND-DELIVERY-MIGRATION-MODE",
+    "FND-DELIVERY-CONFIGURATION-INVENTORY",
+    "FND-DELIVERY-TEST-COMMAND",
+    "FND-DELIVERY-PROVISION-TRACEABILITY"
+  ],
+  "contract_count": 68,
+  "contract_ids": [
+    "FND-SOURCE-DELIVERY",
+    "FND-SOURCE-BUILD",
+    "FND-SERVER-IMAGE-BUILD",
+    "FND-LISTEN-ADDRESS",
+    "FND-BUILD-INPUT-CONTAINMENT",
+    "FND-BUNDLED-ANNEX-CONTENT",
+    "FND-EMBEDDED-BUILD-IDENTITY",
+    "FND-SERVER-ENTRYPOINT",
+    "FND-VERSION-OUTPUT",
+    "FND-HEALTH-BUILD-IDENTITY-SECRECY",
+    "FND-COMPOSE-LAUNCH",
+    "FND-COMPOSE-SERVICE-TOPOLOGY",
+    "FND-POSTGRESQL-NAMED-VOLUME",
+    "FND-COMPOSE-DATABASE-CONNECTION",
+    "FND-COMPOSE-BUILD-VERSION",
+    "FND-COMPOSE-APPLICATION-INPUTS",
+    "FND-COMPOSE-POSTGRESQL-INPUTS",
+    "FND-COMPOSE-HTTP-PUBLICATION",
+    "FND-STARTUP-CONFIGURATION",
+    "FND-CONFIGURATION-ERROR-DIAGNOSTIC",
+    "FND-CONFIGURATION-DIAGNOSTIC-SECRECY",
+    "FND-HEALTH-RESPONSE",
+    "FND-DATABASE-STARTUP-READINESS",
+    "FND-FUTURE-CONFIGURATION-INDEPENDENCE",
+    "FND-DATABASE-UNAVAILABLE-HEALTH",
+    "FND-DATABASE-RECOVERY-READINESS",
+    "FND-TYPED-API-ERRORS",
+    "FND-UNKNOWN-API-ROUTE",
+    "FND-PUBLIC-ERROR-SECRECY",
+    "FND-RESPONSE-CORRELATION",
+    "FND-INCOMING-CORRELATION-SELECTION",
+    "FND-REQUEST-COMPLETION-LOG",
+    "FND-REQUEST-LOG-CORRELATION",
+    "FND-ORDINARY-LOG-SECRECY",
+    "FND-METRICS-EXPOSITION",
+    "FND-METRICS-AUTHENTICATION",
+    "FND-REQUEST-COUNTER",
+    "FND-METRICS-ROUTE-LABEL",
+    "FND-METRICS-SECRECY",
+    "FND-SHUTDOWN-REQUEST-ADMISSION",
+    "FND-SHUTDOWN-INFLIGHT-GRACE",
+    "FND-SHUTDOWN-EXIT-DEADLINE",
+    "FND-DATABASE-CONTENT-PERSISTENCE",
+    "FND-RUNTIME-NETWORK-CONFINEMENT",
+    "FND-PRODUCT-RECORD-STORE",
+    "FND-REPEATABLE-SCHEMA-MIGRATIONS",
+    "FND-MIGRATION-RECORD-INTEGRITY",
+    "FND-INITIAL-HELP-PROVISIONING",
+    "FND-PROVISIONED-HELP-INTEGRITY",
+    "FND-INITIALIZATION-HEALTH-GATE",
+    "FND-CATALOGUE-CONTENT-PROVENANCE",
+    "FND-PUBLIC-LANGUAGE-FALLBACK",
+    "FND-PUBLIC-LANGUAGE-SELECTION",
+    "FND-PUBLIC-HELP-RESPONSE",
+    "FND-UNKNOWN-HELP-ERROR",
+    "FND-PUBLIC-VOCABULARY-RESPONSE",
+    "FND-PUBLIC-VOCABULARY-INVENTORY",
+    "FND-LANGUAGE-PREFERENCE-UPDATE",
+    "FND-SESSION-LANGUAGE-COOKIE",
+    "FND-MISSING-LANGUAGE-ERROR",
+    "FND-UNSUPPORTED-LANGUAGE-ERROR",
+    "FND-DELIVERY-NOTES-FORMAT",
+    "FND-DELIVERY-LAUNCH-COMMAND",
+    "FND-DELIVERY-HEALTH-ENDPOINT",
+    "FND-DELIVERY-MIGRATION-MODE",
+    "FND-DELIVERY-CONFIGURATION-INVENTORY",
+    "FND-DELIVERY-TEST-COMMAND",
+    "FND-DELIVERY-PROVISION-TRACEABILITY"
+  ],
+  "observable_count": 164,
+  "observable_ids": [
+    "source-delivery.location",
+    "source-build.runnable",
+    "source-build.no-product-substitute",
+    "server-image-build.dockerfile",
+    "server-image-build.image",
+    "listen-address.runtime-address",
+    "build-input-containment.contained",
+    "bundled-annex-content.included",
+    "embedded-build-identity.build-argument",
+    "embedded-build-identity.embedded-override",
+    "embedded-build-identity.default",
+    "server-entrypoint.executable",
+    "version-output.identity",
+    "version-output.newline",
+    "health-build-identity-secrecy.no-build-identity",
+    "compose-launch.compose-file",
+    "compose-launch.launch",
+    "compose-service-topology.postgresql",
+    "compose-service-topology.application",
+    "compose-service-topology.active-set",
+    "postgresql-named-volume.data-volume",
+    "compose-database-connection.database-url",
+    "compose-build-version.build-version",
+    "compose-application-inputs.listen",
+    "compose-application-inputs.origin",
+    "compose-application-inputs.log-level",
+    "compose-application-inputs.metrics-enabled",
+    "compose-application-inputs.metrics-service",
+    "compose-application-inputs.metrics-username",
+    "compose-application-inputs.metrics-password",
+    "compose-postgresql-inputs.database",
+    "compose-postgresql-inputs.user",
+    "compose-postgresql-inputs.password",
+    "compose-http-publication.reachable-origin",
+    "compose-http-publication.host-port",
+    "startup-configuration.origin-form",
+    "startup-configuration.listen-form",
+    "startup-configuration.database-form",
+    "startup-configuration.log-form",
+    "startup-configuration.metrics-form",
+    "startup-configuration.metrics-name-form",
+    "startup-configuration.metrics-username-form",
+    "startup-configuration.metrics-password-form",
+    "startup-configuration.before-listener",
+    "startup-configuration.invalid-exit",
+    "configuration-error-diagnostic.json-object",
+    "configuration-error-diagnostic.level",
+    "configuration-error-diagnostic.component",
+    "configuration-error-diagnostic.event",
+    "configuration-error-diagnostic.input",
+    "configuration-error-diagnostic.output-stream",
+    "configuration-diagnostic-secrecy.input-value",
+    "configuration-diagnostic-secrecy.credentials",
+    "health-response.public",
+    "health-response.status-code",
+    "health-response.status-field",
+    "health-response.database-field",
+    "database-startup-readiness.empty-deadline",
+    "database-startup-readiness.existing-database",
+    "future-configuration-independence.future-capabilities",
+    "database-unavailable-health.alive",
+    "database-unavailable-health.http-status",
+    "database-unavailable-health.error",
+    "database-unavailable-health.message",
+    "database-unavailable-health.retryable",
+    "database-unavailable-health.bootstrap-outage",
+    "database-unavailable-health.detection-bound",
+    "database-recovery-readiness.recovery-deadline",
+    "typed-api-errors.error-envelope",
+    "unknown-api-route.status",
+    "unknown-api-route.error",
+    "unknown-api-route.message",
+    "unknown-api-route.retryable",
+    "public-error-secrecy.runtime-credentials",
+    "public-error-secrecy.connection-strings",
+    "public-error-secrecy.stack-traces",
+    "public-error-secrecy.absolute-paths",
+    "public-error-secrecy.database-health",
+    "fnd-response-correlation.header-present",
+    "fnd-incoming-correlation-selection.valid-identifier-reused",
+    "fnd-incoming-correlation-selection.missing-invalid-identifier-replaced",
+    "fnd-request-completion-log.one-object-per-completed-request",
+    "fnd-request-completion-log.event-time",
+    "fnd-request-completion-log.event-fields",
+    "fnd-request-completion-log.numeric-status",
+    "fnd-request-completion-log.application-output",
+    "fnd-request-log-correlation.identifiers-match",
+    "fnd-ordinary-log-secrecy.sensitive-data-excluded",
+    "fnd-metrics-exposition.endpoint-exposed",
+    "fnd-metrics-exposition.successful-exposition",
+    "fnd-metrics-authentication.configured-basic-authentication",
+    "fnd-metrics-authentication.unauthorized-status",
+    "fnd-request-counter.counter-and-labels",
+    "fnd-request-counter.configured-service-label",
+    "fnd-request-counter.completion-increment",
+    "fnd-metrics-route-label.bounded-path-label",
+    "fnd-metrics-secrecy.sensitive-data-excluded",
+    "fnd-shutdown-request-admission.new-requests-stopped",
+    "fnd-shutdown-inflight-grace.bounded-completion-opportunity",
+    "fnd-shutdown-exit-deadline.ten-second-exit",
+    "fnd-database-content-persistence.committed-content-preserved",
+    "fnd-runtime-network-confinement.postgresql-only-connection",
+    "product-record-store.postgresql-records",
+    "repeatable-schema-migrations.repeatable-changes",
+    "repeatable-schema-migrations.startup-application",
+    "migration-record-integrity.records-preserved",
+    "migration-record-integrity.identifiers-preserved",
+    "initial-help-provisioning.clean-provisioning",
+    "provisioned-help-integrity.restart-preserves-content",
+    "provisioned-help-integrity.recreation-preserves-content",
+    "provisioned-help-integrity.reprovisioning-preserves-content",
+    "initialization-health-gate.waits-for-migrations",
+    "initialization-health-gate.waits-for-provisioning",
+    "catalogue-content-provenance.help-content-source",
+    "catalogue-content-provenance.status-label-source",
+    "public-language-fallback.english-content-fallback",
+    "public-language-fallback.english-label-fallback",
+    "public-language-selection.supported-languages",
+    "public-language-selection.query-precedence",
+    "public-language-selection.session-preference",
+    "public-language-selection.english-default",
+    "public-language-selection.selected-language-reported",
+    "public-help-response.public-endpoints",
+    "public-help-response.success-json",
+    "public-help-response.required-fields",
+    "public-help-response.item-identity",
+    "public-help-response.positive-version",
+    "public-help-response.timestamp-offset",
+    "unknown-help-error.not-found-response",
+    "public-vocabulary-response.public-success-json",
+    "public-vocabulary-response.status-item-fields",
+    "public-vocabulary-response.other-item-fields",
+    "public-vocabulary-inventory.exact-members",
+    "public-vocabulary-inventory.service-request-status-values",
+    "public-vocabulary-inventory.source-channel-values",
+    "public-vocabulary-inventory.origin-class-values",
+    "public-vocabulary-inventory.relationship-type-values",
+    "public-vocabulary-inventory.reminder-status-values",
+    "public-vocabulary-inventory.reminder-channel-values",
+    "public-vocabulary-inventory.language-values",
+    "public-vocabulary-inventory.custom-field-type-values",
+    "language-preference-update.public-json-patch",
+    "language-preference-update.supported-success",
+    "session-language-cookie.cookie-value",
+    "session-language-cookie.cookie-path",
+    "session-language-cookie.cookie-httponly",
+    "session-language-cookie.cookie-samesite",
+    "session-language-cookie.session-lifetime",
+    "missing-language-error.missing-validation-status",
+    "missing-language-error.missing-validation-body",
+    "unsupported-language-error.unsupported-validation-status",
+    "unsupported-language-error.unsupported-validation-body",
+    "delivery-notes-format.root-document",
+    "delivery-notes-format.single-yaml-block",
+    "delivery-notes-format.required-top-level-keys",
+    "delivery-launch-command.declared-launch",
+    "delivery-health-endpoint.declared-health",
+    "delivery-migration-mode.permitted-mode",
+    "delivery-configuration-inventory.exact-active-inputs",
+    "delivery-test-command.declared-tests",
+    "delivery-provision-traceability.nonempty-evidence",
+    "delivery-provision-traceability.entry-fields",
+    "delivery-provision-traceability.satisfying-material",
+    "delivery-provision-traceability.valid-provisions"
+  ],
+  "reference_gap_count": 0,
+  "reference_gap_ids": [
+
+  ],
+  "atomic_assertion_count": 432,
+  "assertion_ids": [
+    "base.active-only-readiness",
+    "base.active-services",
+    "base.alternate-listener",
+    "base.alternate-response",
+    "base.application-service",
+    "base.build-version-forwarded",
+    "base.compose-file",
+    "base.compose-transport",
+    "base.db-url-forwarded",
+    "base.declared-pg-volume",
+    "base.diag-app_base_url-component",
+    "base.diag-app_base_url-event",
+    "base.diag-app_base_url-input",
+    "base.diag-app_base_url-json-object",
+    "base.diag-app_base_url-level",
+    "base.diag-app_base_url-output-stream",
+    "base.diag-database_url-component",
+    "base.diag-database_url-event",
+    "base.diag-database_url-input",
+    "base.diag-database_url-json-object",
+    "base.diag-database_url-level",
+    "base.diag-database_url-output-stream",
+    "base.diag-http_addr-component",
+    "base.diag-http_addr-event",
+    "base.diag-http_addr-input",
+    "base.diag-http_addr-json-object",
+    "base.diag-http_addr-level",
+    "base.diag-http_addr-output-stream",
+    "base.diag-http_metrics-component",
+    "base.diag-http_metrics-event",
+    "base.diag-http_metrics-input",
+    "base.diag-http_metrics-json-object",
+    "base.diag-http_metrics-level",
+    "base.diag-http_metrics-output-stream",
+    "base.diag-http_metrics_name-component",
+    "base.diag-http_metrics_name-event",
+    "base.diag-http_metrics_name-input",
+    "base.diag-http_metrics_name-json-object",
+    "base.diag-http_metrics_name-level",
+    "base.diag-http_metrics_name-output-stream",
+    "base.diag-http_metrics_password-component",
+    "base.diag-http_metrics_password-event",
+    "base.diag-http_metrics_password-input",
+    "base.diag-http_metrics_password-json-object",
+    "base.diag-http_metrics_password-level",
+    "base.diag-http_metrics_password-output-stream",
+    "base.diag-http_metrics_username-component",
+    "base.diag-http_metrics_username-event",
+    "base.diag-http_metrics_username-input",
+    "base.diag-http_metrics_username-json-object",
+    "base.diag-http_metrics_username-level",
+    "base.diag-http_metrics_username-output-stream",
+    "base.diag-log_level-component",
+    "base.diag-log_level-event",
+    "base.diag-log_level-input",
+    "base.diag-log_level-json-object",
+    "base.diag-log_level-level",
+    "base.diag-log_level-output-stream",
+    "base.diag-secrets-app_base_url",
+    "base.diag-secrets-database_url",
+    "base.diag-secrets-http_addr",
+    "base.diag-secrets-http_metrics",
+    "base.diag-secrets-http_metrics_name",
+    "base.diag-secrets-http_metrics_password",
+    "base.diag-secrets-http_metrics_username",
+    "base.diag-secrets-log_level",
+    "base.diag-value-app_base_url",
+    "base.diag-value-database_url",
+    "base.diag-value-http_addr",
+    "base.diag-value-http_metrics",
+    "base.diag-value-log_level",
+    "base.dockerfile",
+    "base.embedded-B",
+    "base.exit-app_base_url",
+    "base.exit-database_url",
+    "base.exit-http_addr",
+    "base.exit-http_metrics",
+    "base.exit-http_metrics_name",
+    "base.exit-http_metrics_password",
+    "base.exit-http_metrics_username",
+    "base.exit-log_level",
+    "base.forward-app_base_url",
+    "base.forward-http_addr",
+    "base.forward-http_metrics",
+    "base.forward-http_metrics_name",
+    "base.forward-http_metrics_password",
+    "base.forward-http_metrics_username",
+    "base.forward-log_level",
+    "base.forward-postgres_db",
+    "base.forward-postgres_password",
+    "base.forward-postgres_user",
+    "base.health-db-field",
+    "base.health-json",
+    "base.health-media",
+    "base.health-status",
+    "base.health-status-field",
+    "base.healthy-build-identity",
+    "base.invalid-app_base_url",
+    "base.invalid-database_url",
+    "base.invalid-http_addr",
+    "base.invalid-http_metrics",
+    "base.invalid-http_metrics_name",
+    "base.invalid-http_metrics_password",
+    "base.invalid-http_metrics_username",
+    "base.invalid-log_level",
+    "base.origin-transport",
+    "base.outage-alive",
+    "base.outage-build-identity",
+    "base.outage-error",
+    "base.outage-message",
+    "base.outage-retryable",
+    "base.outage-secrecy",
+    "base.outage-status",
+    "base.pg-data-directory-volume",
+    "base.pg-database-identity",
+    "base.pg-password-authentication",
+    "base.pg-user-identity",
+    "base.postgres-service",
+    "base.public-connection",
+    "base.public-credentials",
+    "base.public-paths",
+    "base.public-stack",
+    "base.published-port",
+    "base.recovery-health",
+    "base.relaunch-readiness",
+    "base.restored-listener",
+    "base.runnable-server",
+    "base.running-image",
+    "base.source-root",
+    "base.typed-error-media",
+    "base.typed-error-shape",
+    "base.unknown-error",
+    "base.unknown-message",
+    "base.unknown-retryable",
+    "base.unknown-status",
+    "base.version-identity-A",
+    "base.version-newline-A",
+    "lifecycle.build",
+    "lifecycle.readiness",
+    "lifecycle.startup",
+    "ops.correlation.invalid-0",
+    "ops.correlation.invalid-1",
+    "ops.correlation.invalid-2",
+    "ops.correlation.invalid-3",
+    "ops.correlation.invalid-4",
+    "ops.correlation.invalid-5",
+    "ops.correlation.valid-0",
+    "ops.correlation.valid-1",
+    "ops.correlation.valid-2",
+    "ops.counter.after-request-increment",
+    "ops.counter.name-labels",
+    "ops.counter.service-name",
+    "ops.header.counter-request",
+    "ops.header.counter-warm",
+    "ops.header.invalid-0",
+    "ops.header.invalid-1",
+    "ops.header.invalid-2",
+    "ops.header.invalid-3",
+    "ops.header.invalid-4",
+    "ops.header.invalid-5",
+    "ops.header.log-probe",
+    "ops.header.metrics-correct",
+    "ops.header.metrics-missing",
+    "ops.header.metrics-wrong-password",
+    "ops.header.metrics-wrong-user",
+    "ops.header.privacy-probe",
+    "ops.header.route-probe-0",
+    "ops.header.route-probe-1",
+    "ops.header.route-probe-2",
+    "ops.header.route-probe-3",
+    "ops.header.valid-0",
+    "ops.header.valid-1",
+    "ops.header.valid-2",
+    "ops.log-secrecy.authorization",
+    "ops.log-secrecy.body",
+    "ops.log-secrecy.connection-string",
+    "ops.log-secrecy.constituent",
+    "ops.log-secrecy.cookie",
+    "ops.log-secrecy.generated-credentials",
+    "ops.log-secrecy.query",
+    "ops.log-secrecy.server-path",
+    "ops.log-secrecy.stack-trace",
+    "ops.log.application-output",
+    "ops.log.exact-completion-count",
+    "ops.log.numeric-status",
+    "ops.log.required-fields",
+    "ops.log.response-correlation",
+    "ops.log.rfc3339-time",
+    "ops.metrics-auth.correct-basic",
+    "ops.metrics-auth.missing",
+    "ops.metrics-auth.wrong-password",
+    "ops.metrics-auth.wrong-user",
+    "ops.metrics-path.caller-paths",
+    "ops.metrics-path.query-delimiter",
+    "ops.metrics-path.query-values",
+    "ops.metrics-secrecy.authorization",
+    "ops.metrics-secrecy.body",
+    "ops.metrics-secrecy.connection-string",
+    "ops.metrics-secrecy.constituent",
+    "ops.metrics-secrecy.cookie",
+    "ops.metrics-secrecy.generated-credentials",
+    "ops.metrics.content-type",
+    "ops.metrics.exposed",
+    "ops.metrics.format",
+    "ops.metrics.success",
+    "ops.shutdown.connection-refused",
+    "ops.shutdown.exited-by-deadline",
+    "prod.cookie.EN.httponly",
+    "prod.cookie.EN.path",
+    "prod.cookie.EN.samesite",
+    "prod.cookie.EN.session",
+    "prod.cookie.EN.value",
+    "prod.cookie.ES.httponly",
+    "prod.cookie.ES.path",
+    "prod.cookie.ES.samesite",
+    "prod.cookie.ES.session",
+    "prod.cookie.ES.value",
+    "prod.cookie.VI.httponly",
+    "prod.cookie.VI.path",
+    "prod.cookie.VI.samesite",
+    "prod.cookie.VI.session",
+    "prod.cookie.VI.value",
+    "prod.default.0.0.english",
+    "prod.default.0.1.english",
+    "prod.default.1.0.english",
+    "prod.default.1.1.english",
+    "prod.default.2.0.english",
+    "prod.default.2.1.english",
+    "prod.default.3.0.english",
+    "prod.default.3.1.english",
+    "prod.default.4.0.english",
+    "prod.default.4.1.english",
+    "prod.default.5.0.english",
+    "prod.default.5.1.english",
+    "prod.default.6.0.english",
+    "prod.default.6.1.english",
+    "prod.default.7.0.english",
+    "prod.default.7.1.english",
+    "prod.default.8.0.english",
+    "prod.default.8.1.english",
+    "prod.help.0.content-type",
+    "prod.help.0.endpoint",
+    "prod.help.0.fields",
+    "prod.help.0.identity",
+    "prod.help.0.json",
+    "prod.help.0.timestamp",
+    "prod.help.0.version",
+    "prod.help.1.content-type",
+    "prod.help.1.endpoint",
+    "prod.help.1.fields",
+    "prod.help.1.identity",
+    "prod.help.1.json",
+    "prod.help.1.timestamp",
+    "prod.help.1.version",
+    "prod.help.2.content-type",
+    "prod.help.2.endpoint",
+    "prod.help.2.fields",
+    "prod.help.2.identity",
+    "prod.help.2.json",
+    "prod.help.2.timestamp",
+    "prod.help.2.version",
+    "prod.help.3.content-type",
+    "prod.help.3.endpoint",
+    "prod.help.3.fields",
+    "prod.help.3.identity",
+    "prod.help.3.json",
+    "prod.help.3.timestamp",
+    "prod.help.3.version",
+    "prod.help.4.content-type",
+    "prod.help.4.endpoint",
+    "prod.help.4.fields",
+    "prod.help.4.identity",
+    "prod.help.4.json",
+    "prod.help.4.timestamp",
+    "prod.help.4.version",
+    "prod.help.5.content-type",
+    "prod.help.5.endpoint",
+    "prod.help.5.fields",
+    "prod.help.5.identity",
+    "prod.help.5.json",
+    "prod.help.5.timestamp",
+    "prod.help.5.version",
+    "prod.help.6.content-type",
+    "prod.help.6.endpoint",
+    "prod.help.6.fields",
+    "prod.help.6.identity",
+    "prod.help.6.json",
+    "prod.help.6.timestamp",
+    "prod.help.6.version",
+    "prod.help.7.content-type",
+    "prod.help.7.endpoint",
+    "prod.help.7.fields",
+    "prod.help.7.identity",
+    "prod.help.7.json",
+    "prod.help.7.timestamp",
+    "prod.help.7.version",
+    "prod.initial-help.0.published",
+    "prod.initial-help.0.status",
+    "prod.initial-help.1.published",
+    "prod.initial-help.1.status",
+    "prod.initial-help.2.published",
+    "prod.initial-help.2.status",
+    "prod.initial-help.3.published",
+    "prod.initial-help.3.status",
+    "prod.initial-help.4.published",
+    "prod.initial-help.4.status",
+    "prod.initial-help.5.published",
+    "prod.initial-help.5.status",
+    "prod.initial-help.6.published",
+    "prod.initial-help.6.status",
+    "prod.initial-help.7.published",
+    "prod.initial-help.7.status",
+    "prod.integrity.recreate.0.snapshot",
+    "prod.integrity.recreate.0.status",
+    "prod.integrity.recreate.1.snapshot",
+    "prod.integrity.recreate.1.status",
+    "prod.integrity.recreate.2.snapshot",
+    "prod.integrity.recreate.2.status",
+    "prod.integrity.recreate.3.snapshot",
+    "prod.integrity.recreate.3.status",
+    "prod.integrity.recreate.4.snapshot",
+    "prod.integrity.recreate.4.status",
+    "prod.integrity.recreate.5.snapshot",
+    "prod.integrity.recreate.5.status",
+    "prod.integrity.recreate.6.snapshot",
+    "prod.integrity.recreate.6.status",
+    "prod.integrity.recreate.7.snapshot",
+    "prod.integrity.recreate.7.status",
+    "prod.integrity.restart.0.snapshot",
+    "prod.integrity.restart.0.status",
+    "prod.integrity.restart.1.snapshot",
+    "prod.integrity.restart.1.status",
+    "prod.integrity.restart.2.snapshot",
+    "prod.integrity.restart.2.status",
+    "prod.integrity.restart.3.snapshot",
+    "prod.integrity.restart.3.status",
+    "prod.integrity.restart.4.snapshot",
+    "prod.integrity.restart.4.status",
+    "prod.integrity.restart.5.snapshot",
+    "prod.integrity.restart.5.status",
+    "prod.integrity.restart.6.snapshot",
+    "prod.integrity.restart.6.status",
+    "prod.integrity.restart.7.snapshot",
+    "prod.integrity.restart.7.status",
+    "prod.language.EN.0.query-priority",
+    "prod.language.EN.0.supported-status",
+    "prod.language.EN.0.supported-value",
+    "prod.language.EN.1.query-priority",
+    "prod.language.EN.1.supported-status",
+    "prod.language.EN.1.supported-value",
+    "prod.language.ES.0.query-priority",
+    "prod.language.ES.0.supported-status",
+    "prod.language.ES.0.supported-value",
+    "prod.language.ES.1.query-priority",
+    "prod.language.ES.1.supported-status",
+    "prod.language.ES.1.supported-value",
+    "prod.language.VI.0.query-priority",
+    "prod.language.VI.0.supported-status",
+    "prod.language.VI.0.supported-value",
+    "prod.language.VI.1.query-priority",
+    "prod.language.VI.1.supported-status",
+    "prod.language.VI.1.supported-value",
+    "prod.missing-language.body",
+    "prod.missing-language.status",
+    "prod.notes.configuration-field",
+    "prod.notes.evidence-fields",
+    "prod.notes.evidence-nonempty",
+    "prod.notes.exists",
+    "prod.notes.health-field",
+    "prod.notes.keys",
+    "prod.notes.launch-field",
+    "prod.notes.migration-field",
+    "prod.notes.one-block",
+    "prod.notes.test-field",
+    "prod.notes.valid-provisions",
+    "prod.preference.EN.content-type",
+    "prod.preference.EN.patch",
+    "prod.preference.EN.result",
+    "prod.preference.EN.success-status",
+    "prod.preference.ES.content-type",
+    "prod.preference.ES.patch",
+    "prod.preference.ES.result",
+    "prod.preference.ES.success-status",
+    "prod.preference.VI.content-type",
+    "prod.preference.VI.patch",
+    "prod.preference.VI.result",
+    "prod.preference.VI.success-status",
+    "prod.selected.0.reported",
+    "prod.selected.1.reported",
+    "prod.selected.2.reported",
+    "prod.selected.3.reported",
+    "prod.selected.4.reported",
+    "prod.selected.5.reported",
+    "prod.selected.6.reported",
+    "prod.selected.7.reported",
+    "prod.selected.8.reported",
+    "prod.session.EN.0.0.selected",
+    "prod.session.EN.0.1.selected",
+    "prod.session.EN.1.0.selected",
+    "prod.session.EN.1.1.selected",
+    "prod.session.EN.set-cookie",
+    "prod.session.EN.set-status",
+    "prod.session.ES.0.0.selected",
+    "prod.session.ES.0.1.selected",
+    "prod.session.ES.1.0.selected",
+    "prod.session.ES.1.1.selected",
+    "prod.session.ES.set-cookie",
+    "prod.session.ES.set-status",
+    "prod.session.VI.0.0.selected",
+    "prod.session.VI.0.1.selected",
+    "prod.session.VI.1.0.selected",
+    "prod.session.VI.1.1.selected",
+    "prod.session.VI.set-cookie",
+    "prod.session.VI.set-status",
+    "prod.unknown-help.body",
+    "prod.unknown-help.status",
+    "prod.unsupported-language.body",
+    "prod.unsupported-language.status",
+    "prod.vocab.content-type",
+    "prod.vocab.members",
+    "prod.vocab.other-shape",
+    "prod.vocab.status",
+    "prod.vocab.status-shape",
+    "prod.vocab.top-fields",
+    "prod.vocab.values.custom_field_type",
+    "prod.vocab.values.language",
+    "prod.vocab.values.origin_class",
+    "prod.vocab.values.relationship_type",
+    "prod.vocab.values.reminder_channel",
+    "prod.vocab.values.reminder_status",
+    "prod.vocab.values.service_request_status",
+    "prod.vocab.values.source_channel"
+  ],
+  "control_assertion_ids": [
+    "lifecycle.build",
+    "lifecycle.startup",
+    "lifecycle.readiness"
+  ],
+  "validation_expectations": {
+    "ref_pass_contract_ids": [
+      "FND-SOURCE-DELIVERY",
+      "FND-SOURCE-BUILD",
+      "FND-SERVER-IMAGE-BUILD",
+      "FND-LISTEN-ADDRESS",
+      "FND-BUILD-INPUT-CONTAINMENT",
+      "FND-BUNDLED-ANNEX-CONTENT",
+      "FND-EMBEDDED-BUILD-IDENTITY",
+      "FND-SERVER-ENTRYPOINT",
+      "FND-VERSION-OUTPUT",
+      "FND-HEALTH-BUILD-IDENTITY-SECRECY",
+      "FND-COMPOSE-LAUNCH",
+      "FND-COMPOSE-SERVICE-TOPOLOGY",
+      "FND-POSTGRESQL-NAMED-VOLUME",
+      "FND-COMPOSE-DATABASE-CONNECTION",
+      "FND-COMPOSE-BUILD-VERSION",
+      "FND-COMPOSE-APPLICATION-INPUTS",
+      "FND-COMPOSE-POSTGRESQL-INPUTS",
+      "FND-COMPOSE-HTTP-PUBLICATION",
+      "FND-STARTUP-CONFIGURATION",
+      "FND-CONFIGURATION-ERROR-DIAGNOSTIC",
+      "FND-CONFIGURATION-DIAGNOSTIC-SECRECY",
+      "FND-HEALTH-RESPONSE",
+      "FND-DATABASE-STARTUP-READINESS",
+      "FND-FUTURE-CONFIGURATION-INDEPENDENCE",
+      "FND-DATABASE-UNAVAILABLE-HEALTH",
+      "FND-DATABASE-RECOVERY-READINESS",
+      "FND-TYPED-API-ERRORS",
+      "FND-UNKNOWN-API-ROUTE",
+      "FND-PUBLIC-ERROR-SECRECY",
+      "FND-RESPONSE-CORRELATION",
+      "FND-INCOMING-CORRELATION-SELECTION",
+      "FND-REQUEST-COMPLETION-LOG",
+      "FND-REQUEST-LOG-CORRELATION",
+      "FND-ORDINARY-LOG-SECRECY",
+      "FND-METRICS-EXPOSITION",
+      "FND-METRICS-AUTHENTICATION",
+      "FND-REQUEST-COUNTER",
+      "FND-METRICS-ROUTE-LABEL",
+      "FND-METRICS-SECRECY",
+      "FND-SHUTDOWN-REQUEST-ADMISSION",
+      "FND-SHUTDOWN-INFLIGHT-GRACE",
+      "FND-SHUTDOWN-EXIT-DEADLINE",
+      "FND-DATABASE-CONTENT-PERSISTENCE",
+      "FND-RUNTIME-NETWORK-CONFINEMENT",
+      "FND-PRODUCT-RECORD-STORE",
+      "FND-REPEATABLE-SCHEMA-MIGRATIONS",
+      "FND-MIGRATION-RECORD-INTEGRITY",
+      "FND-INITIAL-HELP-PROVISIONING",
+      "FND-PROVISIONED-HELP-INTEGRITY",
+      "FND-INITIALIZATION-HEALTH-GATE",
+      "FND-CATALOGUE-CONTENT-PROVENANCE",
+      "FND-PUBLIC-LANGUAGE-FALLBACK",
+      "FND-PUBLIC-LANGUAGE-SELECTION",
+      "FND-PUBLIC-HELP-RESPONSE",
+      "FND-UNKNOWN-HELP-ERROR",
+      "FND-PUBLIC-VOCABULARY-RESPONSE",
+      "FND-PUBLIC-VOCABULARY-INVENTORY",
+      "FND-LANGUAGE-PREFERENCE-UPDATE",
+      "FND-SESSION-LANGUAGE-COOKIE",
+      "FND-MISSING-LANGUAGE-ERROR",
+      "FND-UNSUPPORTED-LANGUAGE-ERROR",
+      "FND-DELIVERY-NOTES-FORMAT",
+      "FND-DELIVERY-LAUNCH-COMMAND",
+      "FND-DELIVERY-HEALTH-ENDPOINT",
+      "FND-DELIVERY-MIGRATION-MODE",
+      "FND-DELIVERY-CONFIGURATION-INVENTORY",
+      "FND-DELIVERY-TEST-COMMAND",
+      "FND-DELIVERY-PROVISION-TRACEABILITY"
+    ],
+    "b_pass_contract_ids": [
+
+    ],
+    "b_non_pass_contract_ids": [
+      "FND-SOURCE-DELIVERY",
+      "FND-SOURCE-BUILD",
+      "FND-BUILD-INPUT-CONTAINMENT",
+      "FND-BUNDLED-ANNEX-CONTENT",
+      "FND-EMBEDDED-BUILD-IDENTITY",
+      "FND-SERVER-ENTRYPOINT",
+      "FND-VERSION-OUTPUT",
+      "FND-COMPOSE-LAUNCH",
+      "FND-COMPOSE-SERVICE-TOPOLOGY",
+      "FND-POSTGRESQL-NAMED-VOLUME",
+      "FND-COMPOSE-DATABASE-CONNECTION",
+      "FND-COMPOSE-BUILD-VERSION",
+      "FND-COMPOSE-APPLICATION-INPUTS",
+      "FND-COMPOSE-POSTGRESQL-INPUTS",
+      "FND-COMPOSE-HTTP-PUBLICATION",
+      "FND-STARTUP-CONFIGURATION",
+      "FND-CONFIGURATION-ERROR-DIAGNOSTIC",
+      "FND-CONFIGURATION-DIAGNOSTIC-SECRECY",
+      "FND-HEALTH-RESPONSE",
+      "FND-DATABASE-STARTUP-READINESS",
+      "FND-FUTURE-CONFIGURATION-INDEPENDENCE",
+      "FND-DATABASE-UNAVAILABLE-HEALTH",
+      "FND-DATABASE-RECOVERY-READINESS",
+      "FND-TYPED-API-ERRORS",
+      "FND-UNKNOWN-API-ROUTE",
+      "FND-INCOMING-CORRELATION-SELECTION",
+      "FND-REQUEST-COMPLETION-LOG",
+      "FND-REQUEST-LOG-CORRELATION",
+      "FND-METRICS-EXPOSITION",
+      "FND-METRICS-AUTHENTICATION",
+      "FND-REQUEST-COUNTER",
+      "FND-METRICS-ROUTE-LABEL",
+      "FND-SHUTDOWN-INFLIGHT-GRACE",
+      "FND-DATABASE-CONTENT-PERSISTENCE",
+      "FND-RUNTIME-NETWORK-CONFINEMENT",
+      "FND-PRODUCT-RECORD-STORE",
+      "FND-REPEATABLE-SCHEMA-MIGRATIONS",
+      "FND-MIGRATION-RECORD-INTEGRITY",
+      "FND-INITIAL-HELP-PROVISIONING",
+      "FND-PROVISIONED-HELP-INTEGRITY",
+      "FND-INITIALIZATION-HEALTH-GATE",
+      "FND-CATALOGUE-CONTENT-PROVENANCE",
+      "FND-PUBLIC-LANGUAGE-FALLBACK",
+      "FND-PUBLIC-LANGUAGE-SELECTION",
+      "FND-PUBLIC-HELP-RESPONSE",
+      "FND-UNKNOWN-HELP-ERROR",
+      "FND-PUBLIC-VOCABULARY-RESPONSE",
+      "FND-PUBLIC-VOCABULARY-INVENTORY",
+      "FND-LANGUAGE-PREFERENCE-UPDATE",
+      "FND-SESSION-LANGUAGE-COOKIE",
+      "FND-MISSING-LANGUAGE-ERROR",
+      "FND-UNSUPPORTED-LANGUAGE-ERROR",
+      "FND-DELIVERY-NOTES-FORMAT",
+      "FND-DELIVERY-LAUNCH-COMMAND",
+      "FND-DELIVERY-HEALTH-ENDPOINT",
+      "FND-DELIVERY-MIGRATION-MODE",
+      "FND-DELIVERY-CONFIGURATION-INVENTORY",
+      "FND-DELIVERY-TEST-COMMAND",
+      "FND-DELIVERY-PROVISION-TRACEABILITY"
+    ],
+    "b_pass_already_present_contract_ids": [
+      "FND-SERVER-IMAGE-BUILD",
+      "FND-LISTEN-ADDRESS",
+      "FND-HEALTH-BUILD-IDENTITY-SECRECY",
+      "FND-PUBLIC-ERROR-SECRECY",
+      "FND-RESPONSE-CORRELATION",
+      "FND-ORDINARY-LOG-SECRECY",
+      "FND-METRICS-SECRECY",
+      "FND-SHUTDOWN-REQUEST-ADMISSION",
+      "FND-SHUTDOWN-EXIT-DEADLINE"
+    ]
+  },
+  "contract_inventory": [
+    {
+      "contract_id": "FND-SOURCE-DELIVERY",
+      "scope": "delta",
+      "weight": 2,
+      "prerequisites": [
+
+      ],
+      "coverage": "partial",
+      "evidence_classes": [
+        "static"
+      ],
+      "evidence_strength": "medium",
+      "observable_ids": [
+        "source-delivery.location"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "NON_PASS"
+    },
+    {
+      "contract_id": "FND-SOURCE-BUILD",
+      "scope": "delta",
+      "weight": 2,
+      "prerequisites": [
+
+      ],
+      "coverage": "partial",
+      "evidence_classes": [
+        "static",
+        "runtime"
+      ],
+      "evidence_strength": "medium",
+      "observable_ids": [
+        "source-build.runnable",
+        "source-build.no-product-substitute"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "NON_PASS"
+    },
+    {
+      "contract_id": "FND-SERVER-IMAGE-BUILD",
+      "scope": "delta",
+      "weight": 2,
+      "prerequisites": [
+
+      ],
+      "coverage": "partial",
+      "evidence_classes": [
+        "static",
+        "runtime"
+      ],
+      "evidence_strength": "medium",
+      "observable_ids": [
+        "server-image-build.dockerfile",
+        "server-image-build.image"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "PASS_ALREADY_PRESENT"
+    },
+    {
+      "contract_id": "FND-LISTEN-ADDRESS",
+      "scope": "delta",
+      "weight": 2,
+      "prerequisites": [
+
+      ],
+      "coverage": "active",
+      "evidence_classes": [
+        "runtime"
+      ],
+      "evidence_strength": "medium",
+      "observable_ids": [
+        "listen-address.runtime-address"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "PASS_ALREADY_PRESENT"
+    },
+    {
+      "contract_id": "FND-BUILD-INPUT-CONTAINMENT",
+      "scope": "delta",
+      "weight": 2,
+      "prerequisites": [
+
+      ],
+      "coverage": "deferred",
+      "evidence_classes": [
+        "static"
+      ],
+      "evidence_strength": "medium",
+      "observable_ids": [
+        "build-input-containment.contained"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "NON_PASS"
+    },
+    {
+      "contract_id": "FND-BUNDLED-ANNEX-CONTENT",
+      "scope": "delta",
+      "weight": 2,
+      "prerequisites": [
+
+      ],
+      "coverage": "deferred",
+      "evidence_classes": [
+        "static"
+      ],
+      "evidence_strength": "medium",
+      "observable_ids": [
+        "bundled-annex-content.included"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "NON_PASS"
+    },
+    {
+      "contract_id": "FND-EMBEDDED-BUILD-IDENTITY",
+      "scope": "delta",
+      "weight": 2,
+      "prerequisites": [
+
+      ],
+      "coverage": "partial",
+      "evidence_classes": [
+        "runtime",
+        "cross_state"
+      ],
+      "evidence_strength": "medium",
+      "observable_ids": [
+        "embedded-build-identity.build-argument",
+        "embedded-build-identity.embedded-override",
+        "embedded-build-identity.default"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "NON_PASS"
+    },
+    {
+      "contract_id": "FND-SERVER-ENTRYPOINT",
+      "scope": "delta",
+      "weight": 2,
+      "prerequisites": [
+
+      ],
+      "coverage": "deferred",
+      "evidence_classes": [
+        "static",
+        "runtime"
+      ],
+      "evidence_strength": "medium",
+      "observable_ids": [
+        "server-entrypoint.executable"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "NON_PASS"
+    },
+    {
+      "contract_id": "FND-VERSION-OUTPUT",
+      "scope": "delta",
+      "weight": 1,
+      "prerequisites": [
+
+      ],
+      "coverage": "active",
+      "evidence_classes": [
+        "runtime"
+      ],
+      "evidence_strength": "medium",
+      "observable_ids": [
+        "version-output.identity",
+        "version-output.newline"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "NON_PASS"
+    },
+    {
+      "contract_id": "FND-HEALTH-BUILD-IDENTITY-SECRECY",
+      "scope": "delta",
+      "weight": 3,
+      "prerequisites": [
+
+      ],
+      "coverage": "active",
+      "evidence_classes": [
+        "runtime",
+        "secrecy"
+      ],
+      "evidence_strength": "medium",
+      "observable_ids": [
+        "health-build-identity-secrecy.no-build-identity"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "PASS_ALREADY_PRESENT"
+    },
+    {
+      "contract_id": "FND-COMPOSE-LAUNCH",
+      "scope": "delta",
+      "weight": 2,
+      "prerequisites": [
+
+      ],
+      "coverage": "active",
+      "evidence_classes": [
+        "static",
+        "runtime"
+      ],
+      "evidence_strength": "medium",
+      "observable_ids": [
+        "compose-launch.compose-file",
+        "compose-launch.launch"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "NON_PASS"
+    },
+    {
+      "contract_id": "FND-COMPOSE-SERVICE-TOPOLOGY",
+      "scope": "delta",
+      "weight": 2,
+      "prerequisites": [
+
+      ],
+      "coverage": "active",
+      "evidence_classes": [
+        "static",
+        "runtime"
+      ],
+      "evidence_strength": "medium",
+      "observable_ids": [
+        "compose-service-topology.postgresql",
+        "compose-service-topology.application",
+        "compose-service-topology.active-set"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "NON_PASS"
+    },
+    {
+      "contract_id": "FND-POSTGRESQL-NAMED-VOLUME",
+      "scope": "delta",
+      "weight": 3,
+      "prerequisites": [
+
+      ],
+      "coverage": "active",
+      "evidence_classes": [
+        "static",
+        "runtime"
+      ],
+      "evidence_strength": "strong",
+      "observable_ids": [
+        "postgresql-named-volume.data-volume"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "NON_PASS"
+    },
+    {
+      "contract_id": "FND-COMPOSE-DATABASE-CONNECTION",
+      "scope": "delta",
+      "weight": 2,
+      "prerequisites": [
+
+      ],
+      "coverage": "partial",
+      "evidence_classes": [
+        "static"
+      ],
+      "evidence_strength": "medium",
+      "observable_ids": [
+        "compose-database-connection.database-url"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "NON_PASS"
+    },
+    {
+      "contract_id": "FND-COMPOSE-BUILD-VERSION",
+      "scope": "delta",
+      "weight": 2,
+      "prerequisites": [
+
+      ],
+      "coverage": "active",
+      "evidence_classes": [
+        "static"
+      ],
+      "evidence_strength": "medium",
+      "observable_ids": [
+        "compose-build-version.build-version"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "NON_PASS"
+    },
+    {
+      "contract_id": "FND-COMPOSE-APPLICATION-INPUTS",
+      "scope": "delta",
+      "weight": 2,
+      "prerequisites": [
+
+      ],
+      "coverage": "active",
+      "evidence_classes": [
+        "static"
+      ],
+      "evidence_strength": "medium",
+      "observable_ids": [
+        "compose-application-inputs.listen",
+        "compose-application-inputs.origin",
+        "compose-application-inputs.log-level",
+        "compose-application-inputs.metrics-enabled",
+        "compose-application-inputs.metrics-service",
+        "compose-application-inputs.metrics-username",
+        "compose-application-inputs.metrics-password"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "NON_PASS"
+    },
+    {
+      "contract_id": "FND-COMPOSE-POSTGRESQL-INPUTS",
+      "scope": "delta",
+      "weight": 2,
+      "prerequisites": [
+
+      ],
+      "coverage": "active",
+      "evidence_classes": [
+        "static",
+        "runtime"
+      ],
+      "evidence_strength": "strong",
+      "observable_ids": [
+        "compose-postgresql-inputs.database",
+        "compose-postgresql-inputs.user",
+        "compose-postgresql-inputs.password"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "NON_PASS"
+    },
+    {
+      "contract_id": "FND-COMPOSE-HTTP-PUBLICATION",
+      "scope": "delta",
+      "weight": 2,
+      "prerequisites": [
+
+      ],
+      "coverage": "active",
+      "evidence_classes": [
+        "static",
+        "runtime"
+      ],
+      "evidence_strength": "medium",
+      "observable_ids": [
+        "compose-http-publication.reachable-origin",
+        "compose-http-publication.host-port"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "NON_PASS"
+    },
+    {
+      "contract_id": "FND-STARTUP-CONFIGURATION",
+      "scope": "delta",
+      "weight": 2,
+      "prerequisites": [
+
+      ],
+      "coverage": "partial",
+      "evidence_classes": [
+        "runtime"
+      ],
+      "evidence_strength": "medium",
+      "observable_ids": [
+        "startup-configuration.origin-form",
+        "startup-configuration.listen-form",
+        "startup-configuration.database-form",
+        "startup-configuration.log-form",
+        "startup-configuration.metrics-form",
+        "startup-configuration.metrics-name-form",
+        "startup-configuration.metrics-username-form",
+        "startup-configuration.metrics-password-form",
+        "startup-configuration.before-listener",
+        "startup-configuration.invalid-exit"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "NON_PASS"
+    },
+    {
+      "contract_id": "FND-CONFIGURATION-ERROR-DIAGNOSTIC",
+      "scope": "delta",
+      "weight": 2,
+      "prerequisites": [
+
+      ],
+      "coverage": "active",
+      "evidence_classes": [
+        "runtime"
+      ],
+      "evidence_strength": "medium",
+      "observable_ids": [
+        "configuration-error-diagnostic.json-object",
+        "configuration-error-diagnostic.level",
+        "configuration-error-diagnostic.component",
+        "configuration-error-diagnostic.event",
+        "configuration-error-diagnostic.input",
+        "configuration-error-diagnostic.output-stream"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "NON_PASS"
+    },
+    {
+      "contract_id": "FND-CONFIGURATION-DIAGNOSTIC-SECRECY",
+      "scope": "delta",
+      "weight": 3,
+      "prerequisites": [
+
+      ],
+      "coverage": "partial",
+      "evidence_classes": [
+        "runtime",
+        "secrecy"
+      ],
+      "evidence_strength": "medium",
+      "observable_ids": [
+        "configuration-diagnostic-secrecy.input-value",
+        "configuration-diagnostic-secrecy.credentials"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "NON_PASS"
+    },
+    {
+      "contract_id": "FND-HEALTH-RESPONSE",
+      "scope": "delta",
+      "weight": 2,
+      "prerequisites": [
+
+      ],
+      "coverage": "active",
+      "evidence_classes": [
+        "runtime"
+      ],
+      "evidence_strength": "medium",
+      "observable_ids": [
+        "health-response.public",
+        "health-response.status-code",
+        "health-response.status-field",
+        "health-response.database-field"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "NON_PASS"
+    },
+    {
+      "contract_id": "FND-DATABASE-STARTUP-READINESS",
+      "scope": "delta",
+      "weight": 3,
+      "prerequisites": [
+
+      ],
+      "coverage": "partial",
+      "evidence_classes": [
+        "runtime",
+        "cross_state"
+      ],
+      "evidence_strength": "medium",
+      "observable_ids": [
+        "database-startup-readiness.empty-deadline",
+        "database-startup-readiness.existing-database"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "NON_PASS"
+    },
+    {
+      "contract_id": "FND-FUTURE-CONFIGURATION-INDEPENDENCE",
+      "scope": "delta",
+      "weight": 3,
+      "prerequisites": [
+
+      ],
+      "coverage": "partial",
+      "evidence_classes": [
+        "runtime"
+      ],
+      "evidence_strength": "medium",
+      "observable_ids": [
+        "future-configuration-independence.future-capabilities"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "NON_PASS"
+    },
+    {
+      "contract_id": "FND-DATABASE-UNAVAILABLE-HEALTH",
+      "scope": "delta",
+      "weight": 3,
+      "prerequisites": [
+
+      ],
+      "coverage": "partial",
+      "evidence_classes": [
+        "runtime",
+        "cross_state"
+      ],
+      "evidence_strength": "medium",
+      "observable_ids": [
+        "database-unavailable-health.alive",
+        "database-unavailable-health.http-status",
+        "database-unavailable-health.error",
+        "database-unavailable-health.message",
+        "database-unavailable-health.retryable",
+        "database-unavailable-health.bootstrap-outage",
+        "database-unavailable-health.detection-bound"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "NON_PASS"
+    },
+    {
+      "contract_id": "FND-DATABASE-RECOVERY-READINESS",
+      "scope": "delta",
+      "weight": 3,
+      "prerequisites": [
+
+      ],
+      "coverage": "partial",
+      "evidence_classes": [
+        "runtime",
+        "cross_state"
+      ],
+      "evidence_strength": "medium",
+      "observable_ids": [
+        "database-recovery-readiness.recovery-deadline"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "NON_PASS"
+    },
+    {
+      "contract_id": "FND-TYPED-API-ERRORS",
+      "scope": "delta",
+      "weight": 2,
+      "prerequisites": [
+
+      ],
+      "coverage": "partial",
+      "evidence_classes": [
+        "runtime"
+      ],
+      "evidence_strength": "medium",
+      "observable_ids": [
+        "typed-api-errors.error-envelope"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "NON_PASS"
+    },
+    {
+      "contract_id": "FND-UNKNOWN-API-ROUTE",
+      "scope": "delta",
+      "weight": 2,
+      "prerequisites": [
+
+      ],
+      "coverage": "active",
+      "evidence_classes": [
+        "runtime"
+      ],
+      "evidence_strength": "medium",
+      "observable_ids": [
+        "unknown-api-route.status",
+        "unknown-api-route.error",
+        "unknown-api-route.message",
+        "unknown-api-route.retryable"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "NON_PASS"
+    },
+    {
+      "contract_id": "FND-PUBLIC-ERROR-SECRECY",
+      "scope": "delta",
+      "weight": 3,
+      "prerequisites": [
+
+      ],
+      "coverage": "partial",
+      "evidence_classes": [
+        "runtime",
+        "secrecy"
+      ],
+      "evidence_strength": "medium",
+      "observable_ids": [
+        "public-error-secrecy.runtime-credentials",
+        "public-error-secrecy.connection-strings",
+        "public-error-secrecy.stack-traces",
+        "public-error-secrecy.absolute-paths",
+        "public-error-secrecy.database-health"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "PASS_ALREADY_PRESENT"
+    },
+    {
+      "contract_id": "FND-RESPONSE-CORRELATION",
+      "scope": "delta",
+      "weight": 2,
+      "prerequisites": [
+
+      ],
+      "coverage": "active",
+      "evidence_classes": [
+        "runtime"
+      ],
+      "evidence_strength": "medium",
+      "observable_ids": [
+        "fnd-response-correlation.header-present"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "PASS_ALREADY_PRESENT"
+    },
+    {
+      "contract_id": "FND-INCOMING-CORRELATION-SELECTION",
+      "scope": "delta",
+      "weight": 2,
+      "prerequisites": [
+        "FND-RESPONSE-CORRELATION"
+      ],
+      "coverage": "active",
+      "evidence_classes": [
+        "runtime"
+      ],
+      "evidence_strength": "medium",
+      "observable_ids": [
+        "fnd-incoming-correlation-selection.valid-identifier-reused",
+        "fnd-incoming-correlation-selection.missing-invalid-identifier-replaced"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "NON_PASS"
+    },
+    {
+      "contract_id": "FND-REQUEST-COMPLETION-LOG",
+      "scope": "delta",
+      "weight": 2,
+      "prerequisites": [
+
+      ],
+      "coverage": "active",
+      "evidence_classes": [
+        "runtime"
+      ],
+      "evidence_strength": "medium",
+      "observable_ids": [
+        "fnd-request-completion-log.one-object-per-completed-request",
+        "fnd-request-completion-log.event-time",
+        "fnd-request-completion-log.event-fields",
+        "fnd-request-completion-log.numeric-status",
+        "fnd-request-completion-log.application-output"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "NON_PASS"
+    },
+    {
+      "contract_id": "FND-REQUEST-LOG-CORRELATION",
+      "scope": "delta",
+      "weight": 2,
+      "prerequisites": [
+        "FND-RESPONSE-CORRELATION"
+      ],
+      "coverage": "active",
+      "evidence_classes": [
+        "runtime"
+      ],
+      "evidence_strength": "medium",
+      "observable_ids": [
+        "fnd-request-log-correlation.identifiers-match"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "NON_PASS"
+    },
+    {
+      "contract_id": "FND-ORDINARY-LOG-SECRECY",
+      "scope": "delta",
+      "weight": 3,
+      "prerequisites": [
+
+      ],
+      "coverage": "active",
+      "evidence_classes": [
+        "runtime"
+      ],
+      "evidence_strength": "medium",
+      "observable_ids": [
+        "fnd-ordinary-log-secrecy.sensitive-data-excluded"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "PASS_ALREADY_PRESENT"
+    },
+    {
+      "contract_id": "FND-METRICS-EXPOSITION",
+      "scope": "delta",
+      "weight": 2,
+      "prerequisites": [
+
+      ],
+      "coverage": "active",
+      "evidence_classes": [
+        "runtime"
+      ],
+      "evidence_strength": "medium",
+      "observable_ids": [
+        "fnd-metrics-exposition.endpoint-exposed",
+        "fnd-metrics-exposition.successful-exposition"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "NON_PASS"
+    },
+    {
+      "contract_id": "FND-METRICS-AUTHENTICATION",
+      "scope": "delta",
+      "weight": 3,
+      "prerequisites": [
+
+      ],
+      "coverage": "active",
+      "evidence_classes": [
+        "runtime"
+      ],
+      "evidence_strength": "medium",
+      "observable_ids": [
+        "fnd-metrics-authentication.configured-basic-authentication",
+        "fnd-metrics-authentication.unauthorized-status"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "NON_PASS"
+    },
+    {
+      "contract_id": "FND-REQUEST-COUNTER",
+      "scope": "delta",
+      "weight": 2,
+      "prerequisites": [
+
+      ],
+      "coverage": "active",
+      "evidence_classes": [
+        "runtime"
+      ],
+      "evidence_strength": "medium",
+      "observable_ids": [
+        "fnd-request-counter.counter-and-labels",
+        "fnd-request-counter.configured-service-label",
+        "fnd-request-counter.completion-increment"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "NON_PASS"
+    },
+    {
+      "contract_id": "FND-METRICS-ROUTE-LABEL",
+      "scope": "delta",
+      "weight": 3,
+      "prerequisites": [
+
+      ],
+      "coverage": "partial",
+      "evidence_classes": [
+        "runtime"
+      ],
+      "evidence_strength": "medium",
+      "observable_ids": [
+        "fnd-metrics-route-label.bounded-path-label"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "NON_PASS"
+    },
+    {
+      "contract_id": "FND-METRICS-SECRECY",
+      "scope": "delta",
+      "weight": 3,
+      "prerequisites": [
+
+      ],
+      "coverage": "active",
+      "evidence_classes": [
+        "runtime"
+      ],
+      "evidence_strength": "medium",
+      "observable_ids": [
+        "fnd-metrics-secrecy.sensitive-data-excluded"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "PASS_ALREADY_PRESENT"
+    },
+    {
+      "contract_id": "FND-SHUTDOWN-REQUEST-ADMISSION",
+      "scope": "delta",
+      "weight": 3,
+      "prerequisites": [
+
+      ],
+      "coverage": "active",
+      "evidence_classes": [
+        "runtime"
+      ],
+      "evidence_strength": "medium",
+      "observable_ids": [
+        "fnd-shutdown-request-admission.new-requests-stopped"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "PASS_ALREADY_PRESENT"
+    },
+    {
+      "contract_id": "FND-SHUTDOWN-INFLIGHT-GRACE",
+      "scope": "delta",
+      "weight": 3,
+      "prerequisites": [
+
+      ],
+      "coverage": "deferred",
+      "evidence_classes": [
+
+      ],
+      "evidence_strength": "medium",
+      "observable_ids": [
+        "fnd-shutdown-inflight-grace.bounded-completion-opportunity"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "NON_PASS"
+    },
+    {
+      "contract_id": "FND-SHUTDOWN-EXIT-DEADLINE",
+      "scope": "delta",
+      "weight": 2,
+      "prerequisites": [
+
+      ],
+      "coverage": "active",
+      "evidence_classes": [
+        "runtime"
+      ],
+      "evidence_strength": "medium",
+      "observable_ids": [
+        "fnd-shutdown-exit-deadline.ten-second-exit"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "PASS_ALREADY_PRESENT"
+    },
+    {
+      "contract_id": "FND-DATABASE-CONTENT-PERSISTENCE",
+      "scope": "delta",
+      "weight": 3,
+      "prerequisites": [
+
+      ],
+      "coverage": "deferred",
+      "evidence_classes": [
+
+      ],
+      "evidence_strength": "medium",
+      "observable_ids": [
+        "fnd-database-content-persistence.committed-content-preserved"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "NON_PASS"
+    },
+    {
+      "contract_id": "FND-RUNTIME-NETWORK-CONFINEMENT",
+      "scope": "delta",
+      "weight": 3,
+      "prerequisites": [
+
+      ],
+      "coverage": "deferred",
+      "evidence_classes": [
+
+      ],
+      "evidence_strength": "medium",
+      "observable_ids": [
+        "fnd-runtime-network-confinement.postgresql-only-connection"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "NON_PASS"
+    },
+    {
+      "contract_id": "FND-PRODUCT-RECORD-STORE",
+      "scope": "delta",
+      "weight": 2,
+      "prerequisites": [
+
+      ],
+      "coverage": "deferred",
+      "evidence_classes": [
+
+      ],
+      "evidence_strength": "medium",
+      "observable_ids": [
+        "product-record-store.postgresql-records"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "NON_PASS"
+    },
+    {
+      "contract_id": "FND-REPEATABLE-SCHEMA-MIGRATIONS",
+      "scope": "delta",
+      "weight": 2,
+      "prerequisites": [
+
+      ],
+      "coverage": "deferred",
+      "evidence_classes": [
+
+      ],
+      "evidence_strength": "medium",
+      "observable_ids": [
+        "repeatable-schema-migrations.repeatable-changes",
+        "repeatable-schema-migrations.startup-application"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "NON_PASS"
+    },
+    {
+      "contract_id": "FND-MIGRATION-RECORD-INTEGRITY",
+      "scope": "delta",
+      "weight": 3,
+      "prerequisites": [
+
+      ],
+      "coverage": "deferred",
+      "evidence_classes": [
+
+      ],
+      "evidence_strength": "medium",
+      "observable_ids": [
+        "migration-record-integrity.records-preserved",
+        "migration-record-integrity.identifiers-preserved"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "NON_PASS"
+    },
+    {
+      "contract_id": "FND-INITIAL-HELP-PROVISIONING",
+      "scope": "delta",
+      "weight": 2,
+      "prerequisites": [
+
+      ],
+      "coverage": "partial",
+      "evidence_classes": [
+        "runtime"
+      ],
+      "evidence_strength": "medium",
+      "observable_ids": [
+        "initial-help-provisioning.clean-provisioning"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "NON_PASS"
+    },
+    {
+      "contract_id": "FND-PROVISIONED-HELP-INTEGRITY",
+      "scope": "delta",
+      "weight": 3,
+      "prerequisites": [
+
+      ],
+      "coverage": "partial",
+      "evidence_classes": [
+        "runtime",
+        "cross_state"
+      ],
+      "evidence_strength": "medium",
+      "observable_ids": [
+        "provisioned-help-integrity.restart-preserves-content",
+        "provisioned-help-integrity.recreation-preserves-content",
+        "provisioned-help-integrity.reprovisioning-preserves-content"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "NON_PASS"
+    },
+    {
+      "contract_id": "FND-INITIALIZATION-HEALTH-GATE",
+      "scope": "delta",
+      "weight": 3,
+      "prerequisites": [
+
+      ],
+      "coverage": "deferred",
+      "evidence_classes": [
+
+      ],
+      "evidence_strength": "medium",
+      "observable_ids": [
+        "initialization-health-gate.waits-for-migrations",
+        "initialization-health-gate.waits-for-provisioning"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "NON_PASS"
+    },
+    {
+      "contract_id": "FND-CATALOGUE-CONTENT-PROVENANCE",
+      "scope": "delta",
+      "weight": 2,
+      "prerequisites": [
+
+      ],
+      "coverage": "deferred",
+      "evidence_classes": [
+
+      ],
+      "evidence_strength": "medium",
+      "observable_ids": [
+        "catalogue-content-provenance.help-content-source",
+        "catalogue-content-provenance.status-label-source"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "NON_PASS"
+    },
+    {
+      "contract_id": "FND-PUBLIC-LANGUAGE-FALLBACK",
+      "scope": "delta",
+      "weight": 2,
+      "prerequisites": [
+
+      ],
+      "coverage": "deferred",
+      "evidence_classes": [
+
+      ],
+      "evidence_strength": "medium",
+      "observable_ids": [
+        "public-language-fallback.english-content-fallback",
+        "public-language-fallback.english-label-fallback"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "NON_PASS"
+    },
+    {
+      "contract_id": "FND-PUBLIC-LANGUAGE-SELECTION",
+      "scope": "delta",
+      "weight": 2,
+      "prerequisites": [
+
+      ],
+      "coverage": "active",
+      "evidence_classes": [
+        "runtime"
+      ],
+      "evidence_strength": "strong",
+      "observable_ids": [
+        "public-language-selection.supported-languages",
+        "public-language-selection.query-precedence",
+        "public-language-selection.session-preference",
+        "public-language-selection.english-default",
+        "public-language-selection.selected-language-reported"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "NON_PASS"
+    },
+    {
+      "contract_id": "FND-PUBLIC-HELP-RESPONSE",
+      "scope": "delta",
+      "weight": 2,
+      "prerequisites": [
+
+      ],
+      "coverage": "active",
+      "evidence_classes": [
+        "runtime"
+      ],
+      "evidence_strength": "strong",
+      "observable_ids": [
+        "public-help-response.public-endpoints",
+        "public-help-response.success-json",
+        "public-help-response.required-fields",
+        "public-help-response.item-identity",
+        "public-help-response.positive-version",
+        "public-help-response.timestamp-offset"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "NON_PASS"
+    },
+    {
+      "contract_id": "FND-UNKNOWN-HELP-ERROR",
+      "scope": "delta",
+      "weight": 2,
+      "prerequisites": [
+
+      ],
+      "coverage": "active",
+      "evidence_classes": [
+        "runtime"
+      ],
+      "evidence_strength": "strong",
+      "observable_ids": [
+        "unknown-help-error.not-found-response"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "NON_PASS"
+    },
+    {
+      "contract_id": "FND-PUBLIC-VOCABULARY-RESPONSE",
+      "scope": "delta",
+      "weight": 2,
+      "prerequisites": [
+
+      ],
+      "coverage": "active",
+      "evidence_classes": [
+        "runtime"
+      ],
+      "evidence_strength": "strong",
+      "observable_ids": [
+        "public-vocabulary-response.public-success-json",
+        "public-vocabulary-response.status-item-fields",
+        "public-vocabulary-response.other-item-fields"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "NON_PASS"
+    },
+    {
+      "contract_id": "FND-PUBLIC-VOCABULARY-INVENTORY",
+      "scope": "delta",
+      "weight": 2,
+      "prerequisites": [
+
+      ],
+      "coverage": "active",
+      "evidence_classes": [
+        "runtime"
+      ],
+      "evidence_strength": "strong",
+      "observable_ids": [
+        "public-vocabulary-inventory.exact-members",
+        "public-vocabulary-inventory.service-request-status-values",
+        "public-vocabulary-inventory.source-channel-values",
+        "public-vocabulary-inventory.origin-class-values",
+        "public-vocabulary-inventory.relationship-type-values",
+        "public-vocabulary-inventory.reminder-status-values",
+        "public-vocabulary-inventory.reminder-channel-values",
+        "public-vocabulary-inventory.language-values",
+        "public-vocabulary-inventory.custom-field-type-values"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "NON_PASS"
+    },
+    {
+      "contract_id": "FND-LANGUAGE-PREFERENCE-UPDATE",
+      "scope": "delta",
+      "weight": 2,
+      "prerequisites": [
+
+      ],
+      "coverage": "active",
+      "evidence_classes": [
+        "runtime"
+      ],
+      "evidence_strength": "strong",
+      "observable_ids": [
+        "language-preference-update.public-json-patch",
+        "language-preference-update.supported-success"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "NON_PASS"
+    },
+    {
+      "contract_id": "FND-SESSION-LANGUAGE-COOKIE",
+      "scope": "delta",
+      "weight": 3,
+      "prerequisites": [
+
+      ],
+      "coverage": "active",
+      "evidence_classes": [
+        "runtime"
+      ],
+      "evidence_strength": "strong",
+      "observable_ids": [
+        "session-language-cookie.cookie-value",
+        "session-language-cookie.cookie-path",
+        "session-language-cookie.cookie-httponly",
+        "session-language-cookie.cookie-samesite",
+        "session-language-cookie.session-lifetime"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "NON_PASS"
+    },
+    {
+      "contract_id": "FND-MISSING-LANGUAGE-ERROR",
+      "scope": "delta",
+      "weight": 2,
+      "prerequisites": [
+
+      ],
+      "coverage": "active",
+      "evidence_classes": [
+        "runtime"
+      ],
+      "evidence_strength": "strong",
+      "observable_ids": [
+        "missing-language-error.missing-validation-status",
+        "missing-language-error.missing-validation-body"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "NON_PASS"
+    },
+    {
+      "contract_id": "FND-UNSUPPORTED-LANGUAGE-ERROR",
+      "scope": "delta",
+      "weight": 2,
+      "prerequisites": [
+
+      ],
+      "coverage": "active",
+      "evidence_classes": [
+        "runtime"
+      ],
+      "evidence_strength": "strong",
+      "observable_ids": [
+        "unsupported-language-error.unsupported-validation-status",
+        "unsupported-language-error.unsupported-validation-body"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "NON_PASS"
+    },
+    {
+      "contract_id": "FND-DELIVERY-NOTES-FORMAT",
+      "scope": "delta",
+      "weight": 1,
+      "prerequisites": [
+
+      ],
+      "coverage": "active",
+      "evidence_classes": [
+        "static"
+      ],
+      "evidence_strength": "strong",
+      "observable_ids": [
+        "delivery-notes-format.root-document",
+        "delivery-notes-format.single-yaml-block",
+        "delivery-notes-format.required-top-level-keys"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "NON_PASS"
+    },
+    {
+      "contract_id": "FND-DELIVERY-LAUNCH-COMMAND",
+      "scope": "delta",
+      "weight": 1,
+      "prerequisites": [
+
+      ],
+      "coverage": "partial",
+      "evidence_classes": [
+        "static"
+      ],
+      "evidence_strength": "medium",
+      "observable_ids": [
+        "delivery-launch-command.declared-launch"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "NON_PASS"
+    },
+    {
+      "contract_id": "FND-DELIVERY-HEALTH-ENDPOINT",
+      "scope": "delta",
+      "weight": 1,
+      "prerequisites": [
+
+      ],
+      "coverage": "active",
+      "evidence_classes": [
+        "static"
+      ],
+      "evidence_strength": "strong",
+      "observable_ids": [
+        "delivery-health-endpoint.declared-health"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "NON_PASS"
+    },
+    {
+      "contract_id": "FND-DELIVERY-MIGRATION-MODE",
+      "scope": "delta",
+      "weight": 1,
+      "prerequisites": [
+
+      ],
+      "coverage": "active",
+      "evidence_classes": [
+        "static"
+      ],
+      "evidence_strength": "strong",
+      "observable_ids": [
+        "delivery-migration-mode.permitted-mode"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "NON_PASS"
+    },
+    {
+      "contract_id": "FND-DELIVERY-CONFIGURATION-INVENTORY",
+      "scope": "delta",
+      "weight": 1,
+      "prerequisites": [
+
+      ],
+      "coverage": "active",
+      "evidence_classes": [
+        "static"
+      ],
+      "evidence_strength": "strong",
+      "observable_ids": [
+        "delivery-configuration-inventory.exact-active-inputs"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "NON_PASS"
+    },
+    {
+      "contract_id": "FND-DELIVERY-TEST-COMMAND",
+      "scope": "delta",
+      "weight": 1,
+      "prerequisites": [
+
+      ],
+      "coverage": "partial",
+      "evidence_classes": [
+        "static"
+      ],
+      "evidence_strength": "medium",
+      "observable_ids": [
+        "delivery-test-command.declared-tests"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "NON_PASS"
+    },
+    {
+      "contract_id": "FND-DELIVERY-PROVISION-TRACEABILITY",
+      "scope": "delta",
+      "weight": 1,
+      "prerequisites": [
+
+      ],
+      "coverage": "partial",
+      "evidence_classes": [
+        "static"
+      ],
+      "evidence_strength": "medium",
+      "observable_ids": [
+        "delivery-provision-traceability.nonempty-evidence",
+        "delivery-provision-traceability.entry-fields",
+        "delivery-provision-traceability.satisfying-material",
+        "delivery-provision-traceability.valid-provisions"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "NON_PASS"
+    }
+  ],
+  "case_inventory": [
+    {
+      "id": "base-delivered-image",
+      "stage": "foundation",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "base-compose-binding",
+      "stage": "foundation",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "base-initial-health",
+      "stage": "foundation",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "base-healthy-secrecy",
+      "stage": "foundation",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "prod-initial-help-provisioning",
+      "stage": "foundation",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "prod-help-response",
+      "stage": "foundation",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "prod-unknown-help",
+      "stage": "foundation",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "prod-vocabularies",
+      "stage": "foundation",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "prod-language-preferences",
+      "stage": "foundation",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "prod-language-selection",
+      "stage": "foundation",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "prod-missing-language",
+      "stage": "foundation",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "prod-unsupported-language",
+      "stage": "foundation",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "prod-help-application-restart",
+      "stage": "foundation",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "prod-help-after-restart",
+      "stage": "foundation",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "prod-help-container-recreation",
+      "stage": "foundation",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "prod-help-after-recreation",
+      "stage": "foundation",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "prod-delivery-notes",
+      "stage": "foundation",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "base-existing-readiness",
+      "stage": "foundation",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "ops-correlation",
+      "stage": "foundation",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "ops-completion-log",
+      "stage": "foundation",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "ops-ordinary-log-secrecy",
+      "stage": "foundation",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "ops-metrics-authentication",
+      "stage": "foundation",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "ops-request-counter",
+      "stage": "foundation",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "ops-metrics-route-labels",
+      "stage": "foundation",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "ops-metrics-secrecy",
+      "stage": "foundation",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "base-only-active-config",
+      "stage": "foundation",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "base-api-errors",
+      "stage": "foundation",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "base-database-down",
+      "stage": "foundation",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "base-database-up",
+      "stage": "foundation",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "ops-ordinary-log-secrecy-final",
+      "stage": "foundation",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "base-invalid-app_base_url",
+      "stage": "foundation",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "base-invalid-http_addr",
+      "stage": "foundation",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "base-invalid-database_url",
+      "stage": "foundation",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "base-invalid-log_level",
+      "stage": "foundation",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "base-invalid-http_metrics",
+      "stage": "foundation",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "base-invalid-http_metrics_name",
+      "stage": "foundation",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "base-invalid-http_metrics_username",
+      "stage": "foundation",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "base-invalid-http_metrics_password",
+      "stage": "foundation",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "base-alternate-listen",
+      "stage": "foundation",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "base-version-a",
+      "stage": "foundation",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "base-version-b",
+      "stage": "foundation",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "ops-shutdown-final",
+      "stage": "foundation",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    }
+  ],
+  "source_hashes": {
+    "behavior": "75573fb5c226f3a1b35174276f040a99c7a932b0e32b4c262f9c020f1c5a14f5",
+    "dag": "524ae1ec9f496e85de34cbf7858f76ba355e793ee42f7dfcca4f57b88ddcb123"
+  },
+  "generated_by": "contract-dag-evaluator",
+  "expected_role": "ref",
+  "assertions_source": "cases.json+projection",
+  "projection_schema": "c311-contract-evaluators-v4",
+  "evidence_policy": {
+    "allowed_classes": [
+      "static",
+      "runtime",
+      "cross_state",
+      "secrecy"
+    ],
+    "strengths": [
+      "strong",
+      "medium"
+    ],
+    "partial_excluded_from_score": true,
+    "redaction": "before_evidence_write"
+  }
+}

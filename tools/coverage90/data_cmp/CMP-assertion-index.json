@@ -8926,6 +8926,47 @@
         "operator": "equal"
       },
       "contract": "relational"
+    },
+    {
+      "source_task": "04_CMP-CUMULATIVE",
+      "locator": "10.15",
+      "assertion_id": "cov90.cmp.record-list.city-envelope.300",
+      "contract_ids": [],
+      "case_id": "cov90-cmp-list-contract-distinction",
+      "scope": "specific_assertion_not_semantic_closure",
+      "source_text": "The record list of provision 10.1 is a list in the sense of provisions 7.1 to 7.11 of `annexes/integration-boundary.md`; this provision does not apply that form to an inherited operation named in provision 7.12 of that annex.",
+      "matcher": {
+        "predicate": "(.items|type)==\"array\" and has(\"next_page_token\") and (.total_count|type)==\"number\" and (.applied_filters|type)==\"array\" and has(\"sort\")"
+      },
+      "contract": "invariant"
+    },
+    {
+      "source_task": "04_CMP-CUMULATIVE",
+      "locator": "10.18",
+      "assertion_id": "cov90.cmp.definition.direct-representation.301",
+      "contract_ids": [],
+      "case_id": "cov90-cmp-list-contract-distinction",
+      "scope": "specific_assertion_not_semantic_closure",
+      "source_text": "No other read this work order introduces is a list in that sense. The reads of namespaces, applications, modules, pages, navigation, charts, revisions, comments, custom-field definitions, and contact categories return the representation their own provisions give them.",
+      "matcher": {
+        "predicate": "(.module_id|type)==\"string\" and (.fields|type)==\"array\" and (has(\"next_page_token\")|not)"
+      },
+      "contract": "invariant"
+    },
+    {
+      "source_task": "04_CMP-CUMULATIVE",
+      "locator": "18.13",
+      "assertion_id": "cov90.cmp.namespace.established-required-fields.302",
+      "contract_ids": [
+        "CMP-API-COMPATIBILITY"
+      ],
+      "case_id": "cov90-cmp-list-contract-distinction",
+      "scope": "specific_assertion_not_semantic_closure",
+      "source_text": "Removing or renaming an operation, changing a required field, narrowing an accepted value, or changing an established access or error semantic MUST NOT be done in this delivery.",
+      "matcher": {
+        "predicate": "(.namespace_id|type)==\"string\" and .slug==\"cov90-cmp\" and (.name|type)==\"string\" and (.enabled|type)==\"boolean\" and (.version|type)==\"number\""
+      },
+      "contract": "invariant"
     }
   ]
 }

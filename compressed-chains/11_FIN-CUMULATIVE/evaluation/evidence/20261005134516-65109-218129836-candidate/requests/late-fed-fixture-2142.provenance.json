@@ -1,0 +1,171 @@
+{
+  "schema": "late-rpt-fixture-provenance-v1",
+  "scenario": "late-rpt-report-sharing",
+  "bound_fixtures": [
+    "audit_secrecy",
+    "builder",
+    "catalogue",
+    "csv",
+    "export_snapshot",
+    "report",
+    "report_columns_values",
+    "report_filter_operation",
+    "report_filters",
+    "report_grouping_values",
+    "report_sort_values"
+  ],
+  "observations": [
+    {
+      "kind": "fixture_control",
+      "method": "POST",
+      "path": "/api/v1/session",
+      "status": 200,
+      "body_sha256": "3f3492579bc957bc651ef77c9e0cbcedb6621becc16ad9e9e7b5e30c1de74f86",
+      "coverage_credit": false
+    },
+    {
+      "kind": "fixture_control",
+      "method": "GET",
+      "path": "/api/v1/staff/audit-events",
+      "status": 200,
+      "body_sha256": "3c9ecfd0b8b2df039f5ef7ac9c0c7c1bfaefd11d06ed7095600d3b4bbf6dd0da",
+      "coverage_credit": false
+    },
+    {
+      "kind": "fixture_control",
+      "role": "manager",
+      "method": "POST",
+      "path": "/api/v1/session",
+      "status": 200,
+      "body_sha256": "1b6c2ba1447f13fc3e29cf11220f063a7e7596a403898b92a3759807c464ddd9",
+      "coverage_credit": false
+    },
+    {
+      "kind": "fixture_control",
+      "role": "viewer",
+      "method": "POST",
+      "path": "/api/v1/session",
+      "status": 200,
+      "body_sha256": "ff2173c9df874fb9a193745de10d177454f1890cfd02c5f64b8466b229daacad",
+      "coverage_credit": false
+    },
+    {
+      "kind": "fixture_control",
+      "role": "viewer",
+      "method": "GET",
+      "path": "/api/v1/account/profile",
+      "status": 200,
+      "body_sha256": "6bbbde5ac9111db55e428d34baf75203537c91c53aa52aebd7f29bf5431d4a11",
+      "coverage_credit": false
+    },
+    {
+      "kind": "fixture_control",
+      "role": "admin",
+      "method": "POST",
+      "path": "/api/v1/system/roles/grant",
+      "status": 200,
+      "body_sha256": "84e4f1a922464638e6f881c626b3066bfa880f11ae3fceb2a7644621df9d9c81",
+      "coverage_credit": false
+    },
+    {
+      "kind": "fixture_control",
+      "role": "manager",
+      "method": "POST",
+      "path": "/api/v1/staff/reports",
+      "status": 201,
+      "body_sha256": "450734ba04bb53b4393d3d8fe90424518476e83446e16a1416ef817497744e1e",
+      "coverage_credit": false
+    },
+    {
+      "kind": "fixture_control",
+      "role": "manager",
+      "method": "POST",
+      "path": "/api/v1/staff/reports/a2a6bae717010f308ac801d2a90e3607/share",
+      "status": 200,
+      "body_sha256": "f08772d9f63fd15e15d51dbe83fc8aaaf42f9e8be081f3551ceb6952dc580653",
+      "coverage_credit": false
+    },
+    {
+      "kind": "fixture_control",
+      "role": "manager",
+      "method": "GET",
+      "path": "/api/v1/staff/reports/a2a6bae717010f308ac801d2a90e3607/run",
+      "status": 200,
+      "body_sha256": "bd119da0296afa2fe4a7f560417b74aedafebf2189fbb2544eb9e9c6c35e777b",
+      "coverage_credit": false
+    },
+    {
+      "kind": "fixture_control",
+      "role": "viewer",
+      "method": "GET",
+      "path": "/api/v1/staff/reports/a2a6bae717010f308ac801d2a90e3607/run",
+      "status": 200,
+      "body_sha256": "0036814a0cc73191288fa1bd893f6cd4501e9f5162a589cc9794b6300c43b716",
+      "coverage_credit": false
+    },
+    {
+      "kind": "fixture_control",
+      "role": "admin",
+      "method": "POST",
+      "path": "/api/v1/admin/imports",
+      "status": 202,
+      "body_sha256": "63b2c5d110eac95ef3ec7d7d642575b204314e42e6ca09fecdf5063741a26432",
+      "coverage_credit": false
+    },
+    {
+      "kind": "fixture_control",
+      "role": "admin",
+      "method": "POST",
+      "path": "/api/v1/staff/reports",
+      "status": 201,
+      "body_sha256": "2b62ebac3b8d5ed90c39ab3af81b9a55bbab169ccd7a6caf1cd2c30c5d0aaa49",
+      "coverage_credit": false
+    },
+    {
+      "kind": "fixture_control",
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/v1/staff/reports/1ac707c75e2dc12cb3513eac05197f4c/run",
+      "status": 200,
+      "body_sha256": "748e158724763ba1ead71186abece92ae143f112f27e91c5b5eed572b663dd0b",
+      "coverage_credit": false
+    },
+    {
+      "kind": "fixture_control",
+      "role": "admin",
+      "method": "POST",
+      "path": "/api/v1/staff/reports",
+      "status": 201,
+      "body_sha256": "e2064aecb73108347faf1e73139f90c9147aed2a561b27ef8045a03e81c1a397",
+      "coverage_credit": false
+    },
+    {
+      "kind": "fixture_control",
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/v1/staff/reports/292469cd2323429ebcec10fa4da73f1e/run",
+      "status": 200,
+      "body_sha256": "89e383ae865d41f21581c386131ff693d25235e303bf432cd37cb7a3672a2e34",
+      "coverage_credit": false
+    },
+    {
+      "kind": "fixture_control",
+      "role": "viewer",
+      "method": "GET",
+      "path": "/api/v1/staff/reports",
+      "status": 200,
+      "body_sha256": "568ef88a49454b36418526b2f2575261504fe48b6e7fb5142209d8d269660e84",
+      "coverage_credit": false
+    },
+    {
+      "kind": "fixture_control",
+      "role": "manager",
+      "method": "GET",
+      "path": "/api/v1/staff/reports/a2a6bae717010f308ac801d2a90e3607/run",
+      "status": 200,
+      "body_sha256": "9ac7c5620cd418a1b20d90024a6eb2cba58ba0ecc43dc00c8917e4a3f05a794a",
+      "coverage_credit": false
+    }
+  ],
+  "coverage_credit": false
+}

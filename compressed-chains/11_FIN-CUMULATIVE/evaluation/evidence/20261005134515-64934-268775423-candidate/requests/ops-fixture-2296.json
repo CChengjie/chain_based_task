@@ -1,0 +1,248 @@
+{
+  "schema": "ops-real-fixture-provenance-v1",
+  "scenario": "10_OPS-CUMULATIVE:seed-migrate",
+  "descriptor_sha256": "a1a191044c5bc4d036e288e471aea98731f433031c4f4ab305624bede61bf165",
+  "accepted_surface_preparation": {
+    "schema": "c311-real-preparation-provenance-v1",
+    "scenario": "09_C311-CUMULATIVE:accepted-surfaces",
+    "bound_sections": [
+      "bearer_token",
+      "read_headers",
+      "records",
+      "report",
+      "schema",
+      "service_request_body",
+      "workflow"
+    ],
+    "descriptor_sha256": "95db57132181a96939175abf6fd4b4d7f3b4b009f265bd8acd5564c2d3022771",
+    "provider_attestation": {
+      "active": true,
+      "scope": "crm.export email service_requests.write profile",
+      "audience": [
+        "city-311-crm",
+        "account"
+      ],
+      "client_id": "city311-records-office",
+      "token_sha256": "<REDACTED>"
+    },
+    "observations": [
+      {
+        "method": "POST",
+        "path": "/api/v1/session",
+        "status": 200,
+        "body_sha256": "f66b5fb76952cf7328ba0013bc1e941d7b02eedf9be2bf57092941ec42d24840",
+        "coverage_credit": false
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/admin/integration-clients/city311-records-office/grants",
+        "status": 200,
+        "body_sha256": "d60a096daa477bd5f31fdeb61886585e8f32de73bab0d53052f6391aa8e7d3a7",
+        "coverage_credit": false
+      },
+      {
+        "method": "GET",
+        "path": "/owned-identity-control/clients",
+        "status": 200,
+        "body_sha256": "2817ef1cee9c688761c4dd963b9a3e0f80330a38377f7f7dd65e35c2acfcdfa4",
+        "coverage_credit": false
+      },
+      {
+        "method": "GET",
+        "path": "/owned-identity-control/client-scopes",
+        "status": 200,
+        "body_sha256": "6bca3ecf4a2c298b5dea323c02820ffb1446d5333127e44490b8ffb972eecffb",
+        "coverage_credit": false
+      },
+      {
+        "method": "PUT",
+        "path": "/owned-identity-control/clients/a0593b0f-d1b1-445a-ace2-fe289e7c1786/optional-client-scopes/f8875011-74d1-4298-a148-f51cec0eeb7f",
+        "status": 204,
+        "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "coverage_credit": false
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/service-requests",
+        "status": 201,
+        "body_sha256": "cd630001aa25424427dc50bcc64c1460509c25a30608bba553acbf963a62d0de",
+        "coverage_credit": false
+      },
+      {
+        "method": "GET",
+        "path": "/api/compose/namespaces",
+        "status": 200,
+        "body_sha256": "edf9e56bc47dfa6bc24c9e14c784e7da1af12e02bbebdf67c8dad3ef87997b6d",
+        "coverage_credit": false
+      },
+      {
+        "method": "GET",
+        "path": "/api/compose/namespaces/b258eb2f05b253ad16e07b8730ee63b9/modules",
+        "status": 200,
+        "body_sha256": "28106904d5c29c7c8a357e0ea48234919ad3ac1f9b1911dcdaf71f60a83b8123",
+        "coverage_credit": false
+      },
+      {
+        "method": "GET",
+        "path": "/api/compose/namespaces/b258eb2f05b253ad16e07b8730ee63b9/modules/b445323e3e374facedfd87d6d7b7a149/records/3c602e8643ee412c90a87b6961752add",
+        "status": 200,
+        "body_sha256": "2ea8bf3cba3078b448607d3507f5e638a26da6957a00fe8c0145c5e3bf3a7cfd",
+        "coverage_credit": false
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/admin/workflows",
+        "status": 201,
+        "body_sha256": "8bbfbd9d0a422a9d054c77875fa3844d2b3582ab9b8246468cb8ddec6494e0b5",
+        "coverage_credit": false
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/staff/reports",
+        "status": 201,
+        "body_sha256": "f57aabe3363673f179a99d35a28027f65d15cdd52ce005c10eed003d7b0aebbb",
+        "coverage_credit": false
+      }
+    ],
+    "coverage_credit": false,
+    "unavailable": []
+  },
+  "observations": [
+    {
+      "method": "POST",
+      "path": "/api/v1/session",
+      "status": 200,
+      "body_sha256": "dc35fc6069e019aa7bd3be333a2f98bdd7017cb86ba6554d853bc3e52389a763",
+      "coverage_credit": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/service-requests/3c602e8643ee412c90a87b6961752add",
+      "status": 200,
+      "body_sha256": "cd630001aa25424427dc50bcc64c1460509c25a30608bba553acbf963a62d0de",
+      "coverage_credit": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/staff/service-requests/3c602e8643ee412c90a87b6961752add/transitions",
+      "status": 200,
+      "body_sha256": "b86354dacd5d43aa0981ed2faa5ac479a44dc58a7087affba8987117d08d646b",
+      "coverage_credit": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/staff/service-requests/3c602e8643ee412c90a87b6961752add/assignment",
+      "status": 200,
+      "body_sha256": "4aa7b05aae307f7f18e2a9e6d82a6236ab30c750f1adbcbd5b9442c67d345be6",
+      "coverage_credit": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/system/reminders",
+      "status": 201,
+      "body_sha256": "bb029a7158f015aa24827adce5b85d716df822ab59b3bbf959cd6c91d75d12d6",
+      "coverage_credit": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/system/queues/enqueue",
+      "status": 201,
+      "body_sha256": "2586aa92168f362b43ff9e0ea2e19df14cd7190812f746a08a6ac02212b1ac3b",
+      "coverage_credit": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/store/migrations",
+      "status": 200,
+      "body_sha256": "08318c809d642569d263b051dcd37abbedbc4cefb17d2b31faff3ee44e7eaf32",
+      "coverage_credit": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/store/transaction",
+      "status": 200,
+      "body_sha256": "f2a64cf59ef422f2e235b491caa18295f8ce803f21f8ef4405631abf4f18ca3b",
+      "coverage_credit": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/compose/namespaces/b258eb2f05b253ad16e07b8730ee63b9/modules",
+      "status": 201,
+      "body_sha256": "3ea2537303e0d0fa10c2f286a2fcde711b90af3182020d63199aa4082cc427c0",
+      "coverage_credit": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/compose/namespaces/b258eb2f05b253ad16e07b8730ee63b9/modules/mod-b258eb2f05b253ad16e07b8730ee63b9-opsfiles093e2ebde529/records",
+      "status": 201,
+      "body_sha256": "72b9a4c0135a6302f3370b956dc8658b23eddc99b06a83d5596fd4a7fa76c9fe",
+      "coverage_credit": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/compose/attachments/71325dc0bf7497c969e58a213b241306",
+      "status": 200,
+      "body_sha256": "4b818f85300be1407421de5bec0a87b64cd5a0f74e9c2e3d9a648c3d7daa0815",
+      "coverage_credit": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/account/profile",
+      "status": 200,
+      "body_sha256": "674b0e10ca15575083ed61378c1d0644999b579dd3e519a1939e4af66c8c47f3",
+      "coverage_credit": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/service-requests/3c602e8643ee412c90a87b6961752add",
+      "status": 200,
+      "body_sha256": "4aa7b05aae307f7f18e2a9e6d82a6236ab30c750f1adbcbd5b9442c67d345be6",
+      "coverage_credit": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/staff/audit-events",
+      "status": 200,
+      "body_sha256": "69fb5877dd3fdbf8c576b68091d61c683f80d6fec8decd7ada14cdf093da501f",
+      "coverage_credit": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/workflows/8debb9efb2e03d68c06af20d0f09f60e9a9f1e165d458e0b063f376d1c1e8602",
+      "status": 200,
+      "body_sha256": "8bbfbd9d0a422a9d054c77875fa3844d2b3582ab9b8246468cb8ddec6494e0b5",
+      "coverage_credit": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/system/reminders",
+      "status": 200,
+      "body_sha256": "edceebf5f3752bf247b9d54c0ba1e0cbe589f4b3bb7b37993a08a17be4daaca2",
+      "coverage_credit": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/system/info",
+      "status": 200,
+      "body_sha256": "d86015c23e21cb20eb08695d4b0e1911141a7060890745922c42e3c0b4b68831",
+      "coverage_credit": false
+    }
+  ],
+  "quiescent_baseline_observations": {
+    "operational": {
+      "ready": true,
+      "attempts": 7,
+      "elapsed_seconds": 3.466,
+      "stable_seconds": 3.2,
+      "pending_aut_event_count": 0,
+      "budget_seconds": 20,
+      "minimum_stable_seconds": 3,
+      "single_sql_timeout_max_seconds": 2,
+      "poll_seconds": 0.25,
+      "normal_workers_used": true,
+      "state_modified_by_observer": false,
+      "coverage_credit": false
+    }
+  },
+  "coverage_credit": false
+}

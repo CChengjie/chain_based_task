@@ -1,0 +1,30 @@
+{
+  "schema": "late-public-observations-v1",
+  "scenario": "late-fed-invalid-disallowed-actor",
+  "observations": [
+    {
+      "surface": "account_export",
+      "method": "GET",
+      "path": "/api/v1/export/accounts",
+      "status": 200,
+      "page_index": 0,
+      "response_sha256": "dd675b49d80b32a505f23f5bd9ce7198c08582696790f2918daf1150097af8c7"
+    },
+    {
+      "surface": "product",
+      "operation": "fed_login",
+      "method": "GET",
+      "path": "/api/v1/auth/oidc/callback",
+      "status": 401,
+      "response_sha256": "f35d6313843eb4576835cabc2a0cd3f6094787a48308f4c9779788d55ebf5559"
+    },
+    {
+      "surface": "account_export",
+      "method": "GET",
+      "path": "/api/v1/export/accounts",
+      "status": 200,
+      "page_index": 0,
+      "response_sha256": "dd675b49d80b32a505f23f5bd9ce7198c08582696790f2918daf1150097af8c7"
+    }
+  ]
+}

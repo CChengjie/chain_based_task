@@ -700,7 +700,7 @@ def write():
                         target=next((x for x in os if x.startswith('AUT-SOURCE-')),None) or next((x for x in os if x.startswith('AUT-')),None)
                         reuse.append({'locator':loc,'assertion_id':a['id'],'case_id':c['id'],'contract_id':target,'expected':a['matcher'],'contract':a['contract'],'source':sources[loc],'scope':'existing_scenario_predicates_only','required_assertion_set_complete':False})
     for b in bindings+reuse:b['dag_obligation_id']=TASK+'#'+b['locator']
-    (OUT/'bindings.json').write_text(json.dumps({'schema':'coverage90-exact-locator-bindings-v1','task_id':TASK,'source_sha256':next(iter(sources.values()))['sha256'],'bindings':bindings,'reuse_bindings':reuse,'supplement':'docs/evaluation-supplements/AUT-EVAL-002.md'},ensure_ascii=False,indent=2)+'\n')
+    (OUT/'bindings.json').write_text(json.dumps({'schema':'coverage90-exact-locator-bindings-v1','task_id':TASK,'source_sha256':next(iter(sources.values()))['sha256'],'bindings':bindings,'reuse_bindings':reuse,'supplement':'docs/evaluation-supplements/AUT-EVAL-002.md','supplements':['docs/evaluation-supplements/AUT-EVAL-002.md','docs/evaluation-supplements/COV95-MIDDLE-20261006-001.md']},ensure_ascii=False,indent=2)+'\n')
     rows=[]
     for original in review['rows']:
         loc=original['locator'];matches=[b for b in bindings+reuse if b['locator']==loc]
@@ -725,4 +725,7 @@ def write():
     for r in rows:md.append('| '+r['locator']+' | '+r['dag_obligation_id']+' | '+(', '.join(r['case_ids']) or '无')+' | '+r['status']+' |')
     (ROOT/'docs/AUT-CASE90-INVENTORY.md').write_text('\n'.join(md)+'\n')
     print('AUT cases',len(cases),'assertions',serial,'direct locators',len({b['locator'] for b in bindings+reuse}))
-if __name__=='__main__':write()
+if __name__=='__main__':
+    from repair95 import extend
+    extend(globals())
+    write()

@@ -35,6 +35,45 @@ EXTENSION_REGISTRIES = tuple(HERE / name for name in (
     "identity-cases.json", "service-cases.json", "external-cases.json", "ops-cases.json"))
 
 
+def parse_rfc3339(value):
+    """Validate an explicit-offset instant on Python 3.9, including long fractions.
+
+    Fractional precision in the original string is retained by the caller. The
+    returned datetime is a microsecond projection for calendar/offset checks;
+    use rfc3339_instant for lossless temporal comparisons.
+    """
+    if not isinstance(value, str):
+        raise ValueError("timestamp must be a string")
+    match = re.fullmatch(
+        r"(\d{4})-(\d{2})-(\d{2})[Tt](\d{2}):(\d{2}):(\d{2})(?:\.(\d+))?([Zz]|[+-]\d{2}:\d{2})", value)
+    if not match:
+        raise ValueError("timestamp must be RFC3339 with an explicit offset")
+    year, month, day, hour, minute, second = map(int, match.group(1, 2, 3, 4, 5, 6))
+    fraction = match.group(7) or ""
+    offset = match.group(8)
+    from datetime import timedelta
+    if offset.upper() == "Z":
+        zone = timezone.utc
+    else:
+        offset_hour, offset_minute = map(int, offset[1:].split(":"))
+        if offset_hour > 23 or offset_minute > 59:
+            raise ValueError("invalid timestamp offset")
+        direction = 1 if offset[0] == "+" else -1
+        zone = timezone(direction * timedelta(hours=offset_hour, minutes=offset_minute))
+    return datetime(year, month, day, hour, minute, second,
+                    int((fraction + "000000")[:6]), tzinfo=zone)
+
+
+def rfc3339_instant(value):
+    """Return exact rational seconds since epoch, retaining submicrosecond digits."""
+    from fractions import Fraction
+    parsed = parse_rfc3339(value).replace(microsecond=0).astimezone(timezone.utc)
+    delta = parsed - datetime(1970, 1, 1, tzinfo=timezone.utc)
+    fraction = re.search(r"\.(\d+)", value)
+    subsecond = Fraction(int(fraction.group(1)), 10 ** len(fraction.group(1))) if fraction else Fraction(0)
+    return Fraction(delta.days * 86400 + delta.seconds) + subsecond
+
+
 def locators(text):
     result = {}
     current = None
@@ -166,10 +205,17 @@ class Client:
         self.jar = http.cookiejar.CookieJar()
         self.opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), AliasHTTPHandler(),
                                                   urllib.request.HTTPCookieProcessor(self.jar))
+        self.csrf_token = None
 
     def request(self, method, path, body=None):
         data = json.dumps(body).encode() if body is not None else None
         headers = {"Content-Type": "application/json"} if body is not None else {}
+        # The product requires a genuine session CSRF token for unsafe
+        # requests. Capture it from the real session projection and attach it
+        # only to this client session; anonymous and explicit negative calls
+        # remain unchanged.
+        if method.upper() in {"POST", "PUT", "PATCH", "DELETE"} and self.csrf_token:
+            headers["X-CSRF-Token"] = self.csrf_token
         request = urllib.request.Request(self.url + path, data=data, headers=headers, method=method)
         try:
             response = self.opener.open(request, timeout=10)
@@ -181,6 +227,8 @@ class Client:
                 parsed = json.loads(raw)
             except (ValueError, UnicodeDecodeError):
                 parsed = None
+            if isinstance(parsed, dict) and isinstance(parsed.get("csrf_token"), str) and parsed.get("csrf_token"):
+                self.csrf_token = parsed["csrf_token"]
             return response.status, parsed, response.headers
 
 

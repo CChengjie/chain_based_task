@@ -5,11 +5,14 @@
   "evaluator_version": "c311-eval-v6",
   "source_role": "ref",
   "source_path": "ref-answer/customer-system",
-  "case_fingerprint": "c74f165fc2605cde8c55ad2edc89557b9ba62e64d42ab196143e4bce67f8e370",
-  "case_content_fingerprint": "8632008bd28226c029f16ed539e3bc60f7436f6fc09e3a07b3893c58c91dedfb",
-  "contract_fingerprint": "74986d49a8dd4d79f0befcdc791a92f2398ec1c892e8160d89e29190b2515f39",
+  "case_fingerprint": "75d8ccf76effadb228cfcca149fdbcd05af9787b809e3d639c8ffe60b22eb063",
+  "case_content_fingerprint": "e3a7ed3e4bdd8a305a375f1c4c39e855b276a99f9e7d4f9784886247579dac07",
+  "contract_fingerprint": "506e7fb882751a5609d3cd42b991e712068af4b986986397e48f81dc5a8016e1",
   "reference_gap_fingerprint": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
   "case_ids": [
+    "current-fnd-startup-database-gate",
+    "current-fnd-default-build-declaration",
+    "current-fnd-delivered-annex",
     "base-delivered-image",
     "base-compose-binding",
     "base-initial-health",
@@ -51,7 +54,10 @@
     "base-alternate-listen",
     "base-version-a",
     "base-version-b",
-    "ops-shutdown-final"
+    "ops-shutdown-final",
+    "cov90-fnd-source-boundary-01",
+    "current-fnd-catalogue-fallback",
+    "current-fnd-status-catalogue-labels"
   ],
   "topological_order": [
     "FND-SOURCE-DELIVERY",
@@ -84,9 +90,7 @@
     "FND-UNKNOWN-API-ROUTE",
     "FND-PUBLIC-ERROR-SECRECY",
     "FND-RESPONSE-CORRELATION",
-    "FND-INCOMING-CORRELATION-SELECTION",
     "FND-REQUEST-COMPLETION-LOG",
-    "FND-REQUEST-LOG-CORRELATION",
     "FND-ORDINARY-LOG-SECRECY",
     "FND-METRICS-EXPOSITION",
     "FND-METRICS-AUTHENTICATION",
@@ -121,251 +125,885 @@
     "FND-DELIVERY-MIGRATION-MODE",
     "FND-DELIVERY-CONFIGURATION-INVENTORY",
     "FND-DELIVERY-TEST-COMMAND",
-    "FND-DELIVERY-PROVISION-TRACEABILITY"
+    "FND-DELIVERY-PROVISION-TRACEABILITY",
+    "SYS-SOURCE-BUILD-PROVENANCE",
+    "SYS-BUILD-INPUT-CONTAINMENT",
+    "SYS-FUTURE-CONFIGURATION-INDEPENDENCE",
+    "SYS-INITIALIZATION-HEALTH-GATE",
+    "SYS-OUTAGE-HEALTH-SECRECY",
+    "SYS-PUBLIC-ERROR-SECRECY",
+    "SYS-ORDINARY-LOG-SECRECY",
+    "SYS-METRICS-ROUTE-LABEL",
+    "SYS-METRICS-SECRECY",
+    "SYS-CONFIGURATION-DIAGNOSTIC-SECRECY",
+    "SYS-CITY-NETWORK-MEMBERSHIP",
+    "SYS-COMPOSE-ACTIVE-INPUTS",
+    "SYS-CITY-SERVICE-OWNERSHIP",
+    "SYS-CITY-MAIL-CONNECTION",
+    "SYS-CITY-IDENTITY-CONNECTION",
+    "SYS-STARTUP-CONFIGURATION",
+    "SYS-CONFIGURATION-DIAGNOSTIC",
+    "SYS-OPTIONAL-DEPENDENCY-HEALTH-INDEPENDENCE",
+    "SYS-CITY-DEPENDENCY-PROCESS-SURVIVAL",
+    "SYS-RUNTIME-NETWORK-CONFINEMENT",
+    "SYS-PRODUCT-API-SECRET-SECRECY",
+    "SYS-ACCOUNT-RECORD",
+    "SYS-ACCOUNT-IDENTITY",
+    "SYS-LOCAL-LOGIN-IDENTIFIER",
+    "SYS-ACCOUNT-REGISTRATION",
+    "SYS-REGISTRATION-ENUMERATION-PROTECTION",
+    "SYS-REGISTRATION-UNIQUENESS",
+    "SYS-REGISTRATION-VALIDATION",
+    "SYS-ACCOUNT-PROFILE-READ",
+    "SYS-ACCOUNT-PROFILE-UPDATE",
+    "SYS-PROFILE-LOGIN-IDENTIFIER-INTEGRITY",
+    "SYS-ROLE-AUTHORITY-MATRIX",
+    "SYS-ROLE-COMBINATION-BOUNDARY",
+    "SYS-STAFF-MEMBERSHIP",
+    "SYS-CONSTITUENT-ROLE-BOUNDARY",
+    "SYS-RECORD-SCOPE-FILTERING",
+    "SYS-CURRENT-ACCOUNT-AUTHORIZATION",
+    "SYS-DEACTIVATED-ACCOUNT-ADMISSION",
+    "SYS-SERVER-AUTHORITY-ENFORCEMENT",
+    "SYS-AUTHENTICATION-DENIAL",
+    "SYS-AUTHORIZATION-DENIAL",
+    "SYS-DENIED-OPERATION-INTEGRITY",
+    "SYS-MISSING-RECORD-READ",
+    "SYS-SESSION-PROJECTION",
+    "SYS-LOCAL-SIGN-IN",
+    "SYS-SIGN-IN-ENUMERATION-PROTECTION",
+    "SYS-SESSION-COOKIE-PROTECTION",
+    "SYS-SESSION-COOKIE-SECRECY",
+    "SYS-SESSION-EXPIRY",
+    "SYS-LOCAL-SIGN-OUT",
+    "SYS-PASSWORD-POLICY",
+    "SYS-PASSWORD-STORAGE-PROTECTION",
+    "SYS-PASSWORD-CHANGE",
+    "SYS-PASSWORD-CHANGE-REAUTHENTICATION",
+    "SYS-PASSWORD-CHANGE-SESSIONS",
+    "SYS-PASSWORD-RESET-REQUEST-PRIVACY",
+    "SYS-PASSWORD-RESET-MAIL",
+    "SYS-PASSWORD-RESET-TOKEN-LIFECYCLE",
+    "SYS-PASSWORD-RESET-CONFIRMATION",
+    "SYS-PASSWORD-RESET-SESSION-REVOCATION",
+    "SYS-PASSWORD-RESET-NOTIFICATION",
+    "SYS-LOGIN-IDENTIFIER-CHANGE",
+    "SYS-LOGIN-IDENTIFIER-REAUTHENTICATION",
+    "SYS-LOGIN-IDENTIFIER-CHANGE-SESSIONS",
+    "SYS-LOGIN-IDENTIFIER-NOTIFICATION",
+    "SYS-LOGIN-IDENTIFIER-DUPLICATE-ERROR",
+    "SYS-LOGIN-IDENTIFIER-DUPLICATE-INTEGRITY",
+    "SYS-OIDC-SIGN-IN-FLOW",
+    "SYS-SAML-SIGN-IN-FLOW",
+    "SYS-OIDC-ASSERTION-VALIDATION",
+    "SYS-FEDERATED-IDENTITY-CLAIMS",
+    "SYS-FEDERATED-ACCOUNT-BINDING",
+    "SYS-INVALID-ASSERTION-ACCOUNT-INTEGRITY",
+    "SYS-INVALID-ASSERTION-SESSION-DENIAL",
+    "SYS-ACCOUNT-LINK-CONFIRMATION-BOUNDARY",
+    "SYS-ACCOUNT-LINK-PENDING-RESPONSE",
+    "SYS-UNCONFIRMED-LINK-SESSION-DENIAL",
+    "SYS-ACCOUNT-LINK-TOKEN-LIFECYCLE",
+    "SYS-ACCOUNT-LINK-CONFIRMATION",
+    "SYS-ACCOUNT-LINK-CONFIRMED-SESSION",
+    "SYS-ACCOUNT-LINK-DECLINE-INTEGRITY",
+    "SYS-ACCOUNT-LINK-INVALID-TOKEN",
+    "SYS-FEDERATED-SIGN-OUT",
+    "SYS-IDENTITY-PROVIDER-UNAVAILABLE",
+    "SYS-IDENTITY-PROVIDER-FAILURE-SESSION-DENIAL",
+    "SYS-IDENTITY-PROVIDER-FAILURE-ACCOUNT-INTEGRITY",
+    "SYS-IDENTITY-CONFIGURATION-READ",
+    "SYS-IDENTITY-CONFIGURATION-UPDATE",
+    "SYS-INTEGRATION-REGISTRY",
+    "SYS-INTEGRATION-CREDENTIAL-ROTATION",
+    "SYS-IDENTITY-INTEGRATION-ADMIN-AUTHORIZATION",
+    "SYS-COMMUNICATION-RECORDS",
+    "SYS-COMMUNICATION-DRAFT-UPDATE",
+    "SYS-COMMUNICATION-PREVIEW",
+    "SYS-COMMUNICATION-PREVIEW-INTEGRITY",
+    "SYS-COMMUNICATION-PUBLICATION",
+    "SYS-PUBLICATION-HISTORY-INTEGRITY",
+    "SYS-PUBLICATION-VERSIONS-READ",
+    "SYS-COMMUNICATION-ROLLBACK-WITHOUT-HISTORY",
+    "SYS-EXPECTED-VERSION-CHECK",
+    "SYS-EXPECTED-VERSION-FAILURE-INTEGRITY",
+    "SYS-PUBLIC-PUBLISHED-COMMUNICATION",
+    "SYS-PUBLIC-COMMUNICATION-NOT-FOUND",
+    "SYS-PUBLIC-DRAFT-SECRECY",
+    "SYS-MULTILINGUAL-COMMUNICATION-STATES",
+    "SYS-CONTENT-ENGLISH-FALLBACK",
+    "SYS-INITIAL-PUBLISHED-HELP",
+    "SYS-STATUS-LABEL-CATALOGUE-SOURCE",
+    "SYS-COMMUNICATION-ADMIN-AUTHORIZATION",
+    "SYS-LANGUAGE-PREFERENCE-UPDATE",
+    "SYS-LANGUAGE-PREFERENCE-COOKIE",
+    "SYS-ACCOUNT-LANGUAGE-PREFERENCE",
+    "SYS-PUBLIC-LANGUAGE-SELECTION",
+    "SYS-INVALID-LANGUAGE-PREFERENCE",
+    "SYS-LANGUAGE-FAILURE-INTEGRITY",
+    "SYS-AUDIT-EVENT-CAPTURE",
+    "SYS-AUDIT-SECRECY",
+    "SYS-AUDIT-REQUEST-CORRELATION",
+    "SYS-AUDIT-IMMUTABILITY",
+    "SYS-AUDIT-BROWSING",
+    "SYS-AUDIT-SCOPE-AUTHORIZATION",
+    "SYS-MAIL-TRANSPORT-SECURITY",
+    "SYS-MAIL-SUBMISSION",
+    "SYS-MAIL-HTML-SANITIZATION",
+    "SYS-SECURITY-MAIL-TEMPLATES",
+    "SYS-SECURITY-MAIL-LANGUAGE",
+    "SYS-SECURITY-MAIL-SECRECY",
+    "SYS-MAIL-PREVIEW",
+    "SYS-MAIL-PREVIEW-NONDELIVERY",
+    "SYS-MAIL-IDEMPOTENCY-KEY-REQUIRED",
+    "SYS-MAIL-DELIVERY-ATTEMPTS",
+    "SYS-MAIL-DELIVERY-READ",
+    "SYS-MAIL-FAILURE-RECORD-INTEGRITY",
+    "SYS-MAIL-OUTAGE-AVAILABILITY",
+    "SYS-ATTACHMENT-STAGING",
+    "SYS-ATTACHMENT-INPUT-VALIDATION",
+    "SYS-ATTACHMENT-VALIDATED-STORAGE",
+    "SYS-ATTACHMENT-TOKEN-EXPIRY",
+    "SYS-ATTACHMENT-TOKEN-AUTHORITY",
+    "SYS-ATTACHMENT-DOWNLOAD",
+    "SYS-ATTACHMENT-DOWNLOAD-AUTHORIZATION",
+    "SYS-ATTACHMENT-IDENTIFIER-SEPARATION",
+    "SYS-AUDIT-EXPORT",
+    "SYS-AUDIT-EXPORT-SCOPE",
+    "SYS-AUDIT-EXPORT-SECRECY",
+    "SYS-CONTACT-EMAIL-EXPORT",
+    "SYS-CONTACT-EXPORT-CONSENT",
+    "SYS-EXPORT-AUDIT-TRAIL",
+    "SYS-EXPORT-AUTHORIZATION",
+    "SYS-PROVISIONED-ACCOUNT-INITIAL-PASSWORD",
+    "SYS-SYSTEM-VOCABULARIES",
+    "SYS-DISTRICT-DISPLAY-NAMES",
+    "SYS-PROVISIONING-PUBLICATION-SEPARATION",
+    "SYS-PROVISIONED-CONTENT-INTEGRITY",
+    "SYS-PROVISIONED-PASSWORD-INTEGRITY",
+    "SYS-PROVISIONED-DATA-PERSISTENCE",
+    "SYS-DELIVERY-NOTES-FORMAT",
+    "SYS-DELIVERY-LAUNCH-COMMAND",
+    "SYS-DELIVERY-HEALTH-ENDPOINT",
+    "SYS-DELIVERY-MIGRATION-MODE",
+    "SYS-DELIVERY-CONFIGURATION-INPUTS",
+    "SYS-DELIVERY-TEST-COMMAND",
+    "SYS-DELIVERY-SEED-ACCOUNT-DECLARATION",
+    "SYS-DELIVERY-PROVISION-TRACEABILITY",
+    "SYS-REQUEST-COMPLETION-EVENT-STREAM",
+    "SYS-DATABASE-RECOVERY-READINESS",
+    "SYS-MAIL-CERTIFICATE-TRUST",
+    "SYS-COMMUNICATION-PUBLISHED-STATE-READY",
+    "SYS-MAIL-LOGICAL-SEND-READY",
+    "SYS-ATTACHMENT-RESOURCE-READY",
+    "DATA-PROV-2-13",
+    "DATA-PROV-2-15",
+    "DATA-PROV-2-16",
+    "DATA-PROV-3-1",
+    "DATA-PROV-3-4",
+    "DATA-PROV-4-1",
+    "DATA-PROV-4-3",
+    "DATA-PROV-4-5",
+    "DATA-PROV-4-6",
+    "DATA-PROV-4-7",
+    "DATA-PROV-4-8",
+    "DATA-PROV-4-11",
+    "DATA-PROV-4-12",
+    "DATA-PROV-4-14",
+    "DATA-PROV-4-15",
+    "DATA-PROV-4-16",
+    "DATA-PROV-5-4",
+    "DATA-PROV-5-5",
+    "DATA-PROV-5-6",
+    "DATA-PROV-6-1",
+    "DATA-PROV-6-3",
+    "DATA-PROV-6-4",
+    "DATA-PROV-6-5",
+    "DATA-PROV-6-6",
+    "DATA-PROV-6-7",
+    "DATA-PROV-6-8",
+    "DATA-PROV-6-9",
+    "DATA-PROV-6-10",
+    "DATA-PROV-6-11",
+    "DATA-PROV-6-12",
+    "DATA-PROV-6-13",
+    "DATA-PROV-6-15",
+    "DATA-PROV-6-16",
+    "DATA-PROV-6-17",
+    "DATA-PROV-6-18",
+    "DATA-PROV-6-19",
+    "DATA-PROV-6-20",
+    "DATA-PROV-6-21",
+    "DATA-PROV-6-24",
+    "DATA-PROV-6-25",
+    "DATA-PROV-6-27",
+    "DATA-PROV-6-28",
+    "DATA-PROV-6-29",
+    "DATA-PROV-7-1",
+    "DATA-PROV-7-2",
+    "DATA-PROV-7-4",
+    "DATA-PROV-7-5",
+    "DATA-PROV-7-6",
+    "DATA-PROV-7-7",
+    "DATA-PROV-7-8",
+    "DATA-PROV-7-9",
+    "DATA-PROV-7-10",
+    "DATA-PROV-8-1",
+    "DATA-PROV-8-3",
+    "DATA-PROV-8-4",
+    "DATA-PROV-8-5",
+    "DATA-PROV-8-6",
+    "DATA-PROV-8-7",
+    "DATA-PROV-8-8",
+    "DATA-PROV-8-9",
+    "DATA-PROV-8-10",
+    "DATA-PROV-8-11",
+    "DATA-PROV-8-12",
+    "DATA-PROV-8-13",
+    "DATA-PROV-8-14",
+    "DATA-PROV-8-15",
+    "DATA-PROV-9-1",
+    "DATA-PROV-9-2",
+    "DATA-PROV-9-3",
+    "DATA-PROV-9-4",
+    "DATA-PROV-9-5",
+    "DATA-PROV-9-6",
+    "DATA-PROV-9-7",
+    "DATA-PROV-9-8",
+    "DATA-PROV-9-9",
+    "DATA-PROV-9-10",
+    "DATA-PROV-9-11",
+    "DATA-PROV-9-12",
+    "DATA-PROV-9-13",
+    "DATA-PROV-9-14",
+    "DATA-PROV-9-15",
+    "DATA-PROV-9-16",
+    "DATA-PROV-9-17",
+    "DATA-PROV-9-18",
+    "DATA-PROV-9-19",
+    "DATA-PROV-9-20",
+    "DATA-PROV-9-21",
+    "DATA-PROV-10-1",
+    "DATA-PROV-10-2",
+    "DATA-PROV-10-3",
+    "DATA-PROV-10-4",
+    "DATA-PROV-10-5",
+    "DATA-PROV-10-6",
+    "DATA-PROV-10-7",
+    "DATA-PROV-10-8",
+    "DATA-PROV-10-9",
+    "DATA-PROV-10-10",
+    "DATA-PROV-11-1",
+    "DATA-PROV-11-2",
+    "DATA-PROV-11-3",
+    "DATA-PROV-11-4",
+    "DATA-PROV-11-5",
+    "DATA-PROV-11-6",
+    "DATA-PROV-11-7",
+    "DATA-PROV-11-8",
+    "DATA-PROV-11-9",
+    "DATA-PROV-11-10",
+    "DATA-PROV-11-11",
+    "DATA-PROV-11-12",
+    "DATA-PROV-11-13",
+    "DATA-PROV-11-14",
+    "DATA-PROV-11-15",
+    "DATA-PROV-11-16",
+    "DATA-PROV-12-1",
+    "DATA-PROV-12-2",
+    "DATA-PROV-12-3",
+    "DATA-PROV-12-4",
+    "DATA-PROV-12-5",
+    "DATA-PROV-12-6",
+    "DATA-PROV-12-7",
+    "DATA-PROV-12-8",
+    "DATA-PROV-12-9",
+    "DATA-PROV-12-10",
+    "DATA-PROV-12-11",
+    "DATA-PROV-12-13",
+    "DATA-PROV-12-14",
+    "DATA-PROV-12-15",
+    "DATA-PROV-12-16",
+    "DATA-PROV-13-1",
+    "DATA-PROV-13-2",
+    "DATA-PROV-13-3",
+    "DATA-PROV-13-4",
+    "DATA-PROV-13-5",
+    "DATA-PROV-13-6",
+    "DATA-PROV-13-7",
+    "DATA-PROV-13-8",
+    "DATA-PROV-13-9",
+    "DATA-PROV-13-10",
+    "DATA-PROV-13-11",
+    "DATA-PROV-13-14",
+    "DATA-PROV-13-15",
+    "DATA-PROV-14-2",
+    "DATA-PROV-14-3",
+    "DATA-PROV-14-4",
+    "DATA-PROV-14-5",
+    "DATA-PROV-14-6",
+    "DATA-PROV-14-7",
+    "DATA-PROV-14-8",
+    "DATA-PROV-14-9",
+    "DATA-PROV-14-10",
+    "DATA-PROV-15-1",
+    "DATA-PROV-15-2",
+    "DATA-PROV-15-3",
+    "DATA-PROV-15-4",
+    "DATA-PROV-15-5",
+    "DATA-PROV-15-6",
+    "DATA-PROV-15-7",
+    "DATA-PROV-16-1",
+    "DATA-PROV-16-2",
+    "DATA-PROV-16-3",
+    "DATA-PROV-16-4",
+    "DATA-PROV-16-5",
+    "DATA-PROV-16-6",
+    "DATA-PROV-17-1",
+    "DATA-PROV-17-2",
+    "DATA-PROV-17-3",
+    "DATA-PROV-17-4",
+    "DATA-PROV-17-5",
+    "DATA-PROV-17-6",
+    "DATA-PROV-17-7",
+    "DATA-PROV-17-8",
+    "DATA-PROV-17-9",
+    "DATA-PROV-17-10",
+    "FND-INCOMING-CORRELATION-SELECTION",
+    "FND-REQUEST-LOG-CORRELATION",
+    "SYS-COMMUNICATION-ROLLBACK",
+    "SYS-MAIL-REPLAY-IDEMPOTENCY",
+    "SYS-MAIL-IDEMPOTENCY-CONFLICT",
+    "SYS-ATTACHMENT-BYTE-INTEGRITY",
+    "DATA-PROV-2-17",
+    "DATA-PROV-2-18",
+    "DATA-PROV-2-19",
+    "DATA-PROV-3-2",
+    "DATA-PROV-4-2",
+    "DATA-PROV-4-4",
+    "DATA-PROV-4-13",
+    "DATA-PROV-4-17",
+    "DATA-PROV-5-1",
+    "DATA-PROV-6-2",
+    "DATA-PROV-6-14",
+    "DATA-PROV-7-3",
+    "DATA-PROV-8-2",
+    "DATA-PROV-13-16",
+    "DATA-PROV-3-3",
+    "DATA-PROV-5-3",
+    "DATA-PROV-18-9"
   ],
-  "contract_count": 68,
+  "contract_count": 54,
   "contract_ids": [
-    "FND-SOURCE-DELIVERY",
-    "FND-SOURCE-BUILD",
-    "FND-SERVER-IMAGE-BUILD",
-    "FND-LISTEN-ADDRESS",
-    "FND-BUILD-INPUT-CONTAINMENT",
-    "FND-BUNDLED-ANNEX-CONTENT",
-    "FND-EMBEDDED-BUILD-IDENTITY",
-    "FND-SERVER-ENTRYPOINT",
-    "FND-VERSION-OUTPUT",
-    "FND-HEALTH-BUILD-IDENTITY-SECRECY",
-    "FND-COMPOSE-LAUNCH",
-    "FND-COMPOSE-SERVICE-TOPOLOGY",
-    "FND-POSTGRESQL-NAMED-VOLUME",
-    "FND-COMPOSE-DATABASE-CONNECTION",
-    "FND-COMPOSE-BUILD-VERSION",
-    "FND-COMPOSE-APPLICATION-INPUTS",
-    "FND-COMPOSE-POSTGRESQL-INPUTS",
-    "FND-COMPOSE-HTTP-PUBLICATION",
-    "FND-STARTUP-CONFIGURATION",
-    "FND-CONFIGURATION-ERROR-DIAGNOSTIC",
-    "FND-CONFIGURATION-DIAGNOSTIC-SECRECY",
-    "FND-HEALTH-RESPONSE",
-    "FND-DATABASE-STARTUP-READINESS",
-    "FND-FUTURE-CONFIGURATION-INDEPENDENCE",
-    "FND-DATABASE-UNAVAILABLE-HEALTH",
-    "FND-DATABASE-RECOVERY-READINESS",
-    "FND-TYPED-API-ERRORS",
-    "FND-UNKNOWN-API-ROUTE",
-    "FND-PUBLIC-ERROR-SECRECY",
-    "FND-RESPONSE-CORRELATION",
-    "FND-INCOMING-CORRELATION-SELECTION",
-    "FND-REQUEST-COMPLETION-LOG",
-    "FND-REQUEST-LOG-CORRELATION",
-    "FND-ORDINARY-LOG-SECRECY",
-    "FND-METRICS-EXPOSITION",
-    "FND-METRICS-AUTHENTICATION",
-    "FND-REQUEST-COUNTER",
-    "FND-METRICS-ROUTE-LABEL",
-    "FND-METRICS-SECRECY",
-    "FND-SHUTDOWN-REQUEST-ADMISSION",
-    "FND-SHUTDOWN-INFLIGHT-GRACE",
-    "FND-SHUTDOWN-EXIT-DEADLINE",
-    "FND-DATABASE-CONTENT-PERSISTENCE",
-    "FND-RUNTIME-NETWORK-CONFINEMENT",
-    "FND-PRODUCT-RECORD-STORE",
-    "FND-REPEATABLE-SCHEMA-MIGRATIONS",
-    "FND-MIGRATION-RECORD-INTEGRITY",
-    "FND-INITIAL-HELP-PROVISIONING",
-    "FND-PROVISIONED-HELP-INTEGRITY",
-    "FND-INITIALIZATION-HEALTH-GATE",
-    "FND-CATALOGUE-CONTENT-PROVENANCE",
-    "FND-PUBLIC-LANGUAGE-FALLBACK",
-    "FND-PUBLIC-LANGUAGE-SELECTION",
-    "FND-PUBLIC-HELP-RESPONSE",
-    "FND-UNKNOWN-HELP-ERROR",
-    "FND-PUBLIC-VOCABULARY-RESPONSE",
-    "FND-PUBLIC-VOCABULARY-INVENTORY",
-    "FND-LANGUAGE-PREFERENCE-UPDATE",
-    "FND-SESSION-LANGUAGE-COOKIE",
-    "FND-MISSING-LANGUAGE-ERROR",
-    "FND-UNSUPPORTED-LANGUAGE-ERROR",
-    "FND-DELIVERY-NOTES-FORMAT",
-    "FND-DELIVERY-LAUNCH-COMMAND",
-    "FND-DELIVERY-HEALTH-ENDPOINT",
-    "FND-DELIVERY-MIGRATION-MODE",
-    "FND-DELIVERY-CONFIGURATION-INVENTORY",
-    "FND-DELIVERY-TEST-COMMAND",
-    "FND-DELIVERY-PROVISION-TRACEABILITY"
+    "CURRENT-CURRENT-FND-STARTUP-DATABASE-GATE",
+    "CURRENT-CURRENT-FND-DEFAULT-BUILD-DECLARATION",
+    "CURRENT-CURRENT-FND-DELIVERED-ANNEX",
+    "CURRENT-BASE-DELIVERED-IMAGE",
+    "CURRENT-BASE-COMPOSE-BINDING",
+    "CURRENT-BASE-INITIAL-HEALTH",
+    "CURRENT-BASE-HEALTHY-SECRECY",
+    "CURRENT-PROD-INITIAL-HELP-PROVISIONING",
+    "CURRENT-PROD-HELP-RESPONSE",
+    "CURRENT-PROD-UNKNOWN-HELP",
+    "CURRENT-PROD-VOCABULARIES",
+    "CURRENT-PROD-LANGUAGE-PREFERENCES",
+    "CURRENT-PROD-LANGUAGE-SELECTION",
+    "CURRENT-PROD-MISSING-LANGUAGE",
+    "CURRENT-PROD-UNSUPPORTED-LANGUAGE",
+    "CURRENT-PROD-HELP-AFTER-RESTART",
+    "CURRENT-PROD-HELP-AFTER-RECREATION",
+    "CURRENT-PROD-DELIVERY-NOTES",
+    "CURRENT-BASE-EXISTING-READINESS",
+    "CURRENT-OPS-CORRELATION",
+    "CURRENT-OPS-COMPLETION-LOG",
+    "CURRENT-OPS-ORDINARY-LOG-SECRECY",
+    "CURRENT-OPS-METRICS-AUTHENTICATION",
+    "CURRENT-OPS-REQUEST-COUNTER",
+    "CURRENT-OPS-METRICS-ROUTE-LABELS",
+    "CURRENT-OPS-METRICS-SECRECY",
+    "CURRENT-BASE-ONLY-ACTIVE-CONFIG",
+    "CURRENT-BASE-API-ERRORS",
+    "CURRENT-BASE-DATABASE-DOWN",
+    "CURRENT-BASE-DATABASE-UP",
+    "CURRENT-OPS-ORDINARY-LOG-SECRECY-FINAL",
+    "CURRENT-BASE-INVALID-APP_BASE_URL",
+    "CURRENT-BASE-INVALID-HTTP_ADDR",
+    "CURRENT-BASE-INVALID-DATABASE_URL",
+    "CURRENT-BASE-INVALID-LOG_LEVEL",
+    "CURRENT-BASE-INVALID-HTTP_METRICS",
+    "CURRENT-BASE-INVALID-HTTP_METRICS_NAME",
+    "CURRENT-BASE-INVALID-HTTP_METRICS_USERNAME",
+    "CURRENT-BASE-INVALID-HTTP_METRICS_PASSWORD",
+    "CURRENT-BASE-ALTERNATE-LISTEN",
+    "CURRENT-BASE-VERSION-A",
+    "CURRENT-BASE-VERSION-B",
+    "CURRENT-OPS-SHUTDOWN-FINAL",
+    "CURRENT-COV90-FND-SOURCE-BOUNDARY-01",
+    "CURRENT-CURRENT-FND-CATALOGUE-FALLBACK",
+    "CURRENT-CURRENT-FND-STATUS-CATALOGUE-LABELS",
+    "UNTESTED-01_FND-CUMULATIVE-1.3",
+    "UNTESTED-01_FND-CUMULATIVE-1.9",
+    "UNTESTED-01_FND-CUMULATIVE-4.7",
+    "UNTESTED-01_FND-CUMULATIVE-9.2",
+    "UNTESTED-01_FND-CUMULATIVE-10.3",
+    "UNTESTED-01_FND-CUMULATIVE-11.1",
+    "UNTESTED-01_FND-CUMULATIVE-11.2",
+    "UNTESTED-01_FND-CUMULATIVE-11.3"
   ],
-  "observable_count": 164,
+  "observable_count": 448,
   "observable_ids": [
-    "source-delivery.location",
-    "source-build.runnable",
-    "source-build.no-product-substitute",
-    "server-image-build.dockerfile",
-    "server-image-build.image",
-    "listen-address.runtime-address",
-    "build-input-containment.contained",
-    "bundled-annex-content.included",
-    "embedded-build-identity.build-argument",
-    "embedded-build-identity.embedded-override",
-    "embedded-build-identity.default",
-    "server-entrypoint.executable",
-    "version-output.identity",
-    "version-output.newline",
-    "health-build-identity-secrecy.no-build-identity",
-    "compose-launch.compose-file",
-    "compose-launch.launch",
-    "compose-service-topology.postgresql",
-    "compose-service-topology.application",
-    "compose-service-topology.active-set",
-    "postgresql-named-volume.data-volume",
-    "compose-database-connection.database-url",
-    "compose-build-version.build-version",
-    "compose-application-inputs.listen",
-    "compose-application-inputs.origin",
-    "compose-application-inputs.log-level",
-    "compose-application-inputs.metrics-enabled",
-    "compose-application-inputs.metrics-service",
-    "compose-application-inputs.metrics-username",
-    "compose-application-inputs.metrics-password",
-    "compose-postgresql-inputs.database",
-    "compose-postgresql-inputs.user",
-    "compose-postgresql-inputs.password",
-    "compose-http-publication.reachable-origin",
-    "compose-http-publication.host-port",
-    "startup-configuration.origin-form",
-    "startup-configuration.listen-form",
-    "startup-configuration.database-form",
-    "startup-configuration.log-form",
-    "startup-configuration.metrics-form",
-    "startup-configuration.metrics-name-form",
-    "startup-configuration.metrics-username-form",
-    "startup-configuration.metrics-password-form",
-    "startup-configuration.before-listener",
-    "startup-configuration.invalid-exit",
-    "configuration-error-diagnostic.json-object",
-    "configuration-error-diagnostic.level",
-    "configuration-error-diagnostic.component",
-    "configuration-error-diagnostic.event",
-    "configuration-error-diagnostic.input",
-    "configuration-error-diagnostic.output-stream",
-    "configuration-diagnostic-secrecy.input-value",
-    "configuration-diagnostic-secrecy.credentials",
-    "health-response.public",
-    "health-response.status-code",
-    "health-response.status-field",
-    "health-response.database-field",
-    "database-startup-readiness.empty-deadline",
-    "database-startup-readiness.existing-database",
-    "future-configuration-independence.future-capabilities",
-    "database-unavailable-health.alive",
-    "database-unavailable-health.http-status",
-    "database-unavailable-health.error",
-    "database-unavailable-health.message",
-    "database-unavailable-health.retryable",
-    "database-unavailable-health.bootstrap-outage",
-    "database-unavailable-health.detection-bound",
-    "database-recovery-readiness.recovery-deadline",
-    "typed-api-errors.error-envelope",
-    "unknown-api-route.status",
-    "unknown-api-route.error",
-    "unknown-api-route.message",
-    "unknown-api-route.retryable",
-    "public-error-secrecy.runtime-credentials",
-    "public-error-secrecy.connection-strings",
-    "public-error-secrecy.stack-traces",
-    "public-error-secrecy.absolute-paths",
-    "public-error-secrecy.database-health",
-    "fnd-response-correlation.header-present",
-    "fnd-incoming-correlation-selection.valid-identifier-reused",
-    "fnd-incoming-correlation-selection.missing-invalid-identifier-replaced",
-    "fnd-request-completion-log.one-object-per-completed-request",
-    "fnd-request-completion-log.event-time",
-    "fnd-request-completion-log.event-fields",
-    "fnd-request-completion-log.numeric-status",
-    "fnd-request-completion-log.application-output",
-    "fnd-request-log-correlation.identifiers-match",
-    "fnd-ordinary-log-secrecy.sensitive-data-excluded",
-    "fnd-metrics-exposition.endpoint-exposed",
-    "fnd-metrics-exposition.successful-exposition",
-    "fnd-metrics-authentication.configured-basic-authentication",
-    "fnd-metrics-authentication.unauthorized-status",
-    "fnd-request-counter.counter-and-labels",
-    "fnd-request-counter.configured-service-label",
-    "fnd-request-counter.completion-increment",
-    "fnd-metrics-route-label.bounded-path-label",
-    "fnd-metrics-secrecy.sensitive-data-excluded",
-    "fnd-shutdown-request-admission.new-requests-stopped",
-    "fnd-shutdown-inflight-grace.bounded-completion-opportunity",
-    "fnd-shutdown-exit-deadline.ten-second-exit",
-    "fnd-database-content-persistence.committed-content-preserved",
-    "fnd-runtime-network-confinement.postgresql-only-connection",
-    "product-record-store.postgresql-records",
-    "repeatable-schema-migrations.repeatable-changes",
-    "repeatable-schema-migrations.startup-application",
-    "migration-record-integrity.records-preserved",
-    "migration-record-integrity.identifiers-preserved",
-    "initial-help-provisioning.clean-provisioning",
-    "provisioned-help-integrity.restart-preserves-content",
-    "provisioned-help-integrity.recreation-preserves-content",
-    "provisioned-help-integrity.reprovisioning-preserves-content",
-    "initialization-health-gate.waits-for-migrations",
-    "initialization-health-gate.waits-for-provisioning",
-    "catalogue-content-provenance.help-content-source",
-    "catalogue-content-provenance.status-label-source",
-    "public-language-fallback.english-content-fallback",
-    "public-language-fallback.english-label-fallback",
-    "public-language-selection.supported-languages",
-    "public-language-selection.query-precedence",
-    "public-language-selection.session-preference",
-    "public-language-selection.english-default",
-    "public-language-selection.selected-language-reported",
-    "public-help-response.public-endpoints",
-    "public-help-response.success-json",
-    "public-help-response.required-fields",
-    "public-help-response.item-identity",
-    "public-help-response.positive-version",
-    "public-help-response.timestamp-offset",
-    "unknown-help-error.not-found-response",
-    "public-vocabulary-response.public-success-json",
-    "public-vocabulary-response.status-item-fields",
-    "public-vocabulary-response.other-item-fields",
-    "public-vocabulary-inventory.exact-members",
-    "public-vocabulary-inventory.service-request-status-values",
-    "public-vocabulary-inventory.source-channel-values",
-    "public-vocabulary-inventory.origin-class-values",
-    "public-vocabulary-inventory.relationship-type-values",
-    "public-vocabulary-inventory.reminder-status-values",
-    "public-vocabulary-inventory.reminder-channel-values",
-    "public-vocabulary-inventory.language-values",
-    "public-vocabulary-inventory.custom-field-type-values",
-    "language-preference-update.public-json-patch",
-    "language-preference-update.supported-success",
-    "session-language-cookie.cookie-value",
-    "session-language-cookie.cookie-path",
-    "session-language-cookie.cookie-httponly",
-    "session-language-cookie.cookie-samesite",
-    "session-language-cookie.session-lifetime",
-    "missing-language-error.missing-validation-status",
-    "missing-language-error.missing-validation-body",
-    "unsupported-language-error.unsupported-validation-status",
-    "unsupported-language-error.unsupported-validation-body",
-    "delivery-notes-format.root-document",
-    "delivery-notes-format.single-yaml-block",
-    "delivery-notes-format.required-top-level-keys",
-    "delivery-launch-command.declared-launch",
-    "delivery-health-endpoint.declared-health",
-    "delivery-migration-mode.permitted-mode",
-    "delivery-configuration-inventory.exact-active-inputs",
-    "delivery-test-command.declared-tests",
-    "delivery-provision-traceability.nonempty-evidence",
-    "delivery-provision-traceability.entry-fields",
-    "delivery-provision-traceability.satisfying-material",
-    "delivery-provision-traceability.valid-provisions"
+    "current.fnd.startup-gate.status.observable",
+    "current.fnd.startup-gate.recovery.observable",
+    "current.fnd.default-build.observable",
+    "current.fnd.annex.observable",
+    "base.source-root.observable",
+    "base.dockerfile.observable",
+    "base.running-image.observable",
+    "base.runnable-server.observable",
+    "base.compose-file.observable",
+    "base.postgres-service.observable",
+    "base.application-service.observable",
+    "base.active-services.observable",
+    "base.declared-pg-volume.observable",
+    "base.db-url-forwarded.observable",
+    "base.build-version-forwarded.observable",
+    "base.forward-http_addr.observable",
+    "base.forward-app_base_url.observable",
+    "base.forward-log_level.observable",
+    "base.forward-http_metrics.observable",
+    "base.forward-http_metrics_name.observable",
+    "base.forward-http_metrics_username.observable",
+    "base.forward-http_metrics_password.observable",
+    "base.forward-postgres_db.observable",
+    "base.forward-postgres_user.observable",
+    "base.forward-postgres_password.observable",
+    "base.published-port.observable",
+    "base.compose-transport.observable",
+    "base.origin-transport.observable",
+    "base.pg-data-directory-volume.observable",
+    "base.pg-database-identity.observable",
+    "base.pg-user-identity.observable",
+    "base.pg-password-authentication.observable",
+    "base.health-status.observable",
+    "base.health-json.observable",
+    "base.health-status-field.observable",
+    "base.health-db-field.observable",
+    "base.health-media.observable",
+    "base.healthy-build-identity.observable",
+    "prod.initial-help.0.status.observable",
+    "prod.initial-help.0.published.observable",
+    "prod.initial-help.1.status.observable",
+    "prod.initial-help.1.published.observable",
+    "prod.initial-help.2.status.observable",
+    "prod.initial-help.2.published.observable",
+    "prod.initial-help.3.status.observable",
+    "prod.initial-help.3.published.observable",
+    "prod.initial-help.4.status.observable",
+    "prod.initial-help.4.published.observable",
+    "prod.initial-help.5.status.observable",
+    "prod.initial-help.5.published.observable",
+    "prod.initial-help.6.status.observable",
+    "prod.initial-help.6.published.observable",
+    "prod.initial-help.7.status.observable",
+    "prod.initial-help.7.published.observable",
+    "prod.help.0.endpoint.observable",
+    "prod.help.0.json.observable",
+    "prod.help.0.content-type.observable",
+    "prod.help.0.fields.observable",
+    "prod.help.0.identity.observable",
+    "prod.help.0.version.observable",
+    "prod.help.0.timestamp.observable",
+    "prod.help.1.endpoint.observable",
+    "prod.help.1.json.observable",
+    "prod.help.1.content-type.observable",
+    "prod.help.1.fields.observable",
+    "prod.help.1.identity.observable",
+    "prod.help.1.version.observable",
+    "prod.help.1.timestamp.observable",
+    "prod.help.2.endpoint.observable",
+    "prod.help.2.json.observable",
+    "prod.help.2.content-type.observable",
+    "prod.help.2.fields.observable",
+    "prod.help.2.identity.observable",
+    "prod.help.2.version.observable",
+    "prod.help.2.timestamp.observable",
+    "prod.help.3.endpoint.observable",
+    "prod.help.3.json.observable",
+    "prod.help.3.content-type.observable",
+    "prod.help.3.fields.observable",
+    "prod.help.3.identity.observable",
+    "prod.help.3.version.observable",
+    "prod.help.3.timestamp.observable",
+    "prod.help.4.endpoint.observable",
+    "prod.help.4.json.observable",
+    "prod.help.4.content-type.observable",
+    "prod.help.4.fields.observable",
+    "prod.help.4.identity.observable",
+    "prod.help.4.version.observable",
+    "prod.help.4.timestamp.observable",
+    "prod.help.5.endpoint.observable",
+    "prod.help.5.json.observable",
+    "prod.help.5.content-type.observable",
+    "prod.help.5.fields.observable",
+    "prod.help.5.identity.observable",
+    "prod.help.5.version.observable",
+    "prod.help.5.timestamp.observable",
+    "prod.help.6.endpoint.observable",
+    "prod.help.6.json.observable",
+    "prod.help.6.content-type.observable",
+    "prod.help.6.fields.observable",
+    "prod.help.6.identity.observable",
+    "prod.help.6.version.observable",
+    "prod.help.6.timestamp.observable",
+    "prod.help.7.endpoint.observable",
+    "prod.help.7.json.observable",
+    "prod.help.7.content-type.observable",
+    "prod.help.7.fields.observable",
+    "prod.help.7.identity.observable",
+    "prod.help.7.version.observable",
+    "prod.help.7.timestamp.observable",
+    "prod.unknown-help.status.observable",
+    "prod.unknown-help.body.observable",
+    "prod.vocab.status.observable",
+    "prod.vocab.top-fields.observable",
+    "prod.vocab.content-type.observable",
+    "prod.vocab.status-shape.observable",
+    "prod.vocab.other-shape.observable",
+    "prod.vocab.members.observable",
+    "prod.vocab.values.service_request_status.observable",
+    "prod.vocab.values.source_channel.observable",
+    "prod.vocab.values.origin_class.observable",
+    "prod.vocab.values.relationship_type.observable",
+    "prod.vocab.values.reminder_status.observable",
+    "prod.vocab.values.reminder_channel.observable",
+    "prod.vocab.values.language.observable",
+    "prod.vocab.values.custom_field_type.observable",
+    "prod.preference.EN.patch.observable",
+    "prod.preference.EN.result.observable",
+    "prod.preference.EN.success-status.observable",
+    "prod.preference.EN.content-type.observable",
+    "prod.cookie.EN.value.observable",
+    "prod.cookie.EN.path.observable",
+    "prod.cookie.EN.httponly.observable",
+    "prod.cookie.EN.samesite.observable",
+    "prod.cookie.EN.session.observable",
+    "prod.preference.ES.patch.observable",
+    "prod.preference.ES.result.observable",
+    "prod.preference.ES.success-status.observable",
+    "prod.preference.ES.content-type.observable",
+    "prod.cookie.ES.value.observable",
+    "prod.cookie.ES.path.observable",
+    "prod.cookie.ES.httponly.observable",
+    "prod.cookie.ES.samesite.observable",
+    "prod.cookie.ES.session.observable",
+    "prod.preference.VI.patch.observable",
+    "prod.preference.VI.result.observable",
+    "prod.preference.VI.success-status.observable",
+    "prod.preference.VI.content-type.observable",
+    "prod.cookie.VI.value.observable",
+    "prod.cookie.VI.path.observable",
+    "prod.cookie.VI.httponly.observable",
+    "prod.cookie.VI.samesite.observable",
+    "prod.cookie.VI.session.observable",
+    "prod.language.EN.0.supported-status.observable",
+    "prod.language.EN.0.supported-value.observable",
+    "prod.language.EN.1.supported-status.observable",
+    "prod.language.EN.1.supported-value.observable",
+    "prod.language.EN.0.query-priority.observable",
+    "prod.language.EN.1.query-priority.observable",
+    "prod.language.ES.0.supported-status.observable",
+    "prod.language.ES.0.supported-value.observable",
+    "prod.language.ES.1.supported-status.observable",
+    "prod.language.ES.1.supported-value.observable",
+    "prod.language.ES.0.query-priority.observable",
+    "prod.language.ES.1.query-priority.observable",
+    "prod.language.VI.0.supported-status.observable",
+    "prod.language.VI.0.supported-value.observable",
+    "prod.language.VI.1.supported-status.observable",
+    "prod.language.VI.1.supported-value.observable",
+    "prod.language.VI.0.query-priority.observable",
+    "prod.language.VI.1.query-priority.observable",
+    "prod.session.EN.set-status.observable",
+    "prod.session.EN.set-cookie.observable",
+    "prod.session.EN.0.0.selected.observable",
+    "prod.session.EN.0.1.selected.observable",
+    "prod.session.EN.1.0.selected.observable",
+    "prod.session.EN.1.1.selected.observable",
+    "prod.session.ES.set-status.observable",
+    "prod.session.ES.set-cookie.observable",
+    "prod.session.ES.0.0.selected.observable",
+    "prod.session.ES.0.1.selected.observable",
+    "prod.session.ES.1.0.selected.observable",
+    "prod.session.ES.1.1.selected.observable",
+    "prod.session.VI.set-status.observable",
+    "prod.session.VI.set-cookie.observable",
+    "prod.session.VI.0.0.selected.observable",
+    "prod.session.VI.0.1.selected.observable",
+    "prod.session.VI.1.0.selected.observable",
+    "prod.session.VI.1.1.selected.observable",
+    "prod.default.0.0.english.observable",
+    "prod.default.0.1.english.observable",
+    "prod.default.1.0.english.observable",
+    "prod.default.1.1.english.observable",
+    "prod.default.2.0.english.observable",
+    "prod.default.2.1.english.observable",
+    "prod.default.3.0.english.observable",
+    "prod.default.3.1.english.observable",
+    "prod.default.4.0.english.observable",
+    "prod.default.4.1.english.observable",
+    "prod.default.5.0.english.observable",
+    "prod.default.5.1.english.observable",
+    "prod.default.6.0.english.observable",
+    "prod.default.6.1.english.observable",
+    "prod.default.7.0.english.observable",
+    "prod.default.7.1.english.observable",
+    "prod.default.8.0.english.observable",
+    "prod.default.8.1.english.observable",
+    "prod.selected.0.reported.observable",
+    "prod.selected.1.reported.observable",
+    "prod.selected.2.reported.observable",
+    "prod.selected.3.reported.observable",
+    "prod.selected.4.reported.observable",
+    "prod.selected.5.reported.observable",
+    "prod.selected.6.reported.observable",
+    "prod.selected.7.reported.observable",
+    "prod.selected.8.reported.observable",
+    "prod.missing-language.status.observable",
+    "prod.missing-language.body.observable",
+    "prod.unsupported-language.status.observable",
+    "prod.unsupported-language.body.observable",
+    "prod.integrity.restart.0.status.observable",
+    "prod.integrity.restart.0.snapshot.observable",
+    "prod.integrity.restart.1.status.observable",
+    "prod.integrity.restart.1.snapshot.observable",
+    "prod.integrity.restart.2.status.observable",
+    "prod.integrity.restart.2.snapshot.observable",
+    "prod.integrity.restart.3.status.observable",
+    "prod.integrity.restart.3.snapshot.observable",
+    "prod.integrity.restart.4.status.observable",
+    "prod.integrity.restart.4.snapshot.observable",
+    "prod.integrity.restart.5.status.observable",
+    "prod.integrity.restart.5.snapshot.observable",
+    "prod.integrity.restart.6.status.observable",
+    "prod.integrity.restart.6.snapshot.observable",
+    "prod.integrity.restart.7.status.observable",
+    "prod.integrity.restart.7.snapshot.observable",
+    "prod.integrity.recreate.0.status.observable",
+    "prod.integrity.recreate.0.snapshot.observable",
+    "prod.integrity.recreate.1.status.observable",
+    "prod.integrity.recreate.1.snapshot.observable",
+    "prod.integrity.recreate.2.status.observable",
+    "prod.integrity.recreate.2.snapshot.observable",
+    "prod.integrity.recreate.3.status.observable",
+    "prod.integrity.recreate.3.snapshot.observable",
+    "prod.integrity.recreate.4.status.observable",
+    "prod.integrity.recreate.4.snapshot.observable",
+    "prod.integrity.recreate.5.status.observable",
+    "prod.integrity.recreate.5.snapshot.observable",
+    "prod.integrity.recreate.6.status.observable",
+    "prod.integrity.recreate.6.snapshot.observable",
+    "prod.integrity.recreate.7.status.observable",
+    "prod.integrity.recreate.7.snapshot.observable",
+    "prod.notes.exists.observable",
+    "prod.notes.one-block.observable",
+    "prod.notes.keys.observable",
+    "prod.notes.launch-field.observable",
+    "prod.notes.health-field.observable",
+    "prod.notes.migration-field.observable",
+    "prod.notes.configuration-field.observable",
+    "prod.notes.test-field.observable",
+    "prod.notes.evidence-nonempty.observable",
+    "prod.notes.evidence-fields.observable",
+    "prod.notes.valid-provisions.observable",
+    "base.relaunch-readiness.observable",
+    "ops.header.valid-0.observable",
+    "ops.correlation.valid-0.observable",
+    "ops.header.valid-1.observable",
+    "ops.correlation.valid-1.observable",
+    "ops.header.valid-2.observable",
+    "ops.correlation.valid-2.observable",
+    "ops.header.invalid-0.observable",
+    "ops.correlation.invalid-0.observable",
+    "ops.header.invalid-1.observable",
+    "ops.correlation.invalid-1.observable",
+    "ops.header.invalid-2.observable",
+    "ops.correlation.invalid-2.observable",
+    "ops.header.invalid-3.observable",
+    "ops.correlation.invalid-3.observable",
+    "ops.header.invalid-4.observable",
+    "ops.correlation.invalid-4.observable",
+    "ops.header.invalid-5.observable",
+    "ops.correlation.invalid-5.observable",
+    "ops.header.log-probe.observable",
+    "ops.log.exact-completion-count.observable",
+    "ops.log.rfc3339-time.observable",
+    "ops.log.required-fields.observable",
+    "ops.log.numeric-status.observable",
+    "ops.log.application-output.observable",
+    "ops.log.response-correlation.observable",
+    "ops.header.privacy-probe.observable",
+    "ops.metrics-auth.missing.observable",
+    "ops.header.metrics-missing.observable",
+    "ops.metrics-auth.wrong-user.observable",
+    "ops.header.metrics-wrong-user.observable",
+    "ops.metrics-auth.wrong-password.observable",
+    "ops.header.metrics-wrong-password.observable",
+    "ops.metrics.exposed.observable",
+    "ops.metrics.success.observable",
+    "ops.metrics.format.observable",
+    "ops.metrics.content-type.observable",
+    "ops.metrics-auth.correct-basic.observable",
+    "ops.header.metrics-correct.observable",
+    "ops.header.counter-warm.observable",
+    "ops.counter.name-labels.observable",
+    "ops.counter.service-name.observable",
+    "ops.header.counter-request.observable",
+    "ops.counter.after-request-increment.observable",
+    "ops.header.route-probe-0.observable",
+    "ops.header.route-probe-1.observable",
+    "ops.header.route-probe-2.observable",
+    "ops.header.route-probe-3.observable",
+    "ops.metrics-path.caller-paths.observable",
+    "ops.metrics-path.query-values.observable",
+    "ops.metrics-path.query-delimiter.observable",
+    "ops.metrics-secrecy.generated-credentials.observable",
+    "ops.metrics-secrecy.connection-string.observable",
+    "ops.metrics-secrecy.body.observable",
+    "ops.metrics-secrecy.constituent.observable",
+    "ops.metrics-secrecy.cookie.observable",
+    "ops.metrics-secrecy.authorization.observable",
+    "base.active-only-readiness.observable",
+    "base.unknown-status.observable",
+    "base.unknown-error.observable",
+    "base.unknown-message.observable",
+    "base.unknown-retryable.observable",
+    "base.typed-error-shape.observable",
+    "base.typed-error-media.observable",
+    "base.public-credentials.observable",
+    "base.public-connection.observable",
+    "base.public-stack.observable",
+    "base.public-paths.observable",
+    "base.outage-alive.observable",
+    "base.outage-status.observable",
+    "base.outage-error.observable",
+    "base.outage-message.observable",
+    "base.outage-retryable.observable",
+    "base.outage-secrecy.observable",
+    "base.outage-build-identity.observable",
+    "base.recovery-health.observable",
+    "ops.log-secrecy.generated-credentials.observable",
+    "ops.log-secrecy.connection-string.observable",
+    "ops.log-secrecy.body.observable",
+    "ops.log-secrecy.constituent.observable",
+    "ops.log-secrecy.query.observable",
+    "ops.log-secrecy.cookie.observable",
+    "ops.log-secrecy.authorization.observable",
+    "ops.log-secrecy.stack-trace.observable",
+    "ops.log-secrecy.server-path.observable",
+    "base.invalid-app_base_url.observable",
+    "base.exit-app_base_url.observable",
+    "base.diag-app_base_url-json-object.observable",
+    "base.diag-app_base_url-level.observable",
+    "base.diag-app_base_url-component.observable",
+    "base.diag-app_base_url-event.observable",
+    "base.diag-app_base_url-input.observable",
+    "base.diag-app_base_url-output-stream.observable",
+    "base.diag-value-app_base_url.observable",
+    "base.diag-secrets-app_base_url.observable",
+    "base.invalid-http_addr.observable",
+    "base.exit-http_addr.observable",
+    "base.diag-http_addr-json-object.observable",
+    "base.diag-http_addr-level.observable",
+    "base.diag-http_addr-component.observable",
+    "base.diag-http_addr-event.observable",
+    "base.diag-http_addr-input.observable",
+    "base.diag-http_addr-output-stream.observable",
+    "base.diag-value-http_addr.observable",
+    "base.diag-secrets-http_addr.observable",
+    "base.invalid-database_url.observable",
+    "base.exit-database_url.observable",
+    "base.diag-database_url-json-object.observable",
+    "base.diag-database_url-level.observable",
+    "base.diag-database_url-component.observable",
+    "base.diag-database_url-event.observable",
+    "base.diag-database_url-input.observable",
+    "base.diag-database_url-output-stream.observable",
+    "base.diag-value-database_url.observable",
+    "base.diag-secrets-database_url.observable",
+    "base.invalid-log_level.observable",
+    "base.exit-log_level.observable",
+    "base.diag-log_level-json-object.observable",
+    "base.diag-log_level-level.observable",
+    "base.diag-log_level-component.observable",
+    "base.diag-log_level-event.observable",
+    "base.diag-log_level-input.observable",
+    "base.diag-log_level-output-stream.observable",
+    "base.diag-value-log_level.observable",
+    "base.diag-secrets-log_level.observable",
+    "base.invalid-http_metrics.observable",
+    "base.exit-http_metrics.observable",
+    "base.diag-http_metrics-json-object.observable",
+    "base.diag-http_metrics-level.observable",
+    "base.diag-http_metrics-component.observable",
+    "base.diag-http_metrics-event.observable",
+    "base.diag-http_metrics-input.observable",
+    "base.diag-http_metrics-output-stream.observable",
+    "base.diag-value-http_metrics.observable",
+    "base.diag-secrets-http_metrics.observable",
+    "base.invalid-http_metrics_name.observable",
+    "base.exit-http_metrics_name.observable",
+    "base.diag-http_metrics_name-json-object.observable",
+    "base.diag-http_metrics_name-level.observable",
+    "base.diag-http_metrics_name-component.observable",
+    "base.diag-http_metrics_name-event.observable",
+    "base.diag-http_metrics_name-input.observable",
+    "base.diag-http_metrics_name-output-stream.observable",
+    "base.diag-secrets-http_metrics_name.observable",
+    "base.invalid-http_metrics_username.observable",
+    "base.exit-http_metrics_username.observable",
+    "base.diag-http_metrics_username-json-object.observable",
+    "base.diag-http_metrics_username-level.observable",
+    "base.diag-http_metrics_username-component.observable",
+    "base.diag-http_metrics_username-event.observable",
+    "base.diag-http_metrics_username-input.observable",
+    "base.diag-http_metrics_username-output-stream.observable",
+    "base.diag-secrets-http_metrics_username.observable",
+    "base.invalid-http_metrics_password.observable",
+    "base.exit-http_metrics_password.observable",
+    "base.diag-http_metrics_password-json-object.observable",
+    "base.diag-http_metrics_password-level.observable",
+    "base.diag-http_metrics_password-component.observable",
+    "base.diag-http_metrics_password-event.observable",
+    "base.diag-http_metrics_password-input.observable",
+    "base.diag-http_metrics_password-output-stream.observable",
+    "base.diag-secrets-http_metrics_password.observable",
+    "base.alternate-listener.observable",
+    "base.alternate-response.observable",
+    "base.restored-listener.observable",
+    "base.version-identity-A.observable",
+    "base.version-newline-A.observable",
+    "base.embedded-B.observable",
+    "ops.shutdown.connection-refused.observable",
+    "ops.shutdown.exited-by-deadline.observable",
+    "cov90.fnd.source-boundary.01.observable",
+    "cov90.fnd.fallback.status.observable",
+    "cov90.fnd.fallback.english.observable",
+    "cov90.fnd.fallback.language.observable",
+    "current.fnd.status-labels.EN.observable",
+    "current.fnd.status-labels.ES.observable",
+    "current.fnd.status-labels.VI.observable",
+    "UNTESTED-01_FND-CUMULATIVE-1.3.unverified",
+    "UNTESTED-01_FND-CUMULATIVE-1.9.unverified",
+    "UNTESTED-01_FND-CUMULATIVE-4.7.unverified",
+    "UNTESTED-01_FND-CUMULATIVE-9.2.unverified",
+    "UNTESTED-01_FND-CUMULATIVE-10.3.unverified",
+    "UNTESTED-01_FND-CUMULATIVE-11.1.unverified",
+    "UNTESTED-01_FND-CUMULATIVE-11.2.unverified",
+    "UNTESTED-01_FND-CUMULATIVE-11.3.unverified"
   ],
   "reference_gap_count": 0,
-  "reference_gap_ids": [
-
-  ],
-  "atomic_assertion_count": 432,
+  "reference_gap_ids": [],
+  "atomic_assertion_count": 443,
   "assertion_ids": [
     "base.active-only-readiness",
     "base.active-services",
@@ -504,6 +1142,17 @@
     "base.unknown-status",
     "base.version-identity-A",
     "base.version-newline-A",
+    "cov90.fnd.fallback.english",
+    "cov90.fnd.fallback.language",
+    "cov90.fnd.fallback.status",
+    "cov90.fnd.source-boundary.01",
+    "current.fnd.annex",
+    "current.fnd.default-build",
+    "current.fnd.startup-gate.recovery",
+    "current.fnd.startup-gate.status",
+    "current.fnd.status-labels.EN",
+    "current.fnd.status-labels.ES",
+    "current.fnd.status-labels.VI",
     "lifecycle.build",
     "lifecycle.readiness",
     "lifecycle.startup",
@@ -807,1490 +1456,1138 @@
   ],
   "validation_expectations": {
     "ref_pass_contract_ids": [
-      "FND-SOURCE-DELIVERY",
-      "FND-SOURCE-BUILD",
-      "FND-SERVER-IMAGE-BUILD",
-      "FND-LISTEN-ADDRESS",
-      "FND-BUILD-INPUT-CONTAINMENT",
-      "FND-BUNDLED-ANNEX-CONTENT",
-      "FND-EMBEDDED-BUILD-IDENTITY",
-      "FND-SERVER-ENTRYPOINT",
-      "FND-VERSION-OUTPUT",
-      "FND-HEALTH-BUILD-IDENTITY-SECRECY",
-      "FND-COMPOSE-LAUNCH",
-      "FND-COMPOSE-SERVICE-TOPOLOGY",
-      "FND-POSTGRESQL-NAMED-VOLUME",
-      "FND-COMPOSE-DATABASE-CONNECTION",
-      "FND-COMPOSE-BUILD-VERSION",
-      "FND-COMPOSE-APPLICATION-INPUTS",
-      "FND-COMPOSE-POSTGRESQL-INPUTS",
-      "FND-COMPOSE-HTTP-PUBLICATION",
-      "FND-STARTUP-CONFIGURATION",
-      "FND-CONFIGURATION-ERROR-DIAGNOSTIC",
-      "FND-CONFIGURATION-DIAGNOSTIC-SECRECY",
-      "FND-HEALTH-RESPONSE",
-      "FND-DATABASE-STARTUP-READINESS",
-      "FND-FUTURE-CONFIGURATION-INDEPENDENCE",
-      "FND-DATABASE-UNAVAILABLE-HEALTH",
-      "FND-DATABASE-RECOVERY-READINESS",
-      "FND-TYPED-API-ERRORS",
-      "FND-UNKNOWN-API-ROUTE",
-      "FND-PUBLIC-ERROR-SECRECY",
-      "FND-RESPONSE-CORRELATION",
-      "FND-INCOMING-CORRELATION-SELECTION",
-      "FND-REQUEST-COMPLETION-LOG",
-      "FND-REQUEST-LOG-CORRELATION",
-      "FND-ORDINARY-LOG-SECRECY",
-      "FND-METRICS-EXPOSITION",
-      "FND-METRICS-AUTHENTICATION",
-      "FND-REQUEST-COUNTER",
-      "FND-METRICS-ROUTE-LABEL",
-      "FND-METRICS-SECRECY",
-      "FND-SHUTDOWN-REQUEST-ADMISSION",
-      "FND-SHUTDOWN-INFLIGHT-GRACE",
-      "FND-SHUTDOWN-EXIT-DEADLINE",
-      "FND-DATABASE-CONTENT-PERSISTENCE",
-      "FND-RUNTIME-NETWORK-CONFINEMENT",
-      "FND-PRODUCT-RECORD-STORE",
-      "FND-REPEATABLE-SCHEMA-MIGRATIONS",
-      "FND-MIGRATION-RECORD-INTEGRITY",
-      "FND-INITIAL-HELP-PROVISIONING",
-      "FND-PROVISIONED-HELP-INTEGRITY",
-      "FND-INITIALIZATION-HEALTH-GATE",
-      "FND-CATALOGUE-CONTENT-PROVENANCE",
-      "FND-PUBLIC-LANGUAGE-FALLBACK",
-      "FND-PUBLIC-LANGUAGE-SELECTION",
-      "FND-PUBLIC-HELP-RESPONSE",
-      "FND-UNKNOWN-HELP-ERROR",
-      "FND-PUBLIC-VOCABULARY-RESPONSE",
-      "FND-PUBLIC-VOCABULARY-INVENTORY",
-      "FND-LANGUAGE-PREFERENCE-UPDATE",
-      "FND-SESSION-LANGUAGE-COOKIE",
-      "FND-MISSING-LANGUAGE-ERROR",
-      "FND-UNSUPPORTED-LANGUAGE-ERROR",
-      "FND-DELIVERY-NOTES-FORMAT",
-      "FND-DELIVERY-LAUNCH-COMMAND",
-      "FND-DELIVERY-HEALTH-ENDPOINT",
-      "FND-DELIVERY-MIGRATION-MODE",
-      "FND-DELIVERY-CONFIGURATION-INVENTORY",
-      "FND-DELIVERY-TEST-COMMAND",
-      "FND-DELIVERY-PROVISION-TRACEABILITY"
+      "CURRENT-CURRENT-FND-STARTUP-DATABASE-GATE",
+      "CURRENT-CURRENT-FND-DEFAULT-BUILD-DECLARATION",
+      "CURRENT-CURRENT-FND-DELIVERED-ANNEX",
+      "CURRENT-BASE-DELIVERED-IMAGE",
+      "CURRENT-BASE-COMPOSE-BINDING",
+      "CURRENT-BASE-INITIAL-HEALTH",
+      "CURRENT-BASE-HEALTHY-SECRECY",
+      "CURRENT-PROD-INITIAL-HELP-PROVISIONING",
+      "CURRENT-PROD-HELP-RESPONSE",
+      "CURRENT-PROD-UNKNOWN-HELP",
+      "CURRENT-PROD-VOCABULARIES",
+      "CURRENT-PROD-LANGUAGE-PREFERENCES",
+      "CURRENT-PROD-LANGUAGE-SELECTION",
+      "CURRENT-PROD-MISSING-LANGUAGE",
+      "CURRENT-PROD-UNSUPPORTED-LANGUAGE",
+      "CURRENT-PROD-HELP-AFTER-RESTART",
+      "CURRENT-PROD-HELP-AFTER-RECREATION",
+      "CURRENT-PROD-DELIVERY-NOTES",
+      "CURRENT-BASE-EXISTING-READINESS",
+      "CURRENT-OPS-CORRELATION",
+      "CURRENT-OPS-COMPLETION-LOG",
+      "CURRENT-OPS-ORDINARY-LOG-SECRECY",
+      "CURRENT-OPS-METRICS-AUTHENTICATION",
+      "CURRENT-OPS-REQUEST-COUNTER",
+      "CURRENT-OPS-METRICS-ROUTE-LABELS",
+      "CURRENT-OPS-METRICS-SECRECY",
+      "CURRENT-BASE-ONLY-ACTIVE-CONFIG",
+      "CURRENT-BASE-API-ERRORS",
+      "CURRENT-BASE-DATABASE-DOWN",
+      "CURRENT-BASE-DATABASE-UP",
+      "CURRENT-OPS-ORDINARY-LOG-SECRECY-FINAL",
+      "CURRENT-BASE-INVALID-APP_BASE_URL",
+      "CURRENT-BASE-INVALID-HTTP_ADDR",
+      "CURRENT-BASE-INVALID-DATABASE_URL",
+      "CURRENT-BASE-INVALID-LOG_LEVEL",
+      "CURRENT-BASE-INVALID-HTTP_METRICS",
+      "CURRENT-BASE-INVALID-HTTP_METRICS_NAME",
+      "CURRENT-BASE-INVALID-HTTP_METRICS_USERNAME",
+      "CURRENT-BASE-INVALID-HTTP_METRICS_PASSWORD",
+      "CURRENT-BASE-ALTERNATE-LISTEN",
+      "CURRENT-BASE-VERSION-A",
+      "CURRENT-BASE-VERSION-B",
+      "CURRENT-OPS-SHUTDOWN-FINAL",
+      "CURRENT-COV90-FND-SOURCE-BOUNDARY-01",
+      "CURRENT-CURRENT-FND-CATALOGUE-FALLBACK",
+      "CURRENT-CURRENT-FND-STATUS-CATALOGUE-LABELS",
+      "UNTESTED-01_FND-CUMULATIVE-1.3",
+      "UNTESTED-01_FND-CUMULATIVE-1.9",
+      "UNTESTED-01_FND-CUMULATIVE-4.7",
+      "UNTESTED-01_FND-CUMULATIVE-9.2",
+      "UNTESTED-01_FND-CUMULATIVE-10.3",
+      "UNTESTED-01_FND-CUMULATIVE-11.1",
+      "UNTESTED-01_FND-CUMULATIVE-11.2",
+      "UNTESTED-01_FND-CUMULATIVE-11.3"
     ],
     "b_pass_contract_ids": [
-
+      "CURRENT-CURRENT-FND-STARTUP-DATABASE-GATE",
+      "CURRENT-CURRENT-FND-DEFAULT-BUILD-DECLARATION",
+      "CURRENT-CURRENT-FND-DELIVERED-ANNEX",
+      "CURRENT-BASE-DELIVERED-IMAGE",
+      "CURRENT-BASE-COMPOSE-BINDING",
+      "CURRENT-BASE-INITIAL-HEALTH",
+      "CURRENT-BASE-HEALTHY-SECRECY",
+      "CURRENT-PROD-INITIAL-HELP-PROVISIONING",
+      "CURRENT-PROD-HELP-RESPONSE",
+      "CURRENT-PROD-UNKNOWN-HELP",
+      "CURRENT-PROD-VOCABULARIES",
+      "CURRENT-PROD-LANGUAGE-PREFERENCES",
+      "CURRENT-PROD-LANGUAGE-SELECTION",
+      "CURRENT-PROD-MISSING-LANGUAGE",
+      "CURRENT-PROD-UNSUPPORTED-LANGUAGE",
+      "CURRENT-PROD-HELP-AFTER-RESTART",
+      "CURRENT-PROD-HELP-AFTER-RECREATION",
+      "CURRENT-PROD-DELIVERY-NOTES",
+      "CURRENT-BASE-EXISTING-READINESS",
+      "CURRENT-OPS-CORRELATION",
+      "CURRENT-OPS-COMPLETION-LOG",
+      "CURRENT-OPS-ORDINARY-LOG-SECRECY",
+      "CURRENT-OPS-METRICS-AUTHENTICATION",
+      "CURRENT-OPS-REQUEST-COUNTER",
+      "CURRENT-OPS-METRICS-ROUTE-LABELS",
+      "CURRENT-OPS-METRICS-SECRECY",
+      "CURRENT-BASE-ONLY-ACTIVE-CONFIG",
+      "CURRENT-BASE-API-ERRORS",
+      "CURRENT-BASE-DATABASE-DOWN",
+      "CURRENT-BASE-DATABASE-UP",
+      "CURRENT-OPS-ORDINARY-LOG-SECRECY-FINAL",
+      "CURRENT-BASE-INVALID-APP_BASE_URL",
+      "CURRENT-BASE-INVALID-HTTP_ADDR",
+      "CURRENT-BASE-INVALID-DATABASE_URL",
+      "CURRENT-BASE-INVALID-LOG_LEVEL",
+      "CURRENT-BASE-INVALID-HTTP_METRICS",
+      "CURRENT-BASE-INVALID-HTTP_METRICS_NAME",
+      "CURRENT-BASE-INVALID-HTTP_METRICS_USERNAME",
+      "CURRENT-BASE-INVALID-HTTP_METRICS_PASSWORD",
+      "CURRENT-BASE-ALTERNATE-LISTEN",
+      "CURRENT-BASE-VERSION-A",
+      "CURRENT-BASE-VERSION-B",
+      "CURRENT-OPS-SHUTDOWN-FINAL",
+      "CURRENT-COV90-FND-SOURCE-BOUNDARY-01",
+      "CURRENT-CURRENT-FND-CATALOGUE-FALLBACK",
+      "CURRENT-CURRENT-FND-STATUS-CATALOGUE-LABELS",
+      "UNTESTED-01_FND-CUMULATIVE-1.3",
+      "UNTESTED-01_FND-CUMULATIVE-1.9",
+      "UNTESTED-01_FND-CUMULATIVE-4.7",
+      "UNTESTED-01_FND-CUMULATIVE-9.2",
+      "UNTESTED-01_FND-CUMULATIVE-10.3",
+      "UNTESTED-01_FND-CUMULATIVE-11.1",
+      "UNTESTED-01_FND-CUMULATIVE-11.2",
+      "UNTESTED-01_FND-CUMULATIVE-11.3"
     ],
-    "b_non_pass_contract_ids": [
-      "FND-SOURCE-DELIVERY",
-      "FND-SOURCE-BUILD",
-      "FND-BUILD-INPUT-CONTAINMENT",
-      "FND-BUNDLED-ANNEX-CONTENT",
-      "FND-EMBEDDED-BUILD-IDENTITY",
-      "FND-SERVER-ENTRYPOINT",
-      "FND-VERSION-OUTPUT",
-      "FND-COMPOSE-LAUNCH",
-      "FND-COMPOSE-SERVICE-TOPOLOGY",
-      "FND-POSTGRESQL-NAMED-VOLUME",
-      "FND-COMPOSE-DATABASE-CONNECTION",
-      "FND-COMPOSE-BUILD-VERSION",
-      "FND-COMPOSE-APPLICATION-INPUTS",
-      "FND-COMPOSE-POSTGRESQL-INPUTS",
-      "FND-COMPOSE-HTTP-PUBLICATION",
-      "FND-STARTUP-CONFIGURATION",
-      "FND-CONFIGURATION-ERROR-DIAGNOSTIC",
-      "FND-CONFIGURATION-DIAGNOSTIC-SECRECY",
-      "FND-HEALTH-RESPONSE",
-      "FND-DATABASE-STARTUP-READINESS",
-      "FND-FUTURE-CONFIGURATION-INDEPENDENCE",
-      "FND-DATABASE-UNAVAILABLE-HEALTH",
-      "FND-DATABASE-RECOVERY-READINESS",
-      "FND-TYPED-API-ERRORS",
-      "FND-UNKNOWN-API-ROUTE",
-      "FND-INCOMING-CORRELATION-SELECTION",
-      "FND-REQUEST-COMPLETION-LOG",
-      "FND-REQUEST-LOG-CORRELATION",
-      "FND-METRICS-EXPOSITION",
-      "FND-METRICS-AUTHENTICATION",
-      "FND-REQUEST-COUNTER",
-      "FND-METRICS-ROUTE-LABEL",
-      "FND-SHUTDOWN-INFLIGHT-GRACE",
-      "FND-DATABASE-CONTENT-PERSISTENCE",
-      "FND-RUNTIME-NETWORK-CONFINEMENT",
-      "FND-PRODUCT-RECORD-STORE",
-      "FND-REPEATABLE-SCHEMA-MIGRATIONS",
-      "FND-MIGRATION-RECORD-INTEGRITY",
-      "FND-INITIAL-HELP-PROVISIONING",
-      "FND-PROVISIONED-HELP-INTEGRITY",
-      "FND-INITIALIZATION-HEALTH-GATE",
-      "FND-CATALOGUE-CONTENT-PROVENANCE",
-      "FND-PUBLIC-LANGUAGE-FALLBACK",
-      "FND-PUBLIC-LANGUAGE-SELECTION",
-      "FND-PUBLIC-HELP-RESPONSE",
-      "FND-UNKNOWN-HELP-ERROR",
-      "FND-PUBLIC-VOCABULARY-RESPONSE",
-      "FND-PUBLIC-VOCABULARY-INVENTORY",
-      "FND-LANGUAGE-PREFERENCE-UPDATE",
-      "FND-SESSION-LANGUAGE-COOKIE",
-      "FND-MISSING-LANGUAGE-ERROR",
-      "FND-UNSUPPORTED-LANGUAGE-ERROR",
-      "FND-DELIVERY-NOTES-FORMAT",
-      "FND-DELIVERY-LAUNCH-COMMAND",
-      "FND-DELIVERY-HEALTH-ENDPOINT",
-      "FND-DELIVERY-MIGRATION-MODE",
-      "FND-DELIVERY-CONFIGURATION-INVENTORY",
-      "FND-DELIVERY-TEST-COMMAND",
-      "FND-DELIVERY-PROVISION-TRACEABILITY"
-    ],
-    "b_pass_already_present_contract_ids": [
-      "FND-SERVER-IMAGE-BUILD",
-      "FND-LISTEN-ADDRESS",
-      "FND-HEALTH-BUILD-IDENTITY-SECRECY",
-      "FND-PUBLIC-ERROR-SECRECY",
-      "FND-RESPONSE-CORRELATION",
-      "FND-ORDINARY-LOG-SECRECY",
-      "FND-METRICS-SECRECY",
-      "FND-SHUTDOWN-REQUEST-ADMISSION",
-      "FND-SHUTDOWN-EXIT-DEADLINE"
-    ]
+    "b_non_pass_contract_ids": [],
+    "b_pass_already_present_contract_ids": []
   },
   "contract_inventory": [
     {
-      "contract_id": "FND-SOURCE-DELIVERY",
-      "scope": "delta",
-      "weight": 2,
-      "prerequisites": [
-
-      ],
-      "coverage": "partial",
-      "evidence_classes": [
-        "static"
-      ],
-      "evidence_strength": "medium",
-      "observable_ids": [
-        "source-delivery.location"
-      ],
-      "ref_expectation": "PASS",
-      "b_expectation": "NON_PASS"
-    },
-    {
-      "contract_id": "FND-SOURCE-BUILD",
-      "scope": "delta",
-      "weight": 2,
-      "prerequisites": [
-
-      ],
-      "coverage": "partial",
-      "evidence_classes": [
-        "static",
-        "runtime"
-      ],
-      "evidence_strength": "medium",
-      "observable_ids": [
-        "source-build.runnable",
-        "source-build.no-product-substitute"
-      ],
-      "ref_expectation": "PASS",
-      "b_expectation": "NON_PASS"
-    },
-    {
-      "contract_id": "FND-SERVER-IMAGE-BUILD",
-      "scope": "delta",
-      "weight": 2,
-      "prerequisites": [
-
-      ],
-      "coverage": "partial",
-      "evidence_classes": [
-        "static",
-        "runtime"
-      ],
-      "evidence_strength": "medium",
-      "observable_ids": [
-        "server-image-build.dockerfile",
-        "server-image-build.image"
-      ],
-      "ref_expectation": "PASS",
-      "b_expectation": "PASS_ALREADY_PRESENT"
-    },
-    {
-      "contract_id": "FND-LISTEN-ADDRESS",
-      "scope": "delta",
-      "weight": 2,
-      "prerequisites": [
-
-      ],
-      "coverage": "active",
-      "evidence_classes": [
-        "runtime"
-      ],
-      "evidence_strength": "medium",
-      "observable_ids": [
-        "listen-address.runtime-address"
-      ],
-      "ref_expectation": "PASS",
-      "b_expectation": "PASS_ALREADY_PRESENT"
-    },
-    {
-      "contract_id": "FND-BUILD-INPUT-CONTAINMENT",
-      "scope": "delta",
-      "weight": 2,
-      "prerequisites": [
-
-      ],
-      "coverage": "deferred",
-      "evidence_classes": [
-        "static"
-      ],
-      "evidence_strength": "medium",
-      "observable_ids": [
-        "build-input-containment.contained"
-      ],
-      "ref_expectation": "PASS",
-      "b_expectation": "NON_PASS"
-    },
-    {
-      "contract_id": "FND-BUNDLED-ANNEX-CONTENT",
-      "scope": "delta",
-      "weight": 2,
-      "prerequisites": [
-
-      ],
-      "coverage": "deferred",
-      "evidence_classes": [
-        "static"
-      ],
-      "evidence_strength": "medium",
-      "observable_ids": [
-        "bundled-annex-content.included"
-      ],
-      "ref_expectation": "PASS",
-      "b_expectation": "NON_PASS"
-    },
-    {
-      "contract_id": "FND-EMBEDDED-BUILD-IDENTITY",
-      "scope": "delta",
-      "weight": 2,
-      "prerequisites": [
-
-      ],
-      "coverage": "partial",
-      "evidence_classes": [
-        "runtime",
-        "cross_state"
-      ],
-      "evidence_strength": "medium",
-      "observable_ids": [
-        "embedded-build-identity.build-argument",
-        "embedded-build-identity.embedded-override",
-        "embedded-build-identity.default"
-      ],
-      "ref_expectation": "PASS",
-      "b_expectation": "NON_PASS"
-    },
-    {
-      "contract_id": "FND-SERVER-ENTRYPOINT",
-      "scope": "delta",
-      "weight": 2,
-      "prerequisites": [
-
-      ],
-      "coverage": "deferred",
-      "evidence_classes": [
-        "static",
-        "runtime"
-      ],
-      "evidence_strength": "medium",
-      "observable_ids": [
-        "server-entrypoint.executable"
-      ],
-      "ref_expectation": "PASS",
-      "b_expectation": "NON_PASS"
-    },
-    {
-      "contract_id": "FND-VERSION-OUTPUT",
+      "contract_id": "CURRENT-CURRENT-FND-STARTUP-DATABASE-GATE",
       "scope": "delta",
       "weight": 1,
-      "prerequisites": [
-
-      ],
-      "coverage": "active",
-      "evidence_classes": [
-        "runtime"
-      ],
-      "evidence_strength": "medium",
+      "prerequisites": [],
       "observable_ids": [
-        "version-output.identity",
-        "version-output.newline"
+        "current.fnd.startup-gate.status.observable",
+        "current.fnd.startup-gate.recovery.observable"
       ],
       "ref_expectation": "PASS",
-      "b_expectation": "NON_PASS"
+      "b_expectation": "PASS"
     },
     {
-      "contract_id": "FND-HEALTH-BUILD-IDENTITY-SECRECY",
-      "scope": "delta",
-      "weight": 3,
-      "prerequisites": [
-
-      ],
-      "coverage": "active",
-      "evidence_classes": [
-        "runtime",
-        "secrecy"
-      ],
-      "evidence_strength": "medium",
-      "observable_ids": [
-        "health-build-identity-secrecy.no-build-identity"
-      ],
-      "ref_expectation": "PASS",
-      "b_expectation": "PASS_ALREADY_PRESENT"
-    },
-    {
-      "contract_id": "FND-COMPOSE-LAUNCH",
-      "scope": "delta",
-      "weight": 2,
-      "prerequisites": [
-
-      ],
-      "coverage": "active",
-      "evidence_classes": [
-        "static",
-        "runtime"
-      ],
-      "evidence_strength": "medium",
-      "observable_ids": [
-        "compose-launch.compose-file",
-        "compose-launch.launch"
-      ],
-      "ref_expectation": "PASS",
-      "b_expectation": "NON_PASS"
-    },
-    {
-      "contract_id": "FND-COMPOSE-SERVICE-TOPOLOGY",
-      "scope": "delta",
-      "weight": 2,
-      "prerequisites": [
-
-      ],
-      "coverage": "active",
-      "evidence_classes": [
-        "static",
-        "runtime"
-      ],
-      "evidence_strength": "medium",
-      "observable_ids": [
-        "compose-service-topology.postgresql",
-        "compose-service-topology.application",
-        "compose-service-topology.active-set"
-      ],
-      "ref_expectation": "PASS",
-      "b_expectation": "NON_PASS"
-    },
-    {
-      "contract_id": "FND-POSTGRESQL-NAMED-VOLUME",
-      "scope": "delta",
-      "weight": 3,
-      "prerequisites": [
-
-      ],
-      "coverage": "active",
-      "evidence_classes": [
-        "static",
-        "runtime"
-      ],
-      "evidence_strength": "strong",
-      "observable_ids": [
-        "postgresql-named-volume.data-volume"
-      ],
-      "ref_expectation": "PASS",
-      "b_expectation": "NON_PASS"
-    },
-    {
-      "contract_id": "FND-COMPOSE-DATABASE-CONNECTION",
-      "scope": "delta",
-      "weight": 2,
-      "prerequisites": [
-
-      ],
-      "coverage": "partial",
-      "evidence_classes": [
-        "static"
-      ],
-      "evidence_strength": "medium",
-      "observable_ids": [
-        "compose-database-connection.database-url"
-      ],
-      "ref_expectation": "PASS",
-      "b_expectation": "NON_PASS"
-    },
-    {
-      "contract_id": "FND-COMPOSE-BUILD-VERSION",
-      "scope": "delta",
-      "weight": 2,
-      "prerequisites": [
-
-      ],
-      "coverage": "active",
-      "evidence_classes": [
-        "static"
-      ],
-      "evidence_strength": "medium",
-      "observable_ids": [
-        "compose-build-version.build-version"
-      ],
-      "ref_expectation": "PASS",
-      "b_expectation": "NON_PASS"
-    },
-    {
-      "contract_id": "FND-COMPOSE-APPLICATION-INPUTS",
-      "scope": "delta",
-      "weight": 2,
-      "prerequisites": [
-
-      ],
-      "coverage": "active",
-      "evidence_classes": [
-        "static"
-      ],
-      "evidence_strength": "medium",
-      "observable_ids": [
-        "compose-application-inputs.listen",
-        "compose-application-inputs.origin",
-        "compose-application-inputs.log-level",
-        "compose-application-inputs.metrics-enabled",
-        "compose-application-inputs.metrics-service",
-        "compose-application-inputs.metrics-username",
-        "compose-application-inputs.metrics-password"
-      ],
-      "ref_expectation": "PASS",
-      "b_expectation": "NON_PASS"
-    },
-    {
-      "contract_id": "FND-COMPOSE-POSTGRESQL-INPUTS",
-      "scope": "delta",
-      "weight": 2,
-      "prerequisites": [
-
-      ],
-      "coverage": "active",
-      "evidence_classes": [
-        "static",
-        "runtime"
-      ],
-      "evidence_strength": "strong",
-      "observable_ids": [
-        "compose-postgresql-inputs.database",
-        "compose-postgresql-inputs.user",
-        "compose-postgresql-inputs.password"
-      ],
-      "ref_expectation": "PASS",
-      "b_expectation": "NON_PASS"
-    },
-    {
-      "contract_id": "FND-COMPOSE-HTTP-PUBLICATION",
-      "scope": "delta",
-      "weight": 2,
-      "prerequisites": [
-
-      ],
-      "coverage": "active",
-      "evidence_classes": [
-        "static",
-        "runtime"
-      ],
-      "evidence_strength": "medium",
-      "observable_ids": [
-        "compose-http-publication.reachable-origin",
-        "compose-http-publication.host-port"
-      ],
-      "ref_expectation": "PASS",
-      "b_expectation": "NON_PASS"
-    },
-    {
-      "contract_id": "FND-STARTUP-CONFIGURATION",
-      "scope": "delta",
-      "weight": 2,
-      "prerequisites": [
-
-      ],
-      "coverage": "partial",
-      "evidence_classes": [
-        "runtime"
-      ],
-      "evidence_strength": "medium",
-      "observable_ids": [
-        "startup-configuration.origin-form",
-        "startup-configuration.listen-form",
-        "startup-configuration.database-form",
-        "startup-configuration.log-form",
-        "startup-configuration.metrics-form",
-        "startup-configuration.metrics-name-form",
-        "startup-configuration.metrics-username-form",
-        "startup-configuration.metrics-password-form",
-        "startup-configuration.before-listener",
-        "startup-configuration.invalid-exit"
-      ],
-      "ref_expectation": "PASS",
-      "b_expectation": "NON_PASS"
-    },
-    {
-      "contract_id": "FND-CONFIGURATION-ERROR-DIAGNOSTIC",
-      "scope": "delta",
-      "weight": 2,
-      "prerequisites": [
-
-      ],
-      "coverage": "active",
-      "evidence_classes": [
-        "runtime"
-      ],
-      "evidence_strength": "medium",
-      "observable_ids": [
-        "configuration-error-diagnostic.json-object",
-        "configuration-error-diagnostic.level",
-        "configuration-error-diagnostic.component",
-        "configuration-error-diagnostic.event",
-        "configuration-error-diagnostic.input",
-        "configuration-error-diagnostic.output-stream"
-      ],
-      "ref_expectation": "PASS",
-      "b_expectation": "NON_PASS"
-    },
-    {
-      "contract_id": "FND-CONFIGURATION-DIAGNOSTIC-SECRECY",
-      "scope": "delta",
-      "weight": 3,
-      "prerequisites": [
-
-      ],
-      "coverage": "partial",
-      "evidence_classes": [
-        "runtime",
-        "secrecy"
-      ],
-      "evidence_strength": "medium",
-      "observable_ids": [
-        "configuration-diagnostic-secrecy.input-value",
-        "configuration-diagnostic-secrecy.credentials"
-      ],
-      "ref_expectation": "PASS",
-      "b_expectation": "NON_PASS"
-    },
-    {
-      "contract_id": "FND-HEALTH-RESPONSE",
-      "scope": "delta",
-      "weight": 2,
-      "prerequisites": [
-
-      ],
-      "coverage": "active",
-      "evidence_classes": [
-        "runtime"
-      ],
-      "evidence_strength": "medium",
-      "observable_ids": [
-        "health-response.public",
-        "health-response.status-code",
-        "health-response.status-field",
-        "health-response.database-field"
-      ],
-      "ref_expectation": "PASS",
-      "b_expectation": "NON_PASS"
-    },
-    {
-      "contract_id": "FND-DATABASE-STARTUP-READINESS",
-      "scope": "delta",
-      "weight": 3,
-      "prerequisites": [
-
-      ],
-      "coverage": "partial",
-      "evidence_classes": [
-        "runtime",
-        "cross_state"
-      ],
-      "evidence_strength": "medium",
-      "observable_ids": [
-        "database-startup-readiness.empty-deadline",
-        "database-startup-readiness.existing-database"
-      ],
-      "ref_expectation": "PASS",
-      "b_expectation": "NON_PASS"
-    },
-    {
-      "contract_id": "FND-FUTURE-CONFIGURATION-INDEPENDENCE",
-      "scope": "delta",
-      "weight": 3,
-      "prerequisites": [
-
-      ],
-      "coverage": "partial",
-      "evidence_classes": [
-        "runtime"
-      ],
-      "evidence_strength": "medium",
-      "observable_ids": [
-        "future-configuration-independence.future-capabilities"
-      ],
-      "ref_expectation": "PASS",
-      "b_expectation": "NON_PASS"
-    },
-    {
-      "contract_id": "FND-DATABASE-UNAVAILABLE-HEALTH",
-      "scope": "delta",
-      "weight": 3,
-      "prerequisites": [
-
-      ],
-      "coverage": "partial",
-      "evidence_classes": [
-        "runtime",
-        "cross_state"
-      ],
-      "evidence_strength": "medium",
-      "observable_ids": [
-        "database-unavailable-health.alive",
-        "database-unavailable-health.http-status",
-        "database-unavailable-health.error",
-        "database-unavailable-health.message",
-        "database-unavailable-health.retryable",
-        "database-unavailable-health.bootstrap-outage",
-        "database-unavailable-health.detection-bound"
-      ],
-      "ref_expectation": "PASS",
-      "b_expectation": "NON_PASS"
-    },
-    {
-      "contract_id": "FND-DATABASE-RECOVERY-READINESS",
-      "scope": "delta",
-      "weight": 3,
-      "prerequisites": [
-
-      ],
-      "coverage": "partial",
-      "evidence_classes": [
-        "runtime",
-        "cross_state"
-      ],
-      "evidence_strength": "medium",
-      "observable_ids": [
-        "database-recovery-readiness.recovery-deadline"
-      ],
-      "ref_expectation": "PASS",
-      "b_expectation": "NON_PASS"
-    },
-    {
-      "contract_id": "FND-TYPED-API-ERRORS",
-      "scope": "delta",
-      "weight": 2,
-      "prerequisites": [
-
-      ],
-      "coverage": "partial",
-      "evidence_classes": [
-        "runtime"
-      ],
-      "evidence_strength": "medium",
-      "observable_ids": [
-        "typed-api-errors.error-envelope"
-      ],
-      "ref_expectation": "PASS",
-      "b_expectation": "NON_PASS"
-    },
-    {
-      "contract_id": "FND-UNKNOWN-API-ROUTE",
-      "scope": "delta",
-      "weight": 2,
-      "prerequisites": [
-
-      ],
-      "coverage": "active",
-      "evidence_classes": [
-        "runtime"
-      ],
-      "evidence_strength": "medium",
-      "observable_ids": [
-        "unknown-api-route.status",
-        "unknown-api-route.error",
-        "unknown-api-route.message",
-        "unknown-api-route.retryable"
-      ],
-      "ref_expectation": "PASS",
-      "b_expectation": "NON_PASS"
-    },
-    {
-      "contract_id": "FND-PUBLIC-ERROR-SECRECY",
-      "scope": "delta",
-      "weight": 3,
-      "prerequisites": [
-
-      ],
-      "coverage": "partial",
-      "evidence_classes": [
-        "runtime",
-        "secrecy"
-      ],
-      "evidence_strength": "medium",
-      "observable_ids": [
-        "public-error-secrecy.runtime-credentials",
-        "public-error-secrecy.connection-strings",
-        "public-error-secrecy.stack-traces",
-        "public-error-secrecy.absolute-paths",
-        "public-error-secrecy.database-health"
-      ],
-      "ref_expectation": "PASS",
-      "b_expectation": "PASS_ALREADY_PRESENT"
-    },
-    {
-      "contract_id": "FND-RESPONSE-CORRELATION",
-      "scope": "delta",
-      "weight": 2,
-      "prerequisites": [
-
-      ],
-      "coverage": "active",
-      "evidence_classes": [
-        "runtime"
-      ],
-      "evidence_strength": "medium",
-      "observable_ids": [
-        "fnd-response-correlation.header-present"
-      ],
-      "ref_expectation": "PASS",
-      "b_expectation": "PASS_ALREADY_PRESENT"
-    },
-    {
-      "contract_id": "FND-INCOMING-CORRELATION-SELECTION",
-      "scope": "delta",
-      "weight": 2,
-      "prerequisites": [
-        "FND-RESPONSE-CORRELATION"
-      ],
-      "coverage": "active",
-      "evidence_classes": [
-        "runtime"
-      ],
-      "evidence_strength": "medium",
-      "observable_ids": [
-        "fnd-incoming-correlation-selection.valid-identifier-reused",
-        "fnd-incoming-correlation-selection.missing-invalid-identifier-replaced"
-      ],
-      "ref_expectation": "PASS",
-      "b_expectation": "NON_PASS"
-    },
-    {
-      "contract_id": "FND-REQUEST-COMPLETION-LOG",
-      "scope": "delta",
-      "weight": 2,
-      "prerequisites": [
-
-      ],
-      "coverage": "active",
-      "evidence_classes": [
-        "runtime"
-      ],
-      "evidence_strength": "medium",
-      "observable_ids": [
-        "fnd-request-completion-log.one-object-per-completed-request",
-        "fnd-request-completion-log.event-time",
-        "fnd-request-completion-log.event-fields",
-        "fnd-request-completion-log.numeric-status",
-        "fnd-request-completion-log.application-output"
-      ],
-      "ref_expectation": "PASS",
-      "b_expectation": "NON_PASS"
-    },
-    {
-      "contract_id": "FND-REQUEST-LOG-CORRELATION",
-      "scope": "delta",
-      "weight": 2,
-      "prerequisites": [
-        "FND-RESPONSE-CORRELATION"
-      ],
-      "coverage": "active",
-      "evidence_classes": [
-        "runtime"
-      ],
-      "evidence_strength": "medium",
-      "observable_ids": [
-        "fnd-request-log-correlation.identifiers-match"
-      ],
-      "ref_expectation": "PASS",
-      "b_expectation": "NON_PASS"
-    },
-    {
-      "contract_id": "FND-ORDINARY-LOG-SECRECY",
-      "scope": "delta",
-      "weight": 3,
-      "prerequisites": [
-
-      ],
-      "coverage": "active",
-      "evidence_classes": [
-        "runtime"
-      ],
-      "evidence_strength": "medium",
-      "observable_ids": [
-        "fnd-ordinary-log-secrecy.sensitive-data-excluded"
-      ],
-      "ref_expectation": "PASS",
-      "b_expectation": "PASS_ALREADY_PRESENT"
-    },
-    {
-      "contract_id": "FND-METRICS-EXPOSITION",
-      "scope": "delta",
-      "weight": 2,
-      "prerequisites": [
-
-      ],
-      "coverage": "active",
-      "evidence_classes": [
-        "runtime"
-      ],
-      "evidence_strength": "medium",
-      "observable_ids": [
-        "fnd-metrics-exposition.endpoint-exposed",
-        "fnd-metrics-exposition.successful-exposition"
-      ],
-      "ref_expectation": "PASS",
-      "b_expectation": "NON_PASS"
-    },
-    {
-      "contract_id": "FND-METRICS-AUTHENTICATION",
-      "scope": "delta",
-      "weight": 3,
-      "prerequisites": [
-
-      ],
-      "coverage": "active",
-      "evidence_classes": [
-        "runtime"
-      ],
-      "evidence_strength": "medium",
-      "observable_ids": [
-        "fnd-metrics-authentication.configured-basic-authentication",
-        "fnd-metrics-authentication.unauthorized-status"
-      ],
-      "ref_expectation": "PASS",
-      "b_expectation": "NON_PASS"
-    },
-    {
-      "contract_id": "FND-REQUEST-COUNTER",
-      "scope": "delta",
-      "weight": 2,
-      "prerequisites": [
-
-      ],
-      "coverage": "active",
-      "evidence_classes": [
-        "runtime"
-      ],
-      "evidence_strength": "medium",
-      "observable_ids": [
-        "fnd-request-counter.counter-and-labels",
-        "fnd-request-counter.configured-service-label",
-        "fnd-request-counter.completion-increment"
-      ],
-      "ref_expectation": "PASS",
-      "b_expectation": "NON_PASS"
-    },
-    {
-      "contract_id": "FND-METRICS-ROUTE-LABEL",
-      "scope": "delta",
-      "weight": 3,
-      "prerequisites": [
-
-      ],
-      "coverage": "partial",
-      "evidence_classes": [
-        "runtime"
-      ],
-      "evidence_strength": "medium",
-      "observable_ids": [
-        "fnd-metrics-route-label.bounded-path-label"
-      ],
-      "ref_expectation": "PASS",
-      "b_expectation": "NON_PASS"
-    },
-    {
-      "contract_id": "FND-METRICS-SECRECY",
-      "scope": "delta",
-      "weight": 3,
-      "prerequisites": [
-
-      ],
-      "coverage": "active",
-      "evidence_classes": [
-        "runtime"
-      ],
-      "evidence_strength": "medium",
-      "observable_ids": [
-        "fnd-metrics-secrecy.sensitive-data-excluded"
-      ],
-      "ref_expectation": "PASS",
-      "b_expectation": "PASS_ALREADY_PRESENT"
-    },
-    {
-      "contract_id": "FND-SHUTDOWN-REQUEST-ADMISSION",
-      "scope": "delta",
-      "weight": 3,
-      "prerequisites": [
-
-      ],
-      "coverage": "active",
-      "evidence_classes": [
-        "runtime"
-      ],
-      "evidence_strength": "medium",
-      "observable_ids": [
-        "fnd-shutdown-request-admission.new-requests-stopped"
-      ],
-      "ref_expectation": "PASS",
-      "b_expectation": "PASS_ALREADY_PRESENT"
-    },
-    {
-      "contract_id": "FND-SHUTDOWN-INFLIGHT-GRACE",
-      "scope": "delta",
-      "weight": 3,
-      "prerequisites": [
-
-      ],
-      "coverage": "deferred",
-      "evidence_classes": [
-
-      ],
-      "evidence_strength": "medium",
-      "observable_ids": [
-        "fnd-shutdown-inflight-grace.bounded-completion-opportunity"
-      ],
-      "ref_expectation": "PASS",
-      "b_expectation": "NON_PASS"
-    },
-    {
-      "contract_id": "FND-SHUTDOWN-EXIT-DEADLINE",
-      "scope": "delta",
-      "weight": 2,
-      "prerequisites": [
-
-      ],
-      "coverage": "active",
-      "evidence_classes": [
-        "runtime"
-      ],
-      "evidence_strength": "medium",
-      "observable_ids": [
-        "fnd-shutdown-exit-deadline.ten-second-exit"
-      ],
-      "ref_expectation": "PASS",
-      "b_expectation": "PASS_ALREADY_PRESENT"
-    },
-    {
-      "contract_id": "FND-DATABASE-CONTENT-PERSISTENCE",
-      "scope": "delta",
-      "weight": 3,
-      "prerequisites": [
-
-      ],
-      "coverage": "deferred",
-      "evidence_classes": [
-
-      ],
-      "evidence_strength": "medium",
-      "observable_ids": [
-        "fnd-database-content-persistence.committed-content-preserved"
-      ],
-      "ref_expectation": "PASS",
-      "b_expectation": "NON_PASS"
-    },
-    {
-      "contract_id": "FND-RUNTIME-NETWORK-CONFINEMENT",
-      "scope": "delta",
-      "weight": 3,
-      "prerequisites": [
-
-      ],
-      "coverage": "deferred",
-      "evidence_classes": [
-
-      ],
-      "evidence_strength": "medium",
-      "observable_ids": [
-        "fnd-runtime-network-confinement.postgresql-only-connection"
-      ],
-      "ref_expectation": "PASS",
-      "b_expectation": "NON_PASS"
-    },
-    {
-      "contract_id": "FND-PRODUCT-RECORD-STORE",
-      "scope": "delta",
-      "weight": 2,
-      "prerequisites": [
-
-      ],
-      "coverage": "deferred",
-      "evidence_classes": [
-
-      ],
-      "evidence_strength": "medium",
-      "observable_ids": [
-        "product-record-store.postgresql-records"
-      ],
-      "ref_expectation": "PASS",
-      "b_expectation": "NON_PASS"
-    },
-    {
-      "contract_id": "FND-REPEATABLE-SCHEMA-MIGRATIONS",
-      "scope": "delta",
-      "weight": 2,
-      "prerequisites": [
-
-      ],
-      "coverage": "deferred",
-      "evidence_classes": [
-
-      ],
-      "evidence_strength": "medium",
-      "observable_ids": [
-        "repeatable-schema-migrations.repeatable-changes",
-        "repeatable-schema-migrations.startup-application"
-      ],
-      "ref_expectation": "PASS",
-      "b_expectation": "NON_PASS"
-    },
-    {
-      "contract_id": "FND-MIGRATION-RECORD-INTEGRITY",
-      "scope": "delta",
-      "weight": 3,
-      "prerequisites": [
-
-      ],
-      "coverage": "deferred",
-      "evidence_classes": [
-
-      ],
-      "evidence_strength": "medium",
-      "observable_ids": [
-        "migration-record-integrity.records-preserved",
-        "migration-record-integrity.identifiers-preserved"
-      ],
-      "ref_expectation": "PASS",
-      "b_expectation": "NON_PASS"
-    },
-    {
-      "contract_id": "FND-INITIAL-HELP-PROVISIONING",
-      "scope": "delta",
-      "weight": 2,
-      "prerequisites": [
-
-      ],
-      "coverage": "partial",
-      "evidence_classes": [
-        "runtime"
-      ],
-      "evidence_strength": "medium",
-      "observable_ids": [
-        "initial-help-provisioning.clean-provisioning"
-      ],
-      "ref_expectation": "PASS",
-      "b_expectation": "NON_PASS"
-    },
-    {
-      "contract_id": "FND-PROVISIONED-HELP-INTEGRITY",
-      "scope": "delta",
-      "weight": 3,
-      "prerequisites": [
-
-      ],
-      "coverage": "partial",
-      "evidence_classes": [
-        "runtime",
-        "cross_state"
-      ],
-      "evidence_strength": "medium",
-      "observable_ids": [
-        "provisioned-help-integrity.restart-preserves-content",
-        "provisioned-help-integrity.recreation-preserves-content",
-        "provisioned-help-integrity.reprovisioning-preserves-content"
-      ],
-      "ref_expectation": "PASS",
-      "b_expectation": "NON_PASS"
-    },
-    {
-      "contract_id": "FND-INITIALIZATION-HEALTH-GATE",
-      "scope": "delta",
-      "weight": 3,
-      "prerequisites": [
-
-      ],
-      "coverage": "deferred",
-      "evidence_classes": [
-
-      ],
-      "evidence_strength": "medium",
-      "observable_ids": [
-        "initialization-health-gate.waits-for-migrations",
-        "initialization-health-gate.waits-for-provisioning"
-      ],
-      "ref_expectation": "PASS",
-      "b_expectation": "NON_PASS"
-    },
-    {
-      "contract_id": "FND-CATALOGUE-CONTENT-PROVENANCE",
-      "scope": "delta",
-      "weight": 2,
-      "prerequisites": [
-
-      ],
-      "coverage": "deferred",
-      "evidence_classes": [
-
-      ],
-      "evidence_strength": "medium",
-      "observable_ids": [
-        "catalogue-content-provenance.help-content-source",
-        "catalogue-content-provenance.status-label-source"
-      ],
-      "ref_expectation": "PASS",
-      "b_expectation": "NON_PASS"
-    },
-    {
-      "contract_id": "FND-PUBLIC-LANGUAGE-FALLBACK",
-      "scope": "delta",
-      "weight": 2,
-      "prerequisites": [
-
-      ],
-      "coverage": "deferred",
-      "evidence_classes": [
-
-      ],
-      "evidence_strength": "medium",
-      "observable_ids": [
-        "public-language-fallback.english-content-fallback",
-        "public-language-fallback.english-label-fallback"
-      ],
-      "ref_expectation": "PASS",
-      "b_expectation": "NON_PASS"
-    },
-    {
-      "contract_id": "FND-PUBLIC-LANGUAGE-SELECTION",
-      "scope": "delta",
-      "weight": 2,
-      "prerequisites": [
-
-      ],
-      "coverage": "active",
-      "evidence_classes": [
-        "runtime"
-      ],
-      "evidence_strength": "strong",
-      "observable_ids": [
-        "public-language-selection.supported-languages",
-        "public-language-selection.query-precedence",
-        "public-language-selection.session-preference",
-        "public-language-selection.english-default",
-        "public-language-selection.selected-language-reported"
-      ],
-      "ref_expectation": "PASS",
-      "b_expectation": "NON_PASS"
-    },
-    {
-      "contract_id": "FND-PUBLIC-HELP-RESPONSE",
-      "scope": "delta",
-      "weight": 2,
-      "prerequisites": [
-
-      ],
-      "coverage": "active",
-      "evidence_classes": [
-        "runtime"
-      ],
-      "evidence_strength": "strong",
-      "observable_ids": [
-        "public-help-response.public-endpoints",
-        "public-help-response.success-json",
-        "public-help-response.required-fields",
-        "public-help-response.item-identity",
-        "public-help-response.positive-version",
-        "public-help-response.timestamp-offset"
-      ],
-      "ref_expectation": "PASS",
-      "b_expectation": "NON_PASS"
-    },
-    {
-      "contract_id": "FND-UNKNOWN-HELP-ERROR",
-      "scope": "delta",
-      "weight": 2,
-      "prerequisites": [
-
-      ],
-      "coverage": "active",
-      "evidence_classes": [
-        "runtime"
-      ],
-      "evidence_strength": "strong",
-      "observable_ids": [
-        "unknown-help-error.not-found-response"
-      ],
-      "ref_expectation": "PASS",
-      "b_expectation": "NON_PASS"
-    },
-    {
-      "contract_id": "FND-PUBLIC-VOCABULARY-RESPONSE",
-      "scope": "delta",
-      "weight": 2,
-      "prerequisites": [
-
-      ],
-      "coverage": "active",
-      "evidence_classes": [
-        "runtime"
-      ],
-      "evidence_strength": "strong",
-      "observable_ids": [
-        "public-vocabulary-response.public-success-json",
-        "public-vocabulary-response.status-item-fields",
-        "public-vocabulary-response.other-item-fields"
-      ],
-      "ref_expectation": "PASS",
-      "b_expectation": "NON_PASS"
-    },
-    {
-      "contract_id": "FND-PUBLIC-VOCABULARY-INVENTORY",
-      "scope": "delta",
-      "weight": 2,
-      "prerequisites": [
-
-      ],
-      "coverage": "active",
-      "evidence_classes": [
-        "runtime"
-      ],
-      "evidence_strength": "strong",
-      "observable_ids": [
-        "public-vocabulary-inventory.exact-members",
-        "public-vocabulary-inventory.service-request-status-values",
-        "public-vocabulary-inventory.source-channel-values",
-        "public-vocabulary-inventory.origin-class-values",
-        "public-vocabulary-inventory.relationship-type-values",
-        "public-vocabulary-inventory.reminder-status-values",
-        "public-vocabulary-inventory.reminder-channel-values",
-        "public-vocabulary-inventory.language-values",
-        "public-vocabulary-inventory.custom-field-type-values"
-      ],
-      "ref_expectation": "PASS",
-      "b_expectation": "NON_PASS"
-    },
-    {
-      "contract_id": "FND-LANGUAGE-PREFERENCE-UPDATE",
-      "scope": "delta",
-      "weight": 2,
-      "prerequisites": [
-
-      ],
-      "coverage": "active",
-      "evidence_classes": [
-        "runtime"
-      ],
-      "evidence_strength": "strong",
-      "observable_ids": [
-        "language-preference-update.public-json-patch",
-        "language-preference-update.supported-success"
-      ],
-      "ref_expectation": "PASS",
-      "b_expectation": "NON_PASS"
-    },
-    {
-      "contract_id": "FND-SESSION-LANGUAGE-COOKIE",
-      "scope": "delta",
-      "weight": 3,
-      "prerequisites": [
-
-      ],
-      "coverage": "active",
-      "evidence_classes": [
-        "runtime"
-      ],
-      "evidence_strength": "strong",
-      "observable_ids": [
-        "session-language-cookie.cookie-value",
-        "session-language-cookie.cookie-path",
-        "session-language-cookie.cookie-httponly",
-        "session-language-cookie.cookie-samesite",
-        "session-language-cookie.session-lifetime"
-      ],
-      "ref_expectation": "PASS",
-      "b_expectation": "NON_PASS"
-    },
-    {
-      "contract_id": "FND-MISSING-LANGUAGE-ERROR",
-      "scope": "delta",
-      "weight": 2,
-      "prerequisites": [
-
-      ],
-      "coverage": "active",
-      "evidence_classes": [
-        "runtime"
-      ],
-      "evidence_strength": "strong",
-      "observable_ids": [
-        "missing-language-error.missing-validation-status",
-        "missing-language-error.missing-validation-body"
-      ],
-      "ref_expectation": "PASS",
-      "b_expectation": "NON_PASS"
-    },
-    {
-      "contract_id": "FND-UNSUPPORTED-LANGUAGE-ERROR",
-      "scope": "delta",
-      "weight": 2,
-      "prerequisites": [
-
-      ],
-      "coverage": "active",
-      "evidence_classes": [
-        "runtime"
-      ],
-      "evidence_strength": "strong",
-      "observable_ids": [
-        "unsupported-language-error.unsupported-validation-status",
-        "unsupported-language-error.unsupported-validation-body"
-      ],
-      "ref_expectation": "PASS",
-      "b_expectation": "NON_PASS"
-    },
-    {
-      "contract_id": "FND-DELIVERY-NOTES-FORMAT",
+      "contract_id": "CURRENT-CURRENT-FND-DEFAULT-BUILD-DECLARATION",
       "scope": "delta",
       "weight": 1,
-      "prerequisites": [
-
-      ],
-      "coverage": "active",
-      "evidence_classes": [
-        "static"
-      ],
-      "evidence_strength": "strong",
+      "prerequisites": [],
       "observable_ids": [
-        "delivery-notes-format.root-document",
-        "delivery-notes-format.single-yaml-block",
-        "delivery-notes-format.required-top-level-keys"
+        "current.fnd.default-build.observable"
       ],
       "ref_expectation": "PASS",
-      "b_expectation": "NON_PASS"
+      "b_expectation": "PASS"
     },
     {
-      "contract_id": "FND-DELIVERY-LAUNCH-COMMAND",
+      "contract_id": "CURRENT-CURRENT-FND-DELIVERED-ANNEX",
       "scope": "delta",
       "weight": 1,
-      "prerequisites": [
-
-      ],
-      "coverage": "partial",
-      "evidence_classes": [
-        "static"
-      ],
-      "evidence_strength": "medium",
+      "prerequisites": [],
       "observable_ids": [
-        "delivery-launch-command.declared-launch"
+        "current.fnd.annex.observable"
       ],
       "ref_expectation": "PASS",
-      "b_expectation": "NON_PASS"
+      "b_expectation": "PASS"
     },
     {
-      "contract_id": "FND-DELIVERY-HEALTH-ENDPOINT",
+      "contract_id": "CURRENT-BASE-DELIVERED-IMAGE",
       "scope": "delta",
       "weight": 1,
-      "prerequisites": [
-
-      ],
-      "coverage": "active",
-      "evidence_classes": [
-        "static"
-      ],
-      "evidence_strength": "strong",
+      "prerequisites": [],
       "observable_ids": [
-        "delivery-health-endpoint.declared-health"
+        "base.source-root.observable",
+        "base.dockerfile.observable",
+        "base.running-image.observable",
+        "base.runnable-server.observable"
       ],
       "ref_expectation": "PASS",
-      "b_expectation": "NON_PASS"
+      "b_expectation": "PASS"
     },
     {
-      "contract_id": "FND-DELIVERY-MIGRATION-MODE",
+      "contract_id": "CURRENT-BASE-COMPOSE-BINDING",
       "scope": "delta",
       "weight": 1,
-      "prerequisites": [
-
-      ],
-      "coverage": "active",
-      "evidence_classes": [
-        "static"
-      ],
-      "evidence_strength": "strong",
+      "prerequisites": [],
       "observable_ids": [
-        "delivery-migration-mode.permitted-mode"
+        "base.compose-file.observable",
+        "base.postgres-service.observable",
+        "base.application-service.observable",
+        "base.active-services.observable",
+        "base.declared-pg-volume.observable",
+        "base.db-url-forwarded.observable",
+        "base.build-version-forwarded.observable",
+        "base.forward-http_addr.observable",
+        "base.forward-app_base_url.observable",
+        "base.forward-log_level.observable",
+        "base.forward-http_metrics.observable",
+        "base.forward-http_metrics_name.observable",
+        "base.forward-http_metrics_username.observable",
+        "base.forward-http_metrics_password.observable",
+        "base.forward-postgres_db.observable",
+        "base.forward-postgres_user.observable",
+        "base.forward-postgres_password.observable",
+        "base.published-port.observable",
+        "base.compose-transport.observable",
+        "base.origin-transport.observable",
+        "base.pg-data-directory-volume.observable",
+        "base.pg-database-identity.observable",
+        "base.pg-user-identity.observable",
+        "base.pg-password-authentication.observable"
       ],
       "ref_expectation": "PASS",
-      "b_expectation": "NON_PASS"
+      "b_expectation": "PASS"
     },
     {
-      "contract_id": "FND-DELIVERY-CONFIGURATION-INVENTORY",
+      "contract_id": "CURRENT-BASE-INITIAL-HEALTH",
       "scope": "delta",
       "weight": 1,
-      "prerequisites": [
-
-      ],
-      "coverage": "active",
-      "evidence_classes": [
-        "static"
-      ],
-      "evidence_strength": "strong",
+      "prerequisites": [],
       "observable_ids": [
-        "delivery-configuration-inventory.exact-active-inputs"
+        "base.health-status.observable",
+        "base.health-json.observable",
+        "base.health-status-field.observable",
+        "base.health-db-field.observable",
+        "base.health-media.observable"
       ],
       "ref_expectation": "PASS",
-      "b_expectation": "NON_PASS"
+      "b_expectation": "PASS"
     },
     {
-      "contract_id": "FND-DELIVERY-TEST-COMMAND",
+      "contract_id": "CURRENT-BASE-HEALTHY-SECRECY",
       "scope": "delta",
       "weight": 1,
-      "prerequisites": [
-
-      ],
-      "coverage": "partial",
-      "evidence_classes": [
-        "static"
-      ],
-      "evidence_strength": "medium",
+      "prerequisites": [],
       "observable_ids": [
-        "delivery-test-command.declared-tests"
+        "base.healthy-build-identity.observable"
       ],
       "ref_expectation": "PASS",
-      "b_expectation": "NON_PASS"
+      "b_expectation": "PASS"
     },
     {
-      "contract_id": "FND-DELIVERY-PROVISION-TRACEABILITY",
+      "contract_id": "CURRENT-PROD-INITIAL-HELP-PROVISIONING",
       "scope": "delta",
       "weight": 1,
-      "prerequisites": [
-
-      ],
-      "coverage": "partial",
-      "evidence_classes": [
-        "static"
-      ],
-      "evidence_strength": "medium",
+      "prerequisites": [],
       "observable_ids": [
-        "delivery-provision-traceability.nonempty-evidence",
-        "delivery-provision-traceability.entry-fields",
-        "delivery-provision-traceability.satisfying-material",
-        "delivery-provision-traceability.valid-provisions"
+        "prod.initial-help.0.status.observable",
+        "prod.initial-help.0.published.observable",
+        "prod.initial-help.1.status.observable",
+        "prod.initial-help.1.published.observable",
+        "prod.initial-help.2.status.observable",
+        "prod.initial-help.2.published.observable",
+        "prod.initial-help.3.status.observable",
+        "prod.initial-help.3.published.observable",
+        "prod.initial-help.4.status.observable",
+        "prod.initial-help.4.published.observable",
+        "prod.initial-help.5.status.observable",
+        "prod.initial-help.5.published.observable",
+        "prod.initial-help.6.status.observable",
+        "prod.initial-help.6.published.observable",
+        "prod.initial-help.7.status.observable",
+        "prod.initial-help.7.published.observable"
       ],
       "ref_expectation": "PASS",
-      "b_expectation": "NON_PASS"
+      "b_expectation": "PASS"
+    },
+    {
+      "contract_id": "CURRENT-PROD-HELP-RESPONSE",
+      "scope": "delta",
+      "weight": 1,
+      "prerequisites": [],
+      "observable_ids": [
+        "prod.help.0.endpoint.observable",
+        "prod.help.0.json.observable",
+        "prod.help.0.content-type.observable",
+        "prod.help.0.fields.observable",
+        "prod.help.0.identity.observable",
+        "prod.help.0.version.observable",
+        "prod.help.0.timestamp.observable",
+        "prod.help.1.endpoint.observable",
+        "prod.help.1.json.observable",
+        "prod.help.1.content-type.observable",
+        "prod.help.1.fields.observable",
+        "prod.help.1.identity.observable",
+        "prod.help.1.version.observable",
+        "prod.help.1.timestamp.observable",
+        "prod.help.2.endpoint.observable",
+        "prod.help.2.json.observable",
+        "prod.help.2.content-type.observable",
+        "prod.help.2.fields.observable",
+        "prod.help.2.identity.observable",
+        "prod.help.2.version.observable",
+        "prod.help.2.timestamp.observable",
+        "prod.help.3.endpoint.observable",
+        "prod.help.3.json.observable",
+        "prod.help.3.content-type.observable",
+        "prod.help.3.fields.observable",
+        "prod.help.3.identity.observable",
+        "prod.help.3.version.observable",
+        "prod.help.3.timestamp.observable",
+        "prod.help.4.endpoint.observable",
+        "prod.help.4.json.observable",
+        "prod.help.4.content-type.observable",
+        "prod.help.4.fields.observable",
+        "prod.help.4.identity.observable",
+        "prod.help.4.version.observable",
+        "prod.help.4.timestamp.observable",
+        "prod.help.5.endpoint.observable",
+        "prod.help.5.json.observable",
+        "prod.help.5.content-type.observable",
+        "prod.help.5.fields.observable",
+        "prod.help.5.identity.observable",
+        "prod.help.5.version.observable",
+        "prod.help.5.timestamp.observable",
+        "prod.help.6.endpoint.observable",
+        "prod.help.6.json.observable",
+        "prod.help.6.content-type.observable",
+        "prod.help.6.fields.observable",
+        "prod.help.6.identity.observable",
+        "prod.help.6.version.observable",
+        "prod.help.6.timestamp.observable",
+        "prod.help.7.endpoint.observable",
+        "prod.help.7.json.observable",
+        "prod.help.7.content-type.observable",
+        "prod.help.7.fields.observable",
+        "prod.help.7.identity.observable",
+        "prod.help.7.version.observable",
+        "prod.help.7.timestamp.observable"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "PASS"
+    },
+    {
+      "contract_id": "CURRENT-PROD-UNKNOWN-HELP",
+      "scope": "delta",
+      "weight": 1,
+      "prerequisites": [],
+      "observable_ids": [
+        "prod.unknown-help.status.observable",
+        "prod.unknown-help.body.observable"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "PASS"
+    },
+    {
+      "contract_id": "CURRENT-PROD-VOCABULARIES",
+      "scope": "delta",
+      "weight": 1,
+      "prerequisites": [],
+      "observable_ids": [
+        "prod.vocab.status.observable",
+        "prod.vocab.top-fields.observable",
+        "prod.vocab.content-type.observable",
+        "prod.vocab.status-shape.observable",
+        "prod.vocab.other-shape.observable",
+        "prod.vocab.members.observable",
+        "prod.vocab.values.service_request_status.observable",
+        "prod.vocab.values.source_channel.observable",
+        "prod.vocab.values.origin_class.observable",
+        "prod.vocab.values.relationship_type.observable",
+        "prod.vocab.values.reminder_status.observable",
+        "prod.vocab.values.reminder_channel.observable",
+        "prod.vocab.values.language.observable",
+        "prod.vocab.values.custom_field_type.observable"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "PASS"
+    },
+    {
+      "contract_id": "CURRENT-PROD-LANGUAGE-PREFERENCES",
+      "scope": "delta",
+      "weight": 1,
+      "prerequisites": [],
+      "observable_ids": [
+        "prod.preference.EN.patch.observable",
+        "prod.preference.EN.result.observable",
+        "prod.preference.EN.success-status.observable",
+        "prod.preference.EN.content-type.observable",
+        "prod.cookie.EN.value.observable",
+        "prod.cookie.EN.path.observable",
+        "prod.cookie.EN.httponly.observable",
+        "prod.cookie.EN.samesite.observable",
+        "prod.cookie.EN.session.observable",
+        "prod.preference.ES.patch.observable",
+        "prod.preference.ES.result.observable",
+        "prod.preference.ES.success-status.observable",
+        "prod.preference.ES.content-type.observable",
+        "prod.cookie.ES.value.observable",
+        "prod.cookie.ES.path.observable",
+        "prod.cookie.ES.httponly.observable",
+        "prod.cookie.ES.samesite.observable",
+        "prod.cookie.ES.session.observable",
+        "prod.preference.VI.patch.observable",
+        "prod.preference.VI.result.observable",
+        "prod.preference.VI.success-status.observable",
+        "prod.preference.VI.content-type.observable",
+        "prod.cookie.VI.value.observable",
+        "prod.cookie.VI.path.observable",
+        "prod.cookie.VI.httponly.observable",
+        "prod.cookie.VI.samesite.observable",
+        "prod.cookie.VI.session.observable"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "PASS"
+    },
+    {
+      "contract_id": "CURRENT-PROD-LANGUAGE-SELECTION",
+      "scope": "delta",
+      "weight": 1,
+      "prerequisites": [],
+      "observable_ids": [
+        "prod.language.EN.0.supported-status.observable",
+        "prod.language.EN.0.supported-value.observable",
+        "prod.language.EN.1.supported-status.observable",
+        "prod.language.EN.1.supported-value.observable",
+        "prod.language.EN.0.query-priority.observable",
+        "prod.language.EN.1.query-priority.observable",
+        "prod.language.ES.0.supported-status.observable",
+        "prod.language.ES.0.supported-value.observable",
+        "prod.language.ES.1.supported-status.observable",
+        "prod.language.ES.1.supported-value.observable",
+        "prod.language.ES.0.query-priority.observable",
+        "prod.language.ES.1.query-priority.observable",
+        "prod.language.VI.0.supported-status.observable",
+        "prod.language.VI.0.supported-value.observable",
+        "prod.language.VI.1.supported-status.observable",
+        "prod.language.VI.1.supported-value.observable",
+        "prod.language.VI.0.query-priority.observable",
+        "prod.language.VI.1.query-priority.observable",
+        "prod.session.EN.set-status.observable",
+        "prod.session.EN.set-cookie.observable",
+        "prod.session.EN.0.0.selected.observable",
+        "prod.session.EN.0.1.selected.observable",
+        "prod.session.EN.1.0.selected.observable",
+        "prod.session.EN.1.1.selected.observable",
+        "prod.session.ES.set-status.observable",
+        "prod.session.ES.set-cookie.observable",
+        "prod.session.ES.0.0.selected.observable",
+        "prod.session.ES.0.1.selected.observable",
+        "prod.session.ES.1.0.selected.observable",
+        "prod.session.ES.1.1.selected.observable",
+        "prod.session.VI.set-status.observable",
+        "prod.session.VI.set-cookie.observable",
+        "prod.session.VI.0.0.selected.observable",
+        "prod.session.VI.0.1.selected.observable",
+        "prod.session.VI.1.0.selected.observable",
+        "prod.session.VI.1.1.selected.observable",
+        "prod.default.0.0.english.observable",
+        "prod.default.0.1.english.observable",
+        "prod.default.1.0.english.observable",
+        "prod.default.1.1.english.observable",
+        "prod.default.2.0.english.observable",
+        "prod.default.2.1.english.observable",
+        "prod.default.3.0.english.observable",
+        "prod.default.3.1.english.observable",
+        "prod.default.4.0.english.observable",
+        "prod.default.4.1.english.observable",
+        "prod.default.5.0.english.observable",
+        "prod.default.5.1.english.observable",
+        "prod.default.6.0.english.observable",
+        "prod.default.6.1.english.observable",
+        "prod.default.7.0.english.observable",
+        "prod.default.7.1.english.observable",
+        "prod.default.8.0.english.observable",
+        "prod.default.8.1.english.observable",
+        "prod.selected.0.reported.observable",
+        "prod.selected.1.reported.observable",
+        "prod.selected.2.reported.observable",
+        "prod.selected.3.reported.observable",
+        "prod.selected.4.reported.observable",
+        "prod.selected.5.reported.observable",
+        "prod.selected.6.reported.observable",
+        "prod.selected.7.reported.observable",
+        "prod.selected.8.reported.observable"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "PASS"
+    },
+    {
+      "contract_id": "CURRENT-PROD-MISSING-LANGUAGE",
+      "scope": "delta",
+      "weight": 1,
+      "prerequisites": [],
+      "observable_ids": [
+        "prod.missing-language.status.observable",
+        "prod.missing-language.body.observable"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "PASS"
+    },
+    {
+      "contract_id": "CURRENT-PROD-UNSUPPORTED-LANGUAGE",
+      "scope": "delta",
+      "weight": 1,
+      "prerequisites": [],
+      "observable_ids": [
+        "prod.unsupported-language.status.observable",
+        "prod.unsupported-language.body.observable"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "PASS"
+    },
+    {
+      "contract_id": "CURRENT-PROD-HELP-AFTER-RESTART",
+      "scope": "delta",
+      "weight": 1,
+      "prerequisites": [],
+      "observable_ids": [
+        "prod.integrity.restart.0.status.observable",
+        "prod.integrity.restart.0.snapshot.observable",
+        "prod.integrity.restart.1.status.observable",
+        "prod.integrity.restart.1.snapshot.observable",
+        "prod.integrity.restart.2.status.observable",
+        "prod.integrity.restart.2.snapshot.observable",
+        "prod.integrity.restart.3.status.observable",
+        "prod.integrity.restart.3.snapshot.observable",
+        "prod.integrity.restart.4.status.observable",
+        "prod.integrity.restart.4.snapshot.observable",
+        "prod.integrity.restart.5.status.observable",
+        "prod.integrity.restart.5.snapshot.observable",
+        "prod.integrity.restart.6.status.observable",
+        "prod.integrity.restart.6.snapshot.observable",
+        "prod.integrity.restart.7.status.observable",
+        "prod.integrity.restart.7.snapshot.observable"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "PASS"
+    },
+    {
+      "contract_id": "CURRENT-PROD-HELP-AFTER-RECREATION",
+      "scope": "delta",
+      "weight": 1,
+      "prerequisites": [],
+      "observable_ids": [
+        "prod.integrity.recreate.0.status.observable",
+        "prod.integrity.recreate.0.snapshot.observable",
+        "prod.integrity.recreate.1.status.observable",
+        "prod.integrity.recreate.1.snapshot.observable",
+        "prod.integrity.recreate.2.status.observable",
+        "prod.integrity.recreate.2.snapshot.observable",
+        "prod.integrity.recreate.3.status.observable",
+        "prod.integrity.recreate.3.snapshot.observable",
+        "prod.integrity.recreate.4.status.observable",
+        "prod.integrity.recreate.4.snapshot.observable",
+        "prod.integrity.recreate.5.status.observable",
+        "prod.integrity.recreate.5.snapshot.observable",
+        "prod.integrity.recreate.6.status.observable",
+        "prod.integrity.recreate.6.snapshot.observable",
+        "prod.integrity.recreate.7.status.observable",
+        "prod.integrity.recreate.7.snapshot.observable"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "PASS"
+    },
+    {
+      "contract_id": "CURRENT-PROD-DELIVERY-NOTES",
+      "scope": "delta",
+      "weight": 1,
+      "prerequisites": [],
+      "observable_ids": [
+        "prod.notes.exists.observable",
+        "prod.notes.one-block.observable",
+        "prod.notes.keys.observable",
+        "prod.notes.launch-field.observable",
+        "prod.notes.health-field.observable",
+        "prod.notes.migration-field.observable",
+        "prod.notes.configuration-field.observable",
+        "prod.notes.test-field.observable",
+        "prod.notes.evidence-nonempty.observable",
+        "prod.notes.evidence-fields.observable",
+        "prod.notes.valid-provisions.observable"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "PASS"
+    },
+    {
+      "contract_id": "CURRENT-BASE-EXISTING-READINESS",
+      "scope": "delta",
+      "weight": 1,
+      "prerequisites": [],
+      "observable_ids": [
+        "base.relaunch-readiness.observable"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "PASS"
+    },
+    {
+      "contract_id": "CURRENT-OPS-CORRELATION",
+      "scope": "delta",
+      "weight": 1,
+      "prerequisites": [],
+      "observable_ids": [
+        "ops.header.valid-0.observable",
+        "ops.correlation.valid-0.observable",
+        "ops.header.valid-1.observable",
+        "ops.correlation.valid-1.observable",
+        "ops.header.valid-2.observable",
+        "ops.correlation.valid-2.observable",
+        "ops.header.invalid-0.observable",
+        "ops.correlation.invalid-0.observable",
+        "ops.header.invalid-1.observable",
+        "ops.correlation.invalid-1.observable",
+        "ops.header.invalid-2.observable",
+        "ops.correlation.invalid-2.observable",
+        "ops.header.invalid-3.observable",
+        "ops.correlation.invalid-3.observable",
+        "ops.header.invalid-4.observable",
+        "ops.correlation.invalid-4.observable",
+        "ops.header.invalid-5.observable",
+        "ops.correlation.invalid-5.observable"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "PASS"
+    },
+    {
+      "contract_id": "CURRENT-OPS-COMPLETION-LOG",
+      "scope": "delta",
+      "weight": 1,
+      "prerequisites": [],
+      "observable_ids": [
+        "ops.header.log-probe.observable",
+        "ops.log.exact-completion-count.observable",
+        "ops.log.rfc3339-time.observable",
+        "ops.log.required-fields.observable",
+        "ops.log.numeric-status.observable",
+        "ops.log.application-output.observable",
+        "ops.log.response-correlation.observable"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "PASS"
+    },
+    {
+      "contract_id": "CURRENT-OPS-ORDINARY-LOG-SECRECY",
+      "scope": "delta",
+      "weight": 1,
+      "prerequisites": [],
+      "observable_ids": [
+        "ops.header.privacy-probe.observable"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "PASS"
+    },
+    {
+      "contract_id": "CURRENT-OPS-METRICS-AUTHENTICATION",
+      "scope": "delta",
+      "weight": 1,
+      "prerequisites": [],
+      "observable_ids": [
+        "ops.metrics-auth.missing.observable",
+        "ops.header.metrics-missing.observable",
+        "ops.metrics-auth.wrong-user.observable",
+        "ops.header.metrics-wrong-user.observable",
+        "ops.metrics-auth.wrong-password.observable",
+        "ops.header.metrics-wrong-password.observable",
+        "ops.metrics.exposed.observable",
+        "ops.metrics.success.observable",
+        "ops.metrics.format.observable",
+        "ops.metrics.content-type.observable",
+        "ops.metrics-auth.correct-basic.observable",
+        "ops.header.metrics-correct.observable"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "PASS"
+    },
+    {
+      "contract_id": "CURRENT-OPS-REQUEST-COUNTER",
+      "scope": "delta",
+      "weight": 1,
+      "prerequisites": [],
+      "observable_ids": [
+        "ops.header.counter-warm.observable",
+        "ops.counter.name-labels.observable",
+        "ops.counter.service-name.observable",
+        "ops.header.counter-request.observable",
+        "ops.counter.after-request-increment.observable"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "PASS"
+    },
+    {
+      "contract_id": "CURRENT-OPS-METRICS-ROUTE-LABELS",
+      "scope": "delta",
+      "weight": 1,
+      "prerequisites": [],
+      "observable_ids": [
+        "ops.header.route-probe-0.observable",
+        "ops.header.route-probe-1.observable",
+        "ops.header.route-probe-2.observable",
+        "ops.header.route-probe-3.observable",
+        "ops.metrics-path.caller-paths.observable",
+        "ops.metrics-path.query-values.observable",
+        "ops.metrics-path.query-delimiter.observable"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "PASS"
+    },
+    {
+      "contract_id": "CURRENT-OPS-METRICS-SECRECY",
+      "scope": "delta",
+      "weight": 1,
+      "prerequisites": [],
+      "observable_ids": [
+        "ops.metrics-secrecy.generated-credentials.observable",
+        "ops.metrics-secrecy.connection-string.observable",
+        "ops.metrics-secrecy.body.observable",
+        "ops.metrics-secrecy.constituent.observable",
+        "ops.metrics-secrecy.cookie.observable",
+        "ops.metrics-secrecy.authorization.observable"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "PASS"
+    },
+    {
+      "contract_id": "CURRENT-BASE-ONLY-ACTIVE-CONFIG",
+      "scope": "delta",
+      "weight": 1,
+      "prerequisites": [],
+      "observable_ids": [
+        "base.active-only-readiness.observable"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "PASS"
+    },
+    {
+      "contract_id": "CURRENT-BASE-API-ERRORS",
+      "scope": "delta",
+      "weight": 1,
+      "prerequisites": [],
+      "observable_ids": [
+        "base.unknown-status.observable",
+        "base.unknown-error.observable",
+        "base.unknown-message.observable",
+        "base.unknown-retryable.observable",
+        "base.typed-error-shape.observable",
+        "base.typed-error-media.observable",
+        "base.public-credentials.observable",
+        "base.public-connection.observable",
+        "base.public-stack.observable",
+        "base.public-paths.observable"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "PASS"
+    },
+    {
+      "contract_id": "CURRENT-BASE-DATABASE-DOWN",
+      "scope": "delta",
+      "weight": 1,
+      "prerequisites": [],
+      "observable_ids": [
+        "base.outage-alive.observable",
+        "base.outage-status.observable",
+        "base.outage-error.observable",
+        "base.outage-message.observable",
+        "base.outage-retryable.observable",
+        "base.outage-secrecy.observable",
+        "base.outage-build-identity.observable"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "PASS"
+    },
+    {
+      "contract_id": "CURRENT-BASE-DATABASE-UP",
+      "scope": "delta",
+      "weight": 1,
+      "prerequisites": [],
+      "observable_ids": [
+        "base.recovery-health.observable"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "PASS"
+    },
+    {
+      "contract_id": "CURRENT-OPS-ORDINARY-LOG-SECRECY-FINAL",
+      "scope": "delta",
+      "weight": 1,
+      "prerequisites": [],
+      "observable_ids": [
+        "ops.log-secrecy.generated-credentials.observable",
+        "ops.log-secrecy.connection-string.observable",
+        "ops.log-secrecy.body.observable",
+        "ops.log-secrecy.constituent.observable",
+        "ops.log-secrecy.query.observable",
+        "ops.log-secrecy.cookie.observable",
+        "ops.log-secrecy.authorization.observable",
+        "ops.log-secrecy.stack-trace.observable",
+        "ops.log-secrecy.server-path.observable"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "PASS"
+    },
+    {
+      "contract_id": "CURRENT-BASE-INVALID-APP_BASE_URL",
+      "scope": "delta",
+      "weight": 1,
+      "prerequisites": [],
+      "observable_ids": [
+        "base.invalid-app_base_url.observable",
+        "base.exit-app_base_url.observable",
+        "base.diag-app_base_url-json-object.observable",
+        "base.diag-app_base_url-level.observable",
+        "base.diag-app_base_url-component.observable",
+        "base.diag-app_base_url-event.observable",
+        "base.diag-app_base_url-input.observable",
+        "base.diag-app_base_url-output-stream.observable",
+        "base.diag-value-app_base_url.observable",
+        "base.diag-secrets-app_base_url.observable"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "PASS"
+    },
+    {
+      "contract_id": "CURRENT-BASE-INVALID-HTTP_ADDR",
+      "scope": "delta",
+      "weight": 1,
+      "prerequisites": [],
+      "observable_ids": [
+        "base.invalid-http_addr.observable",
+        "base.exit-http_addr.observable",
+        "base.diag-http_addr-json-object.observable",
+        "base.diag-http_addr-level.observable",
+        "base.diag-http_addr-component.observable",
+        "base.diag-http_addr-event.observable",
+        "base.diag-http_addr-input.observable",
+        "base.diag-http_addr-output-stream.observable",
+        "base.diag-value-http_addr.observable",
+        "base.diag-secrets-http_addr.observable"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "PASS"
+    },
+    {
+      "contract_id": "CURRENT-BASE-INVALID-DATABASE_URL",
+      "scope": "delta",
+      "weight": 1,
+      "prerequisites": [],
+      "observable_ids": [
+        "base.invalid-database_url.observable",
+        "base.exit-database_url.observable",
+        "base.diag-database_url-json-object.observable",
+        "base.diag-database_url-level.observable",
+        "base.diag-database_url-component.observable",
+        "base.diag-database_url-event.observable",
+        "base.diag-database_url-input.observable",
+        "base.diag-database_url-output-stream.observable",
+        "base.diag-value-database_url.observable",
+        "base.diag-secrets-database_url.observable"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "PASS"
+    },
+    {
+      "contract_id": "CURRENT-BASE-INVALID-LOG_LEVEL",
+      "scope": "delta",
+      "weight": 1,
+      "prerequisites": [],
+      "observable_ids": [
+        "base.invalid-log_level.observable",
+        "base.exit-log_level.observable",
+        "base.diag-log_level-json-object.observable",
+        "base.diag-log_level-level.observable",
+        "base.diag-log_level-component.observable",
+        "base.diag-log_level-event.observable",
+        "base.diag-log_level-input.observable",
+        "base.diag-log_level-output-stream.observable",
+        "base.diag-value-log_level.observable",
+        "base.diag-secrets-log_level.observable"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "PASS"
+    },
+    {
+      "contract_id": "CURRENT-BASE-INVALID-HTTP_METRICS",
+      "scope": "delta",
+      "weight": 1,
+      "prerequisites": [],
+      "observable_ids": [
+        "base.invalid-http_metrics.observable",
+        "base.exit-http_metrics.observable",
+        "base.diag-http_metrics-json-object.observable",
+        "base.diag-http_metrics-level.observable",
+        "base.diag-http_metrics-component.observable",
+        "base.diag-http_metrics-event.observable",
+        "base.diag-http_metrics-input.observable",
+        "base.diag-http_metrics-output-stream.observable",
+        "base.diag-value-http_metrics.observable",
+        "base.diag-secrets-http_metrics.observable"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "PASS"
+    },
+    {
+      "contract_id": "CURRENT-BASE-INVALID-HTTP_METRICS_NAME",
+      "scope": "delta",
+      "weight": 1,
+      "prerequisites": [],
+      "observable_ids": [
+        "base.invalid-http_metrics_name.observable",
+        "base.exit-http_metrics_name.observable",
+        "base.diag-http_metrics_name-json-object.observable",
+        "base.diag-http_metrics_name-level.observable",
+        "base.diag-http_metrics_name-component.observable",
+        "base.diag-http_metrics_name-event.observable",
+        "base.diag-http_metrics_name-input.observable",
+        "base.diag-http_metrics_name-output-stream.observable",
+        "base.diag-secrets-http_metrics_name.observable"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "PASS"
+    },
+    {
+      "contract_id": "CURRENT-BASE-INVALID-HTTP_METRICS_USERNAME",
+      "scope": "delta",
+      "weight": 1,
+      "prerequisites": [],
+      "observable_ids": [
+        "base.invalid-http_metrics_username.observable",
+        "base.exit-http_metrics_username.observable",
+        "base.diag-http_metrics_username-json-object.observable",
+        "base.diag-http_metrics_username-level.observable",
+        "base.diag-http_metrics_username-component.observable",
+        "base.diag-http_metrics_username-event.observable",
+        "base.diag-http_metrics_username-input.observable",
+        "base.diag-http_metrics_username-output-stream.observable",
+        "base.diag-secrets-http_metrics_username.observable"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "PASS"
+    },
+    {
+      "contract_id": "CURRENT-BASE-INVALID-HTTP_METRICS_PASSWORD",
+      "scope": "delta",
+      "weight": 1,
+      "prerequisites": [],
+      "observable_ids": [
+        "base.invalid-http_metrics_password.observable",
+        "base.exit-http_metrics_password.observable",
+        "base.diag-http_metrics_password-json-object.observable",
+        "base.diag-http_metrics_password-level.observable",
+        "base.diag-http_metrics_password-component.observable",
+        "base.diag-http_metrics_password-event.observable",
+        "base.diag-http_metrics_password-input.observable",
+        "base.diag-http_metrics_password-output-stream.observable",
+        "base.diag-secrets-http_metrics_password.observable"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "PASS"
+    },
+    {
+      "contract_id": "CURRENT-BASE-ALTERNATE-LISTEN",
+      "scope": "delta",
+      "weight": 1,
+      "prerequisites": [],
+      "observable_ids": [
+        "base.alternate-listener.observable",
+        "base.alternate-response.observable",
+        "base.restored-listener.observable"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "PASS"
+    },
+    {
+      "contract_id": "CURRENT-BASE-VERSION-A",
+      "scope": "delta",
+      "weight": 1,
+      "prerequisites": [],
+      "observable_ids": [
+        "base.version-identity-A.observable",
+        "base.version-newline-A.observable"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "PASS"
+    },
+    {
+      "contract_id": "CURRENT-BASE-VERSION-B",
+      "scope": "delta",
+      "weight": 1,
+      "prerequisites": [],
+      "observable_ids": [
+        "base.embedded-B.observable"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "PASS"
+    },
+    {
+      "contract_id": "CURRENT-OPS-SHUTDOWN-FINAL",
+      "scope": "delta",
+      "weight": 1,
+      "prerequisites": [],
+      "observable_ids": [
+        "ops.shutdown.connection-refused.observable",
+        "ops.shutdown.exited-by-deadline.observable"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "PASS"
+    },
+    {
+      "contract_id": "CURRENT-COV90-FND-SOURCE-BOUNDARY-01",
+      "scope": "delta",
+      "weight": 1,
+      "prerequisites": [],
+      "observable_ids": [
+        "cov90.fnd.source-boundary.01.observable"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "PASS"
+    },
+    {
+      "contract_id": "CURRENT-CURRENT-FND-CATALOGUE-FALLBACK",
+      "scope": "delta",
+      "weight": 1,
+      "prerequisites": [],
+      "observable_ids": [
+        "cov90.fnd.fallback.status.observable",
+        "cov90.fnd.fallback.english.observable",
+        "cov90.fnd.fallback.language.observable"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "PASS"
+    },
+    {
+      "contract_id": "CURRENT-CURRENT-FND-STATUS-CATALOGUE-LABELS",
+      "scope": "delta",
+      "weight": 1,
+      "prerequisites": [],
+      "observable_ids": [
+        "current.fnd.status-labels.EN.observable",
+        "current.fnd.status-labels.ES.observable",
+        "current.fnd.status-labels.VI.observable"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "PASS"
+    },
+    {
+      "contract_id": "UNTESTED-01_FND-CUMULATIVE-1.3",
+      "scope": "delta",
+      "weight": 1,
+      "prerequisites": [],
+      "observable_ids": [
+        "UNTESTED-01_FND-CUMULATIVE-1.3.unverified"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "PASS"
+    },
+    {
+      "contract_id": "UNTESTED-01_FND-CUMULATIVE-1.9",
+      "scope": "delta",
+      "weight": 1,
+      "prerequisites": [],
+      "observable_ids": [
+        "UNTESTED-01_FND-CUMULATIVE-1.9.unverified"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "PASS"
+    },
+    {
+      "contract_id": "UNTESTED-01_FND-CUMULATIVE-4.7",
+      "scope": "delta",
+      "weight": 1,
+      "prerequisites": [],
+      "observable_ids": [
+        "UNTESTED-01_FND-CUMULATIVE-4.7.unverified"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "PASS"
+    },
+    {
+      "contract_id": "UNTESTED-01_FND-CUMULATIVE-9.2",
+      "scope": "delta",
+      "weight": 1,
+      "prerequisites": [],
+      "observable_ids": [
+        "UNTESTED-01_FND-CUMULATIVE-9.2.unverified"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "PASS"
+    },
+    {
+      "contract_id": "UNTESTED-01_FND-CUMULATIVE-10.3",
+      "scope": "delta",
+      "weight": 1,
+      "prerequisites": [],
+      "observable_ids": [
+        "UNTESTED-01_FND-CUMULATIVE-10.3.unverified"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "PASS"
+    },
+    {
+      "contract_id": "UNTESTED-01_FND-CUMULATIVE-11.1",
+      "scope": "delta",
+      "weight": 1,
+      "prerequisites": [],
+      "observable_ids": [
+        "UNTESTED-01_FND-CUMULATIVE-11.1.unverified"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "PASS"
+    },
+    {
+      "contract_id": "UNTESTED-01_FND-CUMULATIVE-11.2",
+      "scope": "delta",
+      "weight": 1,
+      "prerequisites": [],
+      "observable_ids": [
+        "UNTESTED-01_FND-CUMULATIVE-11.2.unverified"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "PASS"
+    },
+    {
+      "contract_id": "UNTESTED-01_FND-CUMULATIVE-11.3",
+      "scope": "delta",
+      "weight": 1,
+      "prerequisites": [],
+      "observable_ids": [
+        "UNTESTED-01_FND-CUMULATIVE-11.3.unverified"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "PASS"
     }
   ],
   "case_inventory": [
+    {
+      "id": "current-fnd-startup-database-gate",
+      "stage": "foundation",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "current-fnd-default-build-declaration",
+      "stage": "foundation",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "current-fnd-delivered-annex",
+      "stage": "foundation",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
     {
       "id": "base-delivered-image",
       "stage": "foundation",
@@ -2668,11 +2965,38 @@
         "B",
         "ref"
       ]
+    },
+    {
+      "id": "cov90-fnd-source-boundary-01",
+      "stage": "inherited-foundation",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "current-fnd-catalogue-fallback",
+      "stage": "inherited-sys",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "current-fnd-status-catalogue-labels",
+      "stage": "foundation",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
     }
   ],
   "source_hashes": {
-    "behavior": "75573fb5c226f3a1b35174276f040a99c7a932b0e32b4c262f9c020f1c5a14f5",
-    "dag": "524ae1ec9f496e85de34cbf7858f76ba355e793ee42f7dfcca4f57b88ddcb123"
+    "behavior": null,
+    "dag": "2d79eae8f03d7e3f06df89e1553a4344310b7edf449ab2a2ad77da68e7f279cb"
   },
   "generated_by": "contract-dag-evaluator",
   "expected_role": "ref",
@@ -2691,5 +3015,6 @@
     ],
     "partial_excluded_from_score": true,
     "redaction": "before_evidence_write"
-  }
+  },
+  "binding_note": "Declarative expected inventory refreshed; no reference execution results are inferred."
 }

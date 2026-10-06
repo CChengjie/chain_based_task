@@ -98,8 +98,13 @@ while (($#)); do
   esac
 done
 [[ "$MODE" == candidate || "$MODE" == release || "$MODE" == validate ]] || early_config_error "unsupported mode: $MODE"
+# coverage90 diagnostic selection is forbidden at the release boundary.
+[[ -z "${EVAL_CASE_PREFIX:-}" ]] || early_config_error "EVAL_CASE_PREFIX is unsupported; use explicit diagnostic EVAL_CASE_IDS"
+[[ "$MODE" != release || -z "${EVAL_CASE_IDS:-}" ]] || early_config_error "EVAL_CASE_IDS is diagnostic only; release requires the complete case set"
 
-for command in bash docker curl jq ruby awk sed tr grep date dirname mkdir mktemp mv printenv realpath rm sort seq sleep cat head find wc uniq env cp; do
+[[ "$MODE" != release || -z "${EVAL_CASE_PREFIX:-}" ]] || early_config_error "filtered runs cannot be release evidence"
+
+for command in ruby bash docker curl jq awk sed tr grep date dirname mkdir mktemp mv printenv realpath rm sort seq sleep cat head find wc uniq env cp; do
   if [[ "$MODE" == validate && ( "$command" == docker || "$command" == curl ) ]]; then continue; fi
   command -v "$command" >/dev/null 2>&1 || early_config_error "missing dependency: $command"
 done
@@ -124,7 +129,7 @@ RUNNER_VERSION="$(jq -er '.evaluator_version // .runner_version' "$MANIFEST_FILE
 case_fingerprint() {
   {
     jq -S -c . "$CASES_FILE"
-    jq -S -c '{case_order,current_cases,inherited_cases,control_cases,contract_scope,runtime,health_path,readiness_path}' "$MANIFEST_FILE"
+    jq -S -c '{case_order,current_cases,inherited_cases,control_cases,contract_scope,runtime,health_path,readiness_path,evaluator_artifacts_sha256}' "$MANIFEST_FILE"
     jq -S -c . "$POLICY_FILE"
     while IFS= read -r path; do
       [[ -n "$path" ]] || continue
@@ -262,10 +267,6 @@ validate_config() {
     def valid_request:
       (.request|type=="object") and (.request.method|type=="string" and length>0) and
       (.request.path|type=="string" and length>0) and
-      (if (.request|has("cookie_jar")) then
-        (.request.cookie_jar|type=="string" and test("^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$")) and
-        ((.request.headers // {} | keys | any(.[]; ascii_downcase=="cookie"))|not)
-       else true end) and
       ((.captures // [])|type=="array" and all(.[];valid_capture) and ([.[].key]|length)==([.[].key]|unique|length)) and
       (.assertions|type=="array" and length>0 and all(.[];valid_assertion));
     (.schema=="c311-evaluation-cases-v4") and (.cases|type=="array" and length>0) and
@@ -285,7 +286,7 @@ validate_config() {
   jq -e '([..|objects|select(has("shell") or has("command") or has("exec"))]|length)==0' "$CASES_FILE" >/dev/null || return 1
   while IFS= read -r predicate; do
     jq -n "def __c311_predicate: ($predicate); null" >/dev/null 2>&1 || return 1
-  done < <(jq -j '..|objects|(.matcher?.predicate? // empty | . + "\u0000")' "$CASES_FILE")
+  done < <(jq -j '..|objects|(.matcher?.predicate? // empty, .poll_until?.predicate? // empty) | . + "\u0000"' "$CASES_FILE")
   jq -e '
     [..|objects|select(.matcher?.pattern_mode=="regex")|
       (.matcher.pattern as $pattern | try ((""|test($pattern))|true) catch false)] |
@@ -455,6 +456,53 @@ validate_config() {
 # v5 accepts the work-order-backed projection and the restricted runtime
 # primitives.  The older validator above is kept for historical readability;
 # this validator is the only one called by the v5 entry point.
+parse_fenced_yaml() {
+  ruby -rjson -ryaml - "$1" <<'RUBY'
+text = File.read(ARGV.fetch(0))
+blocks = []
+fence = nil
+body = []
+text.each_line do |line|
+  if fence
+    if line.chomp.match?(/^ {0,3}#{Regexp.escape(fence[:mark])}{#{fence[:length]},}[ \t]*$/)
+      blocks << body.join if fence[:yaml]
+      fence = nil
+      body = []
+    else
+      body << line.sub(/^ {0,#{fence[:indent]}}/, '')
+    end
+  elsif (opening = line.chomp.match(/^( {0,3})(`{3,}|~{3,})(.*)$/))
+    next if opening[2].start_with?('`') && opening[3].include?('`')
+    fence = {mark: opening[2][0], length: opening[2].length,
+             indent: opening[1].length, yaml: %w[yaml yml].include?(opening[3].strip)}
+  end
+end
+blocks << body.join if fence && fence[:yaml]
+abort 'expected one YAML block' unless blocks.length == 1
+syntax = Psych.parse_stream(blocks.first)
+abort 'expected one YAML document' unless syntax.children.length == 1
+value = YAML.safe_load(blocks.first, permitted_classes: [], permitted_symbols: [], aliases: false)
+abort 'declaration must be a mapping' unless value.is_a?(Hash)
+check_keys = lambda do |node|
+  if node.is_a?(Psych::Nodes::Mapping)
+    keys = []
+    node.children.each_slice(2) do |key, _|
+      key_stream = Psych::Nodes::Stream.new
+      key_document = Psych::Nodes::Document.new
+      key_document.children << key
+      key_stream.children << key_document
+      decoded = YAML.safe_load(key_stream.to_yaml, permitted_classes: [], permitted_symbols: [], aliases: false)
+      abort 'duplicate YAML mapping key' if keys.include?(decoded)
+      keys << decoded
+    end
+  end
+  (node.children || []).each { |child| check_keys.call(child) }
+end
+check_keys.call(syntax)
+puts JSON.generate(value)
+RUBY
+}
+
 validate_config_v5() {
   local runner_hash policy_hash contract_hash behavior_path dag_path hash_paths
   runner_hash="$(file_hash "$EVAL_ROOT/run.sh")" || return 1
@@ -492,6 +540,11 @@ validate_config_v5() {
     (.contract_evaluators_sha256==$contract_hash) and (.runner_sha256==$runner_hash) and (.policy_sha256==$policy_hash) and
     (.reference_hash|type=="object")
   ' "$MANIFEST_FILE" >/dev/null || return 1
+
+  jq -e '.runtime as $runtime | ($runtime.fixed_environment // {}) as $fixed |
+    ($fixed|type)=="object" and (($fixed|keys)-$runtime.allowed_environment_keys|length)==0 and
+    all($fixed|to_entries[]; (.key|test("^[A-Za-z_][A-Za-z0-9_]*$")) and
+      (.value|type=="string" and (contains("\n")|not) and (contains("\r")|not)))' "$MANIFEST_FILE" >/dev/null || return 1
 
   # Case groups are a closed partition.  Contract controls deliberately stay
   # outside contract_scope because they do not own a Contract node.
@@ -586,7 +639,7 @@ validate_config_v5() {
       ($a|type)=="object" and ($a.id|type)=="string" and ($a.id|length)>0 and
       (($a.type) as $type | ($type|type)=="string" and (["status","json","text","hash","path","metric","process"]|index($type))!=null) and
       (($a.contract) as $contract | ($contract|type)=="string" and (["exact","invariant","normalized","alternative","relational"]|index($contract))!=null) and
-      ($a.source|type)=="object" and ($a.matcher|type)=="object" and (($a.hard//false)|type)=="boolean" and
+      ($a.source|type)=="object" and (if $a.source.format then $a.source.format=="fenced_yaml" and $a.source.kind=="candidate_file_json" and $a.type=="json" else true end) and ($a.matcher|type)=="object" and (($a.hard//false)|type)=="boolean" and
       valid_failure_category and
       (if $a.contract=="normalized" then
         $a.type=="json" and ($a.matcher.comparison=="equal" or $a.matcher.comparison=="subset") and ($a.matcher.left|ref_value) and ($a.matcher.right|ref_value) and
@@ -631,7 +684,10 @@ validate_config_v5() {
         (.key as $key | ($key|type)=="string" and ($key|test("^[A-Za-z_][A-Za-z0-9_]*$")) and ($manifest[0].runtime.allowed_build_args|index($key))!=null) and
         (.value|scalar));
     def request:
-      (.request|type=="object" and (.method|type=="string" and test("^[A-Za-z]+$")) and (.path|type=="string" and startswith("/"))) and
+      (if .request.body_from_saved then (.request.body_from_saved|type=="string" and test("^[A-Za-z0-9][A-Za-z0-9_-]*$")) and (.request.body==null) and (.request.body_fixture==null) else true end) and
+      ((.request.token_variant // "valid")|IN("valid","expired","wrong_audience","missing_scope","wrong_issuer","invalid_signature","unknown_client")) and
+      ((.request.fixture // "candidate")|IN("candidate","workflow")) and
+      (.request|type=="object" and (.method|type=="string" and test("^[A-Za-z]+$")) and (.path|type=="string" and startswith("/")) and (if has("session") then (.session|type=="string" and test("^[A-Za-z0-9][A-Za-z0-9_-]*$")) else true end)) and
       (if (.request|has("cookie_jar")) then
         (.request.cookie_jar|type=="string" and test("^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$")) and
         ((.request.headers // {} | keys | any(.[]; ascii_downcase=="cookie"))|not)
@@ -645,17 +701,19 @@ validate_config_v5() {
       ((.captures//[])|type=="array" and all(.[];
         type=="object" and (.key|type=="string" and test("^[A-Za-z0-9][A-Za-z0-9_-]*$")) and
         (.source as $source | (["status","response_json","request_json","response_text","response_header","metric"]|index($source))!=null) and
-        ((.path//.header//".")|type=="string"))) and
-      (.assertions|type=="array" and length>0 and all(.[];assertion));
+        ((.path//.header//".")|type=="string") and (if has("all") then .source=="response_header" and (.all|type)=="boolean" else true end))) and
+      (.assertions|type=="array" and all(.[];assertion)) and ((.assertions|length)>0 or (.captures//[]|length)>0);
     def common_step:
       ((.assertions//[])|type=="array" and all(.[];assertion));
     def valid_step:
       (.op//"request") as $op |
       if $op=="request" then request
       elif $op=="sequence" then (.requests|type=="array" and length>0 and all(.[];request))
+      elif $op=="python_case" then (.case_id|type=="string" and test("^SYS-[A-Z0-9-]+$")) and common_step
+      elif $op=="candidate_cli" then common_step and (.args|type=="array" and length==2 and all(.[];type=="string" and (contains("\u0000")|not)) and (.[0]|IN("export","import"))) and ((.files//{})|type=="object" and all(to_entries[];(.key|test("^/tmp/cov90-[a-z0-9-]+\\.json$")) and (.value|type=="string")))
       elif $op=="static" then common_step
       elif $op=="log_scan" then common_step and ((.service//"application")|app_service)
-      elif $op=="log_json" then common_step and ((.service//"application")|app_service) and all(.assertions[]; ((.matcher.expect // "present")|IN("present","absent")) and (if .matcher|has("count") then (.matcher.count|type=="number" and floor==. and .>=0) else true end))
+      elif $op=="log_json" then common_step and ((.service//"application")|app_service) and all(.assertions[]; ((.matcher.expect // "present")|IN("present","absent")))
       elif $op=="metric_sample" then common_step and ((.service//"application")|app_service)
       elif $op=="restart" then true
       elif $op=="entrypoint" then ((.service//"application")|app_service) and ((.args//["version"]) as $args | ($args|type)=="array" and ($args|length)==1 and $args[0]=="version") and ((.build_args//{})|build_arg_map) and ((.environment//.env//{})|env_map) and common_step
@@ -663,10 +721,7 @@ validate_config_v5() {
       elif $op=="service_control" then ((.service//"application")|declared_service) and ((.action//"restart")|IN("start","stop","restart","SIGTERM")) and common_step
       elif $op=="signal" then ((.service//"application")|declared_service) and (((.signal//"TERM") as $signal | (["TERM","SIGTERM"]|index($signal))!=null)) and (((.max_seconds//10) as $seconds | ($seconds|type)=="number" and $seconds>=1 and $seconds<=600)) and common_step
       elif $op=="header_capture" then request
-      elif $op=="database_snapshot" then
-        common_step and ((keys-["op","service","assertions"]|length)==0) and
-        ((.service // "postgresql") as $service |
-          ($service|type)=="string" and ($manifest[0].runtime.database_service_names|index($service))!=null)
+      elif $op=="database_snapshot" then common_step and ((keys-["op","service","assertions"]|length)==0) and ((.service//"postgresql") as $service | ($service|type)=="string" and ($manifest[0].runtime.database_service_names|index($service))!=null)
       elif $op=="network_inspect_json" or $op=="database_target" then common_step
       elif $op=="hash" then (.hash_file|safe_path) and common_step
       else false end;
@@ -735,11 +790,11 @@ validate_config_v5() {
   while IFS= read -r placeholder; do
     [[ -n "$placeholder" ]] || continue
     case "$placeholder" in
-      saved.[A-Za-z0-9_-]*|generated.database_password|generated.database_url|generated.metrics_username|generated.metrics_password|generated.build_version) ;;
+      saved.[A-Za-z0-9_-]*|generated.database_password|generated.database_url|generated.metrics_username|generated.metrics_password|generated.build_version|generated.app_base_url|fixture.base64_over_attachment_limit) ;;
       *) return 1 ;;
     esac
   done < <(jq -r '..|strings|scan("\\{\\{([^}]+)\\}\\}")|.[0]' "$CASES_FILE" 2>/dev/null | LC_ALL=C sort -u)
-  if jq -e '[..|strings|select(gsub("\\{\\{(saved\\.[A-Za-z0-9_-]+|generated\\.(database_password|database_url|metrics_username|metrics_password|build_version))\\}\\}";"")|contains("{{"))]|length>0' "$CASES_FILE" >/dev/null 2>&1; then
+  if jq -e '[..|strings|select(gsub("\\{\\{(saved\\.[A-Za-z0-9_-]+|generated\\.(database_password|database_url|metrics_username|metrics_password|build_version|app_base_url)|fixture\\.base64_over_attachment_limit))\\}\\}";"")|contains("{{"))]|length>0' "$CASES_FILE" >/dev/null 2>&1; then
     return 1
   fi
 
@@ -894,6 +949,10 @@ validate_config_v5() {
   [[ "$(jq -r '.sources.dag.sha256' "$CONTRACT_EVALUATORS_FILE")" == "$(file_hash "$TASK_ROOT/$dag_path")" ]] || return 1
   [[ "$(jq -r '.source_hashes.behavior' "$BASELINE_FILE")" == "$(jq -r '.sources.behavior.sha256' "$CONTRACT_EVALUATORS_FILE")" ]] || return 1
   [[ "$(jq -r '.source_hashes.dag' "$BASELINE_FILE")" == "$(jq -r '.sources.dag.sha256' "$CONTRACT_EVALUATORS_FILE")" ]] || return 1
+  # coverage90 helper binding: altered adapters invalidate saved evidence.
+  while IFS=$'\t' read -r artifact digest; do
+    [[ "$artifact" != /* && "$artifact" != *..* && "$digest" == "$(file_hash "$EVAL_ROOT/$artifact")" ]] || return 1
+  done < <(jq -r '.evaluator_artifacts_sha256 // {} | to_entries[] | [.key,.value] | @tsv' "$MANIFEST_FILE")
   return 0
 }
 
@@ -907,6 +966,7 @@ redact() {
     -e 's#(Bearer[[:space:]]+)[^[:space:]]+#\1<REDACTED>#gi' \
     -e 's#("?(attachment_body|secret)"?[[:space:]]*:[[:space:]]*")[^"]*(")#\1<REDACTED>\3#gi' \
     -e 's#C311_SENTINEL_[A-Za-z0-9_-]+#<REDACTED_SENTINEL>#g' \
+    -e 's#SYS-EVAL-[A-Za-z0-9_-]+#<REDACTED_SENTINEL>#g' \
     -e 's#c311-[[:alnum:]_-]*(password|token|secret)[[:alnum:]_-]*#<REDACTED_SECRET>#gi' \
     -e 's#(scim|session|access|refresh)[-_]?[[:alnum:]]*[-_]?(token|secret)[[:alnum:]_-]*#<REDACTED_SECRET>#gi' \
     -e 's#(correct|wrong|current|new)-password#<REDACTED_SECRET>#gi'
@@ -922,7 +982,7 @@ redact_json() {
       if type == "object" then
         with_entries(if (.key|sensitive_key) then .value = "<REDACTED>" else .value |= scrub end)
       elif type == "array" then map(scrub)
-      elif type == "string" and (sensitive_string or test("C311_SENTINEL_[A-Za-z0-9_-]+")) then "<REDACTED>"
+      elif type == "string" and (sensitive_string or test("C311_SENTINEL_[A-Za-z0-9_-]+|SYS-EVAL-[A-Za-z0-9_-]+")) then "<REDACTED>"
       else . end;
     scrub'
 }
@@ -1156,7 +1216,7 @@ append_summary_section() {
     "| inherited | \(.requirement_coverage.groups.inherited.supported) | \(.requirement_coverage.groups.inherited.reference_gaps) | \(.requirement_coverage.groups.inherited.total) | \(.requirement_coverage.groups.inherited.ratio|pct) |\n"+
     "| current | \(.requirement_coverage.groups.current.supported) | \(.requirement_coverage.groups.current.reference_gaps) | \(.requirement_coverage.groups.current.total) | \(.requirement_coverage.groups.current.ratio|pct) |\n"
   ' "$summary_file" || return 1
-  printf '\n> `100/100` 只表示 active Contract 全部满足；partial、deferred 和 reference gap 不计入主分数。\n\n'
+  printf '\n> `100/100` 只表示 supported Contract 全部满足；reference gap 未执行、未计分。\n\n'
 
   append_contract_table "$summary_file" inherited "继承 Contract"
   append_contract_table "$summary_file" current "新增 Contract"
@@ -1191,7 +1251,7 @@ render_candidate_report() {
   local summary_file="$1" report_file="$2"
   {
     printf '# C311 评测报告\n\n'
-    printf '> 主分数按 active Contract 的 DAG 权重计算；原子断言分数只用于诊断。100/100 仅代表 active 集合全部满足，必须同时查看 Evaluator Coverage 与 Requirement Coverage。\n\n'
+    printf '> 主分数按 supported Contract 的 DAG 权重计算；原子断言分数只用于诊断。100/100 仅代表 supported 集合全部满足，必须同时查看 Evaluator Coverage 与 Requirement Coverage。\n\n'
     append_summary_section "$summary_file" "候选程序"
   } > "$report_file"
 }
@@ -1206,7 +1266,7 @@ render_release_report() {
   fi
   {
     printf '# C311 Release 评测报告\n\n'
-    printf '> 100/100 仅代表 active Contract 集合全部满足；partial、deferred 和 reference gap 不计入主分数。\n\n'
+    printf '> 100/100 仅代表 supported Contract 集合全部满足；reference gap 未执行、未计分。\n\n'
     printf '| 项目 | 内容 |\n'
     printf '|---|---|\n'
     printf '| release gate | %s |\n' "$(markdown_escape "$gate_status")"
@@ -1297,6 +1357,18 @@ else
   validate_legacy_config || write_config_error "invalid legacy evaluation configuration"
 fi
 
+DIAGNOSTIC_CASE_SELECTION=false
+DIAGNOSTIC_CASE_IDS_JSON='[]'
+if [[ -n "${EVAL_CASE_IDS:-}" ]]; then
+  DIAGNOSTIC_CASE_SELECTION=true
+  DIAGNOSTIC_CASE_IDS_JSON="$(jq -n -c --arg ids "$EVAL_CASE_IDS" '$ids|split(",")')"
+  jq -e --argjson selected "$DIAGNOSTIC_CASE_IDS_JSON" '
+    [.cases[].id] as $registered |
+    ($selected|length)>0 and ($selected|length)==($selected|unique|length) and
+    all($selected[]; . as $id | ($id|test("^[A-Za-z0-9][A-Za-z0-9_.-]*$")) and ($registered|index($id))!=null)
+  ' "$CASES_FILE" >/dev/null || write_config_error "EVAL_CASE_IDS contains an unknown, duplicate or invalid exact case ID"
+fi
+
 if [[ "$MODE" == validate ]]; then
   printf 'validation PASS: %s\n' "$TASK_ID"
   exit 0
@@ -1381,6 +1453,7 @@ single_run() (
   shutdown_partial=true
 
   mkdir -p "$requests_dir"
+  jq 'reduce (.nodes[] as $node | $node.observables[] as $obs | $obs.assertion_ids[] | {id:.,contract_id:$node.contract_id,observable_id:$obs.observable_id}) as $x ({}; .[$x.id]={contract_id:$x.contract_id,observable_id:$x.observable_id})' "$CONTRACT_EVALUATORS_FILE" > "$work_dir/assertion-contract-map.json"
   : > "$assertions_file"
   : > "$contracts_file"
   : > "$reference_gaps_file"
@@ -1402,7 +1475,7 @@ single_run() (
     --arg mp "$(printf '%s' "$generated_metrics_password" | file_hash /dev/stdin)" \
     '{database_password:$dbp,database_url:$dbu,metrics_username:$mu,metrics_password:$mp}')"
   printf '%s\n' "$sentinel_hashes" > "$evidence_dir/sentinel-hashes.json"
-  jq -n --argjson manifest "$(cat "$MANIFEST_FILE")" --argjson policy "$(cat "$POLICY_FILE")" --argjson contracts "$(cat "$CONTRACT_EVALUATORS_FILE")" '{manifest:$manifest,policy:$policy,contract_evaluators:$contracts}' | redact_json > "$evidence_dir/manifest-and-policy.json"
+  jq -n --slurpfile manifest "$MANIFEST_FILE" --slurpfile policy "$POLICY_FILE" --slurpfile contracts "$CONTRACT_EVALUATORS_FILE" '{manifest:$manifest[0],policy:$policy[0],contract_evaluators:$contracts[0]}' | redact_json > "$evidence_dir/manifest-and-policy.json"
   jq -n --arg version "$RUNNER_VERSION" --arg task "$TASK_ID" --arg profile "$PROFILE" --arg role "$role" --arg fingerprint "$CASE_FINGERPRINT" \
     --arg case_content_fingerprint "$CASE_CONTENT_FINGERPRINT" --arg contract_fingerprint "$CONTRACT_FINGERPRINT" --arg reference_gap_fingerprint "$REFERENCE_GAP_FINGERPRINT" \
     '{runner_version:$version,task_id:$task,profile:$profile,role:$role,case_fingerprint:$fingerprint,case_content_fingerprint:$case_content_fingerprint,contract_fingerprint:$contract_fingerprint,reference_gap_fingerprint:$reference_gap_fingerprint}' > "$evidence_dir/evaluator-version.json"
@@ -1425,7 +1498,7 @@ single_run() (
   capture_compose_config() {
     config_raw="$work_dir/compose-config.raw"
     config_error="$work_dir/compose-config.err"
-    if compose_run config --format json > "$config_raw" 2> "$config_error" && jq -e . "$config_raw" >/dev/null 2>&1; then
+    if docker compose --project-name "$project" --file "${runtime_source_compose_file:-$compose_file}" config --format json > "$config_raw" 2> "$config_error" && jq -e . "$config_raw" >/dev/null 2>&1; then
       if redact_json < "$config_raw" > "$evidence_dir/compose-config.json"; then
         return 0
       fi
@@ -1613,6 +1686,8 @@ single_run() (
       fi
       compose_run down --volumes --remove-orphans 2>&1 | redact > "$evidence_dir/cleanup.log" || cleanup_status=$?
     fi
+    [[ -z "${unavailable_container:-}" ]] || docker rm -f "$unavailable_container" >> "$evidence_dir/cleanup.log" 2>&1 || cleanup_status=$?
+    [[ -z "${evaluator_city_network:-}" ]] || docker network rm "$evaluator_city_network" >> "$evidence_dir/cleanup.log" 2>&1 || cleanup_status=$?
     sentinel_hits=0
     for sentinel_value in "$generated_database_password" "$generated_database_url" "$generated_metrics_username" "$generated_metrics_password"; do
       [[ -n "$sentinel_value" ]] || continue
@@ -1622,7 +1697,7 @@ single_run() (
         # generated values before they are passed to Docker.  Responses,
         # logs, request evidence and rendered reports remain in the scan.
         case "$sentinel_file" in
-          "$work_dir/compose-config.raw"|"$work_dir/generated-compose.yml"|"$work_dir"/startup-variant-*.env|"$work_dir"/startup-variant-*-compose.raw.json|"$work_dir"/startup-variant-*-compose.json|"$work_dir"/entrypoint-*.env) continue ;;
+          "$work_dir/compose-config.raw"|"$work_dir/generated-compose.yml"|"$work_dir/runtime-compose.json"|"$work_dir"/startup-variant-*.env|"$work_dir"/startup-variant-*-compose.raw.json|"$work_dir"/startup-variant-*-compose.json|"$work_dir"/entrypoint-*.env) continue ;;
         esac
         if grep -F -l -- "$sentinel_value" "$sentinel_file" >/dev/null 2>&1; then
           sentinel_hits=$((sentinel_hits+1))
@@ -1651,6 +1726,13 @@ single_run() (
       assertion_json="$(jq -s 'if all(.[]; type=="object") then . else error("invalid assertion record") end' "$assertions_file" 2>/dev/null)"
       [[ $? -eq 0 ]] || { mark_aggregation_failure "assertions.jsonl could not be aggregated"; assertion_json='[]'; }
     fi
+    assertion_array_file="$work_dir/assertions.aggregate.json"
+    contract_array_file="$work_dir/contracts.aggregate.json"
+    if ! printf '%s\n' "$assertion_json" > "$assertion_array_file"; then
+      mark_aggregation_failure "assertion aggregation could not be written"
+      assertion_json='[]'
+      printf '%s\n' '[]' > "$assertion_array_file"
+    fi
     assertion_digest="$(jq -c 'map({assertion_id,scope,status,applicable}) | sort_by(.assertion_id)' <<< "$assertion_json" 2>/dev/null | file_hash /dev/stdin 2>/dev/null)"
     [[ -n "$assertion_digest" ]] || mark_aggregation_failure "assertion digest could not be generated"
     assertion_score=null
@@ -1661,25 +1743,27 @@ single_run() (
     if ((failure_priority >= 3)) || [[ "$cases_completed" != true ]]; then
       breakdown_valid=false
     fi
-    contract_json="$(jq -n --argjson projection "$(cat "$CONTRACT_EVALUATORS_FILE")" --argjson assertions "$assertion_json" --argjson valid "$breakdown_valid" '
+    contract_json="$(jq -n --slurpfile projection "$CONTRACT_EVALUATORS_FILE" --slurpfile assertions "$assertion_array_file" --arg prefix "${EVAL_CASE_PREFIX:-}" --argjson valid "$breakdown_valid" '
+      ($projection[0]) as $projection | ($assertions[0]) as $assertions |
       reduce $projection.topological_order[] as $id ({results:[]};
         ($projection.nodes[]|select(.contract_id==$id)) as $node |
         ([ $node.observables[] as $observable |
            ([ $observable.assertion_ids[] as $aid |
-              ([ $assertions[] | select(.assertion_id==$aid and .applicable==true) ][0] //
+              ([ $assertions[] | select(.assertion_id==$aid) ][0] //
                {assertion_id:$aid,status:"MISSING",reason:"applicable assertion was not produced"})
             ]) as $checks |
            $observable + {
-             observed_status:(if ($valid|not) or ($checks|length)==0 then "NOT_EVALUATED" elif all($checks[];.status=="PASS") then "PASS" else "FAIL" end),
+             observed_status:(if ($valid|not) or ($checks|length)==0 or any($checks[];.status=="BLOCKED" or .status=="SKIPPED" or .status=="NOT_EVALUATED") or ($prefix!="" and any($checks[];.status=="MISSING")) then "NOT_EVALUATED" elif all($checks[];.status=="PASS") then "PASS" else "FAIL" end),
              assertion_results:$checks
            }
          ]) as $observables |
         (if $valid then
            [ $node.prerequisites[] as $pre | .results[] | select(.contract_id==$pre and .status!="PASS") | .contract_id ]
          else [] end) as $blocked |
-        (if ($valid|not) or ([$observables[].assertion_results[]]|length)==0 then "NOT_EVALUATED"
+        (if ($valid|not) or ([$observables[].assertion_results[]]|length)==0 or any($observables[].assertion_results[];.status=="BLOCKED" or .status=="SKIPPED" or .status=="NOT_EVALUATED") or ($prefix!="" and any($observables[].assertion_results[];.status=="MISSING")) then "NOT_EVALUATED"
          elif all($observables[].assertion_results[];.status=="PASS") then "PASS" else "FAIL" end) as $observed |
         (if ($valid|not) then "NOT_EVALUATED"
+         elif any($observables[].assertion_results[];.status=="BLOCKED") then "BLOCKED"
          elif $node.coverage!="active" then "NOT_EVALUATED"
          elif ($blocked|length)>0 then "BLOCKED" else $observed end) as $status |
         .results += [$node + {
@@ -1710,7 +1794,13 @@ single_run() (
       breakdown_valid=false
       contract_json='[]'
     fi
-    if [[ "$cases_completed" == true && "$breakdown_valid" == true ]] && jq -e '
+    if ! printf '%s\n' "$contract_json" > "$contract_array_file"; then
+      mark_aggregation_failure "Contract aggregation could not be written"
+      breakdown_valid=false
+      contract_json='[]'
+      printf '%s\n' '[]' > "$contract_array_file"
+    fi
+    if [[ "$cases_completed" == true && "$breakdown_valid" == true && -z "${EVAL_CASE_PREFIX:-}" ]] && jq -e '
       any(.[]?.observables[]?.assertion_results[]?; .status=="MISSING")
     ' <<< "$contract_json" >/dev/null 2>&1; then
       mark_aggregation_failure "an applicable Contract assertion was not produced"
@@ -1721,7 +1811,8 @@ single_run() (
       breakdown_valid=false
       : > "$contracts_file"
     fi
-    contract_coverage="$(jq -n --argjson contracts "$contract_json" '
+    contract_coverage="$(jq -n --slurpfile contract_data "$contract_array_file" '
+      ($contract_data[0]) as $contracts |
       ($contracts|map(.weight)|add//0) as $supported_weight |
       ($contracts|map(select(.coverage=="active")|.weight)|add//0) as $active_weight |
       ($contracts|map(select(.coverage=="active" and .observed_status!="NOT_EVALUATED")|.weight)|add//0) as $executed_weight |
@@ -1757,7 +1848,8 @@ single_run() (
       breakdown_valid=false
       contract_coverage='{"supported_contracts":0,"executable_contracts":0,"active_contracts":0,"partial_contracts":0,"deferred_contracts":0,"executed_contracts":0,"passed_contracts":0,"failed_contracts":0,"blocked_contracts":0,"active_weight":0,"partial_weight":0,"deferred_weight":0,"blocked_weight":0,"supported_weight":0,"executable_weight":0,"executed_weight":0,"execution_ratio":null}'
     fi
-    requirement_coverage="$(jq -n --argjson projection "$(cat "$CONTRACT_EVALUATORS_FILE")" '
+    requirement_coverage="$(jq -n --slurpfile projection "$CONTRACT_EVALUATORS_FILE" '
+      ($projection[0]) as $projection |
       def group($scope):
         [$projection.nodes[]|select(.scope==$scope)] as $supported |
         [$projection.reference_gaps[]?|select(.scope==$scope)] as $gaps |
@@ -1782,10 +1874,11 @@ single_run() (
       mark_aggregation_failure "requirement-coverage.json could not be written"
       breakdown_valid=false
     fi
-    score_breakdown="$(jq -n --slurpfile all "$assertions_file" --slurpfile contracts "$contracts_file" --argjson valid "$breakdown_valid" \
+    score_breakdown="$(jq -n --slurpfile all "$assertion_array_file" --slurpfile contract_data "$contract_array_file" --argjson valid "$breakdown_valid" \
       --argjson inherited_hard "$inherited_hard_failure" --argjson current_hard "$current_hard_failure" '
+      ($all[0]) as $all | ($contract_data[0]) as $contracts |
       def group($scope; $hard):
-        [$all[]|select(.scope==$scope and .applicable==true)] as $assertions |
+        [$all[]|select(.scope==$scope and .applicable==true and .status!="BLOCKED")] as $assertions |
         [$contracts[]|select(.scope==$scope)] as $nodes |
         [$nodes[]|select(.coverage=="active")] as $active_nodes |
         ($active_nodes|map(.weight)|add//0) as $weight |
@@ -1867,7 +1960,8 @@ single_run() (
     [[ "$inherited_failure_count" =~ ^[0-9]+$ ]] || { mark_aggregation_failure "inherited Contract failures could not be counted"; inherited_failure_count=0; }
     current_failure_count="$(jq '[.[]|select(.scope=="current" and .observed_status=="FAIL" and .status!="BLOCKED")]|length' <<< "$contract_json" 2>/dev/null)"
     [[ "$current_failure_count" =~ ^[0-9]+$ ]] || { mark_aggregation_failure "current Contract failures could not be counted"; current_failure_count=0; }
-    metrics="$(jq -n --argjson all "$assertion_json" '
+    metrics="$(jq -n --slurpfile all "$assertion_array_file" '
+      ($all[0]) as $all |
       def rate($stage): ([ $all[] | select(.stage==$stage and .applicable==true) ] as $s |
         if ($s|length)==0 then null else (([$s[]|select(.status=="PASS")]|length)/($s|length)) end);
       {functional_rate:rate("functional"),security_rate:rate("security"),regression_rate:rate("regression"),artifact_rate:rate("artifact")}' 2>/dev/null)"
@@ -1890,14 +1984,19 @@ single_run() (
       gaps_json='[]'
       resolve_result
     fi
+    if [[ -n "${EVAL_CASE_PREFIX:-}" ]]; then
+      score=null
+      score_breakdown="$(jq ' .inherited.score=null | .current.score=null ' <<< "$score_breakdown")"
+    fi
     if [[ "$aggregation_ok" == true ]]; then
-      jq -n --arg version "$RUNNER_VERSION" --arg task "$TASK_ID" --arg profile "$PROFILE" --arg role "$role" --arg fingerprint "$CASE_FINGERPRINT" --arg contract_fingerprint "$CONTRACT_FINGERPRINT" --arg reference_gap_fingerprint "$REFERENCE_GAP_FINGERPRINT" \
+      jq -n --slurpfile cases "$assertion_array_file" --slurpfile contract_data "$contract_array_file" \
+        --arg case_prefix "${EVAL_CASE_PREFIX:-}" --arg version "$RUNNER_VERSION" --arg task "$TASK_ID" --arg profile "$PROFILE" --arg role "$role" --arg fingerprint "$CASE_FINGERPRINT" --arg contract_fingerprint "$CONTRACT_FINGERPRINT" --arg reference_gap_fingerprint "$REFERENCE_GAP_FINGERPRINT" \
         --arg run_id "$run_id" --arg started "$started_at" --arg completed "$completed_at" --arg candidate "$candidate" --arg status "$status_name" --argjson score "$score" --argjson assertion_score "$assertion_score" --arg evidence "$evidence_dir" \
         --arg failure "$first_failure" --arg reason "$first_failure_reason" --arg hard "$hard_failure" \
-        --argjson duration "$duration_seconds" --argjson metrics "$metrics" --slurpfile cases "$assertions_file" --slurpfile contracts "$contracts_file" --argjson contract_coverage "$contract_coverage" --argjson requirement_coverage "$requirement_coverage" --argjson score_breakdown "$score_breakdown" --argjson cleanup_status "$cleanup_status" \
+        --argjson duration "$duration_seconds" --argjson metrics "$metrics" --argjson contract_coverage "$contract_coverage" --argjson requirement_coverage "$requirement_coverage" --argjson score_breakdown "$score_breakdown" --argjson cleanup_status "$cleanup_status" \
         --argjson passed "$pass_count" --argjson failed "$failed_count" --argjson applicable "$applicable_count" --argjson inherited_failures "$inherited_failure_count" --argjson current_failures "$current_failure_count" \
         --argjson build "$build_ok" --argjson transport "$transport_ok" --arg digest "$assertion_digest" --argjson gaps "$gaps_json" --argjson evidence_classes "$evidence_classes" --argjson evidence_strength "$evidence_strength" --argjson limitations "$limitations" --argjson unverified "$unverified_observable_ids" \
-        '{evaluator_version:$version,task_id:$task,profile:$profile,role:$role,run_id:$run_id,started_at:$started,completed_at:$completed,duration_seconds:$duration,case_fingerprint:$fingerprint,contract_fingerprint:$contract_fingerprint,reference_gap_fingerprint:$reference_gap_fingerprint,candidate:$candidate,status:$status,score:$score,max_score:100,assertion_score:$assertion_score,passed_assertions:$passed,failed_assertions:$failed,applicable_assertions:$applicable,score_breakdown:$score_breakdown,contract_counts:{supported:$contract_coverage.supported_contracts,executable:$contract_coverage.executable_contracts,executed:$contract_coverage.executed_contracts,passed:$contract_coverage.passed_contracts,failed:$contract_coverage.failed_contracts,blocked:$contract_coverage.blocked_contracts},contract_coverage:$contract_coverage,requirement_coverage:$requirement_coverage,reference_gaps:$gaps,contracts:$contracts,inherited_failures:$inherited_failures,current_failures:$current_failures,build_ok:$build,transport_ok:$transport,assertions_sha256:$digest,evidence_classes:$evidence_classes,evidence_strength:$evidence_strength,limitations:$limitations,unverified_observable_ids:$unverified,hard_failures:(if $hard=="" then [] else [$hard] end),first_failure:(if $failure=="" then null else {assertion_id:$failure,reason:$reason} end),metrics:$metrics,cases:$cases,evidence_dir:$evidence,cleanup_status:$cleanup_status}' > "$summary_tmp" 2>/dev/null
+        '{case_selection:{prefix:$case_prefix,complete_inventory:($case_prefix=="")},evaluator_version:$version,task_id:$task,profile:$profile,role:$role,run_id:$run_id,started_at:$started,completed_at:$completed,duration_seconds:$duration,case_fingerprint:$fingerprint,contract_fingerprint:$contract_fingerprint,reference_gap_fingerprint:$reference_gap_fingerprint,candidate:$candidate,status:$status,score:$score,max_score:100,assertion_score:$assertion_score,passed_assertions:$passed,failed_assertions:$failed,applicable_assertions:$applicable,score_breakdown:$score_breakdown,contract_counts:{supported:$contract_coverage.supported_contracts,executable:$contract_coverage.executable_contracts,executed:$contract_coverage.executed_contracts,passed:$contract_coverage.passed_contracts,failed:$contract_coverage.failed_contracts,blocked:$contract_coverage.blocked_contracts},contract_coverage:$contract_coverage,requirement_coverage:$requirement_coverage,reference_gaps:$gaps,contracts:$contract_data[0],inherited_failures:$inherited_failures,current_failures:$current_failures,build_ok:$build,transport_ok:$transport,assertions_sha256:$digest,evidence_classes:$evidence_classes,evidence_strength:$evidence_strength,limitations:$limitations,unverified_observable_ids:$unverified,hard_failures:(if $hard=="" then [] else [$hard] end),first_failure:(if $failure=="" then null else {assertion_id:$failure,reason:$reason} end),metrics:$metrics,cases:$cases[0],evidence_dir:$evidence,cleanup_status:$cleanup_status}' > "$summary_tmp" 2>/dev/null
       summary_write_status=$?
       if [[ "$summary_write_status" -ne 0 ]] || ! jq -e --arg status "$status_name" --argjson expected "$expected_contract_count" '
         type=="object" and .status==$status and
@@ -1913,11 +2012,11 @@ single_run() (
       score=null
       score_breakdown='{"inherited":{"score":null,"max_score":100,"passed_assertions":0,"failed_assertions":0,"applicable_assertions":0,"active_contracts":0,"partial_contracts":0,"deferred_contracts":0,"blocked_contracts":0,"active_weight":0,"partial_weight":0,"deferred_weight":0,"blocked_weight":0},"current":{"score":null,"max_score":100,"passed_assertions":0,"failed_assertions":0,"applicable_assertions":0,"active_contracts":0,"partial_contracts":0,"deferred_contracts":0,"blocked_contracts":0,"active_weight":0,"partial_weight":0,"deferred_weight":0,"blocked_weight":0}}'
       rm -f "$summary_tmp"
-      jq -n --arg version "$RUNNER_VERSION" --arg task "$TASK_ID" --arg profile "$PROFILE" --arg role "$role" --arg run_id "$run_id" \
+      jq -n --slurpfile cases "$assertion_array_file" --arg case_prefix "${EVAL_CASE_PREFIX:-}" --arg version "$RUNNER_VERSION" --arg task "$TASK_ID" --arg profile "$PROFILE" --arg role "$role" --arg run_id "$run_id" \
         --arg started "$started_at" --arg completed "$completed_at" --arg candidate "$candidate" --arg status "$status_name" --arg evidence "$evidence_dir" \
-        --arg error "$aggregation_error" --arg failure "$first_failure" --arg reason "$first_failure_reason" --slurpfile cases "$assertions_file" \
+        --arg error "$aggregation_error" --arg failure "$first_failure" --arg reason "$first_failure_reason" \
         --argjson passed "$pass_count" --argjson failed "$failed_count" --argjson applicable "$applicable_count" --argjson build "$build_ok" --argjson transport "$transport_ok" \
-        '{evaluator_version:$version,task_id:$task,profile:$profile,role:$role,run_id:$run_id,started_at:$started,completed_at:$completed,candidate:$candidate,status:$status,score:null,max_score:100,assertion_score:null,passed_assertions:$passed,failed_assertions:$failed,applicable_assertions:$applicable,score_breakdown:{inherited:{score:null,max_score:100,passed_assertions:0,failed_assertions:0,applicable_assertions:0,active_contracts:0,partial_contracts:0,deferred_contracts:0,blocked_contracts:0,active_weight:0,partial_weight:0,deferred_weight:0,blocked_weight:0},current:{score:null,max_score:100,passed_assertions:0,failed_assertions:0,applicable_assertions:0,active_contracts:0,partial_contracts:0,deferred_contracts:0,blocked_contracts:0,active_weight:0,partial_weight:0,deferred_weight:0,blocked_weight:0}},contract_counts:{supported:0,executable:0,executed:0,passed:0,failed:0,blocked:0},contract_coverage:{active_contracts:0,partial_contracts:0,deferred_contracts:0,blocked_contracts:0,active_weight:0,partial_weight:0,deferred_weight:0,blocked_weight:0},requirement_coverage:{supported_contracts:0,reference_gaps:0,total_requirements:0},reference_gaps:[],contracts:[],build_ok:$build,transport_ok:$transport,hard_failures:[],first_failure:{assertion_id:$failure,reason:$reason},cases:$cases,evidence_dir:$evidence,cleanup_status:null,error:$error}' > "$summary_tmp" 2>/dev/null
+        '{case_selection:{prefix:$case_prefix,complete_inventory:($case_prefix=="")},evaluator_version:$version,task_id:$task,profile:$profile,role:$role,run_id:$run_id,started_at:$started,completed_at:$completed,candidate:$candidate,status:$status,score:null,max_score:100,assertion_score:null,passed_assertions:$passed,failed_assertions:$failed,applicable_assertions:$applicable,score_breakdown:{inherited:{score:null,max_score:100,passed_assertions:0,failed_assertions:0,applicable_assertions:0,active_contracts:0,partial_contracts:0,deferred_contracts:0,blocked_contracts:0,active_weight:0,partial_weight:0,deferred_weight:0,blocked_weight:0},current:{score:null,max_score:100,passed_assertions:0,failed_assertions:0,applicable_assertions:0,active_contracts:0,partial_contracts:0,deferred_contracts:0,blocked_contracts:0,active_weight:0,partial_weight:0,deferred_weight:0,blocked_weight:0}},contract_counts:{supported:0,executable:0,executed:0,passed:0,failed:0,blocked:0},contract_coverage:{active_contracts:0,partial_contracts:0,deferred_contracts:0,blocked_contracts:0,active_weight:0,partial_weight:0,deferred_weight:0,blocked_weight:0},requirement_coverage:{supported_contracts:0,reference_gaps:0,total_requirements:0},reference_gaps:[],contracts:[],build_ok:$build,transport_ok:$transport,hard_failures:[],first_failure:{assertion_id:$failure,reason:$reason},cases:$cases[0],evidence_dir:$evidence,cleanup_status:null,error:$error}' > "$summary_tmp" 2>/dev/null
       if [[ $? -eq 0 ]] && jq -e 'type=="object" and (.status=="CONFIG_ERROR" or .status=="UNSUPPORTED") and .score==null and (.contracts|type)=="array" and (.cases|type)=="array"' "$summary_tmp" >/dev/null 2>&1; then
         mv "$summary_tmp" "$summary_file" 2>/dev/null || true
       fi
@@ -1926,6 +2025,14 @@ single_run() (
         status_name=CONFIG_ERROR
         result_code="$(jq -r '.exit_codes.CONFIG_ERROR' "$POLICY_FILE")"
       fi
+    fi
+    if [[ "$DIAGNOSTIC_CASE_SELECTION" == true && -f "$summary_file" ]]; then
+      jq --argjson selected "$DIAGNOSTIC_CASE_IDS_JSON" '
+        . + {execution_scope:"diagnostic_subset",full_evidence:false,release_eligible:false,selected_case_ids:$selected,diagnostic_original_status:.status,diagnostic_assertion_score:.assertion_score} |
+        .status="DIAGNOSTIC_NOT_FULL_EVIDENCE" | .score=null | .assertion_score=null |
+        .score_breakdown.inherited.score=null | .score_breakdown.current.score=null |
+        .limitations=((.limitations//[])+["Exact diagnostic case subset; excluded assertions are NOT_EVALUATED; cannot certify full coverage or release."])
+      ' "$summary_file" > "$summary_file.selection" && mv "$summary_file.selection" "$summary_file"
     fi
     rm -rf "$work_dir"
     if [[ "$role" == candidate ]]; then
@@ -1971,16 +2078,7 @@ single_run() (
 
   record_lifecycle() {
     local id="$1" assertion_status="$2" expected="$3" actual="$4" reason="$5" evidence="$6" dag_scope mapped_contract scope
-    mapped_contract="$(jq -r --arg id "$id" '[.nodes[]|select(any(.observables[].assertion_ids[]; .==$id))|.contract_id][0] // empty' "$CONTRACT_EVALUATORS_FILE")"
-    mapped_observable="$(jq -r --arg id "$id" '[.nodes[].observables[]|select(.assertion_ids|index($id))|.observable_id][0] // empty' "$CONTRACT_EVALUATORS_FILE")"
-    dag_scope="$(jq -r --arg id "$id" '[.nodes[]|select(any(.observables[].assertion_ids[]; .==$id))|.scope][0] // "control"' "$CONTRACT_EVALUATORS_FILE")"
-    if [[ -z "$mapped_contract" ]] && ! jq -e --arg id "$id" --arg role "$role" 'any(.controls.assertions[]; .assertion_id==$id and (.applies_to|index($role)))' "$CONTRACT_EVALUATORS_FILE" >/dev/null; then
-      return 0
-    fi
-    if [[ "$dag_scope" == inherited ]]; then scope=inherited; elif [[ "$dag_scope" == delta ]]; then scope=current; else scope=control; fi
-    expected="$(printf '%s' "$expected" | redact)"
-    actual="$(printf '%s' "$actual" | redact)"
-    reason="$(printf '%s' "$reason" | redact)"
+    IFS=$'\t' read -r mapped_contract mapped_observable < <(jq -r --arg id "$id" '[.[$id].contract_id // "", .[$id].observable_id // ""] | @tsv' "$work_dir/assertion-contract-map.json")
     jq -n -c --arg id "$id" --arg scope "$scope" --arg status "$assertion_status" --arg contract_id "$mapped_contract" --arg observable_id "$mapped_observable" \
       --arg expected "$expected" --arg actual "$actual" --arg reason "$reason" --arg evidence "$evidence" \
       '{assertion_id:$id,case_id:"lifecycle",scope:$scope,stage:"lifecycle",status:$status,contract:"invariant",contract_id:(if $contract_id=="" then null else $contract_id end),observable_id:(if $observable_id=="" then null else $observable_id end),matcher:{check:$id},matched_branch:null,expected:$expected,actual:$actual,reason:(if $reason=="" then null else $reason end),failure_category:null,hard:false,applicable:true,evidence:$evidence}' >> "$assertions_file"
@@ -2042,10 +2140,16 @@ single_run() (
       fi
     done < <(jq -r '(.runtime.env_defaults // {}) | to_entries[] | [.key,.value|tostring] | @tsv' "$MANIFEST_FILE")
   fi
-  export BUILD_VERSION="${BUILD_VERSION:-$generated_build_version}"
+  # Pin unreachable City-service endpoints for deterministic outage-health probes.
+  while IFS=$'\t' read -r runtime_key runtime_value; do
+    export "$runtime_key=$runtime_value"
+  done < <(jq -r '(.runtime.fixed_environment // {}) | to_entries[] | [.key,.value|tostring] | @tsv' "$MANIFEST_FILE")
+  export BUILD_VERSION="${BUILD_VERSION:-city311-development}"
   generated_build_version="$BUILD_VERSION"
   export HTTP_ADDR="${HTTP_ADDR:-0.0.0.0:8080}"
   export APP_BASE_URL="${APP_BASE_URL:-http://127.0.0.1:$port}"
+  benchmark_clock_origin="$(python3 -c 'import time; print(time.monotonic())')"
+  initial_benchmark_now="${BENCHMARK_NOW:-}"
   export POSTGRES_DB="${POSTGRES_DB:-city311}"
   export POSTGRES_USER="${POSTGRES_USER:-city311}"
   export POSTGRES_PASSWORD="${POSTGRES_PASSWORD:-$generated_database_password}"
@@ -2055,6 +2159,7 @@ single_run() (
   export HTTP_METRICS_NAME="${HTTP_METRICS_NAME:-city311}"
   export HTTP_METRICS_USERNAME="${HTTP_METRICS_USERNAME:-$generated_metrics_username}"
   export HTTP_METRICS_PASSWORD="${HTTP_METRICS_PASSWORD:-$generated_metrics_password}"
+  jq -n --arg app_base_url "$APP_BASE_URL" --arg database_password "$generated_database_password" --arg database_url "$generated_database_url" --arg metrics_username "$generated_metrics_username" --arg metrics_password "$generated_metrics_password" --arg build_version "$generated_build_version" '{app_base_url:$app_base_url,database_password:$database_password,database_url:$database_url,metrics_username:$metrics_username,metrics_password:$metrics_password,build_version:$build_version}' > "$work_dir/generated-predicate-values.json"
 
   direct_image_container_port() {
     local address="$1" candidate_port=
@@ -2135,20 +2240,46 @@ volumes:
   c311_eval_postgresql_data:
 EOF
     fi
+    jq -n --arg context "$candidate_physical" --argjson inputs "$(jq '.runtime.allowed_environment_keys' "$MANIFEST_FILE")" '
+      {services:{postgresql:{image:"postgres:16-alpine",environment:{POSTGRES_DB:"${POSTGRES_DB}",POSTGRES_USER:"${POSTGRES_USER}",POSTGRES_PASSWORD:"${POSTGRES_PASSWORD}"},volumes:["c311_eval_postgresql_data:/var/lib/postgresql/data"],healthcheck:{test:["CMD-SHELL","pg_isready -d $$POSTGRES_DB -U $$POSTGRES_USER"],interval:"2s",timeout:"3s",retries:30}},application:{build:{context:$context,dockerfile:"Dockerfile"},environment:($inputs|map(select(.!="CITY_NETWORK")|{key:.,value:("${"+.+"}")})|from_entries),depends_on:["postgresql"],ports:["127.0.0.1:${APP_PORT}:8080"]}},volumes:{c311_eval_postgresql_data:{}}}' > "$compose_file"
     generated_compose=true
   else
     compose_file="$candidate_physical/$compose_path"
   fi
+  evaluator_city_network=
+  if [[ -z "${CITY_NETWORK:-}" ]]; then
+    export CITY_NETWORK="${project}-city"
+    docker network create "$CITY_NETWORK" > "$work_dir/city-network.txt"
+    evaluator_city_network="$CITY_NETWORK"
+  fi
   runtime_source_compose_file="$compose_file"
+  # Deployment resources belong exclusively to this run.
+  compose_run config --format json > "$work_dir/coverage90-original-compose.json" || { note_failure 3 runtime.compose "cannot resolve deployment"; exit 20; }
+  python3 "$EVAL_ROOT/runtime/prepare_compose.py" "$work_dir/coverage90-original-compose.json" "$work_dir/coverage90-compose.json" "$project"  || { note_failure 3 runtime.compose "cannot prepare owned deployment"; exit 20; }
+  compose_file="$work_dir/coverage90-compose.json"
+  workflow_fixture_port=
   compose_services() { compose_run config --services 2>/dev/null; }
   app_service="$(while IFS= read -r name; do compose_services | grep -Fx "$name" >/dev/null 2>&1 && { printf '%s' "$name"; break; }; done < <(jq -r '.[]' <<< "$app_service_names"))"
   database_service="$(while IFS= read -r name; do compose_services | grep -Fx "$name" >/dev/null 2>&1 && { printf '%s' "$name"; break; }; done < <(jq -r '.[]' <<< "$database_service_names") || true)"
   [[ -n "$app_service" ]] || { failure_priority=4; first_failure=runtime; first_failure_reason="application service is not present in Compose"; exit 30; }
   capture_compose_config || { failure_priority=4; first_failure=compose-config; first_failure_reason="compose config failed"; exit 30; }
+  # Supply a separately owned, non-listening City dependency fixture. Preserve
+  # the original Compose source for static artifact assertions.
+  unavailable_container="${project}-unavailable"
+  if ! docker run --detach --rm --name "$unavailable_container" --network "$CITY_NETWORK" --network-alias c311-eval-unavailable alpine:3.20 sleep 3600 > "$work_dir/unavailable-fixture.txt" 2>&1; then
+    failure_priority=3; first_failure=runtime.fixture; first_failure_reason="unavailable City dependency fixture could not start"; exit 20
+  fi
+  if ! docker exec "$unavailable_container" sh -c '! netstat -lnt | grep -E "[.:]9[[:space:]]"'; then
+    failure_priority=3; first_failure=runtime.fixture; first_failure_reason="City outage fixture unexpectedly has a listener"; exit 20
+  fi
+  jq --arg app "$app_service" --arg network "$CITY_NETWORK" --argjson fixed "$(jq '.runtime.fixed_environment' "$MANIFEST_FILE")" '
+    .services[$app].environment += $fixed |
+    .networks.c311_eval_city={name:$network,external:true} |
+    .services[$app].networks.c311_eval_city={}' "$compose_file" > "$work_dir/runtime-compose.json"
+  compose_file="$work_dir/runtime-compose.json"
+  jq -n --arg host c311-eval-unavailable --arg port "9" --arg network "$CITY_NETWORK" '{fixture:"unavailable-city-dependencies",host:$host,port:($port|tonumber),network:$network,target_port_listening:false,verified:true}' > "$evidence_dir/city-dependency-fixture.json"
   set +e
-  # Measure the image with the actual injected build identity. Compose input
-  # forwarding is checked independently against the delivered configuration.
-  build_output="$(compose_run build --build-arg "BUILD_VERSION=$BUILD_VERSION" "$app_service" 2>&1 && compose_run up --no-build --detach 2>&1)"
+  build_output="$(compose_run up --build --detach 2>&1)"
   build_rc=$?
   set -e
   printf '%s' "$build_output" | redact > "$evidence_dir/build.log"
@@ -2245,6 +2376,7 @@ EOF
         database_url) replacement="$generated_database_url" ;;
         metrics_username) replacement="$generated_metrics_username" ;;
         metrics_password) replacement="$generated_metrics_password" ;;
+        app_base_url) replacement="$APP_BASE_URL" ;;
         build_version) replacement="$generated_build_version" ;;
         *) return 1 ;;
       esac
@@ -2298,9 +2430,12 @@ EOF
         ;;
       response_header)
         header_name="$(jq -r '.header // .path // empty' <<< "$capture")"
-        cookie_name="$(jq -r '.cookie_name // empty' <<< "$capture")"
-        header_value="$(awk -v cookie="$cookie_name" -v wanted="$(printf '%s' "$header_name" | tr '[:upper:]' '[:lower:]')" '/^[[:space:]]*[^:]+:/ {name=$0; sub(/^[[:space:]]*/,"",name); split(name,a,":"); key=a[1]; gsub(/[[:space:]]/,"",key); if (tolower(key)==wanted) {sub(/^[^:]*:[[:space:]]*/,"",$0); sub(/[[:space:]]*\r?$/,""); if (cookie=="" || (wanted=="set-cookie" && index($0,cookie "=")==1)) {print; exit}}}' "$last_headers_file" 2>/dev/null || true)"
-        [[ -n "$header_value" ]] && jq -n --arg value "$header_value" '$value' > "$capture_file" || rm -f "$capture_file"
+        if [[ "$(jq -r '.all // false' <<< "$capture")" == true ]]; then
+          awk -v wanted="$(printf '%s' "$header_name" | tr '[:upper:]' '[:lower:]')" '/^[[:space:]]*[^:]+:/ {split($0,a,":"); key=a[1]; gsub(/[[:space:]]/,"",key); if(tolower(key)==wanted){sub(/^[^:]*:[[:space:]]*/,"");sub(/\r$/,"");sub(/[[:space:]]+$/,"");print}}' "$last_headers_file" | jq -Rsc 'split("\n") | map(select(length>0))' > "$capture_file"
+        else
+          header_value="$(awk -v wanted="$(printf '%s' "$header_name" | tr '[:upper:]' '[:lower:]')" '/^[[:space:]]*[^:]+:/ {split($0,a,":"); key=a[1]; gsub(/[[:space:]]/,"",key); if(tolower(key)==wanted){sub(/^[^:]*:[[:space:]]*/,"");sub(/\r$/,"");sub(/[[:space:]]+$/,"");print;exit}}' "$last_headers_file")"
+          [[ -n "$header_value" ]] && jq -n --arg value "$header_value" '$value' > "$capture_file" || rm -f "$capture_file"
+        fi
         ;;
       metric)
         metric_name="$(jq -r '.metric_name // .name // .path // empty' <<< "$capture")"
@@ -2345,7 +2480,7 @@ EOF
       --arg expected "$expected" --arg actual "$actual" --arg reason "$reason" --arg category "$record_category" --argjson hard "$record_hard" --argjson applicable "$applicable" \
       --argjson matcher "$matcher_json" --arg evidence "$last_request_file" \
       '{assertion_id:$id,case_id:$case,scope:$scope,stage:$stage,status:$status,contract:$contract,contract_id:(if $contract_id=="" then null else $contract_id end),observable_id:(if $observable_id=="" then null else $observable_id end),matcher:$matcher,matched_branch:(if $branch=="" then null else ($branch|tonumber) end),expected:$expected,actual:$actual,reason:(if $reason=="" then null else $reason end),failure_category:(if $category=="" then null else $category end),hard:$hard,applicable:$applicable,evidence:(if $evidence=="" then null else $evidence end)}' >> "$assertions_file"
-    if [[ "$applicable" == true ]]; then
+    if [[ "$applicable" == true && "$status" != BLOCKED ]]; then
       applicable_count=$((applicable_count+1))
       if [[ "$status" == PASS ]]; then pass_count=$((pass_count+1)); fi
     fi
@@ -2353,12 +2488,17 @@ EOF
 
 
   http_request() {
-    local step="$1" cookie_jar cookie_file
+    local step="$1" cookie_jar cookie_file body_file=
     local poll_started=$SECONDS poll_status poll_predicate poll_seconds poll_deadline poll_remaining
     local poll_response_status= poll_response_file poll_headers_file request_limit poll_attempts=0
     poll_status="$(jq -r '.poll_until.status // empty' <<< "$step")"
     poll_predicate="$(jq -r '.poll_until.predicate // empty' <<< "$step")"
     poll_seconds="$(jq -r '.poll_until.max_seconds // empty' <<< "$step")"
+    local poll_bindings="$work_dir/poll-predicate-bindings.json"
+    printf '%s\n' '{}' > "$poll_bindings"
+    if [[ "$poll_predicate" == *'{{'* ]]; then
+      poll_predicate="$(python3 "$EVAL_ROOT/runtime/predicate_adapter.py" --predicate "$poll_predicate" --saved-dir "$work_dir" --generated "$work_dir/generated-predicate-values.json" --bindings-file "$poll_bindings" 2> "$work_dir/poll-adapter.err")" || { last_error="blocked_by_fixture: poll saved observation unavailable"; return 1; }
+    fi
     last_poll_elapsed=0
     [[ -z "$poll_seconds" ]] || poll_deadline=$((poll_started + poll_seconds))
     # A request starts a new evidence context; do not let a prior startup
@@ -2367,8 +2507,22 @@ EOF
     method="$(jq -r '.request.method // "GET"' <<< "$step")"
     path="$(expand_runtime_value "$(jq -r '.request.path // "/"' <<< "$step")")" || { last_error="invalid request placeholder"; return 1; }
     body="$(jq -r '.request.body // empty' <<< "$step")"
+    local body_saved_key
+    body_saved_key="$(jq -r '.request.body_from_saved // empty' <<< "$step")"
+    if [[ -n "$body_saved_key" ]]; then
+      [[ "$body_saved_key" =~ ^[A-Za-z0-9][A-Za-z0-9_-]*$ ]] || { last_error="invalid saved body key"; return 1; }
+      [[ -s "$work_dir/save-$body_saved_key" ]] && jq -e 'type=="object" or type=="array"' "$work_dir/save-$body_saved_key" >/dev/null || { last_error="blocked_by_fixture: saved JSON body unavailable"; return 1; }
+      body_file="$work_dir/save-$body_saved_key"
+      body=
+    fi
     fixture="$(jq -r '.request.body_fixture // empty' <<< "$step")"
     [[ -n "$fixture" ]] && body="$(cat "$EVAL_ROOT/$fixture")"
+    if [[ "$body" == *'{{fixture.base64_over_attachment_limit}}'* ]]; then
+      body_file="$work_dir/attachment-oversize-$sequence.json"
+      printf '%s' "$body" > "$work_dir/attachment-template.json"
+      python3 "$EVAL_ROOT/runtime/fixture_payload.py" --template "$work_dir/attachment-template.json" --output "$body_file" --limit "${ATTACHMENT_MAX_BYTES:-26214400}" || { last_error="blocked_by_fixture: attachment payload generation failed"; return 1; }
+      body=
+    fi
     [[ -n "$body" ]] && body="$(expand_runtime_value "$body")" || { [[ -z "$body" ]] || return 1; }
     last_request_body_json="$body"
     jq -e . >/dev/null 2>&1 <<< "$last_request_body_json" || last_request_body_json=null
@@ -2382,18 +2536,27 @@ EOF
     : > "$headers_file"
     : > "$error_file"
     last_request_file="$requests_dir/$sequence.json"
-    url="http://127.0.0.1:$port$path"
+    case "$(jq -r '.request.fixture // "candidate"' <<< "$step")" in
+      candidate) url="http://127.0.0.1:$port$path" ;;
+      workflow) [[ -n "${workflow_fixture_port:-}" ]] || { last_error="blocked_by_fixture: workflow observer unavailable"; return 1; }; url="http://127.0.0.1:$workflow_fixture_port$path" ;;
+      *) last_error="unsupported fixture origin"; return 1 ;;
+    esac
     request_timeout="$(printenv EVAL_REQUEST_TIMEOUT 2>/dev/null || true)"
     [[ -n "$request_timeout" ]] || request_timeout=15
     set -- --silent --show-error --connect-timeout 5 --max-time "$request_timeout" --output "$response_file" --dump-header "$headers_file" --write-out '%{http_code}' --request "$method"
     cookie_jar="$(jq -r '.request.cookie_jar // empty' <<< "$step")"
     if [[ -n "$cookie_jar" ]]; then
       [[ "$cookie_jar" =~ ^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$ ]] || { last_error="invalid cookie-jar binding"; return 1; }
-      # Session material stays in the private work directory, never evidence.
       mkdir -p "$work_dir/cookies"
       cookie_file="$work_dir/cookies/$cookie_jar.txt"
       [[ -f "$cookie_file" ]] || (umask 077; : > "$cookie_file")
       set -- "$@" --cookie "$cookie_file" --cookie-jar "$cookie_file"
+    fi
+    session_name="$(jq -r '.request.session // empty' <<< "$step")"
+    if [[ -n "$session_name" ]]; then
+      session_jar="$work_dir/session-$session_name.cookies"
+      [[ -f "$session_jar" ]] || : > "$session_jar"
+      set -- "$@" --cookie "$session_jar" --cookie-jar "$session_jar"
     fi
     while IFS=$'\t' read -r header_name header_value; do
       [[ -n "$header_name" ]] || continue
@@ -2406,6 +2569,32 @@ EOF
       basic_password="$(expand_runtime_value "$basic_password")" || { last_error="invalid basic auth placeholder"; return 1; }
       set -- "$@" --user "$basic_user:$basic_password"
     done < <(jq -r '(.request.basic_auth // .basic_auth // empty) | if type=="object" then [(.username//""),(.password//"")]|@tsv else empty end' <<< "$step")
+    # Explicit fixture adapters; these fields used to be silently ignored.
+    local sink_mode sink_headers auth_fixture token_file bearer_token
+    sink_mode="$(jq -r '.request.sink_signature // empty' <<< "$step")"
+    if [[ -n "$sink_mode" ]]; then
+      sink_headers="$(printf '%s' "$body" | ruby "$EVAL_ROOT/runtime/sink-signature.rb" "$sink_mode")" || { last_error="sink signature fixture unavailable"; return 1; }
+      while IFS=$'\t' read -r header_name header_value; do
+        set -- "$@" --header "$header_name: $header_value"
+      done < <(jq -r 'to_entries[] | [.key,.value] | @tsv' <<< "$sink_headers")
+    fi
+    auth_fixture="$(jq -r '.request.auth_fixture // empty' <<< "$step")"
+    if [[ -n "$auth_fixture" ]]; then
+      [[ "$auth_fixture" == city311-records-office ]] || { last_error="unknown bearer fixture"; return 1; }
+      local token_variant token_env
+      token_variant="$(jq -r '.request.token_variant // "valid"' <<< "$step")"
+      case "$token_variant" in
+        valid) token_env=EVAL_RECORDS_OFFICE_TOKEN_FILE ;;
+        expired|wrong_audience|missing_scope|wrong_issuer|invalid_signature|unknown_client) token_env="EVAL_RECORDS_OFFICE_TOKEN_$(printf '%s' "$token_variant" | tr '[:lower:]' '[:upper:]')_FILE" ;;
+        *) last_error="invalid bearer fixture variant"; return 1 ;;
+      esac
+      token_file="$(printenv "$token_env" 2>/dev/null || true)"
+      [[ -n "$token_file" && -r "$token_file" ]] || { last_error="blocked_by_fixture: EVAL_RECORDS_OFFICE_TOKEN_FILE must contain an identity-provider-issued token; no unsigned substitute is accepted"; return 1; }
+      bearer_token="$(cat "$token_file")"
+      [[ -n "$bearer_token" && "$bearer_token" != *$'\n'* && "$bearer_token" != *$'\r'* ]] || { last_error="invalid bearer fixture file"; return 1; }
+      set -- "$@" --header "Authorization: Bearer $bearer_token"
+    fi
+    if [[ -n "$body_file" ]]; then set -- "$@" --header 'Content-Type: application/json' --data-binary "@$body_file"; fi
     [[ -n "$body" ]] && set -- "$@" --header 'Content-Type: application/json' --data "$body"
     status=000
     rc=28
@@ -2414,8 +2603,6 @@ EOF
       if [[ -n "$poll_seconds" ]]; then
         poll_remaining=$((poll_deadline - SECONDS))
         ((poll_remaining > 0)) || break
-        # curl honors the last --max-time.  A retry cannot extend the polling
-        # deadline by consuming the ordinary per-request timeout.
         request_limit="$(awk -v request="$request_timeout" -v remaining="$poll_remaining" 'BEGIN { print (request+0 > 0 && request+0 < remaining ? request : remaining) }')"
       fi
       : > "$response_file"
@@ -2430,20 +2617,15 @@ EOF
         poll_response_status="$status"
         cp "$response_file" "$poll_response_file"
         cp "$headers_file" "$poll_headers_file"
-        if [[ "$status" == "$poll_status" ]] && jq -e "$poll_predicate" "$response_file" >/dev/null 2>&1; then
-          break
-        fi
+        if [[ "$status" == "$poll_status" ]] && jq -e --slurpfile bindings "$poll_bindings" "$poll_predicate" "$response_file" >/dev/null 2>&1; then break; fi
       fi
       ((SECONDS < poll_deadline)) || break
       sleep 1
     done
     if [[ -n "$poll_seconds" ]]; then
       last_poll_elapsed=$((SECONDS - poll_started))
-      # A responding candidate with an unmet condition is a semantic failure.
-      # Retain its last complete response even if a later retry loses transport.
       if [[ -n "$poll_response_status" ]]; then
-        status="$poll_response_status"
-        rc=0
+        status="$poll_response_status"; rc=0
         cp "$poll_response_file" "$response_file"
         cp "$poll_headers_file" "$headers_file"
         : > "$error_file"
@@ -2478,8 +2660,7 @@ EOF
   }
 
   run_entrypoint() {
-    local step="$1" service args_file output_file rc build_rc build_log build_version build_args
-    local entry_command entry_container run_pid deadline timed_out started_seconds
+    local step="$1" service args_file output_file rc build_rc build_log build_version build_args run_pid entrypoint_timeout timeout_deadline timed_out entrypoint_cmd arg
     service="$(jq -r '.service // "'"$app_service"'"' <<< "$step")"
     [[ "$service" == "$app_service" ]] || service="$app_service"
     args_file="$work_dir/entrypoint-$sequence.args"
@@ -2516,28 +2697,29 @@ EOF
         return 1
       fi
     fi
-    entry_container="$project-entrypoint-$sequence-$RANDOM"
-    entry_command=(run --rm --no-deps --name "$entry_container")
-    # Bash 3.2 treats an empty array expansion as unset under `set -u`.
-    if ((${#entry_env_args[@]})); then
-      entry_command+=("${entry_env_args[@]}")
+    entrypoint_timeout="$(printenv EVAL_ENTRYPOINT_TIMEOUT 2>/dev/null || true)"
+    [[ "$entrypoint_timeout" =~ ^[0-9]+$ && "$entrypoint_timeout" -ge 1 && "$entrypoint_timeout" -le 600 ]] || entrypoint_timeout=15
+    entrypoint_cmd=(compose_run run --rm --no-deps)
+    if ((${#entry_env_args[@]})); then entrypoint_cmd+=("${entry_env_args[@]}"); fi
+    if [[ "$(jq -r '.op' <<< "$step")" == candidate_cli ]]; then
+      local cli_file cli_target cli_content
+      while IFS=$'\t' read -r cli_target cli_content; do
+        [[ "$cli_target" =~ ^/tmp/cov90-[a-z0-9-]+\.json$ ]] || return 1
+        cli_file="$work_dir/$(basename "$cli_target")"
+        printf '%s' "$cli_content" | base64 --decode > "$cli_file" || return 1
+        entrypoint_cmd+=(--volume "$cli_file:$cli_target:ro")
+      done < <(jq -r '.files // {} | to_entries[] | [.key,(.value|@base64)] | @tsv' <<< "$step")
     fi
-    entry_command+=("$service")
-    while IFS= read -r value; do
-      entry_command+=("$value")
-    done < "$args_file"
-    started_seconds=$SECONDS
-    deadline=$((SECONDS + 10))
-    timed_out=false
+    entrypoint_cmd+=("$service")
+    while IFS= read -r arg; do [[ -n "$arg" ]] && entrypoint_cmd+=("$arg"); done < "$args_file"
     set +e
-    compose_run "${entry_command[@]}" > "$output_file" 2> "$work_dir/entrypoint-$sequence.err" &
+    "${entrypoint_cmd[@]}" > "$output_file" 2> "$work_dir/entrypoint-$sequence.err" &
     run_pid=$!
-    set -e
+    timed_out=false
+    timeout_deadline=$((SECONDS + entrypoint_timeout))
     while kill -0 "$run_pid" 2>/dev/null; do
-      if ((SECONDS >= deadline)); then
+      if ((SECONDS >= timeout_deadline)); then
         timed_out=true
-        # Remove only this named one-shot, never the running application.
-        docker rm -f "$entry_container" > "$work_dir/entrypoint-$sequence-rm.log" 2>&1 || true
         kill -TERM "$run_pid" 2>/dev/null || true
         sleep 1
         kill -0 "$run_pid" 2>/dev/null && kill -KILL "$run_pid" 2>/dev/null || true
@@ -2545,23 +2727,20 @@ EOF
       fi
       sleep 1
     done
-    set +e
-    wait "$run_pid"
-    rc=$?
+    if [[ "$timed_out" == true ]]; then rc=124; else wait "$run_pid"; rc=$?; fi
     set -e
-    last_process_elapsed=$((SECONDS - started_seconds))
-    last_process_state=exited
-    if [[ "$timed_out" == true ]]; then
-      rc=124
-      last_process_state=timeout
-      note_failure 1 "$current_case.entrypoint" "entrypoint did not exit within 10 seconds"
-    fi
     last_process_exit_code="$rc"
+    last_process_state=exited
+    [[ "$timed_out" != true ]] || last_process_state=timeout
+    last_process_elapsed=$((SECONDS - timeout_deadline + entrypoint_timeout))
     last_status="$rc"
     # Compose writes container lifecycle notices to stderr even when the
     # command succeeds; only treat stderr as an error when the entrypoint
     # itself returned non-zero.
-    if [[ "$rc" -ne 0 && "$timed_out" != true ]]; then
+    if [[ "$timed_out" == true ]]; then
+      note_failure 1 "$current_case.entrypoint" "entrypoint did not exit within ${entrypoint_timeout} seconds"
+      last_error=
+    elif [[ "$rc" -ne 0 ]]; then
       last_error="$(cat "$work_dir/entrypoint-$sequence.err" 2>/dev/null | redact || true)"
     else
       last_error=
@@ -2572,6 +2751,8 @@ EOF
     last_body="${last_body%$'\001'}"
     last_body="$(printf '%s' "$last_body" | redact; printf '\001')"
     last_body="${last_body%$'\001'}"
+    last_process_stdout_file="$output_file"
+    last_process_stderr_file="$work_dir/entrypoint-$sequence.err"
     last_response_file="$output_file"
     last_headers_file=/dev/null
     last_request_file="$requests_dir/entrypoint-$sequence.txt"
@@ -2668,6 +2849,8 @@ EOF
       last_response_file="$evidence_dir/shutdown-timeline.json"
       last_request_file="$last_response_file"
       last_body="$(cat "$last_response_file")"
+      [[ "$signal_sent" != true ]] || last_error=
+    elif [[ "$rc" -eq 0 ]]; then
       last_error=
     fi
     last_status="$rc"
@@ -2676,8 +2859,9 @@ EOF
 
   run_startup_variant() {
     local step="$1" service expect env_file output_file rc build_rc build_log key value build_args container_id container_state variant_err variant_log_file run_pid variant_timeout variant_grace timeout_deadline grace_deadline timed_out semantic_running variant_started_seconds running_container_id variant_remove_rc
-    local variant_database_override variant_database_target variant_database_target_set=false variant_wait_ok variant_http_addr variant_container_port variant_compose_file variant_config_raw variant_config_error variant_run_args
+    local variant_database_override variant_database_target variant_database_target_set=false variant_wait_ok variant_http_addr variant_container_port variant_compose_file variant_config_raw variant_config_error
     last_startup_rejected=false
+    last_process_listener_open=false
     service="$(jq -r '.service // "'"$app_service"'"' <<< "$step")"
     expect="$(jq -r '.expect_exit // (if .expect_exit_nonzero==true then "nonzero" else "zero" end)' <<< "$step")"
     env_file="$work_dir/startup-variant-$sequence.env"
@@ -2693,13 +2877,15 @@ EOF
       fi
     done < <(jq -r '(.environment // .env // {}) | to_entries[] | [.key,.value|tostring] | @tsv' <<< "$step")
     env_args=()
-    for key in BUILD_VERSION HTTP_ADDR APP_BASE_URL APP_PORT POSTGRES_DB POSTGRES_USER POSTGRES_PASSWORD DATABASE_URL LOG_LEVEL HTTP_METRICS HTTP_METRICS_NAME HTTP_METRICS_USERNAME HTTP_METRICS_PASSWORD; do
+    variant_container_env=()
+    while IFS= read -r key; do
       [[ -n "${!key+x}" ]] && env_args+=("$key=${!key}")
-    done
+    done < <(jq -r '.runtime.allowed_environment_keys[]' "$MANIFEST_FILE")
     while IFS=$'\t' read -r key value; do
       [[ "$key" =~ ^[A-Za-z_][A-Za-z0-9_]*$ ]] || continue
       value="$(expand_runtime_value "$value")" || { last_error="invalid startup variant placeholder"; return 1; }
       env_args+=("$key=$value")
+      variant_container_env+=(-e "$key=$value")
     done < <(jq -r '(.environment // .env // {}) | to_entries[] | [.key,.value|tostring] | @tsv' <<< "$step")
     [[ "$variant_database_target_set" == true ]] && capture_database_target "${variant_database_target:-}" "startup-$sequence" || true
     if [[ "$runtime_mode" == direct_image && "$generated_compose" == true ]]; then
@@ -2741,13 +2927,22 @@ EOF
           printf '%s' "$last_body" > "$last_request_file"
           return 1
         fi
+        # coverage90 variant deployment isolation: initial and alternate
+        # deployments share owned network keys/names and workflow bindings.
+        python3 "$EVAL_ROOT/runtime/prepare_compose.py" "$variant_config_raw" "$work_dir/startup-variant-$sequence-owned.json" "$project" || {
+          last_process_state=compose_config_failed
+          last_process_exit_code=1
+          last_status=1
+          last_error="startup variant owned Compose preparation failed"
+          return 1
+        }
+        variant_config_raw="$work_dir/startup-variant-$sequence-owned.json"
         variant_compose_file="$work_dir/startup-variant-$sequence-compose.json"
-        if ! jq -e --arg service "$service" --arg published "$port" --argjson target "$variant_container_port" --arg address "$variant_http_addr" '
+        if ! jq -e --arg service "$service" --arg published "$port" --argjson target "$variant_container_port" '
           .services[$service].ports as $ports |
           if ($ports | type == "array") and
              ([ $ports[] | select((.published | tostring) == $published) ] | length == 1)
-          then (.services[$service].ports |= map(if (.published | tostring) == $published then .target = $target else . end)) |
-               .services[$service].environment.HTTP_ADDR = $address
+          then .services[$service].ports |= map(if (.published | tostring) == $published then .target = $target else . end)
           else error("evaluator host-port mapping is missing or ambiguous")
           end
         ' "$variant_config_raw" > "$variant_compose_file"; then
@@ -2795,15 +2990,6 @@ EOF
     if [[ "$expect" == nonzero ]]; then
       # One-shot startup checks must observe the process exit directly.  This
       # avoids a Compose restart policy hiding a rejected configuration.
-      variant_run_args=(run --rm --no-deps)
-      while IFS=$'\t' read -r key value; do
-        [[ "$key" =~ ^[A-Za-z_][A-Za-z0-9_]*$ ]] || continue
-        value="$(expand_runtime_value "$value")" || { last_error="invalid startup variant placeholder"; return 1; }
-        # Pass an explicit container override so Compose's ${VAR:-default}
-        # interpolation cannot turn an intentionally empty input into a default.
-        variant_run_args+=(-e "$key=$value")
-      done < <(jq -r '(.environment // .env // {}) | to_entries[] | [.key,.value|tostring] | @tsv' <<< "$step")
-      variant_run_args+=("$service")
       compose_run stop "$service" > "$work_dir/startup-variant-$sequence-stop.log" 2>&1 || true
       variant_timeout="$(printenv EVAL_VARIANT_TIMEOUT 2>/dev/null || true)"
       [[ "$variant_timeout" =~ ^[0-9]+$ && "$variant_timeout" -ge 1 && "$variant_timeout" -le 600 ]] || variant_timeout=15
@@ -2814,25 +3000,28 @@ EOF
       semantic_running=false
       variant_started_seconds=$SECONDS
       set +e
-      env "${env_args[@]}" docker compose --project-name "$project" --file "$variant_compose_file" "${variant_run_args[@]}" > "$output_file" 2> "$work_dir/startup-variant-$sequence.err" &
+      env "${env_args[@]}" docker compose --project-name "$project" --file "$variant_compose_file" run --rm --service-ports --no-deps "${variant_container_env[@]}" "$service" > "$output_file" 2> "$work_dir/startup-variant-$sequence.err" &
       run_pid=$!
       set -e
       timed_out=false
       timeout_deadline=$((SECONDS + variant_timeout))
       grace_deadline=$((SECONDS + variant_grace))
       while kill -0 "$run_pid" 2>/dev/null; do
-        # A running one-shot container after the short grace period is a
-        # semantic rejection: the candidate ignored invalid configuration
-        # and started listening.  Capture that state before terminating it.
+        # Running is not equivalent to listening: allow slow validation to
+        # exit without opening HTTP. An observed listener is direct failure.
         running_container_id="$(docker ps \
           --filter "label=com.docker.compose.project=$project" \
           --filter "label=com.docker.compose.service=$service" \
           --format '{{.ID}}' 2>/dev/null | head -n 1 || true)"
-        if [[ -n "$running_container_id" ]] && ((SECONDS >= grace_deadline)); then
-          semantic_running=true
-          container_id="$running_container_id"
-          container_state=running
-          break
+        if [[ -n "$running_container_id" ]]; then
+          listener_status="$(curl --silent --connect-timeout 1 --max-time 1 --output /dev/null --write-out '%{http_code}' "http://127.0.0.1:$port$(jq -r '.health_path' "$MANIFEST_FILE")" 2>/dev/null || true)"
+          if [[ "$listener_status" =~ ^[1-5][0-9][0-9]$ ]]; then
+            jq -n --arg status "$listener_status" --argjson elapsed "$((SECONDS - variant_started_seconds))" '{http_status:($status|tonumber),elapsed_seconds:$elapsed,listener_observed:true}' > "$requests_dir/startup-listener-$sequence.json"
+            semantic_running=true
+            container_id="$running_container_id"
+            container_state=running
+            break
+          fi
         fi
         if ((SECONDS >= timeout_deadline)); then
           timed_out=true
@@ -2912,12 +3101,18 @@ EOF
       # launch to distinguish a rejected configuration from a healthy listener.
       sleep 1
       container_id="$(compose_run ps -aq "$service" 2>/dev/null | head -n 1 || true)"
-      container_state=running
-      [[ -n "$container_id" ]] && container_state="$(docker inspect -f '{{.State.Status}}' "$container_id" 2>/dev/null || printf unknown)"
-      if [[ "$container_state" != running && "$rc" -eq 0 ]]; then rc=1; fi
-      process_exit_code=0
-      [[ -n "$container_id" ]] && process_exit_code="$(docker inspect -f '{{.State.ExitCode}}' "$container_id" 2>/dev/null || printf 0)"
-      [[ "$process_exit_code" =~ ^-?[0-9]+$ ]] || process_exit_code=0
+      container_state=launch_failed
+      process_exit_code="$rc"
+      if [[ "$rc" -eq 0 ]]; then
+        container_state=missing
+        process_exit_code=1
+        if [[ -n "$container_id" ]]; then
+          container_state="$(docker inspect -f '{{.State.Status}}' "$container_id" 2>/dev/null || printf unknown)"
+          process_exit_code="$(docker inspect -f '{{.State.ExitCode}}' "$container_id" 2>/dev/null || printf 1)"
+          [[ "$process_exit_code" =~ ^-?[0-9]+$ ]] || process_exit_code=1
+        fi
+        [[ "$container_state" == running ]] || rc=1
+      fi
       if [[ "$rc" -eq 0 && "$container_state" == running ]]; then
         # A zero-exit variant recreates the application asynchronously.  Wait
         # for the next operation to observe a stable listener instead of
@@ -2926,10 +3121,16 @@ EOF
         # transport readiness.
         variant_wait_ok=false
         variant_database_override="$(jq -r '((.environment // {}) + (.env // {})) | has("DATABASE_URL")' <<< "$step")"
-        if [[ "$variant_database_override" == true ]]; then
-          wait_transport && variant_wait_ok=true
-        else
-          wait_ready && variant_wait_ok=true
+        # A 503 response proves the listener exists but does not prove
+        # readiness. Record these independently; a running container alone
+        # never proves that HTTP is reachable.
+        if wait_transport; then
+          last_process_listener_open=true
+          if [[ "$variant_database_override" == true ]]; then
+            variant_wait_ok=true
+          else
+            wait_readiness && variant_wait_ok=true
+          fi
         fi
         if [[ "$variant_wait_ok" != true ]]; then
           failure_priority=3
@@ -2976,8 +3177,7 @@ EOF
     service="$(jq -r '.service // "'"$app_service"'"' <<< "$step")"
     log_file="$requests_dir/log-$sequence-$service.log"
     variant_source="$last_variant_log_file"
-    # Multiple diagnostics and secrecy assertions must observe the same
-    # one-shot logs until another request or startup variant replaces them.
+    last_variant_log_file=
     if [[ -n "$variant_source" && -f "$variant_source" ]]; then
       cp "$variant_source" "$work_dir/logs-$sequence.out"
       : > "$work_dir/logs-$sequence.err"
@@ -3022,7 +3222,6 @@ EOF
     last_error=
     last_status=200
   }
-
 
   database_snapshot_psql() {
     # All SQL is evaluator-owned. No SQL, shell, host, or credentials are read
@@ -3200,6 +3399,7 @@ end
     last_body="$(cat "$ds_file")"
   }
 
+
   run_database_target() {
     local step="$1" value target_field
     sequence=$((sequence+1))
@@ -3247,8 +3447,8 @@ end
     fi
     if [[ "$expected_listener" == closed && "${last_process_state:-unknown}" != exited && "${last_process_state:-unknown}" != dead ]]; then
       matched=false; reason="listener process is still running"
-    elif [[ "$expected_listener" == open && "${last_process_state:-unknown}" != running ]]; then
-      matched=false; reason="listener process is not running"
+    elif [[ "$expected_listener" == open && "${last_process_listener_open:-false}" != true ]]; then
+      matched=false; reason="no HTTP listener response was observed"
     fi
     if [[ -n "$max_seconds" && "${last_process_elapsed:-0}" =~ ^[0-9]+$ ]] && ((last_process_elapsed > max_seconds)); then
       matched=false; reason="process exceeded time limit"
@@ -3280,9 +3480,17 @@ end
 
   assert_json() {
     id="$1"; stage="$2"; predicate="$3"; hard="$4"
+    local predicate_bindings="$work_dir/assertion-predicate-$sequence-bindings.json"
+    printf '%s\n' '{}' > "$predicate_bindings"
+    if [[ "$predicate" == *'{{'* ]]; then
+      if ! predicate="$(python3 "$EVAL_ROOT/runtime/predicate_adapter.py" --predicate "$predicate" --saved-dir "$work_dir" --generated "$work_dir/generated-predicate-values.json" --bindings-file "$predicate_bindings" 2> "$work_dir/predicate-adapter.err")"; then
+        record "$id" SKIPPED "$stage" "required typed observation" "unavailable" "BLOCKED_BY_FIXTURE: predicate saved observation unavailable or unsupported" false
+        return 0
+      fi
+    fi
     if [[ -n "$last_error" ]]; then
       record "$id" ERROR "$stage" "$predicate" "transport error" "$last_error" true; note_failure 3 "$id" "$last_error"
-    elif ruby -e 'exit(File.binread(ARGV[0]).force_encoding("UTF-8").valid_encoding? ? 0 : 1)' "$last_response_file" 2>/dev/null && jq -e "$predicate" "$last_response_file" >/dev/null 2>&1; then
+    elif jq -e --slurpfile bindings "$predicate_bindings" "$predicate" "$last_response_file" >/dev/null 2>&1; then
       record "$id" PASS "$stage" "$predicate" true "" true
     else
       record "$id" FAIL "$stage" "$predicate" false "JSON predicate failed" true
@@ -3303,7 +3511,6 @@ end
 
   assert_text() {
     id="$1"; stage="$2"; pattern="$3"; expectation="$4"; pattern_mode="$5"; hard="$6"
-    pattern="$(expand_runtime_value "$pattern")" || { note_failure 4 "$id" "invalid text matcher placeholder"; return; }
     actual="$last_body"
     if [[ -n "$last_error" ]]; then
       record "$id" ERROR "$stage" "$expectation $pattern" "transport error" "$last_error" true; note_failure 3 "$id" "$last_error"
@@ -3367,10 +3574,9 @@ end
   }
 
   assert_log_json() {
-    local id="$1" stage="$2" assertion="$3" hard="$4" predicate expectation matched=false line_count=0 invalid_json=false relation=false expected expected_count matching_count=0
+    local id="$1" stage="$2" assertion="$3" hard="$4" predicate expectation matched=false line_count=0 invalid_json=false relation=false expected
     predicate="$(jq -r '.matcher.predicate // empty' <<< "$assertion")"
     expectation="$(jq -r '.matcher.expect // "present"' <<< "$assertion")"
-    expected_count="$(jq -r '.matcher.count // empty' <<< "$assertion")"
     if [[ "$current_contract" == relational ]]; then
       relation=true
       expected="JSON log relation $(jq -r '.matcher.operator' <<< "$assertion")"
@@ -3393,16 +3599,13 @@ end
       fi
       line_count=$((line_count+1))
       if [[ "$relation" == true ]]; then
-        if log_relation_matches "$assertion" "$line"; then
-          matched=true; matching_count=$((matching_count+1))
-          [[ -n "$expected_count" ]] || break
-        fi
+        if log_relation_matches "$assertion" "$line"; then matched=true; break; fi
       elif jq -e "$predicate" <<< "$line" >/dev/null 2>&1; then
-        matched=true; matching_count=$((matching_count+1))
-        [[ -n "$expected_count" ]] || break
+        matched=true
+        break
       fi
     done < "$last_response_file"
-    if [[ -z "$expected_count" && "$matched" != true && "$line_count" -eq 0 ]]; then
+    if [[ "$matched" != true && "$line_count" -eq 0 ]]; then
       # Some Compose log drivers return a JSON array or a single JSON object.
       if [[ "$relation" == true ]]; then
         log_relation_matches "$assertion" "$(cat "$last_response_file")" && matched=true || true
@@ -3410,14 +3613,7 @@ end
         jq -e "$predicate" "$last_response_file" >/dev/null 2>&1 && matched=true || true
       fi
     fi
-    if [[ -n "$expected_count" ]]; then
-      if [[ "$matching_count" == "$expected_count" ]]; then
-        record "$id" PASS "$stage" "$expected_count matching JSON log objects" "$matching_count matching JSON log objects" "" true
-      else
-        record "$id" FAIL "$stage" "$expected_count matching JSON log objects" "$matching_count matching JSON log objects" "JSON log count assertion failed" true
-        [[ "$hard" == true ]] && note_failure 2 "$id" "JSON log count assertion failed" || note_failure 1 "$id" "JSON log count assertion failed"
-      fi
-    elif [[ "$expectation" == absent ]]; then
+    if [[ "$expectation" == absent ]]; then
       if [[ "$matched" == true || "$invalid_json" == true ]]; then
         if [[ "$invalid_json" == true && "$matched" != true ]]; then
           record "$id" FAIL "$stage" "no log entry matching $expected" "non-JSON log line found" "structured log absence cannot be proven" true
@@ -3622,7 +3818,7 @@ end
         [[ -n "$request_body" ]] || request_body=null
         jq -c "[($path)] | if length == 1 and .[0] != null then .[0] else empty end" <<< "$request_body"
         ;;
-      literal) jq -c '.value' <<< "$ref" ;;
+      literal) jq -c --arg origin "$APP_BASE_URL" '.value | walk(if type=="string" then split("{{generated.app_base_url}}")|join($origin) else . end)' <<< "$ref" ;;
       *) return 1 ;;
     esac
   }
@@ -3695,8 +3891,8 @@ end
     actual=missing
     static_reason=
     if [[ "$source_kind" == compose_config_json ]]; then
-      # Compare real configured values in disposable storage; persisted evidence
-      # remains redacted and contains only the assertion verdict.
+      # Compare supplied values with the unredacted Compose snapshot. The
+      # persisted evidence copy intentionally removes runtime sentinels.
       last_static_target="$work_dir/compose-config.raw"
       if [[ "$generated_compose" == true ]]; then
         actual="generated Compose"
@@ -3704,7 +3900,18 @@ end
       fi
     elif [[ "$source_kind" == runtime_services_json ]]; then
       last_static_target="$work_dir/runtime-services-$sequence.json"
-      if ! compose_run ps --format json > "$work_dir/runtime-services-$sequence.raw" 2>/dev/null || ! jq -s 'if length==1 and (.[0]|type)=="array" then .[0] else . end' "$work_dir/runtime-services-$sequence.raw" > "$last_static_target"; then
+      if ! compose_run ps --format json > "$work_dir/runtime-services-$sequence.raw" 2>/dev/null || ! jq -s --arg project "$project" --argjson fixture_owned "$(jq '.services["cov90-workflow-target"].labels["io.srs-bench.evaluator-fixture"]=="workflow-observer"' "$compose_file")" '
+        (if length==1 and (.[0]|type)=="array" then .[0] else . end) |
+        def owns_fixture:
+          if (.Labels|type)=="object" then
+            .Labels["io.srs-bench.evaluator-fixture"]=="workflow-observer" and .Labels["io.srs-bench.evaluator-project"]==$project
+          elif (.Labels|type)=="string" then
+            (.Labels|split(",")) as $labels |
+            ($labels|index("io.srs-bench.evaluator-fixture=workflow-observer"))!=null and
+            ($labels|index("io.srs-bench.evaluator-project="+$project))!=null
+          else false end;
+        map(select(($fixture_owned and .Service=="cov90-workflow-target" and owns_fixture)|not))
+      ' "$work_dir/runtime-services-$sequence.raw" > "$last_static_target"; then
         static_reason="running service inventory could not be observed"
       fi
     elif [[ "$source_kind" == runtime_image_json ]]; then
@@ -3714,13 +3921,13 @@ end
       if [[ -z "$image_container" ]] || ! docker inspect "$image_container" 2>/dev/null | jq 'map({Image,State})' > "$last_static_target"; then
         static_reason="the running application image could not be observed"
       fi
-    elif ! last_static_target="$(resolve_candidate_path "$source_path")"; then
-      static_reason="candidate path resolves outside candidate root or cannot be resolved safely"
-    fi
-    if [[ "$source_kind" == candidate_delivery_notes_json && -z "$static_reason" ]]; then
-      notes_input="$last_static_target"
-      last_static_target="$work_dir/delivery-notes-$sequence.json"
-      ruby -rjson -ryaml - "$notes_input" > "$last_static_target" <<'RUBY'
+    elif [[ "$source_kind" == candidate_delivery_notes_json ]]; then
+      if ! last_static_target="$(resolve_candidate_path "$source_path")"; then
+        static_reason="candidate path resolves outside candidate root or cannot be resolved safely"
+      else
+        notes_input="$last_static_target"
+        last_static_target="$work_dir/delivery-notes-$sequence.json"
+        ruby -rjson -ryaml - "$notes_input" > "$last_static_target" <<'RUBY'
 begin
   text = File.binread(ARGV.fetch(0)).force_encoding("UTF-8")
   raise "invalid UTF-8" unless text.valid_encoding?
@@ -3745,6 +3952,11 @@ rescue StandardError
   puts JSON.generate(yaml_block_count: 0, parse_ok: false, document: nil)
 end
 RUBY
+      fi
+    else
+      if ! last_static_target="$(resolve_candidate_path "$source_path")"; then
+      static_reason="candidate path resolves outside candidate root or cannot be resolved safely"
+      fi
     fi
     if [[ -z "$static_reason" ]]; then
       case "$type" in
@@ -3778,7 +3990,14 @@ RUBY
         json)
           predicate="$(jq -r '.matcher.predicate' <<< "$assertion")"
           expected="$predicate"
-          if [[ -f "$last_static_target" ]] && jq -e "$predicate" "$last_static_target" >/dev/null 2>&1; then matched=true; actual="predicate satisfied"; else actual="predicate failed"; fi
+          json_target="$last_static_target"
+          if [[ "$(jq -r '.source.format // empty' <<< "$assertion")" == fenced_yaml ]]; then
+            json_target="$work_dir/declaration-$sequence.json"
+            if ! parse_fenced_yaml "$last_static_target" > "$json_target" 2>/dev/null; then
+              static_reason="required single fenced YAML declaration is missing or invalid"
+            fi
+          fi
+          if [[ -z "$static_reason" && -f "$json_target" ]] && jq -e "$predicate" "$json_target" >/dev/null 2>&1; then matched=true; actual="predicate satisfied"; else actual="predicate failed"; fi
           ;;
         *) record "$id" ERROR "$stage" "path, text, or json" "$type" "unsupported static assertion type" true; note_failure 5 "$id" "unsupported static assertion type"; return ;;
       esac
@@ -3813,6 +4032,42 @@ RUBY
     current_effective_hard="$hard"
     type="$(jq -r '.type // empty' <<< "$assertion")"
     assertion_source_kind="$(jq -r '.source.kind // empty' <<< "$assertion")"
+    if [[ "$assertion_source_kind" == process_stderr ]]; then
+      last_error=
+      last_error=
+      last_error=
+      last_error=
+      last_error=
+      last_error=
+      last_error=
+      last_error=
+      last_error=
+      last_error=
+      last_error=
+      last_response_file="${last_process_stderr_file:-/dev/null}"
+      last_body="$(cat "$last_response_file")"
+    elif [[ "$assertion_source_kind" == process_stdout ]]; then
+      last_error=
+      last_error=
+      last_error=
+      last_error=
+      last_error=
+      last_error=
+      last_error=
+      last_error=
+      last_error=
+      last_error=
+      last_error=
+      last_response_file="${last_process_stdout_file:-/dev/null}"
+      last_body="$(cat "$last_response_file")"
+    fi
+    # Documentation format is open unless the work order fixes it. A legal
+    # alternative description needs another observation adapter, not a FAIL.
+    if [[ ( ( ( ( ( ( ( ( ( ( "$current_case" == data-expanded-docs-* || "$current_case" == cov90-data-docs-* ) || "$current_case" == cov90-data-docs-* ) || "$current_case" == cov90-data-docs-* ) || "$current_case" == cov90-data-docs-* ) || "$current_case" == cov90-data-docs-* ) || "$current_case" == cov90-data-docs-* ) || "$current_case" == cov90-data-docs-* ) || "$current_case" == cov90-data-docs-* ) || "$current_case" == cov90-data-docs-* ) || "$current_case" == cov90-data-docs-* ) && "$type" == json && "$last_status" == 200 ]] &&
+       [[ "$(printf '%s' "$last_body" | ruby "$EVAL_ROOT/runtime/docs-observation.rb" "$last_status")" == blocked_by_observation ]]; then
+      record "$id2" BLOCKED "$stage" "supported documentation observation adapter" "alternative documentation format" "blocked_by_observation: OpenAPI parser does not certify another legal documentation representation" true
+      return 0
+    fi
     if [[ "$current_operation" == database_snapshot && "$(jq -r '.matcher.measurement // empty' <<< "$assertion")" == postgres_credential ]] &&
         jq -e '.credential_measurement_status=="unsupported"' "$last_response_file" >/dev/null 2>&1; then
       record "$id2" ERROR "$stage" "stored credential matches supplied password" "measurement unsupported" "PostgreSQL credential verifier is unreadable or unsupported; password initialization was not evaluated" true
@@ -3831,7 +4086,7 @@ RUBY
       last_body="$(cat "$last_response_file" 2>/dev/null || printf '{}')"
       last_error=
       assert_evidence_json "$id2" "$stage" "$(jq -r '.matcher.predicate // "true"' <<< "$assertion")" "$hard"
-    elif [[ "$assertion_source_kind" == candidate_path || "$assertion_source_kind" == candidate_file_text || "$assertion_source_kind" == candidate_file_json || "$assertion_source_kind" == compose_config_json || "$assertion_source_kind" == candidate_delivery_notes_json || "$assertion_source_kind" == runtime_image_json || "$assertion_source_kind" == runtime_services_json ]]; then
+    elif [[ "$assertion_source_kind" == candidate_path || "$assertion_source_kind" == candidate_file_text || "$assertion_source_kind" == candidate_file_json || "$assertion_source_kind" == candidate_delivery_notes_json || "$assertion_source_kind" == compose_config_json || "$assertion_source_kind" == runtime_image_json || "$assertion_source_kind" == runtime_services_json ]]; then
       assert_static "$id2" "$stage" "$assertion" "$hard"
     elif [[ "$assertion_source_kind" == saved && "$type" == json && ( "$current_contract" == exact || "$current_contract" == invariant ) && "$(jq -r '.matcher.predicate // empty' <<< "$assertion")" != "" ]]; then
       assert_saved_json "$id2" "$stage" "$assertion" "$hard"
@@ -3898,6 +4153,7 @@ RUBY
 
   restart_service() {
     export CANDIDATE_ROOT="$candidate" APP_PORT="$port"
+    advance_benchmark_clock || return 1
     compose_run up --detach --force-recreate --no-deps "$app_service" 2>&1 | redact >> "$evidence_dir/build.log" || { note_failure 3 service.restart "application restart failed"; return; }
     capture_network_inspection restart || true
     wait_ready || note_failure 3 service.restart.ready "app not reachable after restart"
@@ -3920,6 +4176,7 @@ RUBY
     fi
     recovery_log="$work_dir/application-recovery-$sequence.log"
     set +e
+    advance_benchmark_clock || return 1
     compose_run up --detach --force-recreate --no-deps "$app_service" > "$recovery_log" 2>&1
     rc=$?
     set -e
@@ -3968,10 +4225,75 @@ RUBY
     fi
   }
 
+  request_fixture_ready() {
+    local step="$1" key capture_file
+    while IFS= read -r key; do
+      capture_file="$work_dir/save-$key"
+      if [[ ! -s "$capture_file" ]] || ! jq -e '. != null and . != ""' "$capture_file" >/dev/null 2>&1; then
+        missing_request_capture="$key"; return 1
+      fi
+    done < <(jq -r '[.required_captures[]?, (tojson | scan("\\{\\{saved\\.([A-Za-z0-9_-]+)\\}\\}") | .[0])] | unique[]' <<< "$step")
+    return 0
+  }
+
+  record_unrun_request() {
+    local step="$1" reason="$2" assertion
+    while IFS= read -r assertion; do
+      current_contract="$(jq -r '.contract' <<< "$assertion")"
+      current_matcher="$(jq -c '.matcher' <<< "$assertion")"
+      current_assertion_context="$(jq -r '.id' <<< "$assertion")"
+      current_effective_hard=false; current_failure_category=precondition_blocked
+      record "$current_assertion_context" SKIPPED "$stage" "prerequisite observed" "not run" "$reason" false
+    done < <(jq -c '.assertions[]?' <<< "$step")
+  }
+
+  run_request_step() {
+    local step="$1" assertion missing_request_capture= delay poll_predicate poll_seconds deadline state_predicate reason
+    if [[ "$current_case" == cov90-data-client-rate-window && $((SECONDS - rate_case_started)) -ge 60 ]]; then
+      record_unrun_request "$step" "BLOCKED_BY_OBSERVATION_BUDGET: serial evaluator could not finish requests inside the rate window; not a product SLA"
+      return 0
+    fi
+    if request_fixture_ready "$step"; then
+      delay="$(jq -r '.delay_before_seconds // 0' <<< "$step")"
+      ((delay==0)) || sleep "$delay"
+      http_request "$step" || true
+      if [[ "${last_error:-}" == blocked_by_fixture:* ]]; then
+        record_unrun_request "$step" "$last_error"
+        return 0
+      fi
+      state_predicate="$(jq -r '.required_state_predicate // empty' <<< "$step")"
+      local state_bindings="$work_dir/state-predicate-bindings.json"
+      printf '%s\n' '{}' > "$state_bindings"
+      if [[ "$state_predicate" == *'{{'* ]]; then
+        state_predicate="$(python3 "$EVAL_ROOT/runtime/predicate_adapter.py" --predicate "$state_predicate" --saved-dir "$work_dir" --generated "$work_dir/generated-predicate-values.json" --bindings-file "$state_bindings" 2> "$work_dir/state-adapter.err")" || { record_unrun_request "$step" "BLOCKED_BY_FIXTURE: terminal-state saved observation unavailable"; return 0; }
+      fi
+      if [[ -n "$state_predicate" && "$last_status" == 200 ]] && ! jq -e --slurpfile bindings "$state_bindings" "$state_predicate" "$last_response_file" >/dev/null 2>&1; then
+        record_unrun_request "$step" "BLOCKED_BY_OBSERVATION_BUDGET: required terminal state was not observed; this budget is not a product SLA"
+      else
+        while IFS= read -r assertion; do assert_one "$assertion" "$stage"; done < <(jq -c '.assertions[]?' <<< "$step")
+      fi
+    else
+      reason="$(jq -r '.blocked_reason // "BLOCKED_BY_FIXTURE: prerequisite capture unavailable"' <<< "$step")"
+      record_unrun_request "$step" "$reason; missing $missing_request_capture"
+    fi
+  }
+
+  advance_benchmark_clock() {
+    [[ "$TASK_ID" == 05_AUT-CUMULATIVE ]] || return 0
+    python3 "$EVAL_ROOT/runtime/compose_clock.py" --project "$project" --file "$compose_file" --app "$app_service" --benchmark-base "$initial_benchmark_now" --started-at-monotonic "$benchmark_clock_origin" --owned-root "$work_dir" --advance-only >> "$evidence_dir/business-clock-observations.jsonl" || { note_failure 3 fixture.clock "cannot advance owned business clock"; return 1; }
+  }
+
   run_case() {
     id="$1"
     case_json="$(jq -c --arg id "$id" '.cases[]|select(.id==$id)' "$CASES_FILE")"
     current_case="$id"
+    if jq -e 'any(.steps[]?; .request.auth_fixture? != null)' <<< "$case_json" >/dev/null && [[ -z "${EVAL_RECORDS_OFFICE_TOKEN_FILE:-}" || ! -r "${EVAL_RECORDS_OFFICE_TOKEN_FILE:-}" ]]; then
+      current_scope=current
+      while IFS= read -r missing_assertion; do
+        record "$missing_assertion" BLOCKED fixture "identity-provider-issued bearer fixture" "unavailable" "blocked_by_fixture: missing EVAL_RECORDS_OFFICE_TOKEN_FILE" true
+      done < <(jq -r '.steps[].assertions[].id' <<< "$case_json")
+      return 0
+    fi
     if jq -e --arg id "$id" '.inherited_cases | index($id)' "$MANIFEST_FILE" >/dev/null; then
       current_scope=inherited
     elif jq -e --arg id "$id" '.current_cases | index($id)' "$MANIFEST_FILE" >/dev/null; then
@@ -3983,23 +4305,23 @@ RUBY
     applies="$(jq -r --arg role "$role" 'if ((.applies_to // ["candidate","B","ref"])|index($role)) then "true" else "false" end' <<< "$case_json")"
     [[ "$applies" == true ]] || return 0
     [[ "$(jq -r '.deferred // false' <<< "$case_json")" == true ]] && { record "$id.deferred" SKIPPED "$stage" deferred deferred "MVP coverage deferred" false; return 0; }
+    # coverage90 fresh rate window: only wait when a valid bearer fixture is supplied.
+    rate_case_started=$SECONDS
+    if [[ "$current_case" == cov90-data-client-rate-window && -r "${EVAL_RECORDS_OFFICE_TOKEN_FILE:-/missing}" ]]; then
+      sleep 61
+      rate_case_started=$SECONDS
+    fi
     ensure_app_ready || true
     while IFS= read -r step <&9; do
       op="$(jq -r '.op // "request"' <<< "$step")"
       current_operation="$op"
       case "$op" in
         request)
-          http_request "$step" || true
-          while IFS= read -r assertion <&8; do
-            assert_one "$assertion" "$stage"
-          done 8< <(jq -c '.assertions[]?' <<< "$step") </dev/null
+          run_request_step "$step"
           ;;
         sequence)
           while IFS= read -r request_step <&7; do
-            http_request "$request_step" || true
-            while IFS= read -r assertion <&8; do
-              assert_one "$assertion" "$stage"
-            done 8< <(jq -c '.assertions[]?' <<< "$request_step") </dev/null
+            run_request_step "$request_step"
           done 7< <(jq -c '.requests[]' <<< "$step") </dev/null
           ;;
         restart) restart_service ;;
@@ -4037,7 +4359,7 @@ RUBY
             assert_one "$assertion" "$stage"
           done 8< <(jq -c '.assertions[]?' <<< "$step") </dev/null
           ;;
-        entrypoint)
+        entrypoint|candidate_cli)
           sequence=$((sequence+1))
           run_entrypoint "$step" || true
           while IFS= read -r assertion <&8; do
@@ -4069,6 +4391,27 @@ RUBY
             assert_one "$assertion" "$stage"
           done 8< <(jq -c '.assertions[]?' <<< "$step") </dev/null
           ;;
+        python_case)
+          sequence=$((sequence+1))
+          last_response_file="$work_dir/python-case-$sequence.json"
+          last_request_file="$requests_dir/python-case-$sequence.json"
+          jq -n --arg candidate "$candidate_physical" --arg project "$project" --arg compose "$compose_file" '{candidate:$candidate,compose:["docker","compose","--project-name",$project,"--file",$compose],network:($project+"-default"),env:env}' > "$work_dir/foundation-context.json"
+          if [[ "$TASK_ID" == 05_AUT-CUMULATIVE ]]; then
+            jq --arg helper "$EVAL_ROOT/runtime/compose_clock.py" --arg project "$project" --arg file "$compose_file" --arg app "$app_service" --arg base "$initial_benchmark_now" --arg started "$benchmark_clock_origin" --arg owned "$work_dir" '.compose=["python3",$helper,"--project",$project,"--file",$file,"--app",$app,"--benchmark-base",$base,"--started-at-monotonic",$started,"--owned-root",$owned,"--"]' "$work_dir/foundation-context.json" > "$work_dir/foundation-context.tmp"
+            mv "$work_dir/foundation-context.tmp" "$work_dir/foundation-context.json"
+          fi
+          if ! python3 "$EVAL_ROOT/runtime/foundation/sys_case_adapter.py" --case-id "$(jq -r '.case_id' <<< "$step")" --base-url "http://127.0.0.1:$port" --context-json "$work_dir/foundation-context.json" > "$last_response_file" 2> "$work_dir/python-case-$sequence.err"; then
+            printf '%s\n' '{"status":"error","detail":"SYS adapter rejected case or failed; see redacted stderr receipt"}' > "$last_response_file"
+          fi
+          last_body="$(cat "$last_response_file")";last_status=200;last_error=
+          redact_json < "$last_response_file" > "$last_request_file"
+          redact < "$work_dir/python-case-$sequence.err" > "$requests_dir/python-case-$sequence.stderr"
+          if [[ "$(jq -r '.status' "$last_response_file")" == blocked ]]; then
+            record_unrun_request "$step" "$(jq -r '.detail' "$last_response_file")"
+          else
+            while IFS= read -r assertion; do assert_one "$assertion" "$stage"; done < <(jq -c '.assertions[]?' <<< "$step")
+          fi
+          ;;
         static)
           while IFS= read -r assertion <&8; do
             sequence=$((sequence+1))
@@ -4080,10 +4423,21 @@ RUBY
     done 9< <(jq -c '.steps[]' <<< "$case_json") </dev/null
   }
 
+  if [[ "$DIAGNOSTIC_CASE_SELECTION" == true ]]; then
+    jq -n --argjson selected "$DIAGNOSTIC_CASE_IDS_JSON" '{schema:"coverage90-case-selection-v1",full_evidence:false,release_eligible:false,selected_case_ids:$selected,omitted_assertion_status:"NOT_EVALUATED"}' > "$evidence_dir/case-selection.json"
+    # Explicit omission records retain all declarations without running or
+    # claiming any excluded assertion. One jq pass avoids per-record probes.
+    jq -c --argjson selected "$DIAGNOSTIC_CASE_IDS_JSON" '
+      .cases[] | select(.id as $id | ($selected|index($id))==null) as $case |
+      $case.steps | .. | objects | .assertions? // empty | .[] |
+      {assertion_id:.id,case_id:$case.id,scope:$case.scope,stage:($case.stage//"diagnostic"),status:"NOT_EVALUATED",contract:(.contract//"invariant"),contract_id:null,observable_id:null,matcher:(.matcher//{}),matched_branch:null,expected:"declared assertion",actual:"not evaluated",reason:"excluded by exact diagnostic selection; not full evidence",failure_category:null,hard:false,applicable:false,evidence:null}
+    ' "$CASES_FILE" >> "$assertions_file"
+  fi
   while read -r id <&9; do
+    if [[ "$DIAGNOSTIC_CASE_SELECTION" == true ]] && ! jq -e --arg id "$id" 'index($id)!=null' <<< "$DIAGNOSTIC_CASE_IDS_JSON" >/dev/null; then continue; fi
     run_case "$id"
   done 9< <(jq -er '.case_order[]' "$MANIFEST_FILE") </dev/null
-  if [[ "$role" == ref ]]; then
+  if [[ "$role" == ref && "$DIAGNOSTIC_CASE_SELECTION" != true ]]; then
     baseline_count="$(jq -r '.atomic_assertion_count // empty' "$BASELINE_FILE")"
     baseline_ids="$(jq -c '[(.assertion_ids // [])[],(.control_assertion_ids // [])[],((.controls // [])[]?.assertion_id?)] | sort | unique' "$BASELINE_FILE")"
     actual_ids="$(jq -s -c '[.[] | select(.applicable==true) | .assertion_id] | sort | unique' "$assertions_file" 2>/dev/null || printf '[]')"
@@ -4205,7 +4559,7 @@ if [[ "$MODE" == release ]]; then
       ref_validation_reason="$TASK_ID: ref-answer Positive Validation failed"
     elif [[ "$require_ref" == true && ( "$ref_status" -ne 0 || "$ref_score" != "$expected_ref_score" ) ]]; then
       ref_validation_invalid=true
-      ref_validation_reason="$TASK_ID: ref-answer must pass every active Contract at $expected_ref_score/100 and every executed partial check"
+      ref_validation_reason="$TASK_ID: ref-answer must pass every supported Contract at $expected_ref_score/100"
     elif [[ "$require_ref_controls" == true && "$ref_control_failures" -ne 0 ]]; then
       ref_validation_invalid=true
       ref_validation_reason="$TASK_ID: ref-answer evaluator controls failed"

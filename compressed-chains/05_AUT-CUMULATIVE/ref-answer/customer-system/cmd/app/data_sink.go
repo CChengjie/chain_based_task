@@ -46,7 +46,7 @@ func registerDATASink(s *state, mux *http.ServeMux) {
 				apiError(w, http.StatusUnauthorized, "UNAUTHENTICATED", "authentication required", false)
 				return
 			}
-			if s.users[actor].ActorType != "platform_administrator" {
+			if !s.permitted(actor, "platform_administrator") && s.users[actor].ActorType != "platform_administrator" {
 				apiError(w, http.StatusForbidden, "FORBIDDEN", "administrator required", false)
 				return
 			}
@@ -56,7 +56,7 @@ func registerDATASink(s *state, mux *http.ServeMux) {
 					items = append(items, receipt)
 				}
 			}
-			jsonResponse(w, http.StatusOK, map[string]any{"items": items})
+			dataListResponse(w, r, dataListRows(items), dataListSpec{Fields: map[string]string{"message_id": "string", "outcome": "string", "received_at": "instant"}, Sortable: map[string]bool{"received_at": true}, DefaultSort: "-received_at", ID: "receipt_id"})
 			return
 		}
 		if len(parts) != 1 {

@@ -10,6 +10,7 @@ import urllib.request
 from pathlib import Path
 
 from evaluate import Client, EPISODE, WORK_ORDER, check, command, locators, free_port
+from service_cases import _request_with_headers
 
 INPUTS = ('APP_BASE_URL HTTP_ADDR DATABASE_URL LOG_LEVEL HTTP_METRICS HTTP_METRICS_NAME '
           'HTTP_METRICS_USERNAME HTTP_METRICS_PASSWORD SESSION_SECRET SEED_STAFF_PASSWORD '
@@ -45,6 +46,18 @@ def _healthy(context, seconds=120):
     deadline = time.monotonic() + seconds
     last = None
     while time.monotonic() < deadline:
+        child = context.get('health_container')
+        if child:
+            # This is the random named container created by the current case,
+            # never an unrelated existing customer service. Diagnose exit state
+            # without exporting startup logs or any environment credentials.
+            observed = command(['docker', 'inspect', '--format', '{{json .State}}', child],
+                               env=context['env'], timeout=10)
+            state = json.loads(observed)
+            if state.get('Status') in ('exited', 'dead'):
+                raise AssertionError('isolated application exited before health: ' + json.dumps({
+                    'status': state.get('Status'), 'exit_code': state.get('ExitCode'),
+                    'oom_killed': state.get('OOMKilled', False)}))
         try:
             last = context['client'].request('GET', '/healthz')
             if last[0] == 200:
@@ -353,9 +366,13 @@ def run_ops_case(case_id, context):
                     '-p', f'127.0.0.1:{port}:8080', '-e', f'APP_BASE_URL=https://127.0.0.1:{port}', 'application'],
                     env=context['env'], timeout=90)
             child_client = Client(f'http://127.0.0.1:{port}')
-            _healthy(dict(context, client=child_client))
-            status, body, headers = child_client.request('POST', '/api/v1/session',
-                {'login_identifier': 'platform.admin', 'password': context['env']['SEED_STAFF_PASSWORD']})
+            _healthy(dict(context, client=child_client, health_container=name))
+            # The origin under test is HTTPS even though the owned listener is
+            # observed through HTTP; the public identity Origin must explicitly
+            # match this child's supplied APP_BASE_URL, not the main app origin.
+            status, body, headers = _request_with_headers(child_client, 'POST', '/api/v1/session',
+                {'login_identifier': 'platform.admin', 'password': context['env']['SEED_STAFF_PASSWORD']},
+                {'Origin': f'https://127.0.0.1:{port}'})
             check(status == 200 and body.get('actor_id'), 'https-origin cookie login failed')
             cookies = headers.get_all('Set-Cookie') or []
             from http.cookies import SimpleCookie

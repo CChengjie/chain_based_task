@@ -14137,6 +14137,7 @@ source_obligations:
   disposition: authoring_constraint
   target_ids:
   - CMP-RECORD-LIST-SHAPE
+  - COV90-COV90-CMP-LIST-CONTRACT-DISTINCTION
 - obligation_id: 04_CMP-CUMULATIVE#10.16
   source:
     task_id: 04_CMP-CUMULATIVE
@@ -14163,7 +14164,8 @@ source_obligations:
     locator: '10.18'
   normative: false
   disposition: authoring_constraint
-  target_ids: []
+  target_ids:
+  - COV90-COV90-CMP-LIST-CONTRACT-DISTINCTION
 - obligation_id: 04_CMP-CUMULATIVE#10.19
   source:
     task_id: 04_CMP-CUMULATIVE
@@ -15233,6 +15235,7 @@ source_obligations:
   disposition: supported_contract
   target_ids:
   - CMP-API-COMPATIBILITY
+  - COV90-COV90-CMP-LIST-CONTRACT-DISTINCTION
 - obligation_id: 04_CMP-CUMULATIVE#19.1
   source:
     task_id: 04_CMP-CUMULATIVE
@@ -42290,6 +42293,30 @@ nodes:
     statement: roundtrip.imported
   - id: cov90.cmp.roundtrip.document-equivalent.299.observable
     statement: roundtrip.document-equivalent
+- contract_id: COV90-COV90-CMP-LIST-CONTRACT-DISTINCTION
+  title: cov90-cmp-list-contract-distinction
+  outcome: Source-linked executable scenarios; see case matcher and supplemental boundary
+    index.
+  scope: delta
+  introduced_in_stage: cmp
+  weight: 1
+  weight_tier: supporting
+  weight_rationale: Source-linked scenario coverage without a claim of full semantic
+    closure.
+  behavior_refs:
+  - task_id: 04_CMP-CUMULATIVE
+    artifact: R/work-order.md
+    provisions:
+    - '10.15'
+    - '10.18'
+    - '18.13'
+  observables:
+  - id: cov90.cmp.record-list.city-envelope.300.observable
+    statement: record-list.city-envelope
+  - id: cov90.cmp.definition.direct-representation.301.observable
+    statement: definition.direct-representation
+  - id: cov90.cmp.namespace.established-required-fields.302.observable
+    statement: namespace.established-required-fields
 edges:
 - from: FND-RESPONSE-CORRELATION
   to: FND-INCOMING-CORRELATION-SELECTION

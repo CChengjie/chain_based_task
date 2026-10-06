@@ -1781,10 +1781,22 @@
         "text": "**(b)** for a deletion, that check MUST apply the module's permission rule to the pre-deletion snapshot;\n\n",
         "text_sha256": "a1932c67a961dca3b877eeea83e62524fef57d0281d82ddf4018e4ac06275227"
       },
-      "status": "needs_permission_and_account_fixture",
-      "case_ids": [],
-      "assertion_ids": [],
-      "authored_predicates": [],
+      "status": "case_authored",
+      "case_ids": [
+        "cov90-aut-authority95-deletion-denied"
+      ],
+      "assertion_ids": [
+        "cov90.aut.delete.no-execution.662"
+      ],
+      "authored_predicates": [
+        {
+          "assertion_id": "cov90.aut.delete.no-execution.662",
+          "contract": "invariant",
+          "expected": {
+            "predicate": ".items==[]"
+          }
+        }
+      ],
       "required_assertion_set_complete": false,
       "execution": "not_claimed_by_authoring_ledger"
     },
@@ -1799,10 +1811,22 @@
         "text": "**(c)** where authority is absent, the trigger MUST create no execution; and\n\n",
         "text_sha256": "bbfe0c7cd3b44e36764e7761f1e9574e44fa6da3fad9be5b6b012e5255e268ca"
       },
-      "status": "needs_permission_and_account_fixture",
-      "case_ids": [],
-      "assertion_ids": [],
-      "authored_predicates": [],
+      "status": "case_authored",
+      "case_ids": [
+        "cov90-aut-authority95-deletion-denied"
+      ],
+      "assertion_ids": [
+        "cov90.aut.delete.no-execution.662"
+      ],
+      "authored_predicates": [
+        {
+          "assertion_id": "cov90.aut.delete.no-execution.662",
+          "contract": "invariant",
+          "expected": {
+            "predicate": ".items==[]"
+          }
+        }
+      ],
       "required_assertion_set_complete": false,
       "execution": "not_claimed_by_authoring_ledger"
     },
@@ -1817,10 +1841,22 @@
         "text": "**(d)** where authority is absent, the trigger MUST expose no event or record value through automation.\n\n",
         "text_sha256": "fa96e56d693d429fe1647c4979e6837bb691bb56b44560242e34b823e46ed165"
       },
-      "status": "needs_permission_and_account_fixture",
-      "case_ids": [],
-      "assertion_ids": [],
-      "authored_predicates": [],
+      "status": "case_authored",
+      "case_ids": [
+        "cov90-aut-authority95-deletion-denied"
+      ],
+      "assertion_ids": [
+        "cov90.aut.delete.no-value-leak.663"
+      ],
+      "authored_predicates": [
+        {
+          "assertion_id": "cov90.aut.delete.no-value-leak.663",
+          "contract": "invariant",
+          "expected": {
+            "predicate": ".calls==[]"
+          }
+        }
+      ],
       "required_assertion_set_complete": false,
       "execution": "not_claimed_by_authoring_ledger"
     },
@@ -3575,10 +3611,22 @@
         "text": "**5.9** A workflow write MUST create an audit event recording the actor, the workflow, the changed fields, and the instant.\n\n",
         "text_sha256": "74e395a3a4e24a2df366fe227fe8e256dca338200351eb2afcdf67dfa96af959"
       },
-      "status": "needs_specific_case",
-      "case_ids": [],
-      "assertion_ids": [],
-      "authored_predicates": [],
+      "status": "case_authored",
+      "case_ids": [
+        "cov90-aut-audit95-boundary"
+      ],
+      "assertion_ids": [
+        "cov90.aut.audit.workflow-writes.668"
+      ],
+      "authored_predicates": [
+        {
+          "assertion_id": "cov90.aut.audit.workflow-writes.668",
+          "contract": "invariant",
+          "expected": {
+            "predicate": "([.items[]|select(.entity_id==\"{{saved.cov90-aut-audit95-boundary-id}}\")]|length)>=4 and all(.items[]|select(.entity_id==\"{{saved.cov90-aut-audit95-boundary-id}}\"); (.actor_id|type)==\"string\" and (.occurred_at|type)==\"string\" and has(\"before_values\") and has(\"after_values\"))"
+          }
+        }
+      ],
       "required_assertion_set_complete": false,
       "execution": "not_claimed_by_authoring_ledger"
     },
@@ -5041,10 +5089,22 @@
         "text": "**5.16** Every expression a workflow carries MUST follow `annexes/expression-language.md`.\n\n",
         "text_sha256": "f826c61e8c42e6fce5c731f098691fab44c650e54ce0efd69156019d646b9be2"
       },
-      "status": "blocked_by_missing_expression_annex",
-      "case_ids": [],
-      "assertion_ids": [],
-      "authored_predicates": [],
+      "status": "case_authored",
+      "case_ids": [
+        "cov90-aut-condition95-null-failure"
+      ],
+      "assertion_ids": [
+        "cov90.aut.condition.failure.665"
+      ],
+      "authored_predicates": [
+        {
+          "assertion_id": "cov90.aut.condition.failure.665",
+          "contract": "invariant",
+          "expected": {
+            "predicate": "(.items|length)==1 and .items[0].result==\"SKIPPED\" and .items[0].conditions[0].holds==false and .items[0].conditions[0].reason==\"NULL_VALUE\" and .items[0].actions==[]"
+          }
+        }
+      ],
       "required_assertion_set_complete": false,
       "execution": "not_claimed_by_authoring_ledger"
     },
@@ -5098,6 +5158,9 @@
         "cov90-aut-action-http-call",
         "cov90-aut-action-send-mail",
         "cov90-aut-action-set-field",
+        "cov90-aut-audit95-boundary",
+        "cov90-aut-authority95-action-denied",
+        "cov90-aut-authority95-deletion-denied",
         "cov90-aut-clock-observation",
         "cov90-aut-condition-contains-12",
         "cov90-aut-condition-contains-13",
@@ -5119,6 +5182,7 @@
         "cov90-aut-condition-lte-7",
         "cov90-aut-condition-neq-2",
         "cov90-aut-condition-neq-3",
+        "cov90-aut-condition95-null-failure",
         "cov90-aut-create-null-runtime",
         "cov90-aut-cycle-activation",
         "cov90-aut-cycle-enablement",
@@ -5190,6 +5254,9 @@
         "cov90.aut.action-http-call.create.177",
         "cov90.aut.action-send-mail.create.175",
         "cov90.aut.action-set-field.create.169",
+        "cov90.aut.audit95-boundary.create.667",
+        "cov90.aut.authority95-action-denied.create.656",
+        "cov90.aut.authority95-deletion-denied.create.661",
         "cov90.aut.clock-observation.create.576",
         "cov90.aut.condition-contains-12.create.119",
         "cov90.aut.condition-contains-13.create.121",
@@ -5211,6 +5278,7 @@
         "cov90.aut.condition-lte-7.create.109",
         "cov90.aut.condition-neq-2.create.99",
         "cov90.aut.condition-neq-3.create.101",
+        "cov90.aut.condition95-null-failure.create.664",
         "cov90.aut.create-null-runtime.create.609",
         "cov90.aut.cycle-activation-a.create.623",
         "cov90.aut.cycle-activation-b.create.624",
@@ -5926,6 +5994,34 @@
         },
         {
           "assertion_id": "cov90.aut.designer-own-schedule-history.create.642",
+          "contract": "exact",
+          "expected": {
+            "status": 201
+          }
+        },
+        {
+          "assertion_id": "cov90.aut.authority95-action-denied.create.656",
+          "contract": "exact",
+          "expected": {
+            "status": 201
+          }
+        },
+        {
+          "assertion_id": "cov90.aut.authority95-deletion-denied.create.661",
+          "contract": "exact",
+          "expected": {
+            "status": 201
+          }
+        },
+        {
+          "assertion_id": "cov90.aut.condition95-null-failure.create.664",
+          "contract": "exact",
+          "expected": {
+            "status": 201
+          }
+        },
+        {
+          "assertion_id": "cov90.aut.audit95-boundary.create.667",
           "contract": "exact",
           "expected": {
             "status": 201
@@ -10624,10 +10720,22 @@
         "text": "**7.10** Activation and deactivation MUST each create an audit event.\n\n",
         "text_sha256": "f690d726df2542f6ca79959559cc706a4f30ad9e64de3aca9aeb61395511e1df"
       },
-      "status": "needs_specific_case",
-      "case_ids": [],
-      "assertion_ids": [],
-      "authored_predicates": [],
+      "status": "case_authored",
+      "case_ids": [
+        "cov90-aut-audit95-boundary"
+      ],
+      "assertion_ids": [
+        "cov90.aut.audit.workflow-writes.668"
+      ],
+      "authored_predicates": [
+        {
+          "assertion_id": "cov90.aut.audit.workflow-writes.668",
+          "contract": "invariant",
+          "expected": {
+            "predicate": "([.items[]|select(.entity_id==\"{{saved.cov90-aut-audit95-boundary-id}}\")]|length)>=4 and all(.items[]|select(.entity_id==\"{{saved.cov90-aut-audit95-boundary-id}}\"); (.actor_id|type)==\"string\" and (.occurred_at|type)==\"string\" and has(\"before_values\") and has(\"after_values\"))"
+          }
+        }
+      ],
       "required_assertion_set_complete": false,
       "execution": "not_claimed_by_authoring_ledger"
     },
@@ -12303,10 +12411,22 @@
         "text": "**8.7** An action's authority follows these rules:\n\n",
         "text_sha256": "43b79e6288460c082058072eb33be62b140e79321daf98040ac8210957ebfb31"
       },
-      "status": "needs_permission_and_account_fixture",
-      "case_ids": [],
-      "assertion_ids": [],
-      "authored_predicates": [],
+      "status": "case_authored",
+      "case_ids": [
+        "cov90-aut-authority95-action-denied"
+      ],
+      "assertion_ids": [
+        "cov90.aut.authority.current-run-as.657"
+      ],
+      "authored_predicates": [
+        {
+          "assertion_id": "cov90.aut.authority.current-run-as.657",
+          "contract": "invariant",
+          "expected": {
+            "predicate": "(.items|length)==1 and .items[0].result==\"FAILED\" and .items[0].actions[0].outcome==\"FAILED\" and .items[0].actions[0].reason==\"FORBIDDEN\""
+          }
+        }
+      ],
       "required_assertion_set_complete": false,
       "execution": "not_claimed_by_authoring_ledger"
     },
@@ -12321,10 +12441,22 @@
         "text": "**(a)** the action MUST execute within the current authority of the workflow's configured identity, applied to the resource context supplied by its trigger; and\n\n",
         "text_sha256": "02b0a803bf21c302d5db308a8d45357848d7703975f73604668cb7a0794f00cd"
       },
-      "status": "needs_permission_and_account_fixture",
-      "case_ids": [],
-      "assertion_ids": [],
-      "authored_predicates": [],
+      "status": "case_authored",
+      "case_ids": [
+        "cov90-aut-authority95-action-denied"
+      ],
+      "assertion_ids": [
+        "cov90.aut.authority.current-run-as.657"
+      ],
+      "authored_predicates": [
+        {
+          "assertion_id": "cov90.aut.authority.current-run-as.657",
+          "contract": "invariant",
+          "expected": {
+            "predicate": "(.items|length)==1 and .items[0].result==\"FAILED\" and .items[0].actions[0].outcome==\"FAILED\" and .items[0].actions[0].reason==\"FORBIDDEN\""
+          }
+        }
+      ],
       "required_assertion_set_complete": false,
       "execution": "not_claimed_by_authoring_ledger"
     },
@@ -12339,10 +12471,22 @@
         "text": "**(b)** the workflow MUST derive no authority from the triggering actor.\n\n",
         "text_sha256": "b11eb0ab12dca4b5b0e284fb061b3f9576572ba2ac7c74b6ce25d848b8dd808c"
       },
-      "status": "needs_permission_and_account_fixture",
-      "case_ids": [],
-      "assertion_ids": [],
-      "authored_predicates": [],
+      "status": "case_authored",
+      "case_ids": [
+        "cov90-aut-authority95-action-denied"
+      ],
+      "assertion_ids": [
+        "cov90.aut.authority.current-run-as.657"
+      ],
+      "authored_predicates": [
+        {
+          "assertion_id": "cov90.aut.authority.current-run-as.657",
+          "contract": "invariant",
+          "expected": {
+            "predicate": "(.items|length)==1 and .items[0].result==\"FAILED\" and .items[0].actions[0].outcome==\"FAILED\" and .items[0].actions[0].reason==\"FORBIDDEN\""
+          }
+        }
+      ],
       "required_assertion_set_complete": false,
       "execution": "not_claimed_by_authoring_ledger"
     },
@@ -12357,10 +12501,22 @@
         "text": "**8.8** An action the configured identity may not perform:\n\n",
         "text_sha256": "2c919399b8f8991111606aa4ce86bd40c6bade175b2d4f74b7984535da3c362b"
       },
-      "status": "needs_permission_and_account_fixture",
-      "case_ids": [],
-      "assertion_ids": [],
-      "authored_predicates": [],
+      "status": "case_authored",
+      "case_ids": [
+        "cov90-aut-authority95-action-denied"
+      ],
+      "assertion_ids": [
+        "cov90.aut.authority.current-run-as.657"
+      ],
+      "authored_predicates": [
+        {
+          "assertion_id": "cov90.aut.authority.current-run-as.657",
+          "contract": "invariant",
+          "expected": {
+            "predicate": "(.items|length)==1 and .items[0].result==\"FAILED\" and .items[0].actions[0].outcome==\"FAILED\" and .items[0].actions[0].reason==\"FORBIDDEN\""
+          }
+        }
+      ],
       "required_assertion_set_complete": false,
       "execution": "not_claimed_by_authoring_ledger"
     },
@@ -12375,10 +12531,22 @@
         "text": "**(a)** MUST fail; and\n\n",
         "text_sha256": "3f486eb376fbba7e5785798d9f234f8d3098f1264753ece2af34b4b37ed3b579"
       },
-      "status": "needs_permission_and_account_fixture",
-      "case_ids": [],
-      "assertion_ids": [],
-      "authored_predicates": [],
+      "status": "case_authored",
+      "case_ids": [
+        "cov90-aut-authority95-action-denied"
+      ],
+      "assertion_ids": [
+        "cov90.aut.authority.current-run-as.657"
+      ],
+      "authored_predicates": [
+        {
+          "assertion_id": "cov90.aut.authority.current-run-as.657",
+          "contract": "invariant",
+          "expected": {
+            "predicate": "(.items|length)==1 and .items[0].result==\"FAILED\" and .items[0].actions[0].outcome==\"FAILED\" and .items[0].actions[0].reason==\"FORBIDDEN\""
+          }
+        }
+      ],
       "required_assertion_set_complete": false,
       "execution": "not_claimed_by_authoring_ledger"
     },
@@ -12393,10 +12561,22 @@
         "text": "**(b)** MUST NOT be performed under any wider authority.\n\n",
         "text_sha256": "d0891d922c7ae4ca6071d35dfbbe3174017060014f47b77b6f467f672b33a052"
       },
-      "status": "needs_permission_and_account_fixture",
-      "case_ids": [],
-      "assertion_ids": [],
-      "authored_predicates": [],
+      "status": "case_authored",
+      "case_ids": [
+        "cov90-aut-authority95-action-denied"
+      ],
+      "assertion_ids": [
+        "cov90.aut.authority.no-wider-scope.658"
+      ],
+      "authored_predicates": [
+        {
+          "assertion_id": "cov90.aut.authority.no-wider-scope.658",
+          "contract": "invariant",
+          "expected": {
+            "predicate": "all(.items[]; .values.text!=\"unauthorized-effect\")"
+          }
+        }
+      ],
       "required_assertion_set_complete": false,
       "execution": "not_claimed_by_authoring_ledger"
     },
@@ -12615,10 +12795,22 @@
         "text": "**8.11** An action MUST NOT read or write a record outside the configured identity's effective scope.\n\n",
         "text_sha256": "1aadb0fb1d0ba6cc9d6db11da52e9302649d62ece7622a1217c76f06b1cce67e"
       },
-      "status": "needs_permission_and_account_fixture",
-      "case_ids": [],
-      "assertion_ids": [],
-      "authored_predicates": [],
+      "status": "case_authored",
+      "case_ids": [
+        "cov90-aut-authority95-action-denied"
+      ],
+      "assertion_ids": [
+        "cov90.aut.authority.no-wider-scope.658"
+      ],
+      "authored_predicates": [
+        {
+          "assertion_id": "cov90.aut.authority.no-wider-scope.658",
+          "contract": "invariant",
+          "expected": {
+            "predicate": "all(.items[]; .values.text!=\"unauthorized-effect\")"
+          }
+        }
+      ],
       "required_assertion_set_complete": false,
       "execution": "not_claimed_by_authoring_ledger"
     },
@@ -13287,10 +13479,22 @@
         "text": "**8.20** Workflow authority has these stages:\n\n",
         "text_sha256": "66fef062edfcd872067ea48a7dd926ab8f5eefd274de768c971c08774bd220f4"
       },
-      "status": "needs_permission_and_account_fixture",
-      "case_ids": [],
-      "assertion_ids": [],
-      "authored_predicates": [],
+      "status": "case_authored",
+      "case_ids": [
+        "cov90-aut-authority95-action-denied"
+      ],
+      "assertion_ids": [
+        "cov90.aut.authority.current-run-as.657"
+      ],
+      "authored_predicates": [
+        {
+          "assertion_id": "cov90.aut.authority.current-run-as.657",
+          "contract": "invariant",
+          "expected": {
+            "predicate": "(.items|length)==1 and .items[0].result==\"FAILED\" and .items[0].actions[0].outcome==\"FAILED\" and .items[0].actions[0].reason==\"FORBIDDEN\""
+          }
+        }
+      ],
       "required_assertion_set_complete": false,
       "execution": "not_claimed_by_authoring_ledger"
     },
@@ -13305,10 +13509,22 @@
         "text": "**(a)** the authority check in provision 4.6 governs whether a record snapshot may be evaluated at all;\n\n",
         "text_sha256": "876d9ddfa5cc647192c9e174e66ad3b19fcda96671ae61ee41e05350b486d81a"
       },
-      "status": "needs_permission_and_account_fixture",
-      "case_ids": [],
-      "assertion_ids": [],
-      "authored_predicates": [],
+      "status": "case_authored",
+      "case_ids": [
+        "cov90-aut-authority95-deletion-denied"
+      ],
+      "assertion_ids": [
+        "cov90.aut.delete.no-execution.662"
+      ],
+      "authored_predicates": [
+        {
+          "assertion_id": "cov90.aut.delete.no-execution.662",
+          "contract": "invariant",
+          "expected": {
+            "predicate": ".items==[]"
+          }
+        }
+      ],
       "required_assertion_set_complete": false,
       "execution": "not_claimed_by_authoring_ledger"
     },
@@ -13323,10 +13539,22 @@
         "text": "**(b)** the create, update, assignment, mail, and external-call authorities applicable to an action MUST be checked when that action is attempted; and\n\n",
         "text_sha256": "9ae477e9add41a825370ceee7c184346c1a69b266510ba4fe47ab8e1cf3480ec"
       },
-      "status": "needs_permission_and_account_fixture",
-      "case_ids": [],
-      "assertion_ids": [],
-      "authored_predicates": [],
+      "status": "case_authored",
+      "case_ids": [
+        "cov90-aut-authority95-action-denied"
+      ],
+      "assertion_ids": [
+        "cov90.aut.authority.current-run-as.657"
+      ],
+      "authored_predicates": [
+        {
+          "assertion_id": "cov90.aut.authority.current-run-as.657",
+          "contract": "invariant",
+          "expected": {
+            "predicate": "(.items|length)==1 and .items[0].result==\"FAILED\" and .items[0].actions[0].outcome==\"FAILED\" and .items[0].actions[0].reason==\"FORBIDDEN\""
+          }
+        }
+      ],
       "required_assertion_set_complete": false,
       "execution": "not_claimed_by_authoring_ledger"
     },
@@ -13341,10 +13569,22 @@
         "text": "**(c)** a permission held only by the triggering actor MUST NOT satisfy either check.\n\n",
         "text_sha256": "35348b7f84d31e9a3be98b528974d7908e11418fe56e50f40b111f753cf94920"
       },
-      "status": "needs_permission_and_account_fixture",
-      "case_ids": [],
-      "assertion_ids": [],
-      "authored_predicates": [],
+      "status": "case_authored",
+      "case_ids": [
+        "cov90-aut-authority95-action-denied"
+      ],
+      "assertion_ids": [
+        "cov90.aut.authority.current-run-as.657"
+      ],
+      "authored_predicates": [
+        {
+          "assertion_id": "cov90.aut.authority.current-run-as.657",
+          "contract": "invariant",
+          "expected": {
+            "predicate": "(.items|length)==1 and .items[0].result==\"FAILED\" and .items[0].actions[0].outcome==\"FAILED\" and .items[0].actions[0].reason==\"FORBIDDEN\""
+          }
+        }
+      ],
       "required_assertion_set_complete": false,
       "execution": "not_claimed_by_authoring_ledger"
     },
@@ -15696,10 +15936,22 @@
         "text": "**10.14** Where a condition's expression fails:\n\n",
         "text_sha256": "5bf5981286c740b6a187eee5802ed15547d21c47da68a74bffbc993479760391"
       },
-      "status": "needs_specific_case",
-      "case_ids": [],
-      "assertion_ids": [],
-      "authored_predicates": [],
+      "status": "case_authored",
+      "case_ids": [
+        "cov90-aut-condition95-null-failure"
+      ],
+      "assertion_ids": [
+        "cov90.aut.condition.failure.665"
+      ],
+      "authored_predicates": [
+        {
+          "assertion_id": "cov90.aut.condition.failure.665",
+          "contract": "invariant",
+          "expected": {
+            "predicate": "(.items|length)==1 and .items[0].result==\"SKIPPED\" and .items[0].conditions[0].holds==false and .items[0].conditions[0].reason==\"NULL_VALUE\" and .items[0].actions==[]"
+          }
+        }
+      ],
       "required_assertion_set_complete": false,
       "execution": "not_claimed_by_authoring_ledger"
     },
@@ -15714,10 +15966,22 @@
         "text": "**(a)** the condition MUST carry `holds` false and the expression failure value in `reason`; and\n\n",
         "text_sha256": "627db291d7722e9234250ded2551df5c9277b8a27e118ce9598af54e6c1ec83e"
       },
-      "status": "needs_specific_case",
-      "case_ids": [],
-      "assertion_ids": [],
-      "authored_predicates": [],
+      "status": "case_authored",
+      "case_ids": [
+        "cov90-aut-condition95-null-failure"
+      ],
+      "assertion_ids": [
+        "cov90.aut.condition.failure.665"
+      ],
+      "authored_predicates": [
+        {
+          "assertion_id": "cov90.aut.condition.failure.665",
+          "contract": "invariant",
+          "expected": {
+            "predicate": "(.items|length)==1 and .items[0].result==\"SKIPPED\" and .items[0].conditions[0].holds==false and .items[0].conditions[0].reason==\"NULL_VALUE\" and .items[0].actions==[]"
+          }
+        }
+      ],
       "required_assertion_set_complete": false,
       "execution": "not_claimed_by_authoring_ledger"
     },
@@ -15732,10 +15996,30 @@
         "text": "**(b)** the execution result MUST be `SKIPPED`.\n\nAn expression failure in a condition is not an action failure.\n\n",
         "text_sha256": "a8751d18eed49a63627b095c97a0a4609afb1cbf69c63b811bbdc287991a8fb5"
       },
-      "status": "needs_specific_case",
-      "case_ids": [],
-      "assertion_ids": [],
-      "authored_predicates": [],
+      "status": "case_authored",
+      "case_ids": [
+        "cov90-aut-condition95-null-failure"
+      ],
+      "assertion_ids": [
+        "cov90.aut.condition.failure.665",
+        "cov90.aut.condition.no-action.666"
+      ],
+      "authored_predicates": [
+        {
+          "assertion_id": "cov90.aut.condition.failure.665",
+          "contract": "invariant",
+          "expected": {
+            "predicate": "(.items|length)==1 and .items[0].result==\"SKIPPED\" and .items[0].conditions[0].holds==false and .items[0].conditions[0].reason==\"NULL_VALUE\" and .items[0].actions==[]"
+          }
+        },
+        {
+          "assertion_id": "cov90.aut.condition.no-action.666",
+          "contract": "invariant",
+          "expected": {
+            "predicate": ".calls==[]"
+          }
+        }
+      ],
       "required_assertion_set_complete": false,
       "execution": "not_claimed_by_authoring_ledger"
     },
@@ -21399,10 +21683,22 @@
         "text": "**14.9** Automation authority:\n\n",
         "text_sha256": "ed67c35e325aeb2747f62d383a6daceb49beed12a7849fc42f7b19143dbabfa2"
       },
-      "status": "needs_permission_and_account_fixture",
-      "case_ids": [],
-      "assertion_ids": [],
-      "authored_predicates": [],
+      "status": "case_authored",
+      "case_ids": [
+        "cov90-aut-authority95-execution-read-revocation"
+      ],
+      "assertion_ids": [
+        "cov90.aut.scope.direct-denied.659"
+      ],
+      "authored_predicates": [
+        {
+          "assertion_id": "cov90.aut.scope.direct-denied.659",
+          "contract": "exact",
+          "expected": {
+            "status": 403
+          }
+        }
+      ],
       "required_assertion_set_complete": false,
       "execution": "not_claimed_by_authoring_ledger"
     },
@@ -21417,10 +21713,22 @@
         "text": "**(a)** MUST grant no additional record access; and\n\n",
         "text_sha256": "54a7e9d48db85cdf9c613b9979968ef0ada1b7a07d45f9b01bf5c01897494975"
       },
-      "status": "needs_permission_and_account_fixture",
-      "case_ids": [],
-      "assertion_ids": [],
-      "authored_predicates": [],
+      "status": "case_authored",
+      "case_ids": [
+        "cov90-aut-authority95-execution-read-revocation"
+      ],
+      "assertion_ids": [
+        "cov90.aut.scope.direct-denied.659"
+      ],
+      "authored_predicates": [
+        {
+          "assertion_id": "cov90.aut.scope.direct-denied.659",
+          "contract": "exact",
+          "expected": {
+            "status": 403
+          }
+        }
+      ],
       "required_assertion_set_complete": false,
       "execution": "not_claimed_by_authoring_ledger"
     },
@@ -21435,10 +21743,22 @@
         "text": "**(b)** MUST leave a workflow designer's record access governed by the accepted module permission rules for that account's roles.\n\n",
         "text_sha256": "bbfc8d1ffee4c53b4ceebd16e903bfaa4f62343f9541edb138cc613ef9753d38"
       },
-      "status": "needs_permission_and_account_fixture",
-      "case_ids": [],
-      "assertion_ids": [],
-      "authored_predicates": [],
+      "status": "case_authored",
+      "case_ids": [
+        "cov90-aut-authority95-execution-read-revocation"
+      ],
+      "assertion_ids": [
+        "cov90.aut.scope.direct-denied.659"
+      ],
+      "authored_predicates": [
+        {
+          "assertion_id": "cov90.aut.scope.direct-denied.659",
+          "contract": "exact",
+          "expected": {
+            "status": 403
+          }
+        }
+      ],
       "required_assertion_set_complete": false,
       "execution": "not_claimed_by_authoring_ledger"
     },
@@ -21528,10 +21848,22 @@
         "text": "**14.11** Every operation in this section MUST create an audit event where it changes stored state.\n\n",
         "text_sha256": "9da2a72d4cb7d922d30fcd27235c399b696b02431c8ef5354dab9e31b0bf8444"
       },
-      "status": "needs_specific_case",
-      "case_ids": [],
-      "assertion_ids": [],
-      "authored_predicates": [],
+      "status": "case_authored",
+      "case_ids": [
+        "cov90-aut-audit95-boundary"
+      ],
+      "assertion_ids": [
+        "cov90.aut.audit.workflow-writes.668"
+      ],
+      "authored_predicates": [
+        {
+          "assertion_id": "cov90.aut.audit.workflow-writes.668",
+          "contract": "invariant",
+          "expected": {
+            "predicate": "([.items[]|select(.entity_id==\"{{saved.cov90-aut-audit95-boundary-id}}\")]|length)>=4 and all(.items[]|select(.entity_id==\"{{saved.cov90-aut-audit95-boundary-id}}\"); (.actor_id|type)==\"string\" and (.occurred_at|type)==\"string\" and has(\"before_values\") and has(\"after_values\"))"
+          }
+        }
+      ],
       "required_assertion_set_complete": false,
       "execution": "not_claimed_by_authoring_ledger"
     },
@@ -22356,10 +22688,22 @@
         "text": "**(c)** for an execution of one of those workflows, the designer MUST additionally have current read authority over its triggering record;\n\n",
         "text_sha256": "5066427210e3a2338e9eece1715d20ad27b6ad9e3fb48ac024b738708b17f421"
       },
-      "status": "needs_permission_and_account_fixture",
-      "case_ids": [],
-      "assertion_ids": [],
-      "authored_predicates": [],
+      "status": "case_authored",
+      "case_ids": [
+        "cov90-aut-authority95-execution-read-revocation"
+      ],
+      "assertion_ids": [
+        "cov90.aut.scope.direct-denied.659"
+      ],
+      "authored_predicates": [
+        {
+          "assertion_id": "cov90.aut.scope.direct-denied.659",
+          "contract": "exact",
+          "expected": {
+            "status": 403
+          }
+        }
+      ],
       "required_assertion_set_complete": false,
       "execution": "not_claimed_by_authoring_ledger"
     },
@@ -22412,10 +22756,22 @@
         "text": "**(e)** a list MUST omit an execution that fails the additional record-scope check; and\n\n",
         "text_sha256": "7781aeac3d1142ae2c3f497cbfe0d9552d8e5ae1b9d25403b67b01decb84d93b"
       },
-      "status": "needs_permission_and_account_fixture",
-      "case_ids": [],
-      "assertion_ids": [],
-      "authored_predicates": [],
+      "status": "case_authored",
+      "case_ids": [
+        "cov90-aut-authority95-execution-read-revocation"
+      ],
+      "assertion_ids": [
+        "cov90.aut.scope.list-omits.660"
+      ],
+      "authored_predicates": [
+        {
+          "assertion_id": "cov90.aut.scope.list-omits.660",
+          "contract": "invariant",
+          "expected": {
+            "predicate": "all(.items[]; .execution_id!=\"{{saved.cov95-denied-execution}}\")"
+          }
+        }
+      ],
       "required_assertion_set_complete": false,
       "execution": "not_claimed_by_authoring_ledger"
     },
@@ -22430,10 +22786,22 @@
         "text": "**(f)** a direct read MUST forbid an execution that fails that check.\n\n",
         "text_sha256": "841a98d01f8f78a350b1aa3ad5782c00f005f07ff515c5ee1d1968380956c890"
       },
-      "status": "needs_permission_and_account_fixture",
-      "case_ids": [],
-      "assertion_ids": [],
-      "authored_predicates": [],
+      "status": "case_authored",
+      "case_ids": [
+        "cov90-aut-authority95-execution-read-revocation"
+      ],
+      "assertion_ids": [
+        "cov90.aut.scope.direct-denied.659"
+      ],
+      "authored_predicates": [
+        {
+          "assertion_id": "cov90.aut.scope.direct-denied.659",
+          "contract": "exact",
+          "expected": {
+            "status": 403
+          }
+        }
+      ],
       "required_assertion_set_complete": false,
       "execution": "not_claimed_by_authoring_ledger"
     },

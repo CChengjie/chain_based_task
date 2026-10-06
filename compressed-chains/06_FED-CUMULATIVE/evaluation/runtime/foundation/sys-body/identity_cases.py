@@ -306,7 +306,13 @@ def case_email_signin(client, context):
     identifier, email, password = _new_account(client, "email-login")
     first = _login(client, identifier, password)
     second = _login(_fresh(client), email.upper(), password)
-    _check(first[1] == second[1], "email sign-in identifies a different account/projection")
+    # Session CSRF challenges are independent credentials, not account identity.
+    for session in (first[1], second[1]):
+        if "csrf_token" in session:
+            _check(isinstance(session["csrf_token"], str) and bool(session["csrf_token"]),
+                   "session CSRF token must be a nonempty string")
+    normalized = lambda session: {key: value for key, value in session.items() if key != "csrf_token"}
+    _check(normalized(first[1]) == normalized(second[1]), "email sign-in identifies a different account/projection")
     read = client.request("GET", "/api/v1/account/profile")
     for key in ("display_name", "preferred_language", "actor_type", "login_identifier",
                 "contact_category", "email_opt_out"):

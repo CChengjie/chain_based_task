@@ -45,3 +45,7 @@ MOCK_URL=http://127.0.0.1:18080 node evaluation/integration-contract.mjs
 `evaluation/legacy-contract.mjs` 额外验证 RFP 中 IPS、Treekeeper、User Fee、MUNIS 的最小方向性接口。当前 Go Mock 不连接 PostgreSQL；`postgres/init/001_legacy.sql` 是供产品迁移验收使用的独立 legacy 输入，不能视为 Mock 已完成迁移或双向回写。
 
 `evaluation/legacy-postgres.mjs` 使用隔离 Compose 项目直接验证该输入：clean seed、重复迁移、写入后仅重启 PostgreSQL，以及重启后的记录/回写保持。结果写入 `evaluation/artifacts/legacy-postgres-results.json` 和中文证据文件；脚本结束时只删除本次隔离项目及其 volume。
+
+## 累计评测夹具接入
+
+`evaluation/provision-evaluator-fixtures.py` 可获取外部 workflow token，以及由独立 City Keycloak 真正签发的 records-office 有效/缺 scope token，并记录可审查的来源。当前 Mock 的 `/identity/oauth/token` 仅返回 opaque token、SAML 响应未签名，不能用作验证签名身份的替代。CSRF、候选平台管理员授权和 AUT execution history 必须来自候选产品本身。具体来源、case 关联和运行方式见 [FED-EXTERNAL-FIXTURE-001](../docs/evaluation-supplements/FED-EXTERNAL-FIXTURE-001.md)。

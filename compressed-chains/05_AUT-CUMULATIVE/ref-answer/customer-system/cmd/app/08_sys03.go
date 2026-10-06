@@ -36,7 +36,7 @@ func registerSYS03(s *state, mux *http.ServeMux) {
 			}
 			s.values[input.Key] = input.Value
 			s.revision++
-			s.recordLocked(actor, input.Key, "setting.updated", nil)
+			s.recordLocked(actor, input.Key, "setting.updated", sysRequestAuditMetadata(w, r, nil))
 			revision := s.revision
 			s.mu.Unlock()
 			jsonResponse(w, 200, map[string]any{"status": "stored", "revision": revision})

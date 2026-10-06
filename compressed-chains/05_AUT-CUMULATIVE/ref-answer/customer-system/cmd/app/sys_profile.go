@@ -37,13 +37,14 @@ func registerSYSProfile(s *state, mux *http.ServeMux) {
 			return
 		}
 		account := s.users[actor]
+		before := sysAuditSnapshot(profileProjection(account))
 		for key, raw := range fields {
 			switch key {
 			case "display_name", "preferred_language", "contact_category":
 				var value string
 				if json.Unmarshal(raw, &value) != nil || (key == "display_name" && value == "") ||
 					(key == "preferred_language" && value != "EN" && value != "ES" && value != "VI") ||
-					(key == "contact_category" && (account.ActorType != "constituent" || !validContactCategory(value))) {
+					(key == "contact_category" && (account.ActorType != "constituent" || !cmpContactCategoryAssignableLocked(s, value))) {
 					s.mu.Unlock()
 					sysValidationError(w, key, "INVALID_VALUE")
 					return
@@ -61,6 +62,10 @@ func registerSYSProfile(s *state, mux *http.ServeMux) {
 					sysValidationError(w, key, "INVALID_VALUE")
 					return
 				}
+			case "login_identifier":
+				s.mu.Unlock()
+				sysValidationError(w, key, "READ_ONLY")
+				return
 			default:
 				s.mu.Unlock()
 				sysValidationError(w, key, "INVALID_VALUE")
@@ -68,7 +73,7 @@ func registerSYSProfile(s *state, mux *http.ServeMux) {
 			}
 		}
 		s.users[actor] = account
-		s.recordLocked(actor, actor, "account.profile.updated", nil)
+		s.recordLocked(actor, actor, "account.profile.updated", sysRequestAuditMetadata(w, r, map[string]string{"before_values": before, "after_values": sysAuditSnapshot(profileProjection(account))}))
 		profile := profileProjection(account)
 		s.mu.Unlock()
 		jsonResponse(w, http.StatusOK, profile)
@@ -86,7 +91,7 @@ func validContactCategory(value string) bool {
 
 func profileProjection(account user) map[string]any {
 	profile := map[string]any{
-		"display_name": account.DisplayName, "email": account.Email,
+		"display_name": account.DisplayName, "email": account.Email, "verified_email": account.Email,
 		"preferred_language": account.PreferredLanguage, "actor_type": account.ActorType,
 		"login_identifier": account.LoginIdentifier,
 	}

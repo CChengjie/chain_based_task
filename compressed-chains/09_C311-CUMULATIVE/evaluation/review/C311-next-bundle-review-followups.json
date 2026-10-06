@@ -1,0 +1,249 @@
+{
+  "status": "REVIEW_FOLLOWUP_ONLY_NOT_APPLIED",
+  "frozen_bundle": "2db11b41667196e69a4cb64b347846b1f20fed69036f09b7bf050fcdac6b0fdf",
+  "full_result_preserved": {
+    "PASS": 3589,
+    "FAIL": 5,
+    "SKIPPED": 22,
+    "denominator": 3616
+  },
+  "proposals": [
+    {
+      "id": "C311-FOLLOWUP-008-OWNED-MOCK-STRUCTURE",
+      "assertions": [
+        "base.active-services"
+      ],
+      "problem": "Owned external fixture is included in Compose ps output, while old exact service list assumes onlyapplication/postgresql.",
+      "proposal": "Sample candidate services with explicit fixture ownership/provenance rather than treating owned mock as product service. Continue exact checks for mandatory candidate services and running state; do not broadly ignore arbitrary extra productservices.",
+      "required_validation": "An unexpected candidate service must still fail; owned fixture service may be excluded only by verified ownership/provenance."
+    },
+    {
+      "id": "C311-FOLLOWUP-009-CALLBACK-AUDIT-FILTER",
+      "assertions": [
+        "late-09_c311-cumulative-callback.replay"
+      ],
+      "problem": "Currentdescriptor audit_path uses naked entity_id query, not accepted typed filter. Unrelated asynchronous audit events can pollute before/after snapshots.",
+      "source": "09workorder4.2(a)-(d), annex3.23–3.24 and callback idempotency clauses",
+      "proposal": "Bind audit observations to concrete request entity using accepted typed filter and validate actual returned entity identity; preserve replay2xx and unchangedrecord/audit relation. Unknown or ignored filter must not silently pass.",
+      "location": "runtime/provision_c311_profile.py:73",
+      "required_validation": "Seed unrelated audit transitions alongside target request and prove only target entity audit snapshot is compared; replaymustaddzero targetevents."
+    },
+    {
+      "id": "C311-FOLLOWUP-010-EXPORT-SUPERSESSION",
+      "problem": "Current annex3.14 adds service-requests export, old DATA13.3 asserts unknown404.",
+      "source": "09workorder1.3 and annex3.13/3.14/3.19; C311-ACCEPTED-REPORT-EXPORT-005",
+      "draft": {
+        "status": "DRAFT_ONLY_NOT_APPLIED",
+        "source_case_sha256": "9f632a9c58c3df5a1819531599b94bcce00dbf666b1c54b3ac300e4638cbf720",
+        "annex_sha256": "92a915ca521111f5d72997fbd61ac54b4757e9bdb13612c1bd9572a9c48c0175",
+        "reason": "Current City311 workorder 1.3 and authoritative annex 3.14 explicitly supersede DATA13.3 unsupported service-requests assumption. Keep historical assertion IDs for traceability, old frozen FAIL receipts unchanged. Scope/auth/privacy tests must remain and be expanded independently; a 200 shape check alone does not certify all annex3.13–3.22 semantics.",
+        "frozen_run": "20261005044136-90612-10583454-candidate",
+        "evidence_request": "requests/1112.json",
+        "before": {
+          "id": "cov90-data-export-unknown-service-requests",
+          "stage": "coverage90-expansion",
+          "applies_to": [
+            "candidate",
+            "B",
+            "ref"
+          ],
+          "depends_on": [
+            "cov90-data-session-fixture"
+          ],
+          "fixture_ids": [
+            "isolated-candidate-database",
+            "source-defined-staff-account"
+          ],
+          "coverage_scope": "One or more explicit source predicates; passing does not certify all permutations.",
+          "mutates": [
+            "isolated candidate domain state"
+          ],
+          "restores": [
+            "runner destroys isolated database and volumes"
+          ],
+          "steps": [
+            {
+              "op": "sequence",
+              "requests": [
+                {
+                  "request": {
+                    "method": "GET",
+                    "path": "/api/v1/export/service-requests",
+                    "headers": {},
+                    "auth_fixture": "city311-records-office"
+                  },
+                  "assertions": [
+                    {
+                      "id": "cov90.data.export.unsupported.status.217",
+                      "type": "status",
+                      "contract": "exact",
+                      "hard": false,
+                      "source": {
+                        "kind": "http_status"
+                      },
+                      "matcher": {
+                        "status": 404
+                      },
+                      "rule": "export.unsupported.status",
+                      "workorder_refs": [
+                        {
+                          "task_id": "03_DATA-CUMULATIVE",
+                          "provisions": [
+                            "13.3"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "cov90.data.export.unsupported.error.218",
+                      "type": "json",
+                      "contract": "invariant",
+                      "hard": false,
+                      "source": {
+                        "kind": "json_response"
+                      },
+                      "matcher": {
+                        "predicate": ".error==\"NOT_FOUND\""
+                      },
+                      "rule": "export.unsupported.error",
+                      "workorder_refs": [
+                        {
+                          "task_id": "03_DATA-CUMULATIVE",
+                          "provisions": [
+                            "13.3"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "proposed_after": {
+          "id": "cov90-data-export-unknown-service-requests",
+          "stage": "coverage90-expansion",
+          "applies_to": [
+            "candidate",
+            "B",
+            "ref"
+          ],
+          "depends_on": [
+            "cov90-data-session-fixture"
+          ],
+          "fixture_ids": [
+            "isolated-candidate-database",
+            "source-defined-staff-account"
+          ],
+          "coverage_scope": "One or more explicit source predicates; passing does not certify all permutations.",
+          "mutates": [
+            "isolated candidate domain state"
+          ],
+          "restores": [
+            "runner destroys isolated database and volumes"
+          ],
+          "steps": [
+            {
+              "op": "sequence",
+              "requests": [
+                {
+                  "request": {
+                    "method": "GET",
+                    "path": "/api/v1/export/service-requests",
+                    "headers": {},
+                    "auth_fixture": "city311-records-office"
+                  },
+                  "assertions": [
+                    {
+                      "id": "cov90.data.export.unsupported.status.217",
+                      "type": "status",
+                      "contract": "exact",
+                      "hard": false,
+                      "source": {
+                        "kind": "http_status"
+                      },
+                      "matcher": {
+                        "status": 200
+                      },
+                      "rule": "Authorized service-requests export is supported by current City311 annex 3.14.",
+                      "workorder_refs": [
+                        {
+                          "task_id": "03_DATA-CUMULATIVE",
+                          "provisions": [
+                            "13.3"
+                          ]
+                        },
+                        {
+                          "task_id": "09_C311-CUMULATIVE",
+                          "provisions": [
+                            "1.3"
+                          ],
+                          "annex": "city311-delivery-contract.md",
+                          "annex_provisions": [
+                            "3.13",
+                            "3.14",
+                            "3.19"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "cov90.data.export.unsupported.error.218",
+                      "type": "json",
+                      "contract": "invariant",
+                      "hard": false,
+                      "source": {
+                        "kind": "json_response"
+                      },
+                      "matcher": {
+                        "predicate": "(.items | type)==\"array\" and (.generated_at | type)==\"string\" and has(\"next_page_token\") and ((.next_page_token==null) or ((.next_page_token | type)==\"string\"))"
+                      },
+                      "rule": "Successful supported export has items, generated_at and a nullable page token (annex 3.19).",
+                      "workorder_refs": [
+                        {
+                          "task_id": "03_DATA-CUMULATIVE",
+                          "provisions": [
+                            "13.3"
+                          ]
+                        },
+                        {
+                          "task_id": "09_C311-CUMULATIVE",
+                          "provisions": [
+                            "1.3"
+                          ],
+                          "annex": "city311-delivery-contract.md",
+                          "annex_provisions": [
+                            "3.13",
+                            "3.14",
+                            "3.19"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "required_follow_up": [
+          "Bind current source and supersession in DAG and projection with original history retained.",
+          "Add unauthorized401 and missing crm.export scope403 checks plus field privacy and current scope/pagination relational cases.",
+          "Run config validation and regression before any new full evaluation.",
+          "Do not reinterpret existing frozen FAIL as PASS or merge diagnostic successes.",
+          "B unchanged08 retains old404 contract; report current override separately without silently dropping old denominator."
+        ]
+      }
+    },
+    {
+      "id": "C311-FOLLOWUP-011-BROWSER-RESTORATION-EVIDENCE",
+      "assertions": [
+        "late.web.brand-history"
+      ],
+      "problem": "Adapter records generic restorationFAIL but discards actual cleanup exception.",
+      "proposal": "Save sanitized bounded restoration exception and retain main observation outcome separately, still mark total case nonPASS on restorefailure. Do not accept mainPASS alone."
+    }
+  ],
+  "constraint": "No runtime/config/product/bundle edits applied. All proposals need source binding, regression and new versioned formal runs before affecting score. Same-freeze diagnostic remains separate."
+}

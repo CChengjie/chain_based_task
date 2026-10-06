@@ -51,7 +51,10 @@ func registerSYSCredentials(s *state, mux *http.ServeMux) {
 		account.Password, account.PasswordHash = "", hash
 		s.users[actor] = account
 		revokeOtherSessions(s, actor, sessionToken(r))
-		s.recordLocked(actor, actor, "password.changed", nil)
+		s.recordLocked(actor, sysAccountAuditEntity(s, actor), "password.changed", sysRequestAuditMetadata(w, r, map[string]string{
+			"before_values": sysAuditSnapshot(map[string]any{"password": "[REDACTED]"}),
+			"after_values":  sysAuditSnapshot(map[string]any{"password": "[REDACTED]"}),
+		}))
 		s.mu.Unlock()
 		jsonResponse(w, http.StatusOK, map[string]string{"status": "changed"})
 	})
@@ -96,10 +99,14 @@ func registerSYSCredentials(s *state, mux *http.ServeMux) {
 				return
 			}
 		}
+		previousIdentifier := account.LoginIdentifier
 		account.LoginIdentifier = identifier
 		s.users[actor] = account
 		revokeOtherSessions(s, actor, sessionToken(r))
-		s.recordLocked(actor, actor, "login_identifier.changed", nil)
+		s.recordLocked(actor, sysAccountAuditEntity(s, actor), "login_identifier.changed", sysRequestAuditMetadata(w, r, map[string]string{
+			"before_values": sysAuditSnapshot(map[string]any{"login_identifier": previousIdentifier}),
+			"after_values":  sysAuditSnapshot(map[string]any{"login_identifier": identifier}),
+		}))
 		s.mu.Unlock()
 		// SYS work-order 10.25: send no password or session secret in the notice.
 		_ = s.deliverMail(account.Email, "City311 login identifier changed", "Your City311 login identifier was changed.")
@@ -119,4 +126,13 @@ func revokeOtherSessions(s *state, actor, retained string) {
 			delete(s.sessionTimes, token)
 		}
 	}
+}
+
+// Caller holds s.mu. Stable public account identity must not be replaced by
+// email or a mutable login identifier in new account audit records.
+func sysAccountAuditEntity(s *state, actor string) string {
+	if account := s.users[actor]; account.ID != "" {
+		return account.ID
+	}
+	return actor
 }

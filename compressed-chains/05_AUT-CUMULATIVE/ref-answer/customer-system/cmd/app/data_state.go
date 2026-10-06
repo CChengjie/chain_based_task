@@ -40,7 +40,8 @@ func requestFingerprint(body []byte) string {
 
 func (s *state) persisted() persistedState {
 	return persistedState{
-		Values: s.values, Roles: s.roles, Sessions: s.sessions, SessionTimes: s.sessionTimes,
+		DomainEvents: s.domainEvents, DomainFingerprints: s.domainFingerprints, DomainCursorKey: s.domainCursorKey,
+		Values: s.values, Roles: s.roles, Sessions: s.sessions, FedIssued: s.fedIssued, FedActivity: s.fedActivity, SessionTimes: s.sessionTimes,
 		Users: s.users, ResetTokens: s.resetTokens, Attachments: s.attachments,
 		Audit: s.audit, Queues: s.queues, Reminders: s.reminders, Revision: s.revision,
 		ServiceRequests: s.serviceRequests, Idempotency: s.idempotency,

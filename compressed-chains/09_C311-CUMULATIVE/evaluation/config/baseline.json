@@ -5,9 +5,9 @@
   "evaluator_version": "c311-eval-v6",
   "source_role": "ref",
   "source_path": "ref-answer/customer-system",
-  "case_fingerprint": "48d7f4d68c38d71434af4c6335886592ddd0823882e393b1d8698089f132d038",
-  "case_content_fingerprint": "80bde06b0fcb5389c17a01ab0b75b6c296d1d87d6bfbb77fc6f27e13edee74fc",
-  "contract_fingerprint": "f58066007350a9db6dc055cc3da6750945691ef0822e03030469c2ae3f3a4ea6",
+  "case_fingerprint": "27f298b10eb50620e0918a7a6b0818313a913948e15e95edaace9bc8b06fa342",
+  "case_content_fingerprint": "b38c70de4670d920b75b79efc1ad53b70b16c21638fb94d402c99426eee7af41",
+  "contract_fingerprint": "c20145df093ac8f62f9d80cfabacca29a56b80ddcb8ade25fe78200ece4f3456",
   "reference_gap_fingerprint": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
   "case_ids": [
     "control-evaluation-package",
@@ -670,6 +670,7 @@
     "cov90-cmp-attachment-failure-no-bytes",
     "cov90-cmp-record-delete-history",
     "cov90-cmp-definition-actual-roundtrip",
+    "cov90-cmp-list-contract-distinction",
     "cov90-aut-model-and-versioning",
     "cov90-aut-missing-handle",
     "cov90-aut-missing-name",
@@ -829,6 +830,12 @@
     "cov90-aut-repeat-startup-no-new-workflows",
     "cov90-aut-expression-failure-sanitization",
     "cov90-aut-execution-clock-source",
+    "cov90-aut-authority95-fixture",
+    "cov90-aut-authority95-action-denied",
+    "cov90-aut-authority95-execution-read-revocation",
+    "cov90-aut-authority95-deletion-denied",
+    "cov90-aut-condition95-null-failure",
+    "cov90-aut-audit95-boundary",
     "late-fed-common-utc",
     "late-fed-common-delivery-notes",
     "late-fed-browser-refresh",
@@ -2204,6 +2211,7 @@
     "COV90-COV90-CMP-ATTACHMENT-FAILURE-NO-BYTES",
     "COV90-COV90-CMP-RECORD-DELETE-HISTORY",
     "COV90-COV90-CMP-DEFINITION-ACTUAL-ROUNDTRIP",
+    "COV90-COV90-CMP-LIST-CONTRACT-DISTINCTION",
     "COV90-COV90-AUT-MODEL-AND-VERSIONING",
     "COV90-COV90-AUT-MISSING-HANDLE",
     "COV90-COV90-AUT-MISSING-NAME",
@@ -2363,6 +2371,12 @@
     "COV90-COV90-AUT-REPEAT-STARTUP-NO-NEW-WORKFLOWS",
     "COV90-COV90-AUT-EXPRESSION-FAILURE-SANITIZATION",
     "COV90-COV90-AUT-EXECUTION-CLOCK-SOURCE",
+    "COV90-COV90-AUT-AUTHORITY95-FIXTURE",
+    "COV90-COV90-AUT-AUTHORITY95-ACTION-DENIED",
+    "COV90-COV90-AUT-AUTHORITY95-EXECUTION-READ-REVOCATION",
+    "COV90-COV90-AUT-AUTHORITY95-DELETION-DENIED",
+    "COV90-COV90-AUT-CONDITION95-NULL-FAILURE",
+    "COV90-COV90-AUT-AUDIT95-BOUNDARY",
     "LATE-LATE-FED-COMMON-UTC",
     "LATE-LATE-FED-COMMON-DELIVERY-NOTES",
     "LATE-LATE-FED-BROWSER-REFRESH",
@@ -2591,7 +2605,7 @@
     "LATE-SOURCE-C311-8C92BEBD7404",
     "LATE-SOURCE-C311-A22EEA496BCE"
   ],
-  "contract_count": 1540,
+  "contract_count": 1547,
   "contract_ids": [
     "FND-SOURCE-DELIVERY",
     "FND-SOURCE-BUILD",
@@ -3747,6 +3761,7 @@
     "COV90-COV90-CMP-ATTACHMENT-FAILURE-NO-BYTES",
     "COV90-COV90-CMP-RECORD-DELETE-HISTORY",
     "COV90-COV90-CMP-DEFINITION-ACTUAL-ROUNDTRIP",
+    "COV90-COV90-CMP-LIST-CONTRACT-DISTINCTION",
     "COV90-COV90-AUT-MODEL-AND-VERSIONING",
     "COV90-COV90-AUT-MISSING-HANDLE",
     "COV90-COV90-AUT-MISSING-NAME",
@@ -3906,6 +3921,12 @@
     "COV90-COV90-AUT-REPEAT-STARTUP-NO-NEW-WORKFLOWS",
     "COV90-COV90-AUT-EXPRESSION-FAILURE-SANITIZATION",
     "COV90-COV90-AUT-EXECUTION-CLOCK-SOURCE",
+    "COV90-COV90-AUT-AUTHORITY95-FIXTURE",
+    "COV90-COV90-AUT-AUTHORITY95-ACTION-DENIED",
+    "COV90-COV90-AUT-AUTHORITY95-EXECUTION-READ-REVOCATION",
+    "COV90-COV90-AUT-AUTHORITY95-DELETION-DENIED",
+    "COV90-COV90-AUT-CONDITION95-NULL-FAILURE",
+    "COV90-COV90-AUT-AUDIT95-BOUNDARY",
     "LATE-LATE-FED-COMMON-UTC",
     "LATE-LATE-FED-COMMON-DELIVERY-NOTES",
     "LATE-LATE-FED-BROWSER-REFRESH",
@@ -4134,7 +4155,7 @@
     "LATE-SOURCE-C311-8C92BEBD7404",
     "LATE-SOURCE-C311-A22EEA496BCE"
   ],
-  "observable_count": 3947,
+  "observable_count": 3987,
   "observable_ids": [
     "source-delivery.location",
     "source-build.runnable",
@@ -7118,6 +7139,9 @@
     "cov90.cmp.roundtrip.empty.297.observable",
     "cov90.cmp.roundtrip.imported.298.observable",
     "cov90.cmp.roundtrip.document-equivalent.299.observable",
+    "cov90.cmp.record-list.city-envelope.300.observable",
+    "cov90.cmp.definition.direct-representation.301.observable",
+    "cov90.cmp.namespace.established-required-fields.302.observable",
     "cov90.aut.model.create.16.observable",
     "cov90.aut.model.workflow_id.1.observable",
     "cov90.aut.model.handle.2.observable",
@@ -7834,6 +7858,43 @@
     "cov90.aut.expression-failure-sanitization.sanitized-reason.653.observable",
     "cov90.aut.expression-failure-sanitization.no-trace.654.observable",
     "cov90.aut.execution.business-clock-source.655.observable",
+    "control.cov90.aut.authority.module.observable",
+    "control.cov90.aut.authority.permissions.1.observable",
+    "control.cov90.aut.authority.target.observable",
+    "control.cov90.aut.authority.permissions.2.observable",
+    "cov90.aut.authority95-action-denied.create.656.observable",
+    "control.cov90.aut.authority.activate.observable",
+    "control.cov90.aut.authority.admin-trigger.observable",
+    "cov90.aut.authority.current-run-as.657.observable",
+    "cov90.aut.authority.no-wider-scope.658.observable",
+    "control.cov90.aut.authority.deactivate.observable",
+    "control.cov90.aut.scope.before.observable",
+    "control.cov90.aut.authority.permissions.3.observable",
+    "cov90.aut.scope.direct-denied.659.observable",
+    "cov90.aut.scope.list-omits.660.observable",
+    "control.cov90.aut.authority.permissions.4.observable",
+    "cov90-fixture-cov90-aut-authority95-deletion-denied-1.protocol.observable",
+    "cov90.aut.authority95-deletion-denied.create.661.observable",
+    "control.cov90.aut.delete.source.observable",
+    "control.cov90.aut.delete.activate.observable",
+    "control.cov90.aut.authority.permissions.5.observable",
+    "control.cov90.aut.delete.commit.observable",
+    "cov90.aut.delete.no-execution.662.observable",
+    "cov90.aut.delete.no-value-leak.663.observable",
+    "control.cov90.aut.delete.restore-workflow.observable",
+    "control.cov90.aut.authority.permissions.6.observable",
+    "cov90-fixture-cov90-aut-condition95-null-failure-1.protocol.observable",
+    "cov90.aut.condition95-null-failure.create.664.observable",
+    "control.cov90.aut.null.activate.observable",
+    "control.cov90.aut.null.source.observable",
+    "cov90.aut.condition.failure.665.observable",
+    "cov90.aut.condition.no-action.666.observable",
+    "control.cov90.aut.null.restore.observable",
+    "cov90.aut.audit95-boundary.create.667.observable",
+    "control.cov90.aut.audit.patch.observable",
+    "control.cov90.aut.audit.activate.observable",
+    "control.cov90.aut.audit.deactivate.observable",
+    "cov90.aut.audit.workflow-writes.668.observable",
     "late-fed-common-utc.instant.observable",
     "late-fed-common-delivery-notes.exists.observable",
     "late-fed-common-delivery-notes.commands.observable",
@@ -8086,7 +8147,7 @@
   ],
   "reference_gap_count": 0,
   "reference_gap_ids": [],
-  "atomic_assertion_count": 3604,
+  "atomic_assertion_count": 3644,
   "assertion_ids": [
     "aut-expanded-action-create-record-unresolvable.payload",
     "aut-expanded-action-create-record-unresolvable.status",
@@ -8802,6 +8863,20 @@
     "comm.language.VI.status",
     "control.aut.workflow-designer-grant",
     "control.aut.workflow-designer-login",
+    "control.cov90.aut.audit.activate",
+    "control.cov90.aut.audit.deactivate",
+    "control.cov90.aut.audit.patch",
+    "control.cov90.aut.authority.activate",
+    "control.cov90.aut.authority.admin-trigger",
+    "control.cov90.aut.authority.deactivate",
+    "control.cov90.aut.authority.module",
+    "control.cov90.aut.authority.permissions.1",
+    "control.cov90.aut.authority.permissions.2",
+    "control.cov90.aut.authority.permissions.3",
+    "control.cov90.aut.authority.permissions.4",
+    "control.cov90.aut.authority.permissions.5",
+    "control.cov90.aut.authority.permissions.6",
+    "control.cov90.aut.authority.target",
     "control.cov90.aut.create-null-runtime.activate",
     "control.cov90.aut.create-null-runtime.disable-stored-trigger",
     "control.cov90.aut.create-null-runtime.null-source",
@@ -8813,6 +8888,10 @@
     "control.cov90.aut.cycle-enablement.activate-b",
     "control.cov90.aut.cycle-enablement.restore-a",
     "control.cov90.aut.cycle-enablement.restore-b",
+    "control.cov90.aut.delete.activate",
+    "control.cov90.aut.delete.commit",
+    "control.cov90.aut.delete.restore-workflow",
+    "control.cov90.aut.delete.source",
     "control.cov90.aut.designer-own-schedule-history.activate",
     "control.cov90.aut.effect-assign.activate",
     "control.cov90.aut.effect-assign.restore",
@@ -8828,10 +8907,14 @@
     "control.cov90.aut.fixture.namespace",
     "control.cov90.aut.future-under-benchmark.activate",
     "control.cov90.aut.future-under-benchmark.restore",
+    "control.cov90.aut.null.activate",
+    "control.cov90.aut.null.restore",
+    "control.cov90.aut.null.source",
     "control.cov90.aut.other-admin-for-restoration",
     "control.cov90.aut.repeat.restore-gate",
     "control.cov90.aut.required-target",
     "control.cov90.aut.restore-first-admin",
+    "control.cov90.aut.scope.before",
     "control.cov90.aut.second-account.create",
     "control.cov90.aut.second-account.grant",
     "control.cov90.aut.second-account.login",
@@ -8945,6 +9028,8 @@
     "core.invalid.session_secret.runtime-secrets",
     "core.invalid.session_secret.secret",
     "core.invalid.session_secret.stream",
+    "cov90-fixture-cov90-aut-authority95-deletion-denied-1.protocol",
+    "cov90-fixture-cov90-aut-condition95-null-failure-1.protocol",
     "cov90-fixture-cov90-aut-event-created-0.protocol",
     "cov90-fixture-cov90-aut-event-deleted-0.protocol",
     "cov90-fixture-cov90-aut-event-updated-0.protocol",
@@ -9067,6 +9152,12 @@
     "cov90.aut.assign-wrong-type.error.192",
     "cov90.aut.assign-wrong-type.no-partial-write.193",
     "cov90.aut.assign-wrong-type.rejected.191",
+    "cov90.aut.audit.workflow-writes.668",
+    "cov90.aut.audit95-boundary.create.667",
+    "cov90.aut.authority.current-run-as.657",
+    "cov90.aut.authority.no-wider-scope.658",
+    "cov90.aut.authority95-action-denied.create.656",
+    "cov90.aut.authority95-deletion-denied.create.661",
     "cov90.aut.clock-observation.create.576",
     "cov90.aut.clock.advancing.577",
     "cov90.aut.clock.business-origin.575",
@@ -9111,6 +9202,9 @@
     "cov90.aut.condition-neq-2.result.100",
     "cov90.aut.condition-neq-3.create.101",
     "cov90.aut.condition-neq-3.result.102",
+    "cov90.aut.condition.failure.665",
+    "cov90.aut.condition.no-action.666",
+    "cov90.aut.condition95-null-failure.create.664",
     "cov90.aut.create-null-runtime.create.609",
     "cov90.aut.create-null-runtime.failed-action.610",
     "cov90.aut.create-null-runtime.no-created-record.611",
@@ -9132,6 +9226,8 @@
     "cov90.aut.cycle-enablement.selected-pointer.630",
     "cov90.aut.database.outage-secrets.602",
     "cov90.aut.database.recovered.603",
+    "cov90.aut.delete.no-execution.662",
+    "cov90.aut.delete.no-value-leak.663",
     "cov90.aut.designer-foreign-error.500",
     "cov90.aut.designer-foreign-read.499",
     "cov90.aut.designer-other-run-as-pointer.502",
@@ -9630,6 +9726,8 @@
     "cov90.aut.schedule-out-of-range-code.error.513",
     "cov90.aut.schedule-out-of-range-code.no-partial-write.514",
     "cov90.aut.schedule-out-of-range-code.rejected.512",
+    "cov90.aut.scope.direct-denied.659",
+    "cov90.aut.scope.list-omits.660",
     "cov90.aut.self-cycle.before.202",
     "cov90.aut.self-cycle.error.204",
     "cov90.aut.self-cycle.no-partial-write.205",
@@ -9792,6 +9890,7 @@
     "cov90.cmp.custom.vocabulary.ordered.244",
     "cov90.cmp.custom.vocabulary.ordered.247",
     "cov90.cmp.definition.conflict.unchanged.178",
+    "cov90.cmp.definition.direct-representation.301",
     "cov90.cmp.definition.empty-ns.173",
     "cov90.cmp.definition.equivalent.175",
     "cov90.cmp.definition.import.174",
@@ -9848,6 +9947,7 @@
     "cov90.cmp.namespace.disable.209",
     "cov90.cmp.namespace.disabled.error.211",
     "cov90.cmp.namespace.disabled.record.210",
+    "cov90.cmp.namespace.established-required-fields.302",
     "cov90.cmp.namespace.invalid.error.12",
     "cov90.cmp.namespace.invalid.error.14",
     "cov90.cmp.namespace.invalid.error.16",
@@ -9898,6 +9998,7 @@
     "cov90.cmp.permissions.model.187",
     "cov90.cmp.permissions.module.185",
     "cov90.cmp.permissions.record.186",
+    "cov90.cmp.record-list.city-envelope.300",
     "cov90.cmp.record.create.9",
     "cov90.cmp.record.delete.147",
     "cov90.cmp.record.direct.no-deleted.150",
@@ -12857,6 +12958,7 @@
       "COV90-COV90-CMP-ATTACHMENT-FAILURE-NO-BYTES",
       "COV90-COV90-CMP-RECORD-DELETE-HISTORY",
       "COV90-COV90-CMP-DEFINITION-ACTUAL-ROUNDTRIP",
+      "COV90-COV90-CMP-LIST-CONTRACT-DISTINCTION",
       "COV90-COV90-AUT-MODEL-AND-VERSIONING",
       "COV90-COV90-AUT-MISSING-HANDLE",
       "COV90-COV90-AUT-MISSING-NAME",
@@ -13016,6 +13118,12 @@
       "COV90-COV90-AUT-REPEAT-STARTUP-NO-NEW-WORKFLOWS",
       "COV90-COV90-AUT-EXPRESSION-FAILURE-SANITIZATION",
       "COV90-COV90-AUT-EXECUTION-CLOCK-SOURCE",
+      "COV90-COV90-AUT-AUTHORITY95-FIXTURE",
+      "COV90-COV90-AUT-AUTHORITY95-ACTION-DENIED",
+      "COV90-COV90-AUT-AUTHORITY95-EXECUTION-READ-REVOCATION",
+      "COV90-COV90-AUT-AUTHORITY95-DELETION-DENIED",
+      "COV90-COV90-AUT-CONDITION95-NULL-FAILURE",
+      "COV90-COV90-AUT-AUDIT95-BOUNDARY",
       "LATE-LATE-FED-COMMON-UTC",
       "LATE-LATE-FED-COMMON-DELIVERY-NOTES",
       "LATE-LATE-FED-BROWSER-REFRESH",
@@ -14305,6 +14413,7 @@
       "COV90-COV90-CMP-ATTACHMENT-FAILURE-NO-BYTES",
       "COV90-COV90-CMP-RECORD-DELETE-HISTORY",
       "COV90-COV90-CMP-DEFINITION-ACTUAL-ROUNDTRIP",
+      "COV90-COV90-CMP-LIST-CONTRACT-DISTINCTION",
       "COV90-COV90-AUT-MODEL-AND-VERSIONING",
       "COV90-COV90-AUT-MISSING-HANDLE",
       "COV90-COV90-AUT-MISSING-NAME",
@@ -14464,6 +14573,12 @@
       "COV90-COV90-AUT-REPEAT-STARTUP-NO-NEW-WORKFLOWS",
       "COV90-COV90-AUT-EXPRESSION-FAILURE-SANITIZATION",
       "COV90-COV90-AUT-EXECUTION-CLOCK-SOURCE",
+      "COV90-COV90-AUT-AUTHORITY95-FIXTURE",
+      "COV90-COV90-AUT-AUTHORITY95-ACTION-DENIED",
+      "COV90-COV90-AUT-AUTHORITY95-EXECUTION-READ-REVOCATION",
+      "COV90-COV90-AUT-AUTHORITY95-DELETION-DENIED",
+      "COV90-COV90-AUT-CONDITION95-NULL-FAILURE",
+      "COV90-COV90-AUT-AUDIT95-BOUNDARY",
       "LATE-LATE-FED-COMMON-UTC",
       "LATE-LATE-FED-COMMON-DELIVERY-NOTES",
       "LATE-LATE-FED-BROWSER-REFRESH",
@@ -29360,6 +29475,19 @@
       "b_expectation": "PASS"
     },
     {
+      "contract_id": "COV90-COV90-CMP-LIST-CONTRACT-DISTINCTION",
+      "scope": "inherited",
+      "weight": 1,
+      "prerequisites": [],
+      "observable_ids": [
+        "cov90.cmp.record-list.city-envelope.300.observable",
+        "cov90.cmp.definition.direct-representation.301.observable",
+        "cov90.cmp.namespace.established-required-fields.302.observable"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "PASS"
+    },
+    {
       "contract_id": "COV90-COV90-AUT-MODEL-AND-VERSIONING",
       "scope": "inherited",
       "weight": 1,
@@ -31661,6 +31789,103 @@
       "prerequisites": [],
       "observable_ids": [
         "cov90.aut.execution.business-clock-source.655.observable"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "PASS"
+    },
+    {
+      "contract_id": "COV90-COV90-AUT-AUTHORITY95-FIXTURE",
+      "scope": "inherited",
+      "weight": 1,
+      "prerequisites": [],
+      "observable_ids": [
+        "control.cov90.aut.authority.module.observable",
+        "control.cov90.aut.authority.permissions.1.observable",
+        "control.cov90.aut.authority.target.observable",
+        "control.cov90.aut.authority.permissions.2.observable"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "PASS"
+    },
+    {
+      "contract_id": "COV90-COV90-AUT-AUTHORITY95-ACTION-DENIED",
+      "scope": "inherited",
+      "weight": 1,
+      "prerequisites": [],
+      "observable_ids": [
+        "cov90.aut.authority95-action-denied.create.656.observable",
+        "control.cov90.aut.authority.activate.observable",
+        "control.cov90.aut.authority.admin-trigger.observable",
+        "cov90.aut.authority.current-run-as.657.observable",
+        "cov90.aut.authority.no-wider-scope.658.observable",
+        "control.cov90.aut.authority.deactivate.observable"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "PASS"
+    },
+    {
+      "contract_id": "COV90-COV90-AUT-AUTHORITY95-EXECUTION-READ-REVOCATION",
+      "scope": "inherited",
+      "weight": 1,
+      "prerequisites": [],
+      "observable_ids": [
+        "control.cov90.aut.scope.before.observable",
+        "control.cov90.aut.authority.permissions.3.observable",
+        "cov90.aut.scope.direct-denied.659.observable",
+        "cov90.aut.scope.list-omits.660.observable",
+        "control.cov90.aut.authority.permissions.4.observable"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "PASS"
+    },
+    {
+      "contract_id": "COV90-COV90-AUT-AUTHORITY95-DELETION-DENIED",
+      "scope": "inherited",
+      "weight": 1,
+      "prerequisites": [],
+      "observable_ids": [
+        "cov90-fixture-cov90-aut-authority95-deletion-denied-1.protocol.observable",
+        "cov90.aut.authority95-deletion-denied.create.661.observable",
+        "control.cov90.aut.delete.source.observable",
+        "control.cov90.aut.delete.activate.observable",
+        "control.cov90.aut.authority.permissions.5.observable",
+        "control.cov90.aut.delete.commit.observable",
+        "cov90.aut.delete.no-execution.662.observable",
+        "cov90.aut.delete.no-value-leak.663.observable",
+        "control.cov90.aut.delete.restore-workflow.observable",
+        "control.cov90.aut.authority.permissions.6.observable"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "PASS"
+    },
+    {
+      "contract_id": "COV90-COV90-AUT-CONDITION95-NULL-FAILURE",
+      "scope": "inherited",
+      "weight": 1,
+      "prerequisites": [],
+      "observable_ids": [
+        "cov90-fixture-cov90-aut-condition95-null-failure-1.protocol.observable",
+        "cov90.aut.condition95-null-failure.create.664.observable",
+        "control.cov90.aut.null.activate.observable",
+        "control.cov90.aut.null.source.observable",
+        "cov90.aut.condition.failure.665.observable",
+        "cov90.aut.condition.no-action.666.observable",
+        "control.cov90.aut.null.restore.observable"
+      ],
+      "ref_expectation": "PASS",
+      "b_expectation": "PASS"
+    },
+    {
+      "contract_id": "COV90-COV90-AUT-AUDIT95-BOUNDARY",
+      "scope": "inherited",
+      "weight": 1,
+      "prerequisites": [],
+      "observable_ids": [
+        "cov90.aut.audit95-boundary.create.667.observable",
+        "control.cov90.aut.audit.patch.observable",
+        "control.cov90.aut.audit.activate.observable",
+        "control.cov90.aut.audit.deactivate.observable",
+        "cov90.aut.audit.workflow-writes.668.observable"
       ],
       "ref_expectation": "PASS",
       "b_expectation": "PASS"
@@ -40127,6 +40352,15 @@
       ]
     },
     {
+      "id": "cov90-cmp-list-contract-distinction",
+      "stage": "coverage90-expansion",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
       "id": "cov90-aut-model-and-versioning",
       "stage": "automation-contract-coverage90",
       "applies_to": [
@@ -41550,6 +41784,60 @@
     },
     {
       "id": "cov90-aut-execution-clock-source",
+      "stage": "automation-contract-coverage90",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "cov90-aut-authority95-fixture",
+      "stage": "automation-contract-coverage90",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "cov90-aut-authority95-action-denied",
+      "stage": "automation-contract-coverage90",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "cov90-aut-authority95-execution-read-revocation",
+      "stage": "automation-contract-coverage90",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "cov90-aut-authority95-deletion-denied",
+      "stage": "automation-contract-coverage90",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "cov90-aut-condition95-null-failure",
+      "stage": "automation-contract-coverage90",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ]
+    },
+    {
+      "id": "cov90-aut-audit95-boundary",
       "stage": "automation-contract-coverage90",
       "applies_to": [
         "candidate",
@@ -43531,7 +43819,7 @@
   ],
   "source_hashes": {
     "behavior": "e031175e8762929cdadff9a19bca0ed2b5b0792e315ca042f494e683df1522ee",
-    "dag": "ab1d6e9dde40d616f5224a3a9eed0f888fa21049333fa24a329f5c2206e13fa5"
+    "dag": "95dc15743799929de72c81f94c85752a87a8c35fd5b6e4bc98bdf805782c13ed"
   },
   "generated_by": "contract-dag-evaluator",
   "expected_role": "ref",

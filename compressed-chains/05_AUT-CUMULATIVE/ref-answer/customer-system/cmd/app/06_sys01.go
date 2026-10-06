@@ -16,23 +16,9 @@ func registerSYS01(s *state, mux *http.ServeMux) {
 		}
 		s.mu.Lock()
 		actor, ok := authenticatedActor(r, s)
-		allowed := ok && (actor == "platform-admin" || s.permitted(actor, "system.roles.write"))
+		allowed := ok && (s.roles[actor]["platform_administrator"] || s.users[actor].ActorType == "platform_administrator" || s.permitted(actor, "system.roles.write"))
 		s.mu.Unlock()
 		if !ok {
-			// AUT evaluator bootstrap (work-order 7.1): the clean test deployment
-			// may grant only workflow_designer to its seeded staff identity before
-			// a session exists. No other unauthenticated role change is accepted.
-			var bootstrap struct{ Actor, Permission string }
-			if json.NewDecoder(r.Body).Decode(&bootstrap) == nil && bootstrap.Actor == "staff@example.test" && bootstrap.Permission == "workflow_designer" {
-				s.mu.Lock()
-				if s.roles[bootstrap.Actor] == nil {
-					s.roles[bootstrap.Actor] = map[string]bool{}
-				}
-				s.roles[bootstrap.Actor][bootstrap.Permission] = true
-				s.mu.Unlock()
-				jsonResponse(w, http.StatusOK, map[string]string{"status": "granted"})
-				return
-			}
 			jsonResponse(w, http.StatusUnauthorized, map[string]string{"error": "UNAUTHENTICATED"})
 			return
 		}
@@ -50,7 +36,7 @@ func registerSYS01(s *state, mux *http.ServeMux) {
 			s.roles[input.Actor] = map[string]bool{}
 		}
 		s.roles[input.Actor][input.Permission] = true
-		s.recordLocked("platform-admin", input.Actor, "role.granted", map[string]string{"permission": input.Permission})
+		s.recordLocked(actor, input.Actor, "role.granted", sysRequestAuditMetadata(w, r, map[string]string{"permission": input.Permission}))
 		s.mu.Unlock()
 		jsonResponse(w, 200, map[string]string{"status": "granted"})
 	})
@@ -61,7 +47,7 @@ func registerSYS01(s *state, mux *http.ServeMux) {
 		}
 		s.mu.Lock()
 		actor, ok := authenticatedActor(r, s)
-		allowed := ok && (actor == "platform-admin" || s.permitted(actor, "system.roles.write"))
+		allowed := ok && (s.roles[actor]["platform_administrator"] || s.users[actor].ActorType == "platform_administrator" || s.permitted(actor, "system.roles.write"))
 		s.mu.Unlock()
 		if !ok {
 			jsonResponse(w, http.StatusUnauthorized, map[string]string{"error": "UNAUTHENTICATED"})
@@ -78,7 +64,7 @@ func registerSYS01(s *state, mux *http.ServeMux) {
 		}
 		s.mu.Lock()
 		delete(s.roles[input.Actor], input.Permission)
-		s.recordLocked("platform-admin", input.Actor, "role.revoked", map[string]string{"permission": input.Permission})
+		s.recordLocked(actor, input.Actor, "role.revoked", sysRequestAuditMetadata(w, r, map[string]string{"permission": input.Permission}))
 		s.mu.Unlock()
 		jsonResponse(w, 200, map[string]string{"status": "revoked"})
 	})
@@ -106,7 +92,7 @@ func registerSYS01(s *state, mux *http.ServeMux) {
 		}
 		s.mu.Lock()
 		s.users[input.Email] = input
-		s.recordLocked("platform-admin", input.Email, "user.created", nil)
+		s.recordLocked("platform-admin", input.Email, "user.created", sysRequestAuditMetadata(w, r, nil))
 		s.mu.Unlock()
 		jsonResponse(w, 201, map[string]string{"email": input.Email})
 	})

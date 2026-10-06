@@ -19,6 +19,14 @@ class Tests(unittest.TestCase):
  def test_unknown_operation_blocked(self):
   with self.assertRaises(p.Blocked):self.probe().call('report_create')
   self.assertEqual(self.server.config['calls'],0)
+ def test_source_channel_filter_rejects_ignored_filter(self):
+  from unittest.mock import patch
+  self.bind['fixtures']['audit_filter_source_channel']={'matching_id':'actual-event','query':'?source_channel=api','excluded_query':'?source_channel=cli'}
+  probe=self.probe()
+  with patch.object(probe,'ids',side_effect=[['actual-event'],[]]):
+   probe.scenario({'kind':'audit_filter','field':'source_channel'})
+  with patch.object(probe,'ids',side_effect=[['actual-event'],['actual-event']]):
+   with self.assertRaises(AssertionError):probe.scenario({'kind':'audit_filter','field':'source_channel'})
  def test_fixed_error_positive_negative(self):
   self.server.config.update(status=400,body={'error':'INVALID_PAGE_TOKEN'});scenario={'kind':'integration_error','suffix':'?page_token=x','status':400,'error':'INVALID_PAGE_TOKEN'};self.probe().scenario(scenario)
   self.server.config['body']={'error':'OTHER'}

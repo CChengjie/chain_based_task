@@ -1,6 +1,7 @@
 """Cases observed through the City's real mail and identity fixtures."""
 import base64
 import json
+import http.client
 import re
 import secrets
 import subprocess
@@ -106,9 +107,13 @@ def reset_lifecycle(context):
     check(changed[0] == 200, "current reset token was rejected")
     for session in (client, second):
         check(session.request("GET", "/api/v1/account/profile")[0] == 401, "successful reset did not revoke every session")
-    reused = client.request("POST", "/api/v1/auth/password-reset/confirm", {"token": latest, "new_password": new_password})
+    # The reset revoked both authenticated sessions. Token-only public
+    # assertions must use an independent anonymous browser, not the revoked
+    # session cookie whose CSRF denial belongs to a different contract.
+    reset_public = client.__class__(client.url)
+    reused = reset_public.request("POST", "/api/v1/auth/password-reset/confirm", {"token": latest, "new_password": new_password})
     check(reused[0] == 422 and reused[1].get("error") == "INVALID_RESET_TOKEN", "reset token was usable twice")
-    check(client.request("POST", "/api/v1/session", {"login_identifier": identifier, "password": new_password})[0] == 200, "new password is not usable")
+    check(reset_public.request("POST", "/api/v1/session", {"login_identifier": identifier, "password": new_password})[0] == 200, "new password is not usable")
     wait_messages(context, email, 3)
     context["redaction_secrets"] = context.get("redaction_secrets", []) + [password, new_password, first_token, latest]
 
@@ -192,6 +197,14 @@ def browser_request(client, req):
         return response.status, response.read(), response.headers
 
 
+def provider_browser_password(context, username):
+    password = context.get("identity_user_passwords", {}).get(username)
+    if not isinstance(password, str) or not password:
+        raise RuntimeError("blocked_by_fixture: supplied provider user password unavailable")
+    context.setdefault("redaction_secrets", []).append(password)
+    return password
+
+
 def oidc_login(context, username):
     require_fixture(context)
     client = context["client"].__class__(context["client"].url)
@@ -207,7 +220,7 @@ def oidc_login(context, username):
     form = LoginForm()
     form.feed(html.decode())
     check(status == 200 and form.action, "City identity login form missing")
-    data = urllib.parse.urlencode({"username": username, "password": "Sys-Local-Federated-2026!", "credentialId": ""}).encode()
+    data = urllib.parse.urlencode({"username": username, "password": provider_browser_password(context, username), "credentialId": ""}).encode()
     status, _, headers = browser_request(client, urllib.request.Request(form.action, data=data, headers={"Content-Type": "application/x-www-form-urlencoded"}))
     check(status == 302 and headers.get("Location", "").startswith(client.url), "City identity sign-in did not return to application")
     callback = client.request("GET", headers["Location"][len(client.url):])
@@ -238,7 +251,7 @@ def saml_assertion(context, username="saml.agent"):
     form = LoginForm()
     form.feed(html.decode())
     check(status == 200 and form.action, "City SAML login form missing")
-    data = urllib.parse.urlencode({"username": username, "password": "Sys-Local-Federated-2026!", "credentialId": ""}).encode()
+    data = urllib.parse.urlencode({"username": username, "password": provider_browser_password(context, username), "credentialId": ""}).encode()
     status, html, headers = browser_request(client, urllib.request.Request(form.action, data=data,
                              headers={"Content-Type": "application/x-www-form-urlencoded"}))
     for _ in range(5):
@@ -345,6 +358,8 @@ def identity_outage(context):
         before = time.monotonic()
         for provider in ("oidc", "saml"):
             status, body, _ = anonymous.request("GET", f"/api/v1/auth/{provider}/start")
+            if provider == "oidc":
+                context["identity_outage_observation"] = {"outage_http_status": status, "outage_payload": body}
             check(status == 503 and body.get("error") == "TEMPORARILY_UNAVAILABLE" and body.get("retryable") is True and body.get("message"), "identity outage not represented as temporary unavailability")
         check(time.monotonic() - before < 30, "identity outage exceeded observation window")
         check(anonymous.request("GET", "/api/v1/account/profile")[0] == 401, "identity outage established session")
@@ -358,7 +373,7 @@ def identity_outage(context):
             try:
                 json_url(probe)
                 break
-            except (urllib.error.URLError, TimeoutError, ValueError):
+            except (urllib.error.URLError, TimeoutError, ValueError, http.client.HTTPException, OSError):
                 if time.monotonic() >= deadline:
                     raise RuntimeError("City identity fixture did not recover within readiness budget")
                 time.sleep(1)

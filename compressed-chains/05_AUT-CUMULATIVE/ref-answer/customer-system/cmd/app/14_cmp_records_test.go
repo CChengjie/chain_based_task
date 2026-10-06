@@ -11,8 +11,9 @@ import (
 func cmpTestState(t *testing.T) (*state, http.Handler) {
 	t.Helper()
 	s := &state{dataPath: t.TempDir(), sessions: map[string]string{"valid": "staff@example.test"}, roles: map[string]map[string]bool{}, users: map[string]user{}, values: map[string]string{}, attachments: map[string]attachment{}, namespaces: map[string]cmpNamespace{}, modules: map[string]cmpModule{}, records: map[string]map[string]cmpRecord{}, revisions: map[string][]cmpRevision{}, pages: map[string]map[string]any{}, charts: map[string]map[string]any{}, comments: map[string][]map[string]any{}, categories: map[string]map[string]any{}, cmpFields: map[string]map[string]any{}, cmpRequests: map[string]cmpRequest{}}
+	s.roles["staff@example.test"] = map[string]bool{"service_agent": true}
 	s.namespaces["ns-city"] = cmpNamespace{ID: "ns-city", Slug: "city", Name: "City", Enabled: true, Version: 1}
-	s.modules["mod-city-requests"] = cmpModule{ID: "mod-city-requests", NamespaceID: "ns-city", Handle: "requests", Name: "Requests", Version: 1, Fields: []map[string]any{{"handle": "summary", "type": "TEXT", "required": true, "active": true, "min_length": float64(5)}}}
+	s.modules["mod-city-requests"] = cmpModule{ID: "mod-city-requests", NamespaceID: "ns-city", Handle: "requests", Name: "Requests", Version: 1, Permissions: map[string]map[string]any{"platform_administrator": {"create": true, "read": true, "update": true, "delete": true}, "service_agent": {"create": true, "read": true, "update": true, "delete": true}}, Fields: []map[string]any{{"handle": "summary", "type": "TEXT", "required": true, "active": true, "min_length": float64(5)}}}
 	mux := http.NewServeMux()
 	registerCMPContract(s, mux)
 	return s, mux

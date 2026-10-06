@@ -95563,6 +95563,135 @@
       ]
     },
     {
+      "id": "cov90-cmp-list-contract-distinction",
+      "stage": "coverage90-expansion",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "depends_on": [
+        "cov90-cmp-business-fixture"
+      ],
+      "fixture_ids": [
+        "isolated-candidate-database",
+        "source-defined-staff-account"
+      ],
+      "coverage_scope": "Record list, module direct read and unchanged required namespace fields; other compatibility predicates remain partial.",
+      "mutates": [
+        "isolated candidate domain state"
+      ],
+      "restores": [
+        "runner destroys isolated database and volumes"
+      ],
+      "steps": [
+        {
+          "op": "sequence",
+          "requests": [
+            {
+              "request": {
+                "method": "GET",
+                "path": "/api/compose/namespaces/{{saved.cov90-cmp-ns}}/modules/{{saved.cov90-cmp-module}}/records",
+                "headers": {
+                  "X-Session": "{{saved.cov90-cmp-session}}",
+                  "X-CSRF-Token": "{{saved.cov90-cmp-csrf}}"
+                }
+              },
+              "assertions": [
+                {
+                  "id": "cov90.cmp.record-list.city-envelope.300",
+                  "type": "json",
+                  "contract": "invariant",
+                  "hard": false,
+                  "source": {
+                    "kind": "json_response"
+                  },
+                  "matcher": {
+                    "predicate": "(.items|type)==\"array\" and has(\"next_page_token\") and (.total_count|type)==\"number\" and (.applied_filters|type)==\"array\" and has(\"sort\")"
+                  },
+                  "rule": "record-list.city-envelope",
+                  "workorder_refs": [
+                    {
+                      "task_id": "04_CMP-CUMULATIVE",
+                      "provisions": [
+                        "10.15"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "request": {
+                "method": "GET",
+                "path": "/api/compose/namespaces/{{saved.cov90-cmp-ns}}/modules/{{saved.cov90-cmp-module}}",
+                "headers": {
+                  "X-Session": "{{saved.cov90-cmp-session}}",
+                  "X-CSRF-Token": "{{saved.cov90-cmp-csrf}}"
+                }
+              },
+              "assertions": [
+                {
+                  "id": "cov90.cmp.definition.direct-representation.301",
+                  "type": "json",
+                  "contract": "invariant",
+                  "hard": false,
+                  "source": {
+                    "kind": "json_response"
+                  },
+                  "matcher": {
+                    "predicate": "(.module_id|type)==\"string\" and (.fields|type)==\"array\" and (has(\"next_page_token\")|not)"
+                  },
+                  "rule": "definition.direct-representation",
+                  "workorder_refs": [
+                    {
+                      "task_id": "04_CMP-CUMULATIVE",
+                      "provisions": [
+                        "10.18"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "request": {
+                "method": "GET",
+                "path": "/api/compose/namespaces/{{saved.cov90-cmp-ns}}",
+                "headers": {
+                  "X-Session": "{{saved.cov90-cmp-session}}",
+                  "X-CSRF-Token": "{{saved.cov90-cmp-csrf}}"
+                }
+              },
+              "assertions": [
+                {
+                  "id": "cov90.cmp.namespace.established-required-fields.302",
+                  "type": "json",
+                  "contract": "invariant",
+                  "hard": false,
+                  "source": {
+                    "kind": "json_response"
+                  },
+                  "matcher": {
+                    "predicate": "(.namespace_id|type)==\"string\" and .slug==\"cov90-cmp\" and (.name|type)==\"string\" and (.enabled|type)==\"boolean\" and (.version|type)==\"number\""
+                  },
+                  "rule": "namespace.established-required-fields",
+                  "workorder_refs": [
+                    {
+                      "task_id": "04_CMP-CUMULATIVE",
+                      "provisions": [
+                        "18.13"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "cov90-aut-model-and-versioning",
       "stage": "automation-contract-coverage90",
       "applies_to": [
@@ -132191,6 +132320,1620 @@
             "cov90-live-create-record-execution"
           ],
           "blocked_reason": "BLOCKED_BY_PRODUCT_PRECONDITION: authenticated setup or scenario resource unavailable"
+        }
+      ]
+    },
+    {
+      "id": "cov90-aut-authority95-fixture",
+      "stage": "automation-contract-coverage90",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "depends_on": [
+        "control-automation-designer-session",
+        "cov90-aut-module-fixture",
+        "cov90-aut-denied-write-no-change"
+      ],
+      "steps": [
+        {
+          "op": "sequence",
+          "requests": [
+            {
+              "request": {
+                "method": "POST",
+                "path": "/api/compose/namespaces/{{saved.cov90-aut-ns}}/modules",
+                "headers": {
+                  "X-Session": "{{saved.aut-designer-session}}"
+                },
+                "body": "{\"handle\": \"auth-boundary\", \"name\": \"Authority boundary\", \"fields\": [{\"handle\": \"text\", \"label\": \"Text\", \"type\": \"TEXT\", \"required\": false, \"unique\": false, \"multi\": false, \"active\": true}, {\"handle\": \"number\", \"label\": \"Number\", \"type\": \"INTEGER\", \"required\": false, \"unique\": false, \"multi\": false, \"active\": true}]}"
+              },
+              "assertions": [
+                {
+                  "id": "control.cov90.aut.authority.module",
+                  "type": "status",
+                  "contract": "exact",
+                  "hard": false,
+                  "source": {
+                    "kind": "http_status"
+                  },
+                  "matcher": {
+                    "status": 201
+                  },
+                  "rule": "Evaluator fixture prerequisite: authority.module"
+                }
+              ],
+              "required_captures": [
+                "aut-designer-ready",
+                "cov90-aut-ns"
+              ],
+              "blocked_reason": "BLOCKED_BY_PRODUCT_PRECONDITION: authenticated setup or scenario resource unavailable",
+              "captures": [
+                {
+                  "key": "cov95-auth-module",
+                  "source": "response_json",
+                  "path": ".module_id"
+                }
+              ]
+            },
+            {
+              "request": {
+                "method": "PATCH",
+                "path": "/api/compose/namespaces/{{saved.cov90-aut-ns}}/modules/{{saved.cov95-auth-module}}/permissions",
+                "headers": {
+                  "X-Session": "{{saved.aut-designer-session}}"
+                },
+                "body": "{\"rules\": {\"platform_administrator\": {\"create\": true, \"read\": true, \"update\": true, \"delete\": true}, \"workflow_designer\": {\"create\": false, \"read\": true, \"update\": false, \"delete\": false}}}"
+              },
+              "assertions": [
+                {
+                  "id": "control.cov90.aut.authority.permissions.1",
+                  "type": "status",
+                  "contract": "exact",
+                  "hard": false,
+                  "source": {
+                    "kind": "http_status"
+                  },
+                  "matcher": {
+                    "status": 200
+                  },
+                  "rule": "Evaluator fixture prerequisite: authority.permissions.1"
+                }
+              ],
+              "required_captures": [
+                "aut-designer-ready",
+                "cov95-auth-module"
+              ],
+              "blocked_reason": "BLOCKED_BY_PRODUCT_PRECONDITION: authenticated setup or scenario resource unavailable"
+            },
+            {
+              "request": {
+                "method": "POST",
+                "path": "/api/compose/namespaces/{{saved.cov90-aut-ns}}/modules",
+                "headers": {
+                  "X-Session": "{{saved.aut-designer-session}}"
+                },
+                "body": "{\"handle\": \"auth-target\", \"name\": \"Action target\", \"fields\": [{\"handle\": \"text\", \"label\": \"Text\", \"type\": \"TEXT\", \"required\": false, \"unique\": false, \"multi\": false, \"active\": true}]}"
+              },
+              "assertions": [
+                {
+                  "id": "control.cov90.aut.authority.target",
+                  "type": "status",
+                  "contract": "exact",
+                  "hard": false,
+                  "source": {
+                    "kind": "http_status"
+                  },
+                  "matcher": {
+                    "status": 201
+                  },
+                  "rule": "Evaluator fixture prerequisite: authority.target"
+                }
+              ],
+              "required_captures": [
+                "aut-designer-ready",
+                "cov90-aut-ns"
+              ],
+              "blocked_reason": "BLOCKED_BY_PRODUCT_PRECONDITION: authenticated setup or scenario resource unavailable",
+              "captures": [
+                {
+                  "key": "cov95-auth-target",
+                  "source": "response_json",
+                  "path": ".module_id"
+                }
+              ]
+            },
+            {
+              "request": {
+                "method": "PATCH",
+                "path": "/api/compose/namespaces/{{saved.cov90-aut-ns}}/modules/{{saved.cov95-auth-target}}/permissions",
+                "headers": {
+                  "X-Session": "{{saved.aut-designer-session}}"
+                },
+                "body": "{\"rules\": {\"platform_administrator\": {\"create\": true, \"read\": true, \"update\": true, \"delete\": true}, \"workflow_designer\": {\"create\": false, \"read\": true, \"update\": false, \"delete\": false}}}"
+              },
+              "assertions": [
+                {
+                  "id": "control.cov90.aut.authority.permissions.2",
+                  "type": "status",
+                  "contract": "exact",
+                  "hard": false,
+                  "source": {
+                    "kind": "http_status"
+                  },
+                  "matcher": {
+                    "status": 200
+                  },
+                  "rule": "Evaluator fixture prerequisite: authority.permissions.2"
+                }
+              ],
+              "required_captures": [
+                "aut-designer-ready",
+                "cov95-auth-target"
+              ],
+              "blocked_reason": "BLOCKED_BY_PRODUCT_PRECONDITION: authenticated setup or scenario resource unavailable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cov90-aut-authority95-action-denied",
+      "stage": "automation-contract-coverage90",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "depends_on": [
+        "control-automation-designer-session",
+        "cov90-aut-authority95-fixture"
+      ],
+      "steps": [
+        {
+          "op": "sequence",
+          "requests": [
+            {
+              "request": {
+                "method": "POST",
+                "path": "/api/v1/admin/workflows",
+                "headers": {
+                  "X-Session": "{{saved.cov90-aut-other-session}}"
+                },
+                "body": "{\"handle\": \"cov90-authority95-action-denied\", \"name\": \"Coverage authority95-action-denied\", \"trigger\": {\"event_type\": \"record.created\", \"namespace\": \"cov90-aut\", \"module\": \"auth-boundary\"}, \"actions\": [{\"kind\": \"CREATE_RECORD\", \"namespace\": \"cov90-aut\", \"module\": \"auth-target\", \"values\": {\"text\": \"\\\"unauthorized-effect\\\"\"}}], \"run_as\": \"cov90-designer@example.test\"}"
+              },
+              "assertions": [
+                {
+                  "id": "cov90.aut.authority95-action-denied.create.656",
+                  "type": "status",
+                  "contract": "exact",
+                  "hard": false,
+                  "source": {
+                    "kind": "http_status",
+                    "provisions": [
+                      {
+                        "task_id": "05_AUT-CUMULATIVE",
+                        "artifact": "R/work-order.md",
+                        "locator": "5.17(a)"
+                      }
+                    ]
+                  },
+                  "matcher": {
+                    "status": 201
+                  },
+                  "rule": "authority95-action-denied.create",
+                  "workorder_refs": [
+                    {
+                      "task_id": "05_AUT-CUMULATIVE",
+                      "provisions": [
+                        "5.17(a)"
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "required_captures": [
+                "aut-designer-ready",
+                "cov95-auth-module",
+                "cov95-auth-target",
+                "cov90-aut-other-session"
+              ],
+              "blocked_reason": "BLOCKED_BY_PRODUCT_PRECONDITION: authenticated setup or scenario resource unavailable",
+              "captures": [
+                {
+                  "key": "cov90-aut-authority95-action-denied-id",
+                  "source": "response_json",
+                  "path": ".workflow_id"
+                }
+              ]
+            },
+            {
+              "request": {
+                "method": "POST",
+                "path": "/api/v1/admin/workflows/{{saved.cov90-aut-authority95-action-denied-id}}/activate",
+                "headers": {
+                  "X-Session": "{{saved.aut-designer-session}}",
+                  "If-Match": "\"1\""
+                }
+              },
+              "assertions": [
+                {
+                  "id": "control.cov90.aut.authority.activate",
+                  "type": "status",
+                  "contract": "exact",
+                  "hard": false,
+                  "source": {
+                    "kind": "http_status"
+                  },
+                  "matcher": {
+                    "status": 200
+                  },
+                  "rule": "Evaluator fixture prerequisite: authority.activate"
+                }
+              ],
+              "required_captures": [
+                "aut-designer-ready",
+                "cov90-aut-authority95-action-denied-id"
+              ],
+              "blocked_reason": "BLOCKED_BY_PRODUCT_PRECONDITION: authenticated setup or scenario resource unavailable"
+            },
+            {
+              "request": {
+                "method": "POST",
+                "path": "/api/compose/namespaces/{{saved.cov90-aut-ns}}/modules/{{saved.cov95-auth-module}}/records",
+                "headers": {
+                  "X-Session": "{{saved.aut-designer-session}}"
+                },
+                "body": "{\"values\": {\"text\": \"authorized-trigger\"}}"
+              },
+              "assertions": [
+                {
+                  "id": "control.cov90.aut.authority.admin-trigger",
+                  "type": "status",
+                  "contract": "exact",
+                  "hard": false,
+                  "source": {
+                    "kind": "http_status"
+                  },
+                  "matcher": {
+                    "status": 201
+                  },
+                  "rule": "Evaluator fixture prerequisite: authority.admin-trigger"
+                }
+              ],
+              "required_captures": [
+                "aut-designer-ready",
+                "cov95-auth-module"
+              ],
+              "blocked_reason": "BLOCKED_BY_PRODUCT_PRECONDITION: authenticated setup or scenario resource unavailable"
+            },
+            {
+              "request": {
+                "method": "GET",
+                "path": "/api/v1/admin/workflow-executions?workflow_id={{saved.cov90-aut-authority95-action-denied-id}}",
+                "headers": {
+                  "X-Session": "{{saved.aut-designer-session}}"
+                }
+              },
+              "assertions": [
+                {
+                  "id": "cov90.aut.authority.current-run-as.657",
+                  "type": "json",
+                  "contract": "invariant",
+                  "hard": false,
+                  "source": {
+                    "kind": "json_response",
+                    "provisions": [
+                      {
+                        "task_id": "05_AUT-CUMULATIVE",
+                        "artifact": "R/work-order.md",
+                        "locator": "8.7"
+                      },
+                      {
+                        "task_id": "05_AUT-CUMULATIVE",
+                        "artifact": "R/work-order.md",
+                        "locator": "8.7(a)"
+                      },
+                      {
+                        "task_id": "05_AUT-CUMULATIVE",
+                        "artifact": "R/work-order.md",
+                        "locator": "8.7(b)"
+                      },
+                      {
+                        "task_id": "05_AUT-CUMULATIVE",
+                        "artifact": "R/work-order.md",
+                        "locator": "8.8"
+                      },
+                      {
+                        "task_id": "05_AUT-CUMULATIVE",
+                        "artifact": "R/work-order.md",
+                        "locator": "8.8(a)"
+                      },
+                      {
+                        "task_id": "05_AUT-CUMULATIVE",
+                        "artifact": "R/work-order.md",
+                        "locator": "8.20"
+                      },
+                      {
+                        "task_id": "05_AUT-CUMULATIVE",
+                        "artifact": "R/work-order.md",
+                        "locator": "8.20(b)"
+                      },
+                      {
+                        "task_id": "05_AUT-CUMULATIVE",
+                        "artifact": "R/work-order.md",
+                        "locator": "8.20(c)"
+                      }
+                    ]
+                  },
+                  "matcher": {
+                    "predicate": "(.items|length)==1 and .items[0].result==\"FAILED\" and .items[0].actions[0].outcome==\"FAILED\" and .items[0].actions[0].reason==\"FORBIDDEN\""
+                  },
+                  "rule": "authority.current-run-as",
+                  "workorder_refs": [
+                    {
+                      "task_id": "05_AUT-CUMULATIVE",
+                      "provisions": [
+                        "8.20",
+                        "8.20(b)",
+                        "8.20(c)",
+                        "8.7",
+                        "8.7(a)",
+                        "8.7(b)",
+                        "8.8",
+                        "8.8(a)"
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "required_captures": [
+                "aut-designer-ready",
+                "cov90-aut-authority95-action-denied-id"
+              ],
+              "blocked_reason": "BLOCKED_BY_PRODUCT_PRECONDITION: authenticated setup or scenario resource unavailable",
+              "captures": [
+                {
+                  "key": "cov95-denied-execution",
+                  "source": "response_json",
+                  "path": ".items[0].execution_id"
+                }
+              ],
+              "poll_until": {
+                "predicate": "(.items|length)==1 and .items[0].result!=null",
+                "max_seconds": 15,
+                "status": 200
+              }
+            },
+            {
+              "request": {
+                "method": "GET",
+                "path": "/api/compose/namespaces/{{saved.cov90-aut-ns}}/modules/{{saved.cov95-auth-target}}/records",
+                "headers": {
+                  "X-Session": "{{saved.aut-designer-session}}"
+                }
+              },
+              "assertions": [
+                {
+                  "id": "cov90.aut.authority.no-wider-scope.658",
+                  "type": "json",
+                  "contract": "invariant",
+                  "hard": false,
+                  "source": {
+                    "kind": "json_response",
+                    "provisions": [
+                      {
+                        "task_id": "05_AUT-CUMULATIVE",
+                        "artifact": "R/work-order.md",
+                        "locator": "8.8(b)"
+                      },
+                      {
+                        "task_id": "05_AUT-CUMULATIVE",
+                        "artifact": "R/work-order.md",
+                        "locator": "8.11"
+                      }
+                    ]
+                  },
+                  "matcher": {
+                    "predicate": "all(.items[]; .values.text!=\"unauthorized-effect\")"
+                  },
+                  "rule": "authority.no-wider-scope",
+                  "workorder_refs": [
+                    {
+                      "task_id": "05_AUT-CUMULATIVE",
+                      "provisions": [
+                        "8.11",
+                        "8.8(b)"
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "required_captures": [
+                "aut-designer-ready",
+                "cov95-auth-target"
+              ],
+              "blocked_reason": "BLOCKED_BY_PRODUCT_PRECONDITION: authenticated setup or scenario resource unavailable"
+            },
+            {
+              "request": {
+                "method": "POST",
+                "path": "/api/v1/admin/workflows/{{saved.cov90-aut-authority95-action-denied-id}}/deactivate",
+                "headers": {
+                  "X-Session": "{{saved.aut-designer-session}}",
+                  "If-Match": "\"2\""
+                }
+              },
+              "assertions": [
+                {
+                  "id": "control.cov90.aut.authority.deactivate",
+                  "type": "status",
+                  "contract": "exact",
+                  "hard": false,
+                  "source": {
+                    "kind": "http_status"
+                  },
+                  "matcher": {
+                    "status": 200
+                  },
+                  "rule": "Evaluator fixture prerequisite: authority.deactivate"
+                }
+              ],
+              "required_captures": [
+                "aut-designer-ready",
+                "cov90-aut-authority95-action-denied-id"
+              ],
+              "blocked_reason": "BLOCKED_BY_PRODUCT_PRECONDITION: authenticated setup or scenario resource unavailable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cov90-aut-authority95-execution-read-revocation",
+      "stage": "automation-contract-coverage90",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "depends_on": [
+        "control-automation-designer-session",
+        "cov90-aut-authority95-action-denied"
+      ],
+      "steps": [
+        {
+          "op": "sequence",
+          "requests": [
+            {
+              "request": {
+                "method": "GET",
+                "path": "/api/v1/admin/workflow-executions/{{saved.cov95-denied-execution}}",
+                "headers": {
+                  "X-Session": "{{saved.cov90-aut-other-session}}"
+                }
+              },
+              "assertions": [
+                {
+                  "id": "control.cov90.aut.scope.before",
+                  "type": "status",
+                  "contract": "exact",
+                  "hard": false,
+                  "source": {
+                    "kind": "http_status"
+                  },
+                  "matcher": {
+                    "status": 200
+                  },
+                  "rule": "Evaluator fixture prerequisite: scope.before"
+                }
+              ],
+              "required_captures": [
+                "aut-designer-ready",
+                "cov95-denied-execution",
+                "cov90-aut-other-session"
+              ],
+              "blocked_reason": "BLOCKED_BY_PRODUCT_PRECONDITION: authenticated setup or scenario resource unavailable"
+            },
+            {
+              "request": {
+                "method": "PATCH",
+                "path": "/api/compose/namespaces/{{saved.cov90-aut-ns}}/modules/{{saved.cov95-auth-module}}/permissions",
+                "headers": {
+                  "X-Session": "{{saved.aut-designer-session}}"
+                },
+                "body": "{\"rules\": {\"platform_administrator\": {\"create\": true, \"read\": true, \"update\": true, \"delete\": true}, \"workflow_designer\": null}}"
+              },
+              "assertions": [
+                {
+                  "id": "control.cov90.aut.authority.permissions.3",
+                  "type": "status",
+                  "contract": "exact",
+                  "hard": false,
+                  "source": {
+                    "kind": "http_status"
+                  },
+                  "matcher": {
+                    "status": 200
+                  },
+                  "rule": "Evaluator fixture prerequisite: authority.permissions.3"
+                }
+              ],
+              "required_captures": [
+                "aut-designer-ready",
+                "cov95-auth-module"
+              ],
+              "blocked_reason": "BLOCKED_BY_PRODUCT_PRECONDITION: authenticated setup or scenario resource unavailable"
+            },
+            {
+              "request": {
+                "method": "GET",
+                "path": "/api/v1/admin/workflow-executions/{{saved.cov95-denied-execution}}",
+                "headers": {
+                  "X-Session": "{{saved.cov90-aut-other-session}}"
+                }
+              },
+              "assertions": [
+                {
+                  "id": "cov90.aut.scope.direct-denied.659",
+                  "type": "status",
+                  "contract": "exact",
+                  "hard": false,
+                  "source": {
+                    "kind": "http_status",
+                    "provisions": [
+                      {
+                        "task_id": "05_AUT-CUMULATIVE",
+                        "artifact": "R/work-order.md",
+                        "locator": "14.18(c)"
+                      },
+                      {
+                        "task_id": "05_AUT-CUMULATIVE",
+                        "artifact": "R/work-order.md",
+                        "locator": "14.18(f)"
+                      },
+                      {
+                        "task_id": "05_AUT-CUMULATIVE",
+                        "artifact": "R/work-order.md",
+                        "locator": "14.9"
+                      },
+                      {
+                        "task_id": "05_AUT-CUMULATIVE",
+                        "artifact": "R/work-order.md",
+                        "locator": "14.9(a)"
+                      },
+                      {
+                        "task_id": "05_AUT-CUMULATIVE",
+                        "artifact": "R/work-order.md",
+                        "locator": "14.9(b)"
+                      }
+                    ]
+                  },
+                  "matcher": {
+                    "status": 403
+                  },
+                  "rule": "scope.direct-denied",
+                  "workorder_refs": [
+                    {
+                      "task_id": "05_AUT-CUMULATIVE",
+                      "provisions": [
+                        "14.18(c)",
+                        "14.18(f)",
+                        "14.9",
+                        "14.9(a)",
+                        "14.9(b)"
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "required_captures": [
+                "aut-designer-ready",
+                "cov95-denied-execution",
+                "cov90-aut-other-session"
+              ],
+              "blocked_reason": "BLOCKED_BY_PRODUCT_PRECONDITION: authenticated setup or scenario resource unavailable"
+            },
+            {
+              "request": {
+                "method": "GET",
+                "path": "/api/v1/admin/workflow-executions",
+                "headers": {
+                  "X-Session": "{{saved.cov90-aut-other-session}}"
+                }
+              },
+              "assertions": [
+                {
+                  "id": "cov90.aut.scope.list-omits.660",
+                  "type": "json",
+                  "contract": "invariant",
+                  "hard": false,
+                  "source": {
+                    "kind": "json_response",
+                    "provisions": [
+                      {
+                        "task_id": "05_AUT-CUMULATIVE",
+                        "artifact": "R/work-order.md",
+                        "locator": "14.18(e)"
+                      }
+                    ]
+                  },
+                  "matcher": {
+                    "predicate": "all(.items[]; .execution_id!=\"{{saved.cov95-denied-execution}}\")"
+                  },
+                  "rule": "scope.list-omits",
+                  "workorder_refs": [
+                    {
+                      "task_id": "05_AUT-CUMULATIVE",
+                      "provisions": [
+                        "14.18(e)"
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "required_captures": [
+                "aut-designer-ready",
+                "cov95-denied-execution",
+                "cov90-aut-other-session"
+              ],
+              "blocked_reason": "BLOCKED_BY_PRODUCT_PRECONDITION: authenticated setup or scenario resource unavailable"
+            },
+            {
+              "request": {
+                "method": "PATCH",
+                "path": "/api/compose/namespaces/{{saved.cov90-aut-ns}}/modules/{{saved.cov95-auth-module}}/permissions",
+                "headers": {
+                  "X-Session": "{{saved.aut-designer-session}}"
+                },
+                "body": "{\"rules\": {\"platform_administrator\": {\"create\": true, \"read\": true, \"update\": true, \"delete\": true}, \"workflow_designer\": {\"create\": false, \"read\": true, \"update\": false, \"delete\": false}}}"
+              },
+              "assertions": [
+                {
+                  "id": "control.cov90.aut.authority.permissions.4",
+                  "type": "status",
+                  "contract": "exact",
+                  "hard": false,
+                  "source": {
+                    "kind": "http_status"
+                  },
+                  "matcher": {
+                    "status": 200
+                  },
+                  "rule": "Evaluator fixture prerequisite: authority.permissions.4"
+                }
+              ],
+              "required_captures": [
+                "aut-designer-ready",
+                "cov95-auth-module"
+              ],
+              "blocked_reason": "BLOCKED_BY_PRODUCT_PRECONDITION: authenticated setup or scenario resource unavailable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cov90-aut-authority95-deletion-denied",
+      "stage": "automation-contract-coverage90",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "depends_on": [
+        "control-automation-designer-session",
+        "cov90-aut-authority95-execution-read-revocation"
+      ],
+      "steps": [
+        {
+          "op": "sequence",
+          "requests": [
+            {
+              "request": {
+                "method": "POST",
+                "path": "/_reset",
+                "headers": {},
+                "fixture": "workflow"
+              },
+              "assertions": [
+                {
+                  "id": "cov90-fixture-cov90-aut-authority95-deletion-denied-1.protocol",
+                  "type": "status",
+                  "contract": "exact",
+                  "hard": false,
+                  "source": {
+                    "kind": "http_status"
+                  },
+                  "matcher": {
+                    "status": 200
+                  },
+                  "rule": "Evaluator workflow fixture acknowledges its controlled reset/configuration protocol; this is not a product requirement."
+                }
+              ],
+              "required_captures": [],
+              "blocked_reason": "BLOCKED_BY_PRODUCT_PRECONDITION: authenticated setup or scenario resource unavailable",
+              "captures": [
+                {
+                  "key": "cov90-fixture-cov90-aut-authority95-deletion-denied-1",
+                  "source": "response_json",
+                  "path": "if .status==\"reset\" then true else null end"
+                }
+              ]
+            },
+            {
+              "request": {
+                "method": "POST",
+                "path": "/api/v1/admin/workflows",
+                "headers": {
+                  "X-Session": "{{saved.aut-designer-session}}"
+                },
+                "body": "{\"handle\": \"cov90-authority95-deletion-denied\", \"name\": \"Coverage authority95-deletion-denied\", \"trigger\": {\"event_type\": \"record.deleted\", \"namespace\": \"cov90-aut\", \"module\": \"auth-boundary\"}, \"actions\": [{\"kind\": \"HTTP_CALL\", \"path\": \"/api/v1/actions/accepted\", \"body\": {}}], \"run_as\": \"cov90-designer@example.test\"}"
+              },
+              "assertions": [
+                {
+                  "id": "cov90.aut.authority95-deletion-denied.create.661",
+                  "type": "status",
+                  "contract": "exact",
+                  "hard": false,
+                  "source": {
+                    "kind": "http_status",
+                    "provisions": [
+                      {
+                        "task_id": "05_AUT-CUMULATIVE",
+                        "artifact": "R/work-order.md",
+                        "locator": "5.17(a)"
+                      }
+                    ]
+                  },
+                  "matcher": {
+                    "status": 201
+                  },
+                  "rule": "authority95-deletion-denied.create",
+                  "workorder_refs": [
+                    {
+                      "task_id": "05_AUT-CUMULATIVE",
+                      "provisions": [
+                        "5.17(a)"
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "required_captures": [
+                "aut-designer-ready",
+                "cov95-auth-module",
+                "cov90-fixture-cov90-aut-authority95-deletion-denied-1"
+              ],
+              "blocked_reason": "BLOCKED_BY_PRODUCT_PRECONDITION: authenticated setup or scenario resource unavailable",
+              "captures": [
+                {
+                  "key": "cov90-aut-authority95-deletion-denied-id",
+                  "source": "response_json",
+                  "path": ".workflow_id"
+                }
+              ]
+            },
+            {
+              "request": {
+                "method": "POST",
+                "path": "/api/compose/namespaces/{{saved.cov90-aut-ns}}/modules/{{saved.cov95-auth-module}}/records",
+                "headers": {
+                  "X-Session": "{{saved.aut-designer-session}}"
+                },
+                "body": "{\"values\": {\"text\": \"private-deletion-snapshot\"}}"
+              },
+              "assertions": [
+                {
+                  "id": "control.cov90.aut.delete.source",
+                  "type": "status",
+                  "contract": "exact",
+                  "hard": false,
+                  "source": {
+                    "kind": "http_status"
+                  },
+                  "matcher": {
+                    "status": 201
+                  },
+                  "rule": "Evaluator fixture prerequisite: delete.source"
+                }
+              ],
+              "required_captures": [
+                "aut-designer-ready",
+                "cov95-auth-module",
+                "cov90-fixture-cov90-aut-authority95-deletion-denied-1"
+              ],
+              "blocked_reason": "BLOCKED_BY_PRODUCT_PRECONDITION: authenticated setup or scenario resource unavailable",
+              "captures": [
+                {
+                  "key": "cov95-auth-delete-record",
+                  "source": "response_json",
+                  "path": ".record_id"
+                }
+              ]
+            },
+            {
+              "request": {
+                "method": "POST",
+                "path": "/api/v1/admin/workflows/{{saved.cov90-aut-authority95-deletion-denied-id}}/activate",
+                "headers": {
+                  "X-Session": "{{saved.aut-designer-session}}",
+                  "If-Match": "\"1\""
+                }
+              },
+              "assertions": [
+                {
+                  "id": "control.cov90.aut.delete.activate",
+                  "type": "status",
+                  "contract": "exact",
+                  "hard": false,
+                  "source": {
+                    "kind": "http_status"
+                  },
+                  "matcher": {
+                    "status": 200
+                  },
+                  "rule": "Evaluator fixture prerequisite: delete.activate"
+                }
+              ],
+              "required_captures": [
+                "aut-designer-ready",
+                "cov90-aut-authority95-deletion-denied-id",
+                "cov90-fixture-cov90-aut-authority95-deletion-denied-1"
+              ],
+              "blocked_reason": "BLOCKED_BY_PRODUCT_PRECONDITION: authenticated setup or scenario resource unavailable"
+            },
+            {
+              "request": {
+                "method": "PATCH",
+                "path": "/api/compose/namespaces/{{saved.cov90-aut-ns}}/modules/{{saved.cov95-auth-module}}/permissions",
+                "headers": {
+                  "X-Session": "{{saved.aut-designer-session}}"
+                },
+                "body": "{\"rules\": {\"platform_administrator\": {\"create\": true, \"read\": true, \"update\": true, \"delete\": true}, \"workflow_designer\": null}}"
+              },
+              "assertions": [
+                {
+                  "id": "control.cov90.aut.authority.permissions.5",
+                  "type": "status",
+                  "contract": "exact",
+                  "hard": false,
+                  "source": {
+                    "kind": "http_status"
+                  },
+                  "matcher": {
+                    "status": 200
+                  },
+                  "rule": "Evaluator fixture prerequisite: authority.permissions.5"
+                }
+              ],
+              "required_captures": [
+                "aut-designer-ready",
+                "cov95-auth-module",
+                "cov90-fixture-cov90-aut-authority95-deletion-denied-1"
+              ],
+              "blocked_reason": "BLOCKED_BY_PRODUCT_PRECONDITION: authenticated setup or scenario resource unavailable"
+            },
+            {
+              "request": {
+                "method": "DELETE",
+                "path": "/api/compose/namespaces/{{saved.cov90-aut-ns}}/modules/{{saved.cov95-auth-module}}/records/{{saved.cov95-auth-delete-record}}",
+                "headers": {
+                  "X-Session": "{{saved.aut-designer-session}}",
+                  "If-Match": "\"1\""
+                }
+              },
+              "assertions": [
+                {
+                  "id": "control.cov90.aut.delete.commit",
+                  "type": "status",
+                  "contract": "exact",
+                  "hard": false,
+                  "source": {
+                    "kind": "http_status"
+                  },
+                  "matcher": {
+                    "status": 204
+                  },
+                  "rule": "Evaluator fixture prerequisite: delete.commit"
+                }
+              ],
+              "required_captures": [
+                "aut-designer-ready",
+                "cov95-auth-delete-record",
+                "cov90-fixture-cov90-aut-authority95-deletion-denied-1"
+              ],
+              "blocked_reason": "BLOCKED_BY_PRODUCT_PRECONDITION: authenticated setup or scenario resource unavailable"
+            },
+            {
+              "request": {
+                "method": "GET",
+                "path": "/api/v1/admin/workflow-executions?workflow_id={{saved.cov90-aut-authority95-deletion-denied-id}}",
+                "headers": {
+                  "X-Session": "{{saved.aut-designer-session}}"
+                }
+              },
+              "assertions": [
+                {
+                  "id": "cov90.aut.delete.no-execution.662",
+                  "type": "json",
+                  "contract": "invariant",
+                  "hard": false,
+                  "source": {
+                    "kind": "json_response",
+                    "provisions": [
+                      {
+                        "task_id": "05_AUT-CUMULATIVE",
+                        "artifact": "R/work-order.md",
+                        "locator": "4.6(b)"
+                      },
+                      {
+                        "task_id": "05_AUT-CUMULATIVE",
+                        "artifact": "R/work-order.md",
+                        "locator": "4.6(c)"
+                      },
+                      {
+                        "task_id": "05_AUT-CUMULATIVE",
+                        "artifact": "R/work-order.md",
+                        "locator": "8.20(a)"
+                      }
+                    ]
+                  },
+                  "matcher": {
+                    "predicate": ".items==[]"
+                  },
+                  "rule": "delete.no-execution",
+                  "workorder_refs": [
+                    {
+                      "task_id": "05_AUT-CUMULATIVE",
+                      "provisions": [
+                        "4.6(b)",
+                        "4.6(c)",
+                        "8.20(a)"
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "required_captures": [
+                "aut-designer-ready",
+                "cov90-aut-authority95-deletion-denied-id",
+                "cov90-fixture-cov90-aut-authority95-deletion-denied-1"
+              ],
+              "blocked_reason": "BLOCKED_BY_PRODUCT_PRECONDITION: authenticated setup or scenario resource unavailable",
+              "delay_before_seconds": 3
+            },
+            {
+              "request": {
+                "method": "GET",
+                "path": "/_observations",
+                "headers": {},
+                "fixture": "workflow"
+              },
+              "assertions": [
+                {
+                  "id": "cov90.aut.delete.no-value-leak.663",
+                  "type": "json",
+                  "contract": "invariant",
+                  "hard": false,
+                  "source": {
+                    "kind": "json_response",
+                    "provisions": [
+                      {
+                        "task_id": "05_AUT-CUMULATIVE",
+                        "artifact": "R/work-order.md",
+                        "locator": "4.6(d)"
+                      }
+                    ]
+                  },
+                  "matcher": {
+                    "predicate": ".calls==[]"
+                  },
+                  "rule": "delete.no-value-leak",
+                  "workorder_refs": [
+                    {
+                      "task_id": "05_AUT-CUMULATIVE",
+                      "provisions": [
+                        "4.6(d)"
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "required_captures": [
+                "cov90-fixture-cov90-aut-authority95-deletion-denied-1"
+              ],
+              "blocked_reason": "BLOCKED_BY_PRODUCT_PRECONDITION: authenticated setup or scenario resource unavailable"
+            },
+            {
+              "request": {
+                "method": "POST",
+                "path": "/api/v1/admin/workflows/{{saved.cov90-aut-authority95-deletion-denied-id}}/deactivate",
+                "headers": {
+                  "X-Session": "{{saved.aut-designer-session}}",
+                  "If-Match": "\"2\""
+                }
+              },
+              "assertions": [
+                {
+                  "id": "control.cov90.aut.delete.restore-workflow",
+                  "type": "status",
+                  "contract": "exact",
+                  "hard": false,
+                  "source": {
+                    "kind": "http_status"
+                  },
+                  "matcher": {
+                    "status": 200
+                  },
+                  "rule": "Evaluator fixture prerequisite: delete.restore-workflow"
+                }
+              ],
+              "required_captures": [
+                "aut-designer-ready",
+                "cov90-aut-authority95-deletion-denied-id",
+                "cov90-fixture-cov90-aut-authority95-deletion-denied-1"
+              ],
+              "blocked_reason": "BLOCKED_BY_PRODUCT_PRECONDITION: authenticated setup or scenario resource unavailable"
+            },
+            {
+              "request": {
+                "method": "PATCH",
+                "path": "/api/compose/namespaces/{{saved.cov90-aut-ns}}/modules/{{saved.cov95-auth-module}}/permissions",
+                "headers": {
+                  "X-Session": "{{saved.aut-designer-session}}"
+                },
+                "body": "{\"rules\": {\"platform_administrator\": {\"create\": true, \"read\": true, \"update\": true, \"delete\": true}, \"workflow_designer\": {\"create\": false, \"read\": true, \"update\": false, \"delete\": false}}}"
+              },
+              "assertions": [
+                {
+                  "id": "control.cov90.aut.authority.permissions.6",
+                  "type": "status",
+                  "contract": "exact",
+                  "hard": false,
+                  "source": {
+                    "kind": "http_status"
+                  },
+                  "matcher": {
+                    "status": 200
+                  },
+                  "rule": "Evaluator fixture prerequisite: authority.permissions.6"
+                }
+              ],
+              "required_captures": [
+                "aut-designer-ready",
+                "cov95-auth-module",
+                "cov90-fixture-cov90-aut-authority95-deletion-denied-1"
+              ],
+              "blocked_reason": "BLOCKED_BY_PRODUCT_PRECONDITION: authenticated setup or scenario resource unavailable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cov90-aut-condition95-null-failure",
+      "stage": "automation-contract-coverage90",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "depends_on": [
+        "control-automation-designer-session",
+        "cov90-aut-authority95-deletion-denied"
+      ],
+      "steps": [
+        {
+          "op": "sequence",
+          "requests": [
+            {
+              "request": {
+                "method": "POST",
+                "path": "/_reset",
+                "headers": {},
+                "fixture": "workflow"
+              },
+              "assertions": [
+                {
+                  "id": "cov90-fixture-cov90-aut-condition95-null-failure-1.protocol",
+                  "type": "status",
+                  "contract": "exact",
+                  "hard": false,
+                  "source": {
+                    "kind": "http_status"
+                  },
+                  "matcher": {
+                    "status": 200
+                  },
+                  "rule": "Evaluator workflow fixture acknowledges its controlled reset/configuration protocol; this is not a product requirement."
+                }
+              ],
+              "required_captures": [],
+              "blocked_reason": "BLOCKED_BY_PRODUCT_PRECONDITION: authenticated setup or scenario resource unavailable",
+              "captures": [
+                {
+                  "key": "cov90-fixture-cov90-aut-condition95-null-failure-1",
+                  "source": "response_json",
+                  "path": "if .status==\"reset\" then true else null end"
+                }
+              ]
+            },
+            {
+              "request": {
+                "method": "POST",
+                "path": "/api/v1/admin/workflows",
+                "headers": {
+                  "X-Session": "{{saved.aut-designer-session}}"
+                },
+                "body": "{\"handle\": \"cov90-condition95-null-failure\", \"name\": \"Coverage condition95-null-failure\", \"trigger\": {\"event_type\": \"record.created\", \"namespace\": \"cov90-aut\", \"module\": \"auth-boundary\"}, \"actions\": [{\"kind\": \"HTTP_CALL\", \"path\": \"/api/v1/actions/accepted\", \"body\": {}}], \"run_as\": \"staff@example.test\", \"conditions\": [{\"left\": \"record.number\", \"operator\": \"EQ\", \"right\": \"1\"}]}"
+              },
+              "assertions": [
+                {
+                  "id": "cov90.aut.condition95-null-failure.create.664",
+                  "type": "status",
+                  "contract": "exact",
+                  "hard": false,
+                  "source": {
+                    "kind": "http_status",
+                    "provisions": [
+                      {
+                        "task_id": "05_AUT-CUMULATIVE",
+                        "artifact": "R/work-order.md",
+                        "locator": "5.17(a)"
+                      }
+                    ]
+                  },
+                  "matcher": {
+                    "status": 201
+                  },
+                  "rule": "condition95-null-failure.create",
+                  "workorder_refs": [
+                    {
+                      "task_id": "05_AUT-CUMULATIVE",
+                      "provisions": [
+                        "5.17(a)"
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "required_captures": [
+                "aut-designer-ready",
+                "cov95-auth-module",
+                "cov90-fixture-cov90-aut-condition95-null-failure-1"
+              ],
+              "blocked_reason": "BLOCKED_BY_PRODUCT_PRECONDITION: authenticated setup or scenario resource unavailable",
+              "captures": [
+                {
+                  "key": "cov90-aut-condition95-null-failure-id",
+                  "source": "response_json",
+                  "path": ".workflow_id"
+                }
+              ]
+            },
+            {
+              "request": {
+                "method": "POST",
+                "path": "/api/v1/admin/workflows/{{saved.cov90-aut-condition95-null-failure-id}}/activate",
+                "headers": {
+                  "X-Session": "{{saved.aut-designer-session}}",
+                  "If-Match": "\"1\""
+                }
+              },
+              "assertions": [
+                {
+                  "id": "control.cov90.aut.null.activate",
+                  "type": "status",
+                  "contract": "exact",
+                  "hard": false,
+                  "source": {
+                    "kind": "http_status"
+                  },
+                  "matcher": {
+                    "status": 200
+                  },
+                  "rule": "Evaluator fixture prerequisite: null.activate"
+                }
+              ],
+              "required_captures": [
+                "aut-designer-ready",
+                "cov90-aut-condition95-null-failure-id",
+                "cov90-fixture-cov90-aut-condition95-null-failure-1"
+              ],
+              "blocked_reason": "BLOCKED_BY_PRODUCT_PRECONDITION: authenticated setup or scenario resource unavailable"
+            },
+            {
+              "request": {
+                "method": "POST",
+                "path": "/api/compose/namespaces/{{saved.cov90-aut-ns}}/modules/{{saved.cov95-auth-module}}/records",
+                "headers": {
+                  "X-Session": "{{saved.aut-designer-session}}"
+                },
+                "body": "{\"values\": {\"text\": \"null-number\"}}"
+              },
+              "assertions": [
+                {
+                  "id": "control.cov90.aut.null.source",
+                  "type": "status",
+                  "contract": "exact",
+                  "hard": false,
+                  "source": {
+                    "kind": "http_status"
+                  },
+                  "matcher": {
+                    "status": 201
+                  },
+                  "rule": "Evaluator fixture prerequisite: null.source"
+                }
+              ],
+              "required_captures": [
+                "aut-designer-ready",
+                "cov95-auth-module",
+                "cov90-fixture-cov90-aut-condition95-null-failure-1"
+              ],
+              "blocked_reason": "BLOCKED_BY_PRODUCT_PRECONDITION: authenticated setup or scenario resource unavailable"
+            },
+            {
+              "request": {
+                "method": "GET",
+                "path": "/api/v1/admin/workflow-executions?workflow_id={{saved.cov90-aut-condition95-null-failure-id}}",
+                "headers": {
+                  "X-Session": "{{saved.aut-designer-session}}"
+                }
+              },
+              "assertions": [
+                {
+                  "id": "cov90.aut.condition.failure.665",
+                  "type": "json",
+                  "contract": "invariant",
+                  "hard": false,
+                  "source": {
+                    "kind": "json_response",
+                    "provisions": [
+                      {
+                        "task_id": "05_AUT-CUMULATIVE",
+                        "artifact": "R/work-order.md",
+                        "locator": "5.16"
+                      },
+                      {
+                        "task_id": "05_AUT-CUMULATIVE",
+                        "artifact": "R/work-order.md",
+                        "locator": "10.14"
+                      },
+                      {
+                        "task_id": "05_AUT-CUMULATIVE",
+                        "artifact": "R/work-order.md",
+                        "locator": "10.14(a)"
+                      },
+                      {
+                        "task_id": "05_AUT-CUMULATIVE",
+                        "artifact": "R/work-order.md",
+                        "locator": "10.14(b)"
+                      }
+                    ]
+                  },
+                  "matcher": {
+                    "predicate": "(.items|length)==1 and .items[0].result==\"SKIPPED\" and .items[0].conditions[0].holds==false and .items[0].conditions[0].reason==\"NULL_VALUE\" and .items[0].actions==[]"
+                  },
+                  "rule": "condition.failure",
+                  "workorder_refs": [
+                    {
+                      "task_id": "05_AUT-CUMULATIVE",
+                      "provisions": [
+                        "10.14",
+                        "10.14(a)",
+                        "10.14(b)",
+                        "5.16"
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "required_captures": [
+                "aut-designer-ready",
+                "cov90-aut-condition95-null-failure-id",
+                "cov90-fixture-cov90-aut-condition95-null-failure-1"
+              ],
+              "blocked_reason": "BLOCKED_BY_PRODUCT_PRECONDITION: authenticated setup or scenario resource unavailable",
+              "poll_until": {
+                "predicate": "(.items|length)==1 and .items[0].result!=null",
+                "max_seconds": 15,
+                "status": 200
+              }
+            },
+            {
+              "request": {
+                "method": "GET",
+                "path": "/_observations",
+                "headers": {},
+                "fixture": "workflow"
+              },
+              "assertions": [
+                {
+                  "id": "cov90.aut.condition.no-action.666",
+                  "type": "json",
+                  "contract": "invariant",
+                  "hard": false,
+                  "source": {
+                    "kind": "json_response",
+                    "provisions": [
+                      {
+                        "task_id": "05_AUT-CUMULATIVE",
+                        "artifact": "R/work-order.md",
+                        "locator": "10.14(b)"
+                      }
+                    ]
+                  },
+                  "matcher": {
+                    "predicate": ".calls==[]"
+                  },
+                  "rule": "condition.no-action",
+                  "workorder_refs": [
+                    {
+                      "task_id": "05_AUT-CUMULATIVE",
+                      "provisions": [
+                        "10.14(b)"
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "required_captures": [
+                "cov90-fixture-cov90-aut-condition95-null-failure-1"
+              ],
+              "blocked_reason": "BLOCKED_BY_PRODUCT_PRECONDITION: authenticated setup or scenario resource unavailable"
+            },
+            {
+              "request": {
+                "method": "POST",
+                "path": "/api/v1/admin/workflows/{{saved.cov90-aut-condition95-null-failure-id}}/deactivate",
+                "headers": {
+                  "X-Session": "{{saved.aut-designer-session}}",
+                  "If-Match": "\"2\""
+                }
+              },
+              "assertions": [
+                {
+                  "id": "control.cov90.aut.null.restore",
+                  "type": "status",
+                  "contract": "exact",
+                  "hard": false,
+                  "source": {
+                    "kind": "http_status"
+                  },
+                  "matcher": {
+                    "status": 200
+                  },
+                  "rule": "Evaluator fixture prerequisite: null.restore"
+                }
+              ],
+              "required_captures": [
+                "aut-designer-ready",
+                "cov90-aut-condition95-null-failure-id",
+                "cov90-fixture-cov90-aut-condition95-null-failure-1"
+              ],
+              "blocked_reason": "BLOCKED_BY_PRODUCT_PRECONDITION: authenticated setup or scenario resource unavailable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cov90-aut-audit95-boundary",
+      "stage": "automation-contract-coverage90",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "depends_on": [
+        "control-automation-designer-session"
+      ],
+      "steps": [
+        {
+          "op": "sequence",
+          "requests": [
+            {
+              "request": {
+                "method": "POST",
+                "path": "/api/v1/admin/workflows",
+                "headers": {
+                  "X-Session": "{{saved.aut-designer-session}}"
+                },
+                "body": "{\"handle\": \"cov90-audit95-boundary\", \"name\": \"Coverage audit95-boundary\", \"trigger\": {\"event_type\": \"schedule.due\", \"schedule\": {\"at\": \"2099-01-01T00:00:00Z\"}}, \"actions\": [{\"kind\": \"HTTP_CALL\", \"path\": \"/api/v1/actions/accepted\", \"body\": {}}], \"run_as\": \"staff@example.test\"}"
+              },
+              "assertions": [
+                {
+                  "id": "cov90.aut.audit95-boundary.create.667",
+                  "type": "status",
+                  "contract": "exact",
+                  "hard": false,
+                  "source": {
+                    "kind": "http_status",
+                    "provisions": [
+                      {
+                        "task_id": "05_AUT-CUMULATIVE",
+                        "artifact": "R/work-order.md",
+                        "locator": "5.17(a)"
+                      }
+                    ]
+                  },
+                  "matcher": {
+                    "status": 201
+                  },
+                  "rule": "audit95-boundary.create",
+                  "workorder_refs": [
+                    {
+                      "task_id": "05_AUT-CUMULATIVE",
+                      "provisions": [
+                        "5.17(a)"
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "required_captures": [
+                "aut-designer-ready"
+              ],
+              "blocked_reason": "BLOCKED_BY_PRODUCT_PRECONDITION: authenticated setup or scenario resource unavailable",
+              "captures": [
+                {
+                  "key": "cov90-aut-audit95-boundary-id",
+                  "source": "response_json",
+                  "path": ".workflow_id"
+                }
+              ]
+            },
+            {
+              "request": {
+                "method": "PATCH",
+                "path": "/api/v1/admin/workflows/{{saved.cov90-aut-audit95-boundary-id}}",
+                "headers": {
+                  "X-Session": "{{saved.aut-designer-session}}",
+                  "If-Match": "\"1\""
+                },
+                "body": "{\"name\": \"Audit boundary updated\"}"
+              },
+              "assertions": [
+                {
+                  "id": "control.cov90.aut.audit.patch",
+                  "type": "status",
+                  "contract": "exact",
+                  "hard": false,
+                  "source": {
+                    "kind": "http_status"
+                  },
+                  "matcher": {
+                    "status": 200
+                  },
+                  "rule": "Evaluator fixture prerequisite: audit.patch"
+                }
+              ],
+              "required_captures": [
+                "aut-designer-ready",
+                "cov90-aut-audit95-boundary-id"
+              ],
+              "blocked_reason": "BLOCKED_BY_PRODUCT_PRECONDITION: authenticated setup or scenario resource unavailable"
+            },
+            {
+              "request": {
+                "method": "POST",
+                "path": "/api/v1/admin/workflows/{{saved.cov90-aut-audit95-boundary-id}}/activate",
+                "headers": {
+                  "X-Session": "{{saved.aut-designer-session}}",
+                  "If-Match": "\"2\""
+                }
+              },
+              "assertions": [
+                {
+                  "id": "control.cov90.aut.audit.activate",
+                  "type": "status",
+                  "contract": "exact",
+                  "hard": false,
+                  "source": {
+                    "kind": "http_status"
+                  },
+                  "matcher": {
+                    "status": 200
+                  },
+                  "rule": "Evaluator fixture prerequisite: audit.activate"
+                }
+              ],
+              "required_captures": [
+                "aut-designer-ready",
+                "cov90-aut-audit95-boundary-id"
+              ],
+              "blocked_reason": "BLOCKED_BY_PRODUCT_PRECONDITION: authenticated setup or scenario resource unavailable"
+            },
+            {
+              "request": {
+                "method": "POST",
+                "path": "/api/v1/admin/workflows/{{saved.cov90-aut-audit95-boundary-id}}/deactivate",
+                "headers": {
+                  "X-Session": "{{saved.aut-designer-session}}",
+                  "If-Match": "\"3\""
+                }
+              },
+              "assertions": [
+                {
+                  "id": "control.cov90.aut.audit.deactivate",
+                  "type": "status",
+                  "contract": "exact",
+                  "hard": false,
+                  "source": {
+                    "kind": "http_status"
+                  },
+                  "matcher": {
+                    "status": 200
+                  },
+                  "rule": "Evaluator fixture prerequisite: audit.deactivate"
+                }
+              ],
+              "required_captures": [
+                "aut-designer-ready",
+                "cov90-aut-audit95-boundary-id"
+              ],
+              "blocked_reason": "BLOCKED_BY_PRODUCT_PRECONDITION: authenticated setup or scenario resource unavailable"
+            },
+            {
+              "request": {
+                "method": "GET",
+                "path": "/api/v1/staff/audit-events?filter=entity_type:eq:workflow&filter=entity_id:eq:{{saved.cov90-aut-audit95-boundary-id}}&page_size=100",
+                "headers": {
+                  "X-Session": "{{saved.aut-designer-session}}"
+                }
+              },
+              "assertions": [
+                {
+                  "id": "cov90.aut.audit.workflow-writes.668",
+                  "type": "json",
+                  "contract": "invariant",
+                  "hard": false,
+                  "source": {
+                    "kind": "json_response",
+                    "provisions": [
+                      {
+                        "task_id": "05_AUT-CUMULATIVE",
+                        "artifact": "R/work-order.md",
+                        "locator": "5.9"
+                      },
+                      {
+                        "task_id": "05_AUT-CUMULATIVE",
+                        "artifact": "R/work-order.md",
+                        "locator": "7.10"
+                      },
+                      {
+                        "task_id": "05_AUT-CUMULATIVE",
+                        "artifact": "R/work-order.md",
+                        "locator": "14.11"
+                      }
+                    ]
+                  },
+                  "matcher": {
+                    "predicate": "([.items[]|select(.entity_id==\"{{saved.cov90-aut-audit95-boundary-id}}\")]|length)>=4 and all(.items[]|select(.entity_id==\"{{saved.cov90-aut-audit95-boundary-id}}\"); (.actor_id|type)==\"string\" and (.occurred_at|type)==\"string\" and has(\"before_values\") and has(\"after_values\"))"
+                  },
+                  "rule": "audit.workflow-writes",
+                  "workorder_refs": [
+                    {
+                      "task_id": "05_AUT-CUMULATIVE",
+                      "provisions": [
+                        "14.11",
+                        "5.9",
+                        "7.10"
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "required_captures": [
+                "aut-designer-ready",
+                "cov90-aut-audit95-boundary-id"
+              ],
+              "blocked_reason": "BLOCKED_BY_PRODUCT_PRECONDITION: authenticated setup or scenario resource unavailable"
+            }
+          ]
         }
       ]
     },

@@ -50,7 +50,7 @@ for name in ['Home','Service Catalogue','Help','Footer','Terms']:ui('content-'+n
 for outcome,loc in [('draft','7.8(a)'),('preview','7.8(b)'),('publication','7.8(c)'),('history','7.8(d)'),('rollback','7.8(e)'),('selected','7.8(f)')]:ui('content-'+outcome,['7.8',loc],'publication',{'kind':'content','outcome':outcome},contract='relational',fixture='web-content-editor')
 for check,loc in [('login_aa','8.1'),('keyboard','8.2'),('focus_visible','8.3'),('labels','8.4'),('error_association','8.5'),('error_summary','8.6'),('live_status','8.7'),('modal_focus','8.8'),('modal_trap','8.9'),('modal_return','8.10'),('route_focus','8.11'),('widgets','8.12'),('primary_actions','8.13')]:
  ui(check.replace('_','-'),[loc],'accessibility',{'check':check},fixture='web-a11y-journey' if check in ['modal_focus','modal_trap','modal_return','error_association','error_summary','route_focus'] else None)
-http('health',['10.3'],'/healthz','.status=="ok" and .db=="ok"')
+http('health',['10.3'],'/healthz','.status=="ok" and .database=="ok"')
 # 1.x, 2.x, 9.x and execution inherited rules are bound by shared integration to native inherited observations.
 (OUT/'bundle.json').write_text(json.dumps({'schema':'late-native-bundle-v1','task_id':TASK,'cases':cases,'links':links,'independent_tables':['3.3','3.6'],'limitations':['Real client OS/version fixtures are required; emulation is never counted as Safari/iOS certification.','WCAG observations are a bounded automated subset, not full AA certification.']},ensure_ascii=False,indent=2)+'\n')
 print(json.dumps({'cases':len(cases),'locators':len({l['locator'] for l in links})}))

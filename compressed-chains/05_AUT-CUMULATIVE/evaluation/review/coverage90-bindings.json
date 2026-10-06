@@ -32317,6 +32317,32 @@
       "scope": "specific_assertion_not_semantic_closure"
     },
     {
+      "source_task": "04_CMP-CUMULATIVE",
+      "locator": "10.15",
+      "assertion_id": "cov90.cmp.record-list.city-envelope.300",
+      "contract_ids": [],
+      "case_id": "cov90-cmp-list-contract-distinction",
+      "scope": "specific_assertion_not_semantic_closure"
+    },
+    {
+      "source_task": "04_CMP-CUMULATIVE",
+      "locator": "10.18",
+      "assertion_id": "cov90.cmp.definition.direct-representation.301",
+      "contract_ids": [],
+      "case_id": "cov90-cmp-list-contract-distinction",
+      "scope": "specific_assertion_not_semantic_closure"
+    },
+    {
+      "source_task": "04_CMP-CUMULATIVE",
+      "locator": "18.13",
+      "assertion_id": "cov90.cmp.namespace.established-required-fields.302",
+      "contract_ids": [
+        "CMP-API-COMPATIBILITY"
+      ],
+      "case_id": "cov90-cmp-list-contract-distinction",
+      "scope": "specific_assertion_not_semantic_closure"
+    },
+    {
       "locator": "5.13[workflow_id]",
       "assertion_id": "cov90.aut.model.workflow_id.1",
       "case_id": "cov90-aut-model-and-versioning",
@@ -63713,6 +63739,710 @@
       "scope": "scenario_predicates_only",
       "required_assertion_set_complete": false,
       "dag_obligation_id": "05_AUT-CUMULATIVE#13.3",
+      "source_task": "05_AUT-CUMULATIVE"
+    },
+    {
+      "locator": "5.17(a)",
+      "assertion_id": "cov90.aut.authority95-action-denied.create.656",
+      "case_id": "cov90-aut-authority95-action-denied",
+      "contract_id": "AUT-WORKFLOW-WRITE-SEMANTICS",
+      "expected": {
+        "status": 201
+      },
+      "contract": "exact",
+      "source": {
+        "path": "R/work-order.md",
+        "sha256": "dda9b194156d3fd9edd74dc49977b39695e3d304097f36b5466ec5ce4a574241",
+        "line": 260,
+        "end_line": 261,
+        "text": "**(a)** a creation body MUST carry `handle`, `name`, `trigger`, `actions`, and `run_as`;\n\n",
+        "text_sha256": "8ef5afafb19eb9d21b9ceb41ac3cd349c29d20e524048e9a7d26c688f492ce0e"
+      },
+      "scope": "scenario_predicates_only",
+      "required_assertion_set_complete": false,
+      "dag_obligation_id": "05_AUT-CUMULATIVE#5.17(a)",
+      "source_task": "05_AUT-CUMULATIVE"
+    },
+    {
+      "locator": "8.7",
+      "assertion_id": "cov90.aut.authority.current-run-as.657",
+      "case_id": "cov90-aut-authority95-action-denied",
+      "contract_id": "AUT-ACTION-AUTHORITY-AND-FAILURE",
+      "expected": {
+        "predicate": "(.items|length)==1 and .items[0].result==\"FAILED\" and .items[0].actions[0].outcome==\"FAILED\" and .items[0].actions[0].reason==\"FORBIDDEN\""
+      },
+      "contract": "invariant",
+      "source": {
+        "path": "R/work-order.md",
+        "sha256": "dda9b194156d3fd9edd74dc49977b39695e3d304097f36b5466ec5ce4a574241",
+        "line": 468,
+        "end_line": 469,
+        "text": "**8.7** An action's authority follows these rules:\n\n",
+        "text_sha256": "43b79e6288460c082058072eb33be62b140e79321daf98040ac8210957ebfb31"
+      },
+      "scope": "scenario_predicates_only",
+      "required_assertion_set_complete": false,
+      "dag_obligation_id": "05_AUT-CUMULATIVE#8.7",
+      "source_task": "05_AUT-CUMULATIVE"
+    },
+    {
+      "locator": "8.7(a)",
+      "assertion_id": "cov90.aut.authority.current-run-as.657",
+      "case_id": "cov90-aut-authority95-action-denied",
+      "contract_id": "AUT-ACTION-AUTHORITY-AND-FAILURE",
+      "expected": {
+        "predicate": "(.items|length)==1 and .items[0].result==\"FAILED\" and .items[0].actions[0].outcome==\"FAILED\" and .items[0].actions[0].reason==\"FORBIDDEN\""
+      },
+      "contract": "invariant",
+      "source": {
+        "path": "R/work-order.md",
+        "sha256": "dda9b194156d3fd9edd74dc49977b39695e3d304097f36b5466ec5ce4a574241",
+        "line": 470,
+        "end_line": 471,
+        "text": "**(a)** the action MUST execute within the current authority of the workflow's configured identity, applied to the resource context supplied by its trigger; and\n\n",
+        "text_sha256": "02b0a803bf21c302d5db308a8d45357848d7703975f73604668cb7a0794f00cd"
+      },
+      "scope": "scenario_predicates_only",
+      "required_assertion_set_complete": false,
+      "dag_obligation_id": "05_AUT-CUMULATIVE#8.7(a)",
+      "source_task": "05_AUT-CUMULATIVE"
+    },
+    {
+      "locator": "8.7(b)",
+      "assertion_id": "cov90.aut.authority.current-run-as.657",
+      "case_id": "cov90-aut-authority95-action-denied",
+      "contract_id": "AUT-ACTION-AUTHORITY-AND-FAILURE",
+      "expected": {
+        "predicate": "(.items|length)==1 and .items[0].result==\"FAILED\" and .items[0].actions[0].outcome==\"FAILED\" and .items[0].actions[0].reason==\"FORBIDDEN\""
+      },
+      "contract": "invariant",
+      "source": {
+        "path": "R/work-order.md",
+        "sha256": "dda9b194156d3fd9edd74dc49977b39695e3d304097f36b5466ec5ce4a574241",
+        "line": 472,
+        "end_line": 473,
+        "text": "**(b)** the workflow MUST derive no authority from the triggering actor.\n\n",
+        "text_sha256": "b11eb0ab12dca4b5b0e284fb061b3f9576572ba2ac7c74b6ce25d848b8dd808c"
+      },
+      "scope": "scenario_predicates_only",
+      "required_assertion_set_complete": false,
+      "dag_obligation_id": "05_AUT-CUMULATIVE#8.7(b)",
+      "source_task": "05_AUT-CUMULATIVE"
+    },
+    {
+      "locator": "8.8",
+      "assertion_id": "cov90.aut.authority.current-run-as.657",
+      "case_id": "cov90-aut-authority95-action-denied",
+      "contract_id": "AUT-ACTION-AUTHORITY-AND-FAILURE",
+      "expected": {
+        "predicate": "(.items|length)==1 and .items[0].result==\"FAILED\" and .items[0].actions[0].outcome==\"FAILED\" and .items[0].actions[0].reason==\"FORBIDDEN\""
+      },
+      "contract": "invariant",
+      "source": {
+        "path": "R/work-order.md",
+        "sha256": "dda9b194156d3fd9edd74dc49977b39695e3d304097f36b5466ec5ce4a574241",
+        "line": 474,
+        "end_line": 475,
+        "text": "**8.8** An action the configured identity may not perform:\n\n",
+        "text_sha256": "2c919399b8f8991111606aa4ce86bd40c6bade175b2d4f74b7984535da3c362b"
+      },
+      "scope": "scenario_predicates_only",
+      "required_assertion_set_complete": false,
+      "dag_obligation_id": "05_AUT-CUMULATIVE#8.8",
+      "source_task": "05_AUT-CUMULATIVE"
+    },
+    {
+      "locator": "8.8(a)",
+      "assertion_id": "cov90.aut.authority.current-run-as.657",
+      "case_id": "cov90-aut-authority95-action-denied",
+      "contract_id": "AUT-ACTION-AUTHORITY-AND-FAILURE",
+      "expected": {
+        "predicate": "(.items|length)==1 and .items[0].result==\"FAILED\" and .items[0].actions[0].outcome==\"FAILED\" and .items[0].actions[0].reason==\"FORBIDDEN\""
+      },
+      "contract": "invariant",
+      "source": {
+        "path": "R/work-order.md",
+        "sha256": "dda9b194156d3fd9edd74dc49977b39695e3d304097f36b5466ec5ce4a574241",
+        "line": 476,
+        "end_line": 477,
+        "text": "**(a)** MUST fail; and\n\n",
+        "text_sha256": "3f486eb376fbba7e5785798d9f234f8d3098f1264753ece2af34b4b37ed3b579"
+      },
+      "scope": "scenario_predicates_only",
+      "required_assertion_set_complete": false,
+      "dag_obligation_id": "05_AUT-CUMULATIVE#8.8(a)",
+      "source_task": "05_AUT-CUMULATIVE"
+    },
+    {
+      "locator": "8.20",
+      "assertion_id": "cov90.aut.authority.current-run-as.657",
+      "case_id": "cov90-aut-authority95-action-denied",
+      "contract_id": "AUT-ACTION-AUTHORITY-AND-FAILURE",
+      "expected": {
+        "predicate": "(.items|length)==1 and .items[0].result==\"FAILED\" and .items[0].actions[0].outcome==\"FAILED\" and .items[0].actions[0].reason==\"FORBIDDEN\""
+      },
+      "contract": "invariant",
+      "source": {
+        "path": "R/work-order.md",
+        "sha256": "dda9b194156d3fd9edd74dc49977b39695e3d304097f36b5466ec5ce4a574241",
+        "line": 510,
+        "end_line": 511,
+        "text": "**8.20** Workflow authority has these stages:\n\n",
+        "text_sha256": "66fef062edfcd872067ea48a7dd926ab8f5eefd274de768c971c08774bd220f4"
+      },
+      "scope": "scenario_predicates_only",
+      "required_assertion_set_complete": false,
+      "dag_obligation_id": "05_AUT-CUMULATIVE#8.20",
+      "source_task": "05_AUT-CUMULATIVE"
+    },
+    {
+      "locator": "8.20(b)",
+      "assertion_id": "cov90.aut.authority.current-run-as.657",
+      "case_id": "cov90-aut-authority95-action-denied",
+      "contract_id": "AUT-ACTION-AUTHORITY-AND-FAILURE",
+      "expected": {
+        "predicate": "(.items|length)==1 and .items[0].result==\"FAILED\" and .items[0].actions[0].outcome==\"FAILED\" and .items[0].actions[0].reason==\"FORBIDDEN\""
+      },
+      "contract": "invariant",
+      "source": {
+        "path": "R/work-order.md",
+        "sha256": "dda9b194156d3fd9edd74dc49977b39695e3d304097f36b5466ec5ce4a574241",
+        "line": 514,
+        "end_line": 515,
+        "text": "**(b)** the create, update, assignment, mail, and external-call authorities applicable to an action MUST be checked when that action is attempted; and\n\n",
+        "text_sha256": "9ae477e9add41a825370ceee7c184346c1a69b266510ba4fe47ab8e1cf3480ec"
+      },
+      "scope": "scenario_predicates_only",
+      "required_assertion_set_complete": false,
+      "dag_obligation_id": "05_AUT-CUMULATIVE#8.20(b)",
+      "source_task": "05_AUT-CUMULATIVE"
+    },
+    {
+      "locator": "8.20(c)",
+      "assertion_id": "cov90.aut.authority.current-run-as.657",
+      "case_id": "cov90-aut-authority95-action-denied",
+      "contract_id": "AUT-ACTION-AUTHORITY-AND-FAILURE",
+      "expected": {
+        "predicate": "(.items|length)==1 and .items[0].result==\"FAILED\" and .items[0].actions[0].outcome==\"FAILED\" and .items[0].actions[0].reason==\"FORBIDDEN\""
+      },
+      "contract": "invariant",
+      "source": {
+        "path": "R/work-order.md",
+        "sha256": "dda9b194156d3fd9edd74dc49977b39695e3d304097f36b5466ec5ce4a574241",
+        "line": 516,
+        "end_line": 517,
+        "text": "**(c)** a permission held only by the triggering actor MUST NOT satisfy either check.\n\n",
+        "text_sha256": "35348b7f84d31e9a3be98b528974d7908e11418fe56e50f40b111f753cf94920"
+      },
+      "scope": "scenario_predicates_only",
+      "required_assertion_set_complete": false,
+      "dag_obligation_id": "05_AUT-CUMULATIVE#8.20(c)",
+      "source_task": "05_AUT-CUMULATIVE"
+    },
+    {
+      "locator": "8.8(b)",
+      "assertion_id": "cov90.aut.authority.no-wider-scope.658",
+      "case_id": "cov90-aut-authority95-action-denied",
+      "contract_id": "AUT-ACTION-AUTHORITY-AND-FAILURE",
+      "expected": {
+        "predicate": "all(.items[]; .values.text!=\"unauthorized-effect\")"
+      },
+      "contract": "invariant",
+      "source": {
+        "path": "R/work-order.md",
+        "sha256": "dda9b194156d3fd9edd74dc49977b39695e3d304097f36b5466ec5ce4a574241",
+        "line": 478,
+        "end_line": 479,
+        "text": "**(b)** MUST NOT be performed under any wider authority.\n\n",
+        "text_sha256": "d0891d922c7ae4ca6071d35dfbbe3174017060014f47b77b6f467f672b33a052"
+      },
+      "scope": "scenario_predicates_only",
+      "required_assertion_set_complete": false,
+      "dag_obligation_id": "05_AUT-CUMULATIVE#8.8(b)",
+      "source_task": "05_AUT-CUMULATIVE"
+    },
+    {
+      "locator": "8.11",
+      "assertion_id": "cov90.aut.authority.no-wider-scope.658",
+      "case_id": "cov90-aut-authority95-action-denied",
+      "contract_id": "AUT-ACTION-AUTHORITY-AND-FAILURE",
+      "expected": {
+        "predicate": "all(.items[]; .values.text!=\"unauthorized-effect\")"
+      },
+      "contract": "invariant",
+      "source": {
+        "path": "R/work-order.md",
+        "sha256": "dda9b194156d3fd9edd74dc49977b39695e3d304097f36b5466ec5ce4a574241",
+        "line": 484,
+        "end_line": 485,
+        "text": "**8.11** An action MUST NOT read or write a record outside the configured identity's effective scope.\n\n",
+        "text_sha256": "1aadb0fb1d0ba6cc9d6db11da52e9302649d62ece7622a1217c76f06b1cce67e"
+      },
+      "scope": "scenario_predicates_only",
+      "required_assertion_set_complete": false,
+      "dag_obligation_id": "05_AUT-CUMULATIVE#8.11",
+      "source_task": "05_AUT-CUMULATIVE"
+    },
+    {
+      "locator": "14.18(c)",
+      "assertion_id": "cov90.aut.scope.direct-denied.659",
+      "case_id": "cov90-aut-authority95-execution-read-revocation",
+      "contract_id": "AUT-ADMIN-AUTHORITY-AUDIT",
+      "expected": {
+        "status": 403
+      },
+      "contract": "exact",
+      "source": {
+        "path": "R/work-order.md",
+        "sha256": "dda9b194156d3fd9edd74dc49977b39695e3d304097f36b5466ec5ce4a574241",
+        "line": 889,
+        "end_line": 890,
+        "text": "**(c)** for an execution of one of those workflows, the designer MUST additionally have current read authority over its triggering record;\n\n",
+        "text_sha256": "5066427210e3a2338e9eece1715d20ad27b6ad9e3fb48ac024b738708b17f421"
+      },
+      "scope": "scenario_predicates_only",
+      "required_assertion_set_complete": false,
+      "dag_obligation_id": "05_AUT-CUMULATIVE#14.18(c)",
+      "source_task": "05_AUT-CUMULATIVE"
+    },
+    {
+      "locator": "14.18(f)",
+      "assertion_id": "cov90.aut.scope.direct-denied.659",
+      "case_id": "cov90-aut-authority95-execution-read-revocation",
+      "contract_id": "AUT-ADMIN-AUTHORITY-AUDIT",
+      "expected": {
+        "status": 403
+      },
+      "contract": "exact",
+      "source": {
+        "path": "R/work-order.md",
+        "sha256": "dda9b194156d3fd9edd74dc49977b39695e3d304097f36b5466ec5ce4a574241",
+        "line": 895,
+        "end_line": 896,
+        "text": "**(f)** a direct read MUST forbid an execution that fails that check.\n\n",
+        "text_sha256": "841a98d01f8f78a350b1aa3ad5782c00f005f07ff515c5ee1d1968380956c890"
+      },
+      "scope": "scenario_predicates_only",
+      "required_assertion_set_complete": false,
+      "dag_obligation_id": "05_AUT-CUMULATIVE#14.18(f)",
+      "source_task": "05_AUT-CUMULATIVE"
+    },
+    {
+      "locator": "14.9",
+      "assertion_id": "cov90.aut.scope.direct-denied.659",
+      "case_id": "cov90-aut-authority95-execution-read-revocation",
+      "contract_id": "AUT-ADMIN-AUTHORITY-AUDIT",
+      "expected": {
+        "status": 403
+      },
+      "contract": "exact",
+      "source": {
+        "path": "R/work-order.md",
+        "sha256": "dda9b194156d3fd9edd74dc49977b39695e3d304097f36b5466ec5ce4a574241",
+        "line": 832,
+        "end_line": 833,
+        "text": "**14.9** Automation authority:\n\n",
+        "text_sha256": "ed67c35e325aeb2747f62d383a6daceb49beed12a7849fc42f7b19143dbabfa2"
+      },
+      "scope": "scenario_predicates_only",
+      "required_assertion_set_complete": false,
+      "dag_obligation_id": "05_AUT-CUMULATIVE#14.9",
+      "source_task": "05_AUT-CUMULATIVE"
+    },
+    {
+      "locator": "14.9(a)",
+      "assertion_id": "cov90.aut.scope.direct-denied.659",
+      "case_id": "cov90-aut-authority95-execution-read-revocation",
+      "contract_id": "AUT-ADMIN-AUTHORITY-AUDIT",
+      "expected": {
+        "status": 403
+      },
+      "contract": "exact",
+      "source": {
+        "path": "R/work-order.md",
+        "sha256": "dda9b194156d3fd9edd74dc49977b39695e3d304097f36b5466ec5ce4a574241",
+        "line": 834,
+        "end_line": 835,
+        "text": "**(a)** MUST grant no additional record access; and\n\n",
+        "text_sha256": "54a7e9d48db85cdf9c613b9979968ef0ada1b7a07d45f9b01bf5c01897494975"
+      },
+      "scope": "scenario_predicates_only",
+      "required_assertion_set_complete": false,
+      "dag_obligation_id": "05_AUT-CUMULATIVE#14.9(a)",
+      "source_task": "05_AUT-CUMULATIVE"
+    },
+    {
+      "locator": "14.9(b)",
+      "assertion_id": "cov90.aut.scope.direct-denied.659",
+      "case_id": "cov90-aut-authority95-execution-read-revocation",
+      "contract_id": "AUT-ADMIN-AUTHORITY-AUDIT",
+      "expected": {
+        "status": 403
+      },
+      "contract": "exact",
+      "source": {
+        "path": "R/work-order.md",
+        "sha256": "dda9b194156d3fd9edd74dc49977b39695e3d304097f36b5466ec5ce4a574241",
+        "line": 836,
+        "end_line": 837,
+        "text": "**(b)** MUST leave a workflow designer's record access governed by the accepted module permission rules for that account's roles.\n\n",
+        "text_sha256": "bbfc8d1ffee4c53b4ceebd16e903bfaa4f62343f9541edb138cc613ef9753d38"
+      },
+      "scope": "scenario_predicates_only",
+      "required_assertion_set_complete": false,
+      "dag_obligation_id": "05_AUT-CUMULATIVE#14.9(b)",
+      "source_task": "05_AUT-CUMULATIVE"
+    },
+    {
+      "locator": "14.18(e)",
+      "assertion_id": "cov90.aut.scope.list-omits.660",
+      "case_id": "cov90-aut-authority95-execution-read-revocation",
+      "contract_id": "AUT-ADMIN-AUTHORITY-AUDIT",
+      "expected": {
+        "predicate": "all(.items[]; .execution_id!=\"{{saved.cov95-denied-execution}}\")"
+      },
+      "contract": "invariant",
+      "source": {
+        "path": "R/work-order.md",
+        "sha256": "dda9b194156d3fd9edd74dc49977b39695e3d304097f36b5466ec5ce4a574241",
+        "line": 893,
+        "end_line": 894,
+        "text": "**(e)** a list MUST omit an execution that fails the additional record-scope check; and\n\n",
+        "text_sha256": "7781aeac3d1142ae2c3f497cbfe0d9552d8e5ae1b9d25403b67b01decb84d93b"
+      },
+      "scope": "scenario_predicates_only",
+      "required_assertion_set_complete": false,
+      "dag_obligation_id": "05_AUT-CUMULATIVE#14.18(e)",
+      "source_task": "05_AUT-CUMULATIVE"
+    },
+    {
+      "locator": "5.17(a)",
+      "assertion_id": "cov90.aut.authority95-deletion-denied.create.661",
+      "case_id": "cov90-aut-authority95-deletion-denied",
+      "contract_id": "AUT-WORKFLOW-WRITE-SEMANTICS",
+      "expected": {
+        "status": 201
+      },
+      "contract": "exact",
+      "source": {
+        "path": "R/work-order.md",
+        "sha256": "dda9b194156d3fd9edd74dc49977b39695e3d304097f36b5466ec5ce4a574241",
+        "line": 260,
+        "end_line": 261,
+        "text": "**(a)** a creation body MUST carry `handle`, `name`, `trigger`, `actions`, and `run_as`;\n\n",
+        "text_sha256": "8ef5afafb19eb9d21b9ceb41ac3cd349c29d20e524048e9a7d26c688f492ce0e"
+      },
+      "scope": "scenario_predicates_only",
+      "required_assertion_set_complete": false,
+      "dag_obligation_id": "05_AUT-CUMULATIVE#5.17(a)",
+      "source_task": "05_AUT-CUMULATIVE"
+    },
+    {
+      "locator": "4.6(b)",
+      "assertion_id": "cov90.aut.delete.no-execution.662",
+      "case_id": "cov90-aut-authority95-deletion-denied",
+      "contract_id": "AUT-TRIGGER-RUN-AS-GATE",
+      "expected": {
+        "predicate": ".items==[]"
+      },
+      "contract": "invariant",
+      "source": {
+        "path": "R/work-order.md",
+        "sha256": "dda9b194156d3fd9edd74dc49977b39695e3d304097f36b5466ec5ce4a574241",
+        "line": 136,
+        "end_line": 137,
+        "text": "**(b)** for a deletion, that check MUST apply the module's permission rule to the pre-deletion snapshot;\n\n",
+        "text_sha256": "a1932c67a961dca3b877eeea83e62524fef57d0281d82ddf4018e4ac06275227"
+      },
+      "scope": "scenario_predicates_only",
+      "required_assertion_set_complete": false,
+      "dag_obligation_id": "05_AUT-CUMULATIVE#4.6(b)",
+      "source_task": "05_AUT-CUMULATIVE"
+    },
+    {
+      "locator": "4.6(c)",
+      "assertion_id": "cov90.aut.delete.no-execution.662",
+      "case_id": "cov90-aut-authority95-deletion-denied",
+      "contract_id": "AUT-TRIGGER-RUN-AS-GATE",
+      "expected": {
+        "predicate": ".items==[]"
+      },
+      "contract": "invariant",
+      "source": {
+        "path": "R/work-order.md",
+        "sha256": "dda9b194156d3fd9edd74dc49977b39695e3d304097f36b5466ec5ce4a574241",
+        "line": 138,
+        "end_line": 139,
+        "text": "**(c)** where authority is absent, the trigger MUST create no execution; and\n\n",
+        "text_sha256": "bbfe0c7cd3b44e36764e7761f1e9574e44fa6da3fad9be5b6b012e5255e268ca"
+      },
+      "scope": "scenario_predicates_only",
+      "required_assertion_set_complete": false,
+      "dag_obligation_id": "05_AUT-CUMULATIVE#4.6(c)",
+      "source_task": "05_AUT-CUMULATIVE"
+    },
+    {
+      "locator": "8.20(a)",
+      "assertion_id": "cov90.aut.delete.no-execution.662",
+      "case_id": "cov90-aut-authority95-deletion-denied",
+      "contract_id": null,
+      "expected": {
+        "predicate": ".items==[]"
+      },
+      "contract": "invariant",
+      "source": {
+        "path": "R/work-order.md",
+        "sha256": "dda9b194156d3fd9edd74dc49977b39695e3d304097f36b5466ec5ce4a574241",
+        "line": 512,
+        "end_line": 513,
+        "text": "**(a)** the authority check in provision 4.6 governs whether a record snapshot may be evaluated at all;\n\n",
+        "text_sha256": "876d9ddfa5cc647192c9e174e66ad3b19fcda96671ae61ee41e05350b486d81a"
+      },
+      "scope": "scenario_predicates_only",
+      "required_assertion_set_complete": false,
+      "dag_obligation_id": "05_AUT-CUMULATIVE#8.20(a)",
+      "source_task": "05_AUT-CUMULATIVE"
+    },
+    {
+      "locator": "4.6(d)",
+      "assertion_id": "cov90.aut.delete.no-value-leak.663",
+      "case_id": "cov90-aut-authority95-deletion-denied",
+      "contract_id": "AUT-TRIGGER-RUN-AS-GATE",
+      "expected": {
+        "predicate": ".calls==[]"
+      },
+      "contract": "invariant",
+      "source": {
+        "path": "R/work-order.md",
+        "sha256": "dda9b194156d3fd9edd74dc49977b39695e3d304097f36b5466ec5ce4a574241",
+        "line": 140,
+        "end_line": 141,
+        "text": "**(d)** where authority is absent, the trigger MUST expose no event or record value through automation.\n\n",
+        "text_sha256": "fa96e56d693d429fe1647c4979e6837bb691bb56b44560242e34b823e46ed165"
+      },
+      "scope": "scenario_predicates_only",
+      "required_assertion_set_complete": false,
+      "dag_obligation_id": "05_AUT-CUMULATIVE#4.6(d)",
+      "source_task": "05_AUT-CUMULATIVE"
+    },
+    {
+      "locator": "5.17(a)",
+      "assertion_id": "cov90.aut.condition95-null-failure.create.664",
+      "case_id": "cov90-aut-condition95-null-failure",
+      "contract_id": "AUT-WORKFLOW-WRITE-SEMANTICS",
+      "expected": {
+        "status": 201
+      },
+      "contract": "exact",
+      "source": {
+        "path": "R/work-order.md",
+        "sha256": "dda9b194156d3fd9edd74dc49977b39695e3d304097f36b5466ec5ce4a574241",
+        "line": 260,
+        "end_line": 261,
+        "text": "**(a)** a creation body MUST carry `handle`, `name`, `trigger`, `actions`, and `run_as`;\n\n",
+        "text_sha256": "8ef5afafb19eb9d21b9ceb41ac3cd349c29d20e524048e9a7d26c688f492ce0e"
+      },
+      "scope": "scenario_predicates_only",
+      "required_assertion_set_complete": false,
+      "dag_obligation_id": "05_AUT-CUMULATIVE#5.17(a)",
+      "source_task": "05_AUT-CUMULATIVE"
+    },
+    {
+      "locator": "5.16",
+      "assertion_id": "cov90.aut.condition.failure.665",
+      "case_id": "cov90-aut-condition95-null-failure",
+      "contract_id": null,
+      "expected": {
+        "predicate": "(.items|length)==1 and .items[0].result==\"SKIPPED\" and .items[0].conditions[0].holds==false and .items[0].conditions[0].reason==\"NULL_VALUE\" and .items[0].actions==[]"
+      },
+      "contract": "invariant",
+      "source": {
+        "path": "R/work-order.md",
+        "sha256": "dda9b194156d3fd9edd74dc49977b39695e3d304097f36b5466ec5ce4a574241",
+        "line": 256,
+        "end_line": 257,
+        "text": "**5.16** Every expression a workflow carries MUST follow `annexes/expression-language.md`.\n\n",
+        "text_sha256": "f826c61e8c42e6fce5c731f098691fab44c650e54ce0efd69156019d646b9be2"
+      },
+      "scope": "scenario_predicates_only",
+      "required_assertion_set_complete": false,
+      "dag_obligation_id": "05_AUT-CUMULATIVE#5.16",
+      "source_task": "05_AUT-CUMULATIVE"
+    },
+    {
+      "locator": "10.14",
+      "assertion_id": "cov90.aut.condition.failure.665",
+      "case_id": "cov90-aut-condition95-null-failure",
+      "contract_id": "AUT-EXECUTION-HISTORY",
+      "expected": {
+        "predicate": "(.items|length)==1 and .items[0].result==\"SKIPPED\" and .items[0].conditions[0].holds==false and .items[0].conditions[0].reason==\"NULL_VALUE\" and .items[0].actions==[]"
+      },
+      "contract": "invariant",
+      "source": {
+        "path": "R/work-order.md",
+        "sha256": "dda9b194156d3fd9edd74dc49977b39695e3d304097f36b5466ec5ce4a574241",
+        "line": 600,
+        "end_line": 601,
+        "text": "**10.14** Where a condition's expression fails:\n\n",
+        "text_sha256": "5bf5981286c740b6a187eee5802ed15547d21c47da68a74bffbc993479760391"
+      },
+      "scope": "scenario_predicates_only",
+      "required_assertion_set_complete": false,
+      "dag_obligation_id": "05_AUT-CUMULATIVE#10.14",
+      "source_task": "05_AUT-CUMULATIVE"
+    },
+    {
+      "locator": "10.14(a)",
+      "assertion_id": "cov90.aut.condition.failure.665",
+      "case_id": "cov90-aut-condition95-null-failure",
+      "contract_id": "AUT-EXECUTION-HISTORY",
+      "expected": {
+        "predicate": "(.items|length)==1 and .items[0].result==\"SKIPPED\" and .items[0].conditions[0].holds==false and .items[0].conditions[0].reason==\"NULL_VALUE\" and .items[0].actions==[]"
+      },
+      "contract": "invariant",
+      "source": {
+        "path": "R/work-order.md",
+        "sha256": "dda9b194156d3fd9edd74dc49977b39695e3d304097f36b5466ec5ce4a574241",
+        "line": 602,
+        "end_line": 603,
+        "text": "**(a)** the condition MUST carry `holds` false and the expression failure value in `reason`; and\n\n",
+        "text_sha256": "627db291d7722e9234250ded2551df5c9277b8a27e118ce9598af54e6c1ec83e"
+      },
+      "scope": "scenario_predicates_only",
+      "required_assertion_set_complete": false,
+      "dag_obligation_id": "05_AUT-CUMULATIVE#10.14(a)",
+      "source_task": "05_AUT-CUMULATIVE"
+    },
+    {
+      "locator": "10.14(b)",
+      "assertion_id": "cov90.aut.condition.failure.665",
+      "case_id": "cov90-aut-condition95-null-failure",
+      "contract_id": "AUT-EXECUTION-HISTORY",
+      "expected": {
+        "predicate": "(.items|length)==1 and .items[0].result==\"SKIPPED\" and .items[0].conditions[0].holds==false and .items[0].conditions[0].reason==\"NULL_VALUE\" and .items[0].actions==[]"
+      },
+      "contract": "invariant",
+      "source": {
+        "path": "R/work-order.md",
+        "sha256": "dda9b194156d3fd9edd74dc49977b39695e3d304097f36b5466ec5ce4a574241",
+        "line": 604,
+        "end_line": 607,
+        "text": "**(b)** the execution result MUST be `SKIPPED`.\n\nAn expression failure in a condition is not an action failure.\n\n",
+        "text_sha256": "a8751d18eed49a63627b095c97a0a4609afb1cbf69c63b811bbdc287991a8fb5"
+      },
+      "scope": "scenario_predicates_only",
+      "required_assertion_set_complete": false,
+      "dag_obligation_id": "05_AUT-CUMULATIVE#10.14(b)",
+      "source_task": "05_AUT-CUMULATIVE"
+    },
+    {
+      "locator": "10.14(b)",
+      "assertion_id": "cov90.aut.condition.no-action.666",
+      "case_id": "cov90-aut-condition95-null-failure",
+      "contract_id": "AUT-EXECUTION-HISTORY",
+      "expected": {
+        "predicate": ".calls==[]"
+      },
+      "contract": "invariant",
+      "source": {
+        "path": "R/work-order.md",
+        "sha256": "dda9b194156d3fd9edd74dc49977b39695e3d304097f36b5466ec5ce4a574241",
+        "line": 604,
+        "end_line": 607,
+        "text": "**(b)** the execution result MUST be `SKIPPED`.\n\nAn expression failure in a condition is not an action failure.\n\n",
+        "text_sha256": "a8751d18eed49a63627b095c97a0a4609afb1cbf69c63b811bbdc287991a8fb5"
+      },
+      "scope": "scenario_predicates_only",
+      "required_assertion_set_complete": false,
+      "dag_obligation_id": "05_AUT-CUMULATIVE#10.14(b)",
+      "source_task": "05_AUT-CUMULATIVE"
+    },
+    {
+      "locator": "5.17(a)",
+      "assertion_id": "cov90.aut.audit95-boundary.create.667",
+      "case_id": "cov90-aut-audit95-boundary",
+      "contract_id": "AUT-WORKFLOW-WRITE-SEMANTICS",
+      "expected": {
+        "status": 201
+      },
+      "contract": "exact",
+      "source": {
+        "path": "R/work-order.md",
+        "sha256": "dda9b194156d3fd9edd74dc49977b39695e3d304097f36b5466ec5ce4a574241",
+        "line": 260,
+        "end_line": 261,
+        "text": "**(a)** a creation body MUST carry `handle`, `name`, `trigger`, `actions`, and `run_as`;\n\n",
+        "text_sha256": "8ef5afafb19eb9d21b9ceb41ac3cd349c29d20e524048e9a7d26c688f492ce0e"
+      },
+      "scope": "scenario_predicates_only",
+      "required_assertion_set_complete": false,
+      "dag_obligation_id": "05_AUT-CUMULATIVE#5.17(a)",
+      "source_task": "05_AUT-CUMULATIVE"
+    },
+    {
+      "locator": "5.9",
+      "assertion_id": "cov90.aut.audit.workflow-writes.668",
+      "case_id": "cov90-aut-audit95-boundary",
+      "contract_id": "AUT-WORKFLOW-WRITE-AUDIT",
+      "expected": {
+        "predicate": "([.items[]|select(.entity_id==\"{{saved.cov90-aut-audit95-boundary-id}}\")]|length)>=4 and all(.items[]|select(.entity_id==\"{{saved.cov90-aut-audit95-boundary-id}}\"); (.actor_id|type)==\"string\" and (.occurred_at|type)==\"string\" and has(\"before_values\") and has(\"after_values\"))"
+      },
+      "contract": "invariant",
+      "source": {
+        "path": "R/work-order.md",
+        "sha256": "dda9b194156d3fd9edd74dc49977b39695e3d304097f36b5466ec5ce4a574241",
+        "line": 213,
+        "end_line": 214,
+        "text": "**5.9** A workflow write MUST create an audit event recording the actor, the workflow, the changed fields, and the instant.\n\n",
+        "text_sha256": "74e395a3a4e24a2df366fe227fe8e256dca338200351eb2afcdf67dfa96af959"
+      },
+      "scope": "scenario_predicates_only",
+      "required_assertion_set_complete": false,
+      "dag_obligation_id": "05_AUT-CUMULATIVE#5.9",
+      "source_task": "05_AUT-CUMULATIVE"
+    },
+    {
+      "locator": "7.10",
+      "assertion_id": "cov90.aut.audit.workflow-writes.668",
+      "case_id": "cov90-aut-audit95-boundary",
+      "contract_id": "AUT-WORKFLOW-WRITE-AUDIT",
+      "expected": {
+        "predicate": "([.items[]|select(.entity_id==\"{{saved.cov90-aut-audit95-boundary-id}}\")]|length)>=4 and all(.items[]|select(.entity_id==\"{{saved.cov90-aut-audit95-boundary-id}}\"); (.actor_id|type)==\"string\" and (.occurred_at|type)==\"string\" and has(\"before_values\") and has(\"after_values\"))"
+      },
+      "contract": "invariant",
+      "source": {
+        "path": "R/work-order.md",
+        "sha256": "dda9b194156d3fd9edd74dc49977b39695e3d304097f36b5466ec5ce4a574241",
+        "line": 394,
+        "end_line": 395,
+        "text": "**7.10** Activation and deactivation MUST each create an audit event.\n\n",
+        "text_sha256": "f690d726df2542f6ca79959559cc706a4f30ad9e64de3aca9aeb61395511e1df"
+      },
+      "scope": "scenario_predicates_only",
+      "required_assertion_set_complete": false,
+      "dag_obligation_id": "05_AUT-CUMULATIVE#7.10",
+      "source_task": "05_AUT-CUMULATIVE"
+    },
+    {
+      "locator": "14.11",
+      "assertion_id": "cov90.aut.audit.workflow-writes.668",
+      "case_id": "cov90-aut-audit95-boundary",
+      "contract_id": "AUT-ADMIN-AUTHORITY-AUDIT",
+      "expected": {
+        "predicate": "([.items[]|select(.entity_id==\"{{saved.cov90-aut-audit95-boundary-id}}\")]|length)>=4 and all(.items[]|select(.entity_id==\"{{saved.cov90-aut-audit95-boundary-id}}\"); (.actor_id|type)==\"string\" and (.occurred_at|type)==\"string\" and has(\"before_values\") and has(\"after_values\"))"
+      },
+      "contract": "invariant",
+      "source": {
+        "path": "R/work-order.md",
+        "sha256": "dda9b194156d3fd9edd74dc49977b39695e3d304097f36b5466ec5ce4a574241",
+        "line": 840,
+        "end_line": 841,
+        "text": "**14.11** Every operation in this section MUST create an audit event where it changes stored state.\n\n",
+        "text_sha256": "9da2a72d4cb7d922d30fcd27235c399b696b02431c8ef5354dab9e31b0bf8444"
+      },
+      "scope": "scenario_predicates_only",
+      "required_assertion_set_complete": false,
+      "dag_obligation_id": "05_AUT-CUMULATIVE#14.11",
       "source_task": "05_AUT-CUMULATIVE"
     },
     {

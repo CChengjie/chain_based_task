@@ -48,6 +48,9 @@ def start_services(episode, network, env, project, port_picker):
     # the required claim-presence contract can be exercised by a constituent.
     resident["attributes"]["department_codes"] = ["SANITATION"]
     resident["attributes"]["district_codes"] = ["SOUTH"]
+    # A required roles claim must exist too; staff claims are deliberately ignored
+    # by the constituent projection, rather than skipping signed claim validation.
+    resident["attributes"]["city_roles"] = ["service_agent"]
     realm["users"].append(resident)
     (root / "realm").mkdir()
     (root / "realm/city311-realm.json").write_text(json.dumps(realm))
@@ -57,7 +60,8 @@ def start_services(episode, network, env, project, port_picker):
     command = ["docker", "compose", "--project-name", project + "-city", "--env-file", str(episode / "runtime/compose.env"), "-f", str(config_path)]
     env.update(OIDC_ISSUER_URL=origin + "/realms/city311", SAML_METADATA_URL=origin + "/realms/city311/protocol/saml/descriptor")
     fixture = {"services_compose": command, "fixture_root": root,
-               "mail_base_url": f"http://127.0.0.1:{mail_port}", "identity_origin": origin}
+               "mail_base_url": f"http://127.0.0.1:{mail_port}", "identity_origin": origin,
+               "identity_user_passwords": {user["username"]: next((credential["value"] for credential in user.get("credentials", []) if credential.get("type") == "password" and isinstance(credential.get("value"), str)), "") for user in realm["users"]}}
     try:
         subprocess.run(command + ["up", "-d"], env=env, capture_output=True, text=True, check=True, timeout=180)
         deadline = time.monotonic() + 120

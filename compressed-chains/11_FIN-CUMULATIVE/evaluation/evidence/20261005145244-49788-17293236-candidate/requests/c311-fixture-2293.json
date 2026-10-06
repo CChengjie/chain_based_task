@@ -1,0 +1,114 @@
+{
+  "schema": "c311-real-preparation-provenance-v1",
+  "scenario": "09_C311-CUMULATIVE:external-observation",
+  "bound_sections": [
+    "bearer_token",
+    "civicworks_integration",
+    "mail_integration",
+    "mapping_integration",
+    "named_outcome_catalog",
+    "named_outcomes",
+    "read_headers",
+    "schema",
+    "service_request_body"
+  ],
+  "descriptor_sha256": "5c2240b43605f115526a2531699344228cb9e82a4d8843f7dccfce88e9d88ec6",
+  "provider_attestation": {
+    "active": true,
+    "scope": "email crm.export service_requests.write profile",
+    "audience": [
+      "city-311-crm",
+      "account"
+    ],
+    "client_id": "city311-records-office",
+    "token_sha256": "<REDACTED>"
+  },
+  "observations": [
+    {
+      "method": "POST",
+      "path": "/api/v1/session",
+      "status": 200,
+      "body_sha256": "d71282fd0e74b53f7a91dea6ddbdc0ac040be53d3865c4e28ba66385c8fad4b0",
+      "coverage_credit": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/admin/integration-clients/city311-records-office/grants",
+      "status": 200,
+      "body_sha256": "c9332cd589557179356847b1ffa39950e436279698e745ab3dd29706dc2510e9",
+      "coverage_credit": false
+    },
+    {
+      "method": "GET",
+      "path": "/owned-identity-control/clients",
+      "status": 200,
+      "body_sha256": "f1ccc28e13331e701d6f82184f9c2380d3e824a1c868b7050ba91f911c2a6dbf",
+      "coverage_credit": false
+    },
+    {
+      "method": "GET",
+      "path": "/owned-identity-control/client-scopes",
+      "status": 200,
+      "body_sha256": "7e5c6dc5957ac43c1eebff1b174c03c065c297d759eaf246c192045f24a3e13e",
+      "coverage_credit": false
+    },
+    {
+      "method": "PUT",
+      "path": "/owned-identity-control/clients/0fca06f6-253d-46f9-bd54-3883581169c4/optional-client-scopes/a4a4d14c-acfe-4e1b-9301-754ad239f9e8",
+      "status": 204,
+      "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "coverage_credit": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/service-requests",
+      "status": 201,
+      "body_sha256": "f01fdb099d960eac332526816914e59feeeab4a12615faaef548de103491d2f6",
+      "coverage_credit": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/staff/service-requests/d03204b38559e2d1cae54b500981b2da/transitions",
+      "status": 200,
+      "body_sha256": "cd6ae61078ec7c96e134f6c470fb1783e656e664ec8bf8012439b400c3997934",
+      "coverage_credit": false
+    },
+    {
+      "method": "POST",
+      "path": "/civicworks/api/v1/work-orders",
+      "status": 201,
+      "body_sha256": "54ae5793a06428db271b3943587d989b32d455eaf35dd964ade6257c67d71541",
+      "coverage_credit": false
+    },
+    {
+      "method": "POST",
+      "path": "/c311/workflow/oauth/token",
+      "status": 200,
+      "body_sha256": "d108cc33f9798aac39f05fa5e715a467fa6cde1dee795efce8a548aded28bac3",
+      "coverage_credit": false
+    },
+    {
+      "method": "POST",
+      "path": "/c311/workflow/oauth/token",
+      "status": 200,
+      "body_sha256": "04ce80029a1a070d5ed444b28bb76bbe2568f654abd026d8dd045e85f5abc05c",
+      "coverage_credit": false
+    },
+    {
+      "method": "POST",
+      "path": "/c311/workflow/oauth/token",
+      "status": 200,
+      "body_sha256": "49e1e5be390a9581b75af9bc77d0a0904af7ab3c493e26701341ff22e3c04934",
+      "coverage_credit": false
+    },
+    {
+      "method": "POST",
+      "path": "/c311/workflow/oauth/token",
+      "status": 200,
+      "body_sha256": "d10376daf73fa7693bb07d97beb8f066a9d2480294a19192f9dbcca8742641bd",
+      "coverage_credit": false
+    }
+  ],
+  "coverage_credit": false,
+  "unavailable": []
+}

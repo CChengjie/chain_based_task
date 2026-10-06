@@ -36,7 +36,7 @@
 | 07_RPT-CUMULATIVE | LATE-LATE-RPT-AUDIT-FILTER-ENTITY | late-rpt-audit-filter-entity | Invariant | Known matching and nonmatching audit rows: filter must retain match and omit nonmatch. |
 | 07_RPT-CUMULATIVE | LATE-LATE-RPT-AUDIT-FILTER-EVENT | late-rpt-audit-filter-event | Invariant | Known matching and nonmatching audit rows: filter must retain match and omit nonmatch. |
 | 07_RPT-CUMULATIVE | LATE-LATE-RPT-AUDIT-FILTER-ACTOR | late-rpt-audit-filter-actor | Invariant | Known matching and nonmatching audit rows: filter must retain match and omit nonmatch. |
-| 07_RPT-CUMULATIVE | LATE-LATE-RPT-AUDIT-FILTER-SOURCE_CHANNEL | late-rpt-audit-filter-source_channel | Invariant | Known matching and nonmatching audit rows: filter must retain match and omit nonmatch. |
+| 07_RPT-CUMULATIVE | LATE-LATE-RPT-AUDIT-FILTER-SOURCE_CHANNEL | late-rpt-audit-filter-source_channel | Relational | One real event: its actual source-channel query retains the ID and the complementary legal channel omits it; ignored filtering fails. |
 | 07_RPT-CUMULATIVE | LATE-LATE-RPT-AUDIT-FILTER-UTC_RANGE | late-rpt-audit-filter-utc_range | Invariant | Known matching and nonmatching audit rows: filter must retain match and omit nonmatch. |
 | 07_RPT-CUMULATIVE | LATE-LATE-RPT-AUDIT-IMMUTABLE | late-rpt-audit-immutable | Relational | PATCH and DELETE audit event cannot mutate/delete event, then normalized GET equals pre-state. |
 | 07_RPT-CUMULATIVE | LATE-LATE-RPT-AUDIT-FAMILY-CREATE | late-rpt-audit-family-create | Invariant | Trigger accepted public event and find corresponding newly-created audit event; inapplicable event requires explicit source-defined applicability binding. |
@@ -215,7 +215,7 @@
 | 08_WEB-CUMULATIVE | LATE-LATE-WEB-ROUTE-FOCUS | late-web-route-focus | Invariant | accessibility; {"check": "route_focus"} |
 | 08_WEB-CUMULATIVE | LATE-LATE-WEB-WIDGETS | late-web-widgets | Invariant | accessibility; {"check": "widgets"} |
 | 08_WEB-CUMULATIVE | LATE-LATE-WEB-PRIMARY-ACTIONS | late-web-primary-actions | Invariant | accessibility; {"check": "primary_actions"} |
-| 08_WEB-CUMULATIVE | LATE-LATE-WEB-HEALTH | late-web-health | Invariant | .status=="ok" and .db=="ok" |
+| 08_WEB-CUMULATIVE | LATE-LATE-WEB-HEALTH | late-web-health | Invariant | .status=="ok" and .database=="ok" |
 | 09_C311-CUMULATIVE | LATE-LATE-09_C311-CUMULATIVE-SERVICE-REQUEST | late-09_c311-cumulative-service-request | Relational | Source-valid authenticated service request creates durable SUBMITTED record, retrievable through the shared API.；Equivalent replay retains business identifier and original response; no second request.；Missing mandatory summary fails validation and cannot overwrite the committed request. |
 | 09_C311-CUMULATIVE | LATE-LATE-09_C311-CUMULATIVE-ACCEPTED-SURFACES | late-09_c311-cumulative-accepted-surfaces | Relational | New service request is observable through the accepted Compose record surface, with source-case mapping.；City311 fixture workflow is inspectable through accepted workflow definition and execution surfaces.；City311 fixture report is inspectable through accepted report catalogue and builder surfaces. |
 | 09_C311-CUMULATIVE | LATE-LATE-09_C311-CUMULATIVE-CALLBACK | late-09_c311-cumulative-callback | Relational | Invalid signature leaves request status/version unchanged.；Stale external version cannot mutate committed request.；Out-of-order event is rejected without changing current committed state.；Valid duplicate event is acknowledged without duplicate transition or side effects. |

@@ -1,0 +1,30 @@
+{
+  "schema": "late-public-observations-v1",
+  "scenario": "late-fed-invalid-missing-claim",
+  "observations": [
+    {
+      "surface": "account_export",
+      "method": "GET",
+      "path": "/api/v1/export/accounts",
+      "status": 200,
+      "page_index": 0,
+      "response_sha256": "0ca6de8568aa3cf3a5e0a3c346a97b5cc88dedf122b71a50741a98021d788c4e"
+    },
+    {
+      "surface": "product",
+      "operation": "fed_login",
+      "method": "GET",
+      "path": "/api/v1/auth/oidc/callback",
+      "status": 401,
+      "response_sha256": "f35d6313843eb4576835cabc2a0cd3f6094787a48308f4c9779788d55ebf5559"
+    },
+    {
+      "surface": "account_export",
+      "method": "GET",
+      "path": "/api/v1/export/accounts",
+      "status": 200,
+      "page_index": 0,
+      "response_sha256": "0ca6de8568aa3cf3a5e0a3c346a97b5cc88dedf122b71a50741a98021d788c4e"
+    }
+  ]
+}

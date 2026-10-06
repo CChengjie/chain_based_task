@@ -1,0 +1,80 @@
+services:
+  postgresql:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-city311}
+      POSTGRES_USER: ${POSTGRES_USER:-city311}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-city311}
+    volumes:
+      - city311-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  application:
+    build:
+      context: .
+      args:
+        BUILD_VERSION: ${BUILD_VERSION:-city311-development}
+    depends_on:
+      postgresql:
+        condition: service_healthy
+    ports:
+      - "${APP_PORT:-8080}:8080"
+    volumes:
+      - city311-data:/data
+      - city311-attachments:${ATTACHMENT_STORE_PATH:-/srv/attachments}
+    networks:
+      - default
+      - city
+    environment:
+      APP_BASE_URL: ${APP_BASE_URL:-http://localhost:8080}
+      HTTP_ADDR: ${HTTP_ADDR:-:8080}
+      DATABASE_URL: ${DATABASE_URL:-postgres://city311:city311@postgresql:5432/city311?sslmode=disable}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      HTTP_METRICS: ${HTTP_METRICS:-true}
+      HTTP_METRICS_NAME: ${HTTP_METRICS_NAME:-city311}
+      HTTP_METRICS_USERNAME: ${HTTP_METRICS_USERNAME:-metrics}
+      HTTP_METRICS_PASSWORD: ${HTTP_METRICS_PASSWORD:-development-metrics}
+      SESSION_SECRET: ${SESSION_SECRET:-development-session-secret-32chars}
+      SEED_STAFF_PASSWORD: ${SEED_STAFF_PASSWORD:-correct-password}
+      MAIL_SMTP_ADDR: ${MAIL_SMTP_ADDR:-mail:1025}
+      MAIL_SMTP_USERNAME: ${MAIL_SMTP_USERNAME:-city311}
+      MAIL_SMTP_PASSWORD: ${MAIL_SMTP_PASSWORD:-development-mail-password}
+      MAIL_SENDER: ${MAIL_SENDER:-city311@city.example}
+      OIDC_ISSUER_URL: ${OIDC_ISSUER_URL:-http://identity:8080/identity}
+      OIDC_CLIENT_ID: ${OIDC_CLIENT_ID:-city311-staff}
+      OIDC_CLIENT_SECRET: ${OIDC_CLIENT_SECRET:-development-identity-secret}
+      SAML_METADATA_URL: ${SAML_METADATA_URL:-http://identity:8080/identity/saml/metadata}
+      SAML_ENTITY_ID: ${SAML_ENTITY_ID:-city311}
+      GATEWAY_SINK_SECRET: ${GATEWAY_SINK_SECRET:-development-gateway-sink-secret-32chars}
+      OAUTH_AUDIENCE: ${OAUTH_AUDIENCE:-city-311-crm}
+      EXPORT_PAGE_SIZE_DEFAULT: ${EXPORT_PAGE_SIZE_DEFAULT:-50}
+      ATTACHMENT_STORE_PATH: ${ATTACHMENT_STORE_PATH:-/srv/attachments}
+      ATTACHMENT_MAX_BYTES: ${ATTACHMENT_MAX_BYTES:-26214400}
+      OBJECT_API_BASE_URL: ${OBJECT_API_BASE_URL:-http://object:8080}
+      OBJECT_API_TOKEN: ${OBJECT_API_TOKEN:-mock-consumer-token}
+      WORKFLOW_OAUTH_TOKEN_URL: ${WORKFLOW_OAUTH_TOKEN_URL}
+      WORKFLOW_API_BASE_URL: ${WORKFLOW_API_BASE_URL}
+      WORKFLOW_CLIENT_ID: ${WORKFLOW_CLIENT_ID}
+      WORKFLOW_CLIENT_SECRET: ${WORKFLOW_CLIENT_SECRET}
+      SCHEDULER_TICK_SECONDS: ${SCHEDULER_TICK_SECONDS}
+      BENCHMARK_NOW: ${BENCHMARK_NOW}
+      BENCHMARK_SEED: ${BENCHMARK_SEED:-appendix-15.2}
+      BENCHMARK_TIMEZONE: ${BENCHMARK_TIMEZONE:-America/New_York}
+      MAP_BASE_URL: ${MAP_BASE_URL:-}
+      MAP_API_TOKEN: ${MAP_API_TOKEN:-}
+      CIVICWORKS_BASE_URL: ${CIVICWORKS_BASE_URL:-}
+      CIVICWORKS_API_TOKEN: ${CIVICWORKS_API_TOKEN:-}
+      CIVICWORKS_WEBHOOK_SECRET: ${CIVICWORKS_WEBHOOK_SECRET:-}
+      CIVICWORKS_CALLBACK_BASE_URL: ${CIVICWORKS_CALLBACK_BASE_URL:-}
+      BENCHMARK_RUN_ID: ${BENCHMARK_RUN_ID:-}
+networks:
+  city:
+    external: true
+    name: ${CITY_NETWORK:-city311-city}
+volumes:
+  city311-db: {}
+  city311-data: {}
+  city311-attachments: {}

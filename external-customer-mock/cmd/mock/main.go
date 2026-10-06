@@ -133,15 +133,16 @@ type state struct {
 }
 
 type stateData struct {
-	Orders             map[string]workOrder   `json:"orders"`
-	Idempotency        map[string]idemRecord  `json:"idempotency"`
-	Messages           []message              `json:"messages"`
-	Faults             map[string]bool        `json:"faults"`
-	Next               int                    `json:"next"`
-	NextEvent          int                    `json:"next_event"`
-	Events             map[string]statusEvent `json:"events"`
-	Deliveries         []delivery             `json:"deliveries"`
-	SourceFingerprints map[string]string      `json:"source_fingerprints"`
+	MappingObservations []mappingObservation   `json:"mapping_observations,omitempty"`
+	Orders              map[string]workOrder   `json:"orders"`
+	Idempotency         map[string]idemRecord  `json:"idempotency"`
+	Messages            []message              `json:"messages"`
+	Faults              map[string]bool        `json:"faults"`
+	Next                int                    `json:"next"`
+	NextEvent           int                    `json:"next_event"`
+	Events              map[string]statusEvent `json:"events"`
+	Deliveries          []delivery             `json:"deliveries"`
+	SourceFingerprints  map[string]string      `json:"source_fingerprints"`
 	// CallbackURLs persists callback destinations without exposing them in API work-order objects.
 	CallbackURLs    map[string]string               `json:"callback_urls"`
 	Billing         map[string]billingRecord        `json:"billing"`
@@ -182,6 +183,12 @@ func main() {
 	mux.HandleFunc("/__fixture/v1/events/", s.eventsControl)
 	mux.HandleFunc("/__fixture/v1/deliveries", s.deliveries)
 	mux.HandleFunc("/map/v1/geocode", s.geocode)
+	registerC311Mapping(s, mux)
+	registerC311MailObserver(s, mux)
+	registerC311Workflow(s, mux)
+	if err := registerC311SMTPFault(mux); err != nil {
+		log.Fatal(err)
+	}
 	mux.HandleFunc("/mail/v1/messages", s.mail)
 	mux.HandleFunc("/sms/v1/messages", s.sms)
 	mux.HandleFunc("/cti/v1/calls", s.cti)
@@ -466,6 +473,11 @@ func (s *state) workOrder(w http.ResponseWriter, r *http.Request) {
 	if s.unavailable(w, "civicworks") {
 		return
 	}
+	if r.Method == http.MethodPost && strings.HasSuffix(r.URL.Path, "/status") {
+		id := strings.TrimPrefix(strings.TrimPrefix(r.URL.Path, "/civicworks/api/v1/work-orders/"), "/api/v1/work-orders/")
+		s.advanceOrder(w, r, strings.TrimSuffix(id, "/status"))
+		return
+	}
 	if r.Method != "GET" {
 		errorOut(w, 405, "METHOD_NOT_ALLOWED", "method not allowed", false)
 		return
@@ -509,6 +521,12 @@ func (s *state) advance(w http.ResponseWriter, r *http.Request) {
 	id := strings.TrimPrefix(r.URL.Path, "/__fixture/v1/work-orders/")
 	id = strings.TrimSuffix(id, "/advance")
 	id = strings.TrimSuffix(id, "/status")
+	s.advanceOrder(w, r, id)
+}
+
+// Consumer status mutations use the same durable lifecycle as private fixture
+// advancement; consumer credentials never acquire fixture-administration rights.
+func (s *state) advanceOrder(w http.ResponseWriter, r *http.Request, id string) {
 	var in struct {
 		Status string `json:"status"`
 	}
@@ -1522,6 +1540,7 @@ func (s *state) reset(w http.ResponseWriter, r *http.Request) {
 	s.Orders = map[string]workOrder{}
 	s.Idempotency = map[string]idemRecord{}
 	s.Messages = nil
+	s.MappingObservations = nil
 	s.Faults = map[string]bool{}
 	s.Events = map[string]statusEvent{}
 	s.Deliveries = nil

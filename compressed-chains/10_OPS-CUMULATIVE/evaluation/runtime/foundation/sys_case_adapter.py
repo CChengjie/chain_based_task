@@ -29,12 +29,13 @@ def main():
    return response
  evaluate.Client=ObservedClient;service_cases.Client=ObservedClient;ops_cases.Client=ObservedClient
  context={**supplied,'client':ObservedClient(args.base_url)}
- context['env']={**os.environ,**supplied.get('env',{})}
+ bound_fixture_env={**os.environ,**supplied.get('env',{})}
+ context['env']=bound_fixture_env
  if context.get('candidate'):context['candidate']=Path(context['candidate'])
  # Original service helper contained a pilot-specific seed password. Adapt only
  # fixture credential; product requests and all test-body assertions are intact.
  def login(context,identifier='platform.admin'):
-  response=context['client'].request('POST','/api/v1/session',{'login_identifier':identifier,'password':context['env']['SEED_STAFF_PASSWORD']})
+  response=context['client'].request('POST','/api/v1/session',{'login_identifier':identifier,'password':bound_fixture_env['SEED_STAFF_PASSWORD']})
   evaluate.check(response[0]==200 and isinstance(response[1],dict),'seed staff login failed')
   context['staff_identifier']=identifier;context['staff_actor_id']=response[1].get('actor_id');return response[1]
  service_cases._login=login
@@ -65,5 +66,6 @@ def main():
  files=['evaluate.py','identity_cases.py','service_cases.py','external_cases.py','ops_cases.py','runtime_fixture.py',*REGISTRIES]
  receipt={name:hashlib.sha256((EVALUATION/name).read_bytes()).hexdigest() for name in files}
  result={'schema':'sys-python-case-bridge-v1','case_id':args.case_id,'status':status,'detail':detail,'phase':phase,'observations':observations,'source_binding':{'task_id':'02_SYS-CUMULATIVE','workorder_sha256':hashlib.sha256((EVALUATION.parent/'R/work-order.md').read_bytes()).hexdigest()},'implementation_sha256':receipt,'partial_scope':{k:v for k,v in cases[args.case_id]['provisions'].items() if v!='deferred'},'complete_semantic_coverage_certified':False}
+ if args.case_id=="SYS-IDENTITY-OUTAGE" and context.get("identity_outage_observation"):result.update(context["identity_outage_observation"])
  print(json.dumps(result,ensure_ascii=False));return 0
 if __name__=='__main__':sys.exit(main())

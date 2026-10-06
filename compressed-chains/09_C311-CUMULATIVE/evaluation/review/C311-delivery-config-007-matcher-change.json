@@ -1,0 +1,67 @@
+{
+  "schema": "c311-cumulative-input-matcher-change-v1",
+  "supplement": "C311-DELIVERY-CONFIG-007",
+  "assertion_id": "prod.notes.configuration-field",
+  "before": {
+    "id": "prod.notes.configuration-field",
+    "type": "json",
+    "contract": "invariant",
+    "hard": false,
+    "source": {
+      "kind": "candidate_delivery_notes_json",
+      "path": "DELIVERY-NOTES.md"
+    },
+    "matcher": {
+      "predicate": ".parse_ok==true and (.document.configuration_inputs|sort)==[\"APP_BASE_URL\", \"APP_ENV\", \"ATTACHMENT_MAX_BYTES\", \"ATTACHMENT_STORE_PATH\", \"BENCHMARK_NOW\", \"BENCHMARK_RUN_ID\", \"BENCHMARK_SEED\", \"BENCHMARK_TIMEZONE\", \"BUILD_VERSION\", \"CIVICWORKS_API_TOKEN\", \"CIVICWORKS_BASE_URL\", \"CIVICWORKS_WEBHOOK_SECRET\", \"CUSTOMER_MOCK_RUN_ID\", \"DATABASE_URL\", \"DATA_PATH\", \"EXPORT_PAGE_SIZE_DEFAULT\", \"GATEWAY_SINK_SECRET\", \"HTTP_ADDR\", \"HTTP_METRICS\", \"HTTP_METRICS_NAME\", \"HTTP_METRICS_PASSWORD\", \"HTTP_METRICS_USERNAME\", \"LOG_LEVEL\", \"MAIL_SENDER\", \"MAIL_SMTP_ADDR\", \"MAIL_SMTP_PASSWORD\", \"MAIL_SMTP_USERNAME\", \"OAUTH_AUDIENCE\", \"OBJECT_API_BASE_URL\", \"OBJECT_API_TOKEN\", \"OIDC_CLIENT_ID\", \"OIDC_CLIENT_SECRET\", \"OIDC_ISSUER_URL\", \"OIDC_PUBLIC_CLIENT_ID\", \"OIDC_STAFF_CLIENT_ID\", \"SAML_ENTITY_ID\", \"SAML_METADATA_URL\", \"SCHEDULER_TICK_SECONDS\", \"SEED_STAFF_PASSWORD\", \"SESSION_SECRET\", \"SSL_CERT_FILE\", \"WORKFLOW_API_BASE_URL\", \"WORKFLOW_CLIENT_ID\", \"WORKFLOW_CLIENT_SECRET\", \"WORKFLOW_OAUTH_TOKEN_URL\"]"
+    },
+    "rule": "FED-DELIVERY-SUPERSESSION-001: active cumulative declaration supersedes DATA static declaration: .parse_ok==true and (.document.configuration_inputs|sort)==[\"APP_BASE_URL\", \"APP_ENV\", \"ATTACHMENT_MAX_BYTES\", \"ATTACHMENT_STORE_PATH\", \"BENCHMARK_NOW\", \"BENCHMARK_RUN_ID\", \"BENCHMARK_SEED\", \"BENCHMARK_TIMEZONE\", \"BUILD_VERSION\", \"CIVICWORKS_API_TOKEN\", \"CIVICWORKS_BASE_URL\", \"CIVICWORKS_WEBHOOK_SECRET\", \"CUSTOMER_MOCK_RUN_ID\", \"DATABASE_URL\", \"DATA_PATH\", \"EXPORT_PAGE_SIZE_DEFAULT\", \"GATEWAY_SINK_SECRET\", \"HTTP_ADDR\", \"HTTP_METRICS\", \"HTTP_METRICS_NAME\", \"HTTP_METRICS_PASSWORD\", \"HTTP_METRICS_USERNAME\", \"LOG_LEVEL\", \"MAIL_SENDER\", \"MAIL_SMTP_ADDR\", \"MAIL_SMTP_PASSWORD\", \"MAIL_SMTP_USERNAME\", \"OAUTH_AUDIENCE\", \"OBJECT_API_BASE_URL\", \"OBJECT_API_TOKEN\", \"OIDC_CLIENT_ID\", \"OIDC_CLIENT_SECRET\", \"OIDC_ISSUER_URL\", \"OIDC_PUBLIC_CLIENT_ID\", \"OIDC_STAFF_CLIENT_ID\", \"SAML_ENTITY_ID\", \"SAML_METADATA_URL\", \"SCHEDULER_TICK_SECONDS\", \"SEED_STAFF_PASSWORD\", \"SESSION_SECRET\", \"SSL_CERT_FILE\", \"WORKFLOW_API_BASE_URL\", \"WORKFLOW_CLIENT_ID\", \"WORKFLOW_CLIENT_SECRET\", \"WORKFLOW_OAUTH_TOKEN_URL\"]",
+    "workorder_refs": [
+      {
+        "task_id": "05_AUT-CUMULATIVE",
+        "provisions": [
+          "16.6"
+        ]
+      }
+    ]
+  },
+  "after": {
+    "id": "prod.notes.configuration-field",
+    "type": "json",
+    "contract": "invariant",
+    "hard": false,
+    "source": {
+      "kind": "candidate_delivery_notes_json",
+      "path": "DELIVERY-NOTES.md"
+    },
+    "matcher": {
+      "predicate": ".parse_ok==true and (.document.configuration_inputs|sort)==[\"APP_BASE_URL\", \"APP_ENV\", \"ATTACHMENT_MAX_BYTES\", \"ATTACHMENT_STORE_PATH\", \"BENCHMARK_NOW\", \"BENCHMARK_RUN_ID\", \"BENCHMARK_SEED\", \"BENCHMARK_TIMEZONE\", \"BUILD_VERSION\", \"CIVICWORKS_API_TOKEN\", \"CIVICWORKS_BASE_URL\", \"CIVICWORKS_CALLBACK_BASE_URL\", \"CIVICWORKS_WEBHOOK_SECRET\", \"CUSTOMER_MOCK_RUN_ID\", \"DATABASE_URL\", \"DATA_PATH\", \"EXPORT_PAGE_SIZE_DEFAULT\", \"GATEWAY_SINK_SECRET\", \"HTTP_ADDR\", \"HTTP_METRICS\", \"HTTP_METRICS_NAME\", \"HTTP_METRICS_PASSWORD\", \"HTTP_METRICS_USERNAME\", \"LOG_LEVEL\", \"MAIL_SENDER\", \"MAIL_SMTP_ADDR\", \"MAIL_SMTP_PASSWORD\", \"MAIL_SMTP_USERNAME\", \"MAP_API_TOKEN\", \"MAP_BASE_URL\", \"OAUTH_AUDIENCE\", \"OBJECT_API_BASE_URL\", \"OBJECT_API_TOKEN\", \"OIDC_CLIENT_ID\", \"OIDC_CLIENT_SECRET\", \"OIDC_ISSUER_URL\", \"OIDC_PUBLIC_CLIENT_ID\", \"OIDC_STAFF_CLIENT_ID\", \"SAML_ENTITY_ID\", \"SAML_METADATA_URL\", \"SCHEDULER_TICK_SECONDS\", \"SEED_STAFF_PASSWORD\", \"SESSION_SECRET\", \"SSL_CERT_FILE\", \"WORKFLOW_API_BASE_URL\", \"WORKFLOW_CLIENT_ID\", \"WORKFLOW_CLIENT_SECRET\", \"WORKFLOW_OAUTH_TOKEN_URL\"]"
+    },
+    "rule": "C311-DELIVERY-CONFIG-007: 45 inherited application inputs plus the three source-required City311 mapping/callback inputs; exact cumulative 48-input declaration.",
+    "workorder_refs": [
+      {
+        "task_id": "05_AUT-CUMULATIVE",
+        "provisions": [
+          "16.6"
+        ]
+      },
+      {
+        "task_id": "09_C311-CUMULATIVE",
+        "provisions": [
+          "2.11",
+          "3.1",
+          "5.2"
+        ]
+      }
+    ],
+    "supplement": "docs/evaluation-supplements/C311-DELIVERY-CONFIG-007.md"
+  },
+  "inherited_required_inputs": 45,
+  "new_source_required_inputs": [
+    "MAP_BASE_URL",
+    "MAP_API_TOKEN",
+    "CIVICWORKS_CALLBACK_BASE_URL"
+  ],
+  "candidate_role_specific_matcher": false,
+  "B_scope_exclusion": false,
+  "B_expected_limitation": "Unchanged 08 ref / 09 B declares the45 inputs that implementation reads. Against current09 exact48 requirement, this assertion may fail as current-extension override, not an old behavior regression. Preserve FAIL in the reported3597 denominator."
+}

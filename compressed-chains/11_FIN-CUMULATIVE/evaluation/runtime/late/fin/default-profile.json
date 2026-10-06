@@ -1,0 +1,25 @@
+{
+  "schema": "fin-independent-observation-profile-v1",
+  "formats": {"api": "openapi3", "client": "typescript-public-operations", "catalogues": "city311-catalogue-map"},
+  "artifacts": {
+    "api": "generated/public-api.json",
+    "client": "generated/client.ts",
+    "vocabularies": "generated/controlled-vocabularies.json",
+    "translations": "generated/translation-catalogue.json",
+    "help": "generated/contextual-help-catalogue.json"
+  },
+  "api_document_path": "/api/docs",
+  "commands": {
+    "generate_check": ["./generate", "--check"],
+    "generate_write": ["./generate", "--write"],
+    "verify": ["python3", "verification/verify_delivery.py", "--base-url", "{base_url}"]
+  },
+  "browser": {
+    "path": "/help",
+    "language": "select[name=language]",
+    "open": "#context-help",
+    "content": "#help-content",
+    "close": "#close-help"
+  },
+  "scope": "Adapter observation bindings for this implementation, not new business requirements. Alternate paths/commands/selectors can be supplied through FIN_EVALUATOR_PROFILE_JSON; unsupported formats require another adapter."
+}

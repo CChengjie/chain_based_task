@@ -23,23 +23,12 @@ func registerFND05(s *state, mux *http.ServeMux) {
 		"report_creation":           "staff.report.create",
 		"branding_publication":      "admin.branding.publish",
 	}
-	selectLanguage := func(r *http.Request) string {
-		language := strings.ToUpper(r.URL.Query().Get("language"))
-		if language == "" {
-			language = strings.ToUpper(r.URL.Query().Get("locale"))
-		}
-		if language != "EN" && language != "ES" && language != "VI" {
-			if cookie, err := r.Cookie("city311_language"); err == nil {
-				language = strings.ToUpper(cookie.Value)
-			}
-		}
-		if language != "EN" && language != "ES" && language != "VI" {
-			language = catalogue.DefaultLanguage
-		}
-		return language
-	}
+	selectLanguage := func(r *http.Request) string { return sysSelectedLanguage(s, r) }
 	mux.HandleFunc("/api/v1/public/help/", func(w http.ResponseWriter, r *http.Request) {
 		if !requireMethod(w, r, http.MethodGet) {
+			return
+		}
+		if sysPublicHelp(s, w, r) {
 			return
 		}
 		key := strings.TrimPrefix(r.URL.Path, "/api/v1/public/help/")
@@ -119,6 +108,9 @@ func vocabularies(language string) map[string]any {
 		"reminder_channel":  {"EMAIL", "IN_APP"},
 		"language":          {"EN", "ES", "VI"},
 		"custom_field_type": {"TEXT", "INTEGER", "DECIMAL", "DATE", "DATETIME", "BOOLEAN", "SINGLE_CHOICE", "MULTI_CHOICE"},
+	}
+	for name, list := range sysVocabularyValues() {
+		values[name] = list
 	}
 	result := map[string]any{}
 	statuses := []map[string]string{}

@@ -61,83 +61,6 @@ func cmpRecordBody(r *http.Request) (map[string]any, bool) {
 	return body.Values, true
 }
 
-func cmpFieldErrors(m cmpModule, values map[string]any, existing map[string]any) []map[string]string {
-	errors := []map[string]string{}
-	known := map[string]bool{}
-	for _, field := range m.Fields {
-		handle, _ := field["handle"].(string)
-		if handle == "" {
-			continue
-		}
-		known[handle] = true
-		active, hasActive := field["active"].(bool)
-		if hasActive && !active {
-			continue
-		}
-		v, supplied := values[handle]
-		if !supplied {
-			v = existing[handle]
-		}
-		pointer := "/values/" + strings.ReplaceAll(strings.ReplaceAll(handle, "~", "~0"), "/", "~1")
-		if v == nil {
-			if field["required"] == true {
-				errors = append(errors, map[string]string{"field": pointer, "code": "REQUIRED"})
-			}
-			continue
-		}
-		typ, _ := field["type"].(string)
-		valid := true
-		switch typ {
-		case "TEXT", "EMAIL", "URL", "DATE", "DATETIME", "SELECT", "USER", "RECORD":
-			_, valid = v.(string)
-		case "INTEGER":
-			number, ok := v.(float64)
-			valid = ok && number == float64(int64(number))
-		case "DECIMAL":
-			_, valid = v.(float64)
-		case "BOOLEAN":
-			_, valid = v.(bool)
-		}
-		if !valid {
-			errors = append(errors, map[string]string{"field": pointer, "code": "INVALID_FORMAT"})
-			continue
-		}
-		if text, ok := v.(string); ok {
-			if min, ok := field["min_length"].(float64); ok && len([]rune(text)) < int(min) {
-				errors = append(errors, map[string]string{"field": pointer, "code": "TOO_SHORT"})
-			}
-			if max, ok := field["max_length"].(float64); ok && len([]rune(text)) > int(max) {
-				errors = append(errors, map[string]string{"field": pointer, "code": "TOO_LONG"})
-			}
-			if typ == "SELECT" {
-				found, active := false, false
-				if options, ok := field["options"].([]any); ok {
-					for _, o := range options {
-						option, ok := o.(map[string]any)
-						if ok && option["value"] == text {
-							found = true
-							active = option["active"] != false
-							break
-						}
-					}
-				}
-				if !found {
-					errors = append(errors, map[string]string{"field": pointer, "code": "INVALID_VALUE"})
-				} else if !active {
-					errors = append(errors, map[string]string{"field": pointer, "code": "INACTIVE_VALUE"})
-				}
-			}
-		}
-	}
-	for key := range values {
-		if !known[key] {
-			pointer := "/values/" + strings.ReplaceAll(strings.ReplaceAll(key, "~", "~0"), "/", "~1")
-			errors = append(errors, map[string]string{"field": pointer, "code": "INVALID_VALUE"})
-		}
-	}
-	return errors
-}
-
 func cmpActiveValues(m cmpModule, values map[string]any) map[string]any {
 	filtered := make(map[string]any, len(values))
 	for key, value := range values {
@@ -160,7 +83,7 @@ func cmpIfMatch(w http.ResponseWriter, r *http.Request, current int) bool {
 		return false
 	}
 	if !regexp.MustCompile(`^"[0-9]+"$`).MatchString(match) {
-		apiErrorCMP(w, 422, "VALIDATION_ERROR", "If-Match must be a quoted decimal", false)
+		apiErrorCMP(w, 428, "EXPECTED_VERSION_REQUIRED", "If-Match must be a quoted decimal", false)
 		return false
 	}
 	n, _ := strconv.Atoi(strings.Trim(match, "\""))
@@ -180,12 +103,16 @@ func handleCMPRecords(s *state, w http.ResponseWriter, r *http.Request, m cmpMod
 		if r.Method == http.MethodGet {
 			s.mu.Lock()
 			items := make([]cmpRecord, 0, len(s.records[m.ID]))
+			actor := cmpActorLocked(s, r)
 			for _, rec := range s.records[m.ID] {
+				if !cmpPermissionAllowedLocked(s, actor, s.modules[m.ID], "read", &rec) {
+					continue
+				}
 				items = append(items, rec)
 			}
 			s.mu.Unlock()
 			sort.Slice(items, func(i, j int) bool { return items[i].ID < items[j].ID })
-			jsonResponse(w, 200, map[string]any{"items": items, "next_page_token": "", "total_count": len(items), "applied_filters": map[string]string{}, "sort": "record_id"})
+			cmpRecordListResponse(s, w, r, m, items)
 			return
 		}
 		if r.Method != http.MethodPost {
@@ -213,12 +140,36 @@ func handleCMPRecords(s *state, w http.ResponseWriter, r *http.Request, m cmpMod
 		now := time.Now().UTC().Format(time.RFC3339Nano)
 		rec := cmpRecord{ID: hex.EncodeToString(idBytes), NamespaceID: m.NamespaceID, ModuleID: m.ID, Values: values, Version: 1, CreatedAt: now, UpdatedAt: now, CreatedBy: actor, UpdatedBy: actor}
 		s.mu.Lock()
+		if issues := cmpRecordFieldErrorsLocked(s, m, values, nil, ""); len(issues) > 0 {
+			s.mu.Unlock()
+			jsonResponse(w, 422, map[string]any{"error": "VALIDATION_ERROR", "message": "invalid record", "retryable": false, "errors": issues})
+			return
+		}
+		if !cmpPermissionAllowedLocked(s, actor, s.modules[m.ID], "create", &rec) {
+			s.mu.Unlock()
+			apiErrorCMP(w, 403, "FORBIDDEN", "record permission required", false)
+			return
+		}
+		prepared, writes, attachmentIssues := cmpAttachmentPrepare(s, m, values, nil, actor)
+		if len(attachmentIssues) > 0 {
+			s.mu.Unlock()
+			jsonResponse(w, 422, map[string]any{"error": "VALIDATION_ERROR", "message": "invalid attachment", "retryable": false, "errors": attachmentIssues})
+			return
+		}
+		if !cmpAttachmentCommit(s, writes) {
+			s.mu.Unlock()
+			apiErrorCMP(w, 500, "INTERNAL_ERROR", "attachment store unavailable", true)
+			return
+		}
+		rec.Values = prepared
 		if s.records[m.ID] == nil {
 			s.records[m.ID] = map[string]cmpRecord{}
 		}
 		s.records[m.ID][rec.ID] = rec
 		s.revisions[rec.ID] = []cmpRevision{{Version: 1, ChangeKind: "CREATED", ChangedBy: actor, ChangedAt: now, Changes: cmpChanges(nil, values)}}
-		s.recordLocked(actor, rec.ID, "record.created", nil)
+		cmpRecordDomainMetadataLocked(s, m, rec, "CREATED")
+		autQueueDomainEventLocked(s, m, rec, "CREATED", actor)
+		s.recordLocked(actor, rec.ID, "record.created", sysRequestAuditMetadata(w, r, map[string]string{"entity_type": "record", "before_values": "{}", "after_values": sysAuditSnapshot(rec)}))
 		s.mu.Unlock()
 		jsonResponse(w, 201, rec)
 		return
@@ -277,9 +228,35 @@ func handleCMPRecords(s *state, w http.ResponseWriter, r *http.Request, m cmpMod
 		apiErrorCMP(w, 404, "NOT_FOUND", "record not found", false)
 		return
 	}
+	operation := "update"
+	if r.Method == http.MethodDelete {
+		operation = "delete"
+	}
+	if !cmpPermissionAllowedLocked(s, actor, s.modules[m.ID], operation, &current) {
+		apiErrorCMP(w, 403, "FORBIDDEN", "record permission required", false)
+		return
+	}
 	if current.Version != rec.Version {
 		jsonResponse(w, 409, map[string]any{"error": "VERSION_CONFLICT", "message": "stale version", "retryable": false, "current_version": current.Version})
 		return
+	}
+	if r.Method == http.MethodPatch {
+		if issues := cmpRecordFieldErrorsLocked(s, m, values, current.Values, id); len(issues) > 0 {
+			jsonResponse(w, 422, map[string]any{"error": "VALIDATION_ERROR", "message": "invalid record", "retryable": false, "errors": issues})
+			return
+		}
+	}
+	if r.Method == http.MethodPatch {
+		prepared, writes, attachmentIssues := cmpAttachmentPrepare(s, m, values, current.Values, actor)
+		if len(attachmentIssues) > 0 {
+			jsonResponse(w, 422, map[string]any{"error": "VALIDATION_ERROR", "message": "invalid attachment", "retryable": false, "errors": attachmentIssues})
+			return
+		}
+		if !cmpAttachmentCommit(s, writes) {
+			apiErrorCMP(w, 500, "INTERNAL_ERROR", "attachment store unavailable", true)
+			return
+		}
+		values = prepared
 	}
 	changes := map[string]map[string]any{}
 	kind := "UPDATED"
@@ -304,7 +281,13 @@ func handleCMPRecords(s *state, w http.ResponseWriter, r *http.Request, m cmpMod
 	}
 	version := rec.Version + 1
 	s.revisions[id] = append(s.revisions[id], cmpRevision{Version: version, ChangeKind: kind, ChangedBy: actor, ChangedAt: now, Changes: changes})
-	s.recordLocked(actor, id, "record."+strings.ToLower(kind), nil)
+	cmpRecordDomainMetadataLocked(s, m, current, kind)
+	autQueueDomainEventLocked(s, m, current, kind, actor)
+	afterAudit := sysAuditSnapshot(current)
+	if kind == "DELETED" {
+		afterAudit = "{}"
+	}
+	s.recordLocked(actor, id, "record."+strings.ToLower(kind), sysRequestAuditMetadata(w, r, map[string]string{"entity_type": "record", "before_values": sysAuditSnapshot(rec), "after_values": afterAudit}))
 	if kind == "DELETED" {
 		w.WriteHeader(http.StatusNoContent)
 	} else {

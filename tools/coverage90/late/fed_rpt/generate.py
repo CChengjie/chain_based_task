@@ -59,7 +59,7 @@ def rpt():
  b.case('audit-manager','3.3','role_audit',role='manager',expect='Manager authenticated list/export includes own-department event and excludes seeded foreign event.')
  b.case('audit-admin','3.4','role_audit',role='admin',expect='Administrator list/export includes both department canary events.')
  for field in ['entity','event','actor','source_channel','utc_range']:
-  b.case('audit-filter-'+field,'3.5','audit_filter',field=field,expect='Known matching and nonmatching audit rows: filter must retain match and omit nonmatch.')
+  b.case('audit-filter-'+field,'3.5','audit_filter',field=field,contract='relational' if field=='source_channel' else 'invariant',expect=('One real event: its actual source-channel query retains the ID and the complementary legal channel omits it; ignored filtering fails.' if field=='source_channel' else 'Known matching and nonmatching audit rows: filter must retain match and omit nonmatch.'))
  b.case('audit-immutable','3.6','audit_immutable',contract='relational',expect='PATCH and DELETE audit event cannot mutate/delete event, then normalized GET equals pre-state.')
  for event in ['create','update','status_transition','assignment','collaborator_change','note','attachment','reminder','category_change','custom_field_definition','workflow_activation','workflow_execution','identity_link','identifier_change','password_reset','origin_class_override','email_send','report_export','data_export']:
   b.case('audit-family-'+event,'3.7','audit_family',event=event,expect='Trigger accepted public event and find corresponding newly-created audit event; inapplicable event requires explicit source-defined applicability binding.')

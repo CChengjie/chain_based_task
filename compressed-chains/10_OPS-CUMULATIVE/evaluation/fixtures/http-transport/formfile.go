@@ -1,0 +1,3 @@
+package main
+import("net/http";"encoding/json";"encoding/base64";"io";"os")
+func main(){http.HandleFunc("/",func(w http.ResponseWriter,r *http.Request){ if r.URL.Path=="/raw" { b,_:=io.ReadAll(r.Body);json.NewEncoder(w).Encode(map[string]any{"raw_base64":base64.StdEncoding.EncodeToString(b),"headers":r.Header});return }; f,h,e:=r.FormFile("file");if e!=nil{w.WriteHeader(422);json.NewEncoder(w).Encode(map[string]any{"error":e.Error(),"headers":r.Header});return};defer f.Close();b,_:=io.ReadAll(f);json.NewEncoder(w).Encode(map[string]any{"filename":h.Filename,"body":string(b),"headers":r.Header})});http.ListenAndServe(os.Args[1],nil)}

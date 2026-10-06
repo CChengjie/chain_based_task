@@ -1,0 +1,233 @@
+{
+  "schema": "fin-independent-static-coverage-audit-v1",
+  "task_id": "11_FIN-CUMULATIVE",
+  "audit_date": "2026-10-05",
+  "audit_scope": "read-only static source/case/DAG review; no product execution; only this review artefact written",
+  "product_score": null,
+  "runtime_pass_rate": null,
+  "counts": {
+    "current_main": {
+      "direct": 28,
+      "total": 31,
+      "rate": 90.32
+    },
+    "cumulative_main": {
+      "direct": 1835,
+      "total": 2015,
+      "rate": 91.07
+    },
+    "fin_annex": {
+      "direct": 40,
+      "total": 42,
+      "rate": 95.24
+    }
+  },
+  "definition_counts": {
+    "cases_all": 1051,
+    "current_cases": 6,
+    "current_assertions": 31,
+    "ordinary_assertions": 3668,
+    "lifecycle_assertions": 3,
+    "declared_total_assertions": 3671
+  },
+  "current_assertion_contract_types": {
+    "invariant": 11,
+    "relational": 10,
+    "exact": 6,
+    "normalized": 4
+  },
+  "independent_checks": {
+    "direct_source_refs_recomputed_from_workorder_refs_source_provisions_and_annex_refs": true,
+    "all_ledger_has_direct_case_flags_match_recomputed_refs": true,
+    "no_dangling_FIN_DAG_target_or_assertion_refs": true,
+    "all_twelve_authoritative_source_hashes_match": true,
+    "all_current_assertions_have_contract_type_rule_and_executable_callable": true,
+    "all_31_current_assertions_have_judgment_and_expected_outcome_in_FIN_case_list": true,
+    "all_42_FIN_annex_locators_enter_DAG_with_separate_namespace": true
+  },
+  "main_without_direct_case": [
+    {
+      "locator": "1.3",
+      "classification": "definition_no_standalone_outcome",
+      "reason": "Work-order precedence rule; no artificial independent product assertion."
+    },
+    {
+      "locator": "5.5",
+      "classification": "definition_no_standalone_outcome",
+      "reason": "Implementation choices remain open subject to stated contracts; no artificial independent behavior point."
+    },
+    {
+      "locator": "2.12",
+      "classification": "planned_missing_predicate",
+      "reason": "No declared egress observation proving deterministic operation does not contact undeclared public-internet services."
+    }
+  ],
+  "annex_without_direct_case": [
+    {
+      "locator": "3.4",
+      "classification": "planned_missing_predicate",
+      "reason": "No bound genuine required-migration-unavailable observation with expected non-200 health."
+    },
+    {
+      "locator": "3.12",
+      "classification": "planned_missing_predicate",
+      "reason": "Undeclared public-internet egress observation not bound."
+    }
+  ],
+  "per_source": [
+    {
+      "source_task": "01_FND-CUMULATIVE",
+      "role": "inherited",
+      "locators": 178,
+      "direct_case_locators": 163,
+      "direct_case_rate": 91.57
+    },
+    {
+      "source_task": "02_SYS-CUMULATIVE",
+      "role": "inherited",
+      "locators": 417,
+      "direct_case_locators": 377,
+      "direct_case_rate": 90.41
+    },
+    {
+      "source_task": "03_DATA-CUMULATIVE",
+      "role": "inherited",
+      "locators": 282,
+      "direct_case_locators": 254,
+      "direct_case_rate": 90.07
+    },
+    {
+      "source_task": "04_CMP-CUMULATIVE",
+      "role": "inherited",
+      "locators": 280,
+      "direct_case_locators": 249,
+      "direct_case_rate": 88.93
+    },
+    {
+      "source_task": "05_AUT-CUMULATIVE",
+      "role": "inherited",
+      "locators": 486,
+      "direct_case_locators": 438,
+      "direct_case_rate": 90.12
+    },
+    {
+      "source_task": "06_FED-CUMULATIVE",
+      "role": "inherited",
+      "locators": 70,
+      "direct_case_locators": 68,
+      "direct_case_rate": 97.14
+    },
+    {
+      "source_task": "07_RPT-CUMULATIVE",
+      "role": "inherited",
+      "locators": 89,
+      "direct_case_locators": 86,
+      "direct_case_rate": 96.63
+    },
+    {
+      "source_task": "08_WEB-CUMULATIVE",
+      "role": "inherited",
+      "locators": 98,
+      "direct_case_locators": 95,
+      "direct_case_rate": 96.94
+    },
+    {
+      "source_task": "09_C311-CUMULATIVE",
+      "role": "inherited",
+      "locators": 39,
+      "direct_case_locators": 35,
+      "direct_case_rate": 89.74
+    },
+    {
+      "source_task": "10_OPS-CUMULATIVE",
+      "role": "inherited",
+      "locators": 45,
+      "direct_case_locators": 42,
+      "direct_case_rate": 93.33
+    },
+    {
+      "source_task": "11_FIN-CUMULATIVE",
+      "role": "delta",
+      "locators": 31,
+      "direct_case_locators": 28,
+      "direct_case_rate": 90.32
+    },
+    {
+      "source_task": "11_FIN-CUMULATIVE::FIN-ANNEX",
+      "role": "annex",
+      "locators": 42,
+      "direct_case_locators": 40,
+      "direct_case_rate": 95.24
+    }
+  ],
+  "single_sources_below_90": [
+    {
+      "source_task": "04_CMP-CUMULATIVE",
+      "role": "inherited",
+      "locators": 280,
+      "direct_case_locators": 249,
+      "direct_case_rate": 88.93
+    },
+    {
+      "source_task": "09_C311-CUMULATIVE",
+      "role": "inherited",
+      "locators": 39,
+      "direct_case_locators": 35,
+      "direct_case_rate": 89.74
+    }
+  ],
+  "case90_gate_interpretation": "Strictly >90% for current main and cumulative main; annex independently reported. This does not require every inherited source individually >90%.",
+  "semantic_complete_coverage": "not_certified",
+  "limitations": [
+    {
+      "id": "FIN-INDEPENDENT-REGEN-BYTE-001",
+      "assertion_id": "fin-regeneration.stable",
+      "declared_contract": "normalized",
+      "actual_oracle": "Exact SHA-256 equality of the five shipped/generated artefact bytes before and after two regenerations.",
+      "implication": "Proves byte repeatability for the default adapter, but does not normalize JSON field order, whitespace, or non-business generation instants for semantically equivalent heterogeneous outputs. Do not claim general semantic equivalence closure."
+    },
+    {
+      "id": "FIN-INDEPENDENT-EXPECTED-001",
+      "actual_definition": "case-inventory retains matcher PASS predicates and rule text; FIN-case-list gives textual expected outcomes, while probe.py implements the concrete oracle.",
+      "implication": "Judgment/expected inventory is present for all 31 assertions; a reviewed complete required-predicate/assertion closure is still absent."
+    },
+    {
+      "id": "FIN-INDEPENDENT-PARTIAL-001",
+      "scope": "Dynamic nested API families, operation-specific client type semantics, every browser translation/help key, exhaustive runtime-input/limitation truthfulness, all response/body secrecy and all migrated business state remain bounded observations."
+    },
+    {
+      "id": "FIN-INDEPENDENT-NO-SCORE-001",
+      "scope": "Static direct association rates, source hashes and DAG links neither prove product pass rates nor reuse any predecessor PASS receipt."
+    }
+  ],
+  "evidence_bindings": {
+    "current_workorder": {
+      "path": "specification-first/episodes/C311-REF-FIN/R/work-order.md",
+      "sha256": "cca1a6318b6a599a32a81409968380b167668ce2218694b03e47c9f4dec9d47e"
+    },
+    "current_annex": {
+      "path": "specification-first/episodes/C311-REF-FIN/annexes/final-delivery-contract.md",
+      "sha256": "a8c5394953ad5931826a60d2b6f0c478092deb17289e688140e08b09f6823e10"
+    },
+    "current_probe": {
+      "path": "compressed-chains/11_FIN-CUMULATIVE/evaluation/runtime/late/fin/probe.py",
+      "sha256": "93d3aeb75287e8df6f3c25e3d3acb47b26d11631a08f3a61b3cef3098d6dba82"
+    },
+    "cases": {
+      "path": "compressed-chains/11_FIN-CUMULATIVE/evaluation/config/cases.json",
+      "sha256": "a6592ab4214041dbce02f357c7550ae319bac3140f2df68911b599daeb7555e5"
+    },
+    "DAG": {
+      "path": "compressed-chains/11_FIN-CUMULATIVE/R/contract-dag.yaml",
+      "sha256": "8837844fa8282c90468f60fda3fc28bf5834a310c27b7f4544272ac6cf1a8209"
+    },
+    "case90_summary": {
+      "path": "compressed-chains/11_FIN-CUMULATIVE/evaluation/review/FIN-case90-summary.json",
+      "sha256": "da1e42e9cea951697be2fc4ea3e95009de35dddf0f0afc1cb8bc8fb5d3b3314d"
+    },
+    "boundary_document": {
+      "path": "docs/evaluation-supplements/FIN-EVAL-BOUNDARIES-001.md",
+      "sha256": "535216c4767b25a27dce5ffe04fe8700f7fbe3658d27c23de37030cb35bc3df6"
+    }
+  }
+}

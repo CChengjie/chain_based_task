@@ -2,6 +2,8 @@
 
 Status: current delivery
 
+Work order version: 2026.2
+
 The City requires the complete server foundation for City311: a source-built server component, its persistent PostgreSQL deployment, the operational diagnostics that must be in place before business APIs are introduced, a repeatable migration and provisioning foundation, and the localised public help and vocabulary on which the portal will be built. This work order, the accompanying B documents, the runtime documents, and the annex form the complete specification for this delivery.
 
 The supplied runtime selects the application origin, the listen address, the database names and credentials, the value of `DATABASE_URL`, and the logging and metrics values used in this delivery. The City has also supplied its public translation catalogue as `annexes/translation-catalogue.json`.
@@ -74,7 +76,7 @@ The supplied runtime selects the application origin, the listen address, the dat
 
 ## 4. Startup configuration
 
-**4.1** The application MUST read the following active inputs when its process starts:
+**4.1** The application MUST read the following active inputs when its process starts. Each row is independently addressable by input name.
 
 | Input | Required form |
 | --- | --- |
@@ -201,7 +203,11 @@ The supplied runtime selects the application origin, the listen address, the dat
 
 **8.7** The applicable counter value MUST increase after the application completes an HTTP request.
 
-**8.8** A `path` label MUST use a bounded route value and MUST NOT contain a query string or unmatched caller-supplied path.
+**8.8** A metrics `path` label:
+
+**(a)** MUST use a bounded route value; and
+
+**(b)** MUST NOT contain a query string or unmatched caller-supplied path.
 
 **8.9** Metric names, values, and labels MUST exclude runtime credentials, connection strings, request bodies, cookie values, authorization values, and constituent-supplied data.
 
@@ -249,7 +255,7 @@ The supplied runtime selects the application origin, the listen address, the dat
 
 **12.3** `EN` MUST be the default and fallback language.
 
-**12.4** The application MUST expose public `GET /api/v1/public/help/{help_key}` for each help key in this table.
+**12.4** The application MUST expose public `GET /api/v1/public/help/{help_key}` for each help key in this table. Each row is independently addressable by help key.
 
 | Help key | Catalogue context key | Surface |
 | --- | --- | --- |
@@ -286,7 +292,7 @@ The supplied runtime selects the application origin, the listen address, the dat
 
 **12.9** A vocabulary response MUST use HTTP 200 and UTF-8 JSON containing `language` and `vocabularies`.
 
-**12.10** `vocabularies` MUST contain exactly these members, each listing its values in the order shown.
+**12.10** `vocabularies` MUST contain exactly these members, each listing its values in the order shown. Each row is independently addressable by vocabulary key.
 
 | Vocabulary key | Values |
 | --- | --- |
@@ -313,7 +319,11 @@ The supplied runtime selects the application origin, the listen address, the dat
 
 **12.17** A help or vocabulary response's `language` MUST identify the selected language.
 
-**12.18** When the catalogue has no text in the selected language, the application MUST return the English text and identify `EN` as its `content_language` or `label_language`.
+**12.18** When the catalogue has no text in the selected language:
+
+**(a)** the application MUST return the English text; and
+
+**(b)** the application MUST identify `EN` as its `content_language` or `label_language`.
 
 **12.19** The application MUST expose public `PATCH /api/v1/preferences/language` accepting a JSON body containing `language`.
 

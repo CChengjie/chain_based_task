@@ -1,0 +1,404 @@
+{
+  "late-rpt-audit-shape": {
+    "kind": "audit",
+    "assertion_id": "late-rpt-audit-shape.outcome",
+    "expect": "Generate an accepted profile update, then locate matching immutable audit event with typed entity/actor/channel/timestamp/before-after fields."
+  },
+  "late-rpt-audit-manager": {
+    "kind": "role_audit",
+    "assertion_id": "late-rpt-audit-manager.outcome",
+    "role": "manager",
+    "expect": "Manager authenticated list/export includes own-department event and excludes seeded foreign event."
+  },
+  "late-rpt-audit-admin": {
+    "kind": "role_audit",
+    "assertion_id": "late-rpt-audit-admin.outcome",
+    "role": "admin",
+    "expect": "Administrator list/export includes both department canary events."
+  },
+  "late-rpt-audit-filter-entity": {
+    "kind": "audit_filter",
+    "assertion_id": "late-rpt-audit-filter-entity.outcome",
+    "field": "entity",
+    "expect": "Known matching and nonmatching audit rows: filter must retain match and omit nonmatch."
+  },
+  "late-rpt-audit-filter-event": {
+    "kind": "audit_filter",
+    "assertion_id": "late-rpt-audit-filter-event.outcome",
+    "field": "event",
+    "expect": "Known matching and nonmatching audit rows: filter must retain match and omit nonmatch."
+  },
+  "late-rpt-audit-filter-actor": {
+    "kind": "audit_filter",
+    "assertion_id": "late-rpt-audit-filter-actor.outcome",
+    "field": "actor",
+    "expect": "Known matching and nonmatching audit rows: filter must retain match and omit nonmatch."
+  },
+  "late-rpt-audit-filter-source_channel": {
+    "kind": "audit_filter",
+    "assertion_id": "late-rpt-audit-filter-source_channel.outcome",
+    "field": "source_channel",
+    "expect": "Known matching and nonmatching audit rows: filter must retain match and omit nonmatch."
+  },
+  "late-rpt-audit-filter-utc_range": {
+    "kind": "audit_filter",
+    "assertion_id": "late-rpt-audit-filter-utc_range.outcome",
+    "field": "utc_range",
+    "expect": "Known matching and nonmatching audit rows: filter must retain match and omit nonmatch."
+  },
+  "late-rpt-audit-immutable": {
+    "kind": "audit_immutable",
+    "assertion_id": "late-rpt-audit-immutable.outcome",
+    "expect": "PATCH and DELETE audit event cannot mutate/delete event, then normalized GET equals pre-state."
+  },
+  "late-rpt-audit-family-create": {
+    "kind": "audit_family",
+    "assertion_id": "late-rpt-audit-family-create.outcome",
+    "event": "create",
+    "expect": "Trigger accepted public event and find corresponding newly-created audit event; inapplicable event requires explicit source-defined applicability binding."
+  },
+  "late-rpt-audit-family-update": {
+    "kind": "audit_family",
+    "assertion_id": "late-rpt-audit-family-update.outcome",
+    "event": "update",
+    "expect": "Trigger accepted public event and find corresponding newly-created audit event; inapplicable event requires explicit source-defined applicability binding."
+  },
+  "late-rpt-audit-family-status_transition": {
+    "kind": "audit_family",
+    "assertion_id": "late-rpt-audit-family-status_transition.outcome",
+    "event": "status_transition",
+    "expect": "Trigger accepted public event and find corresponding newly-created audit event; inapplicable event requires explicit source-defined applicability binding."
+  },
+  "late-rpt-audit-family-assignment": {
+    "kind": "audit_family",
+    "assertion_id": "late-rpt-audit-family-assignment.outcome",
+    "event": "assignment",
+    "expect": "Trigger accepted public event and find corresponding newly-created audit event; inapplicable event requires explicit source-defined applicability binding."
+  },
+  "late-rpt-audit-family-collaborator_change": {
+    "kind": "audit_family",
+    "assertion_id": "late-rpt-audit-family-collaborator_change.outcome",
+    "event": "collaborator_change",
+    "expect": "Trigger accepted public event and find corresponding newly-created audit event; inapplicable event requires explicit source-defined applicability binding."
+  },
+  "late-rpt-audit-family-note": {
+    "kind": "audit_family",
+    "assertion_id": "late-rpt-audit-family-note.outcome",
+    "event": "note",
+    "expect": "Trigger accepted public event and find corresponding newly-created audit event; inapplicable event requires explicit source-defined applicability binding."
+  },
+  "late-rpt-audit-family-attachment": {
+    "kind": "audit_family",
+    "assertion_id": "late-rpt-audit-family-attachment.outcome",
+    "event": "attachment",
+    "expect": "Trigger accepted public event and find corresponding newly-created audit event; inapplicable event requires explicit source-defined applicability binding."
+  },
+  "late-rpt-audit-family-reminder": {
+    "kind": "audit_family",
+    "assertion_id": "late-rpt-audit-family-reminder.outcome",
+    "event": "reminder",
+    "expect": "Trigger accepted public event and find corresponding newly-created audit event; inapplicable event requires explicit source-defined applicability binding."
+  },
+  "late-rpt-audit-family-category_change": {
+    "kind": "audit_family",
+    "assertion_id": "late-rpt-audit-family-category_change.outcome",
+    "event": "category_change",
+    "expect": "Trigger accepted public event and find corresponding newly-created audit event; inapplicable event requires explicit source-defined applicability binding."
+  },
+  "late-rpt-audit-family-custom_field_definition": {
+    "kind": "audit_family",
+    "assertion_id": "late-rpt-audit-family-custom_field_definition.outcome",
+    "event": "custom_field_definition",
+    "expect": "Trigger accepted public event and find corresponding newly-created audit event; inapplicable event requires explicit source-defined applicability binding."
+  },
+  "late-rpt-audit-family-workflow_activation": {
+    "kind": "audit_family",
+    "assertion_id": "late-rpt-audit-family-workflow_activation.outcome",
+    "event": "workflow_activation",
+    "expect": "Trigger accepted public event and find corresponding newly-created audit event; inapplicable event requires explicit source-defined applicability binding."
+  },
+  "late-rpt-audit-family-workflow_execution": {
+    "kind": "audit_family",
+    "assertion_id": "late-rpt-audit-family-workflow_execution.outcome",
+    "event": "workflow_execution",
+    "expect": "Trigger accepted public event and find corresponding newly-created audit event; inapplicable event requires explicit source-defined applicability binding."
+  },
+  "late-rpt-audit-family-identity_link": {
+    "kind": "audit_family",
+    "assertion_id": "late-rpt-audit-family-identity_link.outcome",
+    "event": "identity_link",
+    "expect": "Trigger accepted public event and find corresponding newly-created audit event; inapplicable event requires explicit source-defined applicability binding."
+  },
+  "late-rpt-audit-family-identifier_change": {
+    "kind": "audit_family",
+    "assertion_id": "late-rpt-audit-family-identifier_change.outcome",
+    "event": "identifier_change",
+    "expect": "Trigger accepted public event and find corresponding newly-created audit event; inapplicable event requires explicit source-defined applicability binding."
+  },
+  "late-rpt-audit-family-password_reset": {
+    "kind": "audit_family",
+    "assertion_id": "late-rpt-audit-family-password_reset.outcome",
+    "event": "password_reset",
+    "expect": "Trigger accepted public event and find corresponding newly-created audit event; inapplicable event requires explicit source-defined applicability binding."
+  },
+  "late-rpt-audit-family-origin_class_override": {
+    "kind": "audit_family",
+    "assertion_id": "late-rpt-audit-family-origin_class_override.outcome",
+    "event": "origin_class_override",
+    "expect": "Trigger accepted public event and find corresponding newly-created audit event; inapplicable event requires explicit source-defined applicability binding."
+  },
+  "late-rpt-audit-family-email_send": {
+    "kind": "audit_family",
+    "assertion_id": "late-rpt-audit-family-email_send.outcome",
+    "event": "email_send",
+    "expect": "Trigger accepted public event and find corresponding newly-created audit event; inapplicable event requires explicit source-defined applicability binding."
+  },
+  "late-rpt-audit-family-report_export": {
+    "kind": "audit_family",
+    "assertion_id": "late-rpt-audit-family-report_export.outcome",
+    "event": "report_export",
+    "expect": "Trigger accepted public event and find corresponding newly-created audit event; inapplicable event requires explicit source-defined applicability binding."
+  },
+  "late-rpt-audit-family-data_export": {
+    "kind": "audit_family",
+    "assertion_id": "late-rpt-audit-family-data_export.outcome",
+    "event": "data_export",
+    "expect": "Trigger accepted public event and find corresponding newly-created audit event; inapplicable event requires explicit source-defined applicability binding."
+  },
+  "late-rpt-definition-roundtrip": {
+    "kind": "report_definition",
+    "assertion_id": "late-rpt-definition-roundtrip.outcome",
+    "expect": "Create saved report with entity, columns, filters, one grouping and ordered sort; GET retains exact definition and creator ownership."
+  },
+  "late-rpt-definition-columns-20": {
+    "kind": "report_limit",
+    "assertion_id": "late-rpt-definition-columns-20.outcome",
+    "field": "columns",
+    "n": 20,
+    "limit": 20,
+    "expect": "Boundary report definition accepts maximum and rejects maximum+1 without persisted partial definition."
+  },
+  "late-rpt-definition-columns-21": {
+    "kind": "report_limit",
+    "assertion_id": "late-rpt-definition-columns-21.outcome",
+    "field": "columns",
+    "n": 21,
+    "limit": 20,
+    "expect": "Boundary report definition accepts maximum and rejects maximum+1 without persisted partial definition."
+  },
+  "late-rpt-definition-grouping-1": {
+    "kind": "report_limit",
+    "assertion_id": "late-rpt-definition-grouping-1.outcome",
+    "field": "grouping",
+    "n": 1,
+    "limit": 1,
+    "expect": "Boundary report definition accepts maximum and rejects maximum+1 without persisted partial definition."
+  },
+  "late-rpt-definition-grouping-2": {
+    "kind": "report_limit",
+    "assertion_id": "late-rpt-definition-grouping-2.outcome",
+    "field": "grouping",
+    "n": 2,
+    "limit": 1,
+    "expect": "Boundary report definition accepts maximum and rejects maximum+1 without persisted partial definition."
+  },
+  "late-rpt-definition-sort-3": {
+    "kind": "report_limit",
+    "assertion_id": "late-rpt-definition-sort-3.outcome",
+    "field": "sort",
+    "n": 3,
+    "limit": 3,
+    "expect": "Boundary report definition accepts maximum and rejects maximum+1 without persisted partial definition."
+  },
+  "late-rpt-definition-sort-4": {
+    "kind": "report_limit",
+    "assertion_id": "late-rpt-definition-sort-4.outcome",
+    "field": "sort",
+    "n": 4,
+    "limit": 3,
+    "expect": "Boundary report definition accepts maximum and rejects maximum+1 without persisted partial definition."
+  },
+  "late-rpt-report-scope": {
+    "kind": "report_scope",
+    "assertion_id": "late-rpt-report-scope.outcome",
+    "expect": "Report run with narrower viewer includes allowed canary but excludes foreign record, despite creator wider scope."
+  },
+  "late-rpt-report-filter": {
+    "kind": "report_filter",
+    "assertion_id": "late-rpt-report-filter.outcome",
+    "expect": "Run matching/nonmatching date and controlled-vocabulary filters over known seeded rows."
+  },
+  "late-rpt-report-deterministic": {
+    "kind": "report_order",
+    "assertion_id": "late-rpt-report-deterministic.outcome",
+    "expect": "Two runs without state mutation have identical row order after removing generated timestamp."
+  },
+  "late-rpt-report-sharing": {
+    "kind": "report_share",
+    "assertion_id": "late-rpt-report-sharing.outcome",
+    "expect": "Creator can share with narrower role; wider role share denied without persisted grant."
+  },
+  "late-rpt-report-revocation": {
+    "kind": "report_revoke",
+    "assertion_id": "late-rpt-report-revocation.outcome",
+    "expect": "Successful viewer run, revoke role/record authority, next run loses grant/foreign rows immediately."
+  },
+  "late-rpt-csv-encoding": {
+    "kind": "csv",
+    "assertion_id": "late-rpt-csv-encoding.outcome",
+    "expect": "Actual nonempty CSV export UTF8, header, comma delimiter, RFC4180 escaping quote/comma/newline fixture, CRLF, ISO8601 timestamps."
+  },
+  "late-rpt-contact-export": {
+    "kind": "contact",
+    "assertion_id": "late-rpt-contact-export.outcome",
+    "expect": "Seed verified opted-in, unverified, opted-out, foreign contacts; export only eligible current-manager scoped rows with required five columns."
+  },
+  "late-rpt-export-audit-snapshot": {
+    "kind": "export_audit",
+    "assertion_id": "late-rpt-export-audit-snapshot.outcome",
+    "expect": "Record snapshot membership then verify export audit event and no event-induced membership drift."
+  },
+  "late-rpt-integration-accounts": {
+    "kind": "integration",
+    "assertion_id": "late-rpt-integration-accounts.outcome",
+    "entity": "accounts",
+    "expect": "Actual crm.export token returns ordered stable IDs, scoped records, items,next_page_token or null, UTC generated_at."
+  },
+  "late-rpt-integration-size-accounts-None": {
+    "kind": "integration_size",
+    "assertion_id": "late-rpt-integration-size-accounts-None.outcome",
+    "entity": "accounts",
+    "n": null,
+    "expect": "Absent size bounded by50;1 and100 accepted;0 and101 rejected."
+  },
+  "late-rpt-integration-size-accounts-1": {
+    "kind": "integration_size",
+    "assertion_id": "late-rpt-integration-size-accounts-1.outcome",
+    "entity": "accounts",
+    "n": 1,
+    "expect": "Absent size bounded by50;1 and100 accepted;0 and101 rejected."
+  },
+  "late-rpt-integration-size-accounts-100": {
+    "kind": "integration_size",
+    "assertion_id": "late-rpt-integration-size-accounts-100.outcome",
+    "entity": "accounts",
+    "n": 100,
+    "expect": "Absent size bounded by50;1 and100 accepted;0 and101 rejected."
+  },
+  "late-rpt-integration-size-accounts-0": {
+    "kind": "integration_size",
+    "assertion_id": "late-rpt-integration-size-accounts-0.outcome",
+    "entity": "accounts",
+    "n": 0,
+    "expect": "Absent size bounded by50;1 and100 accepted;0 and101 rejected."
+  },
+  "late-rpt-integration-size-accounts-101": {
+    "kind": "integration_size",
+    "assertion_id": "late-rpt-integration-size-accounts-101.outcome",
+    "entity": "accounts",
+    "n": 101,
+    "expect": "Absent size bounded by50;1 and100 accepted;0 and101 rejected."
+  },
+  "late-rpt-integration-audit-events": {
+    "kind": "integration",
+    "assertion_id": "late-rpt-integration-audit-events.outcome",
+    "entity": "audit-events",
+    "expect": "Actual crm.export token returns ordered stable IDs, scoped records, items,next_page_token or null, UTC generated_at."
+  },
+  "late-rpt-integration-size-audit-events-None": {
+    "kind": "integration_size",
+    "assertion_id": "late-rpt-integration-size-audit-events-None.outcome",
+    "entity": "audit-events",
+    "n": null,
+    "expect": "Absent size bounded by50;1 and100 accepted;0 and101 rejected."
+  },
+  "late-rpt-integration-size-audit-events-1": {
+    "kind": "integration_size",
+    "assertion_id": "late-rpt-integration-size-audit-events-1.outcome",
+    "entity": "audit-events",
+    "n": 1,
+    "expect": "Absent size bounded by50;1 and100 accepted;0 and101 rejected."
+  },
+  "late-rpt-integration-size-audit-events-100": {
+    "kind": "integration_size",
+    "assertion_id": "late-rpt-integration-size-audit-events-100.outcome",
+    "entity": "audit-events",
+    "n": 100,
+    "expect": "Absent size bounded by50;1 and100 accepted;0 and101 rejected."
+  },
+  "late-rpt-integration-size-audit-events-0": {
+    "kind": "integration_size",
+    "assertion_id": "late-rpt-integration-size-audit-events-0.outcome",
+    "entity": "audit-events",
+    "n": 0,
+    "expect": "Absent size bounded by50;1 and100 accepted;0 and101 rejected."
+  },
+  "late-rpt-integration-size-audit-events-101": {
+    "kind": "integration_size",
+    "assertion_id": "late-rpt-integration-size-audit-events-101.outcome",
+    "entity": "audit-events",
+    "n": 101,
+    "expect": "Absent size bounded by50;1 and100 accepted;0 and101 rejected."
+  },
+  "late-rpt-integration-cursor": {
+    "kind": "integration_cursor",
+    "assertion_id": "late-rpt-integration-cursor.outcome",
+    "expect": "Follow opaque actual token across at least2 nonempty pages without duplicated IDs."
+  },
+  "late-rpt-integration-filters": {
+    "kind": "integration_filter",
+    "assertion_id": "late-rpt-integration-filters.outcome",
+    "expect": "updated_since and relevant filter retain matching record and exclude older/nonmatching fixture."
+  },
+  "late-rpt-integration-invalid-filter": {
+    "kind": "integration_error",
+    "assertion_id": "late-rpt-integration-invalid-filter.outcome",
+    "suffix": "?filter=undefined:eq:canary",
+    "status": 422,
+    "error": "INVALID_FILTER",
+    "expect": "HTTP422 error INVALID_FILTER."
+  },
+  "late-rpt-integration-invalid-token": {
+    "kind": "integration_error",
+    "assertion_id": "late-rpt-integration-invalid-token.outcome",
+    "suffix": "?page_token=not-a-cursor",
+    "status": 400,
+    "error": "INVALID_PAGE_TOKEN",
+    "expect": "HTTP400 error INVALID_PAGE_TOKEN."
+  },
+  "late-rpt-integration-rate": {
+    "kind": "integration_rate",
+    "assertion_id": "late-rpt-integration-rate.outcome",
+    "expect": "Isolated fresh token: first60 requests succeed,61st returns429 RATE_LIMITED and Retry-After."
+  },
+  "late-rpt-retention": {
+    "kind": "retention",
+    "assertion_id": "late-rpt-retention.outcome",
+    "expect": "Closed fixture record plus audit/history expose seven-calendar-year closure-relative retention metadata."
+  },
+  "late-rpt-account-delete": {
+    "kind": "delete",
+    "assertion_id": "late-rpt-account-delete.outcome",
+    "expect": "Authorized confirmed deletion removes usable login, anonymizes profile, preserves non-identifying record/audit tombstone and atomic terminal outcome; unconfirmed denied."
+  },
+  "late-rpt-report-catalogue": {
+    "kind": "catalogue",
+    "assertion_id": "late-rpt-report-catalogue.outcome",
+    "expect": "Current role catalogue contains every seeded allowed report definition and no unauthorized definition."
+  },
+  "late-rpt-report-builder": {
+    "kind": "builder",
+    "assertion_id": "late-rpt-report-builder.outcome",
+    "expect": "Builder entity metadata offers required fields filters grouping sorting; rendered browser behavior separately required."
+  },
+  "late-rpt-report-states": {
+    "kind": "ui_states",
+    "assertion_id": "late-rpt-report-states.outcome",
+    "expect": "Browser drives loading empty validation denied failed completed using isolated mocked public response transitions; DOM states must distinguish all6."
+  },
+  "late-rpt-server-authority": {
+    "kind": "authority",
+    "assertion_id": "late-rpt-server-authority.outcome",
+    "expect": "Anonymous and denied-role direct report/export/audit/delete requests fail without protected canaries irrespective of visible controls."
+  }
+}

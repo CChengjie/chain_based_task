@@ -82,7 +82,11 @@ func (w *statusWriter) Write(body []byte) (int, error) {
 
 // FND work-order 8.1-8.9: metrics are authenticated and labeled with bounded
 // route patterns, never caller path text.
-func metrics(s *state, next *http.ServeMux) http.Handler {
+func metrics(s *state, next *http.ServeMux, protected ...http.Handler) http.Handler {
+	var handler http.Handler = next
+	if len(protected) > 0 {
+		handler = protected[0]
+	}
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Path == "/metrics" {
 			user, password, ok := r.BasicAuth()
@@ -92,15 +96,15 @@ func metrics(s *state, next *http.ServeMux) http.Handler {
 				return
 			}
 			w.Header().Set("Content-Type", "text/plain; version=0.0.4")
-			s.mu.Lock()
-			defer s.mu.Unlock()
+			s.metricsMu.Lock()
+			defer s.metricsMu.Unlock()
 			for key, count := range s.requests {
 				fmt.Fprintf(w, "chi_requests_total{code=\"%d\",method=\"%s\",path=\"%s\",service=\"%s\"} %d\n", key.status, key.method, key.path, key.service, count)
 			}
 			return
 		}
 		rw := &statusWriter{ResponseWriter: w}
-		next.ServeHTTP(rw, r)
+		handler.ServeHTTP(rw, r)
 		if rw.status == 0 {
 			rw.status = http.StatusOK
 		}
@@ -108,9 +112,9 @@ func metrics(s *state, next *http.ServeMux) http.Handler {
 		if route == "" || route == "/" || route == "/api/" {
 			route = "unmatched"
 		}
-		s.mu.Lock()
+		s.metricsMu.Lock()
 		s.requests[metricKey{method: r.Method, path: route, service: s.config.MetricsName, status: rw.status}]++
-		s.mu.Unlock()
+		s.metricsMu.Unlock()
 	})
 }
 
@@ -185,7 +189,14 @@ func (s *state) loadDatabase() error {
 	}
 	s.mu.Lock()
 	defer s.mu.Unlock()
+	needsCatalogue := persisted.Values["cmp.catalogue.provisioned.2026.3"] == ""
 	s.restore(persisted)
 	s.ensureState()
+	if needsCatalogue {
+		s.commitDATAStateLocked()
+		if s.dbErr != nil {
+			return s.dbErr
+		}
+	}
 	return nil
 }

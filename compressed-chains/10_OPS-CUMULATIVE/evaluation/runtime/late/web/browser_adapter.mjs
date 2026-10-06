@@ -28,7 +28,7 @@ async function actions(rows){
   else if(a.action==='fill'){const value=a.value_env?need(process.env[a.value_env],a.value_env):a.value;await locator(a.selector).first().fill(String(value));}
   else if(a.action==='select')await locator(a.selector).first().selectOption(a.value);
   else if(a.action==='press')await locator(a.selector).first().press(a.key);
-  else if(a.action==='expect-visible')assert(await visible(a.selector),'Expected fixture outcome is absent');
+  else if(a.action==='expect-visible'){try{await locator(a.selector).first().waitFor({state:'visible',timeout:5000});}catch{throw new Error('Expected fixture control not visible: '+JSON.stringify(a.selector));}}
   else if(a.action==='expect-hidden')assert(!await visible(a.selector),'Forbidden fixture outcome is visible');
   else throw new Blocked('Unknown declarative fixture action');
  }
@@ -41,6 +41,7 @@ async function locale(lang){
  const sel=profile.language_selector||'select[aria-label*="Language" i],select[name="language"],select[name="locale"]';
  if(await page.locator(sel).count())await page.locator(sel).first().selectOption({value:profile.language_values?.[lang]||lang});
  else await click(profile.language_buttons?.[lang]||{role:'button',name:({en:'English',es:'Español|Spanish',vi:'Tiếng Việt|Vietnamese'})[lang]});
+ await page.waitForFunction(lang=>(document.documentElement.lang||'').toLowerCase().startsWith(lang),lang,{timeout:5000});
  assert((await page.locator('html').getAttribute('lang')||'').toLowerCase().startsWith(lang),'HTML language does not reflect selected language');
 }
 async function check(){
@@ -106,7 +107,7 @@ async function check(){
   if(outcome==='account'){need(f.restore,'account-language restoration actions');cleanup=()=>actions(f.restore);}if(f?.role)await auth(f.role);await actions(f?.setup);
   if(outcome==='after-login'){await locale(p.language);return;}
   const before=outcome==='preserve'?{route:page.url(),saved:await snapshot(need(f.saved_selectors,'language saved state')),entered:await value(need(f.input,'valid entered field'))}:null;
-  await locale(p.language);
+  await locale(p.language);await actions(f?.selection_complete);
   if(outcome==='session'){await page.reload();assert((await page.locator('html').getAttribute('lang')||'').startsWith(p.language),'Language did not persist across reload');}
   if(outcome==='account'){await actions(need(f.new_session_actions,'logout/new authenticated session'));assert((await page.locator('html').getAttribute('lang')||'').startsWith(p.language),'Account language lost in new authenticated session');}
   if(outcome==='preserve'){assert(page.url()===before.route,'Language changed route');assert(JSON.stringify(await snapshot(f.saved_selectors))===JSON.stringify(before.saved),'Language changed saved state');assert(await value(f.input)===before.entered,'Language discarded valid input');}
@@ -125,7 +126,7 @@ async function check(){
   await auth('admin');const f=need(profile.branding,'branding UI binding');await actions(f.setup);const sel=f.fields?.[p.field]||{role:'textbox',name:p.field};assert(await visible(sel),'Configurable branding field absent');assert(await locator(sel).first().isEnabled(),'Branding field disabled for administrator');return;
  }
  if(scenario==='font_catalogue'){
-  const sel=profile.font_catalogue||'select[name="font_family"],select[aria-label*="font" i]';if(profile.font_catalogue_auth)await auth('admin');assert(await page.locator(sel).count()>0,'Public font catalogue absent');assert((await page.locator(sel).allTextContents()).join(' ').includes(p.font),'Required public font unavailable');return;
+  const sel=profile.font_catalogue||'select[name="font_family"],select[aria-label*="font" i]';if(profile.font_catalogue_auth)await auth('admin');await actions(profile.font_catalogue_setup);assert(await page.locator(sel).count()>0,'Public font catalogue absent');assert((await page.locator(sel).allTextContents()).join(' ').includes(p.font),'Required public font unavailable');return;
  }
  if(scenario==='publication'){
   const f=need(profile.publication?.[p.kind],p.kind+' publication/rollback fixture');need(f.restore,'publication restore actions');cleanup=()=>actions(f.restore);await auth('admin');await actions(f.setup);
@@ -142,7 +143,7 @@ async function check(){
   const f=need(profile.branding_preview,'administrator width preview fixture');await auth('admin');await actions(f.setup);await actions(need(f.widths?.[String(p.width)],'preview width actions'));const frame=locator(need(f.preview,'preview element'));const width=await frame.first().evaluate(e=>e.getBoundingClientRect().width);assert(Math.abs(width-p.width)<=1,'Preview did not adopt selected viewport width');return;
  }
  if(scenario==='logo_alt'){
-  const f=need(profile.logo,'published administrator-supplied logo fixture');assert(await page.locator(f.selector||'img[alt]').count()>0,'Published logo absent');assert(await page.locator(f.selector||'img[alt]').first().getAttribute('alt')===need(f.alt,'administrator-supplied logo alt'),'Logo alternative text differs from supplied value');return;
+  const f=need(profile.logo,'published administrator-supplied logo fixture');await actions(f.setup);if(f.restore)cleanup=async()=>{await auth('admin');await actions(f.restore);};assert(await page.locator(f.selector||'img[alt]').count()>0,'Published logo absent');assert(await page.locator(f.selector||'img[alt]').first().getAttribute('alt')===need(f.alt,'administrator-supplied logo alt'),'Logo alternative text differs from supplied value');return;
  }
  if(scenario==='contrast'){
   await contrast();return;
@@ -181,7 +182,7 @@ async function accessibility(kind){
  }
  if(kind==='route_focus'){need(f,'route transition fixture');await actions(f.actions);assert(await page.evaluate(()=>document.activeElement?.matches('h1,h2,main,[role=main],[role=heading]')),'Route change did not focus main heading/landmark');return;}
  if(kind==='widgets'){
-  const selectors=['[role=menu]','[role=dialog]','[role=tab]','[role=combobox]','input[type=date]','input[type=file]','[data-map-coordinate]','table','[data-card]','[data-bulk-action]'];let present=0;
+  const selectors=['[role=menu]','dialog,[role=dialog]','[role=tab]','[role=combobox]','input[type=date]','input[type=file]','[data-map-coordinate]','table','[data-card]','[data-bulk-action]'];let present=0;
   for(const sel of selectors){const widget=page.locator(sel);for(let i=0;i<await widget.count();i++){const w=widget.nth(i);if(!await w.isVisible())continue;present++;const c=w.locator('button,a,input,select,[tabindex="0"]').or(w);let reachable=false;for(let j=0;j<await c.count();j++){try{await c.nth(j).focus();if(await c.nth(j).evaluate(e=>e===document.activeElement))reachable=true;}catch{}}assert(reachable,'Present widget has no keyboard focus path');}}
   if(present===0)throw new Blocked('No widget-present journey fixture; absence cannot certify all supported widgets');need(f,'widget keyboard interaction fixture');await actions(need(f.keyboard_actions,'widget keyboard activation actions'));assert(await visible(need(f.outcome,'keyboard interaction outcome selector')),'Keyboard interaction did not produce expected widget outcome');return;
  }
@@ -189,6 +190,7 @@ async function accessibility(kind){
 }
 let status='PASS',reason='Observed required browser relation',restoration={status:'NOT_REQUIRED'};
 try{
+ if(context.fixture_precondition_failure)throw new Blocked(context.fixture_precondition_failure);
  assert(SCENARIOS.includes(scenario),'Unsupported scenario');
  let pw;try{pw=await import(process.env.EVAL_PLAYWRIGHT_MODULE||'playwright');}catch{try{const require=createRequire(import.meta.url);pw=require('playwright');}catch{throw new Blocked('Playwright module not installed; supply EVAL_PLAYWRIGHT_MODULE');}}
  if(scenario==='browser_family'){

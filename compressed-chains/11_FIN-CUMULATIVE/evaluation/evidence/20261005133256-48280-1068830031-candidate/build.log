@@ -1,0 +1,178 @@
+ Image c311-eval-20261005133256-48280-1068830031-candidate-c311-customer-mock Building 
+ Image c311-eval-20261005133256-48280-1068830031-candidate-application Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.50kB done
+#1 DONE 0.0s
+
+#2 [application internal] load build definition from Dockerfile
+#2 DONE 0.0s
+
+#2 [application internal] load build definition from Dockerfile
+#2 transferring dockerfile: 491B done
+#2 DONE 0.0s
+
+#3 [c311-customer-mock internal] load build definition from Dockerfile
+#3 transferring dockerfile: 313B done
+#3 DONE 0.0s
+
+#4 [application internal] load metadata for docker.io/library/alpine:3.20
+#4 DONE 0.0s
+
+#5 [c311-customer-mock internal] load metadata for docker.io/library/golang:1.22-alpine
+#5 ...
+
+#6 [application internal] load metadata for docker.io/library/golang:1.23-alpine
+#6 DONE 2.0s
+
+#7 [application internal] load .dockerignore
+#7 transferring context: 2B done
+#7 DONE 0.0s
+
+#8 [application build 1/5] FROM docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f
+#8 resolve docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f 0.0s done
+#8 DONE 0.0s
+
+#9 [application stage-1 1/2] FROM docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+#9 resolve docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc 0.0s done
+#9 DONE 0.0s
+
+#10 [application internal] load build context
+#10 transferring context: 892.63kB 0.1s done
+#10 DONE 0.1s
+
+#11 [application build 2/5] WORKDIR /src
+#11 CACHED
+
+#12 [application build 3/5] COPY go.mod ./
+#12 CACHED
+
+#5 [c311-customer-mock internal] load metadata for docker.io/library/golang:1.22-alpine
+#5 DONE 2.2s
+
+#13 [application build 4/5] COPY . .
+#13 ...
+
+#9 [c311-customer-mock stage-1 1/2] FROM docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+#9 resolve docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc 0.0s done
+#9 DONE 0.0s
+
+#14 [c311-customer-mock internal] load .dockerignore
+#14 transferring context: 2B done
+#14 DONE 0.0s
+
+#15 [c311-customer-mock build 1/5] FROM docker.io/library/golang:1.22-alpine@sha256:1699c10032ca2582ec89a24a1312d986a3f094aed3d5c1147b19880afe40e052
+#15 resolve docker.io/library/golang:1.22-alpine@sha256:1699c10032ca2582ec89a24a1312d986a3f094aed3d5c1147b19880afe40e052 done
+#15 DONE 0.0s
+
+#16 [c311-customer-mock internal] load build context
+#16 transferring context: 561B done
+#16 DONE 0.0s
+
+#17 [c311-customer-mock build 2/5] WORKDIR /src
+#17 CACHED
+
+#18 [c311-customer-mock build 4/5] COPY cmd ./cmd
+#18 CACHED
+
+#19 [c311-customer-mock build 3/5] COPY go.mod ./
+#19 CACHED
+
+#20 [c311-customer-mock build 5/5] RUN go build -o /out/customer-mock ./cmd/mock
+#20 CACHED
+
+#21 [c311-customer-mock stage-1 2/2] COPY --from=build /out/customer-mock /usr/local/bin/customer-mock
+#21 CACHED
+
+#22 [c311-customer-mock] exporting to image
+#22 exporting layers done
+#22 exporting manifest sha256:0a3c54dd68f99b7acc4b092a4354571415874add45c95752a9b7f9e6ce3efe74 done
+#22 exporting config sha256:727f2692320dc500e9144d4fcf36240603e7c0810540304dbf2ab116d596c8c7 done
+#22 exporting attestation manifest sha256:dd43af702085ec1ee538f84182309016d1b2495322fefb5c7613a4cd12d9e113 done
+#22 exporting manifest list sha256:81a7fe72c5456876dd14f40f93d7bb2947327cc740b1f9fd2998d83926ca1a95 done
+#22 naming to docker.io/library/c311-eval-20261005133256-48280-1068830031-candidate-c311-customer-mock:latest done
+#22 unpacking to docker.io/library/c311-eval-20261005133256-48280-1068830031-candidate-c311-customer-mock:latest done
+#22 DONE 0.0s
+
+#23 [c311-customer-mock] resolving provenance for metadata file
+#23 DONE 0.0s
+
+#13 [application build 4/5] COPY . .
+#13 DONE 0.3s
+
+#24 [application build 5/5] RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w -X main.buildVersion=city311-development" -o /out/c311-ref-stage ./cmd/app
+#24 0.200 go: downloading github.com/beevik/etree v1.5.0
+#24 0.200 go: downloading github.com/crewjam/saml v0.5.1
+#24 0.200 go: downloading github.com/golang-jwt/jwt/v5 v5.2.2
+#24 0.200 go: downloading github.com/jackc/pgx/v5 v5.7.2
+#24 0.201 go: downloading github.com/russellhaering/goxmldsig v1.4.0
+#24 0.202 go: downloading golang.org/x/crypto v0.33.0
+#24 0.202 go: downloading golang.org/x/net v0.33.0
+#24 2.390 go: downloading github.com/jonboulle/clockwork v0.2.2
+#24 2.393 go: downloading github.com/mattermost/xml-roundtrip-validator v0.1.0
+#24 2.393 go: downloading github.com/golang-jwt/jwt/v4 v4.5.2
+#24 2.393 go: downloading github.com/jackc/puddle/v2 v2.2.2
+#24 2.393 go: downloading golang.org/x/text v0.22.0
+#24 2.394 go: downloading github.com/jackc/pgservicefile v0.0.0-20240606120523-5a60cdf6a761
+#24 2.394 go: downloading github.com/jackc/pgpassfile v1.0.0
+#24 3.182 go: downloading golang.org/x/sync v0.11.0
+#24 DONE 9.8s
+
+#9 [application stage-1 1/2] FROM docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+#9 CACHED
+
+#25 [application stage-1 2/2] COPY --from=build /out/c311-ref-stage /usr/local/bin/c311-ref-stage
+#25 DONE 0.0s
+
+#26 [application] exporting to image
+#26 exporting layers
+#26 exporting layers 0.3s done
+#26 exporting manifest sha256:72683f9d6a499fdb8f949fb7396a04ecb8cf26ba7b8a26b89a3d6f79f491ba97 done
+#26 exporting config sha256:8f0f254fab119eca2d40bc169454307999c53dea19740df2fe75125d29b7c2d5 done
+#26 exporting attestation manifest sha256:d3117b8d97fe25a2d759bf5f674ec4109c5680fb6caca7b2b189862c0500af06 done
+#26 exporting manifest list sha256:42a0902d6f7fad2dc94ab6e80d9279214a356187a6330839b327a2cb5bd57c46 done
+#26 naming to docker.io/library/c311-eval-20261005133256-48280-1068830031-candidate-application:latest done
+#26 unpacking to docker.io/library/c311-eval-20261005133256-48280-1068830031-candidate-application:latest 0.0s done
+#26 DONE 0.4s
+
+#27 [application] resolving provenance for metadata file
+#27 DONE 0.0s
+ Image c311-eval-20261005133256-48280-1068830031-candidate-application Built 
+ Image c311-eval-20261005133256-48280-1068830031-candidate-c311-customer-mock Built 
+ Volume c311-eval-20261005133256-48280-1068830031-candidate_c311_mock_data Creating 
+ Network c311-eval-20261005133256-48280-1068830031-candidate-city Creating 
+ Volume c311-eval-20261005133256-48280-1068830031-candidate_c311_mock_data Creating 
+ Volume c311-eval-20261005133256-48280-1068830031-candidate_city311-db Creating 
+ Volume c311-eval-20261005133256-48280-1068830031-candidate_city311-data Creating 
+ Volume c311-eval-20261005133256-48280-1068830031-candidate_city311-db Creating 
+ Volume c311-eval-20261005133256-48280-1068830031-candidate_city311-data Creating 
+ Network c311-eval-20261005133256-48280-1068830031-candidate-city Creating 
+ Volume c311-eval-20261005133256-48280-1068830031-candidate_city311-attachments Creating 
+ Volume c311-eval-20261005133256-48280-1068830031-candidate_city311-attachments Creating 
+ Volume c311-eval-20261005133256-48280-1068830031-candidate_c311_mock_data Created 
+ Volume c311-eval-20261005133256-48280-1068830031-candidate_c311_mock_data Created 
+ Container c311-eval-20261005133256-48280-1068830031-candidate-c311-customer-mock-1 Creating 
+ Volume c311-eval-20261005133256-48280-1068830031-candidate_city311-data Created 
+ Volume c311-eval-20261005133256-48280-1068830031-candidate_city311-data Created 
+ Volume c311-eval-20261005133256-48280-1068830031-candidate_city311-attachments Created 
+ Volume c311-eval-20261005133256-48280-1068830031-candidate_city311-attachments Created 
+ Volume c311-eval-20261005133256-48280-1068830031-candidate_city311-db Created 
+ Volume c311-eval-20261005133256-48280-1068830031-candidate_city311-db Created 
+ Container c311-eval-20261005133256-48280-1068830031-candidate-postgresql-1 Creating 
+ Network c311-eval-20261005133256-48280-1068830031-candidate-city Created 
+ Network c311-eval-20261005133256-48280-1068830031-candidate-city Created 
+ Container c311-eval-20261005133256-48280-1068830031-candidate-cov90-workflow-target-1 Creating 
+ Container c311-eval-20261005133256-48280-1068830031-candidate-c311-customer-mock-1 Created 
+ Container c311-eval-20261005133256-48280-1068830031-candidate-postgresql-1 Created 
+ Container c311-eval-20261005133256-48280-1068830031-candidate-application-1 Creating 
+ Container c311-eval-20261005133256-48280-1068830031-candidate-cov90-workflow-target-1 Created 
+ Container c311-eval-20261005133256-48280-1068830031-candidate-application-1 Created 
+ Container c311-eval-20261005133256-48280-1068830031-candidate-postgresql-1 Starting 
+ Container c311-eval-20261005133256-48280-1068830031-candidate-c311-customer-mock-1 Starting 
+ Container c311-eval-20261005133256-48280-1068830031-candidate-cov90-workflow-target-1 Starting 
+ Container c311-eval-20261005133256-48280-1068830031-candidate-postgresql-1 Started 
+ Container c311-eval-20261005133256-48280-1068830031-candidate-postgresql-1 Waiting 
+ Container c311-eval-20261005133256-48280-1068830031-candidate-c311-customer-mock-1 Started 
+ Container c311-eval-20261005133256-48280-1068830031-candidate-cov90-workflow-target-1 Started 
+ Container c311-eval-20261005133256-48280-1068830031-candidate-postgresql-1 Healthy 
+ Container c311-eval-20261005133256-48280-1068830031-candidate-application-1 Starting 
+ Container c311-eval-20261005133256-48280-1068830031-candidate-application-1 Started 

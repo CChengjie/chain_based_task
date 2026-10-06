@@ -18,6 +18,9 @@ func registerSYSSession(s *state, mux *http.ServeMux) {
 			s.mu.Lock()
 			actor := actorFrom(r, s)
 			projection := s.sessionProjection(actor)
+			if actor != "" {
+				projection["csrf_token"] = sessionCSRF(sessionToken(r))
+			}
 			s.mu.Unlock()
 			jsonResponse(w, http.StatusOK, projection)
 		case http.MethodPost:
@@ -52,7 +55,13 @@ func registerSYSSession(s *state, mux *http.ServeMux) {
 			s.sessions[token] = account.Email
 			s.sessionTimes[token] = sessionLifetime{CreatedAt: now, LastUsed: now}
 			projection := s.sessionProjection(account.Email)
-			s.recordLocked(account.Email, "session", "created", nil)
+			projection["csrf_token"] = sessionCSRF(token)
+			s.recordLocked(account.Email, "session", "created", sysRequestAuditMetadata(w, r, nil))
+			if s.dbErr != nil {
+				s.mu.Unlock()
+				apiError(w, http.StatusServiceUnavailable, "TEMPORARILY_UNAVAILABLE", "session persistence unavailable", true)
+				return
+			}
 			s.mu.Unlock()
 			http.SetCookie(w, &http.Cookie{Name: "city311_session", Value: token, Path: "/", HttpOnly: true, SameSite: http.SameSiteLaxMode, Secure: secureSessionCookie()})
 			jsonResponse(w, http.StatusOK, projection)
@@ -67,7 +76,12 @@ func registerSYSSession(s *state, mux *http.ServeMux) {
 			token := sessionToken(r)
 			delete(s.sessions, token)
 			delete(s.sessionTimes, token)
-			s.recordLocked(actor, "session", "revoked", nil)
+			s.recordLocked(actor, "session", "revoked", sysRequestAuditMetadata(w, r, nil))
+			if s.dbErr != nil {
+				s.mu.Unlock()
+				apiError(w, http.StatusServiceUnavailable, "TEMPORARILY_UNAVAILABLE", "session persistence unavailable", true)
+				return
+			}
 			s.mu.Unlock()
 			http.SetCookie(w, &http.Cookie{Name: "city311_session", Value: "", Path: "/", MaxAge: -1, HttpOnly: true, SameSite: http.SameSiteLaxMode, Secure: secureSessionCookie()})
 			jsonResponse(w, http.StatusOK, map[string]string{"status": "revoked"})
@@ -80,12 +94,14 @@ func registerSYSSession(s *state, mux *http.ServeMux) {
 
 func (s *state) sessionProjection(actor string) map[string]any {
 	if actor == "" {
-		return map[string]any{"actor_id": "", "display_name": "Public visitor", "application_roles": []string{"public_visitor"}, "department_codes": []string{}, "district_codes": []string{}, "capabilities": []string{}}
+		return map[string]any{"actor_id": nil, "display_name": "Public visitor", "application_roles": []string{"public_visitor"}, "department_codes": []string{}, "district_codes": []string{}, "capabilities": []string{}}
 	}
 	account := s.users[actor]
 	roles := []string{}
-	if account.ActorType != "" {
-		roles = append(roles, account.ActorType)
+	for _, role := range []string{"constituent", "service_agent", "supervisor", "department_manager", "platform_administrator", "workflow_designer"} {
+		if s.roles[actor][role] || (role == "constituent" && account.ActorType == "constituent") {
+			roles = append(roles, role)
+		}
 	}
 	capabilities := []string{}
 	for permission, allowed := range s.roles[actor] {
@@ -94,13 +110,13 @@ func (s *state) sessionProjection(actor string) map[string]any {
 		}
 	}
 	sort.Strings(capabilities)
-	departments := []string{}
-	if account.Department != "" {
+	departments := append([]string{}, account.DepartmentCodes...)
+	if len(departments) == 0 && account.Department != "" {
 		departments = append(departments, account.Department)
 	}
 	id := account.ID
 	if id == "" {
 		id = account.Email
 	}
-	return map[string]any{"actor_id": id, "display_name": account.DisplayName, "application_roles": roles, "department_codes": departments, "district_codes": []string{}, "capabilities": capabilities}
+	return map[string]any{"actor_id": id, "display_name": account.DisplayName, "application_roles": roles, "department_codes": departments, "district_codes": append([]string{}, account.DistrictCodes...), "capabilities": capabilities}
 }

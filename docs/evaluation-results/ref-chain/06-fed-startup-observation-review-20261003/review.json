@@ -1,0 +1,73 @@
+{
+  "schema": "fed-startup-process-observation-review-v1",
+  "source_run_id": "20261003162218-85734-1717029893",
+  "new_release_evidence": false,
+  "original_fail_ids": [
+    "core.invalid.session_secret.secret",
+    "base.diag-app_base_url-level",
+    "base.diag-value-app_base_url",
+    "base.diag-app_base_url-output-stream",
+    "base.diag-value-http_addr",
+    "base.diag-http_addr-input",
+    "core.invalid.session_secret.stream",
+    "base.diag-app_base_url-event",
+    "core.invalid.session_secret.diagnostic",
+    "core.invalid.session_secret.runtime-secrets",
+    "core.invalid.seed-staff-password.diagnostic",
+    "core.invalid.seed-staff-password.runtime-secrets",
+    "base.diag-http_addr-event",
+    "base.diag-http_addr-json-object",
+    "base.diag-http_addr-output-stream",
+    "base.diag-http_addr-level",
+    "base.diag-app_base_url-input",
+    "base.diag-app_base_url-json-object",
+    "core.invalid.seed-staff-password.stream",
+    "base.diag-app_base_url-component",
+    "base.diag-http_addr-component"
+  ],
+  "diagnosis": "Docker Compose run unsupported --env-file prevented candidate process launch; its CLI exit was confused with product rejection",
+  "actual_isolated_process_checks": [
+    {
+      "input": "APP_BASE_URL",
+      "cli_exit": 2,
+      "process_exit": 2,
+      "process_started": true,
+      "diagnostic_matched": true
+    },
+    {
+      "input": "HTTP_ADDR",
+      "cli_exit": 2,
+      "process_exit": 2,
+      "process_started": true,
+      "diagnostic_matched": true
+    },
+    {
+      "input": "SESSION_SECRET",
+      "cli_exit": 2,
+      "process_exit": 2,
+      "process_started": true,
+      "diagnostic_matched": true
+    },
+    {
+      "input": "HTTP_METRICS_PASSWORD",
+      "cli_exit": 2,
+      "process_exit": 2,
+      "process_started": true,
+      "diagnostic_matched": true
+    },
+    {
+      "input": "SEED_STAFF_PASSWORD",
+      "cli_exit": 2,
+      "process_exit": 2,
+      "process_started": true,
+      "diagnostic_matched": true
+    },
+    {
+      "scenario": "unsupported Compose option",
+      "cli_exit": 1,
+      "process_observed": false,
+      "classification": "INFRA_ERROR, never configuration rejection"
+    }
+  ],
+  "score": null
+}

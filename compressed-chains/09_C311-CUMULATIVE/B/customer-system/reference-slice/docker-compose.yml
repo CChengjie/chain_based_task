@@ -1,6 +1,24 @@
 name: city311
 
 services:
+  customer-mock:
+    build:
+      context: ../../../../../external-customer-mock
+    environment:
+      MOCK_ADDR: 0.0.0.0:8080
+      MOCK_DATA_PATH: /data
+      CIVICWORKS_API_TOKEN: ${CUSTOMER_MOCK_CONSUMER_TOKEN:-mock-consumer-token}
+      CIVICWORKS_CONTROL_TOKEN: ${CUSTOMER_MOCK_CONTROL_TOKEN:-mock-control-token}
+      BENCHMARK_RUN_ID: ${BENCHMARK_RUN_ID:-city311-local}
+      CIVICWORKS_WEBHOOK_SECRET: ${CIVICWORKS_WEBHOOK_SECRET:-fixture-webhook-secret}
+    volumes:
+      - customer_mock_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/healthz | grep -q '\"status\":\"ok\"'"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
   postgres:
     image: postgres:16-alpine
     restart: unless-stopped
@@ -28,6 +46,8 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
+      customer-mock:
+        condition: service_healthy
     ports:
       - "${APP_PORT:-8080}:80"
     environment:
@@ -53,31 +73,38 @@ services:
       SESSION_SECRET: ${SESSION_SECRET:-local-only-city311-session-secret-change-before-deployment}
       CITY311_SEED_CONSTITUENT_PASSWORD: ${CITY311_SEED_CONSTITUENT_PASSWORD:-City311-Local-Constituent-1!}
       CITY311_SEED_CONSTITUENT_TWO_PASSWORD: ${CITY311_SEED_CONSTITUENT_TWO_PASSWORD:-City311-Local-Constituent-2!}
-      MAP_BASE_URL: ${MAP_BASE_URL:-https://mapping.example.invalid}
-      MAP_API_TOKEN: ${MAP_API_TOKEN:-local-only-mapping-token}
-      CIVICWORKS_BASE_URL: ${CIVICWORKS_BASE_URL:-https://civicworks.example.invalid}
-      CIVICWORKS_API_TOKEN: ${CIVICWORKS_API_TOKEN:-local-only-civicworks-token}
-      CIVICWORKS_WEBHOOK_SECRET: ${CIVICWORKS_WEBHOOK_SECRET:-local-only-civicworks-webhook-secret}
+      MAP_BASE_URL: ${MAP_BASE_URL:-http://customer-mock:8080/map}
+      MAP_API_BASE_URL: ${MAP_API_BASE_URL:-http://customer-mock:8080}
+      MAP_API_TOKEN: ${MAP_API_TOKEN:-mock-consumer-token}
+      OBJECT_API_BASE_URL: ${OBJECT_API_BASE_URL:-http://customer-mock:8080/object}
+      OBJECT_API_TOKEN: ${OBJECT_API_TOKEN:-mock-consumer-token}
+      CIVICWORKS_BASE_URL: ${CIVICWORKS_BASE_URL:-http://customer-mock:8080/civicworks}
+      CIVICWORKS_API_TOKEN: ${CIVICWORKS_API_TOKEN:-mock-consumer-token}
+      CIVICWORKS_WEBHOOK_SECRET: ${CIVICWORKS_WEBHOOK_SECRET:-fixture-webhook-secret}
       BENCHMARK_RUN_ID: ${BENCHMARK_RUN_ID:-city311-local}
-      WORKFLOW_OAUTH_TOKEN_URL: ${WORKFLOW_OAUTH_TOKEN_URL:-https://workflow.example.invalid/oauth/token}
-      WORKFLOW_API_BASE_URL: ${WORKFLOW_API_BASE_URL:-https://workflow.example.invalid}
+      CALENDAR_API_BASE_URL: ${CALENDAR_API_BASE_URL:-http://customer-mock:8080}
+      WORKFLOW_TOKEN_URL: ${WORKFLOW_TOKEN_URL:-http://customer-mock:8080/workflow/oauth/token}
+      WORKFLOW_OAUTH_TOKEN_URL: ${WORKFLOW_OAUTH_TOKEN_URL:-http://customer-mock:8080/workflow/oauth/token}
+      WORKFLOW_API_BASE_URL: ${WORKFLOW_API_BASE_URL:-http://customer-mock:8080/workflow}
       WORKFLOW_CLIENT_ID: ${WORKFLOW_CLIENT_ID:-city311-local}
       WORKFLOW_CLIENT_SECRET: ${WORKFLOW_CLIENT_SECRET:-local-only-workflow-secret}
-      OIDC_ISSUER_URL: ${OIDC_ISSUER_URL:-https://identity.example.invalid}
+      OIDC_ISSUER_URL: ${OIDC_ISSUER_URL:-http://customer-mock:8080/identity}
       OIDC_STAFF_CLIENT_ID: ${OIDC_STAFF_CLIENT_ID:-city311-staff}
       OIDC_PUBLIC_CLIENT_ID: ${OIDC_PUBLIC_CLIENT_ID:-city311-public}
       OIDC_CLIENT_SECRET: ${OIDC_CLIENT_SECRET:-local-only-oidc-secret}
-      SAML_METADATA_URL: ${SAML_METADATA_URL:-https://identity.example.invalid/saml/metadata}
+      # The supplied fixture has no SAML or SMTP contract; leave them disabled
+      # instead of pretending an unreachable example.invalid endpoint is valid.
+      SAML_METADATA_URL: ${SAML_METADATA_URL:-}
       SAML_SP_ENTITY_ID: ${SAML_SP_ENTITY_ID:-http://localhost:8080/saml}
       CRM_API_CLIENT_ID: ${CRM_API_CLIENT_ID:-city311-local-api-client}
       CRM_API_CLIENT_SECRET: ${CRM_API_CLIENT_SECRET:-local-only-crm-api-secret}
-      MAIL_SMTP_HOST: ${MAIL_SMTP_HOST:-mail.example.invalid}
+      MAIL_SMTP_HOST: ${MAIL_SMTP_HOST:-}
       MAIL_SMTP_PORT: ${MAIL_SMTP_PORT:-587}
       MAIL_SMTP_USERNAME: ${MAIL_SMTP_USERNAME:-city311-local}
       MAIL_SMTP_PASSWORD: ${MAIL_SMTP_PASSWORD:-local-only-mail-password}
-      MAIL_API_BASE_URL: ${MAIL_API_BASE_URL:-https://mail.example.invalid}
-      MAIL_API_TOKEN: ${MAIL_API_TOKEN:-local-only-mail-api-token}
-      SMTP_HOST: ${MAIL_SMTP_HOST:-mail.example.invalid}
+      MAIL_API_BASE_URL: ${MAIL_API_BASE_URL:-http://customer-mock:8080/mail}
+      MAIL_API_TOKEN: ${MAIL_API_TOKEN:-mock-consumer-token}
+      SMTP_HOST: ${MAIL_SMTP_HOST:-}
       SMTP_PORT: ${MAIL_SMTP_PORT:-587}
       SMTP_USER: ${MAIL_SMTP_USERNAME:-city311-local}
       SMTP_PASS: ${MAIL_SMTP_PASSWORD:-local-only-mail-password}
@@ -85,7 +112,7 @@ services:
     volumes:
       - attachment_data:/data
     healthcheck:
-      test: ["CMD-SHELL", "curl --fail --silent --show-error http://127.0.0.1:80/healthz | grep --quiet '\"database\":\"ok\"'"]
+      test: ["CMD-SHELL", "curl --fail --silent --show-error http://127.0.0.1:80/healthz | grep --quiet '\"status\":\"ok\"'"]
       interval: 5s
       timeout: 5s
       retries: 24
@@ -95,3 +122,4 @@ services:
 volumes:
   postgres_data:
   attachment_data:
+  customer_mock_data:

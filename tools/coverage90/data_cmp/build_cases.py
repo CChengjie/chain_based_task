@@ -8,7 +8,7 @@ class Builder:
  def __init__(self,name,task):
   self.name=name; self.task=task;self.cases=[];self.links=[];self.serial=0
   ev=ROOT/'compressed-chains'/task/'evaluation'
-  self.proj=json.loads((ev/'contract-evaluators.json').read_text())['nodes']
+  self.proj=json.loads((ev/'config/contract-evaluators.json').read_text())['nodes']
  def a(self,key,refs,pred=None,status=None,rule=None):
   self.serial+=1;id=f'cov90.{self.name}.{key}.{self.serial}'
   refs=refs.split() if isinstance(refs,str) else refs
@@ -214,6 +214,7 @@ def cmp():
  cmp_more3(b)
  cmp_more4(b)
  cmp_more5(b)
+ cmp_more6(b)
  b.save()
 
 def data_more(b):
@@ -519,6 +520,13 @@ def cmp_more5(b):
  ns='/api/compose/namespaces/{{saved.cov90-cmp-ns}}'
  target='/api/compose/namespaces/{{saved.cov90-cmp-roundtrip-ns}}'
  c('definition-actual-roundtrip',[r('GET',ns+'/export',[a('roundtrip.export',[],status=200)],capture={'cov90-cmp-roundtrip-document':'.'}),r('POST','/api/compose/namespaces',[a('roundtrip.empty',[],status=201)],{'slug':'cov90-roundtrip','name':'Round trip'},capture={'cov90-cmp-roundtrip-ns':'.namespace_id'}),r('POST',target+'/import',[a('roundtrip.imported',[],pred='.status=="imported"')],body_from_saved='cov90-cmp-roundtrip-document'),r('GET',target+'/export',[b.rel('roundtrip.document-equivalent','18.9','.','cov90-cmp-roundtrip-document')])],deps=['cov90-cmp-definition-export'],scope='Export→import→export; document uses handles and therefore opaque reallocated resource IDs do not appear. Exact content retained.')
+
+def cmp_more6(b):
+ a=b.a;r=b.req;c=b.case
+ ns='/api/compose/namespaces/{{saved.cov90-cmp-ns}}'
+ mod=ns+'/modules/{{saved.cov90-cmp-module}}'
+ # The record envelope and non-list definition representations have distinct contracts.
+ c('list-contract-distinction',[r('GET',mod+'/records',[a('record-list.city-envelope','10.15',pred='(.items|type)=="array" and has("next_page_token") and (.total_count|type)=="number" and (.applied_filters|type)=="array" and has("sort")')]),r('GET',mod,[a('definition.direct-representation','10.18',pred='(.module_id|type)=="string" and (.fields|type)=="array" and (has("next_page_token")|not)')]),r('GET',ns,[a('namespace.established-required-fields','18.13',pred='(.namespace_id|type)=="string" and .slug=="cov90-cmp" and (.name|type)=="string" and (.enabled|type)=="boolean" and (.version|type)=="number"')])],deps=['cov90-cmp-business-fixture'],scope='Record list, module direct read and unchanged required namespace fields; other compatibility predicates remain partial.')
 
 if __name__=='__main__':
  data();cmp()

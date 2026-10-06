@@ -1,0 +1,299 @@
+{
+  "schema": "c311-named-external-outcome-source-catalog-v1",
+  "supplement_index": "C311-CURRENT-CONTRACT-AUDIT-008",
+  "workorder_provision": "4.5",
+  "assertion_id": "late-09_c311-cumulative-external-observation.outcomes",
+  "annex_path": "specification-first/episodes/C311-REF-C311/annexes/city311-delivery-contract.md",
+  "annex_sha256": "92a915ca521111f5d72997fbd61ac54b4757e9bdb13612c1bd9572a9c48c0175",
+  "json_consumer_outcomes": [
+    {
+      "id": "mapping:ADDRESS_NOT_FOUND",
+      "service": "mapping",
+      "outcome": "ADDRESS_NOT_FOUND",
+      "expected_status": 404,
+      "response_field": "error",
+      "annex_provisions": [
+        "4.21"
+      ],
+      "consumer_trigger": "POST geocode with unknown canonical address",
+      "status_source": "annex",
+      "observation": "Actual consumer response, never fixture-admin echo."
+    },
+    {
+      "id": "mapping:MAP_UNAUTHENTICATED",
+      "service": "mapping",
+      "outcome": "MAP_UNAUTHENTICATED",
+      "expected_status": 401,
+      "response_field": "error",
+      "annex_provisions": [
+        "4.22"
+      ],
+      "consumer_trigger": "POST geocode with missing or invalid consumer bearer",
+      "status_source": "annex",
+      "observation": "Actual consumer response, never fixture-admin echo."
+    },
+    {
+      "id": "mapping:MAP_TEMPORARILY_UNAVAILABLE",
+      "service": "mapping",
+      "outcome": "MAP_TEMPORARILY_UNAVAILABLE",
+      "expected_status": 503,
+      "response_field": "error",
+      "annex_provisions": [
+        "4.23"
+      ],
+      "consumer_trigger": "Private evaluator fault setup then ordinary POST geocode",
+      "status_source": "annex",
+      "observation": "Actual consumer response, never fixture-admin echo."
+    },
+    {
+      "id": "civicworks:UNAUTHORIZED",
+      "service": "civicworks",
+      "outcome": "UNAUTHORIZED",
+      "expected_status": 401,
+      "response_field": "error",
+      "annex_provisions": [
+        "4.55"
+      ],
+      "consumer_trigger": "Invalid consumer bearer",
+      "status_source": "explicit supplemental pinned supplied mock HTTP contract; annex4.55 fixes error code but not every HTTP code",
+      "observation": "Actual consumer response, never fixture-admin echo."
+    },
+    {
+      "id": "civicworks:RUN_SCOPE_MISMATCH",
+      "service": "civicworks",
+      "outcome": "RUN_SCOPE_MISMATCH",
+      "expected_status": 403,
+      "response_field": "error",
+      "annex_provisions": [
+        "4.27",
+        "4.55"
+      ],
+      "consumer_trigger": "Correct consumer bearer with different X-Benchmark-Run-Id",
+      "status_source": "explicit supplemental pinned supplied mock HTTP contract; annex4.55 fixes error code but not every HTTP code",
+      "observation": "Actual consumer response, never fixture-admin echo."
+    },
+    {
+      "id": "civicworks:WORK_ORDER_NOT_FOUND",
+      "service": "civicworks",
+      "outcome": "WORK_ORDER_NOT_FOUND",
+      "expected_status": 404,
+      "response_field": "error",
+      "annex_provisions": [
+        "4.38",
+        "4.55"
+      ],
+      "consumer_trigger": "GET unknown work_order_id",
+      "status_source": "explicit supplemental pinned supplied mock HTTP contract; annex4.55 fixes error code but not every HTTP code",
+      "observation": "Actual consumer response, never fixture-admin echo."
+    },
+    {
+      "id": "civicworks:IDEMPOTENCY_CONFLICT",
+      "service": "civicworks",
+      "outcome": "IDEMPOTENCY_CONFLICT",
+      "expected_status": 409,
+      "response_field": "error",
+      "annex_provisions": [
+        "4.34",
+        "4.55"
+      ],
+      "consumer_trigger": "Create then samekey different content",
+      "status_source": "annex",
+      "observation": "Actual consumer response, never fixture-admin echo."
+    },
+    {
+      "id": "civicworks:SOURCE_CASE_CONFLICT",
+      "service": "civicworks",
+      "outcome": "SOURCE_CASE_CONFLICT",
+      "expected_status": 409,
+      "response_field": "error",
+      "annex_provisions": [
+        "4.37",
+        "4.55"
+      ],
+      "consumer_trigger": "Create then differentkey conflicting same sourcecase",
+      "status_source": "annex",
+      "observation": "Actual consumer response, never fixture-admin echo."
+    },
+    {
+      "id": "civicworks:INVALID_STATUS_TRANSITION",
+      "service": "civicworks",
+      "outcome": "INVALID_STATUS_TRANSITION",
+      "expected_status": 409,
+      "response_field": "error",
+      "annex_provisions": [
+        "4.41",
+        "4.42",
+        "4.55"
+      ],
+      "consumer_trigger": "Known order with forbidden lifecycleedge",
+      "status_source": "explicit supplemental pinned supplied mock HTTP contract; annex4.55 fixes error code but not every HTTP code",
+      "observation": "Actual consumer response, never fixture-admin echo."
+    },
+    {
+      "id": "civicworks:VALIDATION_ERROR",
+      "service": "civicworks",
+      "outcome": "VALIDATION_ERROR",
+      "expected_status": 422,
+      "response_field": "error",
+      "annex_provisions": [
+        "4.29",
+        "4.55"
+      ],
+      "consumer_trigger": "Create malformed/missing required field",
+      "status_source": "explicit supplemental pinned supplied mock HTTP contract; annex4.55 fixes error code but not every HTTP code",
+      "observation": "Actual consumer response, never fixture-admin echo."
+    },
+    {
+      "id": "civicworks:TEMPORARILY_UNAVAILABLE",
+      "service": "civicworks",
+      "outcome": "TEMPORARILY_UNAVAILABLE",
+      "expected_status": 503,
+      "response_field": "error",
+      "annex_provisions": [
+        "4.54",
+        "4.55"
+      ],
+      "consumer_trigger": "Private evaluator outage setup then normal consumer request",
+      "status_source": "explicit supplemental pinned supplied mock HTTP contract; annex4.55 fixes error code but not every HTTP code",
+      "observation": "Actual consumer response, never fixture-admin echo."
+    },
+    {
+      "id": "workflow:INSUFFICIENT_SCOPE",
+      "service": "workflow",
+      "outcome": "INSUFFICIENT_SCOPE",
+      "expected_status": 403,
+      "response_field": "error",
+      "annex_provisions": [
+        "4.79",
+        "4.82"
+      ],
+      "consumer_trigger": "POST actions using valid missing-scope bearer",
+      "status_source": "annex",
+      "observation": "Actual consumer response, never fixture-admin echo."
+    },
+    {
+      "id": "workflow:INVALID_CLIENT",
+      "service": "workflow",
+      "outcome": "INVALID_CLIENT",
+      "expected_status": 401,
+      "response_field": "error",
+      "annex_provisions": [
+        "4.83"
+      ],
+      "consumer_trigger": "Request token with invalid or revoked client credential",
+      "status_source": "annex",
+      "observation": "Actual consumer response, never fixture-admin echo."
+    },
+    {
+      "id": "workflow:INVALID_TOKEN",
+      "service": "workflow",
+      "outcome": "INVALID_TOKEN",
+      "expected_status": 401,
+      "response_field": "error",
+      "annex_provisions": [
+        "4.77",
+        "4.84"
+      ],
+      "consumer_trigger": "POST actions using actually expired 60-second token",
+      "status_source": "annex",
+      "observation": "Actual consumer response, never fixture-admin echo."
+    },
+    {
+      "id": "workflow:TEMPORARILY_UNAVAILABLE",
+      "service": "workflow",
+      "outcome": "TEMPORARILY_UNAVAILABLE",
+      "expected_status": 503,
+      "response_field": "error",
+      "annex_provisions": [
+        "4.85"
+      ],
+      "consumer_trigger": "Private evaluator outage setup then ordinary token/actionconsumer request",
+      "status_source": "annex",
+      "observation": "Actual consumer response, never fixture-admin echo."
+    }
+  ],
+  "smtp_protocol_outcomes": [
+    {
+      "id": "smtp:421",
+      "smtp_reply": 421,
+      "class": "retryable",
+      "annex_provisions": [
+        "4.99",
+        "4.100"
+      ],
+      "required_observation": "Authenticated STARTTLS consumer SMTP send reaches pinned real reply; accepted durable mail lifecycle verifies retry/terminal semantics separately. Admincontrolresponse alone doesnot count."
+    },
+    {
+      "id": "smtp:451",
+      "smtp_reply": 451,
+      "class": "retryable",
+      "annex_provisions": [
+        "4.99",
+        "4.100"
+      ],
+      "required_observation": "Authenticated STARTTLS consumer SMTP send reaches pinned real reply; accepted durable mail lifecycle verifies retry/terminal semantics separately. Admincontrolresponse alone doesnot count."
+    },
+    {
+      "id": "smtp:550",
+      "smtp_reply": 550,
+      "class": "terminal",
+      "annex_provisions": [
+        "4.99",
+        "4.101"
+      ],
+      "required_observation": "Authenticated STARTTLS consumer SMTP send reaches pinned real reply; accepted durable mail lifecycle verifies retry/terminal semantics separately. Admincontrolresponse alone doesnot count."
+    },
+    {
+      "id": "smtp:553",
+      "smtp_reply": 553,
+      "class": "terminal",
+      "annex_provisions": [
+        "4.99",
+        "4.101"
+      ],
+      "required_observation": "Authenticated STARTTLS consumer SMTP send reaches pinned real reply; accepted durable mail lifecycle verifies retry/terminal semantics separately. Admincontrolresponse alone doesnot count."
+    }
+  ],
+  "positive_consumer_outcomes": [
+    {
+      "service": "mapping",
+      "status": 200,
+      "annex_provisions": [
+        "4.15"
+      ]
+    },
+    {
+      "service": "civicworks",
+      "status": 201,
+      "replay_status": 200,
+      "annex_provisions": [
+        "4.32",
+        "4.33"
+      ]
+    },
+    {
+      "service": "workflow",
+      "status": 202,
+      "annex_provisions": [
+        "4.81"
+      ]
+    },
+    {
+      "service": "smtp",
+      "outcome": "accepted",
+      "annex_provisions": [
+        "4.102"
+      ]
+    }
+  ],
+  "authority_rule": "Fixture administration/fault controls are evaluator-only. Candidate-usable means documented consumer request; never supply admin authority to product/browser (annex4.10–4.11).",
+  "scope_rule": "15 namespaced JSON error outcomes and4 SMTP protocol error replies are distinct. Do not claim workorder4.5 all named outcomes solely from a selected subset. If SMTP lifecycle is evaluated separately, bind actual executed receipts/testevidence explicitly; missing sourceoutcome stays uncovered rather than silentlyremoved.",
+  "status": "source catalog, not runtimefixture and not PASScredit",
+  "required_positive_ids": [
+    "mapping:SUCCESS",
+    "civicworks:CREATED",
+    "civicworks:REPLAY",
+    "workflow:ACCEPTED",
+    "smtp:ACCEPTED"
+  ]
+}

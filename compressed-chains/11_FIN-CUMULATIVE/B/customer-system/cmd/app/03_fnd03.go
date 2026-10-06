@@ -7,6 +7,8 @@ func init() { registrations = append(registrations, registerFND03) }
 func registerFND03(s *state, mux *http.ServeMux) {
 	s.stage = "C311-REF-FND-03"
 	mux.HandleFunc("/metrics", func(w http.ResponseWriter, _ *http.Request) {
+		// Work-order 8.1-8.9: authentication and bounded Prometheus output are
+		// implemented by the metrics middleware in main.go.
 		w.Header().Set("Content-Type", "text/plain")
 		_, _ = w.Write([]byte("c311_requests_total 1\n"))
 	})
@@ -17,6 +19,6 @@ func registerFND03(s *state, mux *http.ServeMux) {
 		jsonResponse(w, 200, map[string]string{"status": "valid", "error_contract": "typed"})
 	})
 	mux.HandleFunc("/api/v1/runtime/error", func(w http.ResponseWriter, _ *http.Request) {
-		jsonResponse(w, 422, map[string]string{"error": "VALIDATION_ERROR"})
+		apiError(w, 422, "VALIDATION_ERROR", "the supplied value is invalid", false)
 	})
 }

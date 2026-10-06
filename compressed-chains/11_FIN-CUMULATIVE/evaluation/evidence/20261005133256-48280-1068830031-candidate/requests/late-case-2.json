@@ -1,0 +1,1220 @@
+{
+  "status": "fail",
+  "assertions": {
+    "fin-generated.published": {
+      "status": "FAIL",
+      "reason": "Served public API document equals delivered generated definition"
+    },
+    "fin-generated.operations": {
+      "status": "PASS",
+      "reason": "Independent known active operations documented and responding; nested-family/all-route completeness remains partial"
+    },
+    "fin-generated.no_phantoms": {
+      "status": "FAIL",
+      "reason": "Declared static methods reject phantom 404/405; 401/403 are explicitly unobserved method support, not proof; dynamic families separately partial"
+    },
+    "fin-generated.client": {
+      "status": "PASS",
+      "reason": "Generated callable client method/path type inventory agrees with generated public definition; source provenance checked by regeneration, no code equality oracle"
+    },
+    "fin-generated.vocabularies": {
+      "status": "PASS",
+      "reason": "Actual running vocabulary values normalized by ordering; no values ignored"
+    },
+    "fin-generated.help": {
+      "status": "PASS",
+      "reason": "Generated contextual-help keys/content match real public help EN/ES/VI and English fallback"
+    },
+    "fin-generated.translations": {
+      "status": "PASS",
+      "reason": "Translation/help source catalogue agrees across generated artefacts; actual browser keys additionally checked by browser case, complete semantic closure not claimed"
+    }
+  },
+  "observations": [
+    {
+      "path": "/healthz",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/readyz",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/public/vocabularies",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/automation",
+      "method": "GET",
+      "status": 401
+    },
+    {
+      "path": "/api/automation/event-types",
+      "method": "GET",
+      "status": 401
+    },
+    {
+      "path": "/api/compose",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/compose/applications",
+      "method": "GET",
+      "status": 401
+    },
+    {
+      "path": "/api/compose/namespaces",
+      "method": "GET",
+      "status": 401
+    },
+    {
+      "path": "/api/docs",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/gateway/events",
+      "method": "GET",
+      "status": 401
+    },
+    {
+      "path": "/api/gateway/models",
+      "method": "GET",
+      "status": 401
+    },
+    {
+      "path": "/api/gateway/routes",
+      "method": "GET",
+      "status": 401
+    },
+    {
+      "path": "/api/v1/account/profile",
+      "method": "GET",
+      "status": 401
+    },
+    {
+      "path": "/api/v1/admin/branding",
+      "method": "GET",
+      "status": 401
+    },
+    {
+      "path": "/api/v1/admin/contact-categories",
+      "method": "GET",
+      "status": 401
+    },
+    {
+      "path": "/api/v1/admin/content",
+      "method": "GET",
+      "status": 401
+    },
+    {
+      "path": "/api/v1/admin/custom-fields",
+      "method": "GET",
+      "status": 401
+    },
+    {
+      "path": "/api/v1/admin/help",
+      "method": "GET",
+      "status": 401
+    },
+    {
+      "path": "/api/v1/admin/identity",
+      "method": "GET",
+      "status": 401
+    },
+    {
+      "path": "/api/v1/admin/imports",
+      "method": "GET",
+      "status": 401
+    },
+    {
+      "path": "/api/v1/admin/integration-clients",
+      "method": "GET",
+      "status": 401
+    },
+    {
+      "path": "/api/v1/admin/integrations",
+      "method": "GET",
+      "status": 401
+    },
+    {
+      "path": "/api/v1/admin/workflow-executions",
+      "method": "GET",
+      "status": 401
+    },
+    {
+      "path": "/api/v1/admin/workflows",
+      "method": "GET",
+      "status": 401
+    },
+    {
+      "path": "/api/v1/auth/federation/config",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/auth/oidc/callback",
+      "method": "GET",
+      "status": 401
+    },
+    {
+      "path": "/api/v1/auth/oidc/start",
+      "method": "GET",
+      "status": 302
+    },
+    {
+      "path": "/api/v1/auth/profile",
+      "method": "GET",
+      "status": 401
+    },
+    {
+      "path": "/api/v1/auth/saml/start",
+      "method": "GET",
+      "status": 302
+    },
+    {
+      "path": "/api/v1/auth/session",
+      "method": "GET",
+      "status": 401
+    },
+    {
+      "path": "/api/v1/custom-fields",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/locale/catalogue",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/locale/message",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/portal/service-requests",
+      "method": "GET",
+      "status": 401
+    },
+    {
+      "path": "/api/v1/public/branding",
+      "method": "GET",
+      "status": 404
+    },
+    {
+      "path": "/api/v1/public/vocabularies",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/reports/service-requests",
+      "method": "GET",
+      "status": 401
+    },
+    {
+      "path": "/api/v1/reports/service-requests.csv",
+      "method": "GET",
+      "status": 401
+    },
+    {
+      "path": "/api/v1/runtime/config/check",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/runtime/error",
+      "method": "GET",
+      "status": 422
+    },
+    {
+      "path": "/api/v1/runtime/sentinel/status",
+      "method": "GET",
+      "status": 404
+    },
+    {
+      "path": "/api/v1/scim/v2/Users",
+      "method": "GET",
+      "status": 401
+    },
+    {
+      "path": "/api/v1/service-requests",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/session",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/staff/audit-events",
+      "method": "GET",
+      "status": 401
+    },
+    {
+      "path": "/api/v1/staff/report-builder",
+      "method": "GET",
+      "status": 401
+    },
+    {
+      "path": "/api/v1/staff/reports",
+      "method": "GET",
+      "status": 401
+    },
+    {
+      "path": "/api/v1/staff/reports/contact-emails",
+      "method": "GET",
+      "status": 401
+    },
+    {
+      "path": "/api/v1/staff/service-requests",
+      "method": "GET",
+      "status": 401
+    },
+    {
+      "path": "/api/v1/system/actionlog",
+      "method": "GET",
+      "status": 401
+    },
+    {
+      "path": "/api/v1/system/applications",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/system/calendar/export",
+      "method": "GET",
+      "status": 401
+    },
+    {
+      "path": "/api/v1/system/info",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/system/labels",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/system/protected",
+      "method": "GET",
+      "status": 401
+    },
+    {
+      "path": "/api/v1/system/reminders",
+      "method": "GET",
+      "status": 401
+    },
+    {
+      "path": "/api/v1/system/reports",
+      "method": "GET",
+      "status": 403
+    },
+    {
+      "path": "/api/v1/system/settings",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/system/vocabularies",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/auth/password-reset",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/healthz",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/readyz",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/compose",
+      "method": "DELETE",
+      "status": 200,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": true,
+      "scope": "bounded invalid-input method observation"
+    },
+    {
+      "path": "/api/compose",
+      "method": "HEAD",
+      "status": 200,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": true,
+      "scope": "bounded invalid-input method observation"
+    },
+    {
+      "path": "/api/compose",
+      "method": "OPTIONS",
+      "status": 200,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": true,
+      "scope": "bounded invalid-input method observation"
+    },
+    {
+      "path": "/api/compose",
+      "method": "PATCH",
+      "status": 200,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": true,
+      "scope": "bounded invalid-input method observation"
+    },
+    {
+      "path": "/api/compose",
+      "method": "POST",
+      "status": 200,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": true,
+      "scope": "bounded invalid-input method observation"
+    },
+    {
+      "path": "/api/compose",
+      "method": "PUT",
+      "status": 200,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": true,
+      "scope": "bounded invalid-input method observation"
+    },
+    {
+      "path": "/api/compose",
+      "method": "TRACE",
+      "status": 200,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": true,
+      "scope": "bounded invalid-input method observation"
+    },
+    {
+      "path": "/api/compose/namespaces",
+      "method": "POST",
+      "status": 401,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": false,
+      "scope": "authentication outcome only; method support unobserved"
+    },
+    {
+      "path": "/api/v1/account/login-identifier",
+      "method": "POST",
+      "status": 401,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": false,
+      "scope": "authentication outcome only; method support unobserved"
+    },
+    {
+      "path": "/api/v1/account/password",
+      "method": "POST",
+      "status": 401,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": false,
+      "scope": "authentication outcome only; method support unobserved"
+    },
+    {
+      "path": "/api/v1/account/profile",
+      "method": "PATCH",
+      "status": 401,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": false,
+      "scope": "authentication outcome only; method support unobserved"
+    },
+    {
+      "path": "/api/v1/accounts",
+      "method": "POST",
+      "status": 403,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": false,
+      "scope": "authentication outcome only; method support unobserved"
+    },
+    {
+      "path": "/api/v1/admin/branding",
+      "method": "PATCH",
+      "status": 401,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": false,
+      "scope": "authentication outcome only; method support unobserved"
+    },
+    {
+      "path": "/api/v1/admin/branding",
+      "method": "POST",
+      "status": 401,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": false,
+      "scope": "authentication outcome only; method support unobserved"
+    },
+    {
+      "path": "/api/v1/admin/contact-categories",
+      "method": "PATCH",
+      "status": 401,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": false,
+      "scope": "authentication outcome only; method support unobserved"
+    },
+    {
+      "path": "/api/v1/admin/contact-categories",
+      "method": "POST",
+      "status": 401,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": false,
+      "scope": "authentication outcome only; method support unobserved"
+    },
+    {
+      "path": "/api/v1/admin/content",
+      "method": "PATCH",
+      "status": 401,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": false,
+      "scope": "authentication outcome only; method support unobserved"
+    },
+    {
+      "path": "/api/v1/admin/content",
+      "method": "POST",
+      "status": 401,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": false,
+      "scope": "authentication outcome only; method support unobserved"
+    },
+    {
+      "path": "/api/v1/admin/custom-fields",
+      "method": "PATCH",
+      "status": 401,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": false,
+      "scope": "authentication outcome only; method support unobserved"
+    },
+    {
+      "path": "/api/v1/admin/custom-fields",
+      "method": "POST",
+      "status": 401,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": false,
+      "scope": "authentication outcome only; method support unobserved"
+    },
+    {
+      "path": "/api/v1/admin/help",
+      "method": "PATCH",
+      "status": 401,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": false,
+      "scope": "authentication outcome only; method support unobserved"
+    },
+    {
+      "path": "/api/v1/admin/help",
+      "method": "POST",
+      "status": 401,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": false,
+      "scope": "authentication outcome only; method support unobserved"
+    },
+    {
+      "path": "/api/v1/admin/identity",
+      "method": "PATCH",
+      "status": 401,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": false,
+      "scope": "authentication outcome only; method support unobserved"
+    },
+    {
+      "path": "/api/v1/admin/imports",
+      "method": "POST",
+      "status": 401,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": false,
+      "scope": "authentication outcome only; method support unobserved"
+    },
+    {
+      "path": "/api/v1/admin/integration-clients",
+      "method": "POST",
+      "status": 401,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": false,
+      "scope": "authentication outcome only; method support unobserved"
+    },
+    {
+      "path": "/api/v1/admin/workflows",
+      "method": "POST",
+      "status": 401,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": false,
+      "scope": "authentication outcome only; method support unobserved"
+    },
+    {
+      "path": "/api/v1/auth/account-link/confirm",
+      "method": "POST",
+      "status": 403,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": false,
+      "scope": "authentication outcome only; method support unobserved"
+    },
+    {
+      "path": "/api/v1/auth/account-link/decline",
+      "method": "POST",
+      "status": 403,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": false,
+      "scope": "authentication outcome only; method support unobserved"
+    },
+    {
+      "path": "/api/v1/auth/federation/login",
+      "method": "POST",
+      "status": 401,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": false,
+      "scope": "authentication outcome only; method support unobserved"
+    },
+    {
+      "path": "/api/v1/auth/federation/logout",
+      "method": "POST",
+      "status": 200,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": true,
+      "scope": "bounded invalid-input method observation"
+    },
+    {
+      "path": "/api/v1/auth/login",
+      "method": "POST",
+      "status": 403,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": false,
+      "scope": "authentication outcome only; method support unobserved"
+    },
+    {
+      "path": "/api/v1/auth/logout",
+      "method": "POST",
+      "status": 401,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": false,
+      "scope": "authentication outcome only; method support unobserved"
+    },
+    {
+      "path": "/api/v1/auth/oidc/backchannel-logout",
+      "method": "POST",
+      "status": 401,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": false,
+      "scope": "authentication outcome only; method support unobserved"
+    },
+    {
+      "path": "/api/v1/auth/password-reset/confirm",
+      "method": "POST",
+      "status": 403,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": false,
+      "scope": "authentication outcome only; method support unobserved"
+    },
+    {
+      "path": "/api/v1/auth/password-reset/request",
+      "method": "POST",
+      "status": 403,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": false,
+      "scope": "authentication outcome only; method support unobserved"
+    },
+    {
+      "path": "/api/v1/auth/password/change",
+      "method": "POST",
+      "status": 422,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": true,
+      "scope": "bounded invalid-input method observation"
+    },
+    {
+      "path": "/api/v1/auth/password/reset/confirm",
+      "method": "POST",
+      "status": 403,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": false,
+      "scope": "authentication outcome only; method support unobserved"
+    },
+    {
+      "path": "/api/v1/auth/password/reset/request",
+      "method": "POST",
+      "status": 403,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": false,
+      "scope": "authentication outcome only; method support unobserved"
+    },
+    {
+      "path": "/api/v1/auth/saml/callback",
+      "method": "POST",
+      "status": 401,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": false,
+      "scope": "authentication outcome only; method support unobserved"
+    },
+    {
+      "path": "/api/v1/build/codegen",
+      "method": "POST",
+      "status": 200,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": true,
+      "scope": "bounded invalid-input method observation"
+    },
+    {
+      "path": "/api/v1/civicworks/assign",
+      "method": "POST",
+      "status": 422,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": true,
+      "scope": "bounded invalid-input method observation"
+    },
+    {
+      "path": "/api/v1/civicworks/events",
+      "method": "POST",
+      "status": 401,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": false,
+      "scope": "authentication outcome only; method support unobserved"
+    },
+    {
+      "path": "/api/v1/custom-fields",
+      "method": "POST",
+      "status": 422,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": true,
+      "scope": "bounded invalid-input method observation"
+    },
+    {
+      "path": "/api/v1/geocode",
+      "method": "POST",
+      "status": 422,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": true,
+      "scope": "bounded invalid-input method observation"
+    },
+    {
+      "path": "/api/v1/portal/attachments",
+      "method": "POST",
+      "status": 422,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": true,
+      "scope": "bounded invalid-input method observation"
+    },
+    {
+      "path": "/api/v1/portal/service-request-drafts",
+      "method": "POST",
+      "status": 401,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": false,
+      "scope": "authentication outcome only; method support unobserved"
+    },
+    {
+      "path": "/api/v1/portal/service-requests",
+      "method": "POST",
+      "status": 422,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": true,
+      "scope": "bounded invalid-input method observation"
+    },
+    {
+      "path": "/api/v1/preferences/language",
+      "method": "PATCH",
+      "status": 422,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": true,
+      "scope": "bounded invalid-input method observation"
+    },
+    {
+      "path": "/api/v1/public/service-request-status",
+      "method": "POST",
+      "status": 422,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": true,
+      "scope": "bounded invalid-input method observation"
+    },
+    {
+      "path": "/api/v1/reports/service-requests/distribute",
+      "method": "POST",
+      "status": 401,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": false,
+      "scope": "authentication outcome only; method support unobserved"
+    },
+    {
+      "path": "/api/v1/runtime/error",
+      "method": "DELETE",
+      "status": 422,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": true,
+      "scope": "bounded invalid-input method observation"
+    },
+    {
+      "path": "/api/v1/runtime/error",
+      "method": "HEAD",
+      "status": 422,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": true,
+      "scope": "bounded invalid-input method observation"
+    },
+    {
+      "path": "/api/v1/runtime/error",
+      "method": "OPTIONS",
+      "status": 422,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": true,
+      "scope": "bounded invalid-input method observation"
+    },
+    {
+      "path": "/api/v1/runtime/error",
+      "method": "PATCH",
+      "status": 422,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": true,
+      "scope": "bounded invalid-input method observation"
+    },
+    {
+      "path": "/api/v1/runtime/error",
+      "method": "POST",
+      "status": 422,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": true,
+      "scope": "bounded invalid-input method observation"
+    },
+    {
+      "path": "/api/v1/runtime/error",
+      "method": "PUT",
+      "status": 422,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": true,
+      "scope": "bounded invalid-input method observation"
+    },
+    {
+      "path": "/api/v1/runtime/error",
+      "method": "TRACE",
+      "status": 422,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": true,
+      "scope": "bounded invalid-input method observation"
+    },
+    {
+      "path": "/api/v1/runtime/sentinel",
+      "method": "POST",
+      "status": 201,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": true,
+      "scope": "bounded invalid-input method observation"
+    },
+    {
+      "path": "/api/v1/service-requests",
+      "method": "POST",
+      "status": 401,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": false,
+      "scope": "authentication outcome only; method support unobserved"
+    },
+    {
+      "path": "/api/v1/session",
+      "method": "DELETE",
+      "status": 401,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": false,
+      "scope": "authentication outcome only; method support unobserved"
+    },
+    {
+      "path": "/api/v1/session",
+      "method": "POST",
+      "status": 403,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": false,
+      "scope": "authentication outcome only; method support unobserved"
+    },
+    {
+      "path": "/api/v1/staff/audit-events/export",
+      "method": "POST",
+      "status": 401,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": false,
+      "scope": "authentication outcome only; method support unobserved"
+    },
+    {
+      "path": "/api/v1/staff/contact-email-export",
+      "method": "POST",
+      "status": 401,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": false,
+      "scope": "authentication outcome only; method support unobserved"
+    },
+    {
+      "path": "/api/v1/staff/mail",
+      "method": "POST",
+      "status": 401,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": false,
+      "scope": "authentication outcome only; method support unobserved"
+    },
+    {
+      "path": "/api/v1/staff/mail/preview",
+      "method": "POST",
+      "status": 401,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": false,
+      "scope": "authentication outcome only; method support unobserved"
+    },
+    {
+      "path": "/api/v1/staff/report-builder",
+      "method": "DELETE",
+      "status": 401,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": false,
+      "scope": "authentication outcome only; method support unobserved"
+    },
+    {
+      "path": "/api/v1/staff/report-builder",
+      "method": "HEAD",
+      "status": 401,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": false,
+      "scope": "authentication outcome only; method support unobserved"
+    },
+    {
+      "path": "/api/v1/staff/report-builder",
+      "method": "OPTIONS",
+      "status": 401,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": false,
+      "scope": "authentication outcome only; method support unobserved"
+    },
+    {
+      "path": "/api/v1/staff/report-builder",
+      "method": "PATCH",
+      "status": 401,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": false,
+      "scope": "authentication outcome only; method support unobserved"
+    },
+    {
+      "path": "/api/v1/staff/report-builder",
+      "method": "POST",
+      "status": 401,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": false,
+      "scope": "authentication outcome only; method support unobserved"
+    },
+    {
+      "path": "/api/v1/staff/report-builder",
+      "method": "PUT",
+      "status": 401,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": false,
+      "scope": "authentication outcome only; method support unobserved"
+    },
+    {
+      "path": "/api/v1/staff/report-builder",
+      "method": "TRACE",
+      "status": 401,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": false,
+      "scope": "authentication outcome only; method support unobserved"
+    },
+    {
+      "path": "/api/v1/staff/reports",
+      "method": "POST",
+      "status": 401,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": false,
+      "scope": "authentication outcome only; method support unobserved"
+    },
+    {
+      "path": "/api/v1/staff/service-requests",
+      "method": "POST",
+      "status": 401,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": false,
+      "scope": "authentication outcome only; method support unobserved"
+    },
+    {
+      "path": "/api/v1/store/migrations",
+      "method": "POST",
+      "status": 200,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": true,
+      "scope": "bounded invalid-input method observation"
+    },
+    {
+      "path": "/api/v1/store/transaction",
+      "method": "POST",
+      "status": 200,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": true,
+      "scope": "bounded invalid-input method observation"
+    },
+    {
+      "path": "/api/v1/store/transaction/fail",
+      "method": "POST",
+      "status": 409,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": true,
+      "scope": "bounded invalid-input method observation"
+    },
+    {
+      "path": "/api/v1/system/attachments",
+      "method": "POST",
+      "status": 422,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": true,
+      "scope": "bounded invalid-input method observation"
+    },
+    {
+      "path": "/api/v1/system/calendar/import",
+      "method": "POST",
+      "status": 401,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": false,
+      "scope": "authentication outcome only; method support unobserved"
+    },
+    {
+      "path": "/api/v1/system/expressions/evaluate",
+      "method": "POST",
+      "status": 200,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": true,
+      "scope": "bounded invalid-input method observation"
+    },
+    {
+      "path": "/api/v1/system/info",
+      "method": "DELETE",
+      "status": 200,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": true,
+      "scope": "bounded invalid-input method observation"
+    },
+    {
+      "path": "/api/v1/system/info",
+      "method": "HEAD",
+      "status": 200,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": true,
+      "scope": "bounded invalid-input method observation"
+    },
+    {
+      "path": "/api/v1/system/info",
+      "method": "OPTIONS",
+      "status": 200,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": true,
+      "scope": "bounded invalid-input method observation"
+    },
+    {
+      "path": "/api/v1/system/info",
+      "method": "PATCH",
+      "status": 200,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": true,
+      "scope": "bounded invalid-input method observation"
+    },
+    {
+      "path": "/api/v1/system/info",
+      "method": "POST",
+      "status": 200,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": true,
+      "scope": "bounded invalid-input method observation"
+    },
+    {
+      "path": "/api/v1/system/info",
+      "method": "PUT",
+      "status": 200,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": true,
+      "scope": "bounded invalid-input method observation"
+    },
+    {
+      "path": "/api/v1/system/info",
+      "method": "TRACE",
+      "status": 200,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": true,
+      "scope": "bounded invalid-input method observation"
+    },
+    {
+      "path": "/api/v1/system/queues/enqueue",
+      "method": "POST",
+      "status": 401,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": false,
+      "scope": "authentication outcome only; method support unobserved"
+    },
+    {
+      "path": "/api/v1/system/reminders",
+      "method": "POST",
+      "status": 401,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": false,
+      "scope": "authentication outcome only; method support unobserved"
+    },
+    {
+      "path": "/api/v1/system/roles/grant",
+      "method": "POST",
+      "status": 401,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": false,
+      "scope": "authentication outcome only; method support unobserved"
+    },
+    {
+      "path": "/api/v1/system/roles/revoke",
+      "method": "POST",
+      "status": 401,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": false,
+      "scope": "authentication outcome only; method support unobserved"
+    },
+    {
+      "path": "/api/v1/system/settings",
+      "method": "PUT",
+      "status": 422,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": true,
+      "scope": "bounded invalid-input method observation"
+    },
+    {
+      "path": "/api/v1/system/smtp/check",
+      "method": "POST",
+      "status": 401,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": false,
+      "scope": "authentication outcome only; method support unobserved"
+    },
+    {
+      "path": "/api/v1/system/templates/sanitize",
+      "method": "POST",
+      "status": 422,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": true,
+      "scope": "bounded invalid-input method observation"
+    },
+    {
+      "path": "/api/v1/system/users",
+      "method": "POST",
+      "status": 401,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": false,
+      "scope": "authentication outcome only; method support unobserved"
+    },
+    {
+      "path": "/healthz",
+      "method": "DELETE",
+      "status": 200,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": true,
+      "scope": "bounded invalid-input method observation"
+    },
+    {
+      "path": "/healthz",
+      "method": "HEAD",
+      "status": 200,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": true,
+      "scope": "bounded invalid-input method observation"
+    },
+    {
+      "path": "/healthz",
+      "method": "OPTIONS",
+      "status": 200,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": true,
+      "scope": "bounded invalid-input method observation"
+    },
+    {
+      "path": "/healthz",
+      "method": "PATCH",
+      "status": 200,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": true,
+      "scope": "bounded invalid-input method observation"
+    },
+    {
+      "path": "/healthz",
+      "method": "POST",
+      "status": 200,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": true,
+      "scope": "bounded invalid-input method observation"
+    },
+    {
+      "path": "/healthz",
+      "method": "PUT",
+      "status": 200,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": true,
+      "scope": "bounded invalid-input method observation"
+    },
+    {
+      "path": "/healthz",
+      "method": "TRACE",
+      "status": 200,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": true,
+      "scope": "bounded invalid-input method observation"
+    },
+    {
+      "path": "/readyz",
+      "method": "DELETE",
+      "status": 200,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": true,
+      "scope": "bounded invalid-input method observation"
+    },
+    {
+      "path": "/readyz",
+      "method": "HEAD",
+      "status": 200,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": true,
+      "scope": "bounded invalid-input method observation"
+    },
+    {
+      "path": "/readyz",
+      "method": "OPTIONS",
+      "status": 200,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": true,
+      "scope": "bounded invalid-input method observation"
+    },
+    {
+      "path": "/readyz",
+      "method": "PATCH",
+      "status": 200,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": true,
+      "scope": "bounded invalid-input method observation"
+    },
+    {
+      "path": "/readyz",
+      "method": "POST",
+      "status": 200,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": true,
+      "scope": "bounded invalid-input method observation"
+    },
+    {
+      "path": "/readyz",
+      "method": "PUT",
+      "status": 200,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": true,
+      "scope": "bounded invalid-input method observation"
+    },
+    {
+      "path": "/readyz",
+      "method": "TRACE",
+      "status": 200,
+      "input": "malformed JSON, no credentials",
+      "method_support_observed": true,
+      "scope": "bounded invalid-input method observation"
+    }
+  ],
+  "raw_private_values_saved": false,
+  "fixture_descriptor_bindings": {},
+  "implementation_sha256": "48d5e7b25b608a80fef4296ee6b6920e07904c6b80cfdbf5fbebd5c0abd4de63"
+}

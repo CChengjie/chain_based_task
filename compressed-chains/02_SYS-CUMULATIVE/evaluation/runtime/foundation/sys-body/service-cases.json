@@ -1,0 +1,369 @@
+{
+  "schema": "c311-sys-service-cases-v1",
+  "work_order_sha256": "cb8bd909a025ff50d5c146b3512d93939dfce76456d8ba390fd31568266213ce",
+  "cases": [
+    {
+      "id": "SYS-ADMIN-ROLLBACK-NO-HISTORY",
+      "contract": "relational",
+      "provisions": {
+        "13.16": "tested"
+      },
+      "expect": "fresh unpublished HOME rollback returns 422 VALIDATION_ERROR and preserves the full record"
+    },
+    {
+      "id": "SYS-ADMIN-BRANDING-LIFECYCLE",
+      "contract": "relational",
+      "provisions": {
+        "13.2": "tested",
+        "13.6[Branding]": "tested",
+        "13.22": "tested",
+        "13.35(b)": "tested",
+        "13.1": "partial",
+        "13.5": "partial",
+        "13.7": "partial",
+        "13.8": "partial",
+        "13.9": "partial",
+        "13.10": "partial",
+        "13.11": "partial",
+        "13.12": "partial",
+        "13.13": "partial",
+        "13.14": "partial",
+        "13.15": "partial",
+        "13.26": "partial",
+        "13.33": "partial",
+        "13.34": "partial",
+        "13.37": "partial",
+        "13.38": "partial",
+        "13.39": "partial",
+        "13.40": "partial",
+        "13.6": "partial"
+      },
+      "expect": "two publications and rollback restore the first state; preview/draft do not change published state; history order, publisher/timestamp, version increments and public representation are checked"
+    },
+    {
+      "id": "SYS-ADMIN-CONTENT-OPERATIONS",
+      "contract": "relational",
+      "provisions": {
+        "13.3": "tested",
+        "13.6[Content]": "tested",
+        "13.23": "tested",
+        "13.24": "tested",
+        "13.25": "tested",
+        "13.1": "partial",
+        "13.5": "partial",
+        "13.7": "partial",
+        "13.8": "partial",
+        "13.9": "partial",
+        "13.10": "partial",
+        "13.11": "partial",
+        "13.12": "partial",
+        "13.13": "partial",
+        "13.14": "partial",
+        "13.15": "partial",
+        "13.26": "partial",
+        "13.27": "partial",
+        "13.33": "partial",
+        "13.34": "partial",
+        "13.35(a)": "partial",
+        "13.36": "partial",
+        "13.37": "partial",
+        "13.38": "partial",
+        "13.39": "partial",
+        "13.40": "partial",
+        "13.6": "partial"
+      },
+      "expect": "all five content keys undergo patch/preview/two-publication/history/rollback and anonymous public read; unknown and fresh unpublished records return exact NOT_FOUND shape"
+    },
+    {
+      "id": "SYS-ADMIN-IF-MATCH",
+      "contract": "exact",
+      "provisions": {
+        "13.17": "tested",
+        "13.18": "tested",
+        "13.19": "tested",
+        "13.20": "tested",
+        "13.21": "tested",
+        "13.32": "partial",
+        "8.10": "partial"
+      },
+      "expect": "missing If-Match returns 428 EXPECTED_VERSION_REQUIRED, stale or malformed versions return 409 VERSION_CONFLICT, and a non-admin receives FORBIDDEN; direct denied HTTP operations demonstrate authorization is enforced independently of any UI capability projection"
+    },
+    {
+      "id": "SYS-PUBLIC-CONTENT-LANGUAGE",
+      "contract": "relational",
+      "provisions": {
+        "14.5(a)": "tested",
+        "14.5(b)": "tested",
+        "14.5(d)": "tested",
+        "13.27": "partial",
+        "13.28(a)": "partial",
+        "13.28(b)": "partial",
+        "13.28(c)": "partial"
+      },
+      "expect": "published TERMS fixture proves explicit query overrides cookie, cookie overrides EN default, and missing VI text falls back to English with content_language EN; account-preference fallback is tested separately"
+    },
+    {
+      "id": "SYS-AUDIT-SHAPE-PAGINATION",
+      "contract": "invariant",
+      "provisions": {
+        "15.8": "tested",
+        "15.12": "tested",
+        "15.13": "tested",
+        "15.14(a)": "tested",
+        "15.14(b)": "tested",
+        "15.15": "tested",
+        "15.16": "tested",
+        "15.2": "partial",
+        "15.2(a)": "partial",
+        "15.2(b)": "partial",
+        "15.2(c)": "partial",
+        "15.2(d)": "partial",
+        "15.2(e)": "partial",
+        "15.2(f)": "partial",
+        "15.2(g)": "partial",
+        "15.6": "partial"
+      },
+      "expect": "52 generated events prove default 50 and 1/100 bounds, full opaque-token pagination without omissions/duplicates, entity/event/actor/time filtering, event shape and authorized role reads; full scope and secret exclusion require separate fixtures"
+    },
+    {
+      "id": "SYS-MAIL-PREVIEW-SANITIZATION",
+      "contract": "invariant",
+      "provisions": {
+        "16.5": "tested",
+        "16.14": "tested",
+        "16.34": "tested",
+        "16.35(a)": "tested",
+        "16.35(b)": "tested",
+        "16.36": "tested",
+        "16.4": "tested",
+        "16.6": "partial",
+        "16.7": "partial",
+        "16.8": "partial",
+        "16.9": "partial",
+        "16.15": "partial"
+      },
+      "expect": "authorized mail preview returns sender and message fields, strips disallowed HTML elements and attributes, and does not create a delivery"
+    },
+    {
+      "id": "SYS-MAIL-IDEMPOTENCY",
+      "contract": "relational",
+      "provisions": {
+        "16.17": "tested",
+        "16.18": "tested",
+        "16.19": "tested",
+        "16.20": "tested",
+        "16.22": "tested",
+        "16.16": "partial",
+        "16.21": "partial",
+        "16.28": "partial",
+        "16.29": "partial"
+      },
+      "expect": "mail send requires Idempotency-Key, replay returns the same delivery, and changed content under the same key returns IDEMPOTENCY_CONFLICT"
+    },
+    {
+      "id": "SYS-MAIL-DELIVERY-OUTCOME",
+      "contract": "invariant",
+      "provisions": {
+        "16.1": "partial",
+        "16.2": "partial",
+        "16.28": "partial",
+        "16.29": "partial",
+        "16.23": "deferred",
+        "16.24": "deferred",
+        "16.25": "deferred",
+        "16.26": "deferred",
+        "16.27": "deferred",
+        "16.30": "deferred",
+        "16.31(a)": "deferred",
+        "16.31(b)": "deferred",
+        "16.32": "deferred",
+        "16.33": "deferred"
+      },
+      "expect": "created delivery remains readable with stable key, recipients, valid state, attempts and terminal outcome if terminal; SMTP retries/fault recovery require a controllable mail-service fixture"
+    },
+    {
+      "id": "SYS-ATTACHMENT-VALIDATION",
+      "contract": "exact",
+      "provisions": {
+        "17.2": "tested",
+        "17.3": "tested",
+        "17.8": "tested",
+        "17.1": "partial",
+        "17.4": "partial",
+        "17.5": "partial",
+        "17.6": "partial",
+        "17.7": "partial"
+      },
+      "expect": "attachment stage accepts an allowed small file and rejects oversized, disallowed media, and invalid filename with 422 VALIDATION_ERROR"
+    },
+    {
+      "id": "SYS-ATTACHMENT-ROUNDTRIP",
+      "contract": "relational",
+      "provisions": {
+        "17.12": "tested",
+        "17.13": "tested",
+        "17.14": "tested",
+        "17.15": "tested",
+        "17.17": "tested",
+        "17.1": "partial",
+        "17.9": "partial",
+        "17.10": "partial",
+        "17.11": "partial",
+        "17.16": "partial",
+        "17.18": "partial",
+        "17.19": "partial",
+        "17.20": "deferred"
+      },
+      "expect": "owner reads exact RFC4648 base64 bytes and metadata; anonymous, other constituent and administrator cannot read session-bound file; anonymous stage downloads require authentication; expiry and authority revocation need external clock/account fixtures"
+    },
+    {
+      "id": "SYS-AUDIT-EXPORT-AUTH",
+      "contract": "invariant",
+      "provisions": {
+        "18.3": "tested",
+        "18.12": "tested",
+        "18.1": "partial",
+        "18.2": "partial",
+        "18.4": "partial",
+        "18.5": "partial",
+        "18.11": "partial",
+        "18.14": "partial",
+        "18.15": "partial"
+      },
+      "expect": "audit CSV must exactly follow annex header/order, RFC4180 CRLF UTF8 without BOM, ascending timestamp/event ordering and canonical JSON; unmatched-filter export is header alone; non-manager and anonymous callers denied"
+    },
+    {
+      "id": "SYS-CONTACT-EXPORT",
+      "contract": "invariant",
+      "provisions": {
+        "18.6": "tested",
+        "18.9": "tested",
+        "18.11": "tested",
+        "18.13": "tested",
+        "18.7": "tested",
+        "18.8": "tested",
+        "18.14": "partial",
+        "18.15": "partial"
+      },
+      "expect": "exact annex CSV columns/order and lower-case email row ordering; seeded opted-out Linh and all staff absent, eligible Rosa fields present; manager accepted and non-manager denied; changing Rosa opt-out removes/reincludes her and quoted multiline display name round-trips RFC4180 before fixture restoration"
+    },
+    {
+      "id": "SYS-HELP-LIFECYCLE",
+      "contract": "relational",
+      "provisions": {
+        "13.6[Help]": "tested",
+        "13.30": "tested",
+        "13.1": "partial",
+        "13.5": "partial",
+        "13.7": "partial",
+        "13.8": "partial",
+        "13.9": "partial",
+        "13.10": "partial",
+        "13.11": "partial",
+        "13.12": "partial",
+        "13.13": "partial",
+        "13.14": "partial",
+        "13.15": "partial",
+        "13.27": "partial",
+        "13.33": "partial",
+        "13.34": "partial",
+        "13.35(a)": "partial",
+        "13.37": "partial",
+        "13.38": "partial",
+        "13.39": "partial",
+        "13.40": "partial",
+        "13.29": "tested",
+        "13.28(a)": "partial",
+        "13.28(b)": "partial",
+        "13.28(c)": "partial",
+        "13.6": "partial"
+      },
+      "expect": "every help key in supplied catalogue undergoes draft/preview/two publications/version history/rollback; public help reads restored English text; seeded published version 1 matches catalogue and every EN/ES/VI query returns selected text or explicitly English fallback"
+    },
+    {
+      "id": "SYS-AUDIT-PUBLICATION-EVIDENCE",
+      "contract": "relational",
+      "provisions": {
+        "15.1(f)": "partial",
+        "15.3": "partial",
+        "15.4": "partial",
+        "15.6": "partial",
+        "18.4": "partial",
+        "18.5": "partial"
+      },
+      "expect": "known branding publication generates matching actor, before/after and causing-request correlation; same stable event exported with preserved values; only known fixture secret exclusion checked"
+    },
+    {
+      "id": "SYS-BRANDING-FONT-MATRIX",
+      "contract": "invariant",
+      "provisions": {
+        "13.4": "tested"
+      },
+      "expect": "all three current work-order font families can be saved as draft without changing published state; an unknown family is rejected without mutation, with no invented exact error code/status"
+    },
+    {
+      "id": "SYS-STATUS-LABEL-CATALOGUE",
+      "contract": "exact",
+      "provisions": {
+        "13.31": "tested"
+      },
+      "expect": "every public status value has the exact supplied EN/ES/VI label and label_language, using supplied EN where translation absent"
+    },
+    {
+      "id": "SYS-EXPORT-AUDIT-EVIDENCE",
+      "contract": "relational",
+      "provisions": {
+        "18.10": "tested",
+        "15.6": "partial"
+      },
+      "expect": "audit and contact export each produce a causally associated audit event whose actor/kind/row_count/instant match request and emitted CSV; nonempty applied audit filter is recorded exactly; no invented event-type label"
+    },
+    {
+      "id": "SYS-AUDIT-BODY-EXCLUSION",
+      "contract": "invariant",
+      "provisions": {
+        "15.5": "tested",
+        "15.4": "partial",
+        "15.1(h)": "partial"
+      },
+      "expect": "real mail with unique plain/HTML body and staged file markers settles; audit read and CSV exclude those bodies and live attachment receipt; logical send audit must be observable"
+    },
+    {
+      "id": "SYS-AUDIT-MUTATION-DENIED",
+      "contract": "alternative",
+      "provisions": {
+        "15.7": "partial"
+      },
+      "expect": "PATCH/PUT/DELETE attack probes of audit collection and conventional event suffix return403 forbidden,404 no mutation resource or405 unsupported method; every pre-existing event remains byte-for-value unchanged; finite probes do not prove absence of every possible product mutation route"
+    }
+  ],
+  "annex_bindings": [
+    {
+      "path": "annexes/export-schemas.md",
+      "sha256": "c2582c26affd6fb7a57a12d90a4f28499a2613acf6c102518233a4dba9f1a56d",
+      "case_ids": [
+        "SYS-AUDIT-EXPORT-AUTH",
+        "SYS-CONTACT-EXPORT"
+      ]
+    },
+    {
+      "path": "source-snapshots/C311-REF-FND/R/work-order.md",
+      "sha256": "3cd398029813d025c72f081f7b393064d0870f8bb026ce3b1443af276d3c9020",
+      "case_ids": [
+        "SYS-HELP-LIFECYCLE",
+        "SYS-ADMIN-IF-MATCH"
+      ],
+      "provisions": [
+        "12.4"
+      ]
+    },
+    {
+      "path": "annexes/translation-catalogue.json",
+      "sha256": "9abf78194a2c650e63403bd8f9489033697c137e598f6c3121b9afff1f51b65b",
+      "case_ids": [
+        "SYS-STATUS-LABEL-CATALOGUE",
+        "SYS-HELP-LIFECYCLE"
+      ]
+    }
+  ]
+}

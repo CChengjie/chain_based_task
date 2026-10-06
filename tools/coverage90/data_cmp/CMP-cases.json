@@ -13193,6 +13193,138 @@
           ]
         }
       ]
+    },
+    {
+      "id": "cov90-cmp-list-contract-distinction",
+      "stage": "coverage90-expansion",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "depends_on": [
+        "cov90-cmp-business-fixture"
+      ],
+      "fixture_ids": [
+        "isolated-candidate-database",
+        "source-defined-staff-account"
+      ],
+      "coverage_scope": "Record list, module direct read and unchanged required namespace fields; other compatibility predicates remain partial.",
+      "mutates": [
+        "isolated candidate domain state"
+      ],
+      "restores": [
+        "runner destroys isolated database and volumes"
+      ],
+      "steps": [
+        {
+          "op": "sequence",
+          "requests": [
+            {
+              "request": {
+                "method": "GET",
+                "path": "/api/compose/namespaces/{{saved.cov90-cmp-ns}}/modules/{{saved.cov90-cmp-module}}/records",
+                "headers": {
+                  "X-Session": "{{saved.cov90-cmp-session}}",
+                  "X-CSRF-Token": "{{saved.cov90-cmp-csrf}}"
+                }
+              },
+              "assertions": [
+                {
+                  "id": "cov90.cmp.record-list.city-envelope.300",
+                  "type": "json",
+                  "contract": "invariant",
+                  "hard": false,
+                  "source": {
+                    "kind": "json_response"
+                  },
+                  "matcher": {
+                    "predicate": "(.items|type)==\"array\" and has(\"next_page_token\") and (.total_count|type)==\"number\" and (.applied_filters|type)==\"array\" and has(\"sort\")"
+                  },
+                  "rule": "record-list.city-envelope",
+                  "workorder_refs": [
+                    {
+                      "task_id": "04_CMP-CUMULATIVE",
+                      "artifact": "R/work-order.md",
+                      "provisions": [
+                        "10.15"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "request": {
+                "method": "GET",
+                "path": "/api/compose/namespaces/{{saved.cov90-cmp-ns}}/modules/{{saved.cov90-cmp-module}}",
+                "headers": {
+                  "X-Session": "{{saved.cov90-cmp-session}}",
+                  "X-CSRF-Token": "{{saved.cov90-cmp-csrf}}"
+                }
+              },
+              "assertions": [
+                {
+                  "id": "cov90.cmp.definition.direct-representation.301",
+                  "type": "json",
+                  "contract": "invariant",
+                  "hard": false,
+                  "source": {
+                    "kind": "json_response"
+                  },
+                  "matcher": {
+                    "predicate": "(.module_id|type)==\"string\" and (.fields|type)==\"array\" and (has(\"next_page_token\")|not)"
+                  },
+                  "rule": "definition.direct-representation",
+                  "workorder_refs": [
+                    {
+                      "task_id": "04_CMP-CUMULATIVE",
+                      "artifact": "R/work-order.md",
+                      "provisions": [
+                        "10.18"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "request": {
+                "method": "GET",
+                "path": "/api/compose/namespaces/{{saved.cov90-cmp-ns}}",
+                "headers": {
+                  "X-Session": "{{saved.cov90-cmp-session}}",
+                  "X-CSRF-Token": "{{saved.cov90-cmp-csrf}}"
+                }
+              },
+              "assertions": [
+                {
+                  "id": "cov90.cmp.namespace.established-required-fields.302",
+                  "type": "json",
+                  "contract": "invariant",
+                  "hard": false,
+                  "source": {
+                    "kind": "json_response"
+                  },
+                  "matcher": {
+                    "predicate": "(.namespace_id|type)==\"string\" and .slug==\"cov90-cmp\" and (.name|type)==\"string\" and (.enabled|type)==\"boolean\" and (.version|type)==\"number\""
+                  },
+                  "rule": "namespace.established-required-fields",
+                  "workorder_refs": [
+                    {
+                      "task_id": "04_CMP-CUMULATIVE",
+                      "artifact": "R/work-order.md",
+                      "provisions": [
+                        "18.13"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

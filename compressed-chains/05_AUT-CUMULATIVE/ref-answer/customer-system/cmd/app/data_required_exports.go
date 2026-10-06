@@ -118,7 +118,7 @@ func registerDATARequiredExports(s *state, mux *http.ServeMux) {
 			// this read, so its audit record cannot enter the same export.
 			s.mu.Lock()
 			snap = requiredExportSnapshot{client: clientID, entity: entity, since: since, pageSize: pageSize, created: now, items: requiredExportRowsLocked(s, entity, sinceAt)}
-			s.recordLocked(clientID, entity, "export.read", map[string]string{"entity": entity, "page_size": strconv.Itoa(pageSize), "updated_since": since, "row_count": strconv.Itoa(min(pageSize, len(snap.items))), "instant": now.Format(time.RFC3339)})
+			s.recordLocked(clientID, entity, "export.read", sysRequestAuditMetadata(w, r, map[string]string{"entity": entity, "page_size": strconv.Itoa(pageSize), "updated_since": since, "row_count": strconv.Itoa(min(pageSize, len(snap.items))), "instant": now.Format(time.RFC3339), "entity_type": "export", "after_values": sysAuditSnapshot(map[string]any{"entity": entity, "page_size": pageSize, "updated_since": since, "row_count": min(pageSize, len(snap.items))})}))
 			s.mu.Unlock()
 		}
 		end := min(offset+pageSize, len(snap.items))
@@ -161,7 +161,7 @@ func registerDATARequiredExports(s *state, mux *http.ServeMux) {
 		if continuation {
 			// Each successful continuation is itself an audited export request.
 			s.mu.Lock()
-			s.recordLocked(clientID, entity, "export.read", map[string]string{"entity": entity, "page_size": strconv.Itoa(pageSize), "updated_since": since, "row_count": strconv.Itoa(len(items)), "instant": now.Format(time.RFC3339)})
+			s.recordLocked(clientID, entity, "export.read", sysRequestAuditMetadata(w, r, map[string]string{"entity": entity, "page_size": strconv.Itoa(pageSize), "updated_since": since, "row_count": strconv.Itoa(len(items)), "instant": now.Format(time.RFC3339), "entity_type": "export", "after_values": sysAuditSnapshot(map[string]any{"entity": entity, "page_size": pageSize, "updated_since": since, "row_count": len(items)})}))
 			s.mu.Unlock()
 		}
 		jsonResponse(w, http.StatusOK, map[string]any{"items": items, "next_page_token": next, "generated_at": now.Format(time.RFC3339)})
@@ -180,7 +180,10 @@ func requiredExportRowsLocked(s *state, entity string, since time.Time) []map[st
 			if created == "" {
 				created = "1970-01-01T00:00:00Z"
 			}
-			updated := created // The inherited SYS account store has no update instant.
+			updated := account.UpdatedAt
+			if updated == "" {
+				updated = created
+			}
 			if !requiredExportAtOrAfter(updated, since) {
 				continue
 			}
@@ -200,9 +203,15 @@ func requiredExportRowsLocked(s *state, entity string, since time.Time) []map[st
 				}
 			}
 			sort.Strings(roles)
-			departments := []string{}
-			if actorType == "staff" && account.Department != "" {
-				departments = append(departments, account.Department)
+			departments, districts := []string{}, []string{}
+			if actorType == "staff" {
+				departments = append(departments, account.DepartmentCodes...)
+				if len(departments) == 0 && account.Department != "" {
+					departments = append(departments, account.Department)
+				}
+				districts = append(districts, account.DistrictCodes...)
+				sort.Strings(departments)
+				sort.Strings(districts)
 			}
 			var category, optOut, login any
 			if actorType == "constituent" {
@@ -215,7 +224,7 @@ func requiredExportRowsLocked(s *state, entity string, since time.Time) []map[st
 			if language == "" {
 				language = "EN"
 			}
-			rows = append(rows, map[string]any{"account_id": id, "actor_type": actorType, "login_identifier": login, "email": account.Email, "display_name": account.DisplayName, "preferred_language": language, "active": account.Active, "roles": roles, "department_codes": departments, "district_codes": []string{}, "contact_category": category, "email_opt_out": optOut, "created_at": created, "updated_at": updated})
+			rows = append(rows, map[string]any{"account_id": id, "actor_type": actorType, "login_identifier": login, "email": account.Email, "display_name": account.DisplayName, "preferred_language": language, "active": account.Active, "roles": roles, "department_codes": departments, "district_codes": districts, "contact_category": category, "email_opt_out": optOut, "created_at": created, "updated_at": updated})
 		}
 		sort.Slice(rows, func(i, j int) bool { return rows[i]["account_id"].(string) < rows[j]["account_id"].(string) })
 		return rows
@@ -236,8 +245,15 @@ func requiredExportRowsLocked(s *state, entity string, since time.Time) []map[st
 		var actorID any
 		if event.Actor != "" {
 			actorID = event.Actor
+			if account, ok := s.users[event.Actor]; ok && account.ID != "" {
+				actorID = account.ID
+			}
 		}
-		rows = append(rows, map[string]any{"event_id": fmt.Sprintf("AE-%012d", index+1), "entity_type": "", "entity_id": event.Object, "event_type": event.Action, "actor_type": actorType, "actor_id": actorID, "occurred_at": event.Time, "source_channel": "api", "correlation_id": "", "before_values": map[string]any{}, "after_values": map[string]any{}})
+		channel := event.Metadata["source_channel"]
+		if channel == "" {
+			channel = "api"
+		}
+		rows = append(rows, map[string]any{"event_id": fmt.Sprintf("AE-%012d", index+1), "entity_type": event.Metadata["entity_type"], "entity_id": event.Object, "event_type": event.Action, "actor_type": actorType, "actor_id": actorID, "occurred_at": event.Time, "source_channel": channel, "correlation_id": event.Metadata["correlation_id"], "before_values": sysExportSafeValues(event.Metadata["before_values"]), "after_values": sysExportSafeValues(event.Metadata["after_values"])})
 	}
 	return rows // append index yields event_id ascending.
 }

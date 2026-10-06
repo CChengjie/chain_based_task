@@ -23,10 +23,11 @@ import (
 )
 
 type user struct {
-	ID, Email, Password, PasswordHash, Department   string
-	LoginIdentifier, DisplayName, PreferredLanguage string
-	ActorType, ContactCategory, CreatedAt           string
-	Active, EmailOptOut                             bool
+	DepartmentCodes, DistrictCodes                   []string
+	ID, Email, Password, PasswordHash, Department    string
+	LoginIdentifier, DisplayName, PreferredLanguage  string
+	ActorType, ContactCategory, CreatedAt, UpdatedAt string
+	Active, EmailOptOut                              bool
 }
 type resetToken struct {
 	Email     string    `json:"email"`
@@ -51,12 +52,19 @@ type auditEvent struct {
 }
 
 type state struct {
+	domainEvents       []dataDomainEvent
+	domainFingerprints map[string]string
+	domainCursorKey    string
+	domainCommitted    []byte
+	domainActorHint    string
 	mu                 sync.Mutex
 	stage              string
 	dataPath           string
 	values             map[string]string
 	roles              map[string]map[string]bool
 	sessions           map[string]string
+	fedIssued          map[string]time.Time
+	fedActivity        map[string]time.Time
 	sessionTimes       map[string]sessionLifetime
 	users              map[string]user
 	resetTokens        map[string]resetToken
@@ -87,19 +95,25 @@ type state struct {
 	workflows          map[string]autWorkflow
 	executions         []autExecution
 	// FND state remains active alongside the SYS product state.
-	config   config
-	ready    bool
-	requests map[metricKey]uint64
-	db       *sql.DB
-	dbErr    error
-	stop     chan struct{}
-	sendMail func(to, subject, body string) error
+	config    config
+	ready     bool
+	metricsMu sync.Mutex
+	requests  map[metricKey]uint64
+	db        *sql.DB
+	dbErr     error
+	stop      chan struct{}
+	sendMail  func(to, subject, body string) error
 }
 
 type persistedState struct {
+	DomainEvents       []dataDomainEvent               `json:"domain_events"`
+	DomainFingerprints map[string]string               `json:"domain_fingerprints"`
+	DomainCursorKey    string                          `json:"domain_cursor_key"`
 	Values             map[string]string               `json:"values"`
 	Roles              map[string]map[string]bool      `json:"roles"`
 	Sessions           map[string]string               `json:"sessions"`
+	FedIssued          map[string]time.Time            `json:"fed_issued,omitempty"`
+	FedActivity        map[string]time.Time            `json:"fed_activity,omitempty"`
 	SessionTimes       map[string]sessionLifetime      `json:"session_times"`
 	Users              map[string]user                 `json:"users"`
 	ResetTokens        map[string]resetToken           `json:"reset_tokens"`
@@ -127,7 +141,7 @@ type persistedState struct {
 	Records            map[string]map[string]cmpRecord `json:"records"`
 	Revisions          map[string][]cmpRevision        `json:"revisions"`
 	Workflows          map[string]autWorkflow          `json:"workflows"`
-	Executions         []autExecution                   `json:"executions"`
+	Executions         []autExecution                  `json:"executions"`
 }
 
 type cmpConfig struct {
@@ -143,6 +157,9 @@ var buildVersion = "city311-development"
 func features() []feature { return registrations }
 
 func main() {
+	if len(os.Args) > 1 && (os.Args[1] == "export" || os.Args[1] == "import") {
+		os.Exit(runDATACLI(os.Args[1:], os.Stdout, os.Stderr))
+	}
 	// FND work-order 2.4-2.5: version is independent of runtime configuration.
 	if len(os.Args) == 2 && os.Args[1] == "version" {
 		fmt.Println(buildVersion)
@@ -182,9 +199,13 @@ func main() {
 	if dataPath == "" {
 		dataPath = "/data"
 	}
-	s := &state{dataPath: dataPath, values: map[string]string{}, roles: map[string]map[string]bool{}, sessions: map[string]string{}, sessionTimes: map[string]sessionLifetime{}, users: map[string]user{}, attachments: map[string]attachment{}, resetTokens: map[string]resetToken{}, config: configuration, requests: map[metricKey]uint64{}, stop: make(chan struct{})}
+	s := &state{dataPath: dataPath, values: map[string]string{}, roles: map[string]map[string]bool{}, sessions: map[string]string{}, fedIssued: map[string]time.Time{}, fedActivity: map[string]time.Time{}, sessionTimes: map[string]sessionLifetime{}, users: map[string]user{}, attachments: map[string]attachment{}, resetTokens: map[string]resetToken{}, config: configuration, requests: map[metricKey]uint64{}, stop: make(chan struct{})}
 	s.cmpConfig = attachmentConfig
 	s.db, _ = sql.Open("pgx", configuration.DatabaseURL)
+	if invalid := autStartupClockPreflight(s); invalid != "" {
+		_ = json.NewEncoder(os.Stderr).Encode(map[string]string{"level": "error", "component": "bootstrap", "event": "config_invalid", "input": invalid})
+		os.Exit(2)
+	}
 	go initializeDatabase(s)
 	mux := http.NewServeMux()
 	for _, register := range features() {
@@ -192,7 +213,7 @@ func main() {
 	}
 	registerSYSUnknownAPIWithState(s, mux)
 	registerCMPUI(s, mux)
-	server := &http.Server{Addr: configuration.Addr, Handler: requestID(metrics(s, mux)), ReadHeaderTimeout: 5 * time.Second}
+	server := &http.Server{Addr: configuration.Addr, Handler: requestID(dataGatewayBoundary(metrics(s, mux, dataRequestSecurity(s, mux)))), ReadHeaderTimeout: 5 * time.Second}
 	go func() {
 		if err := server.ListenAndServe(); err != nil && err != http.ErrServerClosed {
 			slog.Error("server_failed", "error", err)
@@ -269,7 +290,8 @@ func (s *state) load() {
 }
 
 func (s *state) restore(p persistedState) {
-	s.values, s.roles, s.sessions, s.users, s.attachments, s.audit, s.queues, s.reminders, s.revision = p.Values, p.Roles, p.Sessions, p.Users, p.Attachments, p.Audit, p.Queues, p.Reminders, p.Revision
+	s.domainEvents, s.domainFingerprints, s.domainCursorKey = p.DomainEvents, p.DomainFingerprints, p.DomainCursorKey
+	s.values, s.roles, s.sessions, s.fedIssued, s.fedActivity, s.users, s.attachments, s.audit, s.queues, s.reminders, s.revision = p.Values, p.Roles, p.Sessions, p.FedIssued, p.FedActivity, p.Users, p.Attachments, p.Audit, p.Queues, p.Reminders, p.Revision
 	s.resetTokens = p.ResetTokens
 	s.sessionTimes = p.SessionTimes
 	s.serviceRequests, s.idempotency, s.nextRequest, s.eventVersions = p.ServiceRequests, p.Idempotency, p.NextRequest, p.EventVersions
@@ -279,6 +301,10 @@ func (s *state) restore(p persistedState) {
 	s.cmpRequests, s.cmpFields, s.namespaces, s.pages, s.charts, s.comments = p.CMPRequests, p.CMPFields, p.Namespaces, p.Pages, p.Charts, p.Comments
 	s.categories, s.modules, s.records, s.revisions = p.Categories, p.Modules, p.Records, p.Revisions
 	s.workflows, s.executions = p.Workflows, p.Executions
+	if s.domainFingerprints == nil {
+		s.domainFingerprints = s.dataEventBaselineLocked()
+	}
+	s.domainCommitted, _ = json.Marshal(s.persisted())
 }
 
 func (s *state) ensureState() {
@@ -290,6 +316,12 @@ func (s *state) ensureState() {
 	}
 	if s.sessions == nil {
 		s.sessions = map[string]string{}
+	}
+	if s.fedIssued == nil {
+		s.fedIssued = map[string]time.Time{}
+	}
+	if s.fedActivity == nil {
+		s.fedActivity = map[string]time.Time{}
 	}
 	if s.sessionTimes == nil {
 		s.sessionTimes = map[string]sessionLifetime{}
@@ -352,6 +384,8 @@ func (s *state) ensureState() {
 	if s.workflows == nil {
 		s.workflows = map[string]autWorkflow{}
 	}
+	s.provisionCMPCatalogue()
+	s.provisionCityDirectory()
 	if _, ok := s.users["staff@example.test"]; !ok {
 		// Work-order SYS-02 (3.3.2, 10.5): seed credentials come from startup
 		// configuration and are never persisted as plaintext.
@@ -370,25 +404,11 @@ func (s *state) ensureState() {
 	}
 }
 
-func (s *state) saveLocked() {
-	data, err := json.Marshal(s.persisted())
-	if err != nil {
-		return
-	}
-	if s.db != nil {
-		// SYS work-order 19.9-19.13: the PostgreSQL volume is the durable
-		// product state after migration, including changed passwords.
-		if _, err := s.db.Exec(`INSERT INTO sys_state(id, payload) VALUES (1, $1)
-ON CONFLICT (id) DO UPDATE SET payload = EXCLUDED.payload`, string(data)); err != nil {
-			s.dbErr = err
-		}
-		return
-	}
-	_ = os.MkdirAll(s.dataPath, 0o755)
-	_ = os.WriteFile(filepath.Join(s.dataPath, "state.json"), data, 0o600)
-}
+func (s *state) saveLocked() { autRecordClockLocked(s); s.commitDATAStateLocked() }
 
 func (s *state) recordLocked(actor, object, action string, metadata map[string]string) {
+	s.domainActorHint = actor
+	defer func() { s.domainActorHint = "" }()
 	s.audit = append(s.audit, auditEvent{Actor: actor, Object: object, Action: action, Time: time.Now().UTC().Format(time.RFC3339), Metadata: metadata})
 	s.saveLocked()
 }
@@ -431,7 +451,13 @@ func sessionToken(r *http.Request) string {
 	if cookie, err := r.Cookie("c311_session"); err == nil {
 		return cookie.Value
 	}
-	return r.Header.Get("X-Session")
+	if token := r.Header.Get("X-Session"); token != "" {
+		return token
+	}
+	if auth := r.Header.Get("Authorization"); strings.HasPrefix(auth, "Bearer ") {
+		return strings.TrimSpace(strings.TrimPrefix(auth, "Bearer "))
+	}
+	return ""
 }
 
 func newSessionToken() (string, error) {
@@ -500,8 +526,18 @@ func requestID(next http.Handler) http.Handler {
 			rw.status = http.StatusOK
 		}
 		// FND work-order 7.1-7.5: one correlated completion event per request.
-		slog.Info("request_completed", "time", time.Now().Format(time.RFC3339), "component", "http", "event", "request_completed", "request_id", id, "method", r.Method, "path", r.URL.Path, "status", rw.status)
+		slog.Info("request_completed", "time", time.Now().Format(time.RFC3339), "component", "http", "event", "request_completed", "request_id", id, "method", r.Method, "path", sysSafeRequestLogPath(r), "status", rw.status)
 	})
 }
 
 var validRequestID = regexp.MustCompile(`^[A-Za-z0-9._-]{1,64}$`)
+
+// Actual ServeMux patterns are server-owned; caller-supplied identifiers and
+// unmatched paths can contain secrets and must never enter completion logs.
+func sysSafeRequestLogPath(r *http.Request) string {
+	route := r.Pattern
+	if route == "" || route == "/" || route == "/api/" {
+		return "unmatched"
+	}
+	return route
+}

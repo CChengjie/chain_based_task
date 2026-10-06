@@ -9,7 +9,7 @@
     },
     "dag": {
       "path": "R/contract-dag.yaml",
-      "sha256": "c8d0ba81865e63fe96d2c1d71577ed16b4f7a30f26f34ca7d71df2343aae311c"
+      "sha256": "08fb4053c28009631880b75f20390303618d80c0745159d643c5710163fdd8c9"
     }
   },
   "topological_order": [
@@ -1167,6 +1167,7 @@
     "COV90-COV90-CMP-ATTACHMENT-FAILURE-NO-BYTES",
     "COV90-COV90-CMP-RECORD-DELETE-HISTORY",
     "COV90-COV90-CMP-DEFINITION-ACTUAL-ROUNDTRIP",
+    "COV90-COV90-CMP-LIST-CONTRACT-DISTINCTION",
     "COV90-COV90-AUT-MODEL-AND-VERSIONING",
     "COV90-COV90-AUT-MISSING-HANDLE",
     "COV90-COV90-AUT-MISSING-NAME",
@@ -1325,7 +1326,13 @@
     "COV90-COV90-AUT-PARAMETER-ERROR-SHAPES",
     "COV90-COV90-AUT-REPEAT-STARTUP-NO-NEW-WORKFLOWS",
     "COV90-COV90-AUT-EXPRESSION-FAILURE-SANITIZATION",
-    "COV90-COV90-AUT-EXECUTION-CLOCK-SOURCE"
+    "COV90-COV90-AUT-EXECUTION-CLOCK-SOURCE",
+    "COV90-COV90-AUT-AUTHORITY95-FIXTURE",
+    "COV90-COV90-AUT-AUTHORITY95-ACTION-DENIED",
+    "COV90-COV90-AUT-AUTHORITY95-EXECUTION-READ-REVOCATION",
+    "COV90-COV90-AUT-AUTHORITY95-DELETION-DENIED",
+    "COV90-COV90-AUT-CONDITION95-NULL-FAILURE",
+    "COV90-COV90-AUT-AUDIT95-BOUNDARY"
   ],
   "nodes": [
     {
@@ -68973,6 +68980,69 @@
       "coverage_reason": "Cases are implemented; complete semantic closure is not certified."
     },
     {
+      "contract_id": "COV90-COV90-CMP-LIST-CONTRACT-DISTINCTION",
+      "title": "cov90-cmp-list-contract-distinction",
+      "scope": "inherited",
+      "weight": 1,
+      "prerequisites": [],
+      "coverage": "partial",
+      "aggregation": "all_observables",
+      "requirement_source_refs": [
+        {
+          "task_id": "04_CMP-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "10.15",
+            "10.18",
+            "18.13"
+          ]
+        }
+      ],
+      "validation_expectations": {
+        "ref": "PASS",
+        "B": "PASS"
+      },
+      "observables": [
+        {
+          "observable_id": "cov90.cmp.record-list.city-envelope.300.observable",
+          "statement": "record-list.city-envelope",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "cov90.cmp.record-list.city-envelope.300"
+          ]
+        },
+        {
+          "observable_id": "cov90.cmp.definition.direct-representation.301.observable",
+          "statement": "definition.direct-representation",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "cov90.cmp.definition.direct-representation.301"
+          ]
+        },
+        {
+          "observable_id": "cov90.cmp.namespace.established-required-fields.302.observable",
+          "statement": "namespace.established-required-fields",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "cov90.cmp.namespace.established-required-fields.302"
+          ]
+        }
+      ],
+      "evidence_classes": [
+        "integration"
+      ],
+      "evidence_strength": "medium",
+      "limitations": [
+        "Specific executable scenarios only; complete predicate closure and runtime calibration are reported separately."
+      ],
+      "unverified_observable_ids": [
+        "cov90.cmp.record-list.city-envelope.300.observable",
+        "cov90.cmp.definition.direct-representation.301.observable",
+        "cov90.cmp.namespace.established-required-fields.302.observable"
+      ],
+      "coverage_reason": "Cases are implemented; complete semantic closure is not certified."
+    },
+    {
       "contract_id": "COV90-COV90-AUT-MODEL-AND-VERSIONING",
       "title": "cov90-aut-model-and-versioning",
       "scope": "delta",
@@ -81956,6 +82026,561 @@
       ],
       "unverified_observable_ids": [
         "cov90.aut.execution.business-clock-source.655.observable"
+      ],
+      "coverage_reason": "Cases are implemented; complete semantic closure is not certified."
+    },
+    {
+      "contract_id": "COV90-COV90-AUT-AUTHORITY95-FIXTURE",
+      "title": "cov90-aut-authority95-fixture",
+      "scope": "inherited",
+      "weight": 1,
+      "prerequisites": [],
+      "coverage": "partial",
+      "aggregation": "all_observables",
+      "requirement_source_refs": [],
+      "validation_expectations": {
+        "ref": "PASS",
+        "B": "PASS"
+      },
+      "observables": [
+        {
+          "observable_id": "control.cov90.aut.authority.module.observable",
+          "statement": "Evaluator fixture prerequisite: authority.module",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "control.cov90.aut.authority.module"
+          ]
+        },
+        {
+          "observable_id": "control.cov90.aut.authority.permissions.1.observable",
+          "statement": "Evaluator fixture prerequisite: authority.permissions.1",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "control.cov90.aut.authority.permissions.1"
+          ]
+        },
+        {
+          "observable_id": "control.cov90.aut.authority.target.observable",
+          "statement": "Evaluator fixture prerequisite: authority.target",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "control.cov90.aut.authority.target"
+          ]
+        },
+        {
+          "observable_id": "control.cov90.aut.authority.permissions.2.observable",
+          "statement": "Evaluator fixture prerequisite: authority.permissions.2",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "control.cov90.aut.authority.permissions.2"
+          ]
+        }
+      ],
+      "evidence_classes": [
+        "integration"
+      ],
+      "evidence_strength": "medium",
+      "limitations": [
+        "Specific executable scenarios only; complete predicate closure and runtime calibration are reported separately."
+      ],
+      "unverified_observable_ids": [
+        "control.cov90.aut.authority.module.observable",
+        "control.cov90.aut.authority.permissions.1.observable",
+        "control.cov90.aut.authority.target.observable",
+        "control.cov90.aut.authority.permissions.2.observable"
+      ],
+      "coverage_reason": "Cases are implemented; complete semantic closure is not certified."
+    },
+    {
+      "contract_id": "COV90-COV90-AUT-AUTHORITY95-ACTION-DENIED",
+      "title": "cov90-aut-authority95-action-denied",
+      "scope": "delta",
+      "weight": 1,
+      "prerequisites": [],
+      "coverage": "partial",
+      "aggregation": "all_observables",
+      "requirement_source_refs": [
+        {
+          "task_id": "05_AUT-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "5.17(a)",
+            "8.11",
+            "8.20",
+            "8.20(b)",
+            "8.20(c)",
+            "8.7",
+            "8.7(a)",
+            "8.7(b)",
+            "8.8",
+            "8.8(a)",
+            "8.8(b)"
+          ]
+        }
+      ],
+      "validation_expectations": {
+        "ref": "PASS",
+        "B": "PASS"
+      },
+      "observables": [
+        {
+          "observable_id": "cov90.aut.authority95-action-denied.create.656.observable",
+          "statement": "authority95-action-denied.create",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "cov90.aut.authority95-action-denied.create.656"
+          ]
+        },
+        {
+          "observable_id": "control.cov90.aut.authority.activate.observable",
+          "statement": "Evaluator fixture prerequisite: authority.activate",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "control.cov90.aut.authority.activate"
+          ]
+        },
+        {
+          "observable_id": "control.cov90.aut.authority.admin-trigger.observable",
+          "statement": "Evaluator fixture prerequisite: authority.admin-trigger",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "control.cov90.aut.authority.admin-trigger"
+          ]
+        },
+        {
+          "observable_id": "cov90.aut.authority.current-run-as.657.observable",
+          "statement": "authority.current-run-as",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "cov90.aut.authority.current-run-as.657"
+          ]
+        },
+        {
+          "observable_id": "cov90.aut.authority.no-wider-scope.658.observable",
+          "statement": "authority.no-wider-scope",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "cov90.aut.authority.no-wider-scope.658"
+          ]
+        },
+        {
+          "observable_id": "control.cov90.aut.authority.deactivate.observable",
+          "statement": "Evaluator fixture prerequisite: authority.deactivate",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "control.cov90.aut.authority.deactivate"
+          ]
+        }
+      ],
+      "evidence_classes": [
+        "integration"
+      ],
+      "evidence_strength": "medium",
+      "limitations": [
+        "Specific executable scenarios only; complete predicate closure and runtime calibration are reported separately."
+      ],
+      "unverified_observable_ids": [
+        "cov90.aut.authority95-action-denied.create.656.observable",
+        "control.cov90.aut.authority.activate.observable",
+        "control.cov90.aut.authority.admin-trigger.observable",
+        "cov90.aut.authority.current-run-as.657.observable",
+        "cov90.aut.authority.no-wider-scope.658.observable",
+        "control.cov90.aut.authority.deactivate.observable"
+      ],
+      "coverage_reason": "Cases are implemented; complete semantic closure is not certified."
+    },
+    {
+      "contract_id": "COV90-COV90-AUT-AUTHORITY95-EXECUTION-READ-REVOCATION",
+      "title": "cov90-aut-authority95-execution-read-revocation",
+      "scope": "delta",
+      "weight": 1,
+      "prerequisites": [],
+      "coverage": "partial",
+      "aggregation": "all_observables",
+      "requirement_source_refs": [
+        {
+          "task_id": "05_AUT-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "14.18(c)",
+            "14.18(e)",
+            "14.18(f)",
+            "14.9",
+            "14.9(a)",
+            "14.9(b)"
+          ]
+        }
+      ],
+      "validation_expectations": {
+        "ref": "PASS",
+        "B": "PASS"
+      },
+      "observables": [
+        {
+          "observable_id": "control.cov90.aut.scope.before.observable",
+          "statement": "Evaluator fixture prerequisite: scope.before",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "control.cov90.aut.scope.before"
+          ]
+        },
+        {
+          "observable_id": "control.cov90.aut.authority.permissions.3.observable",
+          "statement": "Evaluator fixture prerequisite: authority.permissions.3",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "control.cov90.aut.authority.permissions.3"
+          ]
+        },
+        {
+          "observable_id": "cov90.aut.scope.direct-denied.659.observable",
+          "statement": "scope.direct-denied",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "cov90.aut.scope.direct-denied.659"
+          ]
+        },
+        {
+          "observable_id": "cov90.aut.scope.list-omits.660.observable",
+          "statement": "scope.list-omits",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "cov90.aut.scope.list-omits.660"
+          ]
+        },
+        {
+          "observable_id": "control.cov90.aut.authority.permissions.4.observable",
+          "statement": "Evaluator fixture prerequisite: authority.permissions.4",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "control.cov90.aut.authority.permissions.4"
+          ]
+        }
+      ],
+      "evidence_classes": [
+        "integration"
+      ],
+      "evidence_strength": "medium",
+      "limitations": [
+        "Specific executable scenarios only; complete predicate closure and runtime calibration are reported separately."
+      ],
+      "unverified_observable_ids": [
+        "control.cov90.aut.scope.before.observable",
+        "control.cov90.aut.authority.permissions.3.observable",
+        "cov90.aut.scope.direct-denied.659.observable",
+        "cov90.aut.scope.list-omits.660.observable",
+        "control.cov90.aut.authority.permissions.4.observable"
+      ],
+      "coverage_reason": "Cases are implemented; complete semantic closure is not certified."
+    },
+    {
+      "contract_id": "COV90-COV90-AUT-AUTHORITY95-DELETION-DENIED",
+      "title": "cov90-aut-authority95-deletion-denied",
+      "scope": "delta",
+      "weight": 1,
+      "prerequisites": [],
+      "coverage": "partial",
+      "aggregation": "all_observables",
+      "requirement_source_refs": [
+        {
+          "task_id": "05_AUT-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "4.6(b)",
+            "4.6(c)",
+            "4.6(d)",
+            "5.17(a)",
+            "8.20(a)"
+          ]
+        }
+      ],
+      "validation_expectations": {
+        "ref": "PASS",
+        "B": "PASS"
+      },
+      "observables": [
+        {
+          "observable_id": "cov90-fixture-cov90-aut-authority95-deletion-denied-1.protocol.observable",
+          "statement": "Evaluator workflow fixture acknowledges its controlled reset/configuration protocol; this is not a product requirement.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "cov90-fixture-cov90-aut-authority95-deletion-denied-1.protocol"
+          ]
+        },
+        {
+          "observable_id": "cov90.aut.authority95-deletion-denied.create.661.observable",
+          "statement": "authority95-deletion-denied.create",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "cov90.aut.authority95-deletion-denied.create.661"
+          ]
+        },
+        {
+          "observable_id": "control.cov90.aut.delete.source.observable",
+          "statement": "Evaluator fixture prerequisite: delete.source",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "control.cov90.aut.delete.source"
+          ]
+        },
+        {
+          "observable_id": "control.cov90.aut.delete.activate.observable",
+          "statement": "Evaluator fixture prerequisite: delete.activate",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "control.cov90.aut.delete.activate"
+          ]
+        },
+        {
+          "observable_id": "control.cov90.aut.authority.permissions.5.observable",
+          "statement": "Evaluator fixture prerequisite: authority.permissions.5",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "control.cov90.aut.authority.permissions.5"
+          ]
+        },
+        {
+          "observable_id": "control.cov90.aut.delete.commit.observable",
+          "statement": "Evaluator fixture prerequisite: delete.commit",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "control.cov90.aut.delete.commit"
+          ]
+        },
+        {
+          "observable_id": "cov90.aut.delete.no-execution.662.observable",
+          "statement": "delete.no-execution",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "cov90.aut.delete.no-execution.662"
+          ]
+        },
+        {
+          "observable_id": "cov90.aut.delete.no-value-leak.663.observable",
+          "statement": "delete.no-value-leak",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "cov90.aut.delete.no-value-leak.663"
+          ]
+        },
+        {
+          "observable_id": "control.cov90.aut.delete.restore-workflow.observable",
+          "statement": "Evaluator fixture prerequisite: delete.restore-workflow",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "control.cov90.aut.delete.restore-workflow"
+          ]
+        },
+        {
+          "observable_id": "control.cov90.aut.authority.permissions.6.observable",
+          "statement": "Evaluator fixture prerequisite: authority.permissions.6",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "control.cov90.aut.authority.permissions.6"
+          ]
+        }
+      ],
+      "evidence_classes": [
+        "integration"
+      ],
+      "evidence_strength": "medium",
+      "limitations": [
+        "Specific executable scenarios only; complete predicate closure and runtime calibration are reported separately."
+      ],
+      "unverified_observable_ids": [
+        "cov90-fixture-cov90-aut-authority95-deletion-denied-1.protocol.observable",
+        "cov90.aut.authority95-deletion-denied.create.661.observable",
+        "control.cov90.aut.delete.source.observable",
+        "control.cov90.aut.delete.activate.observable",
+        "control.cov90.aut.authority.permissions.5.observable",
+        "control.cov90.aut.delete.commit.observable",
+        "cov90.aut.delete.no-execution.662.observable",
+        "cov90.aut.delete.no-value-leak.663.observable",
+        "control.cov90.aut.delete.restore-workflow.observable",
+        "control.cov90.aut.authority.permissions.6.observable"
+      ],
+      "coverage_reason": "Cases are implemented; complete semantic closure is not certified."
+    },
+    {
+      "contract_id": "COV90-COV90-AUT-CONDITION95-NULL-FAILURE",
+      "title": "cov90-aut-condition95-null-failure",
+      "scope": "delta",
+      "weight": 1,
+      "prerequisites": [],
+      "coverage": "partial",
+      "aggregation": "all_observables",
+      "requirement_source_refs": [
+        {
+          "task_id": "05_AUT-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "10.14",
+            "10.14(a)",
+            "10.14(b)",
+            "5.16",
+            "5.17(a)"
+          ]
+        }
+      ],
+      "validation_expectations": {
+        "ref": "PASS",
+        "B": "PASS"
+      },
+      "observables": [
+        {
+          "observable_id": "cov90-fixture-cov90-aut-condition95-null-failure-1.protocol.observable",
+          "statement": "Evaluator workflow fixture acknowledges its controlled reset/configuration protocol; this is not a product requirement.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "cov90-fixture-cov90-aut-condition95-null-failure-1.protocol"
+          ]
+        },
+        {
+          "observable_id": "cov90.aut.condition95-null-failure.create.664.observable",
+          "statement": "condition95-null-failure.create",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "cov90.aut.condition95-null-failure.create.664"
+          ]
+        },
+        {
+          "observable_id": "control.cov90.aut.null.activate.observable",
+          "statement": "Evaluator fixture prerequisite: null.activate",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "control.cov90.aut.null.activate"
+          ]
+        },
+        {
+          "observable_id": "control.cov90.aut.null.source.observable",
+          "statement": "Evaluator fixture prerequisite: null.source",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "control.cov90.aut.null.source"
+          ]
+        },
+        {
+          "observable_id": "cov90.aut.condition.failure.665.observable",
+          "statement": "condition.failure",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "cov90.aut.condition.failure.665"
+          ]
+        },
+        {
+          "observable_id": "cov90.aut.condition.no-action.666.observable",
+          "statement": "condition.no-action",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "cov90.aut.condition.no-action.666"
+          ]
+        },
+        {
+          "observable_id": "control.cov90.aut.null.restore.observable",
+          "statement": "Evaluator fixture prerequisite: null.restore",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "control.cov90.aut.null.restore"
+          ]
+        }
+      ],
+      "evidence_classes": [
+        "integration"
+      ],
+      "evidence_strength": "medium",
+      "limitations": [
+        "Specific executable scenarios only; complete predicate closure and runtime calibration are reported separately."
+      ],
+      "unverified_observable_ids": [
+        "cov90-fixture-cov90-aut-condition95-null-failure-1.protocol.observable",
+        "cov90.aut.condition95-null-failure.create.664.observable",
+        "control.cov90.aut.null.activate.observable",
+        "control.cov90.aut.null.source.observable",
+        "cov90.aut.condition.failure.665.observable",
+        "cov90.aut.condition.no-action.666.observable",
+        "control.cov90.aut.null.restore.observable"
+      ],
+      "coverage_reason": "Cases are implemented; complete semantic closure is not certified."
+    },
+    {
+      "contract_id": "COV90-COV90-AUT-AUDIT95-BOUNDARY",
+      "title": "cov90-aut-audit95-boundary",
+      "scope": "delta",
+      "weight": 1,
+      "prerequisites": [],
+      "coverage": "partial",
+      "aggregation": "all_observables",
+      "requirement_source_refs": [
+        {
+          "task_id": "05_AUT-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "14.11",
+            "5.17(a)",
+            "5.9",
+            "7.10"
+          ]
+        }
+      ],
+      "validation_expectations": {
+        "ref": "PASS",
+        "B": "PASS"
+      },
+      "observables": [
+        {
+          "observable_id": "cov90.aut.audit95-boundary.create.667.observable",
+          "statement": "audit95-boundary.create",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "cov90.aut.audit95-boundary.create.667"
+          ]
+        },
+        {
+          "observable_id": "control.cov90.aut.audit.patch.observable",
+          "statement": "Evaluator fixture prerequisite: audit.patch",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "control.cov90.aut.audit.patch"
+          ]
+        },
+        {
+          "observable_id": "control.cov90.aut.audit.activate.observable",
+          "statement": "Evaluator fixture prerequisite: audit.activate",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "control.cov90.aut.audit.activate"
+          ]
+        },
+        {
+          "observable_id": "control.cov90.aut.audit.deactivate.observable",
+          "statement": "Evaluator fixture prerequisite: audit.deactivate",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "control.cov90.aut.audit.deactivate"
+          ]
+        },
+        {
+          "observable_id": "cov90.aut.audit.workflow-writes.668.observable",
+          "statement": "audit.workflow-writes",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "cov90.aut.audit.workflow-writes.668"
+          ]
+        }
+      ],
+      "evidence_classes": [
+        "integration"
+      ],
+      "evidence_strength": "medium",
+      "limitations": [
+        "Specific executable scenarios only; complete predicate closure and runtime calibration are reported separately."
+      ],
+      "unverified_observable_ids": [
+        "cov90.aut.audit95-boundary.create.667.observable",
+        "control.cov90.aut.audit.patch.observable",
+        "control.cov90.aut.audit.activate.observable",
+        "control.cov90.aut.audit.deactivate.observable",
+        "cov90.aut.audit.workflow-writes.668.observable"
       ],
       "coverage_reason": "Cases are implemented; complete semantic closure is not certified."
     }

@@ -40,7 +40,7 @@ func registerSYS04(s *state, mux *http.ServeMux) {
 			return
 		}
 		s.queues = append(s.queues, input)
-		s.recordLocked(actor, "queue", "enqueued", nil)
+		s.recordLocked(actor, "queue", "enqueued", sysRequestAuditMetadata(w, r, nil))
 		s.mu.Unlock()
 		jsonResponse(w, 201, map[string]string{"status": "queued"})
 	})
@@ -69,7 +69,7 @@ func registerSYS04(s *state, mux *http.ServeMux) {
 				input["recipient"] = actor
 			}
 			s.reminders = append(s.reminders, input)
-			s.recordLocked(actor, "reminder", "created", nil)
+			s.recordLocked(actor, "reminder", "created", sysRequestAuditMetadata(w, r, nil))
 			s.mu.Unlock()
 			jsonResponse(w, 201, map[string]string{"status": "scheduled"})
 			return
@@ -116,7 +116,7 @@ func registerSYS04(s *state, mux *http.ServeMux) {
 			if reminder["id"] == id {
 				reminder["status"] = status
 				reminder["updated_at"] = time.Now().UTC().Format(time.RFC3339)
-				s.recordLocked(actor, id, "reminder."+status, nil)
+				s.recordLocked(actor, id, "reminder."+status, sysRequestAuditMetadata(w, r, nil))
 				s.mu.Unlock()
 				jsonResponse(w, http.StatusOK, reminder)
 				return
@@ -174,7 +174,7 @@ func registerSYS04(s *state, mux *http.ServeMux) {
 			}
 			s.reminders = append(s.reminders, reminder)
 		}
-		s.recordLocked(actor, uid, "calendar.imported", nil)
+		s.recordLocked(actor, uid, "calendar.imported", sysRequestAuditMetadata(w, r, nil))
 		jsonResponse(w, http.StatusOK, map[string]any{"updated": found, "ignored": !found && fields["STATUS"] == "CANCELLED"})
 	})
 	mux.HandleFunc("/api/v1/system/calendar/export", func(w http.ResponseWriter, r *http.Request) {

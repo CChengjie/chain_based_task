@@ -43,8 +43,13 @@ func TestInheritedVocabularyUsesPreferenceAndCatalogue(t *testing.T) {
 		Language     string                         `json:"language"`
 		Vocabularies map[string][]map[string]string `json:"vocabularies"`
 	}
-	if err := json.Unmarshal(w.Body.Bytes(), &body); err != nil || w.Code != http.StatusOK || body.Language != "ES" || len(body.Vocabularies) != 8 {
+	if err := json.Unmarshal(w.Body.Bytes(), &body); err != nil || w.Code != http.StatusOK || body.Language != "ES" || len(body.Vocabularies) < 8 {
 		t.Fatalf("cookie vocabulary: status=%d body=%s err=%v", w.Code, w.Body.String(), err)
+	}
+	for _, key := range []string{"source_channel", "origin_class", "relationship_type", "reminder_status", "reminder_channel", "language", "custom_field_type", "service_request_status"} {
+		if len(body.Vocabularies[key]) == 0 {
+			t.Fatalf("inherited vocabulary missing %s", key)
+		}
 	}
 	statuses := body.Vocabularies["service_request_status"]
 	if len(statuses) != 8 || statuses[0]["value"] != "DRAFT" || statuses[0]["label"] != readCatalogue().Statuses["DRAFT"]["ES"] || statuses[7]["value"] != "REOPENED" || statuses[7]["label_language"] != "ES" {

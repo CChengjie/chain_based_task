@@ -12,7 +12,6 @@ func init() { registrations = append(registrations, registerSYS02) }
 
 func registerSYS02(s *state, mux *http.ServeMux) {
 	s.stage = "C311-REF-SYS-02"
-	identity := newIdentityClient()
 	mux.HandleFunc("/api/v1/auth/login", func(w http.ResponseWriter, r *http.Request) {
 		// Work-order SYS-02 (3.3.2, 10.5): local login creates a session only after
 		// credential verification; failed login has no session side effect.
@@ -46,7 +45,7 @@ func registerSYS02(s *state, mux *http.ServeMux) {
 		s.mu.Lock()
 		s.sessions[token] = candidate.Email
 		s.sessionTimes[token] = sessionLifetime{CreatedAt: time.Now(), LastUsed: time.Now()}
-		s.recordLocked(candidate.Email, "session", "created", nil)
+		s.recordLocked(candidate.Email, "session", "created", sysRequestAuditMetadata(w, r, nil))
 		s.mu.Unlock()
 		http.SetCookie(w, &http.Cookie{Name: "c311_session", Value: token, Path: "/", HttpOnly: true, SameSite: http.SameSiteLaxMode, Secure: secureSessionCookie()})
 		jsonResponse(w, 200, map[string]string{"session": token})
@@ -105,7 +104,7 @@ func registerSYS02(s *state, mux *http.ServeMux) {
 				delete(s.sessionTimes, token)
 			}
 		}
-		s.recordLocked(actor, "password", "changed", nil)
+		s.recordLocked(actor, "password", "changed", sysRequestAuditMetadata(w, r, nil))
 		s.mu.Unlock()
 		jsonResponse(w, http.StatusOK, map[string]string{"status": "changed"})
 	})
@@ -125,7 +124,7 @@ func registerSYS02(s *state, mux *http.ServeMux) {
 		}
 		delete(s.sessions, token)
 		delete(s.sessionTimes, token)
-		s.recordLocked(actor, "session", "revoked", nil)
+		s.recordLocked(actor, "session", "revoked", sysRequestAuditMetadata(w, r, nil))
 		s.mu.Unlock()
 		http.SetCookie(w, &http.Cookie{Name: "c311_session", Value: "", Path: "/", MaxAge: -1, HttpOnly: true, SameSite: http.SameSiteLaxMode, Secure: secureSessionCookie()})
 		jsonResponse(w, 200, map[string]string{"status": "revoked"})
@@ -134,6 +133,11 @@ func registerSYS02(s *state, mux *http.ServeMux) {
 		// Work-order SYS-02 (7.5.1-7.5.2): provider metadata comes from the configured
 		// discovery document; unavailable or malformed providers fail closed.
 		if !requireMethod(w, r, http.MethodGet) {
+			return
+		}
+		identity, enabled := sysEffectiveIdentityClient(s)
+		if !enabled {
+			identityUnavailable(w)
 			return
 		}
 		discovery, err := identity.discovery(r.Context())

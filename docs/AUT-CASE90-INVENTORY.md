@@ -2,7 +2,7 @@
 
 本文件由 `tools/coverage90/aut/build_cases.py` 生成，记录本轮编写的测试与来源。执行结果以版本绑定的 runner 报告为准。存在测试关联不表示本条全部断言已经验证；这里不声明任何条款的完整语义闭包。
 
-本轮新增 159 个 case，655 条来源断言；新 case 加旧 case 精确复用关联 397 个主 workorder 定位点。公共继承映射由共享整合工具另行计算。
+本轮新增 165 个 case，668 条来源断言；新 case 加旧 case 精确复用关联 424 个主 workorder 定位点。公共继承映射由共享整合工具另行计算。
 
 完整期望值和 Contract 判断方式见 `tools/coverage90/aut/bindings.json`；补充边界索引见 `docs/evaluation-supplements/AUT-EVAL-002.md`。
 
@@ -65,9 +65,9 @@
 | 4.5 | 05_AUT-CUMULATIVE#4.5 | cov90-aut-event-created, cov90-aut-event-deleted, cov90-aut-event-updated | case_authored |
 | 4.6 | 05_AUT-CUMULATIVE#4.6 | cov90-aut-event-created, cov90-aut-event-deleted, cov90-aut-event-updated | case_authored |
 | 4.6(a) | 05_AUT-CUMULATIVE#4.6(a) | cov90-aut-event-created, cov90-aut-event-deleted, cov90-aut-event-updated | case_authored |
-| 4.6(b) | 05_AUT-CUMULATIVE#4.6(b) | 无 | needs_permission_and_account_fixture |
-| 4.6(c) | 05_AUT-CUMULATIVE#4.6(c) | 无 | needs_permission_and_account_fixture |
-| 4.6(d) | 05_AUT-CUMULATIVE#4.6(d) | 无 | needs_permission_and_account_fixture |
+| 4.6(b) | 05_AUT-CUMULATIVE#4.6(b) | cov90-aut-authority95-deletion-denied | case_authored |
+| 4.6(c) | 05_AUT-CUMULATIVE#4.6(c) | cov90-aut-authority95-deletion-denied | case_authored |
+| 4.6(d) | 05_AUT-CUMULATIVE#4.6(d) | cov90-aut-authority95-deletion-denied | case_authored |
 | 4.7 | 05_AUT-CUMULATIVE#4.7 | cov90-aut-event-created, cov90-aut-event-deleted, cov90-aut-event-updated | case_authored |
 | 4.7(a) | 05_AUT-CUMULATIVE#4.7(a) | cov90-aut-event-created, cov90-aut-event-deleted, cov90-aut-event-updated | case_authored |
 | 4.7(b) | 05_AUT-CUMULATIVE#4.7(b) | cov90-aut-event-created, cov90-aut-event-deleted, cov90-aut-event-updated | case_authored |
@@ -104,7 +104,7 @@
 | 5.6 | 05_AUT-CUMULATIVE#5.6 | aut-engine-skipped-history, cov90-aut-live-skipped | case_authored |
 | 5.7 | 05_AUT-CUMULATIVE#5.7 | cov90-aut-model-and-versioning | case_authored |
 | 5.8 | 05_AUT-CUMULATIVE#5.8 | aut-expanded-patch-missing-if-match, aut-expanded-patch-stale-if-match | existing_direct_case |
-| 5.9 | 05_AUT-CUMULATIVE#5.9 | 无 | needs_specific_case |
+| 5.9 | 05_AUT-CUMULATIVE#5.9 | cov90-aut-audit95-boundary | case_authored |
 | 5.10 | 05_AUT-CUMULATIVE#5.10 | cov90-aut-model-and-versioning | case_authored |
 | 5.11 | 05_AUT-CUMULATIVE#5.11 | cov90-aut-designer-other-run-as, cov90-aut-run-as-recheck | case_authored |
 | 5.12 | 05_AUT-CUMULATIVE#5.12 | aut-expanded-unknown-run-as, cov90-aut-designer-other-run-as, cov90-aut-run-as-recheck | case_authored |
@@ -134,9 +134,9 @@
 | 5.15[CONTAINS] | 05_AUT-CUMULATIVE#5.15[CONTAINS] | aut-expanded-condition-contains-false, aut-expanded-condition-contains-true, cov90-aut-condition-contains-12, cov90-aut-condition-contains-13 | case_authored |
 | 5.15[IS_SET] | 05_AUT-CUMULATIVE#5.15[IS_SET] | aut-expanded-condition-is_set-false, aut-expanded-condition-is_set-true, cov90-aut-condition-is_set-14, cov90-aut-condition-is_set-15 | case_authored |
 | 5.15[IS_NOT_SET] | 05_AUT-CUMULATIVE#5.15[IS_NOT_SET] | aut-expanded-condition-is_not_set-false, aut-expanded-condition-is_not_set-true, cov90-aut-condition-is_not_set-16, cov90-aut-condition-is_not_set-17 | case_authored |
-| 5.16 | 05_AUT-CUMULATIVE#5.16 | 无 | blocked_by_missing_expression_annex |
+| 5.16 | 05_AUT-CUMULATIVE#5.16 | cov90-aut-condition95-null-failure | case_authored |
 | 5.17 | 05_AUT-CUMULATIVE#5.17 | aut-admin-workflow-lifecycle | case_authored |
-| 5.17(a) | 05_AUT-CUMULATIVE#5.17(a) | aut-engine-refused-firing, aut-engine-skipped-firing, cov90-aut-action-assign, cov90-aut-action-create-record, cov90-aut-action-http-call, cov90-aut-action-send-mail, cov90-aut-action-set-field, cov90-aut-clock-observation, cov90-aut-condition-contains-12, cov90-aut-condition-contains-13, cov90-aut-condition-eq-0, cov90-aut-condition-eq-1, cov90-aut-condition-gt-8, cov90-aut-condition-gt-9, cov90-aut-condition-gte-10, cov90-aut-condition-gte-11, cov90-aut-condition-in-18, cov90-aut-condition-in-19, cov90-aut-condition-is_not_set-16, cov90-aut-condition-is_not_set-17, cov90-aut-condition-is_set-14, cov90-aut-condition-is_set-15, cov90-aut-condition-lt-4, cov90-aut-condition-lt-5, cov90-aut-condition-lte-6, cov90-aut-condition-lte-7, cov90-aut-condition-neq-2, cov90-aut-condition-neq-3, cov90-aut-create-null-runtime, cov90-aut-cycle-activation, cov90-aut-cycle-enablement, cov90-aut-designer-own-schedule-history, cov90-aut-effect-assign, cov90-aut-effect-set_field, cov90-aut-enabled-gate, cov90-aut-event-created, cov90-aut-event-deleted, cov90-aut-event-updated, cov90-aut-expression-type-boolean, cov90-aut-expression-type-null, cov90-aut-expression-type-number, cov90-aut-expression-type-string, cov90-aut-failed-record-transaction, cov90-aut-future-under-benchmark, cov90-aut-handle-bound-1, cov90-aut-handle-bound-64, cov90-aut-http-accepted, cov90-aut-http-accepted-202, cov90-aut-http-accepted-204, cov90-aut-http-insufficient-scope, cov90-aut-http-invalid-client, cov90-aut-http-invalid-token, cov90-aut-http-invalid-token-then-outage, cov90-aut-http-invalid-token-twice, cov90-aut-http-outage, cov90-aut-http-redirect, cov90-aut-http-transient, cov90-aut-http-unclassified-400, cov90-aut-http-unclassified-500, cov90-aut-inflight-interrupt, cov90-aut-inflight-version-and-deactivate, cov90-aut-live-create-record, cov90-aut-live-skipped, cov90-aut-missing-actions, cov90-aut-missing-handle, cov90-aut-missing-name, cov90-aut-missing-run_as, cov90-aut-missing-trigger, cov90-aut-model-and-versioning, cov90-aut-name-bound-1, cov90-aut-name-bound-120, cov90-aut-oauth-expiry, cov90-aut-oauth-reuse, cov90-aut-oauth-revoked, cov90-aut-record-extra-member, cov90-aut-record-field-type, cov90-aut-record-trigger-model, cov90-aut-repeating-coalescing, cov90-aut-run-as-recheck, cov90-aut-schedule-event-shape, cov90-aut-second-designer-owned-workflow, cov90-aut-snapshot-test, cov90-aut-test-field-file, cov90-aut-test-field-inactive, cov90-aut-test-field-many, cov90-aut-test-field-unknown, cov90-aut-test-generated-actor, cov90-aut-test-generated-occurred_at, cov90-aut-test-generated-resource_type, cov90-aut-test-no-http-effect, cov90-aut-unresolvable-module, cov90-aut-wrong-change-kind | case_authored |
+| 5.17(a) | 05_AUT-CUMULATIVE#5.17(a) | aut-engine-refused-firing, aut-engine-skipped-firing, cov90-aut-action-assign, cov90-aut-action-create-record, cov90-aut-action-http-call, cov90-aut-action-send-mail, cov90-aut-action-set-field, cov90-aut-audit95-boundary, cov90-aut-authority95-action-denied, cov90-aut-authority95-deletion-denied, cov90-aut-clock-observation, cov90-aut-condition-contains-12, cov90-aut-condition-contains-13, cov90-aut-condition-eq-0, cov90-aut-condition-eq-1, cov90-aut-condition-gt-8, cov90-aut-condition-gt-9, cov90-aut-condition-gte-10, cov90-aut-condition-gte-11, cov90-aut-condition-in-18, cov90-aut-condition-in-19, cov90-aut-condition-is_not_set-16, cov90-aut-condition-is_not_set-17, cov90-aut-condition-is_set-14, cov90-aut-condition-is_set-15, cov90-aut-condition-lt-4, cov90-aut-condition-lt-5, cov90-aut-condition-lte-6, cov90-aut-condition-lte-7, cov90-aut-condition-neq-2, cov90-aut-condition-neq-3, cov90-aut-condition95-null-failure, cov90-aut-create-null-runtime, cov90-aut-cycle-activation, cov90-aut-cycle-enablement, cov90-aut-designer-own-schedule-history, cov90-aut-effect-assign, cov90-aut-effect-set_field, cov90-aut-enabled-gate, cov90-aut-event-created, cov90-aut-event-deleted, cov90-aut-event-updated, cov90-aut-expression-type-boolean, cov90-aut-expression-type-null, cov90-aut-expression-type-number, cov90-aut-expression-type-string, cov90-aut-failed-record-transaction, cov90-aut-future-under-benchmark, cov90-aut-handle-bound-1, cov90-aut-handle-bound-64, cov90-aut-http-accepted, cov90-aut-http-accepted-202, cov90-aut-http-accepted-204, cov90-aut-http-insufficient-scope, cov90-aut-http-invalid-client, cov90-aut-http-invalid-token, cov90-aut-http-invalid-token-then-outage, cov90-aut-http-invalid-token-twice, cov90-aut-http-outage, cov90-aut-http-redirect, cov90-aut-http-transient, cov90-aut-http-unclassified-400, cov90-aut-http-unclassified-500, cov90-aut-inflight-interrupt, cov90-aut-inflight-version-and-deactivate, cov90-aut-live-create-record, cov90-aut-live-skipped, cov90-aut-missing-actions, cov90-aut-missing-handle, cov90-aut-missing-name, cov90-aut-missing-run_as, cov90-aut-missing-trigger, cov90-aut-model-and-versioning, cov90-aut-name-bound-1, cov90-aut-name-bound-120, cov90-aut-oauth-expiry, cov90-aut-oauth-reuse, cov90-aut-oauth-revoked, cov90-aut-record-extra-member, cov90-aut-record-field-type, cov90-aut-record-trigger-model, cov90-aut-repeating-coalescing, cov90-aut-run-as-recheck, cov90-aut-schedule-event-shape, cov90-aut-second-designer-owned-workflow, cov90-aut-snapshot-test, cov90-aut-test-field-file, cov90-aut-test-field-inactive, cov90-aut-test-field-many, cov90-aut-test-field-unknown, cov90-aut-test-generated-actor, cov90-aut-test-generated-occurred_at, cov90-aut-test-generated-resource_type, cov90-aut-test-no-http-effect, cov90-aut-unresolvable-module, cov90-aut-wrong-change-kind | case_authored |
 | 5.17(b) | 05_AUT-CUMULATIVE#5.17(b) | cov90-aut-model-and-versioning | case_authored |
 | 5.17(c) | 05_AUT-CUMULATIVE#5.17(c) | aut-expanded-server-owned-active, aut-expanded-server-owned-active_version, aut-expanded-server-owned-created_at, aut-expanded-server-owned-created_by, aut-expanded-server-owned-trigger_status, aut-expanded-server-owned-updated_at, aut-expanded-server-owned-updated_by, aut-expanded-server-owned-version, aut-expanded-server-owned-workflow_id | existing_direct_case |
 | 5.17(d) | 05_AUT-CUMULATIVE#5.17(d) | cov90-aut-reject-unexpected-member | case_authored |
@@ -203,7 +203,7 @@
 | 7.7 | 05_AUT-CUMULATIVE#7.7 | cov90-aut-model-and-versioning | case_authored |
 | 7.8 | 05_AUT-CUMULATIVE#7.8 | cov90-aut-live-create-record, cov90-aut-live-skipped | case_authored |
 | 7.9 | 05_AUT-CUMULATIVE#7.9 | cov90-aut-inflight-version-and-deactivate | case_authored |
-| 7.10 | 05_AUT-CUMULATIVE#7.10 | 无 | needs_specific_case |
+| 7.10 | 05_AUT-CUMULATIVE#7.10 | cov90-aut-audit95-boundary | case_authored |
 | 7.11 | 05_AUT-CUMULATIVE#7.11 | aut-admin-workflow-lifecycle | case_authored |
 | 7.11(a) | 05_AUT-CUMULATIVE#7.11(a) | aut-expanded-activate-missing-if-match, aut-expanded-deactivate-missing-if-match, cov90-aut-model-and-versioning | case_authored |
 | 7.11(b) | 05_AUT-CUMULATIVE#7.11(b) | cov90-aut-model-and-versioning | case_authored |
@@ -238,15 +238,15 @@
 | 8.6(d) | 05_AUT-CUMULATIVE#8.6(d) | cov90-aut-reject-http-path-authority, cov90-aut-reject-http-path-backslash, cov90-aut-reject-http-path-dot, cov90-aut-reject-http-path-fragment, cov90-aut-reject-http-path-parent, cov90-aut-reject-http-path-query, cov90-aut-reject-http-path-scheme | case_authored |
 | 8.6(e) | 05_AUT-CUMULATIVE#8.6(e) | cov90-aut-reject-http-path-bound | case_authored |
 | 8.6(f) | 05_AUT-CUMULATIVE#8.6(f) | cov90-aut-http-accepted, cov90-aut-http-accepted-202, cov90-aut-http-accepted-204, cov90-aut-http-insufficient-scope, cov90-aut-http-invalid-client, cov90-aut-http-invalid-token, cov90-aut-http-invalid-token-then-outage, cov90-aut-http-invalid-token-twice, cov90-aut-http-outage, cov90-aut-http-redirect, cov90-aut-http-transient, cov90-aut-http-unclassified-400, cov90-aut-http-unclassified-500 | case_authored |
-| 8.7 | 05_AUT-CUMULATIVE#8.7 | 无 | needs_permission_and_account_fixture |
-| 8.7(a) | 05_AUT-CUMULATIVE#8.7(a) | 无 | needs_permission_and_account_fixture |
-| 8.7(b) | 05_AUT-CUMULATIVE#8.7(b) | 无 | needs_permission_and_account_fixture |
-| 8.8 | 05_AUT-CUMULATIVE#8.8 | 无 | needs_permission_and_account_fixture |
-| 8.8(a) | 05_AUT-CUMULATIVE#8.8(a) | 无 | needs_permission_and_account_fixture |
-| 8.8(b) | 05_AUT-CUMULATIVE#8.8(b) | 无 | needs_permission_and_account_fixture |
+| 8.7 | 05_AUT-CUMULATIVE#8.7 | cov90-aut-authority95-action-denied | case_authored |
+| 8.7(a) | 05_AUT-CUMULATIVE#8.7(a) | cov90-aut-authority95-action-denied | case_authored |
+| 8.7(b) | 05_AUT-CUMULATIVE#8.7(b) | cov90-aut-authority95-action-denied | case_authored |
+| 8.8 | 05_AUT-CUMULATIVE#8.8 | cov90-aut-authority95-action-denied | case_authored |
+| 8.8(a) | 05_AUT-CUMULATIVE#8.8(a) | cov90-aut-authority95-action-denied | case_authored |
+| 8.8(b) | 05_AUT-CUMULATIVE#8.8(b) | cov90-aut-authority95-action-denied | case_authored |
 | 8.9 | 05_AUT-CUMULATIVE#8.9 | cov90-aut-create-null-runtime, cov90-aut-http-insufficient-scope, cov90-aut-http-invalid-client, cov90-aut-http-invalid-token-then-outage, cov90-aut-http-invalid-token-twice, cov90-aut-http-outage, cov90-aut-http-redirect, cov90-aut-http-unclassified-400, cov90-aut-http-unclassified-500 | case_authored |
 | 8.10 | 05_AUT-CUMULATIVE#8.10 | cov90-aut-create-null-runtime, cov90-aut-http-insufficient-scope, cov90-aut-http-invalid-client, cov90-aut-http-invalid-token-then-outage, cov90-aut-http-invalid-token-twice, cov90-aut-http-outage, cov90-aut-http-redirect, cov90-aut-http-unclassified-400, cov90-aut-http-unclassified-500 | case_authored |
-| 8.11 | 05_AUT-CUMULATIVE#8.11 | 无 | needs_permission_and_account_fixture |
+| 8.11 | 05_AUT-CUMULATIVE#8.11 | cov90-aut-authority95-action-denied | case_authored |
 | 8.12 | 05_AUT-CUMULATIVE#8.12 | 无 | needs_specific_case |
 | 8.13 | 05_AUT-CUMULATIVE#8.13 | aut-expanded-action-invalid-kind, aut-expanded-action-missing-kind, cov90-aut-action-http-call | case_authored |
 | 8.14 | 05_AUT-CUMULATIVE#8.14 | aut-expanded-action-schedule-assign, aut-expanded-action-schedule-set-field, cov90-aut-reject-forbidden-assign-record-deleted, cov90-aut-reject-forbidden-assign-schedule-due, cov90-aut-reject-forbidden-set_field-record-deleted, cov90-aut-reject-forbidden-set_field-schedule-due | case_authored |
@@ -259,10 +259,10 @@
 | 8.19 | 05_AUT-CUMULATIVE#8.19 | 无 | needs_permission_and_account_fixture |
 | 8.19(a) | 05_AUT-CUMULATIVE#8.19(a) | 无 | needs_permission_and_account_fixture |
 | 8.19(b) | 05_AUT-CUMULATIVE#8.19(b) | 无 | needs_permission_and_account_fixture |
-| 8.20 | 05_AUT-CUMULATIVE#8.20 | 无 | needs_permission_and_account_fixture |
-| 8.20(a) | 05_AUT-CUMULATIVE#8.20(a) | 无 | needs_permission_and_account_fixture |
-| 8.20(b) | 05_AUT-CUMULATIVE#8.20(b) | 无 | needs_permission_and_account_fixture |
-| 8.20(c) | 05_AUT-CUMULATIVE#8.20(c) | 无 | needs_permission_and_account_fixture |
+| 8.20 | 05_AUT-CUMULATIVE#8.20 | cov90-aut-authority95-action-denied | case_authored |
+| 8.20(a) | 05_AUT-CUMULATIVE#8.20(a) | cov90-aut-authority95-deletion-denied | case_authored |
+| 8.20(b) | 05_AUT-CUMULATIVE#8.20(b) | cov90-aut-authority95-action-denied | case_authored |
+| 8.20(c) | 05_AUT-CUMULATIVE#8.20(c) | cov90-aut-authority95-action-denied | case_authored |
 | 8.21 | 05_AUT-CUMULATIVE#8.21 | aut-expanded-http-path-absolute-origin, aut-expanded-http-path-backslash, aut-expanded-http-path-double-slash, aut-expanded-http-path-fragment, aut-expanded-http-path-parent, aut-expanded-http-path-query, aut-expanded-http-path-too-long, cov90-aut-reject-http-path-authority, cov90-aut-reject-http-path-backslash, cov90-aut-reject-http-path-bound, cov90-aut-reject-http-path-dot, cov90-aut-reject-http-path-fragment, cov90-aut-reject-http-path-parent, cov90-aut-reject-http-path-query, cov90-aut-reject-http-path-scheme | case_authored |
 | 9.1 | 05_AUT-CUMULATIVE#9.1 | cov90-aut-expression-type-boolean, cov90-aut-expression-type-null, cov90-aut-expression-type-number, cov90-aut-expression-type-string | case_authored |
 | 9.2 | 05_AUT-CUMULATIVE#9.2 | cov90-aut-event-created, cov90-aut-event-deleted, cov90-aut-event-updated, cov90-aut-snapshot-test | case_authored |
@@ -306,9 +306,9 @@
 | 10.11[error] | 05_AUT-CUMULATIVE#10.11[error] | aut-engine-refused-history, aut-engine-skipped-history, cov90-aut-live-create-record, cov90-aut-live-skipped | case_authored |
 | 10.12 | 05_AUT-CUMULATIVE#10.12 | aut-engine-refused-history, cov90-aut-http-accepted, cov90-aut-http-accepted-202, cov90-aut-http-accepted-204, cov90-aut-http-insufficient-scope, cov90-aut-http-invalid-client, cov90-aut-http-invalid-token, cov90-aut-http-invalid-token-then-outage, cov90-aut-http-invalid-token-twice, cov90-aut-http-outage, cov90-aut-http-redirect, cov90-aut-http-transient, cov90-aut-http-unclassified-400, cov90-aut-http-unclassified-500, cov90-aut-live-create-record | case_authored |
 | 10.13 | 05_AUT-CUMULATIVE#10.13 | aut-engine-refused-history, cov90-aut-http-insufficient-scope, cov90-aut-http-invalid-client, cov90-aut-http-invalid-token-then-outage, cov90-aut-http-invalid-token-twice, cov90-aut-http-outage, cov90-aut-http-redirect, cov90-aut-http-unclassified-400, cov90-aut-http-unclassified-500, cov90-aut-live-skipped | case_authored |
-| 10.14 | 05_AUT-CUMULATIVE#10.14 | 无 | needs_specific_case |
-| 10.14(a) | 05_AUT-CUMULATIVE#10.14(a) | 无 | needs_specific_case |
-| 10.14(b) | 05_AUT-CUMULATIVE#10.14(b) | 无 | needs_specific_case |
+| 10.14 | 05_AUT-CUMULATIVE#10.14 | cov90-aut-condition95-null-failure | case_authored |
+| 10.14(a) | 05_AUT-CUMULATIVE#10.14(a) | cov90-aut-condition95-null-failure | case_authored |
+| 10.14(b) | 05_AUT-CUMULATIVE#10.14(b) | cov90-aut-condition95-null-failure | case_authored |
 | 10.15 | 05_AUT-CUMULATIVE#10.15 | cov90-aut-live-create-record | case_authored |
 | 10.15(a) | 05_AUT-CUMULATIVE#10.15(a) | cov90-aut-live-create-record | case_authored |
 | 10.15(b) | 05_AUT-CUMULATIVE#10.15(b) | cov90-aut-http-accepted, cov90-aut-http-accepted-202, cov90-aut-http-accepted-204, cov90-aut-http-insufficient-scope, cov90-aut-http-invalid-client, cov90-aut-http-invalid-token, cov90-aut-http-invalid-token-then-outage, cov90-aut-http-invalid-token-twice, cov90-aut-http-outage, cov90-aut-http-redirect, cov90-aut-http-transient, cov90-aut-http-unclassified-400, cov90-aut-http-unclassified-500 | case_authored |
@@ -418,11 +418,11 @@
 | 14.6 | 05_AUT-CUMULATIVE#14.6 | cov90-aut-test-no-http-effect | case_authored |
 | 14.7 | 05_AUT-CUMULATIVE#14.7 | aut-engine-refused-firing, aut-engine-skipped-firing | existing_direct_case |
 | 14.8 | 05_AUT-CUMULATIVE#14.8 | cov90-aut-list-workflow-executions | case_authored |
-| 14.9 | 05_AUT-CUMULATIVE#14.9 | 无 | needs_permission_and_account_fixture |
-| 14.9(a) | 05_AUT-CUMULATIVE#14.9(a) | 无 | needs_permission_and_account_fixture |
-| 14.9(b) | 05_AUT-CUMULATIVE#14.9(b) | 无 | needs_permission_and_account_fixture |
+| 14.9 | 05_AUT-CUMULATIVE#14.9 | cov90-aut-authority95-execution-read-revocation | case_authored |
+| 14.9(a) | 05_AUT-CUMULATIVE#14.9(a) | cov90-aut-authority95-execution-read-revocation | case_authored |
+| 14.9(b) | 05_AUT-CUMULATIVE#14.9(b) | cov90-aut-authority95-execution-read-revocation | case_authored |
 | 14.10 | 05_AUT-CUMULATIVE#14.10 | cov90-aut-denied-write-no-change, cov90-aut-designer-foreign-workflow, cov90-aut-unauthorized-get-event-types, cov90-aut-unauthorized-get-workflow-executions, cov90-aut-unauthorized-get-workflows, cov90-aut-unauthorized-post-workflows | case_authored |
-| 14.11 | 05_AUT-CUMULATIVE#14.11 | 无 | needs_specific_case |
+| 14.11 | 05_AUT-CUMULATIVE#14.11 | cov90-aut-audit95-boundary | case_authored |
 | 14.12 | 05_AUT-CUMULATIVE#14.12 | cov90-aut-event-catalog-exact | case_authored |
 | 14.12(a) | 05_AUT-CUMULATIVE#14.12(a) | cov90-aut-event-catalog-exact | case_authored |
 | 14.12(b) | 05_AUT-CUMULATIVE#14.12(b) | cov90-aut-unknown-automation-path | case_authored |
@@ -446,10 +446,10 @@
 | 14.18 | 05_AUT-CUMULATIVE#14.18 | cov90-aut-administrator-other-workflow | case_authored |
 | 14.18(a) | 05_AUT-CUMULATIVE#14.18(a) | cov90-aut-administrator-other-workflow | case_authored |
 | 14.18(b) | 05_AUT-CUMULATIVE#14.18(b) | cov90-aut-designer-foreign-workflow, cov90-aut-designer-own-list, cov90-aut-designer-own-read | case_authored |
-| 14.18(c) | 05_AUT-CUMULATIVE#14.18(c) | 无 | needs_permission_and_account_fixture |
+| 14.18(c) | 05_AUT-CUMULATIVE#14.18(c) | cov90-aut-authority95-execution-read-revocation | case_authored |
 | 14.18(d) | 05_AUT-CUMULATIVE#14.18(d) | cov90-aut-designer-own-schedule-history | case_authored |
-| 14.18(e) | 05_AUT-CUMULATIVE#14.18(e) | 无 | needs_permission_and_account_fixture |
-| 14.18(f) | 05_AUT-CUMULATIVE#14.18(f) | 无 | needs_permission_and_account_fixture |
+| 14.18(e) | 05_AUT-CUMULATIVE#14.18(e) | cov90-aut-authority95-execution-read-revocation | case_authored |
+| 14.18(f) | 05_AUT-CUMULATIVE#14.18(f) | cov90-aut-authority95-execution-read-revocation | case_authored |
 | 14.19 | 05_AUT-CUMULATIVE#14.19 | cov90-aut-list-workflow-executions, cov90-aut-list-workflows | case_authored |
 | 14.19(a) | 05_AUT-CUMULATIVE#14.19(a) | aut-expanded-workflow-executions-page-size-valid-1, aut-expanded-workflow-executions-page-size-valid-100, aut-expanded-workflows-page-size-valid-1, aut-expanded-workflows-page-size-valid-100, cov90-aut-list-workflow-executions, cov90-aut-list-workflows | case_authored |
 | 14.19(b) | 05_AUT-CUMULATIVE#14.19(b) | cov90-aut-list-workflows | case_authored |

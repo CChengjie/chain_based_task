@@ -287,13 +287,21 @@
             {
               "id": "late-rpt-audit-filter-source_channel.outcome",
               "type": "json",
-              "contract": "invariant",
+              "contract": "relational",
               "hard": false,
               "source": {
                 "kind": "json_response"
               },
               "matcher": {
-                "predicate": ".assertions[\"late-rpt-audit-filter-source_channel.outcome\"].status==\"PASS\""
+                "operator": "equal",
+                "left": {
+                  "kind": "response",
+                  "path": ".assertions[\"late-rpt-audit-filter-source_channel.outcome\"].status"
+                },
+                "right": {
+                  "kind": "literal",
+                  "value": "PASS"
+                }
               },
               "workorder_refs": [
                 {
@@ -304,7 +312,7 @@
                   ]
                 }
               ],
-              "rule": "Known matching and nonmatching audit rows: filter must retain match and omit nonmatch."
+              "rule": "One real event: its actual source-channel query retains the ID and the complementary legal channel omits it; ignored filtering fails."
             }
           ]
         }

@@ -9,7 +9,6 @@ import (
 	"net/http"
 	"net/mail"
 	"sort"
-	"strconv"
 	"strings"
 	"time"
 )
@@ -50,7 +49,7 @@ func registerDATAImports(s *state, mux *http.ServeMux) {
 			apiError(w, http.StatusUnauthorized, "UNAUTHENTICATED", "authentication required", false)
 			return "", false
 		}
-		if s.users[actor].ActorType != "platform_administrator" {
+		if !s.permitted(actor, "platform_administrator") && s.users[actor].ActorType != "platform_administrator" {
 			apiError(w, http.StatusForbidden, "FORBIDDEN", "administrator required", false)
 			return "", false
 		}
@@ -78,7 +77,7 @@ func registerDATAImports(s *state, mux *http.ServeMux) {
 				}
 				return items[i].CreatedAt > items[j].CreatedAt
 			})
-			jsonResponse(w, http.StatusOK, map[string]any{"items": items})
+			dataListResponse(w, r, dataListRows(items), dataListSpec{Fields: map[string]string{"model": "string", "status": "string", "created_at": "instant"}, Sortable: map[string]bool{"created_at": true, "status": true}, DefaultSort: "-created_at", ID: "operation_id"})
 			return
 		}
 		if !strings.HasPrefix(r.Header.Get("Content-Type"), "application/json") {
@@ -128,13 +127,14 @@ func registerDATAImports(s *state, mux *http.ServeMux) {
 				}
 				prior.LoginIdentifier, prior.DisplayName, prior.ContactCategory = row.LoginIdentifier, row.DisplayName, row.ContactCategory
 				prior.PreferredLanguage, prior.EmailOptOut = row.PreferredLanguage, row.EmailOptOut
+				prior.UpdatedAt = now
 				s.users[row.Email] = prior
 				s.importedEmails[row.Email] = true
 			}
 			op.Result = map[string]any{"record_count": len(rows)}
 		}
 		s.imports[op.OperationID] = op
-		s.recordLocked(actor, "resident_account", "import."+strings.ToLower(op.Status), map[string]string{"row_count": strconv.Itoa(count), "outcome": op.Status, "instant": now})
+		s.recordLocked(actor, op.OperationID, "import."+strings.ToLower(op.Status), sysRequestAuditMetadata(w, r, map[string]string{"entity_type": "operation", "after_values": sysAuditSnapshot(map[string]any{"model": "resident_account", "submitted_row_count": count, "status": op.Status})}))
 		s.mu.Unlock()
 		w.Header().Set("Location", "/api/v1/operations/"+op.OperationID)
 		jsonResponse(w, http.StatusAccepted, op)
@@ -236,9 +236,6 @@ func decodeResidentImport(body []byte) ([]importedResident, int, *importIssue) {
 		if row.ContactCategory, issue = field("contact_category", true); issue != nil {
 			return nil, len(rawRows), issue
 		}
-		if !validContactCategory(row.ContactCategory) {
-			return nil, len(rawRows), &importIssue{fmt.Sprintf("/records/%d/contact_category", index), "INACTIVE_VALUE"}
-		}
 		row.PreferredLanguage = "EN"
 		if _, present := fields["preferred_language"]; present {
 			if row.PreferredLanguage, issue = field("preferred_language", false); issue != nil {
@@ -260,6 +257,13 @@ func validateImportedResidents(s *state, rows []importedResident) *importIssue {
 	seenEmails := map[string]bool{}
 	seenLogins := map[string]bool{}
 	for index, row := range rows {
+		if !cmpContactCategoryAssignableLocked(s, row.ContactCategory) {
+			code := "INACTIVE_VALUE"
+			if _, exists := s.categories[row.ContactCategory]; !exists {
+				code = "INVALID_VALUE"
+			}
+			return &importIssue{fmt.Sprintf("/records/%d/contact_category", index), code}
+		}
 		if seenEmails[row.Email] {
 			return &importIssue{fmt.Sprintf("/records/%d/email", index), "DUPLICATE"}
 		}

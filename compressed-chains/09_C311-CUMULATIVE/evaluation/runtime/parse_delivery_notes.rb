@@ -3,7 +3,8 @@
 require 'yaml'
 require 'json'
 begin
-  text = File.read(ARGV.fetch(0))
+  text = File.binread(ARGV.fetch(0)).force_encoding("UTF-8")
+  raise "invalid UTF-8" unless text.valid_encoding?
   blocks = text.scan(/^```yaml[ \t]*\r?\n(.*?)^```[ \t]*$/m)
   raise 'expected exactly one fenced YAML block' unless blocks.length == 1
   raw = blocks.first.first

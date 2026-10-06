@@ -22,9 +22,9 @@ import urllib.request
 from pathlib import Path
 
 try:
-    from evaluate import Client, check, exact_error, field_code, locators
+    from evaluate import Client, check, exact_error, field_code, locators, parse_rfc3339
 except ImportError:  # pragma: no cover - package-style import
-    from .evaluate import Client, check, exact_error, field_code, locators
+    from .evaluate import Client, check, exact_error, field_code, locators, parse_rfc3339
 
 
 HERE = Path(__file__).resolve().parent
@@ -109,7 +109,7 @@ def _multipart(client, filename, media_type, content):
 
 def _timestamp(value, utc=False):
     check(isinstance(value, str) and re.search(r"(?:Z|[+-]\d{2}:\d{2})$", value), f"missing explicit timestamp offset: {value}")
-    parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    parsed = parse_rfc3339(value)
     if utc:
         check(value.endswith("Z"), f"UTC export timestamp must end in Z: {value}")
     return parsed
@@ -246,8 +246,12 @@ def run_service_case(case_id, context):
                 exact_error(_request_with_headers(client, method, endpoint, body), 428, "EXPECTED_VERSION_REQUIRED")
                 for version in ('"0"', str(record["version"]), '"bad"'):
                     response = _request_with_headers(client, method, endpoint, body, {"If-Match": version})
-                    exact_error(response, 409, "VERSION_CONFLICT")
-                    check(response[1].get("current_version") == record["version"], str(response))
+                    if version == '"0"':
+                        exact_error(response, 409, "VERSION_CONFLICT")
+                        check(response[1].get("current_version") == record["version"], str(response))
+                    else:
+                        # DATA 6.29: malformed expected versions are missing (428).
+                        exact_error(response, 428, "EXPECTED_VERSION_REQUIRED")
                 check(_record(client, path, kind, key) == record, "version failure changed record")
         _login(context, "workflow.designer")
         for path, _, _ in paths:
@@ -258,7 +262,7 @@ def run_service_case(case_id, context):
         _login(context)
         path = "/api/v1/admin/content/TERMS"
         record = _record(client, path, "CONTENT", "TERMS")
-        draft = {"EN": "Fallback-English-" + secrets.token_hex(4), "ES": "Espanol-" + secrets.token_hex(4)}
+        draft = {"EN": "Fallback-English-" + secrets.token_hex(4), "ES": "Espanol-" + secrets.token_hex(4), "VI": ""}
         response = _request_with_headers(client, "PATCH", path, draft, {"If-Match": _if_match(record["version"])})
         check(response[0] == 200, str(response))
         response = _request_with_headers(client, "POST", path + "/publish", None, {"If-Match": _if_match(response[1]["version"])})
@@ -630,10 +634,13 @@ def run_service_case(case_id, context):
         path = "/api/v1/admin/content/HOME"
         before = _record(client, path, "CONTENT", "HOME")
         status, history, _ = client.request("GET", path + "/versions")
-        check(status == 200 and history["items"] == [], "fresh candidate HOME unexpectedly has published history")
+        check(status == 200 and isinstance(history.get("items"), list), "versions precondition read failed")
+        if len(history["items"]) >= 2:
+            raise RuntimeError("BLOCKED_BY_FIXTURE: rollback-no-history must run before HOME has a previous published state")
         response = _request_with_headers(client, "POST", path + "/rollback", None, {"If-Match": _if_match(before["version"])})
         exact_error(response, 422, "VALIDATION_ERROR")
         check(_record(client, path, "CONTENT", "HOME") == before, "failed rollback changed record")
+        check(client.request("GET", path + "/versions")[1] == history, "failed rollback changed version history")
     else:
         raise ValueError(f"unknown service case {case_id}")
 

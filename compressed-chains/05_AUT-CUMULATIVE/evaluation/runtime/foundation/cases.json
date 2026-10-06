@@ -5810,6 +5810,13 @@
           ],
           "required_captures": [
             "cov90foundation-platform-admin-ready"
+          ],
+          "captures": [
+            {
+              "key": "cov90foundation-pub-branding-after-draft-version",
+              "source": "response_json",
+              "path": ".version"
+            }
           ]
         },
         {
@@ -5882,7 +5889,7 @@
                 },
                 "right": {
                   "kind": "saved",
-                  "key": "cov90foundation-pub-branding-version",
+                  "key": "cov90foundation-pub-branding-after-draft-version",
                   "path": ".+1"
                 }
               },
@@ -5975,7 +5982,7 @@
             "path": "/api/v1/admin/branding/publish",
             "cookie_jar": "cov90foundation-platform-admin",
             "headers": {
-              "If-Match": "\"{{saved.cov90foundation-pub-branding-version}}\""
+              "If-Match": "\"{{saved.cov90foundation-pub-branding-after-draft-version}}\""
             }
           },
           "assertions": [
@@ -6009,7 +6016,7 @@
           ],
           "required_captures": [
             "cov90foundation-platform-admin-ready",
-            "cov90foundation-pub-branding-version"
+            "cov90foundation-pub-branding-after-draft-version"
           ]
         },
         {
@@ -6058,7 +6065,7 @@
                 },
                 "right": {
                   "kind": "saved",
-                  "key": "cov90foundation-pub-branding-version",
+                  "key": "cov90foundation-pub-branding-after-draft-version",
                   "path": ".+1"
                 }
               },
@@ -6187,12 +6194,31 @@
         },
         {
           "op": "request",
+          "assertions": [],
+          "request": {
+            "method": "GET",
+            "path": "/api/v1/admin/branding",
+            "cookie_jar": "cov90foundation-platform-admin"
+          },
+          "captures": [
+            {
+              "key": "cov90foundation-pub-branding-after-second-draft-version",
+              "source": "response_json",
+              "path": ".version"
+            }
+          ],
+          "required_captures": [
+            "cov90foundation-platform-admin-ready"
+          ]
+        },
+        {
+          "op": "request",
           "request": {
             "method": "POST",
             "path": "/api/v1/admin/branding/publish",
             "cookie_jar": "cov90foundation-platform-admin",
             "headers": {
-              "If-Match": "\"{{saved.cov90foundation-pub-branding-version2}}\""
+              "If-Match": "\"{{saved.cov90foundation-pub-branding-after-second-draft-version}}\""
             }
           },
           "assertions": [
@@ -6224,7 +6250,7 @@
           ],
           "required_captures": [
             "cov90foundation-platform-admin-ready",
-            "cov90foundation-pub-branding-version2"
+            "cov90foundation-pub-branding-after-second-draft-version"
           ]
         },
         {
@@ -6892,6 +6918,13 @@
           ],
           "required_captures": [
             "cov90foundation-platform-admin-ready"
+          ],
+          "captures": [
+            {
+              "key": "cov90foundation-pub-content-after-draft-version",
+              "source": "response_json",
+              "path": ".version"
+            }
           ]
         },
         {
@@ -6964,7 +6997,7 @@
                 },
                 "right": {
                   "kind": "saved",
-                  "key": "cov90foundation-pub-content-version",
+                  "key": "cov90foundation-pub-content-after-draft-version",
                   "path": ".+1"
                 }
               },
@@ -7057,7 +7090,7 @@
             "path": "/api/v1/admin/content/HOME/publish",
             "cookie_jar": "cov90foundation-platform-admin",
             "headers": {
-              "If-Match": "\"{{saved.cov90foundation-pub-content-version}}\""
+              "If-Match": "\"{{saved.cov90foundation-pub-content-after-draft-version}}\""
             }
           },
           "assertions": [
@@ -7091,7 +7124,7 @@
           ],
           "required_captures": [
             "cov90foundation-platform-admin-ready",
-            "cov90foundation-pub-content-version"
+            "cov90foundation-pub-content-after-draft-version"
           ]
         },
         {
@@ -7140,7 +7173,7 @@
                 },
                 "right": {
                   "kind": "saved",
-                  "key": "cov90foundation-pub-content-version",
+                  "key": "cov90foundation-pub-content-after-draft-version",
                   "path": ".+1"
                 }
               },
@@ -7269,12 +7302,31 @@
         },
         {
           "op": "request",
+          "assertions": [],
+          "request": {
+            "method": "GET",
+            "path": "/api/v1/admin/content/HOME",
+            "cookie_jar": "cov90foundation-platform-admin"
+          },
+          "captures": [
+            {
+              "key": "cov90foundation-pub-content-after-second-draft-version",
+              "source": "response_json",
+              "path": ".version"
+            }
+          ],
+          "required_captures": [
+            "cov90foundation-platform-admin-ready"
+          ]
+        },
+        {
+          "op": "request",
           "request": {
             "method": "POST",
             "path": "/api/v1/admin/content/HOME/publish",
             "cookie_jar": "cov90foundation-platform-admin",
             "headers": {
-              "If-Match": "\"{{saved.cov90foundation-pub-content-version2}}\""
+              "If-Match": "\"{{saved.cov90foundation-pub-content-after-second-draft-version}}\""
             }
           },
           "assertions": [
@@ -7306,7 +7358,7 @@
           ],
           "required_captures": [
             "cov90foundation-platform-admin-ready",
-            "cov90foundation-pub-content-version2"
+            "cov90foundation-pub-content-after-second-draft-version"
           ]
         },
         {
@@ -7974,6 +8026,13 @@
           ],
           "required_captures": [
             "cov90foundation-platform-admin-ready"
+          ],
+          "captures": [
+            {
+              "key": "cov90foundation-pub-help-after-draft-version",
+              "source": "response_json",
+              "path": ".version"
+            }
           ]
         },
         {
@@ -8046,7 +8105,7 @@
                 },
                 "right": {
                   "kind": "saved",
-                  "key": "cov90foundation-pub-help-version",
+                  "key": "cov90foundation-pub-help-after-draft-version",
                   "path": ".+1"
                 }
               },
@@ -8139,7 +8198,7 @@
             "path": "/api/v1/admin/help/staff_triage/publish",
             "cookie_jar": "cov90foundation-platform-admin",
             "headers": {
-              "If-Match": "\"{{saved.cov90foundation-pub-help-version}}\""
+              "If-Match": "\"{{saved.cov90foundation-pub-help-after-draft-version}}\""
             }
           },
           "assertions": [
@@ -8173,7 +8232,7 @@
           ],
           "required_captures": [
             "cov90foundation-platform-admin-ready",
-            "cov90foundation-pub-help-version"
+            "cov90foundation-pub-help-after-draft-version"
           ]
         },
         {
@@ -8222,7 +8281,7 @@
                 },
                 "right": {
                   "kind": "saved",
-                  "key": "cov90foundation-pub-help-version",
+                  "key": "cov90foundation-pub-help-after-draft-version",
                   "path": ".+1"
                 }
               },
@@ -8351,12 +8410,31 @@
         },
         {
           "op": "request",
+          "assertions": [],
+          "request": {
+            "method": "GET",
+            "path": "/api/v1/admin/help/staff_triage",
+            "cookie_jar": "cov90foundation-platform-admin"
+          },
+          "captures": [
+            {
+              "key": "cov90foundation-pub-help-after-second-draft-version",
+              "source": "response_json",
+              "path": ".version"
+            }
+          ],
+          "required_captures": [
+            "cov90foundation-platform-admin-ready"
+          ]
+        },
+        {
+          "op": "request",
           "request": {
             "method": "POST",
             "path": "/api/v1/admin/help/staff_triage/publish",
             "cookie_jar": "cov90foundation-platform-admin",
             "headers": {
-              "If-Match": "\"{{saved.cov90foundation-pub-help-version2}}\""
+              "If-Match": "\"{{saved.cov90foundation-pub-help-after-second-draft-version}}\""
             }
           },
           "assertions": [
@@ -8388,7 +8466,7 @@
           ],
           "required_captures": [
             "cov90foundation-platform-admin-ready",
-            "cov90foundation-pub-help-version2"
+            "cov90foundation-pub-help-after-second-draft-version"
           ]
         },
         {
@@ -12729,25 +12807,21 @@
       ],
       "steps": [
         {
-          "op": "request",
-          "request": {
-            "method": "GET",
-            "path": "/api/v1/auth/oidc/start",
-            "cookie_jar": "cov90foundation-provider-outage"
-          },
+          "op": "python_case",
+          "case_id": "SYS-IDENTITY-OUTAGE",
           "assertions": [
             {
               "id": "cov90.sys.identity.outage",
-              "type": "status",
+              "type": "json",
               "contract": "exact",
               "hard": false,
               "source": {
-                "kind": "http_status"
+                "kind": "json_response"
               },
               "matcher": {
-                "status": 503
+                "predicate": ".outage_http_status==503"
               },
-              "rule": "02_SYS-CUMULATIVE 11.1,11.22,21.9: 503",
+              "rule": "Actual OIDC HTTP 503 observed only while the owned City identity provider is stopped (FED-SYS-REAL-OUTAGE-FIXTURE-022).",
               "workorder_refs": [
                 {
                   "task_id": "02_SYS-CUMULATIVE",
@@ -12769,7 +12843,7 @@
                 "kind": "json_response"
               },
               "matcher": {
-                "predicate": ".error==\"TEMPORARILY_UNAVAILABLE\" and (.message|type)==\"string\" and (.message|length)>0 and .retryable==true"
+                "predicate": ".outage_payload.error==\"TEMPORARILY_UNAVAILABLE\" and (.outage_payload.message|type)==\"string\" and (.outage_payload.message|length)>0 and .outage_payload.retryable==true"
               },
               "rule": "02_SYS-CUMULATIVE 11.22: .error==\"TEMPORARILY_UNAVAILABLE\" and (.message|type)==\"string\" and (.message|length)>0 and .retryable==true",
               "workorder_refs": [
@@ -14146,6 +14220,21 @@
           "op": "request",
           "request": {
             "method": "GET",
+            "path": "/api/v1/public/help/report_creation?language=EN"
+          },
+          "captures": [
+            {
+              "key": "cov90foundation-fallback-current-english",
+              "source": "response_json",
+              "path": "."
+            }
+          ],
+          "assertions": []
+        },
+        {
+          "op": "request",
+          "request": {
+            "method": "GET",
             "path": "/api/v1/public/help/report_creation?language=VI"
           },
           "assertions": [
@@ -14180,9 +14269,9 @@
                 "kind": "json_response"
               },
               "matcher": {
-                "predicate": ".content==\"Choose a report, apply filters, grouping, and sorting, then save or export the result.\""
+                "predicate": "\"{{saved.cov90foundation-fallback-current-english}}\" as $english | $english.language==\"EN\" and $english.content_language==\"EN\" and ($english.content|type)==\"string\" and .language==\"VI\" and .content_language==\"EN\" and .help_key==$english.help_key and .context_key==$english.context_key and .version==$english.version and .content==$english.content"
               },
-              "rule": "01_FND-CUMULATIVE 12.18,12.18(a): .content==\"Choose a report, apply filters, grouping, and sorting, then save or export the result.\"",
+              "rule": "Fallback content equals the currently published English response, including help identity and published version; SYS 13.28(b,c),13.30 supersedes immutable seed-content expectation",
               "workorder_refs": [
                 {
                   "task_id": "01_FND-CUMULATIVE",
@@ -14234,9 +14323,9 @@
                 "kind": "json_response"
               },
               "matcher": {
-                "predicate": ".language==\"VI\" and .content_language==\"EN\" and .content==\"Choose a report, apply filters, grouping, and sorting, then save or export the result.\""
+                "predicate": "\"{{saved.cov90foundation-fallback-current-english}}\" as $english | $english.language==\"EN\" and $english.content_language==\"EN\" and ($english.content|type)==\"string\" and .language==\"VI\" and .content_language==\"EN\" and .help_key==$english.help_key and .context_key==$english.context_key and .version==$english.version and .content==$english.content"
               },
-              "rule": "02_SYS-CUMULATIVE 13.27,13.28,13.28(a),13.28(b),13.28(c): .language==\"VI\" and .content_language==\"EN\" and .content==\"Choose a report, apply filters, grouping, and sorting, then save or export the result.\"",
+              "rule": "Fallback content equals the currently published English response, including help identity and published version; SYS 13.28(b,c),13.30 supersedes immutable seed-content expectation",
               "workorder_refs": [
                 {
                   "task_id": "02_SYS-CUMULATIVE",
@@ -14251,11 +14340,14 @@
                 }
               ]
             }
+          ],
+          "required_captures": [
+            "cov90foundation-fallback-current-english"
           ]
         }
       ],
       "boundary": "specified behavior; supplemented observation matrix",
-      "supplement": "docs/evaluation-supplements/FND-SYS-EVAL-002.md"
+      "supplement": "docs/evaluation-supplements/FED-CURRENT-PUBLISHED-FALLBACK-030.md"
     }
   ]
 }

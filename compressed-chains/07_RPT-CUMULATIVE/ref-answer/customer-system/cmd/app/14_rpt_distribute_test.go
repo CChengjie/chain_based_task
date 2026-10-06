@@ -35,9 +35,9 @@ func TestReportDistributionStoresObjectAndSendsMail(t *testing.T) {
 	t.Setenv("MAIL_API_BASE_URL", fixture.URL)
 	t.Setenv("MAIL_API_TOKEN", "token")
 	mux := http.NewServeMux()
-	registerRPT(&state{}, mux)
+	registerRPT(rptLegacyTestState(t), mux)
 	req := httptest.NewRequest(http.MethodPost, "/api/v1/reports/service-requests/distribute", nil)
-	req.Header.Set("Authorization", "Bearer reporter")
+	req.Header.Set("Authorization", "Bearer rpt-legacy-test")
 	rec := httptest.NewRecorder()
 	mux.ServeHTTP(rec, req)
 	if rec.Code != http.StatusAccepted || objectCalls != 1 || mailCalls != 1 || !strings.Contains(rec.Body.String(), `"object_stored":true`) {

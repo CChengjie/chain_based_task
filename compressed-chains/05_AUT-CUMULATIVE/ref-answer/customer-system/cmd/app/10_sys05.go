@@ -68,7 +68,7 @@ func registerSYS05(s *state, mux *http.ServeMux) {
 		s.mu.Lock()
 		actor := actorFrom(r, s)
 		s.attachments[id] = attachment{ID: id, Name: name, Owner: actor, MediaType: mediaType, ContentBase64: base64.StdEncoding.EncodeToString(data)}
-		s.recordLocked(actor, id, "attachment.staged", nil)
+		s.recordLocked(actor, id, "attachment.staged", sysRequestAuditMetadata(w, r, nil))
 		s.mu.Unlock()
 		jsonResponse(w, http.StatusCreated, map[string]any{"attachment_token": token, "attachment_id": id, "filename": name, "media_type": mediaType, "size": len(data), "expires_at": expires.Format(time.RFC3339)})
 	})
@@ -141,7 +141,7 @@ func registerSYS05(s *state, mux *http.ServeMux) {
 			return
 		}
 		s.attachments[input.ID] = input
-		s.recordLocked(actor, input.ID, "attachment.created", map[string]string{"name": input.Name})
+		s.recordLocked(actor, input.ID, "attachment.created", sysRequestAuditMetadata(w, r, map[string]string{"name": input.Name}))
 		s.mu.Unlock()
 		jsonResponse(w, 201, map[string]string{"attachment_id": input.ID})
 	})

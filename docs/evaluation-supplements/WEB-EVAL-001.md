@@ -139,4 +139,4 @@ Native 直接关联 **76/98** 定位点。其余 continuing/delivery/execution �
 | 08_WEB-CUMULATIVE::8.11 | late-web-route-focus | late.web.route-focus | Invariant | accessibility; {"check": "route_focus"} |
 | 08_WEB-CUMULATIVE::8.12 | late-web-widgets | late.web.widgets | Invariant | accessibility; {"check": "widgets"} |
 | 08_WEB-CUMULATIVE::8.13 | late-web-primary-actions | late.web.primary-actions | Invariant | accessibility; {"check": "primary_actions"} |
-| 08_WEB-CUMULATIVE::10.3 | late-web-health | late.web.health | Invariant | .status=="ok" and .db=="ok" |
+| 08_WEB-CUMULATIVE::10.3 | late-web-health | late.web.health | Invariant | .status=="ok" and .database=="ok" |

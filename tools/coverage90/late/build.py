@@ -47,7 +47,10 @@ def runner(text):
     start=text.index("  jq -e --arg task \"$TASK_ID\" --arg profile \"$PROFILE\" --slurpfile cases",text.index('def common_step'))
     end=text.index("  ' \"$CONTRACT_EVALUATORS_FILE\"",start)
     block=text[start:end]
-    block=block.replace('    (.schema|test(\"^(c311-contract-evaluators-v[2-4])$\"))','    (case_assertions | map({key:.assertion_id,value:.}) | from_entries) as $case_index |\n    (.schema|test(\"^(c311-contract-evaluators-v[2-4])$\"))',1)
+    # The evaluator validation already builds an assertion index with array
+    # values so duplicate IDs remain detectable. Do not overwrite that index
+    # with a single-value map: downstream exact-one mapping checks rely on the
+    # array shape.
     block=block.replace('[case_assertions[]|select(.assertion_id==$assertion_id)]','[$case_index[$assertion_id] // empty]')
     block=block.replace('[case_assertions[]|select(.assertion_id==$control.assertion_id)]','[$case_index[$control.assertion_id] // empty]')
     text=text[:start]+block+text[end:]
@@ -191,6 +194,11 @@ def integrate(task,bundle_files):
     for group in ['fed_rpt','web','c311_ops','common']:
         folder=BASE/group
         if folder.exists():shutil.copytree(folder,e/'runtime/late'/group,dirs_exist_ok=True,ignore=shutil.ignore_patterns('*bundle.json','*-inventory-review.json','review.json','adapter-calibration.json','product-diagnostic.json','verify_browser_adapter.py','generate.py','test_*.py','__pycache__','*.pyc'))
+    # C311 probes import the audited store-observation helpers as siblings;
+    # pin those dependencies into the node-local runtime.
+    for helper in ['ops_store_observation.py','ops_safe_stage_diff.py','rfc3339.py']:
+        source_helper=ROOT/'tools/coverage90'/helper
+        if source_helper.exists(): shutil.copy2(source_helper,e/'runtime/late/c311_ops'/helper)
     for extra in (e/'runtime/late').rglob('*'):
         if extra.is_file() and (extra.name.endswith('bundle.json') or extra.name.endswith('-inventory-review.json') or extra.name in ['review.json','adapter-calibration.json','product-diagnostic.json','verify_browser_adapter.py'] or extra.name.startswith('test_')):extra.unlink()
     m['evaluator_artifacts_sha256']={str(f.relative_to(e)):sha(f) for f in sorted((e/'runtime').rglob('*')) if f.is_file() and '__pycache__' not in f.parts and f.suffix!='.pyc'}

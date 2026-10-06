@@ -1,0 +1,128 @@
+{
+  "schema": "late-fed-fixture-provenance-v1",
+  "bound_fixtures": [
+    "audit_secrecy",
+    "browser_refresh",
+    "scope",
+    "attachment",
+    "scope_export",
+    "fed_claims",
+    "fed_invalid_invalid-state",
+    "fed_invalid_invalid-nonce",
+    "fed_invalid_missing-claim",
+    "fed_invalid_disallowed-actor",
+    "fed_invalid_invalid-audience",
+    "fed_invalid_invalid-signature",
+    "fed_invalid_invalid-issuer",
+    "fed_invalid_expired",
+    "fed_session_idle",
+    "fed_session_absolute",
+    "fed_session_idp_logout",
+    "assurance_federation",
+    "assurance_discovery",
+    "assurance_direct",
+    "assurance_restart"
+  ],
+  "observations": [
+    {
+      "kind": "fixture_control",
+      "method": "POST",
+      "path": "/api/v1/session",
+      "status": 200,
+      "body_sha256": "f23a63ab8bfce3c2c7cfee3c23ca98cfa0337396067f138b7d38bf30957cae49",
+      "coverage_credit": false
+    },
+    {
+      "kind": "fixture_control",
+      "method": "GET",
+      "path": "/api/v1/staff/audit-events",
+      "status": 200,
+      "body_sha256": "a0fc889d7a183845c5d3fc79c62f136823e48dbef6b441531e5f27fd1c57fbc9",
+      "coverage_credit": false
+    },
+    {
+      "kind": "fixture_control",
+      "role": "viewer",
+      "method": "POST",
+      "path": "/api/v1/session",
+      "status": 200,
+      "body_sha256": "a2d17b253dbd2f854b25d8a0ab257f3064914ee746bf4f797f0c5c86bd874118",
+      "coverage_credit": false
+    },
+    {
+      "kind": "fixture_control",
+      "role": "admin",
+      "method": "POST",
+      "path": "/api/compose/namespaces",
+      "status": 201,
+      "body_sha256": "0349fc4d495c1fd36d1b84c6f37065795422ee7efe7e0ee9cfd8452ba4a4f2fe",
+      "coverage_credit": false
+    },
+    {
+      "kind": "fixture_control",
+      "role": "admin",
+      "method": "POST",
+      "path": "/api/compose/namespaces/ns-late-fed-739c74aa22296d0d/modules",
+      "status": 201,
+      "body_sha256": "1f4db17c52331799193e5dbc030ee493742831371269d51e12f1d20b7aa2f387",
+      "coverage_credit": false
+    },
+    {
+      "kind": "fixture_control",
+      "role": "admin",
+      "method": "PATCH",
+      "path": "/api/compose/namespaces/ns-late-fed-739c74aa22296d0d/modules/mod-ns-late-fed-739c74aa22296d0d-scope-739c74aa22296d0d/permissions",
+      "status": 200,
+      "body_sha256": "520eac58288313283c27ea2e7fb0e41a090c8dc968e9810eff3e32b0da5cef4c",
+      "coverage_credit": false
+    },
+    {
+      "kind": "fixture_control",
+      "role": "viewer",
+      "method": "POST",
+      "path": "/api/compose/namespaces/ns-late-fed-739c74aa22296d0d/modules/mod-ns-late-fed-739c74aa22296d0d-scope-739c74aa22296d0d/records",
+      "status": 201,
+      "body_sha256": "00fa2daec22accc70fca0131c33da9d0e38ea08d0d54c5634270036fa368d0df",
+      "coverage_credit": false
+    },
+    {
+      "kind": "fixture_control",
+      "role": "admin",
+      "method": "POST",
+      "path": "/api/compose/namespaces/ns-late-fed-739c74aa22296d0d/modules/mod-ns-late-fed-739c74aa22296d0d-scope-739c74aa22296d0d/records",
+      "status": 201,
+      "body_sha256": "38029bc7c0bb3f789a3fc5d6cb0e2b1402968464b649a09d60b5545f84605114",
+      "coverage_credit": false
+    },
+    {
+      "kind": "fixture_control",
+      "role": "admin",
+      "method": "POST",
+      "path": "/api/compose/namespaces/ns-late-fed-739c74aa22296d0d/modules",
+      "status": 201,
+      "body_sha256": "9b969bd43c0f9ebb5b8c253a044db0e575cd9d8b6fe5ef0ced47c9acfe969a61",
+      "coverage_credit": false
+    },
+    {
+      "kind": "fixture_control",
+      "role": "admin",
+      "method": "PATCH",
+      "path": "/api/compose/namespaces/ns-late-fed-739c74aa22296d0d/modules/mod-ns-late-fed-739c74aa22296d0d-attachment-739c74aa22296d0d/permissions",
+      "status": 200,
+      "body_sha256": "2dc538d3a3f80ab705890769718c54322b1794c45c050f37e8b9bd86ab5ad1b4",
+      "coverage_credit": false
+    },
+    {
+      "kind": "fixture_control",
+      "role": "viewer",
+      "method": "POST",
+      "path": "/api/compose/namespaces/ns-late-fed-739c74aa22296d0d/modules/mod-ns-late-fed-739c74aa22296d0d-attachment-739c74aa22296d0d/records",
+      "status": 201,
+      "body_sha256": "ab9cbb0d0866848d364f11fdb79a1145b687c4e00350b676ecb98f2e284cb230",
+      "coverage_credit": false
+    }
+  ],
+  "unbound": [],
+  "coverage_credit": false,
+  "scope_binding_limits": "CMP public record creator-scope and current-parent attachment permission observation slice; no all-path FED semantic closure"
+}

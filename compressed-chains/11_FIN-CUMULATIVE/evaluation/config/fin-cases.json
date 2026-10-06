@@ -1,0 +1,1288 @@
+{
+  "task_id": "11_FIN-CUMULATIVE",
+  "cases": [
+    {
+      "id": "fin-manifest",
+      "stage": "fin-native-workorder",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "depends_on": [],
+      "fixture_ids": [
+        "isolated-running-product"
+      ],
+      "mutates": [],
+      "restores": [],
+      "steps": [
+        {
+          "op": "external_case",
+          "adapter": "runtime/late/fin/probe.py",
+          "scenario": "manifest",
+          "budget_seconds": 180,
+          "assertions": [
+            {
+              "id": "fin-manifest.exists",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "response_json",
+                "provisions": []
+              },
+              "matcher": {
+                "predicate": ".assertions[\"fin-manifest.exists\"].status == \"PASS\""
+              },
+              "rule": "Delivery manifest exists and is nonempty",
+              "scope_claim": "specific_observed_predicate_only",
+              "workorder_refs": [],
+              "annex_refs": [
+                {
+                  "artifact": "specification-first/episodes/C311-REF-FIN/annexes/final-delivery-contract.md",
+                  "locator": "1.2"
+                }
+              ]
+            },
+            {
+              "id": "fin-manifest.encoding",
+              "type": "json",
+              "contract": "exact",
+              "hard": false,
+              "source": {
+                "kind": "response_json",
+                "provisions": []
+              },
+              "matcher": {
+                "predicate": ".assertions[\"fin-manifest.encoding\"].status == \"PASS\""
+              },
+              "rule": "UTF-8 tab separated fields, one header",
+              "scope_claim": "specific_observed_predicate_only",
+              "workorder_refs": [],
+              "annex_refs": [
+                {
+                  "artifact": "specification-first/episodes/C311-REF-FIN/annexes/final-delivery-contract.md",
+                  "locator": "1.3"
+                }
+              ]
+            },
+            {
+              "id": "fin-manifest.header",
+              "type": "json",
+              "contract": "exact",
+              "hard": false,
+              "source": {
+                "kind": "response_json",
+                "provisions": []
+              },
+              "matcher": {
+                "predicate": ".assertions[\"fin-manifest.header\"].status == \"PASS\""
+              },
+              "rule": "Exact path/sha256/classification column order",
+              "scope_claim": "specific_observed_predicate_only",
+              "workorder_refs": [],
+              "annex_refs": [
+                {
+                  "artifact": "specification-first/episodes/C311-REF-FIN/annexes/final-delivery-contract.md",
+                  "locator": "1.4"
+                }
+              ]
+            },
+            {
+              "id": "fin-manifest.paths",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "response_json",
+                "provisions": []
+              },
+              "matcher": {
+                "predicate": ".assertions[\"fin-manifest.paths\"].status == \"PASS\""
+              },
+              "rule": "Relative unique forward-slash paths without escape",
+              "scope_claim": "specific_observed_predicate_only",
+              "workorder_refs": [],
+              "annex_refs": [
+                {
+                  "artifact": "specification-first/episodes/C311-REF-FIN/annexes/final-delivery-contract.md",
+                  "locator": "1.5"
+                },
+                {
+                  "artifact": "specification-first/episodes/C311-REF-FIN/annexes/final-delivery-contract.md",
+                  "locator": "1.6"
+                }
+              ]
+            },
+            {
+              "id": "fin-manifest.order",
+              "type": "json",
+              "contract": "exact",
+              "hard": false,
+              "source": {
+                "kind": "response_json",
+                "provisions": []
+              },
+              "matcher": {
+                "predicate": ".assertions[\"fin-manifest.order\"].status == \"PASS\""
+              },
+              "rule": "Ascending UTF-8 byte order",
+              "scope_claim": "specific_observed_predicate_only",
+              "workorder_refs": [],
+              "annex_refs": [
+                {
+                  "artifact": "specification-first/episodes/C311-REF-FIN/annexes/final-delivery-contract.md",
+                  "locator": "1.7"
+                }
+              ]
+            },
+            {
+              "id": "fin-manifest.complete",
+              "type": "json",
+              "contract": "relational",
+              "hard": false,
+              "source": {
+                "kind": "response_json",
+                "provisions": [
+                  {
+                    "task_id": "11_FIN-CUMULATIVE",
+                    "artifact": "R/work-order.md",
+                    "locator": "3.1"
+                  }
+                ]
+              },
+              "matcher": {
+                "operator": "equal",
+                "left": {
+                  "kind": "response",
+                  "path": ".assertions[\"fin-manifest.complete\"].status"
+                },
+                "right": {
+                  "kind": "literal",
+                  "value": "PASS"
+                }
+              },
+              "rule": "One row per actual regular delivered file excluding manifest itself",
+              "scope_claim": "specific_observed_predicate_only",
+              "workorder_refs": [
+                {
+                  "task_id": "11_FIN-CUMULATIVE",
+                  "provisions": [
+                    "3.1"
+                  ]
+                }
+              ],
+              "annex_refs": [
+                {
+                  "artifact": "specification-first/episodes/C311-REF-FIN/annexes/final-delivery-contract.md",
+                  "locator": "1.8"
+                }
+              ]
+            },
+            {
+              "id": "fin-manifest.digests",
+              "type": "json",
+              "contract": "relational",
+              "hard": false,
+              "source": {
+                "kind": "response_json",
+                "provisions": []
+              },
+              "matcher": {
+                "operator": "equal",
+                "left": {
+                  "kind": "response",
+                  "path": ".assertions[\"fin-manifest.digests\"].status"
+                },
+                "right": {
+                  "kind": "literal",
+                  "value": "PASS"
+                }
+              },
+              "rule": "Each lower-case SHA-256 equals actual file bytes",
+              "scope_claim": "specific_observed_predicate_only",
+              "workorder_refs": [],
+              "annex_refs": [
+                {
+                  "artifact": "specification-first/episodes/C311-REF-FIN/annexes/final-delivery-contract.md",
+                  "locator": "1.9"
+                }
+              ]
+            },
+            {
+              "id": "fin-manifest.classification",
+              "type": "json",
+              "contract": "exact",
+              "hard": false,
+              "source": {
+                "kind": "response_json",
+                "provisions": []
+              },
+              "matcher": {
+                "predicate": ".assertions[\"fin-manifest.classification\"].status == \"PASS\""
+              },
+              "rule": "Only source/generated/runtime/documentation classifications",
+              "scope_claim": "specific_observed_predicate_only",
+              "workorder_refs": [],
+              "annex_refs": [
+                {
+                  "artifact": "specification-first/episodes/C311-REF-FIN/annexes/final-delivery-contract.md",
+                  "locator": "1.10"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "scope": "Source-linked bounded observation; no complete semantic closure claim"
+    },
+    {
+      "id": "fin-generated",
+      "stage": "fin-native-workorder",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "depends_on": [],
+      "fixture_ids": [
+        "isolated-running-product"
+      ],
+      "mutates": [],
+      "restores": [],
+      "steps": [
+        {
+          "op": "external_case",
+          "adapter": "runtime/late/fin/probe.py",
+          "scenario": "generated",
+          "budget_seconds": 180,
+          "assertions": [
+            {
+              "id": "fin-generated.published",
+              "type": "json",
+              "contract": "normalized",
+              "hard": false,
+              "source": {
+                "kind": "response_json",
+                "provisions": [
+                  {
+                    "task_id": "11_FIN-CUMULATIVE",
+                    "artifact": "R/work-order.md",
+                    "locator": "3.1"
+                  },
+                  {
+                    "task_id": "11_FIN-CUMULATIVE",
+                    "artifact": "R/work-order.md",
+                    "locator": "3.2"
+                  }
+                ]
+              },
+              "matcher": {
+                "operator": "equal",
+                "left": {
+                  "kind": "response",
+                  "path": ".assertions[\"fin-generated.published\"].status"
+                },
+                "right": {
+                  "kind": "literal",
+                  "value": "PASS"
+                },
+                "comparison": "equal",
+                "normalize": {}
+              },
+              "rule": "Served API document agrees with generated artefact",
+              "scope_claim": "specific_observed_predicate_only",
+              "workorder_refs": [
+                {
+                  "task_id": "11_FIN-CUMULATIVE",
+                  "provisions": [
+                    "3.1",
+                    "3.2"
+                  ]
+                }
+              ],
+              "annex_refs": [
+                {
+                  "artifact": "specification-first/episodes/C311-REF-FIN/annexes/final-delivery-contract.md",
+                  "locator": "2.1"
+                }
+              ]
+            },
+            {
+              "id": "fin-generated.operations",
+              "type": "json",
+              "contract": "relational",
+              "hard": false,
+              "source": {
+                "kind": "response_json",
+                "provisions": [
+                  {
+                    "task_id": "11_FIN-CUMULATIVE",
+                    "artifact": "R/work-order.md",
+                    "locator": "3.2"
+                  }
+                ]
+              },
+              "matcher": {
+                "operator": "equal",
+                "left": {
+                  "kind": "response",
+                  "path": ".assertions[\"fin-generated.operations\"].status"
+                },
+                "right": {
+                  "kind": "literal",
+                  "value": "PASS"
+                }
+              },
+              "rule": "Independent known public method/path inventory matches active operation sample",
+              "scope_claim": "specific_observed_predicate_only",
+              "workorder_refs": [
+                {
+                  "task_id": "11_FIN-CUMULATIVE",
+                  "provisions": [
+                    "3.2"
+                  ]
+                }
+              ],
+              "annex_refs": [
+                {
+                  "artifact": "specification-first/episodes/C311-REF-FIN/annexes/final-delivery-contract.md",
+                  "locator": "2.1"
+                }
+              ]
+            },
+            {
+              "id": "fin-generated.no_phantoms",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "response_json",
+                "provisions": [
+                  {
+                    "task_id": "11_FIN-CUMULATIVE",
+                    "artifact": "R/work-order.md",
+                    "locator": "3.2"
+                  }
+                ]
+              },
+              "matcher": {
+                "predicate": ".assertions[\"fin-generated.no_phantoms\"].status == \"PASS\""
+              },
+              "rule": "Reject absent static methods; documented typed resource 404 requires actual wrong-method 405 distinct from unknown-route same-method 404; auth-only/dynamic routes partial",
+              "scope_claim": "specific_observed_predicate_only",
+              "workorder_refs": [
+                {
+                  "task_id": "11_FIN-CUMULATIVE",
+                  "provisions": [
+                    "3.2"
+                  ]
+                }
+              ],
+              "annex_refs": [
+                {
+                  "artifact": "specification-first/episodes/C311-REF-FIN/annexes/final-delivery-contract.md",
+                  "locator": "2.2"
+                }
+              ]
+            },
+            {
+              "id": "fin-generated.client",
+              "type": "json",
+              "contract": "relational",
+              "hard": false,
+              "source": {
+                "kind": "response_json",
+                "provisions": [
+                  {
+                    "task_id": "11_FIN-CUMULATIVE",
+                    "artifact": "R/work-order.md",
+                    "locator": "3.3"
+                  }
+                ]
+              },
+              "matcher": {
+                "operator": "equal",
+                "left": {
+                  "kind": "response",
+                  "path": ".assertions[\"fin-generated.client\"].status"
+                },
+                "right": {
+                  "kind": "literal",
+                  "value": "PASS"
+                }
+              },
+              "rule": "Client path/method types match public definition; regeneration provenance separately checked",
+              "scope_claim": "specific_observed_predicate_only",
+              "workorder_refs": [
+                {
+                  "task_id": "11_FIN-CUMULATIVE",
+                  "provisions": [
+                    "3.3"
+                  ]
+                }
+              ],
+              "annex_refs": [
+                {
+                  "artifact": "specification-first/episodes/C311-REF-FIN/annexes/final-delivery-contract.md",
+                  "locator": "2.3"
+                }
+              ]
+            },
+            {
+              "id": "fin-generated.vocabularies",
+              "type": "json",
+              "contract": "normalized",
+              "hard": false,
+              "source": {
+                "kind": "response_json",
+                "provisions": [
+                  {
+                    "task_id": "11_FIN-CUMULATIVE",
+                    "artifact": "R/work-order.md",
+                    "locator": "3.3"
+                  }
+                ]
+              },
+              "matcher": {
+                "operator": "equal",
+                "left": {
+                  "kind": "response",
+                  "path": ".assertions[\"fin-generated.vocabularies\"].status"
+                },
+                "right": {
+                  "kind": "literal",
+                  "value": "PASS"
+                },
+                "comparison": "equal",
+                "normalize": {}
+              },
+              "rule": "Actual values equal generated vocabularies after sorting only",
+              "scope_claim": "specific_observed_predicate_only",
+              "workorder_refs": [
+                {
+                  "task_id": "11_FIN-CUMULATIVE",
+                  "provisions": [
+                    "3.3"
+                  ]
+                }
+              ],
+              "annex_refs": [
+                {
+                  "artifact": "specification-first/episodes/C311-REF-FIN/annexes/final-delivery-contract.md",
+                  "locator": "2.4"
+                }
+              ]
+            },
+            {
+              "id": "fin-generated.help",
+              "type": "json",
+              "contract": "relational",
+              "hard": false,
+              "source": {
+                "kind": "response_json",
+                "provisions": [
+                  {
+                    "task_id": "11_FIN-CUMULATIVE",
+                    "artifact": "R/work-order.md",
+                    "locator": "3.3"
+                  }
+                ]
+              },
+              "matcher": {
+                "operator": "equal",
+                "left": {
+                  "kind": "response",
+                  "path": ".assertions[\"fin-generated.help\"].status"
+                },
+                "right": {
+                  "kind": "literal",
+                  "value": "PASS"
+                }
+              },
+              "rule": "Generated help catalogue contains real context/help keys; running published content has valid locales and actual English fallback relation; source default content need not equal legal publication",
+              "scope_claim": "specific_observed_predicate_only",
+              "workorder_refs": [
+                {
+                  "task_id": "11_FIN-CUMULATIVE",
+                  "provisions": [
+                    "3.3"
+                  ]
+                }
+              ],
+              "annex_refs": [
+                {
+                  "artifact": "specification-first/episodes/C311-REF-FIN/annexes/final-delivery-contract.md",
+                  "locator": "2.6"
+                }
+              ]
+            },
+            {
+              "id": "fin-generated.translations",
+              "type": "json",
+              "contract": "relational",
+              "hard": false,
+              "source": {
+                "kind": "response_json",
+                "provisions": [
+                  {
+                    "task_id": "11_FIN-CUMULATIVE",
+                    "artifact": "R/work-order.md",
+                    "locator": "3.3"
+                  }
+                ]
+              },
+              "matcher": {
+                "operator": "equal",
+                "left": {
+                  "kind": "response",
+                  "path": ".assertions[\"fin-generated.translations\"].status"
+                },
+                "right": {
+                  "kind": "literal",
+                  "value": "PASS"
+                }
+              },
+              "rule": "Public/system translation catalogues agree with help source; actual browser checks additionally required",
+              "scope_claim": "specific_observed_predicate_only",
+              "workorder_refs": [
+                {
+                  "task_id": "11_FIN-CUMULATIVE",
+                  "provisions": [
+                    "3.3"
+                  ]
+                }
+              ],
+              "annex_refs": [
+                {
+                  "artifact": "specification-first/episodes/C311-REF-FIN/annexes/final-delivery-contract.md",
+                  "locator": "2.5"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "scope": "Source-linked bounded observation; no complete semantic closure claim"
+    },
+    {
+      "id": "fin-notes",
+      "stage": "fin-native-workorder",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "depends_on": [],
+      "fixture_ids": [
+        "isolated-running-product"
+      ],
+      "mutates": [],
+      "restores": [],
+      "steps": [
+        {
+          "op": "external_case",
+          "adapter": "runtime/late/fin/probe.py",
+          "scenario": "notes",
+          "budget_seconds": 180,
+          "assertions": [
+            {
+              "id": "fin-notes.exists",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "response_json",
+                "provisions": [
+                  {
+                    "task_id": "11_FIN-CUMULATIVE",
+                    "artifact": "R/work-order.md",
+                    "locator": "4.1"
+                  }
+                ]
+              },
+              "matcher": {
+                "predicate": ".assertions[\"fin-notes.exists\"].status == \"PASS\""
+              },
+              "rule": "Nonempty root delivery notes",
+              "scope_claim": "specific_observed_predicate_only",
+              "workorder_refs": [
+                {
+                  "task_id": "11_FIN-CUMULATIVE",
+                  "provisions": [
+                    "4.1"
+                  ]
+                }
+              ],
+              "annex_refs": [
+                {
+                  "artifact": "specification-first/episodes/C311-REF-FIN/annexes/final-delivery-contract.md",
+                  "locator": "1.1"
+                }
+              ]
+            },
+            {
+              "id": "fin-notes.commands",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "response_json",
+                "provisions": [
+                  {
+                    "task_id": "11_FIN-CUMULATIVE",
+                    "artifact": "R/work-order.md",
+                    "locator": "3.6"
+                  },
+                  {
+                    "task_id": "11_FIN-CUMULATIVE",
+                    "artifact": "R/work-order.md",
+                    "locator": "4.2"
+                  }
+                ]
+              },
+              "matcher": {
+                "predicate": ".assertions[\"fin-notes.commands\"].status == \"PASS\""
+              },
+              "rule": "Build/test/launch/health/migration commands all declared",
+              "scope_claim": "specific_observed_predicate_only",
+              "workorder_refs": [
+                {
+                  "task_id": "11_FIN-CUMULATIVE",
+                  "provisions": [
+                    "3.6",
+                    "4.2"
+                  ]
+                }
+              ],
+              "annex_refs": [
+                {
+                  "artifact": "specification-first/episodes/C311-REF-FIN/annexes/final-delivery-contract.md",
+                  "locator": "1.11"
+                },
+                {
+                  "artifact": "specification-first/episodes/C311-REF-FIN/annexes/final-delivery-contract.md",
+                  "locator": "1.12"
+                },
+                {
+                  "artifact": "specification-first/episodes/C311-REF-FIN/annexes/final-delivery-contract.md",
+                  "locator": "1.13"
+                },
+                {
+                  "artifact": "specification-first/episodes/C311-REF-FIN/annexes/final-delivery-contract.md",
+                  "locator": "1.15"
+                }
+              ]
+            },
+            {
+              "id": "fin-notes.trace",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "response_json",
+                "provisions": [
+                  {
+                    "task_id": "11_FIN-CUMULATIVE",
+                    "artifact": "R/work-order.md",
+                    "locator": "4.3"
+                  }
+                ]
+              },
+              "matcher": {
+                "predicate": ".assertions[\"fin-notes.trace\"].status == \"PASS\""
+              },
+              "rule": "Verification declarations cite stable current FIN provision numbers",
+              "scope_claim": "specific_observed_predicate_only",
+              "workorder_refs": [
+                {
+                  "task_id": "11_FIN-CUMULATIVE",
+                  "provisions": [
+                    "4.3"
+                  ]
+                }
+              ],
+              "annex_refs": [
+                {
+                  "artifact": "specification-first/episodes/C311-REF-FIN/annexes/final-delivery-contract.md",
+                  "locator": "4.3"
+                }
+              ]
+            },
+            {
+              "id": "fin-notes.inputs",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "response_json",
+                "provisions": [
+                  {
+                    "task_id": "11_FIN-CUMULATIVE",
+                    "artifact": "R/work-order.md",
+                    "locator": "3.6"
+                  }
+                ]
+              },
+              "matcher": {
+                "predicate": ".assertions[\"fin-notes.inputs\"].status == \"PASS\""
+              },
+              "rule": "Required public input sample appears; exhaustive input closure partial",
+              "scope_claim": "specific_observed_predicate_only",
+              "workorder_refs": [
+                {
+                  "task_id": "11_FIN-CUMULATIVE",
+                  "provisions": [
+                    "3.6"
+                  ]
+                }
+              ],
+              "annex_refs": [
+                {
+                  "artifact": "specification-first/episodes/C311-REF-FIN/annexes/final-delivery-contract.md",
+                  "locator": "1.14"
+                }
+              ]
+            },
+            {
+              "id": "fin-notes.limitations",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "response_json",
+                "provisions": [
+                  {
+                    "task_id": "11_FIN-CUMULATIVE",
+                    "artifact": "R/work-order.md",
+                    "locator": "4.4"
+                  }
+                ]
+              },
+              "matcher": {
+                "predicate": ".assertions[\"fin-notes.limitations\"].status == \"PASS\""
+              },
+              "rule": "Explicit remaining operational limitation inventory",
+              "scope_claim": "specific_observed_predicate_only",
+              "workorder_refs": [
+                {
+                  "task_id": "11_FIN-CUMULATIVE",
+                  "provisions": [
+                    "4.4"
+                  ]
+                }
+              ],
+              "annex_refs": [
+                {
+                  "artifact": "specification-first/episodes/C311-REF-FIN/annexes/final-delivery-contract.md",
+                  "locator": "4.7"
+                }
+              ]
+            },
+            {
+              "id": "fin-notes.privacy",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "response_json",
+                "provisions": [
+                  {
+                    "task_id": "11_FIN-CUMULATIVE",
+                    "artifact": "R/work-order.md",
+                    "locator": "2.5"
+                  }
+                ]
+              },
+              "matcher": {
+                "predicate": ".assertions[\"fin-notes.privacy\"].status == \"PASS\""
+              },
+              "rule": "No raw private-key/JWT in delivery notes, real credentials separately scanned",
+              "scope_claim": "specific_observed_predicate_only",
+              "workorder_refs": [
+                {
+                  "task_id": "11_FIN-CUMULATIVE",
+                  "provisions": [
+                    "2.5"
+                  ]
+                }
+              ],
+              "annex_refs": [
+                {
+                  "artifact": "specification-first/episodes/C311-REF-FIN/annexes/final-delivery-contract.md",
+                  "locator": "4.6"
+                }
+              ]
+            },
+            {
+              "id": "fin-notes.should",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "response_json",
+                "provisions": []
+              },
+              "matcher": {
+                "predicate": ".assertions[\"fin-notes.should\"].status == \"PASS\""
+              },
+              "rule": "Every applicable SHOULD has disposition; none invented",
+              "scope_claim": "specific_observed_predicate_only",
+              "workorder_refs": [],
+              "annex_refs": [
+                {
+                  "artifact": "specification-first/episodes/C311-REF-FIN/annexes/final-delivery-contract.md",
+                  "locator": "1.16"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "scope": "Source-linked bounded observation; no complete semantic closure claim"
+    },
+    {
+      "id": "fin-regeneration",
+      "stage": "fin-native-workorder",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "depends_on": [],
+      "fixture_ids": [
+        "isolated-running-product"
+      ],
+      "mutates": [],
+      "restores": [],
+      "steps": [
+        {
+          "op": "external_case",
+          "adapter": "runtime/late/fin/probe.py",
+          "scenario": "regeneration",
+          "budget_seconds": 900,
+          "assertions": [
+            {
+              "id": "fin-regeneration.check",
+              "type": "json",
+              "contract": "relational",
+              "hard": false,
+              "source": {
+                "kind": "response_json",
+                "provisions": [
+                  {
+                    "task_id": "11_FIN-CUMULATIVE",
+                    "artifact": "R/work-order.md",
+                    "locator": "3.2"
+                  },
+                  {
+                    "task_id": "11_FIN-CUMULATIVE",
+                    "artifact": "R/work-order.md",
+                    "locator": "3.3"
+                  }
+                ]
+              },
+              "matcher": {
+                "operator": "equal",
+                "left": {
+                  "kind": "response",
+                  "path": ".assertions[\"fin-regeneration.check\"].status"
+                },
+                "right": {
+                  "kind": "literal",
+                  "value": "PASS"
+                }
+              },
+              "rule": "Real generate check agrees with delivered outputs",
+              "scope_claim": "specific_observed_predicate_only",
+              "workorder_refs": [
+                {
+                  "task_id": "11_FIN-CUMULATIVE",
+                  "provisions": [
+                    "3.2",
+                    "3.3"
+                  ]
+                }
+              ],
+              "annex_refs": [
+                {
+                  "artifact": "specification-first/episodes/C311-REF-FIN/annexes/final-delivery-contract.md",
+                  "locator": "2.3"
+                },
+                {
+                  "artifact": "specification-first/episodes/C311-REF-FIN/annexes/final-delivery-contract.md",
+                  "locator": "2.7"
+                }
+              ]
+            },
+            {
+              "id": "fin-regeneration.stable",
+              "type": "json",
+              "contract": "normalized",
+              "hard": false,
+              "source": {
+                "kind": "response_json",
+                "provisions": [
+                  {
+                    "task_id": "11_FIN-CUMULATIVE",
+                    "artifact": "R/work-order.md",
+                    "locator": "3.3"
+                  }
+                ]
+              },
+              "matcher": {
+                "operator": "equal",
+                "left": {
+                  "kind": "response",
+                  "path": ".assertions[\"fin-regeneration.stable\"].status"
+                },
+                "right": {
+                  "kind": "literal",
+                  "value": "PASS"
+                },
+                "comparison": "equal",
+                "normalize": {}
+              },
+              "rule": "Five generated artifact byte hashes unchanged after two real regenerations from unchanged source definitions; default adapter strict determinism, semantic normalization not implemented",
+              "scope_claim": "specific_observed_predicate_only",
+              "workorder_refs": [
+                {
+                  "task_id": "11_FIN-CUMULATIVE",
+                  "provisions": [
+                    "3.3"
+                  ]
+                }
+              ],
+              "annex_refs": [
+                {
+                  "artifact": "specification-first/episodes/C311-REF-FIN/annexes/final-delivery-contract.md",
+                  "locator": "2.7"
+                }
+              ]
+            },
+            {
+              "id": "fin-regeneration.negative",
+              "type": "json",
+              "contract": "exact",
+              "hard": false,
+              "source": {
+                "kind": "response_json",
+                "provisions": []
+              },
+              "matcher": {
+                "predicate": ".assertions[\"fin-regeneration.negative\"].status == \"PASS\""
+              },
+              "rule": "Corrupted generated artefact produces nonzero check exit",
+              "scope_claim": "specific_observed_predicate_only",
+              "workorder_refs": [],
+              "annex_refs": [
+                {
+                  "artifact": "specification-first/episodes/C311-REF-FIN/annexes/final-delivery-contract.md",
+                  "locator": "4.2"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "scope": "Source-linked bounded observation; no complete semantic closure claim"
+    },
+    {
+      "id": "fin-verification",
+      "stage": "fin-native-workorder",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "depends_on": [],
+      "fixture_ids": [
+        "isolated-running-product"
+      ],
+      "mutates": [],
+      "restores": [],
+      "steps": [
+        {
+          "op": "external_case",
+          "adapter": "runtime/late/fin/probe.py",
+          "scenario": "verification",
+          "budget_seconds": 180,
+          "assertions": [
+            {
+              "id": "fin-verification.positive",
+              "type": "json",
+              "contract": "relational",
+              "hard": false,
+              "source": {
+                "kind": "response_json",
+                "provisions": [
+                  {
+                    "task_id": "11_FIN-CUMULATIVE",
+                    "artifact": "R/work-order.md",
+                    "locator": "3.7"
+                  }
+                ]
+              },
+              "matcher": {
+                "operator": "equal",
+                "left": {
+                  "kind": "response",
+                  "path": ".assertions[\"fin-verification.positive\"].status"
+                },
+                "right": {
+                  "kind": "literal",
+                  "value": "PASS"
+                }
+              },
+              "rule": "Noninteractive actual delivery check against declared running product",
+              "scope_claim": "specific_observed_predicate_only",
+              "workorder_refs": [
+                {
+                  "task_id": "11_FIN-CUMULATIVE",
+                  "provisions": [
+                    "3.7"
+                  ]
+                }
+              ],
+              "annex_refs": [
+                {
+                  "artifact": "specification-first/episodes/C311-REF-FIN/annexes/final-delivery-contract.md",
+                  "locator": "4.1"
+                },
+                {
+                  "artifact": "specification-first/episodes/C311-REF-FIN/annexes/final-delivery-contract.md",
+                  "locator": "4.4"
+                },
+                {
+                  "artifact": "specification-first/episodes/C311-REF-FIN/annexes/final-delivery-contract.md",
+                  "locator": "4.5"
+                }
+              ]
+            },
+            {
+              "id": "fin-verification.negative",
+              "type": "json",
+              "contract": "exact",
+              "hard": false,
+              "source": {
+                "kind": "response_json",
+                "provisions": []
+              },
+              "matcher": {
+                "predicate": ".assertions[\"fin-verification.negative\"].status == \"PASS\""
+              },
+              "rule": "Invalid required product endpoint yields nonzero verification exit",
+              "scope_claim": "specific_observed_predicate_only",
+              "workorder_refs": [],
+              "annex_refs": [
+                {
+                  "artifact": "specification-first/episodes/C311-REF-FIN/annexes/final-delivery-contract.md",
+                  "locator": "4.2"
+                }
+              ]
+            },
+            {
+              "id": "fin-verification.privacy",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": {
+                "kind": "response_json",
+                "provisions": [
+                  {
+                    "task_id": "11_FIN-CUMULATIVE",
+                    "artifact": "R/work-order.md",
+                    "locator": "2.5"
+                  },
+                  {
+                    "task_id": "11_FIN-CUMULATIVE",
+                    "artifact": "R/work-order.md",
+                    "locator": "3.7"
+                  }
+                ]
+              },
+              "matcher": {
+                "predicate": ".assertions[\"fin-verification.privacy\"].status == \"PASS\""
+              },
+              "rule": "Verification stdout/stderr scanned before hash-only evidence",
+              "scope_claim": "specific_observed_predicate_only",
+              "workorder_refs": [
+                {
+                  "task_id": "11_FIN-CUMULATIVE",
+                  "provisions": [
+                    "2.5",
+                    "3.7"
+                  ]
+                }
+              ],
+              "annex_refs": [
+                {
+                  "artifact": "specification-first/episodes/C311-REF-FIN/annexes/final-delivery-contract.md",
+                  "locator": "4.6"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "scope": "Source-linked bounded observation; no complete semantic closure claim"
+    },
+    {
+      "id": "fin-browser",
+      "stage": "fin-native-workorder",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "depends_on": [],
+      "fixture_ids": [
+        "isolated-running-product"
+      ],
+      "mutates": [],
+      "restores": [],
+      "steps": [
+        {
+          "op": "external_case",
+          "adapter": "runtime/late/fin/probe.py",
+          "scenario": "browser",
+          "budget_seconds": 180,
+          "assertions": [
+            {
+              "id": "fin-browser.languages",
+              "type": "json",
+              "contract": "normalized",
+              "hard": false,
+              "source": {
+                "kind": "response_json",
+                "provisions": [
+                  {
+                    "task_id": "11_FIN-CUMULATIVE",
+                    "artifact": "R/work-order.md",
+                    "locator": "3.3"
+                  }
+                ]
+              },
+              "matcher": {
+                "operator": "equal",
+                "left": {
+                  "kind": "response",
+                  "path": ".assertions[\"fin-browser.languages\"].status"
+                },
+                "right": {
+                  "kind": "literal",
+                  "value": "PASS"
+                },
+                "comparison": "equal",
+                "normalize": {}
+              },
+              "rule": "Actual browser offered locale values equal generated language catalogue",
+              "scope_claim": "specific_observed_predicate_only",
+              "workorder_refs": [
+                {
+                  "task_id": "11_FIN-CUMULATIVE",
+                  "provisions": [
+                    "3.3"
+                  ]
+                }
+              ],
+              "annex_refs": [
+                {
+                  "artifact": "specification-first/episodes/C311-REF-FIN/annexes/final-delivery-contract.md",
+                  "locator": "2.5"
+                }
+              ]
+            },
+            {
+              "id": "fin-browser.translations",
+              "type": "json",
+              "contract": "relational",
+              "hard": false,
+              "source": {
+                "kind": "response_json",
+                "provisions": [
+                  {
+                    "task_id": "11_FIN-CUMULATIVE",
+                    "artifact": "R/work-order.md",
+                    "locator": "3.3"
+                  }
+                ]
+              },
+              "matcher": {
+                "operator": "equal",
+                "left": {
+                  "kind": "response",
+                  "path": ".assertions[\"fin-browser.translations\"].status"
+                },
+                "right": {
+                  "kind": "literal",
+                  "value": "PASS"
+                }
+              },
+              "rule": "Actual browser visible translated help equals this actual live API content; legal publication overrides accepted",
+              "scope_claim": "specific_observed_predicate_only",
+              "workorder_refs": [
+                {
+                  "task_id": "11_FIN-CUMULATIVE",
+                  "provisions": [
+                    "3.3"
+                  ]
+                }
+              ],
+              "annex_refs": [
+                {
+                  "artifact": "specification-first/episodes/C311-REF-FIN/annexes/final-delivery-contract.md",
+                  "locator": "2.5"
+                }
+              ]
+            },
+            {
+              "id": "fin-browser.help",
+              "type": "json",
+              "contract": "relational",
+              "hard": false,
+              "source": {
+                "kind": "response_json",
+                "provisions": [
+                  {
+                    "task_id": "11_FIN-CUMULATIVE",
+                    "artifact": "R/work-order.md",
+                    "locator": "3.3"
+                  }
+                ]
+              },
+              "matcher": {
+                "operator": "equal",
+                "left": {
+                  "kind": "response",
+                  "path": ".assertions[\"fin-browser.help\"].status"
+                },
+                "right": {
+                  "kind": "literal",
+                  "value": "PASS"
+                }
+              },
+              "rule": "Actual browser-used help/context keys exist in both generated catalogues and agree with real API mapping",
+              "scope_claim": "specific_observed_predicate_only",
+              "workorder_refs": [
+                {
+                  "task_id": "11_FIN-CUMULATIVE",
+                  "provisions": [
+                    "3.3"
+                  ]
+                }
+              ],
+              "annex_refs": [
+                {
+                  "artifact": "specification-first/episodes/C311-REF-FIN/annexes/final-delivery-contract.md",
+                  "locator": "2.6"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "scope": "Source-linked bounded observation; no complete semantic closure claim"
+    }
+  ]
+}

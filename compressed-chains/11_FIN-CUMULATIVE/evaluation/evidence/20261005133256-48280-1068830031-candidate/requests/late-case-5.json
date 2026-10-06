@@ -1,0 +1,46 @@
+{
+  "status": "pass",
+  "assertions": {
+    "fin-verification.positive": {
+      "status": "PASS",
+      "reason": "Actual noninteractive final verification reads running declared product outcomes"
+    },
+    "fin-verification.negative": {
+      "status": "PASS",
+      "reason": "Unavailable required public endpoint causes real verification nonzero; timeout is not a PASS"
+    },
+    "fin-verification.privacy": {
+      "status": "PASS",
+      "reason": "Actual runtime secrets/JWT/private-key boundary checked in private stdout/stderr before hash-only evidence; body secrecy separately bounded"
+    }
+  },
+  "observations": [
+    {
+      "operation": "python3 verification/verify_delivery.py",
+      "exit_code": 0,
+      "stdout_sha256": "484bc6a7bc3b653ff76259d62a9d294bd7f8b6c7bd163af195e2bc5ae98ba487",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 779,
+      "stderr_bytes": 0,
+      "raw_output_saved": false
+    },
+    {
+      "operation": "python3 verification/verify_delivery.py",
+      "exit_code": 1,
+      "stdout_sha256": "d46d68504fa62b1c6ca04dc7357402e931baa88b7124eecfc9295cabd56ffd3a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 111,
+      "stderr_bytes": 0,
+      "raw_output_saved": false
+    },
+    {
+      "verification_private_credential_strings_scanned": 11,
+      "raw_credential_hit_count": 0,
+      "raw_values_saved": false,
+      "body_secrecy_scope": "No mail/attachment bodies created by this verification; broad body prohibition not certified"
+    }
+  ],
+  "raw_private_values_saved": false,
+  "fixture_descriptor_bindings": {},
+  "implementation_sha256": "48d5e7b25b608a80fef4296ee6b6920e07904c6b80cfdbf5fbebd5c0abd4de63"
+}
