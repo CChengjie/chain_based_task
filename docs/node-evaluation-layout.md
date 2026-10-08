@@ -1,5 +1,7 @@
 # NODE-EVAL-LAYOUT-001：节点内部评测目录规范
 
+2026-10-06 SYS 简化：累计节点使用根 README、B、R、ref-answer、evaluation、authoring、task.yaml。旧 `code-eval/` 入口和过时的 `MATERIALIZATION-BLOCKED.md` 已删除；历史需求原文和整理表归入 `authoring/`。旧切片摘要保存在 `evaluation/history/reference-slice.sha256`。当前 runtime、夹具、证据以及迁移重建所需的历史配置继续保留。详见 [SYS 目录说明](../compressed-chains/02_SYS-CUMULATIVE/README.md)。
+
 每个节点维护自己的 evaluation，不合并到公共目录。适用于 compressed-chains 的 FND、SYS、DATA、CMP、AUT，以及 specification-first/episodes/C311-REF-SYS。
 
 ```text

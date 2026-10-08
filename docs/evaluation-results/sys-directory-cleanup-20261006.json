@@ -1,0 +1,87 @@
+{
+  "scope": "SYS obsolete entrypoint removal and authoring layout; workspace generated noise cleanup",
+  "changes": [
+    {
+      "action": "move",
+      "from": "compressed-chains/02_SYS-CUMULATIVE/original-requirements.md",
+      "to": "compressed-chains/02_SYS-CUMULATIVE/authoring/original-requirements.md"
+    },
+    {
+      "action": "move",
+      "from": "compressed-chains/02_SYS-CUMULATIVE/requirements-detail-table.md",
+      "to": "compressed-chains/02_SYS-CUMULATIVE/authoring/requirements-detail-table.md"
+    },
+    {
+      "action": "move",
+      "from": "compressed-chains/02_SYS-CUMULATIVE/code-eval/reference-slice.sha256",
+      "to": "compressed-chains/02_SYS-CUMULATIVE/evaluation/history/reference-slice.sha256"
+    },
+    {
+      "action": "delete_obsolete_entrypoint",
+      "path": "compressed-chains/02_SYS-CUMULATIVE/code-eval",
+      "files": [
+        "expected-results.md",
+        "source-clauses.md",
+        "scoring.yaml",
+        "run-unified.mjs",
+        "playwright.md",
+        "customer-bound-cases.yaml",
+        "run-unified.sh",
+        "test-cases.yaml",
+        "check-flow.md"
+      ]
+    },
+    {
+      "action": "delete_obsolete_status",
+      "path": "compressed-chains/02_SYS-CUMULATIVE/MATERIALIZATION-BLOCKED.md"
+    }
+  ],
+  "generated_noise_removed": [
+    ".DS_Store",
+    "compressed-chains/.DS_Store",
+    "compressed-chains/02_SYS-CUMULATIVE/.DS_Store",
+    "compressed-chains/03_DATA-CUMULATIVE/.DS_Store",
+    "compressed-chains/03_DATA-CUMULATIVE/evaluation/.DS_Store",
+    "compressed-chains/04_CMP-CUMULATIVE/.DS_Store",
+    "docs/.DS_Store",
+    "docs/templates/.DS_Store",
+    "specification-first/.DS_Store",
+    "specification-first/episodes/.DS_Store",
+    "specification-first/episodes/C311-REF-SYS/.DS_Store",
+    "specification-first/episodes/C311-REF-SYS/evaluation/.DS_Store",
+    "compressed-chains/07_RPT-CUMULATIVE/evaluation/runtime/foundation/sys-body/__pycache__",
+    "compressed-chains/07_RPT-CUMULATIVE/evaluation/runtime/late/fed_rpt/__pycache__",
+    "compressed-chains/07_RPT-CUMULATIVE/evaluation/runtime/late/common/__pycache__",
+    "compressed-chains/07_RPT-CUMULATIVE/evaluation/runtime/late/c311_ops/__pycache__",
+    "compressed-chains/08_WEB-CUMULATIVE/evaluation/runtime/foundation/sys-body/__pycache__",
+    "compressed-chains/08_WEB-CUMULATIVE/evaluation/runtime/late/fed_rpt/__pycache__",
+    "compressed-chains/06_FED-CUMULATIVE/evaluation/runtime/foundation/sys-body/__pycache__",
+    "compressed-chains/06_FED-CUMULATIVE/evaluation/runtime/late/fed_rpt/__pycache__",
+    "compressed-chains/10_OPS-CUMULATIVE/evaluation/runtime/foundation/sys-body/__pycache__",
+    "compressed-chains/10_OPS-CUMULATIVE/evaluation/runtime/late/fed_rpt/__pycache__",
+    "compressed-chains/11_FIN-CUMULATIVE/evaluation/runtime/foundation/sys-body/__pycache__",
+    "compressed-chains/11_FIN-CUMULATIVE/evaluation/runtime/late/fin/__pycache__",
+    "compressed-chains/07_RPT-CUMULATIVE/evaluation/tools/coverage90/__pycache__",
+    "compressed-chains/07_RPT-CUMULATIVE/evaluation/runtime/foundation/__pycache__",
+    "compressed-chains/07_RPT-CUMULATIVE/evaluation/runtime/late/__pycache__",
+    "compressed-chains/10_OPS-CUMULATIVE/evaluation/runtime/foundation/__pycache__",
+    "compressed-chains/07_RPT-CUMULATIVE/evaluation/tools/__pycache__",
+    "compressed-chains/07_RPT-CUMULATIVE/evaluation/runtime/__pycache__",
+    "compressed-chains/05_AUT-CUMULATIVE/evaluation/runtime/__pycache__",
+    "compressed-chains/08_WEB-CUMULATIVE/evaluation/runtime/__pycache__",
+    "compressed-chains/06_FED-CUMULATIVE/evaluation/runtime/__pycache__",
+    "compressed-chains/10_OPS-CUMULATIVE/evaluation/runtime/__pycache__",
+    "compressed-chains/11_FIN-CUMULATIVE/evaluation/runtime/__pycache__",
+    "tools/coverage90/data_cmp/__pycache__",
+    "tools/coverage90/__pycache__",
+    "tools/__pycache__"
+  ],
+  "preserved": "workorders, product sources, source slices, current evaluator definitions, fixtures, evidence and migration rebuild seeds",
+  "validation": {
+    "compressed_sys": "PASS: run.sh --validate-only",
+    "specification_first_sys": "PASS: 86 cases / 417 locators",
+    "lineage": "PASS: 10 predecessor-ref/successor-B pairs unchanged",
+    "diff_check": "PASS",
+    "product_full_rerun": false
+  }
+}

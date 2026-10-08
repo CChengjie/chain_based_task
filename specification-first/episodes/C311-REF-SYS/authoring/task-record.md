@@ -17,7 +17,7 @@ This record defines the construction and evaluation boundary for the adjacent se
 
 **A1.5** The complete candidate input consists of `B/`, `R/`, `runtime/`, and `annexes/` in the parent directory.
 
-**A1.6** The node's scope is SYS-01..05 as assigned by the SYS-CUMULATIVE chain in `CChengjie/chain_based_task` (`compressed-chains/02_SYS-CUMULATIVE/requirements-detail-table.md`).
+**A1.6** The node's scope is SYS-01..05 as assigned by the SYS-CUMULATIVE chain in `CChengjie/chain_based_task` (`compressed-chains/02_SYS-CUMULATIVE/authoring/requirements-detail-table.md`).
 
 **A1.7** The authoring specification stack in `compressed-chains/project-contract/` governs. The implementer specification draft is a cross-checked source; its mapping is `compressed-chains/project-contract/implementer-specification-crosscheck.md`.
 
