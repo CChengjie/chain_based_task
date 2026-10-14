@@ -1,0 +1,41 @@
+{
+  "status": "fail",
+  "assertions": {
+    "fin-manifest.exists": {
+      "status": "PASS",
+      "reason": "Manifest exists and is nonempty; no reference-source comparison"
+    },
+    "fin-manifest.encoding": {
+      "status": "PASS",
+      "reason": "UTF-8, one header, tab-separated three-column rows"
+    },
+    "fin-manifest.header": {
+      "status": "PASS",
+      "reason": "Exact source-fixed column header/order"
+    },
+    "fin-manifest.paths": {
+      "status": "PASS",
+      "reason": "Relative unique slash-separated paths; no escaping product root"
+    },
+    "fin-manifest.order": {
+      "status": "PASS",
+      "reason": "Ascending UTF-8 byte-order paths"
+    },
+    "fin-manifest.complete": {
+      "status": "FAIL",
+      "reason": "Every regular product file exactly once; manifest itself alone excluded"
+    },
+    "fin-manifest.digests": {
+      "status": "FAIL",
+      "reason": "Lower-case SHA-256 matches actual delivered file bytes"
+    },
+    "fin-manifest.classification": {
+      "status": "PASS",
+      "reason": "Only the four source-fixed classification values"
+    }
+  },
+  "observations": [],
+  "raw_private_values_saved": false,
+  "fixture_descriptor_bindings": {},
+  "implementation_sha256": "fbccc53527f523073c580c60fd11700286dedf5b80b5c5a0e55c87a4850cedcc"
+}
