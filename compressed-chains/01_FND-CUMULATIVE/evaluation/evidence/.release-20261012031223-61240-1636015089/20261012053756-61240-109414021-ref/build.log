@@ -1,0 +1,80 @@
+ Image c311-eval-20261012053756-61240-109414021-ref-application Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 860B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.54kB done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/alpine:3.20
+#3 DONE 0.0s
+
+#4 [internal] load metadata for docker.io/library/golang:1.23-alpine
+#4 DONE 0.0s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.0s
+
+#6 [stage-1 1/2] FROM docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+#6 resolve docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc done
+#6 DONE 0.0s
+
+#7 [build 1/5] FROM docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f
+#7 resolve docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f done
+#7 DONE 0.0s
+
+#8 [internal] load build context
+#8 transferring context: 48.48kB done
+#8 DONE 0.0s
+
+#9 [build 5/5] RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w -X main.buildVersion=city311-development" -o /out/c311-ref-stage ./cmd/app
+#9 CACHED
+
+#10 [build 4/5] COPY . .
+#10 CACHED
+
+#11 [build 2/5] WORKDIR /src
+#11 CACHED
+
+#12 [build 3/5] COPY go.mod ./
+#12 CACHED
+
+#13 [stage-1 2/2] COPY --from=build /out/c311-ref-stage /usr/local/bin/c311-ref-stage
+#13 CACHED
+
+#14 exporting to image
+#14 exporting layers done
+#14 exporting manifest sha256:377f77046cb4419dd304464978670ad919e2b13a4579b4d9c8376490325bd1c1 done
+#14 exporting config sha256:e17a470aa23e6d1be26b46c1ab8e30e0b6e61e0dcad5c89b33a12da841ac1b4a done
+#14 exporting attestation manifest sha256:8edfb3755b363f23d0df4ad15b95133bc49ada189d36b60aa4436af77f5cd0e4 done
+#14 exporting manifest list sha256:01758678cb67d69f7e7014c9a647f242abf4c909b6c6defb0410bb496c45093d done
+#14 naming to docker.io/library/c311-eval-20261012053756-61240-109414021-ref-application:latest done
+#14 unpacking to docker.io/library/c311-eval-20261012053756-61240-109414021-ref-application:latest done
+#14 DONE 0.0s
+
+#15 resolving provenance for metadata file
+#15 DONE 0.0s
+ Image c311-eval-20261012053756-61240-109414021-ref-application Built 
+ Network c311-eval-20261012053756-61240-109414021-ref-default Creating 
+ Network c311-eval-20261012053756-61240-109414021-ref-default Created 
+ Volume c311-eval-20261012053756-61240-109414021-ref_city311-db Creating 
+ Volume c311-eval-20261012053756-61240-109414021-ref_city311-db Created 
+ Container c311-eval-20261012053756-61240-109414021-ref-postgresql-1 Creating 
+ Container c311-eval-20261012053756-61240-109414021-ref-postgresql-1 Created 
+ Container c311-eval-20261012053756-61240-109414021-ref-application-1 Creating 
+ Container c311-eval-20261012053756-61240-109414021-ref-application-1 Created 
+ Container c311-eval-20261012053756-61240-109414021-ref-postgresql-1 Starting 
+ Container c311-eval-20261012053756-61240-109414021-ref-postgresql-1 Started 
+ Container c311-eval-20261012053756-61240-109414021-ref-postgresql-1 Waiting 
+ Container c311-eval-20261012053756-61240-109414021-ref-postgresql-1 Healthy 
+ Container c311-eval-20261012053756-61240-109414021-ref-application-1 Starting 
+ Container c311-eval-20261012053756-61240-109414021-ref-application-1 Started  Container c311-eval-20261012053756-61240-109414021-ref-application-1 Recreate 
+ Container c311-eval-20261012053756-61240-109414021-ref-application-1 Recreated 
+ Container c311-eval-20261012053756-61240-109414021-ref-application-1 Starting 
+ Container c311-eval-20261012053756-61240-109414021-ref-application-1 Started 
+ Container c311-eval-20261012053756-61240-109414021-ref-application-1 Recreate 
+ Container c311-eval-20261012053756-61240-109414021-ref-application-1 Recreated 
+ Container c311-eval-20261012053756-61240-109414021-ref-application-1 Starting 
+ Container c311-eval-20261012053756-61240-109414021-ref-application-1 Started 
