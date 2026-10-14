@@ -1,0 +1,180 @@
+{
+  "status": "pass",
+  "assertions": {
+    "late-09_c311-cumulative-external-observation.mapping": {
+      "status": "PASS",
+      "reason": "Actual product operation and exactly one new external effect agree with the durable record; mapping explicitly confirmed and SMTP acceptance bounded"
+    },
+    "late-09_c311-cumulative-external-observation.civicworks": {
+      "status": "PASS",
+      "reason": "Actual product operation and exactly one new external effect agree with the durable record; mapping explicitly confirmed and SMTP acceptance bounded"
+    },
+    "late-09_c311-cumulative-external-observation.mail": {
+      "status": "PASS",
+      "reason": "Actual product operation and exactly one new external effect agree with the durable record; mapping explicitly confirmed and SMTP acceptance bounded"
+    },
+    "late-09_c311-cumulative-external-observation.outcomes": {
+      "status": "PASS",
+      "reason": "Every distinct pinned named outcome is returned by a real consumer request; any owned fault controls are restored"
+    }
+  },
+  "fixture_bindings": {
+    "descriptor_sha256": "a7728e4d3b2fc92f1492ce89d50b0bd15eef83618afa50d67d7f93a1c20991bc",
+    "after_sha256": "a7728e4d3b2fc92f1492ce89d50b0bd15eef83618afa50d67d7f93a1c20991bc",
+    "stable": true
+  },
+  "external_outcome_observations": [
+    {
+      "name": "mapping:ADDRESS_NOT_FOUND",
+      "actual_status": 404,
+      "actual_outcome": "ADDRESS_NOT_FOUND",
+      "protocol": "http"
+    },
+    {
+      "name": "mapping:MAP_UNAUTHENTICATED",
+      "actual_status": 401,
+      "actual_outcome": "MAP_UNAUTHENTICATED",
+      "protocol": "http"
+    },
+    {
+      "name": "mapping:MAP_TEMPORARILY_UNAVAILABLE",
+      "actual_status": 503,
+      "actual_outcome": "MAP_TEMPORARILY_UNAVAILABLE",
+      "protocol": "http"
+    },
+    {
+      "name": "mapping:SUCCESS",
+      "actual_status": 200,
+      "actual_outcome": "BENCHMARK_MAP",
+      "protocol": "http"
+    },
+    {
+      "name": "civicworks:UNAUTHORIZED",
+      "actual_status": 401,
+      "actual_outcome": "UNAUTHORIZED",
+      "protocol": "http"
+    },
+    {
+      "name": "civicworks:RUN_SCOPE_MISMATCH",
+      "actual_status": 403,
+      "actual_outcome": "RUN_SCOPE_MISMATCH",
+      "protocol": "http"
+    },
+    {
+      "name": "civicworks:WORK_ORDER_NOT_FOUND",
+      "actual_status": 404,
+      "actual_outcome": "WORK_ORDER_NOT_FOUND",
+      "protocol": "http"
+    },
+    {
+      "name": "civicworks:IDEMPOTENCY_CONFLICT",
+      "actual_status": 409,
+      "actual_outcome": "IDEMPOTENCY_CONFLICT",
+      "protocol": "http"
+    },
+    {
+      "name": "civicworks:SOURCE_CASE_CONFLICT",
+      "actual_status": 409,
+      "actual_outcome": "SOURCE_CASE_CONFLICT",
+      "protocol": "http"
+    },
+    {
+      "name": "civicworks:INVALID_STATUS_TRANSITION",
+      "actual_status": 409,
+      "actual_outcome": "INVALID_STATUS_TRANSITION",
+      "protocol": "http"
+    },
+    {
+      "name": "civicworks:VALIDATION_ERROR",
+      "actual_status": 422,
+      "actual_outcome": "VALIDATION_ERROR",
+      "protocol": "http"
+    },
+    {
+      "name": "civicworks:TEMPORARILY_UNAVAILABLE",
+      "actual_status": 503,
+      "actual_outcome": "TEMPORARILY_UNAVAILABLE",
+      "protocol": "http"
+    },
+    {
+      "name": "civicworks:CREATED",
+      "actual_status": 201,
+      "actual_outcome": "ASSIGNED",
+      "protocol": "http"
+    },
+    {
+      "name": "civicworks:REPLAY",
+      "actual_status": 200,
+      "actual_outcome": "ASSIGNED",
+      "protocol": "http"
+    },
+    {
+      "name": "workflow:INSUFFICIENT_SCOPE",
+      "actual_status": 403,
+      "actual_outcome": "INSUFFICIENT_SCOPE",
+      "protocol": "http"
+    },
+    {
+      "name": "workflow:INVALID_CLIENT",
+      "actual_status": 401,
+      "actual_outcome": "INVALID_CLIENT",
+      "protocol": "http"
+    },
+    {
+      "name": "workflow:INVALID_TOKEN",
+      "actual_status": 401,
+      "actual_outcome": "INVALID_TOKEN",
+      "protocol": "http"
+    },
+    {
+      "name": "workflow:TEMPORARILY_UNAVAILABLE",
+      "actual_status": 503,
+      "actual_outcome": "TEMPORARILY_UNAVAILABLE",
+      "protocol": "http"
+    },
+    {
+      "name": "workflow:ACCEPTED",
+      "actual_status": 202,
+      "actual_outcome": null,
+      "protocol": "http"
+    },
+    {
+      "name": "smtp:421",
+      "actual_status": 421,
+      "actual_outcome": "421",
+      "protocol": "smtp"
+    },
+    {
+      "name": "smtp:451",
+      "actual_status": 451,
+      "actual_outcome": "451",
+      "protocol": "smtp"
+    },
+    {
+      "name": "smtp:550",
+      "actual_status": 550,
+      "actual_outcome": "550",
+      "protocol": "smtp"
+    },
+    {
+      "name": "smtp:553",
+      "actual_status": 553,
+      "actual_outcome": "553",
+      "protocol": "smtp"
+    },
+    {
+      "name": "smtp:ACCEPTED",
+      "actual_status": 250,
+      "actual_outcome": "ACCEPTED",
+      "protocol": "smtp"
+    }
+  ],
+  "restore_readiness_observation": null,
+  "operational_stage_observations": [],
+  "fixture_descriptor_bindings": {
+    "LATE_C311_OPS_FIXTURE_JSON": {
+      "sha256": "a7728e4d3b2fc92f1492ce89d50b0bd15eef83618afa50d67d7f93a1c20991bc"
+    }
+  },
+  "implementation_sha256": "d3ff1d0d2f30589ce68e74ab88384ce3248a0582d12ae91ae74acc36bf2301d2"
+}

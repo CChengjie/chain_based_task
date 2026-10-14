@@ -1,0 +1,58 @@
+{
+  "status": "fail",
+  "assertions": {
+    "fin-regeneration.check": {
+      "status": "FAIL",
+      "reason": "Actual declared generation validates delivered artefacts"
+    },
+    "fin-regeneration.stable": {
+      "status": "FAIL",
+      "reason": "Two real regenerations from unchanged definitions equivalent to shipped outputs in isolated copy"
+    },
+    "fin-regeneration.negative": {
+      "status": "PASS",
+      "reason": "Corrupt generated material is rejected by real generation check; original candidate untouched"
+    }
+  },
+  "observations": [
+    {
+      "operation": "./generate --check",
+      "exit_code": 1,
+      "stdout_sha256": "4231031635a3963366c150f83bf4a382c0c5f44fb38f18bb96f311ca8ddda5b9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 125,
+      "stderr_bytes": 0,
+      "raw_output_saved": false
+    },
+    {
+      "operation": "./generate --write",
+      "exit_code": 1,
+      "stdout_sha256": "4231031635a3963366c150f83bf4a382c0c5f44fb38f18bb96f311ca8ddda5b9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 125,
+      "stderr_bytes": 0,
+      "raw_output_saved": false
+    },
+    {
+      "operation": "./generate --write",
+      "exit_code": 1,
+      "stdout_sha256": "4231031635a3963366c150f83bf4a382c0c5f44fb38f18bb96f311ca8ddda5b9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 125,
+      "stderr_bytes": 0,
+      "raw_output_saved": false
+    },
+    {
+      "operation": "./generate --check",
+      "exit_code": 1,
+      "stdout_sha256": "4231031635a3963366c150f83bf4a382c0c5f44fb38f18bb96f311ca8ddda5b9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 125,
+      "stderr_bytes": 0,
+      "raw_output_saved": false
+    }
+  ],
+  "raw_private_values_saved": false,
+  "fixture_descriptor_bindings": {},
+  "implementation_sha256": "fbccc53527f523073c580c60fd11700286dedf5b80b5c5a0e55c87a4850cedcc"
+}
