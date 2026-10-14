@@ -1,0 +1,94 @@
+{
+  "name": "c311-eval-20261010092926-71666-2145713323-candidate",
+  "networks": {
+    "default": {
+      "name": "c311-eval-20261010092926-71666-2145713323-candidate_default",
+      "ipam": {}
+    }
+  },
+  "services": {
+    "application": {
+      "build": {
+        "context": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/01_FND-CUMULATIVE/ref-answer/customer-system",
+        "dockerfile": "Dockerfile",
+        "args": {
+          "BUILD_VERSION": "city311-development"
+        }
+      },
+      "command": null,
+      "depends_on": {
+        "postgresql": {
+          "condition": "service_healthy",
+          "required": true
+        }
+      },
+      "entrypoint": null,
+      "environment": {
+        "APP_BASE_URL": "http://127.0.0.1:18448",
+        "BENCHMARK_SEED": "fnd-seed",
+        "BENCHMARK_TIMEZONE": "America/New_York",
+        "DATABASE_URL": "<REDACTED>",
+        "HTTP_ADDR": "0.0.0.0:8080",
+        "HTTP_METRICS": "true",
+        "HTTP_METRICS_NAME": "city311",
+        "HTTP_METRICS_PASSWORD": "<REDACTED>",
+        "HTTP_METRICS_USERNAME": "<REDACTED>",
+        "LOG_LEVEL": "info",
+        "SESSION_SECRET": "<REDACTED>"
+      },
+      "networks": {
+        "default": null
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "target": 8080,
+          "published": "18448",
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "postgresql": {
+      "command": null,
+      "entrypoint": null,
+      "environment": {
+        "POSTGRES_DB": "city311",
+        "POSTGRES_PASSWORD": "<REDACTED>",
+        "POSTGRES_USER": "city311"
+      },
+      "healthcheck": {
+        "test": [
+          "CMD-SHELL",
+          "pg_isready -U city311 -d city311"
+        ],
+        "timeout": "3s",
+        "interval": "3s",
+        "retries": 30
+      },
+      "image": "postgres:16-alpine",
+      "networks": {
+        "default": null
+      },
+      "volumes": [
+        {
+          "type": "volume",
+          "source": "city311-db",
+          "target": "/var/lib/postgresql/data",
+          "volume": {}
+        },
+        {
+          "type": "bind",
+          "source": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/01_FND-CUMULATIVE/ref-answer/customer-system/migrations",
+          "target": "/docker-entrypoint-initdb.d",
+          "read_only": true,
+          "bind": {}
+        }
+      ]
+    }
+  },
+  "volumes": {
+    "city311-db": {
+      "name": "c311-eval-20261010092926-71666-2145713323-candidate_city311-db"
+    }
+  }
+}
