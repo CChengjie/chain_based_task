@@ -1,0 +1,73 @@
+ Image c311-eval-20261009105920-10867-1443813005-candidate-application Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 874B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.54kB done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/alpine:3.20
+#3 DONE 0.0s
+
+#4 [internal] load metadata for docker.io/library/golang:1.23-alpine
+#4 DONE 0.0s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.0s
+
+#6 [stage-1 1/2] FROM docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+#6 resolve docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc done
+#6 DONE 0.0s
+
+#7 [build 1/5] FROM docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f
+#7 resolve docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f done
+#7 DONE 0.0s
+
+#8 [internal] load build context
+#8 transferring context: 731B done
+#8 DONE 0.0s
+
+#9 [build 3/5] COPY go.mod ./
+#9 CACHED
+
+#10 [build 5/5] RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w -X main.buildVersion=city311-development" -o /out/c311-ref-stage ./cmd/app
+#10 CACHED
+
+#11 [build 2/5] WORKDIR /src
+#11 CACHED
+
+#12 [build 4/5] COPY . .
+#12 CACHED
+
+#13 [stage-1 2/2] COPY --from=build /out/c311-ref-stage /usr/local/bin/c311-ref-stage
+#13 CACHED
+
+#14 exporting to image
+#14 exporting layers done
+#14 exporting manifest sha256:faa593a801f540b71216ba63019943a26dbb7aa057417caab61fb70718ec631f done
+#14 exporting config sha256:5c5b8d67b0d73b77ce58ec7931dd9f0bf303861a7ea4ab79e9ff42769aec6afa done
+#14 exporting attestation manifest sha256:f53cf2646fe08b9dfe2e2dc18dea9005784e169aa885697d3682814a1695a68f done
+#14 exporting manifest list sha256:aae34cbb73963545bca23fe2b7eaffa838db484f2c8f4151df9563e709f16cd9 done
+#14 naming to docker.io/library/c311-eval-20261009105920-10867-1443813005-candidate-application:latest done
+#14 unpacking to docker.io/library/c311-eval-20261009105920-10867-1443813005-candidate-application:latest done
+#14 DONE 0.0s
+
+#15 resolving provenance for metadata file
+#15 DONE 0.0s
+ Image c311-eval-20261009105920-10867-1443813005-candidate-application Built 
+ Network c311-eval-20261009105920-10867-1443813005-candidate-default Creating 
+ Network c311-eval-20261009105920-10867-1443813005-candidate-default Created 
+ Volume c311-eval-20261009105920-10867-1443813005-candidate_city311-db Creating 
+ Volume c311-eval-20261009105920-10867-1443813005-candidate_city311-db Created 
+ Container c311-eval-20261009105920-10867-1443813005-candidate-postgresql-1 Creating 
+ Container c311-eval-20261009105920-10867-1443813005-candidate-postgresql-1 Created 
+ Container c311-eval-20261009105920-10867-1443813005-candidate-application-1 Creating 
+ Container c311-eval-20261009105920-10867-1443813005-candidate-application-1 Created 
+ Container c311-eval-20261009105920-10867-1443813005-candidate-postgresql-1 Starting 
+ Container c311-eval-20261009105920-10867-1443813005-candidate-postgresql-1 Started 
+ Container c311-eval-20261009105920-10867-1443813005-candidate-postgresql-1 Waiting 
+ Container c311-eval-20261009105920-10867-1443813005-candidate-postgresql-1 Healthy 
+ Container c311-eval-20261009105920-10867-1443813005-candidate-application-1 Starting 
+ Container c311-eval-20261009105920-10867-1443813005-candidate-application-1 Started 
