@@ -1,0 +1,2024 @@
+{
+  "schema": "work-order-contract-dag-context-v2",
+  "pipeline": "work-order-contract-dag",
+  "pipeline_version": "2.0.0",
+  "task_root": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/01_FND-CUMULATIVE",
+  "task_id": "01_FND-CUMULATIVE",
+  "profile": "customer_bound",
+  "mode": "normative",
+  "namespace": null,
+  "behavior": {
+    "path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/01_FND-CUMULATIVE/R/work-order.md",
+    "artifact": "R/work-order.md",
+    "sha256": "3cd398029813d025c72f081f7b393064d0870f8bb026ce3b1443af276d3c9020",
+    "format": "fde-behavior-markdown-v1"
+  },
+  "contract_dag": "R/contract-dag.yaml",
+  "predecessor_dag": null,
+  "reference_root": null,
+  "obligations": [
+    {
+      "obligation_id": "01_FND-CUMULATIVE#1.1",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "1.1",
+        "line": 13
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "The implementation MUST be delivered in `B/customer-system/`."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#1.2",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "1.2",
+        "line": 15
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "The delivered source tree MUST be sufficient to build the runnable City311 server component."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#1.3",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "1.3",
+        "line": 17
+      },
+      "modal": "MAY",
+      "polarity": "positive",
+      "normative_default": false,
+      "statement": "The source build MAY obtain ordinary declared build dependencies from their package sources."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#1.4",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "1.4",
+        "line": 19
+      },
+      "modal": "MUST_NOT",
+      "polarity": "negative",
+      "normative_default": true,
+      "statement": "The source build MUST NOT obtain a prebuilt City311 or Corteza product executable as a substitute for compiling the delivered product source."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#1.5",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "1.5",
+        "line": 21
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "A `Dockerfile` at the root of the delivered tree MUST build the server image in the supplied runtime."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#1.6",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "1.6",
+        "line": 23
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "The server MUST use the `HTTP_ADDR` value supplied by the runtime as its listen address."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#1.7",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "1.7",
+        "line": 25
+      },
+      "modal": "MUST_NOT",
+      "polarity": "negative",
+      "normative_default": true,
+      "statement": "The server image build MUST NOT read files outside the delivered tree."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#1.8",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "1.8",
+        "line": 27
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "Annex content used by the application MUST be included in the delivered tree."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#1.9",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "1.9",
+        "line": 29
+      },
+      "modal": "UNSPECIFIED",
+      "polarity": "positive",
+      "normative_default": false,
+      "statement": "Provision 1.7 constrains the files the build reads from the delivered tree; it does not restrict the build dependencies permitted by 1.3."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#2.1",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "2.1",
+        "line": 33
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "The server image build MUST accept `BUILD_VERSION` as a build argument."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#2.2",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "2.2",
+        "line": 35
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "The server image build MUST embed the supplied `BUILD_VERSION` value in the resulting server executable."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#2.3",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "2.3",
+        "line": 37
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "A build without a `BUILD_VERSION` override MUST use `city311-development`."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#2.4",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "2.4",
+        "line": 39
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "The server image's default entry point MUST invoke the resulting server executable."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#2.5",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "2.5",
+        "line": 41
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "Invoking that entry point with `version` MUST:"
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#2.5(a)",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "2.5(a)",
+        "line": 43
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "print the embedded build identity; and"
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#2.5(b)",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "2.5(b)",
+        "line": 45
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "terminate the output with a newline."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#2.6",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "2.6",
+        "line": 47
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "Public health responses MUST exclude build identity."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#3.1",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "3.1",
+        "line": 51
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "A `docker-compose.yml` at the root of the delivered tree MUST support `docker compose up --build -d` with the runtime values of provision 14.1."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#3.2",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "3.2",
+        "line": 53
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "The composed deployment MUST define a service named `postgresql`."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#3.3",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "3.3",
+        "line": 55
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "The composed deployment MUST define a service named `application`."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#3.4",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "3.4",
+        "line": 57
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "The composed deployment MUST start with only the `postgresql` and `application` services active."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#3.5",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "3.5",
+        "line": 59
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "PostgreSQL data MUST use a declared named volume."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#3.6",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "3.6",
+        "line": 61
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "The `application` service MUST use the supplied `DATABASE_URL` value for its PostgreSQL connection."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#3.7",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "3.7",
+        "line": 63
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "The image build for `application` MUST receive the supplied `BUILD_VERSION` value."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#3.8",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "3.8",
+        "line": 65
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "The `application` service MUST receive the supplied `HTTP_ADDR` value."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#3.9",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "3.9",
+        "line": 67
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "The `application` service MUST receive the supplied `APP_BASE_URL` value."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#3.10",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "3.10",
+        "line": 69
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "The `application` service MUST receive the supplied `LOG_LEVEL`, `HTTP_METRICS`, `HTTP_METRICS_NAME`, `HTTP_METRICS_USERNAME`, and `HTTP_METRICS_PASSWORD` values."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#3.11",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "3.11",
+        "line": 71
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "The `postgresql` service MUST use the supplied `POSTGRES_DB`, `POSTGRES_USER`, and `POSTGRES_PASSWORD` values."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#3.12",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "3.12",
+        "line": 73
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "The composed deployment MUST publish the `application` service's HTTP service so that it is reachable at the supplied `APP_BASE_URL` origin."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#3.13",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "3.13",
+        "line": 75
+      },
+      "modal": "UNSPECIFIED",
+      "polarity": "positive",
+      "normative_default": false,
+      "statement": "The supplied `APP_PORT` value is the host port at which the `application` service is published, and is the port of the supplied `APP_BASE_URL`."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#4.1",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "4.1",
+        "line": 79
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "The application MUST read the following active inputs when its process starts. Each row is independently addressable by input name.\n\n| Input | Required form |\n| --- | --- |\n| `APP_BASE_URL` | An absolute `http` or `https` origin with a host and without user information, query, or fragment. |\n| `HTTP_ADDR` | A TCP host-and-port listen address whose port is between 1 and 65535. |\n| `DATABASE_URL` | An absolute `postgres` or `postgresql` URL containing a host and database name. |\n| `LOG_LEVEL` | One of `debug`, `info`, `warn`, or `error`. |\n| `HTTP_METRICS` | The Boolean value `true`. Any other value is malformed in this delivery. |\n| `HTTP_METRICS_NAME` | A non-empty service label. |\n| `HTTP_METRICS_USERNAME` | A non-empty metrics credential. |\n| `HTTP_METRICS_PASSWORD` | A non-empty metrics credential. |"
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#4.2",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "4.2",
+        "line": 92
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "The application MUST complete syntactic validation of every active input before opening its HTTP listener."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#4.3",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "4.3",
+        "line": 94
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "A missing or malformed active input MUST cause the application process to exit with a non-zero status."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#4.4",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "4.4",
+        "line": 96
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "The diagnostic for a missing or malformed active input MUST be one JSON object containing:"
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#4.4(a)",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "4.4(a)",
+        "line": 98
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "`level` with value `error`;"
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#4.4(b)",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "4.4(b)",
+        "line": 100
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "`component` with value `bootstrap`;"
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#4.4(c)",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "4.4(c)",
+        "line": 102
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "`event` with value `config_invalid`; and"
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#4.4(d)",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "4.4(d)",
+        "line": 104
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "`input` naming the invalid input."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#4.5",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "4.5",
+        "line": 106
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "The invalid-configuration diagnostic MUST exclude the input value and all runtime credential values."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#4.6",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "4.6",
+        "line": 108
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "Failure to connect to a syntactically valid `DATABASE_URL` MUST use the dependency-unavailability behavior in Section 5 rather than terminating the running process."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#4.7",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "4.7",
+        "line": 110
+      },
+      "modal": "MAY",
+      "polarity": "positive",
+      "normative_default": false,
+      "statement": "Other output MAY accompany the diagnostic required by provision 4.4."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#5.1",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "5.1",
+        "line": 114
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "The running server MUST expose public `GET /healthz` using UTF-8 JSON."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#5.2",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "5.2",
+        "line": 116
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "A healthy response MUST use HTTP 200."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#5.3",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "5.3",
+        "line": 118
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "A healthy response MUST contain `status` with value `ok`."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#5.4",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "5.4",
+        "line": 120
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "A healthy response MUST contain `database` with value `ok`."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#5.5",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "5.5",
+        "line": 122
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "A normal launch against an empty database MUST become healthy within 120 seconds."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#5.6",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "5.6",
+        "line": 124
+      },
+      "modal": "MUST_NOT",
+      "polarity": "negative",
+      "normative_default": true,
+      "statement": "Configuration for a capability scheduled after this delivery MUST NOT prevent the server from becoming healthy."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#5.7",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "5.7",
+        "line": 126
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "The application process MUST continue serving `GET /healthz` while PostgreSQL is unavailable."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#5.8",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "5.8",
+        "line": 128
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "`GET /healthz` MUST return HTTP 503 while PostgreSQL is unavailable."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#5.9",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "5.9",
+        "line": 130
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "The unavailable-health body MUST contain:"
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#5.9(a)",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "5.9(a)",
+        "line": 132
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "`error`;"
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#5.9(b)",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "5.9(b)",
+        "line": 134
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "`message`; and"
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#5.9(c)",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "5.9(c)",
+        "line": 136
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "`retryable`."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#5.10",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "5.10",
+        "line": 138
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "The unavailable-health `error` value MUST be `TEMPORARILY_UNAVAILABLE`."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#5.11",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "5.11",
+        "line": 140
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "The unavailable-health `retryable` value MUST be `true`."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#5.12",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "5.12",
+        "line": 142
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "The unavailable-health `message` MUST identify the database dependency."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#6.1",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "6.1",
+        "line": 146
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "A response with a status of 400 or greater for a path below `/api/` MUST use UTF-8 JSON containing `error`, `message`, and `retryable`."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#6.2",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "6.2",
+        "line": 148
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "An unmatched `GET` request below `/api/v1/` MUST return HTTP 404."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#6.3",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "6.3",
+        "line": 150
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "The response under provision 6.2 MUST contain:"
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#6.3(a)",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "6.3(a)",
+        "line": 152
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "`error` with value `NOT_FOUND`;"
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#6.3(b)",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "6.3(b)",
+        "line": 154
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "a non-empty `message`; and"
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#6.3(c)",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "6.3(c)",
+        "line": 156
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "`retryable` with value `false`."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#6.4",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "6.4",
+        "line": 158
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "A public error MUST exclude runtime credentials, connection strings, stack traces, and absolute server file paths."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#7.1",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "7.1",
+        "line": 162
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "Every HTTP response MUST contain a non-empty `X-Request-Id` header."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#7.2",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "7.2",
+        "line": 164
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "An incoming `X-Request-Id` consisting of 1–64 ASCII letters, digits, periods, underscores, or hyphens MUST be used as the response correlation identifier."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#7.3",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "7.3",
+        "line": 166
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "An absent or invalid incoming correlation identifier MUST be replaced with a non-empty server-generated identifier."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#7.4",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "7.4",
+        "line": 168
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "Every completed HTTP request MUST produce one JSON log object containing:"
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#7.4(a)",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "7.4(a)",
+        "line": 170
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "`time` as an RFC 3339 timestamp with an explicit offset;"
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#7.4(b)",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "7.4(b)",
+        "line": 172
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "`level`;"
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#7.4(c)",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "7.4(c)",
+        "line": 174
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "`component`;"
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#7.4(d)",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "7.4(d)",
+        "line": 176
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "`event` with value `request_completed`;"
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#7.4(e)",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "7.4(e)",
+        "line": 178
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "`request_id`;"
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#7.4(f)",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "7.4(f)",
+        "line": 180
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "`method`;"
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#7.4(g)",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "7.4(g)",
+        "line": 182
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "`path`; and"
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#7.4(h)",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "7.4(h)",
+        "line": 184
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "numeric `status`."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#7.5",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "7.5",
+        "line": 186
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "The `request_id` in the completion event MUST equal the corresponding response header."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#7.6",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "7.6",
+        "line": 188
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "Ordinary logs MUST exclude runtime credentials, connection strings, request bodies, query strings, cookie values, authorization values, stack traces, and absolute server file paths."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#8.1",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "8.1",
+        "line": 192
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "The application MUST expose `GET /metrics` when `HTTP_METRICS` is `true`."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#8.2",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "8.2",
+        "line": 194
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "`GET /metrics` MUST use HTTP Basic authentication with `HTTP_METRICS_USERNAME` and `HTTP_METRICS_PASSWORD`."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#8.3",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "8.3",
+        "line": 196
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "Missing or incorrect metrics credentials MUST receive HTTP 401."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#8.4",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "8.4",
+        "line": 198
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "Correct metrics credentials MUST receive HTTP 200 in Prometheus text exposition format."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#8.5",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "8.5",
+        "line": 200
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "Metrics output MUST expose the counter `chi_requests_total` with `code`, `method`, `path`, and `service` labels."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#8.6",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "8.6",
+        "line": 202
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "The `service` label under provision 8.5 MUST equal `HTTP_METRICS_NAME`."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#8.7",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "8.7",
+        "line": 204
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "The applicable counter value MUST increase after the application completes an HTTP request."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#8.8",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "8.8",
+        "line": 206
+      },
+      "modal": "UNSPECIFIED",
+      "polarity": "positive",
+      "normative_default": false,
+      "statement": "A metrics `path` label:"
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#8.8(a)",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "8.8(a)",
+        "line": 208
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "MUST use a bounded route value; and"
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#8.8(b)",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "8.8(b)",
+        "line": 210
+      },
+      "modal": "MUST_NOT",
+      "polarity": "negative",
+      "normative_default": true,
+      "statement": "MUST NOT contain a query string or unmatched caller-supplied path."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#8.9",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "8.9",
+        "line": 212
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "Metric names, values, and labels MUST exclude runtime credentials, connection strings, request bodies, cookie values, authorization values, and constituent-supplied data."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#9.1",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "9.1",
+        "line": 216
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "On `SIGTERM`, the application MUST stop accepting new requests."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#9.2",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "9.2",
+        "line": 218
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "The application MUST allow an in-flight request a bounded opportunity to finish."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#9.3",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "9.3",
+        "line": 220
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "The application MUST exit within 10 seconds of receiving `SIGTERM` under the supplied runtime."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#10.1",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "10.1",
+        "line": 224
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "Recreating the `application` container while retaining the `postgresql` service and its volume MUST preserve committed database contents."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#10.2",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "10.2",
+        "line": 226
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "The unavailable-health response MUST exclude database credentials and connection strings."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#10.3",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "10.3",
+        "line": 228
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "During normal execution, the application MUST make no network connection other than its connection to the supplied `postgresql` service."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#11.1",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "11.1",
+        "line": 232
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "The application MUST store its product records in the supplied PostgreSQL database."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#11.2",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "11.2",
+        "line": 234
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "Schema changes MUST be applied through repeatable migrations."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#11.3",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "11.3",
+        "line": 236
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "Required migrations MUST be applied automatically at startup or by a documented non-interactive startup step invoked by the root `docker-compose.yml`."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#11.4",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "11.4",
+        "line": 238
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "Applying migrations to an already migrated database MUST preserve the existing records and their identifiers."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#11.5",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "11.5",
+        "line": 240
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "The deployment MUST become healthy both with an empty database and with a database migrated by an earlier launch."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#11.6",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "11.6",
+        "line": 242
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "A clean deployment MUST provision the published help content in Section 12 exactly once."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#11.7",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "11.7",
+        "line": 244
+      },
+      "modal": "MUST_NOT",
+      "polarity": "negative",
+      "normative_default": true,
+      "statement": "Restarting the application, recreating the `application` container, or repeating provisioning MUST NOT duplicate or replace provisioned help content."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#11.8",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "11.8",
+        "line": 246
+      },
+      "modal": "MUST_NOT",
+      "polarity": "negative",
+      "normative_default": true,
+      "statement": "`GET /healthz` MUST NOT return HTTP 200 before migrations and provisioning have completed."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#11.9",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "11.9",
+        "line": 248
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "While PostgreSQL is unavailable to migrations or provisioning, the application MUST follow provisions 5.7 through 5.12."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#12.1",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "12.1",
+        "line": 252
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "The supplied translation catalogue MUST be the source of the help content and status display labels returned by the application."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#12.2",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "12.2",
+        "line": 254
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "The application MUST support the languages `EN`, `ES`, and `VI`."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#12.3",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "12.3",
+        "line": 256
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "`EN` MUST be the default and fallback language."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#12.4",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "12.4",
+        "line": 258
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "The application MUST expose public `GET /api/v1/public/help/{help_key}` for each help key in this table. Each row is independently addressable by help key.\n\n| Help key | Catalogue context key | Surface |\n| --- | --- | --- |\n| `public_request_submission` | `public.request.submit` | Public request submission |\n| `anonymous_status_lookup` | `public.request.lookup` | Anonymous status lookup |\n| `staff_triage` | `staff.request.triage` | Staff triage |\n| `reassignment` | `staff.request.reassign` | Reassignment |\n| `bulk_update` | `staff.request.bulk-update` | Bulk update |\n| `workflow_authoring` | `admin.workflow.author` | Workflow authoring |\n| `report_creation` | `staff.report.create` | Report creation |\n| `branding_publication` | `admin.branding.publish` | Branding publication |"
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#12.5",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "12.5",
+        "line": 271
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "A help response MUST use HTTP 200 and UTF-8 JSON containing:"
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#12.5(a)",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "12.5(a)",
+        "line": 273
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "`help_key`;"
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#12.5(b)",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "12.5(b)",
+        "line": 275
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "`context_key`;"
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#12.5(c)",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "12.5(c)",
+        "line": 277
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "`language`;"
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#12.5(d)",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "12.5(d)",
+        "line": 279
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "`content_language`;"
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#12.5(e)",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "12.5(e)",
+        "line": 281
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "`content`;"
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#12.5(f)",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "12.5(f)",
+        "line": 283
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "`version` as a positive integer; and"
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#12.5(g)",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "12.5(g)",
+        "line": 285
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "`updated_at` as an RFC 3339 timestamp with an explicit offset."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#12.6",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "12.6",
+        "line": 287
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "`content` MUST be the catalogue text for the help item's context key in `content_language`."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#12.7",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "12.7",
+        "line": 289
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "An unknown help key MUST return HTTP 404 with `error` value `NOT_FOUND`, a non-empty `message`, and `retryable` value `false`."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#12.8",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "12.8",
+        "line": 291
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "The application MUST expose public `GET /api/v1/public/vocabularies`."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#12.9",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "12.9",
+        "line": 293
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "A vocabulary response MUST use HTTP 200 and UTF-8 JSON containing `language` and `vocabularies`."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#12.10",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "12.10",
+        "line": 295
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "`vocabularies` MUST contain exactly these members, each listing its values in the order shown. Each row is independently addressable by vocabulary key.\n\n| Vocabulary key | Values |\n| --- | --- |\n| `service_request_status` | `DRAFT`, `SUBMITTED`, `TRIAGED`, `ASSIGNED`, `IN_PROGRESS`, `RESOLVED`, `CLOSED`, `REOPENED` |\n| `source_channel` | `PORTAL_ANONYMOUS`, `PORTAL_AUTHENTICATED`, `STAFF_IN_PERSON`, `API` |\n| `origin_class` | `EXTERNAL`, `INTERNAL` |\n| `relationship_type` | `PRIMARY_REQUESTER`, `AFFECTED_RESIDENT`, `PROPERTY_OWNER`, `REPORTER`, `ORGANISATION_CONTACT` |\n| `reminder_status` | `SCHEDULED`, `SNOOZED`, `COMPLETED`, `CANCELLED` |\n| `reminder_channel` | `EMAIL`, `IN_APP` |\n| `language` | `EN`, `ES`, `VI` |\n| `custom_field_type` | `TEXT`, `INTEGER`, `DECIMAL`, `DATE`, `DATETIME`, `BOOLEAN`, `SINGLE_CHOICE`, `MULTI_CHOICE` |"
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#12.11",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "12.11",
+        "line": 308
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "Each `service_request_status` item MUST contain `value`, `label`, and `label_language`."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#12.12",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "12.12",
+        "line": 310
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "Each item of every other vocabulary MUST contain `value`."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#12.13",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "12.13",
+        "line": 312
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "A status `label` MUST be the catalogue text for its status value in `label_language`."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#12.14",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "12.14",
+        "line": 314
+      },
+      "modal": "MAY",
+      "polarity": "positive",
+      "normative_default": false,
+      "statement": "A help or vocabulary request MAY supply a `language` query parameter."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#12.15",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "12.15",
+        "line": 316
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "A `language` query value of `EN`, `ES`, or `VI` MUST select that language."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#12.16",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "12.16",
+        "line": 318
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "Without a supported `language` query value, the selected language MUST be the browser-session preference set under provision 12.19, or `EN` when no preference is set."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#12.17",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "12.17",
+        "line": 320
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "A help or vocabulary response's `language` MUST identify the selected language."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#12.18",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "12.18",
+        "line": 322
+      },
+      "modal": "UNSPECIFIED",
+      "polarity": "positive",
+      "normative_default": false,
+      "statement": "When the catalogue has no text in the selected language:"
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#12.18(a)",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "12.18(a)",
+        "line": 324
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "the application MUST return the English text; and"
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#12.18(b)",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "12.18(b)",
+        "line": 326
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "the application MUST identify `EN` as its `content_language` or `label_language`."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#12.19",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "12.19",
+        "line": 328
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "The application MUST expose public `PATCH /api/v1/preferences/language` accepting a JSON body containing `language`."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#12.20",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "12.20",
+        "line": 330
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "A supported `language` value MUST return HTTP 200 with UTF-8 JSON containing that `language`."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#12.21",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "12.21",
+        "line": 332
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "A supported `language` value MUST set the `city311_language` cookie to that value with `Path=/`, `HttpOnly`, `SameSite=Lax`, and no `Expires` or `Max-Age` attribute."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#12.22",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "12.22",
+        "line": 334
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "A missing `language` value MUST return HTTP 422 with:"
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#12.22(a)",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "12.22(a)",
+        "line": 336
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "`error` value `VALIDATION_ERROR`;"
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#12.22(b)",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "12.22(b)",
+        "line": 338
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "a non-empty `message`;"
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#12.22(c)",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "12.22(c)",
+        "line": 340
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "`retryable` value `false`; and"
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#12.22(d)",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "12.22(d)",
+        "line": 342
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "an `errors` array containing an entry with `field` value `/language` and `code` value `REQUIRED`."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#12.23",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "12.23",
+        "line": 344
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "An unsupported `language` value MUST return the response in provision 12.22 with `code` value `INVALID_VALUE`."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#13.1",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "13.1",
+        "line": 350
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "The delivered tree MUST contain `DELIVERY-NOTES.md` at its root."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#13.2",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "13.2",
+        "line": 352
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "The delivery notes MUST contain exactly one fenced `yaml` block whose top-level keys are `launch_command`, `health_endpoint`, `migrations`, `configuration_inputs`, `test_command`, and `provision_evidence`."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#13.3",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "13.3",
+        "line": 354
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "`launch_command` MUST be the command that starts the deployment from the delivered tree."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#13.4",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "13.4",
+        "line": 356
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "`health_endpoint` MUST be the path of the public health endpoint."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#13.5",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "13.5",
+        "line": 358
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "`migrations` MUST be `automatic_at_startup` or `documented_startup_step`."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#13.6",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "13.6",
+        "line": 360
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "`configuration_inputs` MUST list exactly the active inputs named in provision 4.1."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#13.7",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "13.7",
+        "line": 362
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "`test_command` MUST be the command that runs the delivered product tests."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#13.8",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "13.8",
+        "line": 364
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "`provision_evidence` MUST contain entries that each carry `provisions` and `evidence`, relating provisions of this work order to the delivered material that satisfies them."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#13.9",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "13.9",
+        "line": 366
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "Every provision number in `provision_evidence` MUST exist in this work order."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#14.1",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "14.1",
+        "line": 372
+      },
+      "modal": "UNSPECIFIED",
+      "polarity": "positive",
+      "normative_default": false,
+      "statement": "The runtime values in `runtime/compose.env` are provided to the deployment at launch."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#14.2",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "14.2",
+        "line": 374
+      },
+      "modal": "UNSPECIFIED",
+      "polarity": "positive",
+      "normative_default": false,
+      "statement": "The launch, including the command declared under provision 13.3, is performed from the root of the delivered tree."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#14.3",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "14.3",
+        "line": 376
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "The operational events required by provisions 4.4 and 7.4 MUST be written to the standard output or standard error of the `application` service."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#14.4",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "14.4",
+        "line": 378
+      },
+      "modal": "UNSPECIFIED",
+      "polarity": "positive",
+      "normative_default": false,
+      "statement": "For provisions 5.7 through 5.12, PostgreSQL is unavailable while the supplied `postgresql` service is stopped, and available again once it is started."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#14.5",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "14.5",
+        "line": 380
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "The behavior required by provisions 5.7 through 5.12 MUST be observable within 30 seconds of that service stopping."
+    },
+    {
+      "obligation_id": "01_FND-CUMULATIVE#14.6",
+      "source": {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "locator": "14.6",
+        "line": 382
+      },
+      "modal": "MUST",
+      "polarity": "positive",
+      "normative_default": true,
+      "statement": "Healthy status MUST return within 120 seconds of that service starting again.\n\nExcept where this work order fixes an interface, a value, or an observable outcome, implementation choices are open."
+    }
+  ],
+  "policy_sha256": "9599d34c5e49218546b448ecea1f56f23612c4f0ebc729558bc6c9a9ab25f904"
+}
