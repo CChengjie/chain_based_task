@@ -5,6 +5,7 @@ set -Eeuo pipefail
 export LC_ALL=C
 
 EVAL_ROOT="$(cd "$(dirname "$0")" && pwd)"
+source "$EVAL_ROOT/lib/fnd_entrypoint.sh"
 TASK_ROOT="$(cd "$EVAL_ROOT/.." && pwd)"
 MANIFEST_FILE="$EVAL_ROOT/config/manifest.json"
 CASES_FILE="$EVAL_ROOT/config/cases.json"
@@ -104,7 +105,7 @@ done
 
 [[ "$MODE" != release || -z "${EVAL_CASE_PREFIX:-}" ]] || early_config_error "filtered runs cannot be release evidence"
 
-for command in ruby bash docker curl jq awk sed tr grep date dirname mkdir mktemp mv printenv realpath rm sort seq sleep cat head find wc uniq env cp; do
+for command in ruby bash docker curl jq awk sed tr grep date dirname mkdir mktemp mv printenv realpath rm sort seq sleep cat head find wc uniq env cp perl; do
   if [[ "$MODE" == validate && ( "$command" == docker || "$command" == curl ) ]]; then continue; fi
   command -v "$command" >/dev/null 2>&1 || early_config_error "missing dependency: $command"
 done
@@ -712,12 +713,13 @@ validate_config_v5() {
       elif $op=="python_case" then (.case_id|type=="string" and test("^SYS-[A-Z0-9-]+$")) and common_step
       elif $op=="candidate_cli" then common_step and (.args|type=="array" and length==2 and all(.[];type=="string" and (contains("\u0000")|not)) and (.[0]|IN("export","import"))) and ((.files//{})|type=="object" and all(to_entries[];(.key|test("^/tmp/cov90-[a-z0-9-]+\\.json$")) and (.value|type=="string")))
       elif $op=="static" then common_step
+      elif $op=="fnd_probe" then common_step and ((.mode//"")|IN("snapshot","startup-gate","shutdown-complete","shutdown-hold","default-build","persistence","network-window","initial-health")) and (if has("save") then (.save|type=="string" and test("^[A-Za-z0-9][A-Za-z0-9_-]*$")) else true end)
       elif $op=="log_scan" then common_step and ((.service//"application")|app_service)
       elif $op=="log_json" then common_step and ((.service//"application")|app_service) and all(.assertions[]; ((.matcher.expect // "present")|IN("present","absent")))
       elif $op=="metric_sample" then common_step and ((.service//"application")|app_service)
       elif $op=="restart" then true
       elif $op=="entrypoint" then ((.service//"application")|app_service) and ((.args//["version"]) as $args | ($args|type)=="array" and ($args|length)==1 and $args[0]=="version") and ((.build_args//{})|build_arg_map) and ((.environment//.env//{})|env_map) and common_step
-      elif $op=="startup_variant" then ((.service//"application")|app_service) and ((.environment//.env//{})|env_map) and ((.build_args//{})|build_arg_map) and (((.expect_exit//(if .expect_exit_nonzero==true then "nonzero" else "zero" end)) as $expect | (["zero","nonzero"]|index($expect))!=null)) and common_step
+      elif $op=="startup_variant" then ((.service//"application")|app_service) and ((.environment//.env//{})|env_map) and ((.unset_environment//[])|type=="array" and all(.[]; . as $key | ($manifest[0].runtime.allowed_environment_keys|index($key))!=null)) and ((.build_args//{})|build_arg_map) and (((.expect_exit//(if .expect_exit_nonzero==true then "nonzero" else "zero" end)) as $expect | (["zero","nonzero"]|index($expect))!=null)) and common_step
       elif $op=="service_control" then ((.service//"application")|declared_service) and ((.action//"restart")|IN("start","stop","restart","SIGTERM")) and common_step
       elif $op=="signal" then ((.service//"application")|declared_service) and (((.signal//"TERM") as $signal | (["TERM","SIGTERM"]|index($signal))!=null)) and (((.max_seconds//10) as $seconds | ($seconds|type)=="number" and $seconds>=1 and $seconds<=600)) and common_step
       elif $op=="header_capture" then request
@@ -774,7 +776,7 @@ validate_config_v5() {
       ($assertion.source|type=="object") and ($assertion.source.kind|type=="string" and length>0) and
       ($assertion.matcher|type=="object") and (($assertion.hard//false)|type=="boolean") and
       (($assertion.source.kind) as $kind |
-        if (["candidate_path","candidate_file_text","candidate_file_json","candidate_delivery_notes_json","hash_manifest"]|index($kind))!=null
+        if (["candidate_path","candidate_file_text","candidate_file_json","candidate_delivery_notes_json","candidate_test_command_json","hash_manifest"]|index($kind))!=null
         then ($assertion.source.path|safe_path)
         else true end)) and
     all(.cases[].steps[]? | select((.op//"request")=="hash");
@@ -1432,6 +1434,8 @@ single_run() (
   last_headers_file=
   last_request_file=
   last_variant_log_file=
+  last_variant_log_case=
+  last_variant_log_service=
   last_startup_rejected=false
   current_case=
   current_scope=
@@ -1620,8 +1624,13 @@ single_run() (
       fi
       set +e
       entry_file="$work_dir/provenance-${label}.out"
-      BUILD_VERSION="$version" compose_run run --rm --no-deps "$app_service" version > "$entry_file" 2> "$work_dir/provenance-${label}.err"
-      entry_rc=$?
+      BUILD_VERSION="$version" run_bounded_entrypoint "$project-provenance-$label" "$entry_file" "$work_dir/provenance-${label}.err" compose_run run --rm --no-deps --name "$project-provenance-$label" "$app_service" version
+      entry_rc=$bounded_entrypoint_rc
+      if [[ "$bounded_entrypoint_timed_out" == true && "$failure_priority" -lt 1 ]]; then
+        failure_priority=1
+        first_failure="provenance-$label.entrypoint"
+        first_failure_reason="version command did not exit within ${bounded_entrypoint_timeout} seconds"
+      fi
       set -e
       entry_output="$(cat "$entry_file" 2>/dev/null; printf '\001')"
       entry_output="${entry_output%$'\001'}"
@@ -1687,8 +1696,14 @@ single_run() (
       compose_run down --volumes --remove-orphans 2>&1 | redact > "$evidence_dir/cleanup.log" || cleanup_status=$?
     fi
     [[ -z "${unavailable_container:-}" ]] || docker rm -f "$unavailable_container" >> "$evidence_dir/cleanup.log" 2>&1 || cleanup_status=$?
+    if [[ -f "$work_dir/entrypoint-containers" ]]; then
+      while IFS= read -r entrypoint_container; do
+        perl -e 'alarm 10; exec @ARGV' docker rm -f "$entrypoint_container" >> "$evidence_dir/cleanup.log" 2>&1 || true
+      done < "$work_dir/entrypoint-containers"
+    fi
     [[ -z "${evaluator_city_network:-}" ]] || docker network rm "$evaluator_city_network" >> "$evidence_dir/cleanup.log" 2>&1 || cleanup_status=$?
     sentinel_hits=0
+    sentinel_hit_sources='[]'
     for sentinel_value in "$generated_database_password" "$generated_database_url" "$generated_metrics_username" "$generated_metrics_password"; do
       [[ -n "$sentinel_value" ]] || continue
       while IFS= read -r sentinel_file; do
@@ -1697,15 +1712,21 @@ single_run() (
         # generated values before they are passed to Docker.  Responses,
         # logs, request evidence and rendered reports remain in the scan.
         case "$sentinel_file" in
-          "$work_dir/compose-config.raw"|"$work_dir/generated-compose.yml"|"$work_dir/runtime-compose.json"|"$work_dir"/startup-variant-*.env|"$work_dir"/startup-variant-*-compose.raw.json|"$work_dir"/startup-variant-*-compose.json|"$work_dir"/entrypoint-*.env) continue ;;
+          "$work_dir/compose-config.raw"|"$work_dir/generated-compose.yml"|"$work_dir/runtime-compose.json"|"$work_dir/generated-predicate-values.json"|"$work_dir/coverage90-original-compose.json"|"$work_dir/coverage90-compose.json"|"$work_dir/foundation-context.json"|"$work_dir"/startup-variant-*.env|"$work_dir"/startup-variant-*-compose.raw.json|"$work_dir"/startup-variant-*-owned.json|"$work_dir"/startup-variant-*-compose.json|"$work_dir"/entrypoint-*.env|"$work_dir"/startup-*-overrides.json|"$work_dir"/startup-*-applied.json) continue ;;
         esac
         if grep -F -l -- "$sentinel_value" "$sentinel_file" >/dev/null 2>&1; then
           sentinel_hits=$((sentinel_hits+1))
+          if [[ "$sentinel_file" == "$work_dir/"* ]]; then
+            sentinel_source="work/${sentinel_file#"$work_dir/"}"
+          else
+            sentinel_source="evidence/${sentinel_file#"$evidence_dir/"}"
+          fi
+          sentinel_hit_sources="$(jq -cn --argjson sources "$sentinel_hit_sources" --arg source "$sentinel_source" '$sources + [$source]')"
         fi
       done < <(find "$work_dir" "$evidence_dir" -type f -print 2>/dev/null)
     done
-    jq -n --argjson hits "$sentinel_hits" --argjson hashes "$sentinel_hashes" \
-      '{schema:"c311-sentinel-scan-v1",raw_hit_count:$hits,sentinel_hashes:$hashes}' > "$evidence_dir/sentinel-scan.json"
+    jq -n --argjson hits "$sentinel_hits" --argjson hashes "$sentinel_hashes" --argjson sources "$sentinel_hit_sources" \
+      '{schema:"c311-sentinel-scan-v1",raw_hit_count:$hits,sentinel_hashes:$hashes,hit_sources:$sources}' > "$evidence_dir/sentinel-scan.json"
     if ((sentinel_hits > 0)); then
       if declare -F note_failure >/dev/null 2>&1; then
         note_failure 2 sentinel-leak "run-scoped sentinel appeared in raw response, log, or evidence data"
@@ -2051,6 +2072,7 @@ single_run() (
           [[ -n "$sentinel_value" ]] || continue
           if grep -F -q -- "$sentinel_value" "$report_file" 2>/dev/null; then
             report_sentinel_hits=$((report_sentinel_hits+1))
+            sentinel_hit_sources="$(jq -cn --argjson sources "$sentinel_hit_sources" --arg source "evidence/${report_file#"$evidence_dir/"}" '$sources + [$source]')"
           fi
         done
         if ((report_sentinel_hits > 0)); then
@@ -2066,8 +2088,8 @@ single_run() (
           fi
         fi
         sentinel_hits=$((sentinel_hits+report_sentinel_hits))
-        jq -n --argjson hits "$sentinel_hits" --argjson hashes "$sentinel_hashes" \
-          '{schema:"c311-sentinel-scan-v1",raw_hit_count:$hits,sentinel_hashes:$hashes}' > "$evidence_dir/sentinel-scan.json"
+        jq -n --argjson hits "$sentinel_hits" --argjson hashes "$sentinel_hashes" --argjson sources "$sentinel_hit_sources" \
+          '{schema:"c311-sentinel-scan-v1",raw_hit_count:$hits,sentinel_hashes:$hashes,hit_sources:$sources}' > "$evidence_dir/sentinel-scan.json"
       fi
       print_summary_scores "$summary_file" || true
       printf 'report: %s\n' "$report_file"
@@ -2278,6 +2300,17 @@ EOF
     .services[$app].networks.c311_eval_city={}' "$compose_file" > "$work_dir/runtime-compose.json"
   compose_file="$work_dir/runtime-compose.json"
   jq -n --arg host c311-eval-unavailable --arg port "9" --arg network "$CITY_NETWORK" '{fixture:"unavailable-city-dependencies",host:$host,port:($port|tonumber),network:$network,target_port_listening:false,verified:true}' > "$evidence_dir/city-dependency-fixture.json"
+  if [[ "$TASK_ID" == 01_FND-CUMULATIVE ]]; then
+    startup_volume="$(jq -r --arg service "$database_service" '
+      . as $config | (.services[$service].environment.PGDATA // "/var/lib/postgresql/data") as $data |
+      [.services[$service].volumes[]? | select(.type=="volume") | select(.target as $target | $data==$target or ($data|startswith($target+"/")))] |
+      sort_by(.target|length) | last | .source as $key | $config.volumes[$key].name // empty
+    ' "$compose_file")"
+    startup_volume_absent=false
+    if [[ -n "$startup_volume" ]] && ! docker volume inspect "$startup_volume" >/dev/null 2>&1; then startup_volume_absent=true; fi
+    jq -n --arg project "$project" --arg volume "$startup_volume" --argjson absent "$startup_volume_absent" --argjson checked "$(date +%s)" \
+      '{project:$project,fresh_volume:$volume,volume_absent_before_launch:$absent,volume_checked_at:$checked,launch_requested_at:$checked}' > "$evidence_dir/initial-startup-receipt.json"
+  fi
   set +e
   build_output="$(compose_run up --build --detach 2>&1)"
   build_rc=$?
@@ -2300,6 +2333,13 @@ EOF
   build_ok=true
   record_lifecycle lifecycle.build PASS "compose build succeeds" "build succeeded" "" "$evidence_dir/build.log"
   record_lifecycle lifecycle.startup PASS "compose starts the service" "service containers started" "" "$evidence_dir/build.log"
+  if [[ "$TASK_ID" == 01_FND-CUMULATIVE ]]; then
+    startup_app="$(compose_run ps -q "$app_service" | head -n 1)"
+    startup_database="$(compose_run ps -q "$database_service" | head -n 1)"
+    startup_probe_rc=0
+    python3 "$EVAL_ROOT/lib/fnd_startup_deadline.py" --app-container "$startup_app" --database-container "$startup_database" --port "$port" --receipt "$evidence_dir/initial-startup-receipt.json" --output "$evidence_dir/initial-startup-health.json" > "$evidence_dir/initial-startup-probe.log" 2>&1 || startup_probe_rc=$?
+    if [[ "$startup_probe_rc" -ne 0 ]]; then note_failure 3 fixture.initial-startup "initial empty-database timing probe could not collect valid evidence"; fi
+  fi
   capture_database_target "${DATABASE_URL:-}" startup || true
   capture_network_inspection startup || true
   capture_build_provenance || true
@@ -2504,6 +2544,8 @@ EOF
     # A request starts a new evidence context; do not let a prior startup
     # variant's one-shot log satisfy a later unrelated log case.
     last_variant_log_file=
+    last_variant_log_case=
+    last_variant_log_service=
     method="$(jq -r '.request.method // "GET"' <<< "$step")"
     path="$(expand_runtime_value "$(jq -r '.request.path // "/"' <<< "$step")")" || { last_error="invalid request placeholder"; return 1; }
     body="$(jq -r '.request.body // empty' <<< "$step")"
@@ -2660,7 +2702,7 @@ EOF
   }
 
   run_entrypoint() {
-    local step="$1" service args_file output_file rc build_rc build_log build_version build_args run_pid entrypoint_timeout timeout_deadline timed_out entrypoint_cmd arg
+    local step="$1" service args_file output_file rc build_rc build_log build_version build_args entrypoint_timeout timed_out entrypoint_cmd arg
     service="$(jq -r '.service // "'"$app_service"'"' <<< "$step")"
     [[ "$service" == "$app_service" ]] || service="$app_service"
     args_file="$work_dir/entrypoint-$sequence.args"
@@ -2697,9 +2739,7 @@ EOF
         return 1
       fi
     fi
-    entrypoint_timeout="$(printenv EVAL_ENTRYPOINT_TIMEOUT 2>/dev/null || true)"
-    [[ "$entrypoint_timeout" =~ ^[0-9]+$ && "$entrypoint_timeout" -ge 1 && "$entrypoint_timeout" -le 600 ]] || entrypoint_timeout=15
-    entrypoint_cmd=(compose_run run --rm --no-deps)
+    entrypoint_cmd=(compose_run run --rm --no-deps --name "$project-entrypoint-$sequence")
     if ((${#entry_env_args[@]})); then entrypoint_cmd+=("${entry_env_args[@]}"); fi
     if [[ "$(jq -r '.op' <<< "$step")" == candidate_cli ]]; then
       local cli_file cli_target cli_content
@@ -2712,27 +2752,14 @@ EOF
     fi
     entrypoint_cmd+=("$service")
     while IFS= read -r arg; do [[ -n "$arg" ]] && entrypoint_cmd+=("$arg"); done < "$args_file"
-    set +e
-    "${entrypoint_cmd[@]}" > "$output_file" 2> "$work_dir/entrypoint-$sequence.err" &
-    run_pid=$!
-    timed_out=false
-    timeout_deadline=$((SECONDS + entrypoint_timeout))
-    while kill -0 "$run_pid" 2>/dev/null; do
-      if ((SECONDS >= timeout_deadline)); then
-        timed_out=true
-        kill -TERM "$run_pid" 2>/dev/null || true
-        sleep 1
-        kill -0 "$run_pid" 2>/dev/null && kill -KILL "$run_pid" 2>/dev/null || true
-        break
-      fi
-      sleep 1
-    done
-    if [[ "$timed_out" == true ]]; then rc=124; else wait "$run_pid"; rc=$?; fi
-    set -e
+    run_bounded_entrypoint "$project-entrypoint-$sequence" "$output_file" "$work_dir/entrypoint-$sequence.err" "${entrypoint_cmd[@]}"
+    rc=$bounded_entrypoint_rc
+    timed_out=$bounded_entrypoint_timed_out
+    entrypoint_timeout=$bounded_entrypoint_timeout
     last_process_exit_code="$rc"
     last_process_state=exited
     [[ "$timed_out" != true ]] || last_process_state=timeout
-    last_process_elapsed=$((SECONDS - timeout_deadline + entrypoint_timeout))
+    last_process_elapsed=$bounded_entrypoint_elapsed
     last_status="$rc"
     # Compose writes container lifecycle notices to stderr even when the
     # command succeeds; only treat stderr as an error when the entrypoint
@@ -2862,6 +2889,9 @@ EOF
     local variant_database_override variant_database_target variant_database_target_set=false variant_wait_ok variant_http_addr variant_container_port variant_compose_file variant_config_raw variant_config_error
     last_startup_rejected=false
     last_process_listener_open=false
+    last_variant_log_file=
+    last_variant_log_case=
+    last_variant_log_service=
     service="$(jq -r '.service // "'"$app_service"'"' <<< "$step")"
     expect="$(jq -r '.expect_exit // (if .expect_exit_nonzero==true then "nonzero" else "zero" end)' <<< "$step")"
     env_file="$work_dir/startup-variant-$sequence.env"
@@ -2987,6 +3017,13 @@ EOF
         return 1
       fi
     fi
+    # Apply variants to the resolved Compose environment as well as CLI flags.
+    # Literal values in a resolved config do not respond to host environment changes.
+    jq -Rn '[inputs | capture("^(?<key>[^=]+)=(?<value>.*)$")] | from_entries' < "$env_file" > "$work_dir/startup-$sequence-overrides.json"
+    jq --arg service "$service" --slurpfile overrides "$work_dir/startup-$sequence-overrides.json" --argjson removed "$(jq '.unset_environment // []' <<< "$step")" '
+      .services[$service].environment = ((.services[$service].environment // {}) + $overrides[0] | delpaths($removed|map([.])))
+    ' "$variant_compose_file" > "$work_dir/startup-$sequence-applied.json"
+    variant_compose_file="$work_dir/startup-$sequence-applied.json"
     if [[ "$expect" == nonzero ]]; then
       # One-shot startup checks must observe the process exit directly.  This
       # avoids a Compose restart policy hiding a rejected configuration.
@@ -3000,7 +3037,7 @@ EOF
       semantic_running=false
       variant_started_seconds=$SECONDS
       set +e
-      env "${env_args[@]}" docker compose --project-name "$project" --file "$variant_compose_file" run --rm --service-ports --no-deps "${variant_container_env[@]}" "$service" > "$output_file" 2> "$work_dir/startup-variant-$sequence.err" &
+      env "${env_args[@]}" docker compose --project-name "$project" --file "$variant_compose_file" run --rm --service-ports --no-deps ${variant_container_env[@]+"${variant_container_env[@]}"} "$service" > "$output_file" 2> "$work_dir/startup-variant-$sequence.err" &
       run_pid=$!
       set -e
       timed_out=false
@@ -3165,6 +3202,8 @@ EOF
     variant_log_file="$work_dir/startup-variant-$sequence.combined"
     printf '%s\n' "$last_body" > "$variant_log_file"
     last_variant_log_file="$variant_log_file"
+    last_variant_log_case="$current_case"
+    last_variant_log_service="$service"
     last_response_file="$output_file"
     last_headers_file=/dev/null
     last_request_file="$requests_dir/startup-variant-$sequence.log"
@@ -3176,8 +3215,14 @@ EOF
     local step="$1" service log_file rc variant_source
     service="$(jq -r '.service // "'"$app_service"'"' <<< "$step")"
     log_file="$requests_dir/log-$sequence-$service.log"
-    variant_source="$last_variant_log_file"
-    last_variant_log_file=
+    variant_source=
+    if [[ "$last_variant_log_case" == "$current_case" && "$last_variant_log_service" == "$service" ]]; then
+      variant_source="$last_variant_log_file"
+    else
+      last_variant_log_file=
+      last_variant_log_case=
+      last_variant_log_service=
+    fi
     if [[ -n "$variant_source" && -f "$variant_source" ]]; then
       cp "$variant_source" "$work_dir/logs-$sequence.out"
       : > "$work_dir/logs-$sequence.err"
@@ -3512,6 +3557,11 @@ end
   assert_text() {
     id="$1"; stage="$2"; pattern="$3"; expectation="$4"; pattern_mode="$5"; hard="$6"
     actual="$last_body"
+    if ! pattern="$(expand_runtime_value "$pattern")"; then
+      record "$id" ERROR "$stage" "resolved text pattern" "unavailable" "text pattern binding unavailable" true
+      note_failure 3 "$id" "text pattern binding unavailable"
+      return
+    fi
     if [[ -n "$last_error" ]]; then
       record "$id" ERROR "$stage" "$expectation $pattern" "transport error" "$last_error" true; note_failure 3 "$id" "$last_error"
       return
@@ -3881,6 +3931,118 @@ end
     printf '%s' "$target"
   }
 
+  probe_declared_tests() {
+    local notes_json="$1" result_json="$2" cache_dir container prepare_container wait_result wait_status=0 test_output status=unsupported
+    if ! jq -e '.parse_ok==true and .document.test_command=="go test ./..."' "$notes_json" >/dev/null 2>&1; then
+      jq '. + {test_command_supported:false,run_ok:false,tests_executed:false,test_status:"unsupported command"}' "$notes_json" > "$result_json"
+      return
+    fi
+    cache_dir="$evidence_dir/test-command-$sequence"
+    mkdir -p "$cache_dir/mod"
+    test_output="$cache_dir/test.log"
+    status=dependency_error
+    prepare_container="$(docker run -d --network bridge --read-only --cap-drop ALL --security-opt no-new-privileges --pids-limit 128 --memory 1g \
+      --mount "type=bind,src=$candidate_physical,dst=/src,readonly" \
+      --mount "type=bind,src=$cache_dir/mod,dst=/go/pkg/mod" \
+      --tmpfs /tmp:rw,nosuid,nodev,size=256m -e GOCACHE=/tmp/go-build -w /src \
+      golang:1.23-alpine go mod download 2> "$cache_dir/download-start.log")" || prepare_container=
+    if [[ -n "$prepare_container" ]]; then
+      wait_result="$(perl -e 'alarm 120; exec @ARGV' docker wait "$prepare_container" 2>/dev/null)" || wait_status=$?
+      docker logs "$prepare_container" > "$cache_dir/download.log" 2>&1 || true
+      docker rm -f "$prepare_container" >/dev/null 2>&1 || true
+    fi
+    if [[ -n "$prepare_container" && "$wait_status" -eq 0 && "$wait_result" == 0 ]]; then
+      status=start_error
+      wait_status=0
+      container="$(docker run -d --network none --read-only --cap-drop ALL --security-opt no-new-privileges --pids-limit 128 --memory 2g \
+        --mount "type=bind,src=$candidate_physical,dst=/src,readonly" \
+        --mount "type=bind,src=$cache_dir/mod,dst=/go/pkg/mod,readonly" \
+        --tmpfs /tmp:rw,exec,nosuid,nodev,size=1g -e GOCACHE=/tmp/go-build -e GOPROXY=off -e GOSUMDB=off -w /src \
+        golang:1.23-alpine go test ./... 2> "$cache_dir/start.log")" || container=
+      if [[ -n "$container" ]]; then
+        wait_result="$(perl -e 'alarm 180; exec @ARGV' docker wait "$container" 2>/dev/null)" || wait_status=$?
+        docker logs "$container" > "$test_output" 2>&1 || true
+        docker rm -f "$container" >/dev/null 2>&1 || true
+        if [[ "$wait_status" -ne 0 ]]; then
+          status=timeout
+        elif [[ "$wait_result" == 0 ]]; then
+          status=passed
+        else
+          status=failed
+        fi
+      fi
+    fi
+    local tests_executed=false
+    if [[ "$status" == passed ]] && find "$candidate_physical" -type f -name '*_test.go' -print -quit | grep -q . &&
+      grep -Eq '^ok[[:space:]]+[^[:space:]]+' "$test_output"; then
+      tests_executed=true
+    fi
+    jq --arg status "$status" --argjson executed "$tests_executed" \
+      '. + {test_command_supported:true,run_ok:($status=="passed"),tests_executed:$executed,test_status:$status}' \
+      "$notes_json" > "$result_json"
+  }
+
+  run_fnd_probe() {
+    local step="$1" mode container output rc=0 identity build_image build_log
+    mode="$(jq -r '.mode' <<< "$step")"
+    output="$requests_dir/fnd-$mode-$sequence.json"
+    case "$mode" in
+      initial-health)
+        cp "$evidence_dir/initial-startup-health.json" "$output" || rc=$?
+        ;;
+      network-window)
+        FND_PROBE_DATABASE_URL="$DATABASE_URL" python3 "$EVAL_ROOT/lib/fnd_network_window.py" --compose-file "$compose_file" --project "$project" --app-service "$app_service" --database-service "$database_service" --port "$port" --output "$output" > "$evidence_dir/fnd-probe-$sequence.log" 2>&1 || rc=$?
+        if [[ "$rc" -ne 0 ]] || ! jq -e '.status=="OBSERVED_WINDOW_PASS" or .status=="FAIL"' "$output" >/dev/null 2>&1; then
+          note_failure 3 "$current_case.network-window" "passive network capture is unavailable or incomplete"
+        fi
+        ;;
+      persistence)
+        python3 "$EVAL_ROOT/lib/fnd_persistence_probe.py" --compose "$compose_file" --project "$project" --origin "http://127.0.0.1:$port" --catalogue "$TASK_ROOT/../../specification-first/episodes/C311-REF-FND/annexes/translation-catalogue.json" --output "$output" > "$evidence_dir/fnd-probe-$sequence.log" 2>&1 || rc=$?
+        if [[ "$rc" -eq 2 ]]; then note_failure 3 "fixture.persistence" "PostgreSQL product-record probe could not interpret the layout or collect evidence"; fi
+        ;;
+      snapshot)
+        container="$(compose_run ps -q postgresql | head -n 1)"
+        python3 "$EVAL_ROOT/lib/fnd_runtime_probes.py" snapshot --container "$container" --user "$POSTGRES_USER" --database "$POSTGRES_DB" --output "$output" > "$evidence_dir/fnd-probe-$sequence.log" 2>&1 || rc=$?
+        ;;
+      startup-gate)
+        container="$(compose_run ps -q postgresql | head -n 1)"
+        FND_PROBE_DATABASE_URL="$DATABASE_URL" python3 "$EVAL_ROOT/lib/fnd_runtime_probes.py" startup-gate --container "$container" --user "$POSTGRES_USER" --database "$POSTGRES_DB" --fresh-name "fnd_gate_$sequence" --compose-file "$compose_file" --project "$project" --app-service "$app_service" --port "$port" --output "$output" > "$evidence_dir/fnd-probe-$sequence.log" 2>&1 || rc=$?
+        ;;
+      shutdown-complete|shutdown-hold)
+        container="$(compose_run ps -q "$app_service" | head -n 1)"
+        python3 "$EVAL_ROOT/lib/fnd_runtime_probes.py" shutdown --container "$container" --port "$port" --mode "${mode#shutdown-}" --output "$output" > "$evidence_dir/fnd-probe-$sequence.log" 2>&1 || rc=$?
+        ;;
+      default-build)
+        build_image="$project-default-version"
+        build_log="$evidence_dir/default-build.log"
+        if docker build --tag "$build_image" "$candidate_physical" > "$build_log" 2>&1; then
+          run_bounded_entrypoint "$project-default-version-probe" "$work_dir/default-version.out" "$evidence_dir/default-version.err" docker run --rm --network none --name "$project-default-version-probe" "$build_image" version
+          rc=$bounded_entrypoint_rc
+          identity="$(cat "$work_dir/default-version.out")"
+          jq -n --arg identity "$identity" --argjson rc "$rc" --argjson timeout "$bounded_entrypoint_timed_out" '{status:"observed",built:true,identity:$identity,exit_code:$rc,timed_out:$timeout}' > "$output"
+          if [[ "$bounded_entrypoint_timed_out" == true ]]; then
+            note_failure 1 "$current_case.entrypoint" "version command did not exit within ${bounded_entrypoint_timeout} seconds"
+          fi
+        else
+          rc=1
+          jq -n '{status:"build_error",built:false}' > "$output"
+        fi
+        docker image rm "$build_image" >> "$evidence_dir/cleanup.log" 2>&1 || true
+        ;;
+    esac
+    [[ -f "$output" ]] || jq -n '{status:"probe_error",passed:false}' > "$output"
+    last_status="$rc"
+    last_response_file="$output"
+    last_request_file="$output"
+    last_headers_file=/dev/null
+    last_body="$(cat "$output")"
+    last_error=
+    local save_key
+    save_key="$(jq -r '.save // empty' <<< "$step")"
+    [[ -z "$save_key" ]] || cp "$output" "$work_dir/save-$save_key"
+    [[ "$rc" -eq 0 ]]
+  }
+
   assert_static() {
     id="$1"; stage="$2"; assertion="$3"; hard="$4"
     source_kind="$(jq -r '.source.kind' <<< "$assertion")"
@@ -3921,7 +4083,7 @@ end
       if [[ -z "$image_container" ]] || ! docker inspect "$image_container" 2>/dev/null | jq 'map({Image,State})' > "$last_static_target"; then
         static_reason="the running application image could not be observed"
       fi
-    elif [[ "$source_kind" == candidate_delivery_notes_json ]]; then
+    elif [[ "$source_kind" == candidate_delivery_notes_json || "$source_kind" == candidate_test_command_json ]]; then
       if ! last_static_target="$(resolve_candidate_path "$source_path")"; then
         static_reason="candidate path resolves outside candidate root or cannot be resolved safely"
       else
@@ -3952,6 +4114,11 @@ rescue StandardError
   puts JSON.generate(yaml_block_count: 0, parse_ok: false, document: nil)
 end
 RUBY
+        if [[ "$source_kind" == candidate_test_command_json ]]; then
+          notes_json="$last_static_target"
+          last_static_target="$work_dir/test-command-$sequence.json"
+          probe_declared_tests "$notes_json" "$last_static_target"
+        fi
       fi
     else
       if ! last_static_target="$(resolve_candidate_path "$source_path")"; then
@@ -4005,8 +4172,12 @@ RUBY
       expected="$type source"
     fi
     [[ "$matched" == true ]] || { [[ -n "$static_reason" ]] || static_reason="static assertion failed"; }
-    jq -n --arg assertion_id "$id" --arg source_kind "$source_kind" --arg path "$source_path" --arg type "$type" --arg result "$actual" --arg reason "$static_reason" \
-      '{assertion_id:$assertion_id,source_kind:$source_kind,path:(if $path=="" then null else $path end),check:$type,result:$result,reason:(if $reason=="" then null else $reason end)}' > "$static_evidence"
+    probe_status=
+    if [[ "$source_kind" == candidate_test_command_json && -f "$last_static_target" ]]; then
+      probe_status="$(jq -r '.test_status // empty' "$last_static_target")"
+    fi
+    jq -n --arg assertion_id "$id" --arg source_kind "$source_kind" --arg path "$source_path" --arg type "$type" --arg result "$actual" --arg reason "$static_reason" --arg probe_status "$probe_status" \
+      '{assertion_id:$assertion_id,source_kind:$source_kind,path:(if $path=="" then null else $path end),check:$type,result:$result,reason:(if $reason=="" then null else $reason end),probe_status:(if $probe_status=="" then null else $probe_status end)}' > "$static_evidence"
     last_request_file="$static_evidence"
     if [[ "$matched" == true ]]; then
       record "$id" PASS "$stage" "$expected" "$actual" "" true
@@ -4086,7 +4257,7 @@ RUBY
       last_body="$(cat "$last_response_file" 2>/dev/null || printf '{}')"
       last_error=
       assert_evidence_json "$id2" "$stage" "$(jq -r '.matcher.predicate // "true"' <<< "$assertion")" "$hard"
-    elif [[ "$assertion_source_kind" == candidate_path || "$assertion_source_kind" == candidate_file_text || "$assertion_source_kind" == candidate_file_json || "$assertion_source_kind" == candidate_delivery_notes_json || "$assertion_source_kind" == compose_config_json || "$assertion_source_kind" == runtime_image_json || "$assertion_source_kind" == runtime_services_json ]]; then
+    elif [[ "$assertion_source_kind" == candidate_path || "$assertion_source_kind" == candidate_file_text || "$assertion_source_kind" == candidate_file_json || "$assertion_source_kind" == candidate_delivery_notes_json || "$assertion_source_kind" == candidate_test_command_json || "$assertion_source_kind" == compose_config_json || "$assertion_source_kind" == runtime_image_json || "$assertion_source_kind" == runtime_services_json ]]; then
       assert_static "$id2" "$stage" "$assertion" "$hard"
     elif [[ "$assertion_source_kind" == saved && "$type" == json && ( "$current_contract" == exact || "$current_contract" == invariant ) && "$(jq -r '.matcher.predicate // empty' <<< "$assertion")" != "" ]]; then
       assert_saved_json "$id2" "$stage" "$assertion" "$hard"
@@ -4287,6 +4458,9 @@ RUBY
     id="$1"
     case_json="$(jq -c --arg id "$id" '.cases[]|select(.id==$id)' "$CASES_FILE")"
     current_case="$id"
+    last_variant_log_file=
+    last_variant_log_case=
+    last_variant_log_service=
     if jq -e 'any(.steps[]?; .request.auth_fixture? != null)' <<< "$case_json" >/dev/null && [[ -z "${EVAL_RECORDS_OFFICE_TOKEN_FILE:-}" || ! -r "${EVAL_RECORDS_OFFICE_TOKEN_FILE:-}" ]]; then
       current_scope=current
       while IFS= read -r missing_assertion; do
@@ -4315,6 +4489,14 @@ RUBY
     while IFS= read -r step <&9; do
       op="$(jq -r '.op // "request"' <<< "$step")"
       current_operation="$op"
+      case "$op" in
+        log_scan|log_json|startup_variant) ;;
+        *)
+          last_variant_log_file=
+          last_variant_log_case=
+          last_variant_log_service=
+          ;;
+      esac
       case "$op" in
         request)
           run_request_step "$step"
@@ -4349,6 +4531,13 @@ RUBY
         database_snapshot)
           sequence=$((sequence+1))
           run_database_snapshot "$step" || { last_error="database measurement could not be collected"; }
+          while IFS= read -r assertion <&8; do
+            assert_one "$assertion" "$stage"
+          done 8< <(jq -c '.assertions[]?' <<< "$step") </dev/null
+          ;;
+        fnd_probe)
+          sequence=$((sequence+1))
+          run_fnd_probe "$step" || true
           while IFS= read -r assertion <&8; do
             assert_one "$assertion" "$stage"
           done 8< <(jq -c '.assertions[]?' <<< "$step") </dev/null

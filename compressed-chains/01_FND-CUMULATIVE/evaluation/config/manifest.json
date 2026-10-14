@@ -71,7 +71,7 @@
   },
   "health_path": "/healthz",
   "readiness_path": "",
-  "behavior": null,
+  "behavior": "R/work-order.md",
   "contract_dag": "R/contract-dag.yaml",
   "contract_evaluators": "config/contract-evaluators.json",
   "case_order": [
@@ -94,6 +94,7 @@
     "prod-help-after-restart",
     "prod-help-container-recreation",
     "prod-help-after-recreation",
+    "fnd-product-persistence",
     "prod-delivery-notes",
     "base-existing-readiness",
     "ops-correlation",
@@ -103,11 +104,13 @@
     "ops-request-counter",
     "ops-metrics-route-labels",
     "ops-metrics-secrecy",
+    "fnd-valid-log-levels",
     "base-only-active-config",
     "base-api-errors",
     "base-database-down",
     "base-database-up",
     "ops-ordinary-log-secrecy-final",
+    "fnd-network-window",
     "base-invalid-app_base_url",
     "base-invalid-http_addr",
     "base-invalid-database_url",
@@ -122,7 +125,13 @@
     "ops-shutdown-final",
     "cov90-fnd-source-boundary-01",
     "current-fnd-catalogue-fallback",
-    "current-fnd-status-catalogue-labels"
+    "current-fnd-status-catalogue-labels",
+    "current-fnd-invalid-app-base-url-path",
+    "current-fnd-locale-not-language-preference",
+    "current-fnd-request-path-log-secrecy",
+    "fnd-inflight-complete",
+    "fnd-inflight-hold",
+    "fnd-startup-gate-observed"
   ],
   "current_cases": [
     "current-fnd-startup-database-gate",
@@ -140,8 +149,11 @@
     "prod-language-selection",
     "prod-missing-language",
     "prod-unsupported-language",
+    "prod-help-application-restart",
     "prod-help-after-restart",
+    "prod-help-container-recreation",
     "prod-help-after-recreation",
+    "fnd-product-persistence",
     "prod-delivery-notes",
     "base-existing-readiness",
     "ops-correlation",
@@ -151,11 +163,13 @@
     "ops-request-counter",
     "ops-metrics-route-labels",
     "ops-metrics-secrecy",
+    "fnd-valid-log-levels",
     "base-only-active-config",
     "base-api-errors",
     "base-database-down",
     "base-database-up",
     "ops-ordinary-log-secrecy-final",
+    "fnd-network-window",
     "base-invalid-app_base_url",
     "base-invalid-http_addr",
     "base-invalid-database_url",
@@ -170,12 +184,15 @@
     "ops-shutdown-final",
     "cov90-fnd-source-boundary-01",
     "current-fnd-catalogue-fallback",
-    "current-fnd-status-catalogue-labels"
+    "current-fnd-status-catalogue-labels",
+    "current-fnd-invalid-app-base-url-path",
+    "current-fnd-locale-not-language-preference",
+    "current-fnd-request-path-log-secrecy",
+    "fnd-inflight-complete",
+    "fnd-inflight-hold",
+    "fnd-startup-gate-observed"
   ],
-  "inherited_cases": [
-    "prod-help-application-restart",
-    "prod-help-container-recreation"
-  ],
+  "inherited_cases": [],
   "control_cases": [],
   "contract_scope": {
     "current-fnd-startup-database-gate": "current",
@@ -193,9 +210,9 @@
     "prod-language-selection": "current",
     "prod-missing-language": "current",
     "prod-unsupported-language": "current",
-    "prod-help-application-restart": "inherited",
+    "prod-help-application-restart": "current",
     "prod-help-after-restart": "current",
-    "prod-help-container-recreation": "inherited",
+    "prod-help-container-recreation": "current",
     "prod-help-after-recreation": "current",
     "prod-delivery-notes": "current",
     "base-existing-readiness": "current",
@@ -223,16 +240,25 @@
     "base-version-a": "current",
     "base-version-b": "current",
     "ops-shutdown-final": "current",
+    "fnd-inflight-complete": "current",
+    "fnd-inflight-hold": "current",
+    "fnd-startup-gate-observed": "current",
     "cov90-fnd-source-boundary-01": "current",
     "current-fnd-catalogue-fallback": "current",
-    "current-fnd-status-catalogue-labels": "current"
+    "current-fnd-status-catalogue-labels": "current",
+    "current-fnd-invalid-app-base-url-path": "current",
+    "current-fnd-locale-not-language-preference": "current",
+    "current-fnd-request-path-log-secrecy": "current",
+    "fnd-product-persistence": "current",
+    "fnd-valid-log-levels": "current",
+    "fnd-network-window": "current"
   },
   "reference_hash": {
     "strategy": "excluded"
   },
-  "runner_sha256": "acf8b96236fcfc044dfffd5c3c7e11561a11b12d270b5985fab8b5ce82434dfd",
+  "runner_sha256": "c57b23658b6fab1c0c93691cce183d8da00b9e563262e6641794adbef8db1f65",
   "policy_sha256": "13d70b2e44d687e541413c0fd7aeee40e5dfa700d99e8550d9b0ed1c87fdfe71",
-  "contract_evaluators_sha256": "38c014edf8015ac0a37497da3f5360cd2d03379d7255f23c935bee8e07299ad1",
+  "contract_evaluators_sha256": "95c899dcc5c5fc7057e999e25e44de9edec062635bd914020b04361182444290",
   "evidence": {
     "build_provenance": false,
     "database_matrix": false,
@@ -240,8 +266,8 @@
     "dynamic_sentinels": false,
     "shutdown_timeline": false
   },
-  "case_fingerprint": "75d8ccf76effadb228cfcca149fdbcd05af9787b809e3d639c8ffe60b22eb063",
-  "case_content_fingerprint": "e3a7ed3e4bdd8a305a375f1c4c39e855b276a99f9e7d4f9784886247579dac07",
+  "case_fingerprint": "79cba3c995900a1cf67ec0e604d5f86521fd6dbcebe47448135d0fc38df7c1c6",
+  "case_content_fingerprint": "64f234857b5b45307e70b40e2c4998d4746dc7be6ac777e3d9a18532475a4320",
   "evaluator_artifacts_sha256": {
     "runtime/docs-observation.rb": "c35d8d05414c1ba991a9a5761da86edc0345ebd3b950963e3dcfb45b823b8c24",
     "runtime/fixture_payload.py": "9d1c4caea446c35e83c29a46ece3c87c34f693445ef79af586aee7e87860139b",
@@ -276,6 +302,12 @@
     "runtime/foundation/source-snapshots/C311-REF-FND/R/work-order.md": "3cd398029813d025c72f081f7b393064d0870f8bb026ce3b1443af276d3c9020",
     "runtime/foundation/annexes/city-directory.json": "00c4620ce38acfd2a1d101993499e63f52520c9b4bf643c698f6c4bae8a5d939",
     "runtime/foundation/annexes/translation-catalogue.json": "9abf78194a2c650e63403bd8f9489033697c137e598f6c3121b9afff1f51b65b",
-    "runtime/foundation/annexes/export-schemas.md": "c2582c26affd6fb7a57a12d90a4f28499a2613acf6c102518233a4dba9f1a56d"
+    "runtime/foundation/annexes/export-schemas.md": "c2582c26affd6fb7a57a12d90a4f28499a2613acf6c102518233a4dba9f1a56d",
+    "lib/fnd_runtime_probes.py": "53230819e8337fd1d3b7d5995c940025272fe195778bdba1010da83ab8aa4c13",
+    "lib/fnd_network_probe.py": "3bf16173a42cd9c60ac6f3fe0907c5611e9a494c0dab0278c700641b9ff4af94",
+    "lib/fnd_persistence_probe.py": "d5cba793e3b3ae1c06e800c4f739f771d2bf3d38dfaa09d32fb296cebb22b950",
+    "lib/fnd_network_window.py": "7d0aac5fb82d2f3879f00e0e54f715d0a1c57b98ffb896a9c705b31b1c4cd0b0",
+    "lib/fnd_startup_deadline.py": "324cc165468260e56432d2607dd9b61ecd81c684a84de7e4a17d9476261b81b0",
+    "lib/fnd_entrypoint.sh": "71844f7fd930b10ecc5dab8eaeeb152fd90d3348efa719f2687295f826f7bbc1"
   }
 }

@@ -1,0 +1,27 @@
+{
+  "candidate_command": [
+    "bash",
+    "./run.sh",
+    "--candidate",
+    "../ref-answer/customer-system"
+  ],
+  "working_directory": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/01_FND-CUMULATIVE/evaluation",
+  "report_discovery": "Use report: path printed by this invocation, not newest historical directory.",
+  "exit_codes": {
+    "0": "PASS",
+    "10": "CANDIDATE_FAIL",
+    "11": "HARD_FAIL",
+    "20": "INFRA_ERROR",
+    "30": "CONFIG_ERROR",
+    "31": "UNSUPPORTED"
+  },
+  "retry_policy": "At most one environmental retry after demonstrated external infrastructure failure, candidate and evaluator hashes unchanged. Exit 20 alone is insufficient; candidate launch/compose defects or unsupported DB layout do not justify score-driven retry.",
+  "fixed_coverage": {
+    "active": 27,
+    "partial": 22,
+    "deferred": 2
+  },
+  "formal_score": "active Contract weighted score; hard failure may zero it; infrastructure/configuration/incomplete execution can produce null.",
+  "diagnostic_score": "passed applicable atomic assertions, including checks on partial Contracts; BLOCKED excluded.",
+  "cleanup_verification": "Check summary.cleanup_status and cleanup.log, then query containers/networks/volumes with this run Compose project label; compose-ps.txt is pre-cleanup."
+}

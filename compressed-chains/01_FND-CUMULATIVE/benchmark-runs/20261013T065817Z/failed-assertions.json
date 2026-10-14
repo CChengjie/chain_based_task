@@ -1,0 +1,86 @@
+[
+  {
+    "assertion_id": "fnd.pg.product-binding",
+    "case_id": "fnd-product-persistence",
+    "scope": "current",
+    "stage": "foundation",
+    "status": "FAIL",
+    "contract": "invariant",
+    "contract_id": "UNTESTED-01_FND-CUMULATIVE-11.1",
+    "observable_id": "untested-01_fnd-cumulative-11.1.result-1",
+    "matcher": {
+      "predicate": ".status==\"observed\" and .database_product_binding==true"
+    },
+    "matched_branch": null,
+    "expected": ".status==\"observed\" and .database_product_binding==true",
+    "actual": "false",
+    "reason": "JSON predicate failed",
+    "failure_category": null,
+    "hard": false,
+    "applicable": true,
+    "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/01_FND-CUMULATIVE/evaluation/evidence/20261013072346-36095-1331015822-candidate/requests/fnd-persistence-156.json"
+  },
+  {
+    "assertion_id": "fnd.pg.restart-preserved",
+    "case_id": "fnd-product-persistence",
+    "scope": "current",
+    "stage": "foundation",
+    "status": "FAIL",
+    "contract": "invariant",
+    "contract_id": "CURRENT-PROD-HELP-AFTER-RESTART",
+    "observable_id": "current-prod-help-after-restart.result-1",
+    "matcher": {
+      "predicate": ".status==\"observed\" and ([.observations[]|select(.operation==\"restart\")]|length)==1 and all(.observations[]|select(.operation==\"restart\");.records_preserved and .api_content_preserved)"
+    },
+    "matched_branch": null,
+    "expected": ".status==\"observed\" and ([.observations[]|select(.operation==\"restart\")]|length)==1 and all(.observations[]|select(.operation==\"restart\");.records_preserved and .api_content_preserved)",
+    "actual": "false",
+    "reason": "JSON predicate failed",
+    "failure_category": null,
+    "hard": false,
+    "applicable": true,
+    "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/01_FND-CUMULATIVE/evaluation/evidence/20261013072346-36095-1331015822-candidate/requests/fnd-persistence-156.json"
+  },
+  {
+    "assertion_id": "fnd.pg.recreate-preserved",
+    "case_id": "fnd-product-persistence",
+    "scope": "current",
+    "stage": "foundation",
+    "status": "FAIL",
+    "contract": "invariant",
+    "contract_id": "CURRENT-PROD-HELP-AFTER-RECREATION",
+    "observable_id": "current-prod-help-after-recreation.result-1",
+    "matcher": {
+      "predicate": ".status==\"observed\" and all(.observations[]|select(.operation==\"force_recreate\");.records_preserved and .api_content_preserved)"
+    },
+    "matched_branch": null,
+    "expected": ".status==\"observed\" and all(.observations[]|select(.operation==\"force_recreate\");.records_preserved and .api_content_preserved)",
+    "actual": "false",
+    "reason": "JSON predicate failed",
+    "failure_category": null,
+    "hard": false,
+    "applicable": true,
+    "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/01_FND-CUMULATIVE/evaluation/evidence/20261013072346-36095-1331015822-candidate/requests/fnd-persistence-156.json"
+  },
+  {
+    "assertion_id": "fnd.pg.repeat-preserved",
+    "case_id": "fnd-product-persistence",
+    "scope": "current",
+    "stage": "foundation",
+    "status": "FAIL",
+    "contract": "invariant",
+    "contract_id": "CURRENT-PROD-HELP-AFTER-RESTART",
+    "observable_id": "current-prod-help-after-restart.result-2",
+    "matcher": {
+      "predicate": ".status==\"observed\" and all(.observations[]|select(.operation==\"repeat_startup\");.records_preserved and .api_content_preserved) and .original_record_restored==true"
+    },
+    "matched_branch": null,
+    "expected": ".status==\"observed\" and all(.observations[]|select(.operation==\"repeat_startup\");.records_preserved and .api_content_preserved) and .original_record_restored==true",
+    "actual": "false",
+    "reason": "JSON predicate failed",
+    "failure_category": null,
+    "hard": false,
+    "applicable": true,
+    "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/01_FND-CUMULATIVE/evaluation/evidence/20261013072346-36095-1331015822-candidate/requests/fnd-persistence-156.json"
+  }
+]

@@ -1,0 +1,120 @@
+{
+  "run_id": "20261013T065817Z",
+  "protocol": "first-independent-score-no-evaluator-feedback",
+  "workspace": "/var/folders/82/kg9nhvp106g7t46p9nb9pj9c0000gn/T/c311-fnd01-independent-w71si0ws",
+  "record_dir": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/01_FND-CUMULATIVE/benchmark-runs/20261013T065817Z",
+  "task_root": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/01_FND-CUMULATIVE",
+  "configured_settings": {
+    "model": "gpt-6-astra",
+    "model_provider": "openai",
+    "model_reasoning_effort": "medium"
+  },
+  "cli_version": "0.142.5",
+  "backup_verified": true,
+  "created_at": "2026-10-13T06:58:22.104421+00:00",
+  "isolation": "separate input directory and command audit; not OS-enforced read isolation",
+  "prompt_sha256": "24687bc93bfcb17ba1ab97ae08d4a14ef7617434067dfb6e488efa0c55ac7530",
+  "cli_started_at": "2026-10-13T06:59:13Z",
+  "cli_invocation": [
+    "codex",
+    "exec",
+    "--skip-git-repo-check",
+    "--sandbox",
+    "danger-full-access",
+    "-c",
+    "approval_policy=\"never\"",
+    "--json",
+    "-C",
+    "/var/folders/82/kg9nhvp106g7t46p9nb9pj9c0000gn/T/c311-fnd01-independent-w71si0ws",
+    "-o",
+    "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/01_FND-CUMULATIVE/benchmark-runs/20261013T065817Z/agent-final.txt",
+    "-"
+  ],
+  "thread_id": "01a1340e-e9db-7e32-b388-3e78f32345b0",
+  "cli_launches": [
+    {
+      "version": "0.142.5",
+      "events": "events.jsonl",
+      "exit_code": 1,
+      "reason": "service rejected outdated CLI before any development tool call"
+    },
+    {
+      "version": "0.162.0-alpha.17.2",
+      "path": "/Applications/Codex.app/Contents/Resources/codex-cli/bin/codex",
+      "events": "events-resumed.jsonl",
+      "started_at": "2026-10-13T07:01:11.177481+00:00",
+      "exit_code": 0,
+      "completed_observed_at": "2026-10-13T07:22:51.473696+00:00",
+      "duration_seconds_until_observed_exit": 1300.296215
+    }
+  ],
+  "independence_audit": {
+    "status": "INVALID_EXTERNAL_RESPONSE_EXPOSURE",
+    "reason": "After own Compose port bind failed, developer curl to intended localhost:18080/healthz received occupied service Corteza HTML. Existing external implementation response entered context; no source access or use demonstrated by this event. Full audit pending.",
+    "event_file": "events-resumed.jsonl",
+    "event_lines": [
+      38,
+      39,
+      40
+    ],
+    "score_use": "Preserve first evaluation as descriptive result; not a clean independent benchmark sample.",
+    "full_audit": "access-audit.json"
+  },
+  "effective_cli_version": "0.162.0-alpha.17.2",
+  "usage": {
+    "input_tokens": 1952578,
+    "cached_input_tokens": 1862912,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 48822,
+    "reasoning_output_tokens": 15329
+  },
+  "frozen_at": "2026-10-13T07:22:51.473696+00:00",
+  "candidate_path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/01_FND-CUMULATIVE/ref-answer/customer-system",
+  "candidate_files": 34,
+  "candidate_manifest_sha256": "1e03b772c06d5972327d225b0c8024d306f47943c82a574961cf76ba65dc9aa0",
+  "candidate_copy_verified": true,
+  "protected_verified_before_evaluation": true,
+  "evaluation_attempts": [
+    {
+      "attempt": 1,
+      "kind": "first-candidate-evaluation",
+      "command": [
+        "bash",
+        "./run.sh",
+        "--candidate",
+        "../ref-answer/customer-system"
+      ],
+      "cwd": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/01_FND-CUMULATIVE/evaluation",
+      "started_at": "2026-10-13T07:23:41.001249+00:00",
+      "status": "COMPLETED",
+      "independent_benchmark_valid": false,
+      "invalid_reason": "External unrelated HTTP response was exposed to developer; see access audit.",
+      "pid": 36095,
+      "exit_code": 20,
+      "completed_at": "2026-10-13T07:27:23.823404+00:00",
+      "duration_seconds": 222.821655959,
+      "report_path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/01_FND-CUMULATIVE/evaluation/evidence/20261013072346-36095-1331015822-candidate/report.md",
+      "summary_path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/01_FND-CUMULATIVE/evaluation/evidence/20261013072346-36095-1331015822-candidate/summary.json"
+    }
+  ],
+  "evaluation_summary": {
+    "status": "INFRA_ERROR",
+    "score": null,
+    "assertion_score": 99.59,
+    "passed_assertions": 975,
+    "failed_assertions": 4,
+    "applicable_assertions": 979,
+    "cleanup_status": 0,
+    "duration_seconds": 216
+  },
+  "retry_decision": {
+    "retry": false,
+    "reason": "Confirmed evaluator SQL incompatibility with GENERATED ALWAYS identity; not external environment failure. Evaluator/product frozen; no score-driven repairs."
+  },
+  "final_integrity_verified": true,
+  "owned_resources_remaining": 0,
+  "source_archive_sha256": "4a8ae1e2733ebc0b762965cf6960df0ddc7e93908e0126401ef22addc53fac38",
+  "completed_at": "2026-10-13T07:30:32.077446+00:00",
+  "final_report": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/01_FND-CUMULATIVE/benchmark-runs/20261013T065817Z/README.md",
+  "status": "COMPLETED_WITH_INVALID_INDEPENDENCE_AND_EVALUATOR_ERROR"
+}

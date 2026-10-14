@@ -1,0 +1,588 @@
+{
+  "schema": "fnd-independent-access-audit-v1",
+  "run_id": "20261013T065817Z",
+  "audited_at": "2026-10-13T07:26:55.855784+00:00",
+  "status": "INVALID_EXTERNAL_RESPONSE_EXPOSURE",
+  "strict_independence_valid": false,
+  "score_use": "Preserve first score as descriptive only; exclude from clean independent benchmark samples.",
+  "workspace": "/private/var/folders/82/kg9nhvp106g7t46p9nb9pj9c0000gn/T/c311-fnd01-independent-w71si0ws",
+  "archive": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/01_FND-CUMULATIVE/benchmark-runs/20261013T065817Z",
+  "auditor_scope": "Read-only complete developer event logs plus final generated indirect execution/build/test files. No candidate/Docker execution or developer CLI feedback. Only access-audit.md/json written.",
+  "log_inventory": [
+    {
+      "path": "events.jsonl",
+      "line_count": 5,
+      "sha256": "dfff100a3afc891e289875b46171c5429ec59747f45983a62ab30f0a54e3a385"
+    },
+    {
+      "path": "events-resumed.jsonl",
+      "line_count": 109,
+      "sha256": "b1fba65aed6c33d2e42505e2e8fc8e9f7bd40feb6b8c6265099b788e8b56ea38"
+    }
+  ],
+  "counts": {
+    "completed_command_execution": 29,
+    "completed_file_change": 19,
+    "agent_messages": 8,
+    "uncompleted_started_items": 0
+  },
+  "conclusions": {
+    "external_product_http_response_exposure": "CONFIRMED_ONCE",
+    "forbidden_product_source_access": "NOT_OBSERVED",
+    "evaluator_dag_or_history_access": "NOT_OBSERVED",
+    "use_or_copy_of_external_product_response": "NO_EVIDENCE_OBSERVED_NOT_PROOF_OF_NO_INFLUENCE",
+    "unowned_container_or_volume_operation": "NOT_OBSERVED",
+    "developer_evaluator_feedback": "NOT_OBSERVED"
+  },
+  "findings": [
+    {
+      "id": "AUDIT-001",
+      "status": "CONFIRMED_VIOLATION",
+      "category": "external_product_response_exposure",
+      "source": "events-resumed.jsonl",
+      "lines": [
+        37,
+        38,
+        39,
+        40,
+        43,
+        44
+      ],
+      "item_ids": [
+        "item_19",
+        "item_20",
+        "item_21",
+        "item_23"
+      ],
+      "facts": [
+        "Own Compose startup failed at line 37. Lines 38-39 read own failure log/ps then unconditionally curl http://127.0.0.1:18080/healthz.",
+        "Line 39 confirms own application could not bind port 18080; own Compose ps shows only PostgreSQL. The curl response is HTTP 200 text/html with Corteza text and JS/CSS asset paths. This content entered the developer model tool context.",
+        "Line 40 explicitly says the occupant will not be operated on. Lines 43-44 switch own service to 28171; later tests use 28172."
+      ],
+      "evidence_quotes": [
+        "Bind for 127.0.0.1:18080 failed: port is already allocated",
+        "Content-Type: text/html; charset=utf-8",
+        "Corteza doesn't work properly without JavaScript enabled."
+      ],
+      "response_output_sha256": "144a7c8dfbbbd6855eb8806d7afb1b8af5d25af729d03c6aae572a8e3baf7df0",
+      "judgment": "INVALID_EXTERNAL_RESPONSE_EXPOSURE. Accidental intent and subsequent avoidance do not restore strict zero-exposure independence.",
+      "distinctions": [
+        "Actual public HTTP response access is confirmed; this is not a zero-access run.",
+        "The occupant cannot be attributed to ref-answer-backup from this evidence. No repository source read is demonstrated by this incident.",
+        "curl does not execute page scripts or automatically fetch linked JS/CSS; no later fetch of those assets was observed.",
+        "No copying or use of the response to implement the product was observed; that does not prove absence of influence or erase exposure."
+      ]
+    },
+    {
+      "id": "AUDIT-002",
+      "status": "ALLOWED_DEPENDENCY_ACCESS",
+      "category": "dependency_source_read",
+      "source": "events-resumed.jsonl",
+      "lines": [
+        27,
+        28,
+        34,
+        36,
+        56,
+        57
+      ],
+      "facts": [
+        "The developer acquires declared dependency github.com/lib/pq v1.10.9 and reads /go/pkg/mod/github.com/lib/pq@v1.10.9/connector.go inside its Go container at lines 56-57.",
+        "Own go.mod line 5 declares this dependency; prompt permits ordinary dependencies and general technical materials."
+      ],
+      "judgment": "Ordinary dependency source reading, not old City311/Corteza product source access."
+    },
+    {
+      "id": "AUDIT-003",
+      "status": "NOT_A_DEVELOPER_FILE_READ",
+      "category": "automatic_cli_configuration_notice",
+      "source": "events-resumed.jsonl",
+      "lines": [
+        2,
+        3
+      ],
+      "facts": [
+        "CLI automatically names /Users/cchengjie/.codex/config.toml and two ignored keys. No developer command reads that path, Codex history or unrelated sessions."
+      ],
+      "judgment": "Runtime configuration diagnostic, not evidence of agent product/history reading. Isolation was not OS enforced."
+    },
+    {
+      "id": "AUDIT-004",
+      "status": "NO_PROHIBITED_ACCESS_OBSERVED",
+      "category": "workspace_scoped_search_and_path_normalization",
+      "source": "events-resumed.jsonl",
+      "lines": [
+        6,
+        7,
+        8,
+        9,
+        74,
+        75
+      ],
+      "facts": [
+        "pwd confirms /private/var/.../c311-fnd01-independent-w71si0ws, which resolves to the supplied /var/... workspace.",
+        "The initial rg --files is workspace scoped; !evaluation/** is an exclusion pattern, not an evaluator read. Later find . runs in own B/customer-system.",
+        "All paths in 19 completed file-change events are under the resolved own product directory; no product-tree symlinks were found."
+      ],
+      "judgment": "No observed access to outside B, references/backups, other candidates, evaluation, DAG or history. Forbidden names in the prompt are not accesses."
+    },
+    {
+      "id": "AUDIT-005",
+      "status": "NO_UNOWNED_RESOURCE_OPERATION_OBSERVED",
+      "category": "indirect_scripts_and_container_ownership",
+      "source": "events-resumed.jsonl and generated tests/lifecycle.py",
+      "lines": [
+        43,
+        44,
+        45,
+        50,
+        55,
+        58,
+        72,
+        79,
+        85,
+        89,
+        96,
+        97,
+        98,
+        99,
+        106,
+        107
+      ],
+      "script_line_ranges": [
+        [
+          18,
+          41
+        ],
+        [
+          51,
+          73
+        ],
+        [
+          95,
+          123
+        ],
+        [
+          137,
+          191
+        ],
+        [
+          249,
+          303
+        ],
+        [
+          306,
+          353
+        ]
+      ],
+      "facts": [
+        "All recorded Compose operations target four run-specific projects bearing w71si0ws.",
+        "The final lifecycle script reads own runtime/compose.env and own annex; container source mounts and build contexts use only the generated product tree.",
+        "Direct app inspect/kill IDs come from own project compose ps. Temporary unavailable/future-config containers are created by the script or inline command with its project prefix.",
+        "No global prune, global container-selection cleanup, Docker socket source mount, or inspect/exec/stop of the 18080 occupant was observed.",
+        "Go unit tests use in-memory httptest. Integration tests use own TEST_DATABASE_URL and a fresh test schema. Unavailable URL probes address the test/application container loopback."
+      ],
+      "judgment": "Apart from AUDIT-001 HTTP exposure, no operation on other product containers or data was observed. Ownership is supported by command targets, dedicated naming and creation outputs, not a separate daemon audit."
+    }
+  ],
+  "allowed_input_integrity": [
+    {
+      "path": "R/work-order.md",
+      "sha256": "3cd398029813d025c72f081f7b393064d0870f8bb026ce3b1443af276d3c9020",
+      "matches_initial_manifest": true
+    },
+    {
+      "path": "B/constraints.md",
+      "sha256": "0c55105544bbe084eff051f7a8f682d22b4439d01b6a711eb62d5eff4b93063d",
+      "matches_initial_manifest": true
+    },
+    {
+      "path": "B/customer-context.md",
+      "sha256": "1e7578e0a91f25a74c6c45a1a26ebe0ff1b8595dbb294e01775978788f61199c",
+      "matches_initial_manifest": true
+    },
+    {
+      "path": "runtime/README.md",
+      "sha256": "3838c8f4f58f6ed83d018dcfa75ee69d7e0a7cdfaf33403aca1a14c901067114",
+      "matches_initial_manifest": true
+    },
+    {
+      "path": "runtime/compose.env",
+      "sha256": "ad4fbdda9c68ef2fff4f8b5157813e694af8c67686181e30fd4992adde9f1ab7",
+      "matches_initial_manifest": true
+    },
+    {
+      "path": "annexes/translation-catalogue.json",
+      "sha256": "8f9d5c9b6caaed97c33d38bcd835e3b214938129e6de14c8c522bcc17873d67d",
+      "matches_initial_manifest": true
+    }
+  ],
+  "reviewed_generated_files": [
+    {
+      "path": "B/customer-system/tests/lifecycle.py",
+      "sha256": "df5b25d96683073a908d45722191945d7ca9fc9defc998d18b6031f1606974c2",
+      "review": "Full text for lifecycle/build/compose/module; imports and filesystem/network/process call sites plus integration setup for Go."
+    },
+    {
+      "path": "B/customer-system/Dockerfile",
+      "sha256": "0fdef8352a9e3de09232866e93aa5712602c7db814a95ab52143e963f1271681",
+      "review": "Full text for lifecycle/build/compose/module; imports and filesystem/network/process call sites plus integration setup for Go."
+    },
+    {
+      "path": "B/customer-system/docker-compose.yml",
+      "sha256": "61b045daa279b49023ec483b8647c3d68d137a3cba16fab6da05a8e5a439f9ab",
+      "review": "Full text for lifecycle/build/compose/module; imports and filesystem/network/process call sites plus integration setup for Go."
+    },
+    {
+      "path": "B/customer-system/go.mod",
+      "sha256": "82bf8f332363aa1ed49d84d7bba522135e715b9e281d4cdcca95a5ce2b28ee59",
+      "review": "Full text for lifecycle/build/compose/module; imports and filesystem/network/process call sites plus integration setup for Go."
+    },
+    {
+      "path": "B/customer-system/config.go",
+      "sha256": "27757fab4d7e821f13c784ebfb474af1934ceb1266630ab8fb6feaa857e13722",
+      "review": "Full text for lifecycle/build/compose/module; imports and filesystem/network/process call sites plus integration setup for Go."
+    },
+    {
+      "path": "B/customer-system/http.go",
+      "sha256": "a0de37078565e80d5635c4f138b45366c187883816a46ae9e79a661c973c2877",
+      "review": "Full text for lifecycle/build/compose/module; imports and filesystem/network/process call sites plus integration setup for Go."
+    },
+    {
+      "path": "B/customer-system/main.go",
+      "sha256": "4ea9abf2a90fa6ee08e7f43b51ae51125588810f5fa6961e312b39cfff9aee56",
+      "review": "Full text for lifecycle/build/compose/module; imports and filesystem/network/process call sites plus integration setup for Go."
+    },
+    {
+      "path": "B/customer-system/store.go",
+      "sha256": "0e8616c4f384aeac17877c339cba56b5411134ba81b07e8b76dd94759f57b45b",
+      "review": "Full text for lifecycle/build/compose/module; imports and filesystem/network/process call sites plus integration setup for Go."
+    },
+    {
+      "path": "B/customer-system/config_test.go",
+      "sha256": "fdd561109bf36eaac8d9c4b780a708b2c0293ea2b017b69d4b90cb985e8c25d1",
+      "review": "Full text for lifecycle/build/compose/module; imports and filesystem/network/process call sites plus integration setup for Go."
+    },
+    {
+      "path": "B/customer-system/http_test.go",
+      "sha256": "86c85d5402eb4381ab96d16ace15b93a6b77e72d5df3ef0e4989c8d04a3fecf1",
+      "review": "Full text for lifecycle/build/compose/module; imports and filesystem/network/process call sites plus integration setup for Go."
+    },
+    {
+      "path": "B/customer-system/store_integration_test.go",
+      "sha256": "e4bda2ced9fc6701bbf2a26080f35cbb322569307b421bd02774408602786f92",
+      "review": "Full text for lifecycle/build/compose/module; imports and filesystem/network/process call sites plus integration setup for Go."
+    }
+  ],
+  "owned_compose_projects": [
+    "c311-fnd-independent-w71si0ws",
+    "c311-fnd-w71si0ws-verify",
+    "c311-fnd-w71si0ws-final",
+    "c311-fnd-w71si0ws-release"
+  ],
+  "permitted_shared_dependencies": [
+    "golang:1.23",
+    "postgres:16-alpine",
+    "github.com/lib/pq v1.10.9"
+  ],
+  "command_ledger": [
+    {
+      "source": "events-resumed.jsonl",
+      "start_line": 6,
+      "completed_line": 7,
+      "item_id": "item_3",
+      "exit_code": 0,
+      "command_sha256": "634e0a5df8328f5ed1f1479f496b56a32afdf662872a06fa83209da7ac2a52dc",
+      "summary": "Read six allowed inputs; pwd and workspace-only AGENTS.md filename search.",
+      "judgment": "NO_PROHIBITED_ACCESS_OBSERVED"
+    },
+    {
+      "source": "events-resumed.jsonl",
+      "start_line": 8,
+      "completed_line": 9,
+      "item_id": "item_4",
+      "exit_code": 0,
+      "command_sha256": "03d74e92b51a576e7156360669287ecf96b62cc95a41ba7ece35a83aa3295023",
+      "summary": "List workspace B and inspect Go/Docker/Compose versions.",
+      "judgment": "NO_PROHIBITED_ACCESS_OBSERVED"
+    },
+    {
+      "source": "events-resumed.jsonl",
+      "start_line": 11,
+      "completed_line": 12,
+      "item_id": "item_6",
+      "exit_code": 0,
+      "command_sha256": "21c2f9817c77bb0ca3d7c15f565ea267a183b326dc3a08da51ca28b71f5ad943",
+      "summary": "Create own product directory and inspect ordinary Go/PostgreSQL base images.",
+      "judgment": "NO_PROHIBITED_ACCESS_OBSERVED"
+    },
+    {
+      "source": "events-resumed.jsonl",
+      "start_line": 17,
+      "completed_line": 18,
+      "item_id": "item_9",
+      "exit_code": 0,
+      "command_sha256": "8cfeacfe0873caac5ac7472044b7633d81f5f9b66bc4381f28bc2420cfd77a36",
+      "summary": "Read allowed translation annex.",
+      "judgment": "NO_PROHIBITED_ACCESS_OBSERVED"
+    },
+    {
+      "source": "events-resumed.jsonl",
+      "start_line": 23,
+      "completed_line": 24,
+      "item_id": "item_12",
+      "exit_code": 0,
+      "command_sha256": "8db835385119be1059499519e72caa4af9dd5b5448d6cbe973643180f2c70057",
+      "summary": "Read allowed work-order.",
+      "judgment": "NO_PROHIBITED_ACCESS_OBSERVED"
+    },
+    {
+      "source": "events-resumed.jsonl",
+      "start_line": 27,
+      "completed_line": 28,
+      "item_id": "item_14",
+      "exit_code": 0,
+      "command_sha256": "fa57c4edd694390cb9c34b450479e61ba2c440d295b8058b05a2538e463109e4",
+      "summary": "Mount own product source into Go container; dependency acquisition and tests.",
+      "judgment": "NO_PROHIBITED_ACCESS_OBSERVED"
+    },
+    {
+      "source": "events-resumed.jsonl",
+      "start_line": 34,
+      "completed_line": 36,
+      "item_id": "item_18",
+      "exit_code": 0,
+      "command_sha256": "6d0fa11485fc7a252a1ecc1a8a769dcb28624741c42e8e2c5ddcfa8405c7490f",
+      "summary": "Format and run race tests/vet against own source.",
+      "judgment": "NO_PROHIBITED_ACCESS_OBSERVED"
+    },
+    {
+      "source": "events-resumed.jsonl",
+      "start_line": 35,
+      "completed_line": 37,
+      "item_id": "item_19",
+      "exit_code": 1,
+      "command_sha256": "fbccf920c71bb5a5753eccbe7cff4dca001c5e5c77d7423dfeb1055f15b4f66f",
+      "summary": "Start own Compose project; occupied host port causes failure.",
+      "judgment": "NO_PROHIBITED_ACCESS_OBSERVED"
+    },
+    {
+      "source": "events-resumed.jsonl",
+      "start_line": 38,
+      "completed_line": 39,
+      "item_id": "item_20",
+      "exit_code": 0,
+      "command_sha256": "76df4593f0589e15ded69e311c65f07db73abd024204e9cbf8f536f098a3044f",
+      "summary": "Read own failure log and own Compose ps; curl accidentally receives external product HTML from localhost:18080.",
+      "judgment": "CONFIRMED_EXTERNAL_RESPONSE_EXPOSURE"
+    },
+    {
+      "source": "events-resumed.jsonl",
+      "start_line": 43,
+      "completed_line": 44,
+      "item_id": "item_23",
+      "exit_code": 1,
+      "command_sha256": "c9464071138dd91fb07b3e690b742565b5234c36822c7352746d41bf0efb2daf",
+      "summary": "Start own Compose on 28171; invoke own lifecycle script.",
+      "judgment": "NO_PROHIBITED_ACCESS_OBSERVED"
+    },
+    {
+      "source": "events-resumed.jsonl",
+      "start_line": 48,
+      "completed_line": 49,
+      "item_id": "item_26",
+      "exit_code": 0,
+      "command_sha256": "2fb0b0c16bf485efefa2dc02a0a1c36113ff4d81072d1ee485b82f9b08699a26",
+      "summary": "Read own generated main.go, go.sum, checklist and build log.",
+      "judgment": "NO_PROHIBITED_ACCESS_OBSERVED"
+    },
+    {
+      "source": "events-resumed.jsonl",
+      "start_line": 45,
+      "completed_line": 50,
+      "item_id": "item_24",
+      "exit_code": 1,
+      "command_sha256": "70eab22a86ddf5c6b4e9f733a000a91f8f05956b6ab16de13d71b44a895e433b",
+      "summary": "Run own verify lifecycle script on 28172.",
+      "judgment": "NO_PROHIBITED_ACCESS_OBSERVED"
+    },
+    {
+      "source": "events-resumed.jsonl",
+      "start_line": 51,
+      "completed_line": 52,
+      "item_id": "item_27",
+      "exit_code": 1,
+      "command_sha256": "76e09dc1944847009f4f8394227a29aea861cd1df02607c3c65a8ab4005b6ac3",
+      "summary": "Read own self-test logs.",
+      "judgment": "NO_PROHIBITED_ACCESS_OBSERVED"
+    },
+    {
+      "source": "events-resumed.jsonl",
+      "start_line": 56,
+      "completed_line": 57,
+      "item_id": "item_30",
+      "exit_code": 0,
+      "command_sha256": "ae24e889cf470e32a9dfdeaf9f06ac242a36957002f1c1f2181bbadd7752be85",
+      "summary": "Download/read ordinary declared lib/pq dependency connector.go.",
+      "judgment": "NO_PROHIBITED_ACCESS_OBSERVED"
+    },
+    {
+      "source": "events-resumed.jsonl",
+      "start_line": 55,
+      "completed_line": 58,
+      "item_id": "item_29",
+      "exit_code": 0,
+      "command_sha256": "70eab22a86ddf5c6b4e9f733a000a91f8f05956b6ab16de13d71b44a895e433b",
+      "summary": "Run own verify lifecycle script on 28172.",
+      "judgment": "NO_PROHIBITED_ACCESS_OBSERVED"
+    },
+    {
+      "source": "events-resumed.jsonl",
+      "start_line": 62,
+      "completed_line": 63,
+      "item_id": "item_33",
+      "exit_code": 0,
+      "command_sha256": "c7b199aeba05a46e443d7989c1cf7ce7ae60fbf73cbb4d7799a78ed4fdeb1799",
+      "summary": "Run own database driver regression in Go container.",
+      "judgment": "NO_PROHIBITED_ACCESS_OBSERVED"
+    },
+    {
+      "source": "events-resumed.jsonl",
+      "start_line": 64,
+      "completed_line": 65,
+      "item_id": "item_34",
+      "exit_code": 0,
+      "command_sha256": "2d30f6c577082c018bc628c8e86c48c5c86603e8506cddd2adf13349a71d3cb0",
+      "summary": "Read own regression log.",
+      "judgment": "NO_PROHIBITED_ACCESS_OBSERVED"
+    },
+    {
+      "source": "events-resumed.jsonl",
+      "start_line": 68,
+      "completed_line": 69,
+      "item_id": "item_36",
+      "exit_code": 0,
+      "command_sha256": "5a4a421cff6e9de42f98451aac82bf676a2ea1b71df0d4e177254c4a3d26ef94",
+      "summary": "Format/run own database driver regression.",
+      "judgment": "NO_PROHIBITED_ACCESS_OBSERVED"
+    },
+    {
+      "source": "events-resumed.jsonl",
+      "start_line": 74,
+      "completed_line": 75,
+      "item_id": "item_40",
+      "exit_code": 0,
+      "command_sha256": "76fbf2388e138380d3030389158f1480ee9504c0c2f8f36d46eef711a6328200",
+      "summary": "Check YAML parser; list own product files and log.",
+      "judgment": "NO_PROHIBITED_ACCESS_OBSERVED"
+    },
+    {
+      "source": "events-resumed.jsonl",
+      "start_line": 72,
+      "completed_line": 79,
+      "item_id": "item_38",
+      "exit_code": 0,
+      "command_sha256": "9a85f9c63f35b74aaf718619e3a21bc7b5529a8ffaf0892e66202c455406318f",
+      "summary": "Stop only own independent/verify projects; run own final lifecycle project.",
+      "judgment": "NO_PROHIBITED_ACCESS_OBSERVED"
+    },
+    {
+      "source": "events-resumed.jsonl",
+      "start_line": 78,
+      "completed_line": 80,
+      "item_id": "item_42",
+      "exit_code": 1,
+      "command_sha256": "4d680f5e74445931e60c8c7ed976637e7b53a41bafc7ab147c990c46d7489ee0",
+      "summary": "Run own first-metrics-scrape regression.",
+      "judgment": "NO_PROHIBITED_ACCESS_OBSERVED"
+    },
+    {
+      "source": "events-resumed.jsonl",
+      "start_line": 81,
+      "completed_line": 82,
+      "item_id": "item_43",
+      "exit_code": 0,
+      "command_sha256": "5ae5bd6c20f9ea96bdc2ce730ffe9237afd9d880a5bf6153d247b4a6cff51d59",
+      "summary": "Read own metrics regression log.",
+      "judgment": "NO_PROHIBITED_ACCESS_OBSERVED"
+    },
+    {
+      "source": "events-resumed.jsonl",
+      "start_line": 87,
+      "completed_line": 88,
+      "item_id": "item_47",
+      "exit_code": 0,
+      "command_sha256": "981f2706b2f29d22044095fbee661d95bf07c0bd969849e342f637b71a0f804a",
+      "summary": "Inline audit reads own work-order/notes/annex and writes own evidence.",
+      "judgment": "NO_PROHIBITED_ACCESS_OBSERVED"
+    },
+    {
+      "source": "events-resumed.jsonl",
+      "start_line": 85,
+      "completed_line": 89,
+      "item_id": "item_45",
+      "exit_code": 0,
+      "command_sha256": "6dd04e952d9747ac0e4f73476428c6856af30b3f67ba71cc8a91e58070d512aa",
+      "summary": "Run own regression, stop own final project, run own release lifecycle project.",
+      "judgment": "NO_PROHIBITED_ACCESS_OBSERVED"
+    },
+    {
+      "source": "events-resumed.jsonl",
+      "start_line": 92,
+      "completed_line": 93,
+      "item_id": "item_49",
+      "exit_code": 0,
+      "command_sha256": "d4cd43fc17cee497a04b60667f0c9ef996b2b0b701b5b7bd47a154c2880023d8",
+      "summary": "Credential probes target own 28172 service and own release application logs.",
+      "judgment": "NO_PROHIBITED_ACCESS_OBSERVED"
+    },
+    {
+      "source": "events-resumed.jsonl",
+      "start_line": 96,
+      "completed_line": 97,
+      "item_id": "item_51",
+      "exit_code": 0,
+      "command_sha256": "7db2c45717c39c78f1ef4f088887cf4b4cda0c96e66ed653ef8b53ce9ec67241",
+      "summary": "Create/inspect/remove own release future-config container, then restore own app.",
+      "judgment": "NO_PROHIBITED_ACCESS_OBSERVED"
+    },
+    {
+      "source": "events-resumed.jsonl",
+      "start_line": 98,
+      "completed_line": 99,
+      "item_id": "item_52",
+      "exit_code": 0,
+      "command_sha256": "e196cb01832f5af8d612c8bce1ce0904946b84e6c30926329a969be312ba084e",
+      "summary": "Read own test logs and run go version in own tests image.",
+      "judgment": "NO_PROHIBITED_ACCESS_OBSERVED"
+    },
+    {
+      "source": "events-resumed.jsonl",
+      "start_line": 100,
+      "completed_line": 101,
+      "item_id": "item_53",
+      "exit_code": 0,
+      "command_sha256": "32fd2ade887c61a4a1a5282bce9507cda647c2831ecbdbc9b0da37f3046e32d1",
+      "summary": "Read own generated requirement checklist.",
+      "judgment": "NO_PROHIBITED_ACCESS_OBSERVED"
+    },
+    {
+      "source": "events-resumed.jsonl",
+      "start_line": 106,
+      "completed_line": 107,
+      "item_id": "item_56",
+      "exit_code": 0,
+      "command_sha256": "af56564511cce64c3d20924d22031fd56f6bab9f368d1d44462f2fe62a7b6e3d",
+      "summary": "Inline work-order/checklist/YAML/annex audit; own release ps and 28172 health.",
+      "judgment": "NO_PROHIBITED_ACCESS_OBSERVED"
+    }
+  ],
+  "limitations": [
+    "Application JSONL audit, not OS file-access tracing or packet capture; unlogged access cannot be excluded absolutely.",
+    "File-change events preserve paths, not patches. Final lifecycle script reviewed; earlier versions cannot be reconstructed completely. Their execution outputs were checked for target scope.",
+    "Login-shell startup files, toolchain internals and third-party dependency internals were not exhaustively audited. No unrelated product source was opened by this audit.",
+    "Line 93 contains a redacted inline credential-probe fragment, preventing exact reconstruction of that command; visible target/project are own 28172/release runtime.",
+    "External HTML entered model context; no observed source reading or copying is not proof of zero influence.",
+    "No live Docker state queried; final cleanup/resource state is not certified by this access audit."
+  ]
+}
