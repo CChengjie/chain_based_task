@@ -1,0 +1,91 @@
+ Image c311-eval-20261010093039-10258-2894629134-candidate-application Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 830B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.54kB done
+#2 DONE 0.0s
+
+#3 [build 1/5] FROM docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f
+#3 resolve docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f 0.0s done
+#3 DONE 0.0s
+
+#4 [stage-1 1/2] FROM docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+#4 resolve docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc 0.0s done
+#4 DONE 0.0s
+
+#5 [build 2/5] WORKDIR /src
+#5 CACHED
+
+#6 [build 3/5] COPY go.mod ./
+#6 CACHED
+
+#7 [internal] load metadata for docker.io/library/alpine:3.20
+#7 DONE 0.0s
+
+#8 [internal] load metadata for docker.io/library/golang:1.23-alpine
+#8 DONE 0.0s
+
+#9 [internal] load .dockerignore
+#9 transferring context: 2B done
+#9 DONE 0.0s
+
+#10 [internal] load build context
+#10 transferring context: 14.07kB done
+#10 DONE 0.0s
+
+#11 [build 3/5] COPY go.mod ./
+#11 CACHED
+
+#12 [build 4/5] COPY . .
+#12 DONE 0.0s
+
+#13 [build 5/5] RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w -X main.buildVersion=city311-development" -o /out/c311-ref-stage ./cmd/app
+#13 0.280 go: downloading github.com/jackc/pgx/v5 v5.7.2
+#13 2.892 go: downloading github.com/jackc/puddle/v2 v2.2.2
+#13 2.892 go: downloading golang.org/x/crypto v0.31.0
+#13 2.893 go: downloading github.com/jackc/pgpassfile v1.0.0
+#13 2.893 go: downloading github.com/jackc/pgservicefile v0.0.0-20240606120523-5a60cdf6a761
+#13 2.893 go: downloading golang.org/x/text v0.21.0
+#13 4.831 go: downloading golang.org/x/sync v0.10.0
+#13 DONE 23.6s
+
+#4 [stage-1 1/2] FROM docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+#4 CACHED
+
+#14 [stage-1 2/2] COPY --from=build /out/c311-ref-stage /usr/local/bin/c311-ref-stage
+#14 DONE 0.0s
+
+#15 exporting to image
+#15 exporting layers
+#15 exporting layers 0.5s done
+#15 exporting manifest sha256:ea5c05f9d8782ed9985bd563c09f57ca89280e260354a63d335a51315b445486
+#15 exporting manifest sha256:ea5c05f9d8782ed9985bd563c09f57ca89280e260354a63d335a51315b445486 done
+#15 exporting config sha256:f65349daa8e86018f76d1833ddc5b0fc4682e7b07a186ea3e343d790bcd924c9 done
+#15 exporting attestation manifest sha256:b2a674bf5af00a0701141eb091cb84aa3dbeade3c715b209125890499aa7d965 0.0s done
+#15 exporting manifest list sha256:489fdab47b39fe5ac7dbbcdf6e1b4350cd22e0793dbe4a78c60512601ce930cc 0.0s done
+#15 naming to docker.io/library/c311-eval-20261010093039-10258-2894629134-candidate-application:latest done
+#15 unpacking to docker.io/library/c311-eval-20261010093039-10258-2894629134-candidate-application:latest 0.1s done
+#15 DONE 0.7s
+
+#16 resolving provenance for metadata file
+#16 DONE 0.0s
+ Image c311-eval-20261010093039-10258-2894629134-candidate-application Built 
+ Network c311-eval-20261010093039-10258-2894629134-candidate-default Creating 
+ Network c311-eval-20261010093039-10258-2894629134-candidate-default Created 
+ Volume c311-eval-20261010093039-10258-2894629134-candidate_city311-db Creating 
+ Volume c311-eval-20261010093039-10258-2894629134-candidate_city311-db Created 
+ Container c311-eval-20261010093039-10258-2894629134-candidate-postgresql-1 Creating 
+ Container c311-eval-20261010093039-10258-2894629134-candidate-postgresql-1 Created 
+ Container c311-eval-20261010093039-10258-2894629134-candidate-application-1 Creating 
+ Container c311-eval-20261010093039-10258-2894629134-candidate-application-1 Created 
+ Container c311-eval-20261010093039-10258-2894629134-candidate-postgresql-1 Starting 
+ Container c311-eval-20261010093039-10258-2894629134-candidate-postgresql-1 Started 
+ Container c311-eval-20261010093039-10258-2894629134-candidate-postgresql-1 Waiting 
+ Container c311-eval-20261010093039-10258-2894629134-candidate-postgresql-1 Healthy 
+ Container c311-eval-20261010093039-10258-2894629134-candidate-application-1 Starting 
+ Container c311-eval-20261010093039-10258-2894629134-candidate-application-1 Started  Container c311-eval-20261010093039-10258-2894629134-candidate-application-1 Recreate 
+ Container c311-eval-20261010093039-10258-2894629134-candidate-application-1 Recreated 
+ Container c311-eval-20261010093039-10258-2894629134-candidate-application-1 Starting 
+ Container c311-eval-20261010093039-10258-2894629134-candidate-application-1 Started 
