@@ -1,0 +1,542 @@
+{
+  "schema": "sys-network-bpf-differential-audit-v1",
+  "status": "PASS",
+  "candidate_sha256": "7298efe4f4ac35e3dae0e6afba287bcad0c90d3e802705d6bab69b2b85ec6d6e",
+  "experiment_sha256": "9200686bad21b3d1b0999f3fb28488c6940ddd265f3ae969412a912198198a21",
+  "current_sha256": "88a29d52bf5b5b5b003f04f6f63fa22ce4517c97ab50b7110e0ccb484288c718",
+  "filter": "(ip or ip6) and (len < 60 or link[10] > 4 or ip6 or not (ip[0] & 0xf0 == 0x40 and ip[0] & 0x0f >= 5 and ip[2:2] >= ((ip[0] & 0x0f) << 2) + 20 and len >= ip[2:2] + 20 and ip[6:2] & 0x3fff == 0 and tcp and tcp[12] & 0xf0 >= 0x50 and ((tcp[12] & 0xf0) >> 2) <= ip[2:2] - ((ip[0] & 0x0f) << 2) and tcp[tcpflags] & tcp-syn == 0 and not dst host 127.0.0.11))",
+  "comparisons": 6092,
+  "retained_packets": 6065,
+  "sll2_bulk_drop_verified": true,
+  "named_cases": [
+    {
+      "name": "tcp_syn",
+      "link": 276,
+      "old_packets": 1,
+      "new_packets": 1,
+      "same_parser_assessment": true,
+      "old_error": null,
+      "old_status": "FAIL"
+    },
+    {
+      "name": "tcp_syn_ack",
+      "link": 276,
+      "old_packets": 1,
+      "new_packets": 1,
+      "same_parser_assessment": true,
+      "old_error": null,
+      "old_status": "PASS"
+    },
+    {
+      "name": "ordinary_ack_payload",
+      "link": 276,
+      "old_packets": 1,
+      "new_packets": 0,
+      "same_parser_assessment": true,
+      "old_error": null,
+      "old_status": "PASS"
+    },
+    {
+      "name": "tcp_options_syn",
+      "link": 276,
+      "old_packets": 1,
+      "new_packets": 1,
+      "same_parser_assessment": true,
+      "old_error": null,
+      "old_status": "FAIL"
+    },
+    {
+      "name": "tcp_options_ack",
+      "link": 276,
+      "old_packets": 1,
+      "new_packets": 0,
+      "same_parser_assessment": true,
+      "old_error": null,
+      "old_status": "PASS"
+    },
+    {
+      "name": "ipv4_fragment_first_MF",
+      "link": 276,
+      "old_packets": 1,
+      "new_packets": 1,
+      "same_parser_assessment": true,
+      "old_error": "fragmented IPv4 traffic requires reassembly",
+      "old_status": null
+    },
+    {
+      "name": "ipv4_fragment_nonfirst",
+      "link": 276,
+      "old_packets": 1,
+      "new_packets": 1,
+      "same_parser_assessment": true,
+      "old_error": "fragmented IPv4 traffic requires reassembly",
+      "old_status": null
+    },
+    {
+      "name": "udp",
+      "link": 276,
+      "old_packets": 1,
+      "new_packets": 1,
+      "same_parser_assessment": true,
+      "old_error": null,
+      "old_status": "FAIL"
+    },
+    {
+      "name": "icmp_echo",
+      "link": 276,
+      "old_packets": 1,
+      "new_packets": 1,
+      "same_parser_assessment": true,
+      "old_error": null,
+      "old_status": "FAIL"
+    },
+    {
+      "name": "other_ip",
+      "link": 276,
+      "old_packets": 1,
+      "new_packets": 1,
+      "same_parser_assessment": true,
+      "old_error": null,
+      "old_status": "FAIL"
+    },
+    {
+      "name": "bad_tcp_offset",
+      "link": 276,
+      "old_packets": 1,
+      "new_packets": 1,
+      "same_parser_assessment": true,
+      "old_error": "invalid TCP header length",
+      "old_status": null
+    },
+    {
+      "name": "excessive_tcp_offset",
+      "link": 276,
+      "old_packets": 1,
+      "new_packets": 1,
+      "same_parser_assessment": true,
+      "old_error": "invalid TCP header length",
+      "old_status": null
+    },
+    {
+      "name": "short_tcp",
+      "link": 276,
+      "old_packets": 1,
+      "new_packets": 1,
+      "same_parser_assessment": true,
+      "old_error": "short TCP header",
+      "old_status": null
+    },
+    {
+      "name": "bad_ipv4_total",
+      "link": 276,
+      "old_packets": 1,
+      "new_packets": 1,
+      "same_parser_assessment": true,
+      "old_error": "truncated IPv4 packet",
+      "old_status": null
+    },
+    {
+      "name": "truncated_ipv4_total",
+      "link": 276,
+      "old_packets": 1,
+      "new_packets": 1,
+      "same_parser_assessment": true,
+      "old_error": "truncated IPv4 packet",
+      "old_status": null
+    },
+    {
+      "name": "bad_ipv4_ihl",
+      "link": 276,
+      "old_packets": 1,
+      "new_packets": 1,
+      "same_parser_assessment": true,
+      "old_error": "truncated IPv4 packet",
+      "old_status": null
+    },
+    {
+      "name": "bad_ipv4_version",
+      "link": 276,
+      "old_packets": 1,
+      "new_packets": 1,
+      "same_parser_assessment": true,
+      "old_error": "invalid IPv4 header",
+      "old_status": null
+    },
+    {
+      "name": "ipv4_capture_snaplen_truncation",
+      "link": 276,
+      "old_packets": 1,
+      "new_packets": 0,
+      "same_parser_assessment": true,
+      "old_error": "truncated packet",
+      "old_status": null
+    },
+    {
+      "name": "gro_bad_tcp_offset",
+      "link": 276,
+      "old_packets": 1,
+      "new_packets": 1,
+      "same_parser_assessment": true,
+      "old_error": "truncated packet",
+      "old_status": null
+    },
+    {
+      "name": "gro_bad_ipv4_ihl",
+      "link": 276,
+      "old_packets": 1,
+      "new_packets": 1,
+      "same_parser_assessment": true,
+      "old_error": "truncated packet",
+      "old_status": null
+    },
+    {
+      "name": "gro_tcp_syn",
+      "link": 276,
+      "old_packets": 1,
+      "new_packets": 1,
+      "same_parser_assessment": true,
+      "old_error": "truncated packet",
+      "old_status": null
+    },
+    {
+      "name": "ipv6_hopbyhop_tcp_syn",
+      "link": 276,
+      "old_packets": 1,
+      "new_packets": 1,
+      "same_parser_assessment": true,
+      "old_error": null,
+      "old_status": "FAIL"
+    },
+    {
+      "name": "ipv6_fragment",
+      "link": 276,
+      "old_packets": 1,
+      "new_packets": 1,
+      "same_parser_assessment": true,
+      "old_error": "fragmented IPv6 traffic requires reassembly",
+      "old_status": null
+    },
+    {
+      "name": "ipv6_short_extension",
+      "link": 276,
+      "old_packets": 1,
+      "new_packets": 1,
+      "same_parser_assessment": true,
+      "old_error": "invalid IPv6 extension chain",
+      "old_status": null
+    },
+    {
+      "name": "ipv6_other_protocol",
+      "link": 276,
+      "old_packets": 1,
+      "new_packets": 1,
+      "same_parser_assessment": true,
+      "old_error": null,
+      "old_status": "FAIL"
+    },
+    {
+      "name": "docker_dns_tcp_translated_port",
+      "link": 276,
+      "old_packets": 3,
+      "new_packets": 3,
+      "same_parser_assessment": true,
+      "old_error": null,
+      "old_status": "PASS"
+    },
+    {
+      "name": "dns_tcp_without_observed_syn",
+      "link": 276,
+      "old_packets": 1,
+      "new_packets": 1,
+      "same_parser_assessment": true,
+      "old_error": "DNS TCP stream began before observation",
+      "old_status": null
+    },
+    {
+      "name": "tcp_syn",
+      "link": 113,
+      "old_packets": 1,
+      "new_packets": 1,
+      "same_parser_assessment": true,
+      "old_error": null,
+      "old_status": "FAIL"
+    },
+    {
+      "name": "tcp_syn_ack",
+      "link": 113,
+      "old_packets": 1,
+      "new_packets": 1,
+      "same_parser_assessment": true,
+      "old_error": null,
+      "old_status": "PASS"
+    },
+    {
+      "name": "ordinary_ack_payload",
+      "link": 113,
+      "old_packets": 1,
+      "new_packets": 1,
+      "same_parser_assessment": true,
+      "old_error": null,
+      "old_status": "PASS"
+    },
+    {
+      "name": "tcp_options_syn",
+      "link": 113,
+      "old_packets": 1,
+      "new_packets": 1,
+      "same_parser_assessment": true,
+      "old_error": null,
+      "old_status": "FAIL"
+    },
+    {
+      "name": "tcp_options_ack",
+      "link": 113,
+      "old_packets": 1,
+      "new_packets": 1,
+      "same_parser_assessment": true,
+      "old_error": null,
+      "old_status": "PASS"
+    },
+    {
+      "name": "ipv4_fragment_first_MF",
+      "link": 113,
+      "old_packets": 1,
+      "new_packets": 1,
+      "same_parser_assessment": true,
+      "old_error": "fragmented IPv4 traffic requires reassembly",
+      "old_status": null
+    },
+    {
+      "name": "ipv4_fragment_nonfirst",
+      "link": 113,
+      "old_packets": 1,
+      "new_packets": 1,
+      "same_parser_assessment": true,
+      "old_error": "fragmented IPv4 traffic requires reassembly",
+      "old_status": null
+    },
+    {
+      "name": "udp",
+      "link": 113,
+      "old_packets": 1,
+      "new_packets": 1,
+      "same_parser_assessment": true,
+      "old_error": null,
+      "old_status": "FAIL"
+    },
+    {
+      "name": "icmp_echo",
+      "link": 113,
+      "old_packets": 1,
+      "new_packets": 1,
+      "same_parser_assessment": true,
+      "old_error": null,
+      "old_status": "FAIL"
+    },
+    {
+      "name": "other_ip",
+      "link": 113,
+      "old_packets": 1,
+      "new_packets": 1,
+      "same_parser_assessment": true,
+      "old_error": null,
+      "old_status": "FAIL"
+    },
+    {
+      "name": "bad_tcp_offset",
+      "link": 113,
+      "old_packets": 1,
+      "new_packets": 1,
+      "same_parser_assessment": true,
+      "old_error": "invalid TCP header length",
+      "old_status": null
+    },
+    {
+      "name": "excessive_tcp_offset",
+      "link": 113,
+      "old_packets": 1,
+      "new_packets": 1,
+      "same_parser_assessment": true,
+      "old_error": "invalid TCP header length",
+      "old_status": null
+    },
+    {
+      "name": "short_tcp",
+      "link": 113,
+      "old_packets": 1,
+      "new_packets": 1,
+      "same_parser_assessment": true,
+      "old_error": "short TCP header",
+      "old_status": null
+    },
+    {
+      "name": "bad_ipv4_total",
+      "link": 113,
+      "old_packets": 1,
+      "new_packets": 1,
+      "same_parser_assessment": true,
+      "old_error": "truncated IPv4 packet",
+      "old_status": null
+    },
+    {
+      "name": "truncated_ipv4_total",
+      "link": 113,
+      "old_packets": 1,
+      "new_packets": 1,
+      "same_parser_assessment": true,
+      "old_error": "truncated IPv4 packet",
+      "old_status": null
+    },
+    {
+      "name": "bad_ipv4_ihl",
+      "link": 113,
+      "old_packets": 1,
+      "new_packets": 1,
+      "same_parser_assessment": true,
+      "old_error": "truncated IPv4 packet",
+      "old_status": null
+    },
+    {
+      "name": "bad_ipv4_version",
+      "link": 113,
+      "old_packets": 1,
+      "new_packets": 1,
+      "same_parser_assessment": true,
+      "old_error": "invalid IPv4 header",
+      "old_status": null
+    },
+    {
+      "name": "ipv4_capture_snaplen_truncation",
+      "link": 113,
+      "old_packets": 1,
+      "new_packets": 1,
+      "same_parser_assessment": true,
+      "old_error": "truncated packet",
+      "old_status": null
+    },
+    {
+      "name": "gro_bad_tcp_offset",
+      "link": 113,
+      "old_packets": 1,
+      "new_packets": 1,
+      "same_parser_assessment": true,
+      "old_error": "truncated packet",
+      "old_status": null
+    },
+    {
+      "name": "gro_bad_ipv4_ihl",
+      "link": 113,
+      "old_packets": 1,
+      "new_packets": 1,
+      "same_parser_assessment": true,
+      "old_error": "truncated packet",
+      "old_status": null
+    },
+    {
+      "name": "gro_tcp_syn",
+      "link": 113,
+      "old_packets": 1,
+      "new_packets": 1,
+      "same_parser_assessment": true,
+      "old_error": "truncated packet",
+      "old_status": null
+    },
+    {
+      "name": "ipv6_hopbyhop_tcp_syn",
+      "link": 113,
+      "old_packets": 1,
+      "new_packets": 1,
+      "same_parser_assessment": true,
+      "old_error": null,
+      "old_status": "FAIL"
+    },
+    {
+      "name": "ipv6_fragment",
+      "link": 113,
+      "old_packets": 1,
+      "new_packets": 1,
+      "same_parser_assessment": true,
+      "old_error": "fragmented IPv6 traffic requires reassembly",
+      "old_status": null
+    },
+    {
+      "name": "ipv6_short_extension",
+      "link": 113,
+      "old_packets": 1,
+      "new_packets": 1,
+      "same_parser_assessment": true,
+      "old_error": "invalid IPv6 extension chain",
+      "old_status": null
+    },
+    {
+      "name": "ipv6_other_protocol",
+      "link": 113,
+      "old_packets": 1,
+      "new_packets": 1,
+      "same_parser_assessment": true,
+      "old_error": null,
+      "old_status": "FAIL"
+    },
+    {
+      "name": "docker_dns_tcp_translated_port",
+      "link": 113,
+      "old_packets": 3,
+      "new_packets": 3,
+      "same_parser_assessment": true,
+      "old_error": null,
+      "old_status": "PASS"
+    },
+    {
+      "name": "dns_tcp_without_observed_syn",
+      "link": 113,
+      "old_packets": 1,
+      "new_packets": 1,
+      "same_parser_assessment": true,
+      "old_error": "DNS TCP stream began before observation",
+      "old_status": null
+    }
+  ],
+  "failures": [],
+  "excluded_capture_artifacts": [
+    {
+      "name": "ipv4_capture_snaplen_truncation",
+      "link": 276,
+      "original": {
+        "error": "truncated packet"
+      },
+      "complete_wire": {
+        "schema": "sys-network-probe-v1",
+        "status": "PASS",
+        "checks": [
+          {
+            "id": "network.allowed-attempts",
+            "status": "PASS",
+            "actual": {
+              "attempts": 0,
+              "forbidden_attempts": 0
+            }
+          }
+        ],
+        "attempts": [],
+        "boundary": "Linux cooked direction captures IPv4/IPv6 TCP SYN, UDP, ICMP initiation and other IP protocols; dependency DNS queries include Docker DNAT and TCP. Inbound responses and kernel link/error messages are excluded. No firewall blocking is used as evidence."
+      },
+      "new": {
+        "schema": "sys-network-probe-v1",
+        "status": "PASS",
+        "checks": [
+          {
+            "id": "network.allowed-attempts",
+            "status": "PASS",
+            "actual": {
+              "attempts": 0,
+              "forbidden_attempts": 0
+            }
+          }
+        ],
+        "attempts": [],
+        "boundary": "Linux cooked direction captures IPv4/IPv6 TCP SYN, UDP, ICMP initiation and other IP protocols; dependency DNS queries include Docker DNAT and TCP. Inbound responses and kernel link/error messages are excluded. No firewall blocking is used as evidence."
+      }
+    }
+  ],
+  "boundary": "Offline libpcap with actual original packets()/assess(), including original 65535 snaplen. Real Docker capture/drop calibration remains separate."
+}

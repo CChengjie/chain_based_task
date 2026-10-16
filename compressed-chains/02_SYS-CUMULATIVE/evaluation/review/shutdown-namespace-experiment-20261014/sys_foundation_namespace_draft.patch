@@ -1,0 +1,184 @@
+--- a/evaluation/runtime/sys_foundation_probe.py
++++ b/evaluation/runtime/sys_foundation_probe.py
+@@ -9,6 +9,7 @@
+ import hashlib
+ import http.cookiejar
+ import json
++import inspect
+ import os
+ from pathlib import Path
+ import selectors
+@@ -128,6 +129,80 @@
+         return [json.loads(line) for line in response.stdout.splitlines() if line.strip()]
+     except (OSError, ValueError, subprocess.SubprocessError) as error:
+         raise ProbeError('shutdown daemon-event observation unavailable') from error
++
++
++
++class NamespaceListener:
++    """Keep the original application network namespace while its process exits."""
++    IMAGE = 'python:3.12-slim'
++
++    def __init__(self, container, address):
++        self.container, self.helper = container, None
++        try:
++            parsed = urllib.parse.urlsplit('//' + address)
++            host, port = parsed.hostname, parsed.port
++            if not port or not 1 <= port <= 65535:
++                raise ValueError('invalid listener port')
++        except (AttributeError, TypeError, ValueError) as error:
++            raise ProbeError('HTTP_ADDR does not support direct namespace observation') from error
++        host = '127.0.0.1' if host in (None, '', '0.0.0.0') else '::1' if host == '::' else host
++        self.base = 'http://' + ('[' + host + ']' if ':' in host else host) + ':' + str(port)
++        self.name = 'sys-shutdown-observer-' + uuid.uuid4().hex
++        self.metadata = {}
++
++    def execute(self, script, *args):
++        try:
++            completed = subprocess.run(['docker', 'exec', self.name, 'python3', '-c', script, *args],
++                                       capture_output=True, text=True, check=True, timeout=8)
++            return json.loads(completed.stdout)
++        except (OSError, ValueError, subprocess.SubprocessError) as error:
++            raise ProbeError('direct namespace listener observation unavailable') from error
++
++    def start(self):
++        try:
++            subprocess.run(['docker', 'run', '-d', '--pull=never', '--name', self.name,
++                            '--network', 'container:' + self.container,
++                            '--read-only', '--user', '65534:65534', '--cap-drop', 'ALL',
++                            '--security-opt', 'no-new-privileges', '--pids-limit', '32',
++                            '--memory', '128m', '--cpus', '0.5', '--entrypoint', 'python3',
++                            self.IMAGE, '-c', 'import time;time.sleep(120)'],
++                           capture_output=True, text=True, check=True, timeout=30)
++            self.helper = self.name
++            # This is the prescribed existing health endpoint, not a test hook.
++            observed = self.execute('import json,os,sys,urllib.request; '
++                                    'opener=urllib.request.build_opener(urllib.request.ProxyHandler({})); '
++                                    'response=opener.open(sys.argv[1]+"/healthz",timeout=2); '
++                                    'print(json.dumps({"status":response.status,"namespace":os.readlink("/proc/self/ns/net")}))', self.base)
++            if observed.get('status') != 200 or not isinstance(observed.get('namespace'), str):
++                raise ProbeError('direct namespace health preflight did not reach the application')
++            self.metadata = {'helper': self.name, 'target': self.base, 'namespace_before': observed['namespace']}
++        except Exception:
++            self.close()
++            raise
++        return self
++
++    def observe(self):
++        # Execute this exact evaluator-owned function in the retained namespace.
++        # No candidate code, shell command, mount or external destination is used.
++        script = ('import json,os,socket,sys,urllib.parse\nclass ProbeError(RuntimeError):pass\n'
++                  + inspect.getsource(listener_refusal)
++                  + '\nrefused,reason=listener_refusal(sys.argv[1]); '
++                    'print(json.dumps({"refused":refused,"reason":reason,"namespace":os.readlink("/proc/self/ns/net")}))')
++        observed = self.execute(script, self.base)
++        if observed.get('namespace') != self.metadata['namespace_before']:
++            raise ProbeError('listener observer changed network namespace')
++        if type(observed.get('refused')) is not bool or not isinstance(observed.get('reason'), str):
++            raise ProbeError('listener observer returned an unreadable result')
++        self.metadata['namespace_after'] = observed['namespace']
++        return observed['refused'], observed['reason']
++
++    def close(self):
++        # Use the evaluator-generated name even after an ambiguous launch result.
++        removed = subprocess.run(['docker', 'rm', '-f', self.name],
++                                 capture_output=True, text=True, timeout=15)
++        if removed.returncode and 'No such container' not in removed.stderr:
++            raise ProbeError('owned listener observer could not be removed')
++        self.helper = None
+ 
+ 
+ class Probe:
+@@ -502,17 +577,22 @@
+             snapshot = self.snapshot(actor, marker)
+             relation = next(iter(snapshot['record_sha256']))
+             for blocked in [False, True]:
+-                lock = self.acquire_lock(relation)
++                container = self.compose_run('ps', '-q', 'application')
++                if not container or any(character not in '0123456789abcdef' for character in container):
++                    raise ProbeError('application container identity is not uniquely observable')
++                # Start and preflight before blocking the product's database work.
++                listener = NamespaceListener(container, self.env.get('HTTP_ADDR')).start()
++                lock, thread, restart_policy = None, None, None
+                 response = []
+-                def in_flight():
+-                    try:
+-                        response.append(self.request('/api/v1/preferences/language', 'PATCH', {'language': 'EN'}))
+-                    except (OSError, urllib.error.URLError, TimeoutError):
+-                        response.append((None, None))
+-                thread = threading.Thread(target=in_flight, daemon=True)
+-                thread.start()
+-                container, restart_policy = '', None
+                 try:
++                    lock = self.acquire_lock(relation)
++                    def in_flight():
++                        try:
++                            response.append(self.request('/api/v1/preferences/language', 'PATCH', {'language': 'EN'}))
++                        except (OSError, urllib.error.URLError, TimeoutError):
++                            response.append((None, None))
++                    thread = threading.Thread(target=in_flight, daemon=True)
++                    thread.start()
+                     deadline = time.monotonic() + 3
+                     entered = False
+                     while time.monotonic() < deadline:
+@@ -524,9 +604,8 @@
+                         time.sleep(.05)
+                     if not entered or response:
+                         raise ProbeError('preference request was not still waiting in observable database processing; layout/transaction adapter needed')
+-                    container = self.compose_run('ps', '-q', 'application')
+-                    if not container or any(character not in '0123456789abcdef' for character in container):
+-                        raise ProbeError('application container identity is not uniquely observable')
++                    if self.compose_run('ps', '-q', 'application') != container:
++                        raise ProbeError('application identity changed after listener preflight')
+                     inspected = subprocess.run(['docker', 'inspect', '--format',
+                                                 '{"started_at":"{{.State.StartedAt}}","restart":{{json .HostConfig.RestartPolicy}}}', container],
+                                                check=True, capture_output=True, text=True, timeout=5)
+@@ -535,17 +614,14 @@
+                     if not isinstance(started_at, str) or not started_at:
+                         raise ProbeError('application daemon start timestamp unavailable')
+                     restart_policy = restart_policy_argument(metadata.get('restart'))
+-                    # Measure the signalled process, not a supervisor-created replacement.
+                     subprocess.run(['docker', 'update', '--restart=no', container], check=True,
+                                    capture_output=True, timeout=5)
+                     started = time.monotonic()
+                     self.compose_run('kill', '-s', 'SIGTERM', 'application')
+                     if not blocked:
+-                        # Do not spend the product's unspecified grace allowance on
+-                        # the separate new-connection probe before releasing its request.
+                         self.release_lock(lock)
+                     time.sleep(.2)
+-                    rejected, refusal_reason = listener_refusal(self.base)
++                    rejected, refusal_reason = listener.observe()
+                     self.check(('blocked' if blocked else 'graceful') + '.new_connections_refused', rejected)
+                     try:
+                         subprocess.run(['docker', 'wait', container], check=True, capture_output=True, timeout=12)
+@@ -558,17 +634,24 @@
+                         self.check('graceful.inflight_request_completed', bool(response) and response[0][0] == 200)
+                     self.details.append({'phase': 'blocked_shutdown' if blocked else 'graceful_shutdown',
+                                          'observation_seconds': time.monotonic() - started,
+-                                         'handler_entry_observed': entered, 'listener_observation': refusal_reason, **timing})
++                                         'handler_entry_observed': entered, 'listener_observation': refusal_reason,
++                                         'listener_namespace': listener.metadata, **timing})
+                 finally:
+                     try:
+                         if restart_policy is not None:
+                             subprocess.run(['docker', 'update', '--restart=' + restart_policy, container],
+                                            check=True, capture_output=True, timeout=5)
+                     finally:
+-                        self.release_lock(lock)
+-                        self.compose_run('start', 'application')
+-                        self.healthy()
+-                        thread.join(2)
++                        try:
++                            if lock is not None:
++                                self.release_lock(lock)
++                        finally:
++                            # Drop the old namespace before Compose creates its replacement.
++                            listener.close()
++                            self.compose_run('start', 'application')
++                            self.healthy()
++                            if thread is not None:
++                                thread.join(2)
+         finally:
+             self.request('/api/v1/account/profile', 'PATCH', {'display_name': previous})
+ 

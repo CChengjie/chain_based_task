@@ -1,0 +1,4 @@
+{
+  "before": "record.UpdatedAt = time.Now().UTC().Format(time.RFC3339Nano)",
+  "after": "if operation != \"rollback\" { record.UpdatedAt = time.Now().UTC().Format(time.RFC3339Nano) }"
+}

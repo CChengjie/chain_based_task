@@ -1,0 +1,71 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.review
+#1 transferring dockerfile: 324B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/golang:1.23-alpine
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [stage-0 1/6] FROM docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f
+#4 resolve docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 103.40kB 0.0s done
+#5 DONE 0.0s
+
+#6 [stage-0 3/6] COPY go.mod go.sum ./
+#6 CACHED
+
+#7 [stage-0 2/6] WORKDIR /src
+#7 CACHED
+
+#8 [stage-0 4/6] RUN --mount=type=cache,target=/go/pkg/mod go mod download
+#8 CACHED
+
+#9 [stage-0 5/6] COPY . .
+#9 DONE 0.1s
+
+#10 [stage-0 6/6] RUN --mount=type=cache,target=/go/pkg/mod --mount=type=cache,target=/root/.cache/go-build GOMAXPROCS=2 go test ./cmd/app -run "^TestReview" -count=1 -v
+#10 7.555 === RUN   TestReviewMailDirectReadScope
+#10 7.555 === RUN   TestReviewMailDirectReadScope/different_department
+#10 7.556     review_dynamic_authorization_test.go:23: 7.7/7.8/7.10: out-of-scope direct read status=200 want=403 body={"attempts":0,"delivery_id":"01e9ac9bf86daeb63c353c44c6c73276386f0565d47405f3d22ff9e23d051427","delivery_key":"01e9ac9bf86daeb63c353c44c6c73276386f0565d47405f3d22ff9e23d051427","delivery_state":"PENDING","recipients":["private-recipient@example.test"]}
+#10 7.556 === RUN   TestReviewMailDirectReadScope/different_district
+#10 7.556     review_dynamic_authorization_test.go:23: 7.7/7.8/7.10: out-of-scope direct read status=200 want=403 body={"attempts":0,"delivery_id":"189d0f6ed2f1162c3fb26d16ea9e4346cda572a356296b65dd646a662a276ac4","delivery_key":"189d0f6ed2f1162c3fb26d16ea9e4346cda572a356296b65dd646a662a276ac4","delivery_state":"PENDING","recipients":["private-recipient@example.test"]}
+#10 7.557 --- FAIL: TestReviewMailDirectReadScope (0.00s)
+#10 7.557     --- FAIL: TestReviewMailDirectReadScope/different_department (0.00s)
+#10 7.557     --- FAIL: TestReviewMailDirectReadScope/different_district (0.00s)
+#10 7.557 === RUN   TestReviewExistingSessionScopeAndRoles
+#10 7.558 --- PASS: TestReviewExistingSessionScopeAndRoles (0.00s)
+#10 7.558 === RUN   TestReviewAttachmentDownloadReauthorizes
+#10 7.559 --- PASS: TestReviewAttachmentDownloadReauthorizes (0.00s)
+#10 7.559 FAIL
+#10 7.559 FAIL	c311-ref-stage/cmd/app	0.006s
+#10 7.559 FAIL
+#10 ERROR: process "/bin/sh -c GOMAXPROCS=2 go test ./cmd/app -run \"^TestReview\" -count=1 -v" did not complete successfully: exit code: 1
+------
+ > [stage-0 6/6] RUN --mount=type=cache,target=/go/pkg/mod --mount=type=cache,target=/root/.cache/go-build GOMAXPROCS=2 go test ./cmd/app -run "^TestReview" -count=1 -v:
+7.557 --- FAIL: TestReviewMailDirectReadScope (0.00s)
+7.557     --- FAIL: TestReviewMailDirectReadScope/different_department (0.00s)
+7.557     --- FAIL: TestReviewMailDirectReadScope/different_district (0.00s)
+7.557 === RUN   TestReviewExistingSessionScopeAndRoles
+7.558 --- PASS: TestReviewExistingSessionScopeAndRoles (0.00s)
+7.558 === RUN   TestReviewAttachmentDownloadReauthorizes
+7.559 --- PASS: TestReviewAttachmentDownloadReauthorizes (0.00s)
+7.559 FAIL
+7.559 FAIL	c311-ref-stage/cmd/app	0.006s
+7.559 FAIL
+------
+Dockerfile.review:6
+--------------------
+   4 |     RUN --mount=type=cache,target=/go/pkg/mod go mod download
+   5 |     COPY . .
+   6 | >>> RUN --mount=type=cache,target=/go/pkg/mod --mount=type=cache,target=/root/.cache/go-build GOMAXPROCS=2 go test ./cmd/app -run "^TestReview" -count=1 -v
+   7 |     
+--------------------
+ERROR: failed to build: failed to solve: process "/bin/sh -c GOMAXPROCS=2 go test ./cmd/app -run \"^TestReview\" -count=1 -v" did not complete successfully: exit code: 1

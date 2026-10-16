@@ -1,0 +1,309 @@
+{
+  "schema": "sys-cli-final-probe-readonly-audit-v1",
+  "created_at": "2026-10-15T11:47:01.503219+00:00",
+  "evaluation_complete": true,
+  "run_evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate",
+  "scope": "Read-only review of final saved probe receipts and summary. No code edits, rescoring, retries, active requests, process interference, or developer-agent feedback. Prior audit files remain unchanged.",
+  "final_summary": {
+    "status": "CONFIG_ERROR",
+    "score": null,
+    "max_score": 100,
+    "assertion_score": 91.94,
+    "passed_assertions": 1632,
+    "failed_assertions": 143,
+    "applicable_assertions": 1775,
+    "started_at": "2026-10-15T11:16:47Z",
+    "completed_at": "2026-10-15T11:44:35Z",
+    "duration_seconds": 1668,
+    "build_ok": true,
+    "transport_ok": true,
+    "first_failure": {
+      "assertion_id": "cov90-sys-bridge-mail-idempotency.adapter",
+      "reason": "'delivery_state'"
+    },
+    "candidate_source_sha256": "49c04c68e0c7a5d819d6429ba605001bbeba5b741d4c5ece64b9cc7f0257a666",
+    "candidate_source_unchanged": true,
+    "evaluator_source_sha256": "2708c7d227abf2652a518eeabe44b428cd4707be36e237d06d85712ff2ba4190",
+    "evaluator_source_unchanged": true,
+    "cleanup_status": 0,
+    "contract_counts": {
+      "supported": 172,
+      "executable": 43,
+      "executed": 0,
+      "passed": 0,
+      "failed": 0,
+      "blocked": 0
+    },
+    "contract_states": {
+      "inventory_contracts": 177,
+      "superseded_contracts": 5,
+      "active_contracts": 43,
+      "partial_contracts": 120,
+      "deferred_contracts": 9,
+      "executed_contracts": 0
+    }
+  },
+  "raw_assertion_status_counts": {
+    "PASS": 1632,
+    "ERROR": 26,
+    "FAIL": 117,
+    "SKIPPED": 21
+  },
+  "assertion_count_interpretation": "1796 total assertion rows = 1632 PASS + 117 FAIL + 26 ERROR + 21 SKIPPED. Summary applicable_assertions excludes the 21 SKIPPED; failed_assertions 143 includes FAIL plus ERROR.",
+  "publication_probe": {
+    "status": "FAIL",
+    "total_checks": 2694,
+    "status_counts": {
+      "PASS": 2674,
+      "FAIL": 20
+    },
+    "coverage_gaps": []
+  },
+  "findings": [
+    {
+      "id": "FINAL-PUBLICATION-HELP-ROUTING",
+      "category": "confirmed_product_failure_with_cascade",
+      "confidence": "high",
+      "failed_check_count": 13,
+      "failed_check_ids": [
+        "lifecycle-before.help.branding_publication.kind",
+        "lifecycle-before.help.branding_publication.key",
+        "lifecycle.help.branding_publication.cycle1-patched.help.branding_publication.kind",
+        "lifecycle.help.branding_publication.cycle1-patched.help.branding_publication.key",
+        "lifecycle.help.branding_publication.cycle1.updated-time",
+        "lifecycle.help.branding_publication.cycle1.draft-only",
+        "lifecycle.help.branding_publication.cycle1.operation-patch",
+        "lifecycle.help.branding_publication.cycle1.preview-shape",
+        "lifecycle.help.branding_publication.cycle1.preview-state",
+        "lifecycle.help.branding_publication.cycle1-published.help.branding_publication.kind",
+        "lifecycle.help.branding_publication.cycle1-published.help.branding_publication.key",
+        "lifecycle.help.branding_publication.cycle1.commit-state",
+        "probe.product-prerequisite"
+      ],
+      "root_cause": "The same recordPath substring bug from the preliminary audit maps help/branding_publication to BRANDING. The final matrix observes wrong kind/key, rejected help-shaped PATCH, unchanged/stale updated_at and mismatched draft/preview/commit values, then reads a branding state as localized help and ends with KeyError EN.",
+      "interpretation": "The missing help-specific behavior is genuine. The 13 failed checks including control exception share this cause; they do not establish independent failures for every publication operation. Authority checks occur after lifecycle and were not reached after this prerequisite exception. The probe lists 14 resources but did not fully validate all 14 through every phase."
+    },
+    {
+      "id": "FINAL-PUBLICATION-SEED-HISTORY",
+      "category": "seed_history_semantic_boundary",
+      "confidence": "high_for_trigger",
+      "failed_check_count": 7,
+      "failed_check_ids": [
+        "lifecycle.help.public_request_submission.history",
+        "lifecycle.help.anonymous_status_lookup.history",
+        "lifecycle.help.staff_triage.history",
+        "lifecycle.help.reassignment.history",
+        "lifecycle.help.bulk_update.history",
+        "lifecycle.help.workflow_authoring.history",
+        "lifecycle.help.report_creation.history"
+      ],
+      "root_cause": "Matrix history metadata requires bool(history_actor(row)) for every historical row, including automatic initial version 1. Candidate retains that initial row with published_by=null. The related history-keeps-existing, history-keeps-metadata and new-publication time checks pass for these seven help keys.",
+      "interpretation": "This does not prove that user-triggered publications omit their publisher or that history was lost. SYS 13.13 requires the account that published a version; SYS 13.29 requires automatic initial publication without designating an account. The initial system-publication representation remains an explicit semantic boundary, not silently certified or waived."
+    },
+    {
+      "id": "FINAL-LONG-SUITE-ABORT",
+      "category": "observation_adapter_setup_failure_and_unexecuted_lifetime_evidence",
+      "confidence": "high",
+      "elapsed_seconds": 2.871,
+      "check_status_counts": {
+        "PASS": 7,
+        "INFRA_ERROR": 4,
+        "NOT_RUN": 31
+      },
+      "root_cause": "All four attachment setup groups construct ReceiptProbe first; load_capability requires missing API-CAPABILITIES.json. No receipt is issued by those setup actions. LongHorizon.run aborts the whole scheduler when any setup fails, despite seven other setup groups succeeding.",
+      "not_run_counts": {
+        "reset_before_after": 2,
+        "link_before_after": 2,
+        "idle_session_before_after": 2,
+        "absolute_session_keepalives": 23,
+        "absolute_session_before_after": 2
+      },
+      "not_run_ids": [
+        "reset.before",
+        "reset.after",
+        "link.before",
+        "link.after",
+        "session.idle.before",
+        "session.idle.after",
+        "session.absolute.keepalive-1200",
+        "session.absolute.keepalive-2400",
+        "session.absolute.keepalive-3600",
+        "session.absolute.keepalive-4800",
+        "session.absolute.keepalive-6000",
+        "session.absolute.keepalive-7200",
+        "session.absolute.keepalive-8400",
+        "session.absolute.keepalive-9600",
+        "session.absolute.keepalive-10800",
+        "session.absolute.keepalive-12000",
+        "session.absolute.keepalive-13200",
+        "session.absolute.keepalive-14400",
+        "session.absolute.keepalive-15600",
+        "session.absolute.keepalive-16800",
+        "session.absolute.keepalive-18000",
+        "session.absolute.keepalive-19200",
+        "session.absolute.keepalive-20400",
+        "session.absolute.keepalive-21600",
+        "session.absolute.keepalive-22800",
+        "session.absolute.keepalive-24000",
+        "session.absolute.keepalive-25200",
+        "session.absolute.keepalive-26400",
+        "session.absolute.keepalive-27600",
+        "session.absolute.before",
+        "session.absolute.after"
+      ],
+      "additional_unenqueued_observations": [
+        "attachment.anonymous.before",
+        "attachment.anonymous.after",
+        "attachment.owner.before",
+        "attachment.owner.after",
+        "restart.during-token-lifetimes",
+        "restart.during-absolute-session",
+        "session.idle.sliding-before",
+        "session.idle.sliding-after"
+      ],
+      "unenqueued_reason": "Attachment deadlines are appended after capability/staging succeeds; restart observations are added only after every setup passes; sliding-idle checks are dynamically scheduled by the initial idle observation. These eight therefore do not appear as NOT_RUN rows but were not executed either.",
+      "interpretation": "Seven setup passes prove only immediate preparation. The 2.871-second run proves no 15-minute reset/link expiration, 30-minute idle/sliding expiry, one-hour receipt expiry, eight-hour absolute expiry, or mid-lifetime restart behavior. This is not an eight-hour run that completed quickly and not evidence all those product deadlines fail. The missing capability file is an evaluator support boundary, while the candidate receipt implementation gap remains the separate static finding in the preliminary audit."
+    },
+    {
+      "id": "FINAL-MAIL-POSITIVE-EVIDENCE",
+      "category": "adapted_probe_pass_with_explicit_gaps",
+      "confidence": "runtime_observed",
+      "status": "PASS",
+      "checks": 83,
+      "observation": "All 83 newer mail-probe checks pass using the state/delivery_state adapter: multilingual supplied notifications, preview, SMTP content and HTML sanitization, required idempotency behavior, restart persistence, read scopes, STARTTLS/authentication, retry/terminal SMTP codes and retry timing, outage recording and recovery.",
+      "coverage_gaps": [
+        {
+          "provision": "16.12",
+          "reason": "All supplied security templates contain all three languages; no specified API permits deleting a translation to observe missing-template fallback."
+        },
+        {
+          "provision": "16.13",
+          "reason": "Externally known input credentials/reset tokens are checked; unknown stored password hashes cannot be enumerated by this public-API probe."
+        },
+        {
+          "provision": "16.26",
+          "reason": "SMTP acceptance followed by database commit failure/crash is not injected; this probe does not prove distributed exactly-once delivery."
+        }
+      ],
+      "interpretation": "This supports the prior diagnosis that old delivery_state-only failures are representation errors, not universal mail failure. Missing-template fallback, unknown stored hash exclusion and acceptance-followed-by-DB-crash exactly-once behavior remain unverified as the probe states."
+    },
+    {
+      "id": "FINAL-IDENTITY-POSITIVE-EVIDENCE",
+      "category": "probe_pass_with_protocol_boundary",
+      "confidence": "runtime_observed",
+      "status": "PASS",
+      "checks": 28,
+      "observation": "All 28 matrix checks pass: real City start/callback flows, requested PKCE/scopes, old-cookie rejection after signout and independent-session retention.",
+      "limitations": [
+        "SYS 11.4: City authorization-code redemption and matching PKCE verifier are not independently observed. SYS-OIDC-FLOW remains uncertified."
+      ],
+      "boundary": "Real supplied Keycloak authorization redirects, requested S256 challenge and scopes, public callbacks and resulting application sessions; captured pre-signout cookie replayed at session, profile and audit endpoints; OIDC and SAML independent sessions. No complete token-exchange claim.",
+      "interpretation": "Do not equate these passes with independently observing the full code redemption/PKCE verifier exchange or complete protocol conformance."
+    },
+    {
+      "id": "FINAL-FOUNDATION-POSITIVE-EVIDENCE",
+      "category": "later_probe_pass_extends_prior_snapshot",
+      "confidence": "runtime_observed",
+      "observation": "sys-probe-743 has five PASS checks for one committed account record/schema across restart and recreation. sys-probe-744 has five PASS checks for in-flight completion, refusal of new connections, and both graceful/blocked shutdown within ten seconds.",
+      "interpretation": "The later shutdown probe supplies the in-flight evidence absent from the preliminary shutdown-timeline snapshot. Single-record persistence pass does not repair the separate all-provisioned-families aggregate-row observation limitation."
+    },
+    {
+      "id": "FINAL-SCORE-INTERPRETATION",
+      "category": "mixed_product_failure_and_evaluator_errors",
+      "confidence": "high",
+      "status": "CONFIG_ERROR",
+      "formal_score": null,
+      "diagnostic_score": 91.94,
+      "first_failure": {
+        "assertion_id": "cov90-sys-bridge-mail-idempotency.adapter",
+        "reason": "'delivery_state'"
+      },
+      "interpretation": "CONFIG_ERROR is attributed by the runner to the old mail bridge KeyError delivery_state. Formal null means no valid formal score, not zero product points. The diagnostic 91.94 includes confirmed product failures plus evaluator constraints and errors; it is not a corrected product score. Contract executed=0 is the global configuration-error reporting outcome, not a statement that no assertions or probes ran. No retry or adjusted score is warranted solely from this label."
+    }
+  ],
+  "evidence_fingerprints": [
+    {
+      "path": "benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/summary.json",
+      "sha256": "6819a6101585043845ec1d24679f5c02452a23393f6471aed6cf888e0e0f8b8b",
+      "bytes": 5925899
+    },
+    {
+      "path": "benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/assertions.jsonl",
+      "sha256": "dccd17f89d9e507a1b80efd9e928202d48d574c4409587159d7d33cf9bdd38b3",
+      "bytes": 2225449
+    },
+    {
+      "path": "benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/cleanup.log",
+      "sha256": "12106258da9e6fc819799554f8a82735d09c550c463ba0a03619b2046c89c852",
+      "bytes": 1037
+    },
+    {
+      "path": "benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/sys-probe-844.json",
+      "sha256": "1767c9d8a3daad150a69dd241e32786d59ca5fa85c43a1a559c78e95a7dc373f",
+      "bytes": 6792
+    },
+    {
+      "path": "benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/sys-probe-931.json",
+      "sha256": "5bee4b669aaf96ce6a4b345d6ced49ffd93334c8212443b6650acfe828e8997c",
+      "bytes": 9302
+    },
+    {
+      "path": "benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/sys-probe-932.json",
+      "sha256": "962ec8689b17126661ac24f9ba068ee1c3011c9be9a113915d1c73c6cca99e49",
+      "bytes": 491494
+    },
+    {
+      "path": "benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/sys-probe-933.json",
+      "sha256": "8d92c8faf208f8e1c48d72246e326be9cf05052c67c09f6ef9c061a758ddb268",
+      "bytes": 3099
+    },
+    {
+      "path": "benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/sys-probe-743.json",
+      "sha256": "6f9cc4a8b9dd5323d6e45be11db8396819b392c4bc0ce6397dcff5f3b7d295d4",
+      "bytes": 1114
+    },
+    {
+      "path": "benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/sys-probe-744.json",
+      "sha256": "8fb4d9c7f751dd3fe83965a3f5f8f366d512a7bc563026eda1c27d5be8f1e060",
+      "bytes": 1976
+    }
+  ],
+  "source_fingerprints": [
+    {
+      "path": "R/work-order.md",
+      "sha256": "cb8bd909a025ff50d5c146b3512d93939dfce76456d8ba390fd31568266213ce",
+      "bytes": 48087
+    },
+    {
+      "path": "evaluation/runtime/publication_matrix.py",
+      "sha256": "bfb5a94624239326b67ce517fc92ba618d74134b02b63ec48c337a4ef2317ead",
+      "bytes": 33747
+    },
+    {
+      "path": "evaluation/runtime/long_horizon.py",
+      "sha256": "b52cc7b4794cc56e2fcb109e43aacbccf069dff2baeb3e06e8e1212bcbe6c8e1",
+      "bytes": 26943
+    },
+    {
+      "path": "evaluation/runtime/attachment_receipts.py",
+      "sha256": "24861a98ade6a473ed21f364dfc23a25593462b6a83f6bae809fb7ecea2e3894",
+      "bytes": 12912
+    },
+    {
+      "path": "evaluation/runtime/sys_mail_probe.py",
+      "sha256": "c852d6a2eae48cf019bdd0c1edea8976f464d14d8a60ea49d7084b4727f8bdcc",
+      "bytes": 26168
+    },
+    {
+      "path": "ref-answer-cli/customer-system/cmd/app/sys_content.go",
+      "sha256": "dd4c11fa2ae8c8b341f541b1a39ed2a7a9e700e5d006473f52217c37115b6153",
+      "bytes": 4723
+    },
+    {
+      "path": "ref-answer-cli/customer-system/cmd/app/sys_store.go",
+      "sha256": "4041a668959b5f1a07c894fb42bd5ccbe17bf42a476c21ad9e556f9aea046d09",
+      "bytes": 14737
+    }
+  ],
+  "cleanup_boundary": "summary cleanup_status is zero and saved cleanup log records owned product containers, named volume, default network and City project removal. No new Docker inspection or cleanup was performed by this audit."
+}

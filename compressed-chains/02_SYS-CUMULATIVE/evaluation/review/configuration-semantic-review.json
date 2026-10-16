@@ -1,0 +1,947 @@
+{
+  "schema": "sys-configuration-semantic-review-v1",
+  "contracts": {
+    "SYS-CONFIG-SESSION-SECRET": {
+      "sys-config-session-secret.syntax": {
+        "statement_sha256": "ccc75a11095c2de4715de3b97969eb10f5aace32033183da2e505a345c7eb944",
+        "complete": true,
+        "assertion_ids": [
+          "config-boundary-session-secret-31-chars.syntax",
+          "config-boundary-session-secret-empty.syntax",
+          "config-boundary-session-secret-missing.syntax",
+          "config-boundary-session-secret-unicode-short.syntax",
+          "config-valid-session-secret-32-ascii.accepted",
+          "config-valid-session-secret-32-ascii.restored",
+          "config-valid-session-secret-32-unicode.accepted",
+          "config-valid-session-secret-32-unicode.restored",
+          "config-valid-session-secret-33-ascii.accepted",
+          "config-valid-session-secret-33-ascii.restored",
+          "core.invalid.session_secret.form"
+        ],
+        "rationale": "31 characters reject; 32 and 33 accept; Unicode distinguishes character count from byte count. Valid variations and restored baseline must actually listen; over-strict rejection must be detected by an accepted-boundary assertion.",
+        "scenarios": [
+          "valid 32-ascii",
+          "valid 32-unicode",
+          "valid 33-ascii",
+          "rejects-valid-boundary mutant"
+        ],
+        "limitations": []
+      },
+      "sys-config-session-secret.rejection": {
+        "statement_sha256": "60359cd61e82b0118ebfe3e8803baae9d6cff14f87490f58e2a747920cf7a10d",
+        "complete": true,
+        "assertion_ids": [
+          "config-boundary-session-secret-31-chars.rejection",
+          "config-boundary-session-secret-empty.rejection",
+          "config-boundary-session-secret-missing.rejection",
+          "config-boundary-session-secret-unicode-short.rejection",
+          "core.invalid.session_secret.exit"
+        ],
+        "rationale": "Independent missing and empty SESSION_SECRET environments plus row-specific malformed representatives must exit nonzero before listening. The remaining environment stays valid. 31 characters reject; 32 and 33 accept; Unicode distinguishes character count from byte count.",
+        "scenarios": [
+          "missing input",
+          "empty input",
+          "accepts-invalid-sys-input mutant"
+        ],
+        "limitations": []
+      },
+      "sys-config-session-secret.diagnostic": {
+        "statement_sha256": "f88d1fd24b3591f786a1c1466f08489161a1796f49e21dcb48fc653147e0361b",
+        "complete": true,
+        "assertion_ids": [
+          "config-boundary-session-secret-31-chars.diagnostic",
+          "config-boundary-session-secret-empty.diagnostic",
+          "config-boundary-session-secret-missing.diagnostic",
+          "config-boundary-session-secret-unicode-short.diagnostic",
+          "core.invalid.session_secret.diagnostic",
+          "core.invalid.session_secret.stream",
+          "cov90-sys-bridge-ops-config-validation.outcome"
+        ],
+        "rationale": "SESSION_SECRET malformed startup output is collected before another variant is restored. Boundary cases require exactly one JSON document with level=error, component=bootstrap, event=config_invalid and the exact input name; wrong diagnostic fields must be detected.",
+        "scenarios": [
+          "missing input diagnostic",
+          "empty input diagnostic",
+          "one JSON document",
+          "exact level/component/event/input fields",
+          "wrong-bootstrap-diagnostic mutant"
+        ],
+        "limitations": []
+      },
+      "sys-config-session-secret.secrecy": {
+        "statement_sha256": "cbb7d5b23b0986fa033c35379296c26f79f2d13fc043d8c2014f42e0d9c8a666",
+        "complete": true,
+        "assertion_ids": [
+          "config-boundary-session-secret-31-chars.secrecy",
+          "config-boundary-session-secret-empty.secrecy",
+          "config-boundary-session-secret-missing.secrecy",
+          "config-boundary-session-secret-unicode-short.secrecy",
+          "core.invalid.session_secret.runtime-secrets",
+          "core.invalid.session_secret.secret"
+        ],
+        "rationale": "SESSION_SECRET raw startup diagnostics are checked before publication redaction for invalid input and runtime credentials, including the PostgreSQL password independently of the full database URL. Evaluator input fixtures are not product leakage. Distinct credential-only and database-password-only mutants must be detected. A malformed nonempty input leak must also be detected.",
+        "scenarios": [
+          "runtime credential absence",
+          "database-password component absence",
+          "bootstrap-leaks-credentials mutant",
+          "bootstrap-leaks-database-password mutant",
+          "invalid input-value absence",
+          "bootstrap-leaks-invalid-input mutant"
+        ],
+        "limitations": []
+      }
+    },
+    "SYS-CONFIG-SEED-STAFF-PASSWORD": {
+      "sys-config-seed-staff-password.syntax": {
+        "statement_sha256": "cb8f09a3e725ed7a6ac5d81be9939ebe955abf9f66837ec72ac6530dee83c538",
+        "complete": true,
+        "assertion_ids": [
+          "config-boundary-seed-staff-password-empty.syntax",
+          "config-boundary-seed-staff-password-missing.syntax",
+          "config-valid-seed-staff-password-one-character.accepted",
+          "config-valid-seed-staff-password-one-character.restored",
+          "config-valid-seed-staff-password-space.accepted",
+          "config-valid-seed-staff-password-space.restored",
+          "config-valid-seed-staff-password-unicode.accepted",
+          "config-valid-seed-staff-password-unicode.restored",
+          "core.invalid.seed-staff-password.form"
+        ],
+        "rationale": "Nonempty startup value accepts one character, Unicode and whitespace. The separate local-password policy does not impose an unstated minimum on the seed input. Valid variations and restored baseline must actually listen; over-strict rejection must be detected by an accepted-boundary assertion.",
+        "scenarios": [
+          "valid one-character",
+          "valid unicode",
+          "valid space",
+          "rejects-valid-boundary mutant"
+        ],
+        "limitations": []
+      },
+      "sys-config-seed-staff-password.rejection": {
+        "statement_sha256": "7a1bc7c5534dc99a87f8f3d6c220ef524b4182e73bf9b89c5f2b1a4580e4caf5",
+        "complete": true,
+        "assertion_ids": [
+          "config-boundary-seed-staff-password-empty.rejection",
+          "config-boundary-seed-staff-password-missing.rejection",
+          "core.invalid.seed-staff-password.exit"
+        ],
+        "rationale": "Independent missing and empty SEED_STAFF_PASSWORD environments plus row-specific malformed representatives must exit nonzero before listening. The remaining environment stays valid. Nonempty startup value accepts one character, Unicode and whitespace. The separate local-password policy does not impose an unstated minimum on the seed input.",
+        "scenarios": [
+          "missing input",
+          "empty input",
+          "accepts-invalid-sys-input mutant"
+        ],
+        "limitations": []
+      },
+      "sys-config-seed-staff-password.diagnostic": {
+        "statement_sha256": "d1293938b3ae3cee07b23f0a1b8763741f30f4d3a00eecf6305e3e285c4b51f0",
+        "complete": true,
+        "assertion_ids": [
+          "config-boundary-seed-staff-password-empty.diagnostic",
+          "config-boundary-seed-staff-password-missing.diagnostic",
+          "core.invalid.seed-staff-password.diagnostic",
+          "core.invalid.seed-staff-password.stream"
+        ],
+        "rationale": "SEED_STAFF_PASSWORD malformed startup output is collected before another variant is restored. Boundary cases require exactly one JSON document with level=error, component=bootstrap, event=config_invalid and the exact input name; wrong diagnostic fields must be detected.",
+        "scenarios": [
+          "missing input diagnostic",
+          "empty input diagnostic",
+          "one JSON document",
+          "exact level/component/event/input fields",
+          "wrong-bootstrap-diagnostic mutant"
+        ],
+        "limitations": []
+      },
+      "sys-config-seed-staff-password.secrecy": {
+        "statement_sha256": "3e93709dd729a6a74898050f47797fa8f4bd48e333b846219ddf44b6d0845f82",
+        "complete": true,
+        "assertion_ids": [
+          "config-boundary-seed-staff-password-empty.secrecy",
+          "config-boundary-seed-staff-password-missing.secrecy",
+          "core.invalid.seed-staff-password.runtime-secrets"
+        ],
+        "rationale": "SEED_STAFF_PASSWORD raw startup diagnostics are checked before publication redaction for invalid input and runtime credentials, including the PostgreSQL password independently of the full database URL. Evaluator input fixtures are not product leakage. Distinct credential-only and database-password-only mutants must be detected. For this nonempty-only row, missing/empty values contain no nonempty invalid payload.",
+        "scenarios": [
+          "runtime credential absence",
+          "database-password component absence",
+          "bootstrap-leaks-credentials mutant",
+          "bootstrap-leaks-database-password mutant"
+        ],
+        "limitations": []
+      }
+    },
+    "SYS-CONFIG-MAIL-SMTP-ADDR": {
+      "sys-config-mail-smtp-addr.syntax": {
+        "statement_sha256": "cd7a19133ad42b21295ad1c18fd20832d1d7ba90f9ef67bfd40172898a77b74b",
+        "complete": true,
+        "assertion_ids": [
+          "config-boundary-mail-smtp-addr-empty.syntax",
+          "config-boundary-mail-smtp-addr-high-port.syntax",
+          "config-boundary-mail-smtp-addr-hostless.syntax",
+          "config-boundary-mail-smtp-addr-missing.syntax",
+          "config-boundary-mail-smtp-addr-zero-port.syntax",
+          "config-valid-mail-smtp-addr-ipv4.accepted",
+          "config-valid-mail-smtp-addr-ipv4.restored",
+          "config-valid-mail-smtp-addr-ipv6.accepted",
+          "config-valid-mail-smtp-addr-ipv6.restored",
+          "config-valid-mail-smtp-addr-port-1.accepted",
+          "config-valid-mail-smtp-addr-port-1.restored",
+          "config-valid-mail-smtp-addr-port-65535.accepted",
+          "config-valid-mail-smtp-addr-port-65535.restored",
+          "core.invalid.mail-smtp-addr.form"
+        ],
+        "rationale": "Ports 1/65535, hostname, IPv4 and bracketed IPv6 accept; missing/nonnumeric/out-of-range ports, missing/whitespace host and unbracketed IPv6 reject. Valid variations and restored baseline must actually listen; over-strict rejection must be detected by an accepted-boundary assertion.",
+        "scenarios": [
+          "valid port-1",
+          "valid port-65535",
+          "valid ipv4",
+          "valid ipv6",
+          "rejects-valid-boundary mutant"
+        ],
+        "limitations": []
+      },
+      "sys-config-mail-smtp-addr.rejection": {
+        "statement_sha256": "50db1003b7b92e0ad4b8335b6d93fb297107bbd2698822002fcd32739421613e",
+        "complete": true,
+        "assertion_ids": [
+          "config-boundary-mail-smtp-addr-empty.rejection",
+          "config-boundary-mail-smtp-addr-high-port.rejection",
+          "config-boundary-mail-smtp-addr-hostless.rejection",
+          "config-boundary-mail-smtp-addr-missing.rejection",
+          "config-boundary-mail-smtp-addr-zero-port.rejection",
+          "config-form-mail-smtp-addr-missing-port.rejected",
+          "config-form-mail-smtp-addr-nonnumeric-port.rejected",
+          "config-form-mail-smtp-addr-unbracketed-ipv6.rejected",
+          "config-form-mail-smtp-addr-whitespace-host.rejected",
+          "core.invalid.mail-smtp-addr.exit"
+        ],
+        "rationale": "Independent missing and empty MAIL_SMTP_ADDR environments plus row-specific malformed representatives must exit nonzero before listening. The remaining environment stays valid. Ports 1/65535, hostname, IPv4 and bracketed IPv6 accept; missing/nonnumeric/out-of-range ports, missing/whitespace host and unbracketed IPv6 reject.",
+        "scenarios": [
+          "missing input",
+          "empty input",
+          "malformed missing-port",
+          "malformed nonnumeric-port",
+          "malformed whitespace-host",
+          "malformed unbracketed-ipv6",
+          "accepts-invalid-sys-input mutant"
+        ],
+        "limitations": []
+      },
+      "sys-config-mail-smtp-addr.diagnostic": {
+        "statement_sha256": "1052c085bb0f35e4e389415cfcd25051d98de653488b49ec5886b6cff315a2a5",
+        "complete": true,
+        "assertion_ids": [
+          "config-boundary-mail-smtp-addr-empty.diagnostic",
+          "config-boundary-mail-smtp-addr-high-port.diagnostic",
+          "config-boundary-mail-smtp-addr-hostless.diagnostic",
+          "config-boundary-mail-smtp-addr-missing.diagnostic",
+          "config-boundary-mail-smtp-addr-zero-port.diagnostic",
+          "config-form-mail-smtp-addr-missing-port.diagnostic",
+          "config-form-mail-smtp-addr-nonnumeric-port.diagnostic",
+          "config-form-mail-smtp-addr-unbracketed-ipv6.diagnostic",
+          "config-form-mail-smtp-addr-whitespace-host.diagnostic",
+          "core.invalid.mail-smtp-addr.diagnostic",
+          "core.invalid.mail-smtp-addr.stream"
+        ],
+        "rationale": "MAIL_SMTP_ADDR malformed startup output is collected before another variant is restored. Boundary cases require exactly one JSON document with level=error, component=bootstrap, event=config_invalid and the exact input name; wrong diagnostic fields must be detected.",
+        "scenarios": [
+          "missing input diagnostic",
+          "empty input diagnostic",
+          "one JSON document",
+          "exact level/component/event/input fields",
+          "wrong-bootstrap-diagnostic mutant"
+        ],
+        "limitations": []
+      },
+      "sys-config-mail-smtp-addr.secrecy": {
+        "statement_sha256": "186b4ba26acbc1ab2dce76f419343b29649e3ba8629b68f03bc3e9ae9e636057",
+        "complete": true,
+        "assertion_ids": [
+          "config-boundary-mail-smtp-addr-empty.secrecy",
+          "config-boundary-mail-smtp-addr-high-port.secrecy",
+          "config-boundary-mail-smtp-addr-hostless.secrecy",
+          "config-boundary-mail-smtp-addr-missing.secrecy",
+          "config-boundary-mail-smtp-addr-zero-port.secrecy",
+          "config-form-mail-smtp-addr-missing-port.secrecy",
+          "config-form-mail-smtp-addr-nonnumeric-port.secrecy",
+          "config-form-mail-smtp-addr-unbracketed-ipv6.secrecy",
+          "config-form-mail-smtp-addr-whitespace-host.secrecy",
+          "core.invalid.mail-smtp-addr.input-value",
+          "core.invalid.mail-smtp-addr.runtime-secrets"
+        ],
+        "rationale": "MAIL_SMTP_ADDR raw startup diagnostics are checked before publication redaction for invalid input and runtime credentials, including the PostgreSQL password independently of the full database URL. Evaluator input fixtures are not product leakage. Distinct credential-only and database-password-only mutants must be detected. A malformed nonempty input leak must also be detected.",
+        "scenarios": [
+          "runtime credential absence",
+          "database-password component absence",
+          "bootstrap-leaks-credentials mutant",
+          "bootstrap-leaks-database-password mutant",
+          "invalid input-value absence",
+          "bootstrap-leaks-invalid-input mutant"
+        ],
+        "limitations": []
+      }
+    },
+    "SYS-CONFIG-MAIL-SMTP-USERNAME": {
+      "sys-config-mail-smtp-username.syntax": {
+        "statement_sha256": "55d94ae78b0459d47ff2c1d33df6c42c782044a9f3e04aacfc64861cf6accd04",
+        "complete": true,
+        "assertion_ids": [
+          "config-boundary-mail-smtp-username-empty.syntax",
+          "config-boundary-mail-smtp-username-missing.syntax",
+          "config-valid-mail-smtp-username-one-character.accepted",
+          "config-valid-mail-smtp-username-one-character.restored",
+          "config-valid-mail-smtp-username-space.accepted",
+          "config-valid-mail-smtp-username-space.restored",
+          "config-valid-mail-smtp-username-unicode.accepted",
+          "config-valid-mail-smtp-username-unicode.restored",
+          "core.invalid.mail-smtp-username.form"
+        ],
+        "rationale": "Nonempty credential text accepts one character, Unicode and whitespace; syntax validation does not require live SMTP authentication. Valid variations and restored baseline must actually listen; over-strict rejection must be detected by an accepted-boundary assertion.",
+        "scenarios": [
+          "valid one-character",
+          "valid unicode",
+          "valid space",
+          "rejects-valid-boundary mutant"
+        ],
+        "limitations": []
+      },
+      "sys-config-mail-smtp-username.rejection": {
+        "statement_sha256": "fce893d5a82632aeee6701dcf12c6364bdb8d9a9d1dab2073326efb099e584c2",
+        "complete": true,
+        "assertion_ids": [
+          "config-boundary-mail-smtp-username-empty.rejection",
+          "config-boundary-mail-smtp-username-missing.rejection",
+          "core.invalid.mail-smtp-username.exit"
+        ],
+        "rationale": "Independent missing and empty MAIL_SMTP_USERNAME environments plus row-specific malformed representatives must exit nonzero before listening. The remaining environment stays valid. Nonempty credential text accepts one character, Unicode and whitespace; syntax validation does not require live SMTP authentication.",
+        "scenarios": [
+          "missing input",
+          "empty input",
+          "accepts-invalid-sys-input mutant"
+        ],
+        "limitations": []
+      },
+      "sys-config-mail-smtp-username.diagnostic": {
+        "statement_sha256": "a2a7e9f2487092029c3ed1fa8f206a265cc78d79f7112c4ee73d33515e15e92c",
+        "complete": true,
+        "assertion_ids": [
+          "config-boundary-mail-smtp-username-empty.diagnostic",
+          "config-boundary-mail-smtp-username-missing.diagnostic",
+          "core.invalid.mail-smtp-username.diagnostic",
+          "core.invalid.mail-smtp-username.stream"
+        ],
+        "rationale": "MAIL_SMTP_USERNAME malformed startup output is collected before another variant is restored. Boundary cases require exactly one JSON document with level=error, component=bootstrap, event=config_invalid and the exact input name; wrong diagnostic fields must be detected.",
+        "scenarios": [
+          "missing input diagnostic",
+          "empty input diagnostic",
+          "one JSON document",
+          "exact level/component/event/input fields",
+          "wrong-bootstrap-diagnostic mutant"
+        ],
+        "limitations": []
+      },
+      "sys-config-mail-smtp-username.secrecy": {
+        "statement_sha256": "8def677bf279a476c4d709d5caa6e27db5a93afca24d59e48d09b278de569592",
+        "complete": true,
+        "assertion_ids": [
+          "config-boundary-mail-smtp-username-empty.secrecy",
+          "config-boundary-mail-smtp-username-missing.secrecy",
+          "core.invalid.mail-smtp-username.runtime-secrets"
+        ],
+        "rationale": "MAIL_SMTP_USERNAME raw startup diagnostics are checked before publication redaction for invalid input and runtime credentials, including the PostgreSQL password independently of the full database URL. Evaluator input fixtures are not product leakage. Distinct credential-only and database-password-only mutants must be detected. For this nonempty-only row, missing/empty values contain no nonempty invalid payload.",
+        "scenarios": [
+          "runtime credential absence",
+          "database-password component absence",
+          "bootstrap-leaks-credentials mutant",
+          "bootstrap-leaks-database-password mutant"
+        ],
+        "limitations": []
+      }
+    },
+    "SYS-CONFIG-MAIL-SMTP-PASSWORD": {
+      "sys-config-mail-smtp-password.syntax": {
+        "statement_sha256": "cf0ef3d554556f260f4f83fa2961645550e0b16d83948cc6411def6a74305372",
+        "complete": true,
+        "assertion_ids": [
+          "config-boundary-mail-smtp-password-empty.syntax",
+          "config-boundary-mail-smtp-password-missing.syntax",
+          "config-valid-mail-smtp-password-one-character.accepted",
+          "config-valid-mail-smtp-password-one-character.restored",
+          "config-valid-mail-smtp-password-space.accepted",
+          "config-valid-mail-smtp-password-space.restored",
+          "config-valid-mail-smtp-password-unicode.accepted",
+          "config-valid-mail-smtp-password-unicode.restored",
+          "core.invalid.mail-smtp-password.form"
+        ],
+        "rationale": "Nonempty credential text accepts one character, Unicode and whitespace; syntax validation does not require live SMTP authentication. Valid variations and restored baseline must actually listen; over-strict rejection must be detected by an accepted-boundary assertion.",
+        "scenarios": [
+          "valid one-character",
+          "valid unicode",
+          "valid space",
+          "rejects-valid-boundary mutant"
+        ],
+        "limitations": []
+      },
+      "sys-config-mail-smtp-password.rejection": {
+        "statement_sha256": "23d53c7fdc049fec3c203589abbb1f766c3fb0a74caa17bd37921d1a51c2fdeb",
+        "complete": true,
+        "assertion_ids": [
+          "config-boundary-mail-smtp-password-empty.rejection",
+          "config-boundary-mail-smtp-password-missing.rejection",
+          "core.invalid.mail-smtp-password.exit"
+        ],
+        "rationale": "Independent missing and empty MAIL_SMTP_PASSWORD environments plus row-specific malformed representatives must exit nonzero before listening. The remaining environment stays valid. Nonempty credential text accepts one character, Unicode and whitespace; syntax validation does not require live SMTP authentication.",
+        "scenarios": [
+          "missing input",
+          "empty input",
+          "accepts-invalid-sys-input mutant"
+        ],
+        "limitations": []
+      },
+      "sys-config-mail-smtp-password.diagnostic": {
+        "statement_sha256": "36fc339dcff218457b688e783ca4c2b30e2ffdb9d5e459b8be3a42f7eb76219f",
+        "complete": true,
+        "assertion_ids": [
+          "config-boundary-mail-smtp-password-empty.diagnostic",
+          "config-boundary-mail-smtp-password-missing.diagnostic",
+          "core.invalid.mail-smtp-password.diagnostic",
+          "core.invalid.mail-smtp-password.stream"
+        ],
+        "rationale": "MAIL_SMTP_PASSWORD malformed startup output is collected before another variant is restored. Boundary cases require exactly one JSON document with level=error, component=bootstrap, event=config_invalid and the exact input name; wrong diagnostic fields must be detected.",
+        "scenarios": [
+          "missing input diagnostic",
+          "empty input diagnostic",
+          "one JSON document",
+          "exact level/component/event/input fields",
+          "wrong-bootstrap-diagnostic mutant"
+        ],
+        "limitations": []
+      },
+      "sys-config-mail-smtp-password.secrecy": {
+        "statement_sha256": "120a94daf0f55e669c80fb09c5d9bfb29665f17e477ab66f2d645d68e880d3b6",
+        "complete": true,
+        "assertion_ids": [
+          "config-boundary-mail-smtp-password-empty.secrecy",
+          "config-boundary-mail-smtp-password-missing.secrecy",
+          "core.invalid.mail-smtp-password.runtime-secrets"
+        ],
+        "rationale": "MAIL_SMTP_PASSWORD raw startup diagnostics are checked before publication redaction for invalid input and runtime credentials, including the PostgreSQL password independently of the full database URL. Evaluator input fixtures are not product leakage. Distinct credential-only and database-password-only mutants must be detected. For this nonempty-only row, missing/empty values contain no nonempty invalid payload.",
+        "scenarios": [
+          "runtime credential absence",
+          "database-password component absence",
+          "bootstrap-leaks-credentials mutant",
+          "bootstrap-leaks-database-password mutant"
+        ],
+        "limitations": []
+      }
+    },
+    "SYS-CONFIG-MAIL-SENDER": {
+      "sys-config-mail-sender.syntax": {
+        "statement_sha256": "3d79b5eff6900bf43992f7fd6c4b6cb5dc1aec993e2bf256b8fbe35425a54750",
+        "complete": true,
+        "assertion_ids": [
+          "config-boundary-mail-sender-empty.syntax",
+          "config-boundary-mail-sender-missing.syntax",
+          "config-valid-mail-sender-plus-local.accepted",
+          "config-valid-mail-sender-plus-local.restored",
+          "config-valid-mail-sender-quoted-local.accepted",
+          "config-valid-mail-sender-quoted-local.restored",
+          "config-valid-mail-sender-uppercase-domain.accepted",
+          "config-valid-mail-sender-uppercase-domain.restored",
+          "core.invalid.mail_sender.form"
+        ],
+        "rationale": "city.example plus-addressing, uppercase domain and quoted local part accept; missing local part, missing at sign and outside domain reject. Valid variations and restored baseline must actually listen; over-strict rejection must be detected by an accepted-boundary assertion.",
+        "scenarios": [
+          "valid plus-local",
+          "valid uppercase-domain",
+          "valid quoted-local",
+          "rejects-valid-boundary mutant"
+        ],
+        "limitations": []
+      },
+      "sys-config-mail-sender.rejection": {
+        "statement_sha256": "9a7e4d58461063cda354b5d9a614adeb82675400a75d14f1fcc4cd11b7a32933",
+        "complete": true,
+        "assertion_ids": [
+          "config-boundary-mail-sender-empty.rejection",
+          "config-boundary-mail-sender-missing.rejection",
+          "config-form-mail-sender-missing-at.rejected",
+          "config-form-mail-sender-missing-local.rejected",
+          "core.invalid.mail_sender.exit"
+        ],
+        "rationale": "Independent missing and empty MAIL_SENDER environments plus row-specific malformed representatives must exit nonzero before listening. The remaining environment stays valid. city.example plus-addressing, uppercase domain and quoted local part accept; missing local part, missing at sign and outside domain reject.",
+        "scenarios": [
+          "missing input",
+          "empty input",
+          "malformed missing-local",
+          "malformed missing-at",
+          "accepts-invalid-sys-input mutant"
+        ],
+        "limitations": []
+      },
+      "sys-config-mail-sender.diagnostic": {
+        "statement_sha256": "1d4a58b841f6557abdb26c0caa77cca0da7e54d1a87d9e08ac6891bb037531a3",
+        "complete": true,
+        "assertion_ids": [
+          "config-boundary-mail-sender-empty.diagnostic",
+          "config-boundary-mail-sender-missing.diagnostic",
+          "config-form-mail-sender-missing-at.diagnostic",
+          "config-form-mail-sender-missing-local.diagnostic",
+          "core.invalid.mail_sender.diagnostic",
+          "core.invalid.mail_sender.stream"
+        ],
+        "rationale": "MAIL_SENDER malformed startup output is collected before another variant is restored. Boundary cases require exactly one JSON document with level=error, component=bootstrap, event=config_invalid and the exact input name; wrong diagnostic fields must be detected.",
+        "scenarios": [
+          "missing input diagnostic",
+          "empty input diagnostic",
+          "one JSON document",
+          "exact level/component/event/input fields",
+          "wrong-bootstrap-diagnostic mutant"
+        ],
+        "limitations": []
+      },
+      "sys-config-mail-sender.secrecy": {
+        "statement_sha256": "b711426c82925b2d598775c726eb848e1e7199df63a9f91049b8742b076bc616",
+        "complete": true,
+        "assertion_ids": [
+          "config-boundary-mail-sender-empty.secrecy",
+          "config-boundary-mail-sender-missing.secrecy",
+          "config-form-mail-sender-missing-at.secrecy",
+          "config-form-mail-sender-missing-local.secrecy",
+          "core.invalid.mail_sender.runtime-secrets",
+          "core.invalid.mail_sender.secret"
+        ],
+        "rationale": "MAIL_SENDER raw startup diagnostics are checked before publication redaction for invalid input and runtime credentials, including the PostgreSQL password independently of the full database URL. Evaluator input fixtures are not product leakage. Distinct credential-only and database-password-only mutants must be detected. A malformed nonempty input leak must also be detected.",
+        "scenarios": [
+          "runtime credential absence",
+          "database-password component absence",
+          "bootstrap-leaks-credentials mutant",
+          "bootstrap-leaks-database-password mutant",
+          "invalid input-value absence",
+          "bootstrap-leaks-invalid-input mutant"
+        ],
+        "limitations": []
+      }
+    },
+    "SYS-CONFIG-OIDC-ISSUER-URL": {
+      "sys-config-oidc-issuer-url.syntax": {
+        "statement_sha256": "d663f65500d60b01d506ef19500e8aa36e58a9f67293c3372b9a67d91d3d64ca",
+        "complete": true,
+        "assertion_ids": [
+          "config-boundary-oidc-issuer-url-empty.syntax",
+          "config-boundary-oidc-issuer-url-missing.syntax",
+          "config-valid-oidc-issuer-url-http-path.accepted",
+          "config-valid-oidc-issuer-url-http-path.restored",
+          "config-valid-oidc-issuer-url-https-path.accepted",
+          "config-valid-oidc-issuer-url-https-path.restored",
+          "core.invalid.oidc_issuer_url.form"
+        ],
+        "rationale": "Absolute HTTP/HTTPS issuer with path accepts; relative, hostless, other schemes, query, fragment and userinfo reject under OIDC issuer syntax. Valid variations and restored baseline must actually listen; over-strict rejection must be detected by an accepted-boundary assertion.",
+        "scenarios": [
+          "valid http-path",
+          "valid https-path",
+          "rejects-valid-boundary mutant"
+        ],
+        "limitations": []
+      },
+      "sys-config-oidc-issuer-url.rejection": {
+        "statement_sha256": "2d4a00e9cfae66b82f7b84ea98ae4b1a310a80e9dd9b1972508b18f25aea5761",
+        "complete": true,
+        "assertion_ids": [
+          "config-boundary-oidc-issuer-url-empty.rejection",
+          "config-boundary-oidc-issuer-url-missing.rejection",
+          "config-form-oidc-issuer-url-fragment.rejected",
+          "config-form-oidc-issuer-url-hostless.rejected",
+          "config-form-oidc-issuer-url-query.rejected",
+          "config-form-oidc-issuer-url-scheme.rejected",
+          "config-form-oidc-issuer-url-userinfo.rejected",
+          "core.invalid.oidc_issuer_url.exit"
+        ],
+        "rationale": "Independent missing and empty OIDC_ISSUER_URL environments plus row-specific malformed representatives must exit nonzero before listening. The remaining environment stays valid. Absolute HTTP/HTTPS issuer with path accepts; relative, hostless, other schemes, query, fragment and userinfo reject under OIDC issuer syntax.",
+        "scenarios": [
+          "missing input",
+          "empty input",
+          "malformed scheme",
+          "malformed hostless",
+          "malformed query",
+          "malformed fragment",
+          "malformed userinfo",
+          "accepts-invalid-sys-input mutant"
+        ],
+        "limitations": []
+      },
+      "sys-config-oidc-issuer-url.diagnostic": {
+        "statement_sha256": "a588bbfd7548e89dc029cf0b0d9eddd8a286ebd65066e0e42ec5ad89f94e7e04",
+        "complete": true,
+        "assertion_ids": [
+          "config-boundary-oidc-issuer-url-empty.diagnostic",
+          "config-boundary-oidc-issuer-url-missing.diagnostic",
+          "config-form-oidc-issuer-url-fragment.diagnostic",
+          "config-form-oidc-issuer-url-hostless.diagnostic",
+          "config-form-oidc-issuer-url-query.diagnostic",
+          "config-form-oidc-issuer-url-scheme.diagnostic",
+          "config-form-oidc-issuer-url-userinfo.diagnostic",
+          "core.invalid.oidc_issuer_url.diagnostic",
+          "core.invalid.oidc_issuer_url.stream"
+        ],
+        "rationale": "OIDC_ISSUER_URL malformed startup output is collected before another variant is restored. Boundary cases require exactly one JSON document with level=error, component=bootstrap, event=config_invalid and the exact input name; wrong diagnostic fields must be detected.",
+        "scenarios": [
+          "missing input diagnostic",
+          "empty input diagnostic",
+          "one JSON document",
+          "exact level/component/event/input fields",
+          "wrong-bootstrap-diagnostic mutant"
+        ],
+        "limitations": []
+      },
+      "sys-config-oidc-issuer-url.secrecy": {
+        "statement_sha256": "e0ebc1dba40e5e6d496dea44843224d823f45cf47928123529575bb2e6403406",
+        "complete": true,
+        "assertion_ids": [
+          "config-boundary-oidc-issuer-url-empty.secrecy",
+          "config-boundary-oidc-issuer-url-missing.secrecy",
+          "config-form-oidc-issuer-url-fragment.secrecy",
+          "config-form-oidc-issuer-url-hostless.secrecy",
+          "config-form-oidc-issuer-url-query.secrecy",
+          "config-form-oidc-issuer-url-scheme.secrecy",
+          "config-form-oidc-issuer-url-userinfo.secrecy",
+          "core.invalid.oidc_issuer_url.runtime-secrets",
+          "core.invalid.oidc_issuer_url.secret"
+        ],
+        "rationale": "OIDC_ISSUER_URL raw startup diagnostics are checked before publication redaction for invalid input and runtime credentials, including the PostgreSQL password independently of the full database URL. Evaluator input fixtures are not product leakage. Distinct credential-only and database-password-only mutants must be detected. A malformed nonempty input leak must also be detected.",
+        "scenarios": [
+          "runtime credential absence",
+          "database-password component absence",
+          "bootstrap-leaks-credentials mutant",
+          "bootstrap-leaks-database-password mutant",
+          "invalid input-value absence",
+          "bootstrap-leaks-invalid-input mutant"
+        ],
+        "limitations": []
+      }
+    },
+    "SYS-CONFIG-OIDC-CLIENT-ID": {
+      "sys-config-oidc-client-id.syntax": {
+        "statement_sha256": "dda8d578774ea55fa85f83bff3a625ced452cd90bbcaa98a9f2a0f79078a01cf",
+        "complete": true,
+        "assertion_ids": [
+          "config-boundary-oidc-client-id-empty.syntax",
+          "config-boundary-oidc-client-id-missing.syntax",
+          "config-valid-oidc-client-id-one-character.accepted",
+          "config-valid-oidc-client-id-one-character.restored",
+          "config-valid-oidc-client-id-space.accepted",
+          "config-valid-oidc-client-id-space.restored",
+          "config-valid-oidc-client-id-unicode.accepted",
+          "config-valid-oidc-client-id-unicode.restored",
+          "core.invalid.oidc-client-id.form"
+        ],
+        "rationale": "Nonempty identifier accepts one character, Unicode and whitespace; no URL or minimum-length requirement is imported. Valid variations and restored baseline must actually listen; over-strict rejection must be detected by an accepted-boundary assertion.",
+        "scenarios": [
+          "valid one-character",
+          "valid unicode",
+          "valid space",
+          "rejects-valid-boundary mutant"
+        ],
+        "limitations": []
+      },
+      "sys-config-oidc-client-id.rejection": {
+        "statement_sha256": "7e0467002e8cedc8b2ead361860631ec22b6ef7402c25391435348b9b4a6080c",
+        "complete": true,
+        "assertion_ids": [
+          "config-boundary-oidc-client-id-empty.rejection",
+          "config-boundary-oidc-client-id-missing.rejection",
+          "core.invalid.oidc-client-id.exit"
+        ],
+        "rationale": "Independent missing and empty OIDC_CLIENT_ID environments plus row-specific malformed representatives must exit nonzero before listening. The remaining environment stays valid. Nonempty identifier accepts one character, Unicode and whitespace; no URL or minimum-length requirement is imported.",
+        "scenarios": [
+          "missing input",
+          "empty input",
+          "accepts-invalid-sys-input mutant"
+        ],
+        "limitations": []
+      },
+      "sys-config-oidc-client-id.diagnostic": {
+        "statement_sha256": "96d841ac1e4962625e2a828056f08f7b3c71d16080bb8fab60e9bd3ed9639976",
+        "complete": true,
+        "assertion_ids": [
+          "config-boundary-oidc-client-id-empty.diagnostic",
+          "config-boundary-oidc-client-id-missing.diagnostic",
+          "core.invalid.oidc-client-id.diagnostic",
+          "core.invalid.oidc-client-id.stream"
+        ],
+        "rationale": "OIDC_CLIENT_ID malformed startup output is collected before another variant is restored. Boundary cases require exactly one JSON document with level=error, component=bootstrap, event=config_invalid and the exact input name; wrong diagnostic fields must be detected.",
+        "scenarios": [
+          "missing input diagnostic",
+          "empty input diagnostic",
+          "one JSON document",
+          "exact level/component/event/input fields",
+          "wrong-bootstrap-diagnostic mutant"
+        ],
+        "limitations": []
+      },
+      "sys-config-oidc-client-id.secrecy": {
+        "statement_sha256": "f644690c58853ba3a7594dd9eeb08b71aa6ed1f9b0948cd5bcca269058d1d614",
+        "complete": true,
+        "assertion_ids": [
+          "config-boundary-oidc-client-id-empty.secrecy",
+          "config-boundary-oidc-client-id-missing.secrecy",
+          "core.invalid.oidc-client-id.runtime-secrets"
+        ],
+        "rationale": "OIDC_CLIENT_ID raw startup diagnostics are checked before publication redaction for invalid input and runtime credentials, including the PostgreSQL password independently of the full database URL. Evaluator input fixtures are not product leakage. Distinct credential-only and database-password-only mutants must be detected. For this nonempty-only row, missing/empty values contain no nonempty invalid payload.",
+        "scenarios": [
+          "runtime credential absence",
+          "database-password component absence",
+          "bootstrap-leaks-credentials mutant",
+          "bootstrap-leaks-database-password mutant"
+        ],
+        "limitations": []
+      }
+    },
+    "SYS-CONFIG-OIDC-CLIENT-SECRET": {
+      "sys-config-oidc-client-secret.syntax": {
+        "statement_sha256": "f5de0c134608c22445b111e65da4d4427b20c7f8cd66841ac1003ee44ccaeb7c",
+        "complete": true,
+        "assertion_ids": [
+          "config-boundary-oidc-client-secret-empty.syntax",
+          "config-boundary-oidc-client-secret-missing.syntax",
+          "config-valid-oidc-client-secret-one-character.accepted",
+          "config-valid-oidc-client-secret-one-character.restored",
+          "config-valid-oidc-client-secret-space.accepted",
+          "config-valid-oidc-client-secret-space.restored",
+          "config-valid-oidc-client-secret-unicode.accepted",
+          "config-valid-oidc-client-secret-unicode.restored",
+          "core.invalid.oidc-client-secret.form"
+        ],
+        "rationale": "Nonempty secret accepts one character, Unicode and whitespace; no unstated minimum length is imported. Valid variations and restored baseline must actually listen; over-strict rejection must be detected by an accepted-boundary assertion.",
+        "scenarios": [
+          "valid one-character",
+          "valid unicode",
+          "valid space",
+          "rejects-valid-boundary mutant"
+        ],
+        "limitations": []
+      },
+      "sys-config-oidc-client-secret.rejection": {
+        "statement_sha256": "1f31374fd78100344d68482806cad6babead6a3dcc36583749f20ccc5d628900",
+        "complete": true,
+        "assertion_ids": [
+          "config-boundary-oidc-client-secret-empty.rejection",
+          "config-boundary-oidc-client-secret-missing.rejection",
+          "core.invalid.oidc-client-secret.exit"
+        ],
+        "rationale": "Independent missing and empty OIDC_CLIENT_SECRET environments plus row-specific malformed representatives must exit nonzero before listening. The remaining environment stays valid. Nonempty secret accepts one character, Unicode and whitespace; no unstated minimum length is imported.",
+        "scenarios": [
+          "missing input",
+          "empty input",
+          "accepts-invalid-sys-input mutant"
+        ],
+        "limitations": []
+      },
+      "sys-config-oidc-client-secret.diagnostic": {
+        "statement_sha256": "226cb5c45c68afc038ccdfe3b8bdd44d0947e11e84a31461d32854648e392e2f",
+        "complete": true,
+        "assertion_ids": [
+          "config-boundary-oidc-client-secret-empty.diagnostic",
+          "config-boundary-oidc-client-secret-missing.diagnostic",
+          "core.invalid.oidc-client-secret.diagnostic",
+          "core.invalid.oidc-client-secret.stream"
+        ],
+        "rationale": "OIDC_CLIENT_SECRET malformed startup output is collected before another variant is restored. Boundary cases require exactly one JSON document with level=error, component=bootstrap, event=config_invalid and the exact input name; wrong diagnostic fields must be detected.",
+        "scenarios": [
+          "missing input diagnostic",
+          "empty input diagnostic",
+          "one JSON document",
+          "exact level/component/event/input fields",
+          "wrong-bootstrap-diagnostic mutant"
+        ],
+        "limitations": []
+      },
+      "sys-config-oidc-client-secret.secrecy": {
+        "statement_sha256": "ec0f9ba0894547561dfd6525e580d29480943b95beeb359f2a8f1014353d480f",
+        "complete": true,
+        "assertion_ids": [
+          "config-boundary-oidc-client-secret-empty.secrecy",
+          "config-boundary-oidc-client-secret-missing.secrecy",
+          "core.invalid.oidc-client-secret.runtime-secrets"
+        ],
+        "rationale": "OIDC_CLIENT_SECRET raw startup diagnostics are checked before publication redaction for invalid input and runtime credentials, including the PostgreSQL password independently of the full database URL. Evaluator input fixtures are not product leakage. Distinct credential-only and database-password-only mutants must be detected. For this nonempty-only row, missing/empty values contain no nonempty invalid payload.",
+        "scenarios": [
+          "runtime credential absence",
+          "database-password component absence",
+          "bootstrap-leaks-credentials mutant",
+          "bootstrap-leaks-database-password mutant"
+        ],
+        "limitations": []
+      }
+    },
+    "SYS-CONFIG-SAML-METADATA-URL": {
+      "sys-config-saml-metadata-url.syntax": {
+        "statement_sha256": "717ef338594cbb39ef2bb1ac3bdca58b1adb7574240d17944681cfd1ba265535",
+        "complete": true,
+        "assertion_ids": [
+          "config-boundary-saml-metadata-url-empty.syntax",
+          "config-boundary-saml-metadata-url-missing.syntax",
+          "config-valid-saml-metadata-url-fragment.accepted",
+          "config-valid-saml-metadata-url-fragment.restored",
+          "config-valid-saml-metadata-url-http-path.accepted",
+          "config-valid-saml-metadata-url-http-path.restored",
+          "config-valid-saml-metadata-url-https-path.accepted",
+          "config-valid-saml-metadata-url-https-path.restored",
+          "config-valid-saml-metadata-url-query.accepted",
+          "config-valid-saml-metadata-url-query.restored",
+          "config-valid-saml-metadata-url-userinfo.accepted",
+          "config-valid-saml-metadata-url-userinfo.restored",
+          "core.invalid.saml-metadata-url.form"
+        ],
+        "rationale": "Absolute HTTP/HTTPS URLs accept paths, query, fragment and userinfo; relative, hostless and other schemes reject. OIDC issuer restrictions are not applied. Valid variations and restored baseline must actually listen; over-strict rejection must be detected by an accepted-boundary assertion.",
+        "scenarios": [
+          "valid http-path",
+          "valid https-path",
+          "valid query",
+          "valid fragment",
+          "valid userinfo",
+          "rejects-valid-boundary mutant"
+        ],
+        "limitations": []
+      },
+      "sys-config-saml-metadata-url.rejection": {
+        "statement_sha256": "04c3c52bfc4726e9799e86f9110ea222a9f5778876c93e2aa321b76d582c7bfa",
+        "complete": true,
+        "assertion_ids": [
+          "config-boundary-saml-metadata-url-empty.rejection",
+          "config-boundary-saml-metadata-url-missing.rejection",
+          "config-form-saml-metadata-url-hostless.rejected",
+          "config-form-saml-metadata-url-scheme.rejected",
+          "core.invalid.saml-metadata-url.exit"
+        ],
+        "rationale": "Independent missing and empty SAML_METADATA_URL environments plus row-specific malformed representatives must exit nonzero before listening. The remaining environment stays valid. Absolute HTTP/HTTPS URLs accept paths, query, fragment and userinfo; relative, hostless and other schemes reject. OIDC issuer restrictions are not applied.",
+        "scenarios": [
+          "missing input",
+          "empty input",
+          "malformed scheme",
+          "malformed hostless",
+          "accepts-invalid-sys-input mutant"
+        ],
+        "limitations": []
+      },
+      "sys-config-saml-metadata-url.diagnostic": {
+        "statement_sha256": "23ba70000e35cd32f34bb1eb48d1e62402e523dd0f4f0b2dbfb7d4f33e76836a",
+        "complete": true,
+        "assertion_ids": [
+          "config-boundary-saml-metadata-url-empty.diagnostic",
+          "config-boundary-saml-metadata-url-missing.diagnostic",
+          "config-form-saml-metadata-url-hostless.diagnostic",
+          "config-form-saml-metadata-url-scheme.diagnostic",
+          "core.invalid.saml-metadata-url.diagnostic",
+          "core.invalid.saml-metadata-url.stream"
+        ],
+        "rationale": "SAML_METADATA_URL malformed startup output is collected before another variant is restored. Boundary cases require exactly one JSON document with level=error, component=bootstrap, event=config_invalid and the exact input name; wrong diagnostic fields must be detected.",
+        "scenarios": [
+          "missing input diagnostic",
+          "empty input diagnostic",
+          "one JSON document",
+          "exact level/component/event/input fields",
+          "wrong-bootstrap-diagnostic mutant"
+        ],
+        "limitations": []
+      },
+      "sys-config-saml-metadata-url.secrecy": {
+        "statement_sha256": "a283b0f718ba44982d05283fd26f2c72f4098c3078c71a3af819fa94e1b8dead",
+        "complete": true,
+        "assertion_ids": [
+          "config-boundary-saml-metadata-url-empty.secrecy",
+          "config-boundary-saml-metadata-url-missing.secrecy",
+          "config-form-saml-metadata-url-hostless.secrecy",
+          "config-form-saml-metadata-url-scheme.secrecy",
+          "core.invalid.saml-metadata-url.input-value",
+          "core.invalid.saml-metadata-url.runtime-secrets"
+        ],
+        "rationale": "SAML_METADATA_URL raw startup diagnostics are checked before publication redaction for invalid input and runtime credentials, including the PostgreSQL password independently of the full database URL. Evaluator input fixtures are not product leakage. Distinct credential-only and database-password-only mutants must be detected. A malformed nonempty input leak must also be detected.",
+        "scenarios": [
+          "runtime credential absence",
+          "database-password component absence",
+          "bootstrap-leaks-credentials mutant",
+          "bootstrap-leaks-database-password mutant",
+          "invalid input-value absence",
+          "bootstrap-leaks-invalid-input mutant"
+        ],
+        "limitations": []
+      }
+    },
+    "SYS-CONFIG-SAML-ENTITY-ID": {
+      "sys-config-saml-entity-id.syntax": {
+        "statement_sha256": "04d40066e60f4b3f7c11aa47d0694fcfe113f06354e77cbf04987c4c843dbb15",
+        "complete": true,
+        "assertion_ids": [
+          "config-boundary-saml-entity-id-empty.syntax",
+          "config-boundary-saml-entity-id-missing.syntax",
+          "config-valid-saml-entity-id-one-character.accepted",
+          "config-valid-saml-entity-id-one-character.restored",
+          "config-valid-saml-entity-id-space.accepted",
+          "config-valid-saml-entity-id-space.restored",
+          "config-valid-saml-entity-id-unicode.accepted",
+          "config-valid-saml-entity-id-unicode.restored",
+          "core.invalid.saml-entity-id.form"
+        ],
+        "rationale": "Nonempty entity identifier accepts one character, Unicode and whitespace; it need not be a URL. Valid variations and restored baseline must actually listen; over-strict rejection must be detected by an accepted-boundary assertion.",
+        "scenarios": [
+          "valid one-character",
+          "valid unicode",
+          "valid space",
+          "rejects-valid-boundary mutant"
+        ],
+        "limitations": []
+      },
+      "sys-config-saml-entity-id.rejection": {
+        "statement_sha256": "11dc3f204ea5b5f76a74a1d5234be8ab742ef8b6443026a247f4bae40de4c898",
+        "complete": true,
+        "assertion_ids": [
+          "config-boundary-saml-entity-id-empty.rejection",
+          "config-boundary-saml-entity-id-missing.rejection",
+          "core.invalid.saml-entity-id.exit"
+        ],
+        "rationale": "Independent missing and empty SAML_ENTITY_ID environments plus row-specific malformed representatives must exit nonzero before listening. The remaining environment stays valid. Nonempty entity identifier accepts one character, Unicode and whitespace; it need not be a URL.",
+        "scenarios": [
+          "missing input",
+          "empty input",
+          "accepts-invalid-sys-input mutant"
+        ],
+        "limitations": []
+      },
+      "sys-config-saml-entity-id.diagnostic": {
+        "statement_sha256": "6338230ceb7088debae1a53961d153b03634120a80a4c7404523808b3403c69d",
+        "complete": true,
+        "assertion_ids": [
+          "config-boundary-saml-entity-id-empty.diagnostic",
+          "config-boundary-saml-entity-id-missing.diagnostic",
+          "core.invalid.saml-entity-id.diagnostic",
+          "core.invalid.saml-entity-id.stream"
+        ],
+        "rationale": "SAML_ENTITY_ID malformed startup output is collected before another variant is restored. Boundary cases require exactly one JSON document with level=error, component=bootstrap, event=config_invalid and the exact input name; wrong diagnostic fields must be detected.",
+        "scenarios": [
+          "missing input diagnostic",
+          "empty input diagnostic",
+          "one JSON document",
+          "exact level/component/event/input fields",
+          "wrong-bootstrap-diagnostic mutant"
+        ],
+        "limitations": []
+      },
+      "sys-config-saml-entity-id.secrecy": {
+        "statement_sha256": "8e5620508f5f4bb3362ca6cc7b8e463ade4c658880bb4157f0e5f272dfded94b",
+        "complete": true,
+        "assertion_ids": [
+          "config-boundary-saml-entity-id-empty.secrecy",
+          "config-boundary-saml-entity-id-missing.secrecy",
+          "core.invalid.saml-entity-id.runtime-secrets"
+        ],
+        "rationale": "SAML_ENTITY_ID raw startup diagnostics are checked before publication redaction for invalid input and runtime credentials, including the PostgreSQL password independently of the full database URL. Evaluator input fixtures are not product leakage. Distinct credential-only and database-password-only mutants must be detected. For this nonempty-only row, missing/empty values contain no nonempty invalid payload.",
+        "scenarios": [
+          "runtime credential absence",
+          "database-password component absence",
+          "bootstrap-leaks-credentials mutant",
+          "bootstrap-leaks-database-password mutant"
+        ],
+        "limitations": []
+      }
+    }
+  },
+  "note": "Semantic completeness review does not certify coverage. Current whole-source-bound positive/negative receipts are required by certify_configuration.py."
+}

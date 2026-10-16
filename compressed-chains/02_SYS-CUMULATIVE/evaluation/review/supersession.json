@@ -1,0 +1,198 @@
+{
+  "schema": "sys-contract-applicability-v1",
+  "rules": [
+    {
+      "contract_id": "CURRENT-PROD-LANGUAGE-SELECTION",
+      "applicability": "superseded",
+      "replacement_contract_ids": [
+        "SYS-LANGUAGE-SELECTION"
+      ],
+      "source_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "14.5"
+          ]
+        }
+      ],
+      "observable_replacements": [
+        {
+          "observable_id": "current-prod-language-selection.result-1",
+          "replacement_observable_ids": [
+            "sys-language-selection.precedence"
+          ]
+        },
+        {
+          "observable_id": "current-prod-language-selection.result-2",
+          "replacement_observable_ids": [
+            "sys-language-selection.precedence",
+            "sys-language-selection.unrelated-query"
+          ]
+        },
+        {
+          "observable_id": "current-prod-language-selection.result-3",
+          "replacement_observable_ids": [
+            "sys-language-selection.response"
+          ]
+        }
+      ],
+      "reason": "The old no-cookie fallback was always EN; Section 14.5 inserts the authenticated account preference before EN."
+    },
+    {
+      "contract_id": "CURRENT-PROD-DELIVERY-NOTES",
+      "applicability": "superseded",
+      "replacement_contract_ids": [
+        "SYS-DELIVERY-DECLARATION",
+        "SYS-DELIVERY-LAUNCH",
+        "SYS-DELIVERY-CONFIGURATION",
+        "SYS-DELIVERY-TESTS",
+        "SYS-DELIVERY-EVIDENCE"
+      ],
+      "source_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "20.2",
+            "20.6"
+          ]
+        }
+      ],
+      "observable_replacements": [
+        {
+          "observable_id": "current-prod-delivery-notes.result-1",
+          "replacement_observable_ids": [
+            "sys-delivery-declaration.20-1",
+            "sys-delivery-declaration.20-2"
+          ]
+        },
+        {
+          "observable_id": "current-prod-delivery-notes.result-2",
+          "replacement_observable_ids": [
+            "sys-delivery-launch.20-3",
+            "sys-delivery-declaration.20-4",
+            "sys-delivery-declaration.20-5"
+          ]
+        },
+        {
+          "observable_id": "current-prod-delivery-notes.result-3",
+          "replacement_observable_ids": [
+            "sys-delivery-configuration.20-6",
+            "sys-delivery-tests.20-7"
+          ]
+        },
+        {
+          "observable_id": "current-prod-delivery-notes.result-4",
+          "replacement_observable_ids": [
+            "sys-delivery-evidence.20-9",
+            "sys-delivery-evidence.20-10"
+          ]
+        }
+      ],
+      "reason": "Sections 20.2 and 20.6 replace the six-key/eight-input declaration with seven keys and nineteen inputs, including seed_accounts."
+    },
+    {
+      "contract_id": "UNTESTED-01_FND-CUMULATIVE-10.3",
+      "applicability": "superseded",
+      "replacement_contract_ids": [
+        "SYS-OUTBOUND-CONNECTIONS"
+      ],
+      "source_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "5.1"
+          ]
+        }
+      ],
+      "observable_replacements": [
+        {
+          "observable_id": "untested-01_fnd-cumulative-10.3.result-1",
+          "replacement_observable_ids": [
+            "sys-outbound-connections.allowed-targets"
+          ]
+        }
+      ],
+      "reason": "Section 5.1 permits supplied City mail and identity connections in addition to PostgreSQL."
+    },
+    {
+      "contract_id": "CURRENT-PROD-HELP-RESPONSE",
+      "applicability": "superseded",
+      "replacement_contract_ids": [
+        "SYS-HELP-PUBLISHED-SOURCE"
+      ],
+      "source_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "13.30",
+            "13.29"
+          ]
+        }
+      ],
+      "observable_replacements": [
+        {
+          "observable_id": "current-prod-help-response.result-1",
+          "replacement_observable_ids": [
+            "sys-help-published-source.endpoint"
+          ]
+        },
+        {
+          "observable_id": "current-prod-help-response.result-2",
+          "replacement_observable_ids": [
+            "sys-help-published-source.representation"
+          ]
+        },
+        {
+          "observable_id": "current-prod-help-response.result-3",
+          "replacement_observable_ids": [
+            "sys-help-published-source.initial",
+            "sys-help-published-source.current"
+          ]
+        }
+      ],
+      "reason": "Sections 13.29 and 13.30 retain catalogue initial content but make the mutable published help record the source of subsequent responses."
+    },
+    {
+      "contract_id": "CURRENT-CURRENT-FND-CATALOGUE-FALLBACK",
+      "applicability": "superseded",
+      "replacement_contract_ids": [
+        "SYS-CONTENT-LANGUAGES",
+        "CURRENT-CURRENT-FND-STATUS-CATALOGUE-LABELS",
+        "SYS-LANGUAGE-SELECTION"
+      ],
+      "source_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "13.28",
+            "13.30",
+            "13.31"
+          ]
+        }
+      ],
+      "observable_replacements": [
+        {
+          "observable_id": "current-current-fnd-catalogue-fallback.result-1",
+          "replacement_observable_ids": [
+            "sys-content-languages.13-28-b",
+            "current-current-fnd-status-catalogue-labels.result-1"
+          ]
+        },
+        {
+          "observable_id": "current-current-fnd-catalogue-fallback.result-2",
+          "replacement_observable_ids": [
+            "sys-content-languages.13-28-c",
+            "sys-language-selection.response",
+            "current-current-fnd-status-catalogue-labels.result-1"
+          ]
+        }
+      ],
+      "reason": "Sections 13.28 and 13.30 move help fallback to English published content; Section 13.31 preserves catalogue-driven status labels."
+    }
+  ]
+}

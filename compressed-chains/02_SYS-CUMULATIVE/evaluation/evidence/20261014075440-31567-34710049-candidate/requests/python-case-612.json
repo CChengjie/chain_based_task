@@ -1,0 +1,56 @@
+{
+  "schema": "sys-python-case-bridge-v1",
+  "case_id": "SYS-EXPORT-AUDIT-EVIDENCE",
+  "status": "fail",
+  "detail": "export audit kind/count differs from emitted CSV: {'event_id': 'ab350b51daa1c389c543b402ff25c202b5a2e870620eb0948cf63df4c39422fa', 'actor_id': 'c010afc0c8d263808c63b93538be708c65875ffcf97b54b4f3d364f894568295', 'entity_id': 'audit-events', 'event_type': 'export.created', 'occurred_at': '2026-10-14T08:00:12.619492923Z', 'entity_type': 'export', 'actor_type': 'staff', 'source_channel': 'API', 'correlation_id': '317984cbe404c6d046e08b28edfb3319', 'before': {}, 'after': {'applied_filters': '{\"entity_type\":\"evaluator-empty-8c23d6f34118\"}', 'export_kind': 'audit-events', 'row_count': '0'}, 'department_codes': ['GENERAL_SERVICES'], 'district_codes': ['NORTH', 'CENTRAL', 'SOUTH']}",
+  "failure_category": "product_assertion",
+  "phase": "case_body",
+  "observations": [
+    {
+      "method": "POST",
+      "path": "/api/v1/session",
+      "status": 200,
+      "body_sha256": "9d33d0965e77f2980ef921ee525c65818f65511cfa6d2c1b2ee691e2cd8a1ce9"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/staff/audit-events",
+      "status": 200,
+      "body_sha256": "d8e96ab111e69e1ecdc2e59f1deca6d8fe9479d267e00f595486886de70867dd"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/staff/audit-events",
+      "status": 200,
+      "body_sha256": "1e8f3b36727a6b7ebdc09ae2e95f536bcc6385dd3ac92b2eaa7a358bfa155310"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/staff/audit-events",
+      "status": 200,
+      "body_sha256": "3374638adf5171dcb66bfb7f2665f906794f7ea9b83ffa601c124da64502ff20"
+    }
+  ],
+  "source_binding": {
+    "task_id": "02_SYS-CUMULATIVE",
+    "workorder_sha256": "cb8bd909a025ff50d5c146b3512d93939dfce76456d8ba390fd31568266213ce"
+  },
+  "implementation_sha256": {
+    "evaluate.py": "734a0f22410e551acb568ea8406e6a2715923aff116c8545ec57ea3cbd799335",
+    "identity_cases.py": "9e979df5d6c120d72c7fc06614e9c6f6d712c64e80d03491c2005d89feba505f",
+    "service_cases.py": "79f9292fb33871785bcf9ef78fe1e3aa322b881f8dabaaf58a0ba22f677472d8",
+    "external_cases.py": "da62da9174c0a824b98f9e654c3a43a6033ce7485b8ceb8369d7c7c2e0f42f49",
+    "ops_cases.py": "2e7ea858ff00265831139523ca4b2b6d69074c5497e96e4af59fef2bd99dcfe5",
+    "runtime_fixture.py": "879d727aa52b8787204f4b06842e49e1f510ae1f4bb4c6f176b7512dcd0862f9",
+    "cases.json": "67fb9f0bec6fa63fb05402f49615c547438fc87821f1be478a9e7582560e16d8",
+    "identity-cases.json": "df12ee69f6aa86c4d204b67d41b89914b8a0417a30370a58c7cf8105129c5e99",
+    "service-cases.json": "7d5b0ede6fc0b30ebd6dac734ed7e280c3610f46d58147d4a4b9c9baccd02ced",
+    "external-cases.json": "f3dfdb8f4a41f37f0eb6728a2b3fa54745364e97166e94fc61a5d7c44c81494b",
+    "ops-cases.json": "c546ced94cbf2838cf3c82a150fec6c2faebdfc5d070d69378ba12a6d0c31958"
+  },
+  "partial_scope": {
+    "18.10": "tested",
+    "15.6": "partial"
+  },
+  "complete_semantic_coverage_certified": false
+}

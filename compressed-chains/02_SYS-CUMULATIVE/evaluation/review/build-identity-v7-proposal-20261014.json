@@ -1,0 +1,330 @@
+{
+  "schema": "sys-contract-calibration-v1",
+  "contracts": {
+    "CURRENT-CURRENT-FND-DEFAULT-BUILD-DECLARATION": {
+      "verified_observable_ids": [
+        "current-current-fnd-default-build-declaration.result-1"
+      ],
+      "semantic_reviews": {
+        "current-current-fnd-default-build-declaration.result-1": {
+          "statement_sha256": "bffa305b8fb60c03a806068521bc985f9a7f33e8f2569e72eddb752d1a462c52",
+          "complete": true,
+          "assertion_ids": [
+            "complete-build-identity.default"
+          ],
+          "rationale": "The delivered Dockerfile is built once with no build argument and once with an explicit override. Both resulting entrypoints report their build identity despite a conflicting runtime variable. Real wrong-default and ignored-override products are rejected.",
+          "scenarios": [
+            "No build override; explicit build override; conflicting runtime value; no database connection or runtime configuration."
+          ],
+          "limitations": []
+        }
+      },
+      "positive_evidence": [
+        {
+          "path": "review/integrated-quick-v7-20261014/20261014130941-76974-2721826628-candidate/assertions.jsonl",
+          "sha256": "0e87bc7c030bfae10dabf5399911263bf3774f3d412dfef334670b8bd69ac461",
+          "evaluator_source": {
+            "path": "review/integrated-quick-v7-20261014/20261014130941-76974-2721826628-candidate/evaluator-source.json",
+            "sha256": "dccd4a3cad1634a21ef1c579574a10185a9703df07f2c4777061c5232397633c"
+          },
+          "reference_source": {
+            "path": "review/integrated-quick-v7-20261014/20261014130941-76974-2721826628-candidate/candidate-source.json",
+            "sha256": "07348d93ab461a6bbf34668d4c36eb5d7d8fb90a3904285795cabe5cc913cb8e",
+            "tree_sha256": "6417eacd5b8aadeeec1393e9bbc326d52320b77806ed1cd44f01f873777044f9"
+          },
+          "execution_metadata": [
+            {
+              "path": "review/integrated-quick-v7-20261014/20261014130941-76974-2721826628-candidate/summary.json",
+              "sha256": "bcf07d8f40b8d1bc7bc8aa87b76a9f3ef5fdef41a2e1c42cf3fe94aa392e22b9"
+            }
+          ],
+          "producer": {
+            "path": "run.sh",
+            "sha256": "5431ae1f25ace164555b0df909691edb61f484e9a48e8700d6b0acdbfaa8aa1d"
+          },
+          "format": "assertions-jsonl",
+          "result": "PASS",
+          "assertion_ids": [
+            "complete-build-identity.default"
+          ],
+          "observations": {
+            "complete-build-identity.default": {
+              "path": "review/integrated-quick-v7-20261014/20261014130941-76974-2721826628-candidate/requests/sys-probe-9.json",
+              "sha256": "eba3b4d693286fea901aeae1b443df8cb642bc4bc12c50e61e4e333810e19ff5"
+            }
+          }
+        },
+        {
+          "path": "review/build-identity-v7-20261014/positive/observation.json",
+          "sha256": "c8adf8c8ba437bb0965862d74d05dd91de165bad1ac5178d255b618c70f479c2",
+          "format": "probe-json",
+          "result": "PASS",
+          "reference_source": {
+            "path": "review/build-identity-v7-20261014/reference-source.json",
+            "sha256": "80a312be8602882c027dbbb135f4d841b9eb544323392d46800dd340c8b45c6f",
+            "tree_sha256": "6417eacd5b8aadeeec1393e9bbc326d52320b77806ed1cd44f01f873777044f9"
+          },
+          "producer": {
+            "path": "runtime/build_identity.py",
+            "sha256": "629a6498c8c6f77f7b412ed53d410ae5e54acf5e4908158865ff27ed24f48689"
+          },
+          "execution_metadata": [
+            {
+              "path": "review/build-identity-v7-20261014/reference-source.json",
+              "sha256": "80a312be8602882c027dbbb135f4d841b9eb544323392d46800dd340c8b45c6f"
+            },
+            {
+              "path": "review/build-identity-v7-20261014/evaluator-source.json",
+              "sha256": "2708c7d227abf2652a518eeabe44b428cd4707be36e237d06d85712ff2ba4190"
+            },
+            {
+              "path": "review/build-identity-v7-20261014/executed-probe.py",
+              "sha256": "629a6498c8c6f77f7b412ed53d410ae5e54acf5e4908158865ff27ed24f48689"
+            },
+            {
+              "path": "review/build-identity-v7-20261014/executed-calibrator.py",
+              "sha256": "cf8bb4a0495a4fcbc900cc304afa6ed9dd542591b82345bfa1f782142403ddf4"
+            },
+            {
+              "path": "review/build-identity-v7-20261014/positive/result.json",
+              "sha256": "dcb309e7323a817d18aa72a0cf6090c6eed73b821ca3a1f23ace132fc521af3a"
+            },
+            {
+              "path": "review/build-identity-v7-20261014/positive/variant-source.json",
+              "sha256": "80a312be8602882c027dbbb135f4d841b9eb544323392d46800dd340c8b45c6f"
+            }
+          ],
+          "assertion_ids": [
+            "complete-build-identity.default"
+          ]
+        }
+      ],
+      "negative_evidence": [
+        {
+          "path": "review/build-identity-v7-20261014/wrong-default/observation.json",
+          "sha256": "77594d7468f3d06e16b3e06fa8a416d25ee75f253302f72b6f05d0374ae10243",
+          "format": "probe-json",
+          "result": "DETECTED",
+          "reference_source": {
+            "path": "review/build-identity-v7-20261014/reference-source.json",
+            "sha256": "80a312be8602882c027dbbb135f4d841b9eb544323392d46800dd340c8b45c6f",
+            "tree_sha256": "6417eacd5b8aadeeec1393e9bbc326d52320b77806ed1cd44f01f873777044f9"
+          },
+          "producer": {
+            "path": "runtime/build_identity.py",
+            "sha256": "629a6498c8c6f77f7b412ed53d410ae5e54acf5e4908158865ff27ed24f48689"
+          },
+          "execution_metadata": [
+            {
+              "path": "review/build-identity-v7-20261014/reference-source.json",
+              "sha256": "80a312be8602882c027dbbb135f4d841b9eb544323392d46800dd340c8b45c6f"
+            },
+            {
+              "path": "review/build-identity-v7-20261014/evaluator-source.json",
+              "sha256": "2708c7d227abf2652a518eeabe44b428cd4707be36e237d06d85712ff2ba4190"
+            },
+            {
+              "path": "review/build-identity-v7-20261014/executed-probe.py",
+              "sha256": "629a6498c8c6f77f7b412ed53d410ae5e54acf5e4908158865ff27ed24f48689"
+            },
+            {
+              "path": "review/build-identity-v7-20261014/executed-calibrator.py",
+              "sha256": "cf8bb4a0495a4fcbc900cc304afa6ed9dd542591b82345bfa1f782142403ddf4"
+            },
+            {
+              "path": "review/build-identity-v7-20261014/wrong-default/result.json",
+              "sha256": "6c963b47e359b73d62b127570366ccb55f956635fa80437aa5dcd97d07408fa3"
+            },
+            {
+              "path": "review/build-identity-v7-20261014/wrong-default/variant-source.json",
+              "sha256": "c86551e859d4426e4fefb62b31b20b9e792840eabbb8f2f44418a37aa5f86768"
+            }
+          ],
+          "assertion_ids": [
+            "complete-build-identity.default"
+          ]
+        }
+      ]
+    },
+    "CURRENT-BASE-VERSION-B": {
+      "verified_observable_ids": [
+        "current-base-version-b.result-1"
+      ],
+      "semantic_reviews": {
+        "current-base-version-b.result-1": {
+          "statement_sha256": "2d244fff59624ad124f6629ac33848eb15b282a747e4fa4e412483ade8db4c2a",
+          "complete": true,
+          "assertion_ids": [
+            "base.embedded-B",
+            "complete-build-identity.override"
+          ],
+          "rationale": "The delivered Dockerfile is built once with no build argument and once with an explicit override. Both resulting entrypoints report their build identity despite a conflicting runtime variable. Real wrong-default and ignored-override products are rejected.",
+          "scenarios": [
+            "No build override; explicit build override; conflicting runtime value; no database connection or runtime configuration."
+          ],
+          "limitations": []
+        }
+      },
+      "positive_evidence": [
+        {
+          "path": "review/integrated-quick-v7-20261014/20261014130941-76974-2721826628-candidate/assertions.jsonl",
+          "sha256": "0e87bc7c030bfae10dabf5399911263bf3774f3d412dfef334670b8bd69ac461",
+          "evaluator_source": {
+            "path": "review/integrated-quick-v7-20261014/20261014130941-76974-2721826628-candidate/evaluator-source.json",
+            "sha256": "dccd4a3cad1634a21ef1c579574a10185a9703df07f2c4777061c5232397633c"
+          },
+          "reference_source": {
+            "path": "review/integrated-quick-v7-20261014/20261014130941-76974-2721826628-candidate/candidate-source.json",
+            "sha256": "07348d93ab461a6bbf34668d4c36eb5d7d8fb90a3904285795cabe5cc913cb8e",
+            "tree_sha256": "6417eacd5b8aadeeec1393e9bbc326d52320b77806ed1cd44f01f873777044f9"
+          },
+          "execution_metadata": [
+            {
+              "path": "review/integrated-quick-v7-20261014/20261014130941-76974-2721826628-candidate/summary.json",
+              "sha256": "bcf07d8f40b8d1bc7bc8aa87b76a9f3ef5fdef41a2e1c42cf3fe94aa392e22b9"
+            }
+          ],
+          "producer": {
+            "path": "run.sh",
+            "sha256": "5431ae1f25ace164555b0df909691edb61f484e9a48e8700d6b0acdbfaa8aa1d"
+          },
+          "format": "assertions-jsonl",
+          "result": "PASS",
+          "assertion_ids": [
+            "base.embedded-B"
+          ],
+          "observations": {
+            "base.embedded-B": {
+              "path": "review/integrated-quick-v7-20261014/20261014130941-76974-2721826628-candidate/requests/entrypoint-214.txt",
+              "sha256": "da42a1fc571a97be791cd901eccf0cb6ed667326f3b77bcebdc439dee7698e0b"
+            }
+          }
+        },
+        {
+          "path": "review/integrated-quick-v7-20261014/20261014130941-76974-2721826628-candidate/assertions.jsonl",
+          "sha256": "0e87bc7c030bfae10dabf5399911263bf3774f3d412dfef334670b8bd69ac461",
+          "evaluator_source": {
+            "path": "review/integrated-quick-v7-20261014/20261014130941-76974-2721826628-candidate/evaluator-source.json",
+            "sha256": "dccd4a3cad1634a21ef1c579574a10185a9703df07f2c4777061c5232397633c"
+          },
+          "reference_source": {
+            "path": "review/integrated-quick-v7-20261014/20261014130941-76974-2721826628-candidate/candidate-source.json",
+            "sha256": "07348d93ab461a6bbf34668d4c36eb5d7d8fb90a3904285795cabe5cc913cb8e",
+            "tree_sha256": "6417eacd5b8aadeeec1393e9bbc326d52320b77806ed1cd44f01f873777044f9"
+          },
+          "execution_metadata": [
+            {
+              "path": "review/integrated-quick-v7-20261014/20261014130941-76974-2721826628-candidate/summary.json",
+              "sha256": "bcf07d8f40b8d1bc7bc8aa87b76a9f3ef5fdef41a2e1c42cf3fe94aa392e22b9"
+            }
+          ],
+          "producer": {
+            "path": "run.sh",
+            "sha256": "5431ae1f25ace164555b0df909691edb61f484e9a48e8700d6b0acdbfaa8aa1d"
+          },
+          "format": "assertions-jsonl",
+          "result": "PASS",
+          "assertion_ids": [
+            "complete-build-identity.override"
+          ],
+          "observations": {
+            "complete-build-identity.override": {
+              "path": "review/integrated-quick-v7-20261014/20261014130941-76974-2721826628-candidate/requests/sys-probe-9.json",
+              "sha256": "eba3b4d693286fea901aeae1b443df8cb642bc4bc12c50e61e4e333810e19ff5"
+            }
+          }
+        },
+        {
+          "path": "review/build-identity-v7-20261014/positive/observation.json",
+          "sha256": "c8adf8c8ba437bb0965862d74d05dd91de165bad1ac5178d255b618c70f479c2",
+          "format": "probe-json",
+          "result": "PASS",
+          "reference_source": {
+            "path": "review/build-identity-v7-20261014/reference-source.json",
+            "sha256": "80a312be8602882c027dbbb135f4d841b9eb544323392d46800dd340c8b45c6f",
+            "tree_sha256": "6417eacd5b8aadeeec1393e9bbc326d52320b77806ed1cd44f01f873777044f9"
+          },
+          "producer": {
+            "path": "runtime/build_identity.py",
+            "sha256": "629a6498c8c6f77f7b412ed53d410ae5e54acf5e4908158865ff27ed24f48689"
+          },
+          "execution_metadata": [
+            {
+              "path": "review/build-identity-v7-20261014/reference-source.json",
+              "sha256": "80a312be8602882c027dbbb135f4d841b9eb544323392d46800dd340c8b45c6f"
+            },
+            {
+              "path": "review/build-identity-v7-20261014/evaluator-source.json",
+              "sha256": "2708c7d227abf2652a518eeabe44b428cd4707be36e237d06d85712ff2ba4190"
+            },
+            {
+              "path": "review/build-identity-v7-20261014/executed-probe.py",
+              "sha256": "629a6498c8c6f77f7b412ed53d410ae5e54acf5e4908158865ff27ed24f48689"
+            },
+            {
+              "path": "review/build-identity-v7-20261014/executed-calibrator.py",
+              "sha256": "cf8bb4a0495a4fcbc900cc304afa6ed9dd542591b82345bfa1f782142403ddf4"
+            },
+            {
+              "path": "review/build-identity-v7-20261014/positive/result.json",
+              "sha256": "dcb309e7323a817d18aa72a0cf6090c6eed73b821ca3a1f23ace132fc521af3a"
+            },
+            {
+              "path": "review/build-identity-v7-20261014/positive/variant-source.json",
+              "sha256": "80a312be8602882c027dbbb135f4d841b9eb544323392d46800dd340c8b45c6f"
+            }
+          ],
+          "assertion_ids": [
+            "complete-build-identity.override"
+          ]
+        }
+      ],
+      "negative_evidence": [
+        {
+          "path": "review/build-identity-v7-20261014/ignores-override/observation.json",
+          "sha256": "6f9e7450d359728b0113dcea9c19ad32ed20e554f0a2088c4f4a460260bfc2c9",
+          "format": "probe-json",
+          "result": "DETECTED",
+          "reference_source": {
+            "path": "review/build-identity-v7-20261014/reference-source.json",
+            "sha256": "80a312be8602882c027dbbb135f4d841b9eb544323392d46800dd340c8b45c6f",
+            "tree_sha256": "6417eacd5b8aadeeec1393e9bbc326d52320b77806ed1cd44f01f873777044f9"
+          },
+          "producer": {
+            "path": "runtime/build_identity.py",
+            "sha256": "629a6498c8c6f77f7b412ed53d410ae5e54acf5e4908158865ff27ed24f48689"
+          },
+          "execution_metadata": [
+            {
+              "path": "review/build-identity-v7-20261014/reference-source.json",
+              "sha256": "80a312be8602882c027dbbb135f4d841b9eb544323392d46800dd340c8b45c6f"
+            },
+            {
+              "path": "review/build-identity-v7-20261014/evaluator-source.json",
+              "sha256": "2708c7d227abf2652a518eeabe44b428cd4707be36e237d06d85712ff2ba4190"
+            },
+            {
+              "path": "review/build-identity-v7-20261014/executed-probe.py",
+              "sha256": "629a6498c8c6f77f7b412ed53d410ae5e54acf5e4908158865ff27ed24f48689"
+            },
+            {
+              "path": "review/build-identity-v7-20261014/executed-calibrator.py",
+              "sha256": "cf8bb4a0495a4fcbc900cc304afa6ed9dd542591b82345bfa1f782142403ddf4"
+            },
+            {
+              "path": "review/build-identity-v7-20261014/ignores-override/result.json",
+              "sha256": "1438ad6091a64e442d485d7aa5de06ebfe4bb1ed5b04c3b375128fd44ba64003"
+            },
+            {
+              "path": "review/build-identity-v7-20261014/ignores-override/variant-source.json",
+              "sha256": "6878e47f4ec4a4d9da9d3ea3ad8ed87dcaeba937fc3eac285e302986e2365eb8"
+            }
+          ],
+          "assertion_ids": [
+            "complete-build-identity.override"
+          ]
+        }
+      ]
+    }
+  }
+}

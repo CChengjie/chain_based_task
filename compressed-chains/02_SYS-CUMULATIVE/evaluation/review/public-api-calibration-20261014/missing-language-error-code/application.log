@@ -1,0 +1,144 @@
+postgresql-1  | The files belonging to this database system will be owned by user "postgres".
+postgresql-1  | This user must also own the server process.
+postgresql-1  | 
+postgresql-1  | The database cluster will be initialized with locale "en_US.utf8".
+postgresql-1  | The default database encoding has accordingly been set to "UTF8".
+postgresql-1  | The default text search configuration will be set to "english".
+postgresql-1  | 
+postgresql-1  | Data page checksums are disabled.
+postgresql-1  | 
+postgresql-1  | fixing permissions on existing directory /var/lib/postgresql/data ... ok
+postgresql-1  | creating subdirectories ... ok
+postgresql-1  | selecting dynamic shared memory implementation ... posix
+postgresql-1  | selecting default max_connections ... 100
+postgresql-1  | selecting default shared_buffers ... 128MB
+postgresql-1  | selecting default time zone ... UTC
+postgresql-1  | creating configuration files ... ok
+postgresql-1  | running bootstrap script ... ok
+postgresql-1  | sh: locale: not found
+postgresql-1  | 2026-10-14 08:15:20.706 UTC [34] WARNING:  no usable system locales were found
+postgresql-1  | performing post-bootstrap initialization ... ok
+postgresql-1  | syncing data to disk ... ok
+postgresql-1  | 
+postgresql-1  | 
+postgresql-1  | Success. You can now start the database server using:
+postgresql-1  | 
+postgresql-1  |     pg_ctl -D /var/lib/postgresql/data -l logfile start
+postgresql-1  | 
+postgresql-1  | initdb: warning: enabling "trust" authentication for local connections
+postgresql-1  | initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+postgresql-1  | waiting for server to start....2026-10-14 08:15:21.008 UTC [40] LOG:  starting PostgreSQL 16.15 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+postgresql-1  | 2026-10-14 08:15:21.009 UTC [40] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+postgresql-1  | 2026-10-14 08:15:21.012 UTC [43] LOG:  database system was shut down at 2026-10-14 08:15:20 UTC
+postgresql-1  | 2026-10-14 08:15:21.015 UTC [40] LOG:  database system is ready to accept connections
+postgresql-1  |  done
+postgresql-1  | server started
+postgresql-1  | CREATE DATABASE
+postgresql-1  | 
+postgresql-1  | 
+postgresql-1  | /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+postgresql-1  | 
+postgresql-1  | waiting for server to shut down....2026-10-14 08:15:21.121 UTC [40] LOG:  received fast shutdown request
+postgresql-1  | 2026-10-14 08:15:21.121 UTC [40] LOG:  aborting any active transactions
+postgresql-1  | 2026-10-14 08:15:21.123 UTC [40] LOG:  background worker "logical replication launcher" (PID 46) exited with exit code 1
+postgresql-1  | 2026-10-14 08:15:21.123 UTC [41] LOG:  shutting down
+postgresql-1  | 2026-10-14 08:15:21.124 UTC [41] LOG:  checkpoint starting: shutdown immediate
+postgresql-1  | 2026-10-14 08:15:21.148 UTC [41] LOG:  checkpoint complete: wrote 926 buffers (5.7%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.006 s, sync=0.017 s, total=0.025 s; sync files=301, longest=0.003 s, average=0.001 s; distance=4283 kB, estimate=4283 kB; lsn=0/1925D10, redo lsn=0/1925D10
+postgresql-1  | 2026-10-14 08:15:21.150 UTC [40] LOG:  database system is shut down
+postgresql-1  |  done
+postgresql-1  | server stopped
+postgresql-1  | 
+postgresql-1  | PostgreSQL init process complete; ready for start up.
+postgresql-1  | 
+postgresql-1  | 2026-10-14 08:15:21.232 UTC [1] LOG:  starting PostgreSQL 16.15 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+postgresql-1  | 2026-10-14 08:15:21.232 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+postgresql-1  | 2026-10-14 08:15:21.233 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+postgresql-1  | 2026-10-14 08:15:21.234 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+postgresql-1  | 2026-10-14 08:15:21.236 UTC [56] LOG:  database system was shut down at 2026-10-14 08:15:21 UTC
+postgresql-1  | 2026-10-14 08:15:21.238 UTC [1] LOG:  database system is ready to accept connections
+application-1  | {"time":"2026-10-14T08:15:24.759643179Z","level":"info","msg":"request_completed","time":"2026-10-14T08:15:24Z","component":"http","event":"request_completed","request_id":"8927ac0f93a225a603f5a02c2b54694e","method":"GET","path":"/healthz","status":200}
+application-1  | {"time":"2026-10-14T08:15:24.765273637Z","level":"info","msg":"request_completed","time":"2026-10-14T08:15:24Z","component":"http","event":"request_completed","request_id":"92f1726ba82f0678ed11b5c846d12420","method":"GET","path":"/api/v1/public/help/","status":200}
+application-1  | {"time":"2026-10-14T08:15:24.769894471Z","level":"info","msg":"request_completed","time":"2026-10-14T08:15:24Z","component":"http","event":"request_completed","request_id":"23b11211d56a9803401e78633a9d9e4f","method":"GET","path":"/api/v1/public/help/","status":200}
+application-1  | {"time":"2026-10-14T08:15:24.774929262Z","level":"info","msg":"request_completed","time":"2026-10-14T08:15:24Z","component":"http","event":"request_completed","request_id":"0abeca1dbe747b9ef85651fc9c85bda3","method":"GET","path":"/api/v1/public/help/","status":200}
+application-1  | {"time":"2026-10-14T08:15:24.778685012Z","level":"info","msg":"request_completed","time":"2026-10-14T08:15:24Z","component":"http","event":"request_completed","request_id":"e6d39e4f7dd896c146e075ad69781daf","method":"GET","path":"/api/v1/public/help/","status":200}
+application-1  | {"time":"2026-10-14T08:15:24.783032179Z","level":"info","msg":"request_completed","time":"2026-10-14T08:15:24Z","component":"http","event":"request_completed","request_id":"65c91a6ae31ed972abdfdeac3c28f3f9","method":"GET","path":"/api/v1/public/help/","status":200}
+application-1  | {"time":"2026-10-14T08:15:24.786918929Z","level":"info","msg":"request_completed","time":"2026-10-14T08:15:24Z","component":"http","event":"request_completed","request_id":"758dfb66422a496f2d71dd9e2de4b97f","method":"GET","path":"/api/v1/public/help/","status":200}
+application-1  | {"time":"2026-10-14T08:15:24.791379054Z","level":"info","msg":"request_completed","time":"2026-10-14T08:15:24Z","component":"http","event":"request_completed","request_id":"2135c176753ab3ef516e0d06e9bd9d10","method":"GET","path":"/api/v1/public/help/","status":200}
+application-1  | {"time":"2026-10-14T08:15:24.795579679Z","level":"info","msg":"request_completed","time":"2026-10-14T08:15:24Z","component":"http","event":"request_completed","request_id":"c3b2c3aa916d94e247e57d3b4879a61d","method":"GET","path":"/api/v1/public/help/","status":200}
+application-1  | {"time":"2026-10-14T08:15:24.799984012Z","level":"info","msg":"request_completed","time":"2026-10-14T08:15:24Z","component":"http","event":"request_completed","request_id":"1ecacfd2d69ccbadcfc1e8cedfee4f26","method":"GET","path":"/api/v1/public/vocabularies","status":200}
+application-1  | {"time":"2026-10-14T08:15:24.803995346Z","level":"info","msg":"request_completed","time":"2026-10-14T08:15:24Z","component":"http","event":"request_completed","request_id":"0b3b193011b4c57992e0d4cb2512dfa3","method":"GET","path":"/api/v1/public/help/","status":200}
+application-1  | {"time":"2026-10-14T08:15:24.808088054Z","level":"info","msg":"request_completed","time":"2026-10-14T08:15:24Z","component":"http","event":"request_completed","request_id":"244b33bbd477ae8af3d68931b366ae09","method":"GET","path":"/api/v1/public/help/","status":200}
+application-1  | {"time":"2026-10-14T08:15:24.815302429Z","level":"info","msg":"request_completed","time":"2026-10-14T08:15:24Z","component":"http","event":"request_completed","request_id":"28755cedc08d4cf193187e2810718d52","method":"GET","path":"/api/v1/public/help/","status":200}
+application-1  | {"time":"2026-10-14T08:15:24.819262887Z","level":"info","msg":"request_completed","time":"2026-10-14T08:15:24Z","component":"http","event":"request_completed","request_id":"e297a63baf9dc85758865e59693ca627","method":"GET","path":"/api/v1/public/help/","status":200}
+application-1  | {"time":"2026-10-14T08:15:24.823615512Z","level":"info","msg":"request_completed","time":"2026-10-14T08:15:24Z","component":"http","event":"request_completed","request_id":"fac0f89c2c4b0f990c45f6c0fb4833c1","method":"GET","path":"/api/v1/public/help/","status":200}
+application-1  | {"time":"2026-10-14T08:15:24.827593721Z","level":"info","msg":"request_completed","time":"2026-10-14T08:15:24Z","component":"http","event":"request_completed","request_id":"710fa2c81084e6b511182273a2812d08","method":"GET","path":"/api/v1/public/help/","status":200}
+application-1  | {"time":"2026-10-14T08:15:24.831802846Z","level":"info","msg":"request_completed","time":"2026-10-14T08:15:24Z","component":"http","event":"request_completed","request_id":"8bee91cba123f28e6d9ba583b9f56a90","method":"GET","path":"/api/v1/public/help/","status":200}
+application-1  | {"time":"2026-10-14T08:15:24.835465346Z","level":"info","msg":"request_completed","time":"2026-10-14T08:15:24Z","component":"http","event":"request_completed","request_id":"35478416706a00b3ff6658adb79fdece","method":"GET","path":"/api/v1/public/help/","status":200}
+application-1  | {"time":"2026-10-14T08:15:24.838192846Z","level":"info","msg":"request_completed","time":"2026-10-14T08:15:24Z","component":"http","event":"request_completed","request_id":"50a616ef73b6bf4d028b99891c8842ac","method":"GET","path":"/api/v1/public/vocabularies","status":200}
+application-1  | {"time":"2026-10-14T08:15:24.841978762Z","level":"info","msg":"request_completed","time":"2026-10-14T08:15:24Z","component":"http","event":"request_completed","request_id":"58b4b7b49203aa6af1ae94a956e24831","method":"GET","path":"/api/v1/public/help/","status":200}
+application-1  | {"time":"2026-10-14T08:15:24.844997304Z","level":"info","msg":"request_completed","time":"2026-10-14T08:15:24Z","component":"http","event":"request_completed","request_id":"307b26e7ef7f907def6df319915436f5","method":"GET","path":"/api/v1/public/help/","status":200}
+application-1  | {"time":"2026-10-14T08:15:24.848643804Z","level":"info","msg":"request_completed","time":"2026-10-14T08:15:24Z","component":"http","event":"request_completed","request_id":"a079e413fb1d2dbc3be9e986998dde4e","method":"GET","path":"/api/v1/public/help/","status":200}
+application-1  | {"time":"2026-10-14T08:15:24.851991846Z","level":"info","msg":"request_completed","time":"2026-10-14T08:15:24Z","component":"http","event":"request_completed","request_id":"f64dfdba2e21062bd407c3558913e667","method":"GET","path":"/api/v1/public/help/","status":200}
+application-1  | {"time":"2026-10-14T08:15:24.857578179Z","level":"info","msg":"request_completed","time":"2026-10-14T08:15:24Z","component":"http","event":"request_completed","request_id":"2486226beac11e6f0c7eaf7a286bd9f8","method":"GET","path":"/api/v1/public/help/","status":200}
+application-1  | {"time":"2026-10-14T08:15:24.861909304Z","level":"info","msg":"request_completed","time":"2026-10-14T08:15:24Z","component":"http","event":"request_completed","request_id":"7bca325360dbc25e0ebf7f982a9e6e5d","method":"GET","path":"/api/v1/public/help/","status":200}
+application-1  | {"time":"2026-10-14T08:15:24.866254512Z","level":"info","msg":"request_completed","time":"2026-10-14T08:15:24Z","component":"http","event":"request_completed","request_id":"40b11f23847886565e1d66c893925f02","method":"GET","path":"/api/v1/public/help/","status":200}
+application-1  | {"time":"2026-10-14T08:15:24.870443304Z","level":"info","msg":"request_completed","time":"2026-10-14T08:15:24Z","component":"http","event":"request_completed","request_id":"e8c61632da931a6b98ce9006aeac74ac","method":"GET","path":"/api/v1/public/help/","status":200}
+application-1  | {"time":"2026-10-14T08:15:24.874408221Z","level":"info","msg":"request_completed","time":"2026-10-14T08:15:24Z","component":"http","event":"request_completed","request_id":"e7dc4d9d3532e7c0b7fcfe09ce9009b2","method":"GET","path":"/api/v1/public/vocabularies","status":200}
+application-1  | {"time":"2026-10-14T08:15:24.878304096Z","level":"info","msg":"request_completed","time":"2026-10-14T08:15:24Z","component":"http","event":"request_completed","request_id":"7f1d24bf3b2cf6b04a779d23cc5467e2","method":"GET","path":"/api/v1/public/help/","status":404}
+application-1  | {"time":"2026-10-14T08:15:24.882572179Z","level":"info","msg":"request_completed","time":"2026-10-14T08:15:24Z","component":"http","event":"request_completed","request_id":"32a2518b45be77773fe7810dbcc4862a","method":"GET","path":"/api/v1/public/help/","status":200}
+application-1  | {"time":"2026-10-14T08:15:24.886084471Z","level":"info","msg":"request_completed","time":"2026-10-14T08:15:24Z","component":"http","event":"request_completed","request_id":"f6f6d477f67a5909b5af112070f6bc3c","method":"GET","path":"/api/v1/public/vocabularies","status":200}
+application-1  | {"time":"2026-10-14T08:15:24.890785846Z","level":"info","msg":"request_completed","time":"2026-10-14T08:15:24Z","component":"http","event":"request_completed","request_id":"c41fe0863cf6bf7b40700d535bcc65f9","method":"GET","path":"/api/v1/public/help/","status":200}
+application-1  | {"time":"2026-10-14T08:15:24.894847429Z","level":"info","msg":"request_completed","time":"2026-10-14T08:15:24Z","component":"http","event":"request_completed","request_id":"ec7a560d5144d3495538aa90eaeba894","method":"GET","path":"/api/v1/public/vocabularies","status":200}
+application-1  | {"time":"2026-10-14T08:15:24.898708179Z","level":"info","msg":"request_completed","time":"2026-10-14T08:15:24Z","component":"http","event":"request_completed","request_id":"d60d2ea0ee1cd8ddd6e5dcdb22a849d5","method":"GET","path":"/api/v1/public/help/","status":200}
+application-1  | {"time":"2026-10-14T08:15:24.904795929Z","level":"info","msg":"request_completed","time":"2026-10-14T08:15:24Z","component":"http","event":"request_completed","request_id":"4e371deb24bc6268b4c865abade01839","method":"GET","path":"/api/v1/public/vocabularies","status":200}
+application-1  | {"time":"2026-10-14T08:15:24.909166221Z","level":"info","msg":"request_completed","time":"2026-10-14T08:15:24Z","component":"http","event":"request_completed","request_id":"8f8c8fbbe54bb0ed196fdabc4b13a9e5","method":"PATCH","path":"/api/v1/preferences/language","status":200}
+application-1  | {"time":"2026-10-14T08:15:24.913755596Z","level":"info","msg":"request_completed","time":"2026-10-14T08:15:24Z","component":"http","event":"request_completed","request_id":"a8ce152eb8e8253a5a0c03c824eb506d","method":"GET","path":"/api/v1/public/help/","status":200}
+application-1  | {"time":"2026-10-14T08:15:24.917445721Z","level":"info","msg":"request_completed","time":"2026-10-14T08:15:24Z","component":"http","event":"request_completed","request_id":"66d808e5d01f201d0f891dd638252a80","method":"GET","path":"/api/v1/public/vocabularies","status":200}
+application-1  | {"time":"2026-10-14T08:15:24.921253887Z","level":"info","msg":"request_completed","time":"2026-10-14T08:15:24Z","component":"http","event":"request_completed","request_id":"47a87cf5000648df2373e8454ff926e5","method":"PATCH","path":"/api/v1/preferences/language","status":200}
+application-1  | {"time":"2026-10-14T08:15:24.925198637Z","level":"info","msg":"request_completed","time":"2026-10-14T08:15:24Z","component":"http","event":"request_completed","request_id":"a2918143d22f0c5b51ad3e52ec48b6e8","method":"GET","path":"/api/v1/public/help/","status":200}
+application-1  | {"time":"2026-10-14T08:15:24.929295179Z","level":"info","msg":"request_completed","time":"2026-10-14T08:15:24Z","component":"http","event":"request_completed","request_id":"64c575afd9a69db4c1def60086c013ac","method":"GET","path":"/api/v1/public/vocabularies","status":200}
+application-1  | {"time":"2026-10-14T08:15:24.933399637Z","level":"info","msg":"request_completed","time":"2026-10-14T08:15:24Z","component":"http","event":"request_completed","request_id":"0743ea81eb4569f040701a46a21102e1","method":"PATCH","path":"/api/v1/preferences/language","status":200}
+application-1  | {"time":"2026-10-14T08:15:24.937683471Z","level":"info","msg":"request_completed","time":"2026-10-14T08:15:24Z","component":"http","event":"request_completed","request_id":"b7a5f0ad1d03964d1b199418a9935bf8","method":"GET","path":"/api/v1/public/help/","status":200}
+application-1  | {"time":"2026-10-14T08:15:24.944663512Z","level":"info","msg":"request_completed","time":"2026-10-14T08:15:24Z","component":"http","event":"request_completed","request_id":"ec0f24e902c75b9dae94e7c42808e04a","method":"GET","path":"/api/v1/public/vocabularies","status":200}
+application-1  | {"time":"2026-10-14T08:15:24.952274012Z","level":"info","msg":"request_completed","time":"2026-10-14T08:15:24Z","component":"http","event":"request_completed","request_id":"1c9451c0507b55a46b4cfe638f1c0c19","method":"GET","path":"/api/v1/public/help/","status":200}
+application-1  | {"time":"2026-10-14T08:15:24.960174429Z","level":"info","msg":"request_completed","time":"2026-10-14T08:15:24Z","component":"http","event":"request_completed","request_id":"bd63c5e11659b80218586bf6090281e0","method":"GET","path":"/api/v1/public/vocabularies","status":200}
+application-1  | {"time":"2026-10-14T08:15:24.968158387Z","level":"info","msg":"request_completed","time":"2026-10-14T08:15:24Z","component":"http","event":"request_completed","request_id":"2e0fa1434cda1b9e03153858356401a3","method":"GET","path":"/api/v1/public/help/","status":200}
+application-1  | {"time":"2026-10-14T08:15:24.975704012Z","level":"info","msg":"request_completed","time":"2026-10-14T08:15:24Z","component":"http","event":"request_completed","request_id":"d689b216bdf6e5fe8fb23b3f35b61d6a","method":"GET","path":"/api/v1/public/vocabularies","status":200}
+application-1  | {"time":"2026-10-14T08:15:24.981222429Z","level":"info","msg":"request_completed","time":"2026-10-14T08:15:24Z","component":"http","event":"request_completed","request_id":"f0e3b03cfa874b0d345da199ea755d88","method":"PATCH","path":"/api/v1/preferences/language","status":422}
+application-1  | {"time":"2026-10-14T08:15:24.985825804Z","level":"info","msg":"request_completed","time":"2026-10-14T08:15:24Z","component":"http","event":"request_completed","request_id":"c13bb939578e23a8fca9529033f0dca3","method":"GET","path":"/api/v1/public/help/","status":200}
+application-1  | {"time":"2026-10-14T08:15:24.990772346Z","level":"info","msg":"request_completed","time":"2026-10-14T08:15:24Z","component":"http","event":"request_completed","request_id":"9426772e7bebeeecb9a9b7dffcefdd3b","method":"GET","path":"/api/v1/public/vocabularies","status":200}
+application-1  | {"time":"2026-10-14T08:15:24.995456304Z","level":"info","msg":"request_completed","time":"2026-10-14T08:15:24Z","component":"http","event":"request_completed","request_id":"a4da91207650c161b50f79d2cf5e2393","method":"PATCH","path":"/api/v1/preferences/language","status":422}
+application-1  | {"time":"2026-10-14T08:15:25.000598096Z","level":"info","msg":"request_completed","time":"2026-10-14T08:15:25Z","component":"http","event":"request_completed","request_id":"88c923fe223ff55342331e46bc2cb591","method":"GET","path":"/api/v1/public/help/","status":200}
+application-1  | {"time":"2026-10-14T08:15:25.004846637Z","level":"info","msg":"request_completed","time":"2026-10-14T08:15:25Z","component":"http","event":"request_completed","request_id":"c389df1ce6d0ec4655d4056ab69241d6","method":"GET","path":"/api/v1/public/vocabularies","status":200}
+application-1  | {"time":"2026-10-14T08:15:25.084950971Z","level":"info","msg":"request_completed","time":"2026-10-14T08:15:25Z","component":"http","event":"request_completed","request_id":"934849b7ee9535c28cac8e8f6d875b65","method":"POST","path":"/api/v1/accounts","status":202}
+application-1  | {"time":"2026-10-14T08:15:25.158470971Z","level":"info","msg":"request_completed","time":"2026-10-14T08:15:25Z","component":"http","event":"request_completed","request_id":"bfd8a521547cac8f5287f7129bf8f5c7","method":"POST","path":"/api/v1/session","status":200}
+application-1  | {"time":"2026-10-14T08:15:25.162759846Z","level":"info","msg":"request_completed","time":"2026-10-14T08:15:25Z","component":"http","event":"request_completed","request_id":"484ebb7203b4f7da25a1ba3892e2b732","method":"PATCH","path":"/api/v1/preferences/language","status":200}
+application-1  | {"time":"2026-10-14T08:15:25.166912471Z","level":"info","msg":"request_completed","time":"2026-10-14T08:15:25Z","component":"http","event":"request_completed","request_id":"851d9974c6ca4d26ec2931e956d3ecbb","method":"GET","path":"/api/v1/account/profile","status":200}
+application-1  | {"time":"2026-10-14T08:15:25.170485262Z","level":"info","msg":"request_completed","time":"2026-10-14T08:15:25Z","component":"http","event":"request_completed","request_id":"c4fb8c6980aec4852dd1391141b767ed","method":"GET","path":"/api/v1/public/help/","status":200}
+application-1  | {"time":"2026-10-14T08:15:25.174706054Z","level":"info","msg":"request_completed","time":"2026-10-14T08:15:25Z","component":"http","event":"request_completed","request_id":"42a55ee84847a5134df24d963abd13eb","method":"GET","path":"/api/v1/public/vocabularies","status":200}
+application-1  | {"time":"2026-10-14T08:15:25.178795304Z","level":"info","msg":"request_completed","time":"2026-10-14T08:15:25Z","component":"http","event":"request_completed","request_id":"353eebb9f0e384869bc43781baf58341","method":"GET","path":"/api/v1/public/help/","status":200}
+application-1  | {"time":"2026-10-14T08:15:25.182745512Z","level":"info","msg":"request_completed","time":"2026-10-14T08:15:25Z","component":"http","event":"request_completed","request_id":"38f67bfdbf206d8da10427aea7bb13f7","method":"GET","path":"/api/v1/public/vocabularies","status":200}
+application-1  | {"time":"2026-10-14T08:15:25.186967721Z","level":"info","msg":"request_completed","time":"2026-10-14T08:15:25Z","component":"http","event":"request_completed","request_id":"51e362fa6c4f1952dc269253fe078f0d","method":"GET","path":"/api/v1/public/help/","status":200}
+application-1  | {"time":"2026-10-14T08:15:25.191366429Z","level":"info","msg":"request_completed","time":"2026-10-14T08:15:25Z","component":"http","event":"request_completed","request_id":"effd5720cae6f8c236f156ae9dd9437f","method":"GET","path":"/api/v1/public/vocabularies","status":200}
+application-1  | {"time":"2026-10-14T08:15:25.195516387Z","level":"info","msg":"request_completed","time":"2026-10-14T08:15:25Z","component":"http","event":"request_completed","request_id":"f06a90b197194dece4dff8699c09fad7","method":"GET","path":"/api/v1/public/help/","status":200}
+application-1  | {"time":"2026-10-14T08:15:25.199484179Z","level":"info","msg":"request_completed","time":"2026-10-14T08:15:25Z","component":"http","event":"request_completed","request_id":"826b08243dc6f6308ca6a7c2d949053f","method":"GET","path":"/api/v1/public/vocabularies","status":200}
+application-1  | {"time":"2026-10-14T08:15:25.203496096Z","level":"info","msg":"request_completed","time":"2026-10-14T08:15:25Z","component":"http","event":"request_completed","request_id":"cc8f9ce44f3f5f0f6463eb31e695601c","method":"PATCH","path":"/api/v1/preferences/language","status":422}
+application-1  | {"time":"2026-10-14T08:15:25.207844679Z","level":"info","msg":"request_completed","time":"2026-10-14T08:15:25Z","component":"http","event":"request_completed","request_id":"37eec6273e2ce6453e29f1dd61ef945f","method":"GET","path":"/api/v1/account/profile","status":200}
+application-1  | {"time":"2026-10-14T08:15:25.211911137Z","level":"info","msg":"request_completed","time":"2026-10-14T08:15:25Z","component":"http","event":"request_completed","request_id":"b70bf6c4e602d4052f707a9b23e9b9b4","method":"PATCH","path":"/api/v1/preferences/language","status":422}
+application-1  | {"time":"2026-10-14T08:15:25.215449929Z","level":"info","msg":"request_completed","time":"2026-10-14T08:15:25Z","component":"http","event":"request_completed","request_id":"e3ed567b98bec2bd1d6b42bdbbd6704a","method":"GET","path":"/api/v1/account/profile","status":200}
+application-1  | {"time":"2026-10-14T08:15:25.219288179Z","level":"info","msg":"request_completed","time":"2026-10-14T08:15:25Z","component":"http","event":"request_completed","request_id":"b60cf0deff1ff22fd5eb6c5c17f81b0e","method":"GET","path":"/api/v1/admin/branding","status":403}
+application-1  | {"time":"2026-10-14T08:15:25.223835471Z","level":"info","msg":"request_completed","time":"2026-10-14T08:15:25Z","component":"http","event":"request_completed","request_id":"9a8ff37bd1f44d3956f90ca3ec6dd651","method":"GET","path":"/api/v1/public/vocabularies","status":200}
+application-1  | {"time":"2026-10-14T08:15:25.227969679Z","level":"info","msg":"request_completed","time":"2026-10-14T08:15:25Z","component":"http","event":"request_completed","request_id":"Matrix_A.0-","method":"GET","path":"/api/v1/public/vocabularies","status":200}
+application-1  | {"time":"2026-10-14T08:15:25.233410929Z","level":"info","msg":"request_completed","time":"2026-10-14T08:15:25Z","component":"http","event":"request_completed","request_id":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","method":"GET","path":"/api/v1/public/vocabularies","status":200}
+application-1  | {"time":"2026-10-14T08:15:25.237472554Z","level":"info","msg":"request_completed","time":"2026-10-14T08:15:25Z","component":"http","event":"request_completed","request_id":"d3ea89ad648604843619d8fb3f953846","method":"GET","path":"/api/v1/public/vocabularies","status":200}
+application-1  | {"time":"2026-10-14T08:15:25.241563721Z","level":"info","msg":"request_completed","time":"2026-10-14T08:15:25Z","component":"http","event":"request_completed","request_id":"570fe2701a30ef22c612698f0fff9431","method":"GET","path":"/api/v1/public/vocabularies","status":200}
+application-1  | {"time":"2026-10-14T08:15:25.245599179Z","level":"info","msg":"request_completed","time":"2026-10-14T08:15:25Z","component":"http","event":"request_completed","request_id":"680fc43841a52ddce07c8e962648ed82","method":"GET","path":"unmatched","status":404}
+application-1  | {"time":"2026-10-14T08:15:25.249437346Z","level":"info","msg":"request_completed","time":"2026-10-14T08:15:25Z","component":"http","event":"request_completed","request_id":"Matrix_A.0-","method":"GET","path":"unmatched","status":404}
+application-1  | {"time":"2026-10-14T08:15:25.253701971Z","level":"info","msg":"request_completed","time":"2026-10-14T08:15:25Z","component":"http","event":"request_completed","request_id":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","method":"GET","path":"unmatched","status":404}
+application-1  | {"time":"2026-10-14T08:15:25.257532262Z","level":"info","msg":"request_completed","time":"2026-10-14T08:15:25Z","component":"http","event":"request_completed","request_id":"3c09fc496d2e5d129c4ee783c41b94e7","method":"GET","path":"unmatched","status":404}
+application-1  | {"time":"2026-10-14T08:15:25.261295679Z","level":"info","msg":"request_completed","time":"2026-10-14T08:15:25Z","component":"http","event":"request_completed","request_id":"8b1af137ad70a2db5242a46cc41e8bc3","method":"GET","path":"unmatched","status":404}
+application-1  | {"time":"2026-10-14T08:15:25.265327971Z","level":"info","msg":"request_completed","time":"2026-10-14T08:15:25Z","component":"http","event":"request_completed","request_id":"eb826284547f13c9f4901fb55606017c","method":"GET","path":"/api/v1/account/profile","status":401}
+application-1  | {"time":"2026-10-14T08:15:25.269253262Z","level":"info","msg":"request_completed","time":"2026-10-14T08:15:25Z","component":"http","event":"request_completed","request_id":"Matrix_A.0-","method":"GET","path":"/api/v1/account/profile","status":401}
+application-1  | {"time":"2026-10-14T08:15:25.272989387Z","level":"info","msg":"request_completed","time":"2026-10-14T08:15:25Z","component":"http","event":"request_completed","request_id":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","method":"GET","path":"/api/v1/account/profile","status":401}
+application-1  | {"time":"2026-10-14T08:15:25.276706887Z","level":"info","msg":"request_completed","time":"2026-10-14T08:15:25Z","component":"http","event":"request_completed","request_id":"361cc69521b4e809b47552205a674f83","method":"GET","path":"/api/v1/account/profile","status":401}
+application-1  | {"time":"2026-10-14T08:15:25.280538221Z","level":"info","msg":"request_completed","time":"2026-10-14T08:15:25Z","component":"http","event":"request_completed","request_id":"5dbc6b03446b4638e2777043fb03d352","method":"GET","path":"/api/v1/account/profile","status":401}

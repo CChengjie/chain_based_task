@@ -1,0 +1,24 @@
+{
+  "variant": "bootstrap-leaks-invalid-input",
+  "edits": [
+    {
+      "file": "main.go",
+      "before": "map[string]string{\"level\": \"error\", \"component\": \"bootstrap\", \"event\": \"config_invalid\", \"input\": invalid}",
+      "after": "map[string]string{\"level\": \"error\", \"component\": \"bootstrap\", \"event\": \"config_invalid\", \"input\": invalid, \"unsafe_input\": os.Getenv(invalid)}",
+      "appended_helper": "",
+      "original_sha256": "e7287a1f11db1ef92dd91f8bb5133190e14e0ef0615cf012a7540eb583333691",
+      "mutant_sha256": "feb650683dde3316b3e34c2497b11123178a976685f21b76b876464c864eefd1"
+    }
+  ],
+  "selected_case_ids": [
+    "base-invalid-app_base_url",
+    "base-invalid-http_addr",
+    "base-invalid-database_url",
+    "base-invalid-log_level",
+    "base-invalid-http_metrics"
+  ],
+  "reference_tree_sha256": "bb849e3dbb940d84dd8899884a3b2a4d478c77f825af16f1b026bdf1fe411524",
+  "variant_tree_sha256": "85462e0be64f91ebc9d1c821997beb2487a7a568fa341ff4b6ef869f51de0685",
+  "calibrator_sha256": "ea7e01c7b6936e2274d9d4412b34b91be69757448051abb5f88e757223aa13f5",
+  "author_sha256": "dd57a6debbefc3ec258ee79629742d5e61ff2e803e2b112e11e1079d43672340"
+}

@@ -1,0 +1,59 @@
+{
+  "schema": "sys-identity-matrix-v1",
+  "status": "FAIL",
+  "checks": [
+    {
+      "id": "oidc.1.start",
+      "observable_id": "sys-oidc-flow.11-1",
+      "status": "PASS"
+    },
+    {
+      "id": "oidc.1.code",
+      "observable_id": "sys-oidc-flow.11-4",
+      "status": "PASS"
+    },
+    {
+      "id": "oidc.1.pkce",
+      "observable_id": "sys-oidc-flow.11-4",
+      "status": "FAIL"
+    },
+    {
+      "id": "oidc.prerequisite",
+      "observable_id": "control",
+      "status": "FAIL",
+      "reason": "oidc.1.pkce"
+    },
+    {
+      "id": "saml.1.start",
+      "observable_id": "sys-oidc-flow.11-1",
+      "status": "PASS"
+    },
+    {
+      "id": "saml.2.start",
+      "observable_id": "sys-oidc-flow.11-1",
+      "status": "PASS"
+    },
+    {
+      "id": "saml.before-replay",
+      "observable_id": "sys-federated-signout.11-21",
+      "status": "PASS"
+    },
+    {
+      "id": "saml.signout",
+      "observable_id": "sys-federated-signout.11-21",
+      "status": "PASS"
+    },
+    {
+      "id": "saml.old-cookie-rejected",
+      "observable_id": "sys-federated-signout.11-21",
+      "status": "PASS"
+    },
+    {
+      "id": "saml.independent-session-retained",
+      "observable_id": "sys-federated-signout.11-21",
+      "status": "PASS"
+    }
+  ],
+  "coverage_gaps": [],
+  "boundary": "Real supplied Keycloak realm and its PKCE S256 client; public callbacks; captured pre-signout session cookie replayed without browser deletion; OIDC and SAML independent sessions."
+}

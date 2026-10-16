@@ -1,0 +1,44 @@
+{
+  "results": [
+    {
+      "log": "postgresql-full-test.log",
+      "command": [
+        "go",
+        "test",
+        "./...",
+        "-count=1",
+        "-v"
+      ],
+      "exit_code": 1,
+      "seconds": 22.398,
+      "pass_count": 71,
+      "skipped": [],
+      "failed": [
+        "--- FAIL: TestMailSMTPIntegration (0.01s)"
+      ],
+      "sha256": "16e523facb4e4b272f5f1aecc8c80ccc74688b94646de4e691c03f3cc9271365"
+    }
+  ],
+  "cleanup": [
+    {
+      "kind": "container",
+      "name": "sys-authz-492a2c2aa9-mail",
+      "exit_code": 0
+    },
+    {
+      "kind": "container",
+      "name": "sys-authz-492a2c2aa9-postgresql",
+      "exit_code": 0
+    },
+    {
+      "kind": "volume",
+      "name": "sys-authz-492a2c2aa9-build-cache",
+      "exit_code": 0
+    },
+    {
+      "kind": "network",
+      "name": "sys-authz-492a2c2aa9-network",
+      "exit_code": 0
+    }
+  ]
+}

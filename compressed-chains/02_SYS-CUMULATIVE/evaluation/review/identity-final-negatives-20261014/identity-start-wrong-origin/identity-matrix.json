@@ -1,0 +1,30 @@
+{
+  "schema": "sys-identity-matrix-v1",
+  "status": "FAIL",
+  "checks": [
+    {
+      "id": "oidc.1.start",
+      "observable_id": "sys-oidc-flow.11-1",
+      "status": "FAIL"
+    },
+    {
+      "id": "oidc.prerequisite",
+      "observable_id": "control",
+      "status": "FAIL",
+      "reason": "oidc.1.start"
+    },
+    {
+      "id": "saml.1.start",
+      "observable_id": "sys-oidc-flow.11-1",
+      "status": "FAIL"
+    },
+    {
+      "id": "saml.prerequisite",
+      "observable_id": "control",
+      "status": "FAIL",
+      "reason": "saml.1.start"
+    }
+  ],
+  "coverage_gaps": [],
+  "boundary": "Real supplied Keycloak realm and its PKCE S256 client; public callbacks; captured pre-signout session cookie replayed without browser deletion; OIDC and SAML independent sessions."
+}

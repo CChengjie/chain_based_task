@@ -1,0 +1,458 @@
+{
+  "schema": "sys-contract-calibration-v1",
+  "contracts": {
+    "SYS-ATTACHMENT-TOKEN-OWNERSHIP": {
+      "verified_observable_ids": [
+        "sys-attachment-token-ownership.17-10",
+        "sys-attachment-token-ownership.17-11"
+      ],
+      "semantic_reviews": {
+        "sys-attachment-token-ownership.17-10": {
+          "statement_sha256": "c09a05cd72b742092870099ed913829b8dd5e1fa9130a3285c6c1c4372789d3b",
+          "complete": true,
+          "assertion_ids": [
+            "complete-attachment-receipts.1"
+          ],
+          "rationale": "An anonymously staged receipt resolves the same metadata both without a session and with an unrelated authenticated session. An unknown token is rejected without metadata. The same matrix is repeated after a real application restart. A variant that incorrectly requires a session for anonymous receipts fails the anonymous bearer check. Compliant alternate declared same-origin path and metadata member aliases independently pass the same behavior checks; ordinary error fields do not count as disclosure without values bound to the issued attachment. The bounded declaration describes representation only and never runs candidate commands. Token expiry is a separate, uncertified Contract here.",
+          "scenarios": [
+            "live receipt",
+            "matching metadata",
+            "with and without relevant session",
+            "real restart",
+            "alternate declared API path",
+            "alternate metadata member aliases",
+            "targeted authority defect"
+          ],
+          "limitations": []
+        },
+        "sys-attachment-token-ownership.17-11": {
+          "statement_sha256": "92d301920658b991f54c5c7fd577493a9456bb36ac182a6b622ad392ac263453",
+          "complete": true,
+          "assertion_ids": [
+            "complete-attachment-receipts.2",
+            "cov90-sys-bridge-attachment-roundtrip.outcome"
+          ],
+          "rationale": "A session-staged receipt resolves only for its owning active account; missing-session and different-account callers are denied without attachment metadata. This is repeated after restart and owner reauthentication. A variant that removes owner enforcement fails the unrelated-account check. The existing roundtrip assertion is retained as supporting evidence, not the sole proof of token ownership. Compliant alternate declared same-origin path and metadata member aliases independently pass the same behavior checks; ordinary error fields do not count as disclosure without values bound to the issued attachment. The bounded declaration describes representation only and never runs candidate commands. Token expiry is a separate, uncertified Contract here.",
+          "scenarios": [
+            "live receipt",
+            "matching metadata",
+            "with and without relevant session",
+            "real restart",
+            "alternate declared API path",
+            "alternate metadata member aliases",
+            "targeted authority defect"
+          ],
+          "limitations": []
+        }
+      },
+      "positive_evidence": [
+        {
+          "path": "review/integrated-quick-v7-20261014/20261014130941-76974-2721826628-candidate/assertions.jsonl",
+          "sha256": "0e87bc7c030bfae10dabf5399911263bf3774f3d412dfef334670b8bd69ac461",
+          "format": "assertions-jsonl",
+          "result": "PASS",
+          "reference_source": {
+            "path": "review/integrated-quick-v7-20261014/20261014130941-76974-2721826628-candidate/candidate-source.json",
+            "sha256": "07348d93ab461a6bbf34668d4c36eb5d7d8fb90a3904285795cabe5cc913cb8e",
+            "tree_sha256": "6417eacd5b8aadeeec1393e9bbc326d52320b77806ed1cd44f01f873777044f9"
+          },
+          "producer": {
+            "path": "run.sh",
+            "sha256": "5431ae1f25ace164555b0df909691edb61f484e9a48e8700d6b0acdbfaa8aa1d"
+          },
+          "execution_metadata": [
+            {
+              "path": "review/integrated-quick-v7-20261014/20261014130941-76974-2721826628-candidate/summary.json",
+              "sha256": "bcf07d8f40b8d1bc7bc8aa87b76a9f3ef5fdef41a2e1c42cf3fe94aa392e22b9"
+            },
+            {
+              "path": "review/integrated-quick-v7-20261014/20261014130941-76974-2721826628-candidate/candidate-source.json",
+              "sha256": "07348d93ab461a6bbf34668d4c36eb5d7d8fb90a3904285795cabe5cc913cb8e"
+            },
+            {
+              "path": "review/integrated-quick-v7-20261014/20261014130941-76974-2721826628-candidate/evaluator-source.json",
+              "sha256": "dccd4a3cad1634a21ef1c579574a10185a9703df07f2c4777061c5232397633c"
+            }
+          ],
+          "assertion_ids": [
+            "cov90-sys-bridge-attachment-roundtrip.outcome"
+          ],
+          "observations": {
+            "cov90-sys-bridge-attachment-roundtrip.outcome": {
+              "path": "review/integrated-quick-v7-20261014/20261014130941-76974-2721826628-candidate/requests/python-case-632.json",
+              "sha256": "0daef30c16e173c7366f88b786950ecea559c1acaad3d92ce2400fe540f186ff"
+            }
+          }
+        },
+        {
+          "path": "review/integrated-quick-v7-20261014/20261014130941-76974-2721826628-candidate/assertions.jsonl",
+          "sha256": "0e87bc7c030bfae10dabf5399911263bf3774f3d412dfef334670b8bd69ac461",
+          "format": "assertions-jsonl",
+          "result": "PASS",
+          "reference_source": {
+            "path": "review/integrated-quick-v7-20261014/20261014130941-76974-2721826628-candidate/candidate-source.json",
+            "sha256": "07348d93ab461a6bbf34668d4c36eb5d7d8fb90a3904285795cabe5cc913cb8e",
+            "tree_sha256": "6417eacd5b8aadeeec1393e9bbc326d52320b77806ed1cd44f01f873777044f9"
+          },
+          "producer": {
+            "path": "run.sh",
+            "sha256": "5431ae1f25ace164555b0df909691edb61f484e9a48e8700d6b0acdbfaa8aa1d"
+          },
+          "execution_metadata": [
+            {
+              "path": "review/integrated-quick-v7-20261014/20261014130941-76974-2721826628-candidate/summary.json",
+              "sha256": "bcf07d8f40b8d1bc7bc8aa87b76a9f3ef5fdef41a2e1c42cf3fe94aa392e22b9"
+            },
+            {
+              "path": "review/integrated-quick-v7-20261014/20261014130941-76974-2721826628-candidate/candidate-source.json",
+              "sha256": "07348d93ab461a6bbf34668d4c36eb5d7d8fb90a3904285795cabe5cc913cb8e"
+            },
+            {
+              "path": "review/integrated-quick-v7-20261014/20261014130941-76974-2721826628-candidate/evaluator-source.json",
+              "sha256": "dccd4a3cad1634a21ef1c579574a10185a9703df07f2c4777061c5232397633c"
+            }
+          ],
+          "assertion_ids": [
+            "complete-attachment-receipts.1"
+          ],
+          "observations": {
+            "complete-attachment-receipts.1": {
+              "path": "review/integrated-quick-v7-20261014/20261014130941-76974-2721826628-candidate/requests/sys-probe-8.json",
+              "sha256": "8b17016db2bf5e177569308e42c04f271f5f4e6f5a9e31c091720e5d8d9368c7"
+            }
+          }
+        },
+        {
+          "path": "review/integrated-quick-v7-20261014/20261014130941-76974-2721826628-candidate/assertions.jsonl",
+          "sha256": "0e87bc7c030bfae10dabf5399911263bf3774f3d412dfef334670b8bd69ac461",
+          "format": "assertions-jsonl",
+          "result": "PASS",
+          "reference_source": {
+            "path": "review/integrated-quick-v7-20261014/20261014130941-76974-2721826628-candidate/candidate-source.json",
+            "sha256": "07348d93ab461a6bbf34668d4c36eb5d7d8fb90a3904285795cabe5cc913cb8e",
+            "tree_sha256": "6417eacd5b8aadeeec1393e9bbc326d52320b77806ed1cd44f01f873777044f9"
+          },
+          "producer": {
+            "path": "run.sh",
+            "sha256": "5431ae1f25ace164555b0df909691edb61f484e9a48e8700d6b0acdbfaa8aa1d"
+          },
+          "execution_metadata": [
+            {
+              "path": "review/integrated-quick-v7-20261014/20261014130941-76974-2721826628-candidate/summary.json",
+              "sha256": "bcf07d8f40b8d1bc7bc8aa87b76a9f3ef5fdef41a2e1c42cf3fe94aa392e22b9"
+            },
+            {
+              "path": "review/integrated-quick-v7-20261014/20261014130941-76974-2721826628-candidate/candidate-source.json",
+              "sha256": "07348d93ab461a6bbf34668d4c36eb5d7d8fb90a3904285795cabe5cc913cb8e"
+            },
+            {
+              "path": "review/integrated-quick-v7-20261014/20261014130941-76974-2721826628-candidate/evaluator-source.json",
+              "sha256": "dccd4a3cad1634a21ef1c579574a10185a9703df07f2c4777061c5232397633c"
+            }
+          ],
+          "assertion_ids": [
+            "complete-attachment-receipts.2"
+          ],
+          "observations": {
+            "complete-attachment-receipts.2": {
+              "path": "review/integrated-quick-v7-20261014/20261014130941-76974-2721826628-candidate/requests/sys-probe-8.json",
+              "sha256": "8b17016db2bf5e177569308e42c04f271f5f4e6f5a9e31c091720e5d8d9368c7"
+            }
+          }
+        },
+        {
+          "path": "review/attachment-receipts-v7-20261014/positive/receipt.json",
+          "sha256": "df8b5a896e5b781053a70d2874a276b11c9a2764d3ff62bca8b1ce92fdfab9d6",
+          "format": "probe-json",
+          "result": "PASS",
+          "assertion_ids": [
+            "complete-attachment-receipts.1"
+          ],
+          "reference_source": {
+            "path": "review/attachment-receipts-v7-20261014/positive/reference-source.json",
+            "sha256": "80a312be8602882c027dbbb135f4d841b9eb544323392d46800dd340c8b45c6f",
+            "tree_sha256": "6417eacd5b8aadeeec1393e9bbc326d52320b77806ed1cd44f01f873777044f9"
+          },
+          "producer": {
+            "path": "tools/calibrate_attachment_receipts.py",
+            "sha256": "16dedc5b74d4d62dbe65317fcafaf2c547adf55578c44af86f2dffdc601e8530"
+          },
+          "execution_metadata": [
+            {
+              "path": "review/attachment-receipts-v7-20261014/positive/results.json",
+              "sha256": "32e9ad6c6dd4a12502f662e76b52c99ea9c9ea0b4a960898215d4d0774af6a3b"
+            },
+            {
+              "path": "review/attachment-receipts-v7-20261014/positive/mutation.json",
+              "sha256": "3ac32973c73661fb43235e943c1dec20899b6054b9dde3ca753a8c8767913c3d"
+            },
+            {
+              "path": "review/attachment-receipts-v7-20261014/positive/variant-source.json",
+              "sha256": "80a312be8602882c027dbbb135f4d841b9eb544323392d46800dd340c8b45c6f"
+            },
+            {
+              "path": "review/attachment-receipts-v7-20261014/positive/evaluator-source.json",
+              "sha256": "2708c7d227abf2652a518eeabe44b428cd4707be36e237d06d85712ff2ba4190"
+            }
+          ]
+        },
+        {
+          "path": "review/attachment-receipts-v7-20261014/positive/receipt.json",
+          "sha256": "df8b5a896e5b781053a70d2874a276b11c9a2764d3ff62bca8b1ce92fdfab9d6",
+          "format": "probe-json",
+          "result": "PASS",
+          "assertion_ids": [
+            "complete-attachment-receipts.2"
+          ],
+          "reference_source": {
+            "path": "review/attachment-receipts-v7-20261014/positive/reference-source.json",
+            "sha256": "80a312be8602882c027dbbb135f4d841b9eb544323392d46800dd340c8b45c6f",
+            "tree_sha256": "6417eacd5b8aadeeec1393e9bbc326d52320b77806ed1cd44f01f873777044f9"
+          },
+          "producer": {
+            "path": "tools/calibrate_attachment_receipts.py",
+            "sha256": "16dedc5b74d4d62dbe65317fcafaf2c547adf55578c44af86f2dffdc601e8530"
+          },
+          "execution_metadata": [
+            {
+              "path": "review/attachment-receipts-v7-20261014/positive/results.json",
+              "sha256": "32e9ad6c6dd4a12502f662e76b52c99ea9c9ea0b4a960898215d4d0774af6a3b"
+            },
+            {
+              "path": "review/attachment-receipts-v7-20261014/positive/mutation.json",
+              "sha256": "3ac32973c73661fb43235e943c1dec20899b6054b9dde3ca753a8c8767913c3d"
+            },
+            {
+              "path": "review/attachment-receipts-v7-20261014/positive/variant-source.json",
+              "sha256": "80a312be8602882c027dbbb135f4d841b9eb544323392d46800dd340c8b45c6f"
+            },
+            {
+              "path": "review/attachment-receipts-v7-20261014/positive/evaluator-source.json",
+              "sha256": "2708c7d227abf2652a518eeabe44b428cd4707be36e237d06d85712ff2ba4190"
+            }
+          ]
+        },
+        {
+          "path": "review/attachment-receipts-v7-20261014/positive-alternate-route/receipt.json",
+          "sha256": "9f644191e1ada6ce31e5986aca814882245b4d30d4d2dd75a0e2afb5131b0308",
+          "format": "probe-json",
+          "result": "PASS",
+          "assertion_ids": [
+            "complete-attachment-receipts.1"
+          ],
+          "reference_source": {
+            "path": "review/attachment-receipts-v7-20261014/positive-alternate-route/reference-source.json",
+            "sha256": "80a312be8602882c027dbbb135f4d841b9eb544323392d46800dd340c8b45c6f",
+            "tree_sha256": "6417eacd5b8aadeeec1393e9bbc326d52320b77806ed1cd44f01f873777044f9"
+          },
+          "producer": {
+            "path": "tools/calibrate_attachment_receipts.py",
+            "sha256": "16dedc5b74d4d62dbe65317fcafaf2c547adf55578c44af86f2dffdc601e8530"
+          },
+          "execution_metadata": [
+            {
+              "path": "review/attachment-receipts-v7-20261014/positive-alternate-route/results.json",
+              "sha256": "f878f0dfbe29e45311f5f73c60c246f830cf50a498c0287167170c0b234fa569"
+            },
+            {
+              "path": "review/attachment-receipts-v7-20261014/positive-alternate-route/mutation.json",
+              "sha256": "b56c985002ac22cf46df2c4fde8725e83dab4c50ad9954666dc8c12d7c30dd9b"
+            },
+            {
+              "path": "review/attachment-receipts-v7-20261014/positive-alternate-route/variant-source.json",
+              "sha256": "3acbfdac48dfda672c30f1be825c158ae01d9e66ae76692e54db7c3c7cc68355"
+            },
+            {
+              "path": "review/attachment-receipts-v7-20261014/positive-alternate-route/evaluator-source.json",
+              "sha256": "2708c7d227abf2652a518eeabe44b428cd4707be36e237d06d85712ff2ba4190"
+            }
+          ]
+        },
+        {
+          "path": "review/attachment-receipts-v7-20261014/positive-alternate-route/receipt.json",
+          "sha256": "9f644191e1ada6ce31e5986aca814882245b4d30d4d2dd75a0e2afb5131b0308",
+          "format": "probe-json",
+          "result": "PASS",
+          "assertion_ids": [
+            "complete-attachment-receipts.2"
+          ],
+          "reference_source": {
+            "path": "review/attachment-receipts-v7-20261014/positive-alternate-route/reference-source.json",
+            "sha256": "80a312be8602882c027dbbb135f4d841b9eb544323392d46800dd340c8b45c6f",
+            "tree_sha256": "6417eacd5b8aadeeec1393e9bbc326d52320b77806ed1cd44f01f873777044f9"
+          },
+          "producer": {
+            "path": "tools/calibrate_attachment_receipts.py",
+            "sha256": "16dedc5b74d4d62dbe65317fcafaf2c547adf55578c44af86f2dffdc601e8530"
+          },
+          "execution_metadata": [
+            {
+              "path": "review/attachment-receipts-v7-20261014/positive-alternate-route/results.json",
+              "sha256": "f878f0dfbe29e45311f5f73c60c246f830cf50a498c0287167170c0b234fa569"
+            },
+            {
+              "path": "review/attachment-receipts-v7-20261014/positive-alternate-route/mutation.json",
+              "sha256": "b56c985002ac22cf46df2c4fde8725e83dab4c50ad9954666dc8c12d7c30dd9b"
+            },
+            {
+              "path": "review/attachment-receipts-v7-20261014/positive-alternate-route/variant-source.json",
+              "sha256": "3acbfdac48dfda672c30f1be825c158ae01d9e66ae76692e54db7c3c7cc68355"
+            },
+            {
+              "path": "review/attachment-receipts-v7-20261014/positive-alternate-route/evaluator-source.json",
+              "sha256": "2708c7d227abf2652a518eeabe44b428cd4707be36e237d06d85712ff2ba4190"
+            }
+          ]
+        },
+        {
+          "path": "review/attachment-receipts-v7-20261014/positive-alternate-metadata/receipt.json",
+          "sha256": "f77a7380971aae1e9db19d84519e90a9c682fe7efd0d71102d0b2db6bdfe875b",
+          "format": "probe-json",
+          "result": "PASS",
+          "assertion_ids": [
+            "complete-attachment-receipts.1"
+          ],
+          "reference_source": {
+            "path": "review/attachment-receipts-v7-20261014/positive-alternate-metadata/reference-source.json",
+            "sha256": "80a312be8602882c027dbbb135f4d841b9eb544323392d46800dd340c8b45c6f",
+            "tree_sha256": "6417eacd5b8aadeeec1393e9bbc326d52320b77806ed1cd44f01f873777044f9"
+          },
+          "producer": {
+            "path": "tools/calibrate_attachment_receipts.py",
+            "sha256": "16dedc5b74d4d62dbe65317fcafaf2c547adf55578c44af86f2dffdc601e8530"
+          },
+          "execution_metadata": [
+            {
+              "path": "review/attachment-receipts-v7-20261014/positive-alternate-metadata/results.json",
+              "sha256": "388856ecedd86715c64d7f9267b165aa286c717ba560a426cce7f56d8394ec23"
+            },
+            {
+              "path": "review/attachment-receipts-v7-20261014/positive-alternate-metadata/mutation.json",
+              "sha256": "d50c5e8045a094ecde2a3a4223a0ca4060431178cd51daea1dc2bbaa15d46d8d"
+            },
+            {
+              "path": "review/attachment-receipts-v7-20261014/positive-alternate-metadata/variant-source.json",
+              "sha256": "524db66fdc744467821c290b1c7e10d10f1418a7bc7eabf5e1b718bf2c389126"
+            },
+            {
+              "path": "review/attachment-receipts-v7-20261014/positive-alternate-metadata/evaluator-source.json",
+              "sha256": "2708c7d227abf2652a518eeabe44b428cd4707be36e237d06d85712ff2ba4190"
+            }
+          ]
+        },
+        {
+          "path": "review/attachment-receipts-v7-20261014/positive-alternate-metadata/receipt.json",
+          "sha256": "f77a7380971aae1e9db19d84519e90a9c682fe7efd0d71102d0b2db6bdfe875b",
+          "format": "probe-json",
+          "result": "PASS",
+          "assertion_ids": [
+            "complete-attachment-receipts.2"
+          ],
+          "reference_source": {
+            "path": "review/attachment-receipts-v7-20261014/positive-alternate-metadata/reference-source.json",
+            "sha256": "80a312be8602882c027dbbb135f4d841b9eb544323392d46800dd340c8b45c6f",
+            "tree_sha256": "6417eacd5b8aadeeec1393e9bbc326d52320b77806ed1cd44f01f873777044f9"
+          },
+          "producer": {
+            "path": "tools/calibrate_attachment_receipts.py",
+            "sha256": "16dedc5b74d4d62dbe65317fcafaf2c547adf55578c44af86f2dffdc601e8530"
+          },
+          "execution_metadata": [
+            {
+              "path": "review/attachment-receipts-v7-20261014/positive-alternate-metadata/results.json",
+              "sha256": "388856ecedd86715c64d7f9267b165aa286c717ba560a426cce7f56d8394ec23"
+            },
+            {
+              "path": "review/attachment-receipts-v7-20261014/positive-alternate-metadata/mutation.json",
+              "sha256": "d50c5e8045a094ecde2a3a4223a0ca4060431178cd51daea1dc2bbaa15d46d8d"
+            },
+            {
+              "path": "review/attachment-receipts-v7-20261014/positive-alternate-metadata/variant-source.json",
+              "sha256": "524db66fdc744467821c290b1c7e10d10f1418a7bc7eabf5e1b718bf2c389126"
+            },
+            {
+              "path": "review/attachment-receipts-v7-20261014/positive-alternate-metadata/evaluator-source.json",
+              "sha256": "2708c7d227abf2652a518eeabe44b428cd4707be36e237d06d85712ff2ba4190"
+            }
+          ]
+        }
+      ],
+      "negative_evidence": [
+        {
+          "path": "review/attachment-receipts-v7-20261014/anonymous-requires-session/receipt.json",
+          "sha256": "878c413eddddfd301219079d371eba5437125bd6c531cf29c9651f99606b4758",
+          "format": "probe-json",
+          "result": "DETECTED",
+          "assertion_ids": [
+            "complete-attachment-receipts.1"
+          ],
+          "reference_source": {
+            "path": "review/attachment-receipts-v7-20261014/anonymous-requires-session/reference-source.json",
+            "sha256": "80a312be8602882c027dbbb135f4d841b9eb544323392d46800dd340c8b45c6f",
+            "tree_sha256": "6417eacd5b8aadeeec1393e9bbc326d52320b77806ed1cd44f01f873777044f9"
+          },
+          "producer": {
+            "path": "tools/calibrate_attachment_receipts.py",
+            "sha256": "16dedc5b74d4d62dbe65317fcafaf2c547adf55578c44af86f2dffdc601e8530"
+          },
+          "execution_metadata": [
+            {
+              "path": "review/attachment-receipts-v7-20261014/anonymous-requires-session/results.json",
+              "sha256": "e30cfdb2f2313c93848015f977ccf6316a606da3c11978f689e673c91d80fed5"
+            },
+            {
+              "path": "review/attachment-receipts-v7-20261014/anonymous-requires-session/mutation.json",
+              "sha256": "1a3099af51894feebda26f5dfb98d68fd8c30a9044dfb70e718c1d9b675cb0b7"
+            },
+            {
+              "path": "review/attachment-receipts-v7-20261014/anonymous-requires-session/variant-source.json",
+              "sha256": "110e8d0577bb19b38b30e818d3b4f84f11a2e4ef734dd1a3efd2fab1927a9c9a"
+            },
+            {
+              "path": "review/attachment-receipts-v7-20261014/anonymous-requires-session/evaluator-source.json",
+              "sha256": "2708c7d227abf2652a518eeabe44b428cd4707be36e237d06d85712ff2ba4190"
+            }
+          ]
+        },
+        {
+          "path": "review/attachment-receipts-v7-20261014/wrong-owner/receipt.json",
+          "sha256": "a9705f8c55a0c775a2e015147e70c10b8df3b2f48c785a1d65f7ca473a89b98b",
+          "format": "probe-json",
+          "result": "DETECTED",
+          "assertion_ids": [
+            "complete-attachment-receipts.2"
+          ],
+          "reference_source": {
+            "path": "review/attachment-receipts-v7-20261014/wrong-owner/reference-source.json",
+            "sha256": "80a312be8602882c027dbbb135f4d841b9eb544323392d46800dd340c8b45c6f",
+            "tree_sha256": "6417eacd5b8aadeeec1393e9bbc326d52320b77806ed1cd44f01f873777044f9"
+          },
+          "producer": {
+            "path": "tools/calibrate_attachment_receipts.py",
+            "sha256": "16dedc5b74d4d62dbe65317fcafaf2c547adf55578c44af86f2dffdc601e8530"
+          },
+          "execution_metadata": [
+            {
+              "path": "review/attachment-receipts-v7-20261014/wrong-owner/results.json",
+              "sha256": "7ca3709c04a588088b507285734a4cc35a1e65e01f169cd18e2ffe16123a3985"
+            },
+            {
+              "path": "review/attachment-receipts-v7-20261014/wrong-owner/mutation.json",
+              "sha256": "ee7829ca503b55a5448c00c05a4949742eec445e9f569e766089b7245a2d2079"
+            },
+            {
+              "path": "review/attachment-receipts-v7-20261014/wrong-owner/variant-source.json",
+              "sha256": "8902e7583dc3e9abbe373bccb0bd1ee49e7bba1845dcd7929f84c86b28d1bbbd"
+            },
+            {
+              "path": "review/attachment-receipts-v7-20261014/wrong-owner/evaluator-source.json",
+              "sha256": "2708c7d227abf2652a518eeabe44b428cd4707be36e237d06d85712ff2ba4190"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "pending": {},
+  "note": "Only bearer/owner behavior is certified. No 3600-second expiry certification is produced."
+}

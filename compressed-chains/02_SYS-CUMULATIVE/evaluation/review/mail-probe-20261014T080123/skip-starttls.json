@@ -1,0 +1,130 @@
+{
+  "schema": "sys-mail-mutation-calibration-v1",
+  "variant": "skip-starttls",
+  "status": "PASS",
+  "expected_rejections": [
+    "protocol.250.starttls-auth"
+  ],
+  "actual_rejections": [
+    "protocol.250.starttls-auth",
+    "protocol.250.accepted",
+    "protocol.451.retry-times",
+    "protocol.550.terminal",
+    "protocol.553.terminal"
+  ],
+  "checks": [
+    {
+      "id": "protocol.250.observed",
+      "status": "PASS",
+      "actual": true
+    },
+    {
+      "id": "protocol.250.starttls-auth",
+      "status": "FAIL",
+      "actual": false
+    },
+    {
+      "id": "protocol.250.accepted",
+      "status": "FAIL",
+      "actual": false
+    },
+    {
+      "id": "protocol.250.stopped",
+      "status": "PASS",
+      "actual": true
+    },
+    {
+      "id": "protocol.421.observed",
+      "status": "PASS",
+      "actual": true
+    },
+    {
+      "id": "protocol.421.retry-times",
+      "status": "PASS",
+      "actual": {
+        "intervals_seconds": [
+          1.126,
+          5.078
+        ],
+        "attempts": 3,
+        "tolerance_seconds": {
+          "early": 0.05,
+          "late": 1.25
+        }
+      }
+    },
+    {
+      "id": "protocol.421.exhausted",
+      "status": "PASS",
+      "actual": true
+    },
+    {
+      "id": "protocol.421.stopped",
+      "status": "PASS",
+      "actual": true
+    },
+    {
+      "id": "protocol.451.observed",
+      "status": "PASS",
+      "actual": true
+    },
+    {
+      "id": "protocol.451.retry-times",
+      "status": "FAIL",
+      "actual": {
+        "intervals_seconds": [],
+        "attempts": 3,
+        "tolerance_seconds": {
+          "early": 0.05,
+          "late": 1.25
+        }
+      }
+    },
+    {
+      "id": "protocol.451.exhausted",
+      "status": "PASS",
+      "actual": true
+    },
+    {
+      "id": "protocol.451.stopped",
+      "status": "PASS",
+      "actual": true
+    },
+    {
+      "id": "protocol.550.observed",
+      "status": "PASS",
+      "actual": true
+    },
+    {
+      "id": "protocol.550.terminal",
+      "status": "FAIL",
+      "actual": false
+    },
+    {
+      "id": "protocol.550.stopped",
+      "status": "PASS",
+      "actual": true
+    },
+    {
+      "id": "protocol.553.observed",
+      "status": "PASS",
+      "actual": true
+    },
+    {
+      "id": "protocol.553.terminal",
+      "status": "FAIL",
+      "actual": false
+    },
+    {
+      "id": "protocol.553.stopped",
+      "status": "PASS",
+      "actual": true
+    },
+    {
+      "id": "protocol.cleanup",
+      "status": "PASS",
+      "actual": true
+    }
+  ],
+  "product_source": "temporary copy only; original reference unchanged"
+}

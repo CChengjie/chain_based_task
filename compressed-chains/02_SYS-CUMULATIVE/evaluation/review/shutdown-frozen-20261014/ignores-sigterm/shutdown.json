@@ -1,0 +1,40 @@
+{
+  "schema": "sys-foundation-probe-v1",
+  "case_id": "shutdown",
+  "status": "infra_error",
+  "checks": [
+    {
+      "id": "graceful.new_connections_refused",
+      "pass": false
+    },
+    {
+      "id": "graceful.exit_within_10_seconds",
+      "pass": false
+    },
+    {
+      "id": "graceful.inflight_request_completed",
+      "pass": true
+    },
+    {
+      "id": "blocked.new_connections_refused",
+      "pass": false
+    }
+  ],
+  "observations": [
+    {
+      "phase": "graceful_shutdown",
+      "observation_seconds": 13.96615225,
+      "handler_entry_observed": true,
+      "listener_observation": "response_received",
+      "signal_time_ns": 1791972194177561798,
+      "exit_time_ns": null,
+      "process_seconds": null,
+      "within_deadline": false
+    }
+  ],
+  "coverage_gaps": [
+    "exactly one timestamped SIGTERM daemon event is required"
+  ],
+  "failure_category": "probe_error",
+  "detail": "exactly one timestamped SIGTERM daemon event is required"
+}

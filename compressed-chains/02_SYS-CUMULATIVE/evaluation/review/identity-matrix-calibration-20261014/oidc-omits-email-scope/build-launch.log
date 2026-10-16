@@ -1,0 +1,83 @@
+ Image sys-identity-calibration-54851-oidc-omits-email-s-application Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 825B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 642B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/alpine:3.20
+#3 DONE 0.0s
+
+#4 [internal] load metadata for docker.io/library/golang:1.23-alpine
+#4 DONE 0.0s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.0s
+
+#6 [stage-1 1/2] FROM docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+#6 resolve docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc done
+#6 DONE 0.0s
+
+#7 [build 1/6] FROM docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f
+#7 resolve docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f done
+#7 DONE 0.0s
+
+#8 [internal] load build context
+#8 transferring context: 123.44kB 0.0s done
+#8 DONE 0.0s
+
+#9 [build 3/6] COPY go.mod go.sum ./
+#9 CACHED
+
+#10 [build 2/6] WORKDIR /src
+#10 CACHED
+
+#11 [build 4/6] RUN --mount=type=cache,target=/go/pkg/mod go mod download
+#11 CACHED
+
+#12 [build 5/6] COPY . .
+#12 DONE 0.1s
+
+#13 [build 6/6] RUN --mount=type=cache,target=/go/pkg/mod --mount=type=cache,target=/root/.cache/go-build CGO_ENABLED=0 go build -trimpath -ldflags="-s -w -X main.buildVersion=C311-REF-SYS" -o /out/c311-ref-stage ./cmd/app
+#13 DONE 0.6s
+
+#6 [stage-1 1/2] FROM docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+#6 CACHED
+
+#14 [stage-1 2/2] COPY --from=build /out/c311-ref-stage /usr/local/bin/c311-ref-stage
+#14 DONE 0.0s
+
+#15 exporting to image
+#15 exporting layers
+#15 exporting layers 0.2s done
+#15 exporting manifest sha256:7d1d18de33bcbacd35fb6e0ae860f7a10fe4073090e8ea1695eedfd8cbcf8862
+#15 exporting manifest sha256:7d1d18de33bcbacd35fb6e0ae860f7a10fe4073090e8ea1695eedfd8cbcf8862 done
+#15 exporting config sha256:31f3480088826c26a8fc30554d913b35d5ba7744e1a3ac7db92ff307aa1abc1a done
+#15 exporting attestation manifest sha256:b120ca05360bd3e6bef485755be03a6434db4d10a3aa593b1f9d9b56abdfa8aa done
+#15 exporting manifest list sha256:dac98e66df049524663717d3a72411b4ea95b7e9a4f5a7dbeb163889b71b0eef done
+#15 naming to docker.io/library/sys-identity-calibration-54851-oidc-omits-email-s-application:latest done
+#15 unpacking to docker.io/library/sys-identity-calibration-54851-oidc-omits-email-s-application:latest 0.0s done
+#15 DONE 0.3s
+
+#16 resolving provenance for metadata file
+#16 DONE 0.0s
+ Image sys-identity-calibration-54851-oidc-omits-email-s-application Built 
+ Network sys-identity-calibration-54851-oidc-omits-email-s_default Creating 
+ Network sys-identity-calibration-54851-oidc-omits-email-s_default Created 
+ Volume sys-identity-calibration-54851-oidc-omits-email-s_city311-data Creating 
+ Volume sys-identity-calibration-54851-oidc-omits-email-s_city311-data Created 
+ Volume sys-identity-calibration-54851-oidc-omits-email-s_city311-db Creating 
+ Volume sys-identity-calibration-54851-oidc-omits-email-s_city311-db Created 
+ Container sys-identity-calibration-54851-oidc-omits-email-s-postgresql-1 Creating 
+ Container sys-identity-calibration-54851-oidc-omits-email-s-postgresql-1 Created 
+ Container sys-identity-calibration-54851-oidc-omits-email-s-application-1 Creating 
+ Container sys-identity-calibration-54851-oidc-omits-email-s-application-1 Created 
+ Container sys-identity-calibration-54851-oidc-omits-email-s-postgresql-1 Starting 
+ Container sys-identity-calibration-54851-oidc-omits-email-s-postgresql-1 Started 
+ Container sys-identity-calibration-54851-oidc-omits-email-s-postgresql-1 Waiting 
+ Container sys-identity-calibration-54851-oidc-omits-email-s-postgresql-1 Healthy 
+ Container sys-identity-calibration-54851-oidc-omits-email-s-application-1 Starting 
+ Container sys-identity-calibration-54851-oidc-omits-email-s-application-1 Started 

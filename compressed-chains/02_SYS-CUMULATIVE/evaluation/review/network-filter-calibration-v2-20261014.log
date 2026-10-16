@@ -1,0 +1,19 @@
+positive: PASS
+tcp: FAIL
+udp: FAIL
+icmp: FAIL
+ipv6: FAIL
+dns: FAIL
+tcpdump: data link type LINUX_SLL2
+tcpdump: listening on any, link-type LINUX_SLL2 (Linux cooked v2), snapshot length 65535 bytes
+790 packets captured
+5839 packets received by filter
+3972 packets dropped by kernel
+
+Traceback (most recent call last):
+  File "<stdin>", line 8, in <module>
+  File "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/evaluation/tools/calibrate_network_probe.py", line 75, in run
+    try:probe.finish(state,root/'result.json')
+  File "/tmp/sys_network_probe_candidate_v2.py", line 264, in finish
+    if statistics['dropped']:raise ProbeError('capture dropped packets: '+json.dumps(statistics,sort_keys=True))
+network_probe_draft.ProbeError: capture dropped packets: {"captured": 790, "dropped": 3972, "received": 5839}

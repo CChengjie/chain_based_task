@@ -1,0 +1,19 @@
+..F
+======================================================================
+FAIL: test_successful_no_content_signout_is_allowed (test_identity_matrix.SignoutTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/evaluation/tools/test_identity_matrix.py", line 54, in test_successful_no_content_signout_is_allowed
+    self.assertTrue(all(c['status'] == 'PASS' for c in self.exercise(True,204)))
+  File "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/evaluation/tools/test_identity_matrix.py", line 39, in exercise
+    matrix.signout('oidc', client('first'), client('independent'))
+  File "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/evaluation/runtime/identity_matrix.py", line 73, in signout
+    self.check(provider + '.signout', oid, first.request('DELETE', '/api/v1/session')[0] == 200)
+  File "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/evaluation/runtime/identity_matrix.py", line 26, in check
+    raise AssertionError(name)
+AssertionError: oidc.signout
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+FAILED (failures=1)

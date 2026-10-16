@@ -1,0 +1,354 @@
+{
+  "schema": "sys-contract-calibration-v1",
+  "contracts": {
+    "SYS-FEDERATED-SIGNOUT": {
+      "verified_observable_ids": [
+        "sys-federated-signout.11-21"
+      ],
+      "semantic_reviews": {
+        "sys-federated-signout.11-21": {
+          "statement_sha256": "3855cbdc7fd5b0eff1a8dba21ef957e51f08046bc9d99ea20ccbd76451ec1dce",
+          "complete": true,
+          "assertion_ids": [
+            "complete-identity-matrix.1"
+          ],
+          "rationale": "The listed protocol scenarios exercise the complete statement; current positive receipts and named temporary product faults are checked against exact assertion owners and check identities.",
+          "scenarios": [
+            "For both OIDC and SAML, establish two independent sessions; capture and replay the first cookie before signout; sign out; replay the unchanged original cookie and require the public visitor session projection plus 401 on profile and audit endpoints, while the independent session remains usable."
+          ],
+          "limitations": []
+        }
+      },
+      "positive_evidence": [
+        {
+          "path": "review/integrated-quick-v7-20261014/20261014130941-76974-2721826628-candidate/assertions.jsonl",
+          "sha256": "0e87bc7c030bfae10dabf5399911263bf3774f3d412dfef334670b8bd69ac461",
+          "format": "assertions-jsonl",
+          "result": "PASS",
+          "assertion_ids": [
+            "complete-identity-matrix.1"
+          ],
+          "observations": {
+            "complete-identity-matrix.1": {
+              "path": "review/integrated-quick-v7-20261014/20261014130941-76974-2721826628-candidate/requests/sys-probe-948.json",
+              "sha256": "8d92c8faf208f8e1c48d72246e326be9cf05052c67c09f6ef9c061a758ddb268"
+            }
+          },
+          "evaluator_source": {
+            "path": "review/integrated-quick-v7-20261014/20261014130941-76974-2721826628-candidate/evaluator-source.json",
+            "sha256": "dccd4a3cad1634a21ef1c579574a10185a9703df07f2c4777061c5232397633c"
+          },
+          "reference_source": {
+            "path": "review/integrated-quick-v7-20261014/20261014130941-76974-2721826628-candidate/candidate-source.json",
+            "sha256": "07348d93ab461a6bbf34668d4c36eb5d7d8fb90a3904285795cabe5cc913cb8e",
+            "tree_sha256": "6417eacd5b8aadeeec1393e9bbc326d52320b77806ed1cd44f01f873777044f9"
+          },
+          "execution_metadata": [
+            {
+              "path": "review/integrated-quick-v7-20261014/20261014130941-76974-2721826628-candidate/summary.json",
+              "sha256": "bcf07d8f40b8d1bc7bc8aa87b76a9f3ef5fdef41a2e1c42cf3fe94aa392e22b9"
+            }
+          ],
+          "producer": {
+            "path": "runtime/identity_matrix.py",
+            "sha256": "6f748a931bf6b836b36b16f435b3bf8db946b53ac4208a83d358da3ddd586df4"
+          }
+        },
+        {
+          "path": "review/identity-runtime-v7-20261014/positive-matrix/identity-matrix.json",
+          "sha256": "fc241e073dd549b249f0582a9d30725438e4269a43ebc16aa782204d6b2255bc",
+          "format": "probe-json",
+          "result": "PASS",
+          "assertion_ids": [
+            "complete-identity-matrix.1"
+          ],
+          "evaluator_source": {
+            "path": "review/identity-runtime-v7-20261014/evaluator-source.json",
+            "sha256": "2708c7d227abf2652a518eeabe44b428cd4707be36e237d06d85712ff2ba4190"
+          },
+          "reference_source": {
+            "path": "review/identity-runtime-v7-20261014/positive-matrix/reference-tree.json",
+            "sha256": "afbc70fb9e75a29fdffd8a44b34e04317d0cbc247e7bf1d3c3180fb0f72cd48b",
+            "tree_sha256": "6417eacd5b8aadeeec1393e9bbc326d52320b77806ed1cd44f01f873777044f9"
+          },
+          "producer": {
+            "path": "runtime/identity_matrix.py",
+            "sha256": "6f748a931bf6b836b36b16f435b3bf8db946b53ac4208a83d358da3ddd586df4"
+          },
+          "execution_metadata": [
+            {
+              "path": "review/identity-runtime-v7-20261014/positive-matrix/results.json",
+              "sha256": "fc0d4f9b454616db003d641f0d86c6b688bd1ab32bb76cc5f2ef72223d5ed577"
+            },
+            {
+              "path": "review/identity-runtime-v7-20261014/positive-matrix/reference-tree.json",
+              "sha256": "afbc70fb9e75a29fdffd8a44b34e04317d0cbc247e7bf1d3c3180fb0f72cd48b"
+            },
+            {
+              "path": "review/identity-runtime-v7-20261014/positive-matrix/variant-tree.json",
+              "sha256": "afbc70fb9e75a29fdffd8a44b34e04317d0cbc247e7bf1d3c3180fb0f72cd48b"
+            },
+            {
+              "path": "review/identity-runtime-v7-20261014/positive-matrix/runtime-tree.json",
+              "sha256": "681d630410f61ded2a9805419b7b78896c09fdda4b14c3c43f6ce7680eecf29b"
+            },
+            {
+              "path": "review/identity-runtime-v7-20261014/positive-matrix/mutation.json",
+              "sha256": "5efed3a136b11d26d262f6a408ae99651f4b9fd22350d34f0e001b565484243b"
+            },
+            {
+              "path": "review/identity-runtime-v7-20261014/positive-matrix/build-launch.log",
+              "sha256": "92dcb476f06d904b500d40c31afea17da80312ac69101c5e37f2322a5fb5b4a6"
+            },
+            {
+              "path": "review/identity-runtime-v7-20261014/positive-matrix/cleanup.log",
+              "sha256": "011a9447aef8a484015b6d319af182ec27bc9f0c5306d85126eed4bfdb1ad700"
+            },
+            {
+              "path": "review/identity-runtime-v7-20261014/positive-matrix/city-cleanup.log",
+              "sha256": "ac5a3e4cc47eefe3f42c2b9d96bf5f4ef9b9f756b7a98d33c927c482565168f6"
+            },
+            {
+              "path": "review/identity-runtime-v7-20261014/positive-matrix/network-cleanup.log",
+              "sha256": "142039a600ecd0595de7fb67f486cd56eb463c99353eaf04aa6f3b14f7ad862b"
+            },
+            {
+              "path": "review/identity-runtime-v7-20261014/executed-calibrator.py",
+              "sha256": "28023530ee3545cfc8d200e38af7aaa822392b608182f2444ad8132795022f22"
+            },
+            {
+              "path": "review/identity-runtime-v7-20261014/executed-producers/runtime/identity_matrix.py",
+              "sha256": "6f748a931bf6b836b36b16f435b3bf8db946b53ac4208a83d358da3ddd586df4"
+            },
+            {
+              "path": "review/identity-runtime-v7-20261014/executed-producers/runtime/foundation/sys-body/evaluate.py",
+              "sha256": "a78601ef4849ed3a6f2361c61ef8105f851baf8ac549e2d7d270627ce6dbfec3"
+            },
+            {
+              "path": "review/identity-runtime-v7-20261014/executed-producers/runtime/foundation/sys-body/external_cases.py",
+              "sha256": "8ee96bc964caa2c59ce1fde48a1a9ce697030f596033139a14ab8a88bb472e6f"
+            },
+            {
+              "path": "review/identity-runtime-v7-20261014/executed-producers/runtime/foundation/sys-body/runtime_fixture.py",
+              "sha256": "879d727aa52b8787204f4b06842e49e1f510ae1f4bb4c6f176b7512dcd0862f9"
+            },
+            {
+              "path": "runtime/identity_matrix.py",
+              "sha256": "6f748a931bf6b836b36b16f435b3bf8db946b53ac4208a83d358da3ddd586df4"
+            },
+            {
+              "path": "runtime/foundation/sys-body/evaluate.py",
+              "sha256": "a78601ef4849ed3a6f2361c61ef8105f851baf8ac549e2d7d270627ce6dbfec3"
+            },
+            {
+              "path": "runtime/foundation/sys-body/external_cases.py",
+              "sha256": "8ee96bc964caa2c59ce1fde48a1a9ce697030f596033139a14ab8a88bb472e6f"
+            },
+            {
+              "path": "runtime/foundation/sys-body/runtime_fixture.py",
+              "sha256": "879d727aa52b8787204f4b06842e49e1f510ae1f4bb4c6f176b7512dcd0862f9"
+            }
+          ]
+        }
+      ],
+      "negative_evidence": [
+        {
+          "path": "review/identity-runtime-v7-20261014/signout-only-profile-denied/identity-matrix.json",
+          "sha256": "7e2eeb0896f1420680f4f7fb977ad2f245fd65cdd02f6d061b8746a138bd497c",
+          "format": "probe-json",
+          "result": "DETECTED",
+          "assertion_ids": [
+            "complete-identity-matrix.1"
+          ],
+          "evaluator_source": {
+            "path": "review/identity-runtime-v7-20261014/evaluator-source.json",
+            "sha256": "2708c7d227abf2652a518eeabe44b428cd4707be36e237d06d85712ff2ba4190"
+          },
+          "reference_source": {
+            "path": "review/identity-runtime-v7-20261014/signout-only-profile-denied/reference-tree.json",
+            "sha256": "afbc70fb9e75a29fdffd8a44b34e04317d0cbc247e7bf1d3c3180fb0f72cd48b",
+            "tree_sha256": "6417eacd5b8aadeeec1393e9bbc326d52320b77806ed1cd44f01f873777044f9"
+          },
+          "producer": {
+            "path": "runtime/identity_matrix.py",
+            "sha256": "6f748a931bf6b836b36b16f435b3bf8db946b53ac4208a83d358da3ddd586df4"
+          },
+          "execution_metadata": [
+            {
+              "path": "review/identity-runtime-v7-20261014/signout-only-profile-denied/results.json",
+              "sha256": "a4bbc4cd7730a876cf421b2704c18bca9124008c690b68c060dde49b82b69b3a"
+            },
+            {
+              "path": "review/identity-runtime-v7-20261014/signout-only-profile-denied/reference-tree.json",
+              "sha256": "afbc70fb9e75a29fdffd8a44b34e04317d0cbc247e7bf1d3c3180fb0f72cd48b"
+            },
+            {
+              "path": "review/identity-runtime-v7-20261014/signout-only-profile-denied/variant-tree.json",
+              "sha256": "5ae931309c848429ae5a3e603f6ff8959452da2f30e4c0d3cf7e4f85d31dd6dd"
+            },
+            {
+              "path": "review/identity-runtime-v7-20261014/signout-only-profile-denied/runtime-tree.json",
+              "sha256": "681d630410f61ded2a9805419b7b78896c09fdda4b14c3c43f6ce7680eecf29b"
+            },
+            {
+              "path": "review/identity-runtime-v7-20261014/signout-only-profile-denied/mutation.json",
+              "sha256": "7bbdb5a3229782ea77e4a37e889f4ba9b69ee7c4d180a7cebc5fb82b3a76b78d"
+            },
+            {
+              "path": "review/identity-runtime-v7-20261014/signout-only-profile-denied/build-launch.log",
+              "sha256": "4c2fd8ec6c46a4a3226598582ff372aa288396e5d2c8e1703d61a4e8aa1e926b"
+            },
+            {
+              "path": "review/identity-runtime-v7-20261014/signout-only-profile-denied/cleanup.log",
+              "sha256": "bd5fecfcfa4cb4409388d512526d3bb0c5e0668bd274a1665087f761be4c0c41"
+            },
+            {
+              "path": "review/identity-runtime-v7-20261014/signout-only-profile-denied/city-cleanup.log",
+              "sha256": "2c1d0e197f9cc0fd008fee5aee2bfbc7e2cb37cc83c6fc7180716af7742133dc"
+            },
+            {
+              "path": "review/identity-runtime-v7-20261014/signout-only-profile-denied/network-cleanup.log",
+              "sha256": "50de9d325519b986917a425668fa9d3e77191670f71887d1ad544a1221cd2a34"
+            },
+            {
+              "path": "review/identity-runtime-v7-20261014/executed-calibrator.py",
+              "sha256": "28023530ee3545cfc8d200e38af7aaa822392b608182f2444ad8132795022f22"
+            },
+            {
+              "path": "review/identity-runtime-v7-20261014/executed-producers/runtime/identity_matrix.py",
+              "sha256": "6f748a931bf6b836b36b16f435b3bf8db946b53ac4208a83d358da3ddd586df4"
+            },
+            {
+              "path": "review/identity-runtime-v7-20261014/executed-producers/runtime/foundation/sys-body/evaluate.py",
+              "sha256": "a78601ef4849ed3a6f2361c61ef8105f851baf8ac549e2d7d270627ce6dbfec3"
+            },
+            {
+              "path": "review/identity-runtime-v7-20261014/executed-producers/runtime/foundation/sys-body/external_cases.py",
+              "sha256": "8ee96bc964caa2c59ce1fde48a1a9ce697030f596033139a14ab8a88bb472e6f"
+            },
+            {
+              "path": "review/identity-runtime-v7-20261014/executed-producers/runtime/foundation/sys-body/runtime_fixture.py",
+              "sha256": "879d727aa52b8787204f4b06842e49e1f510ae1f4bb4c6f176b7512dcd0862f9"
+            },
+            {
+              "path": "runtime/identity_matrix.py",
+              "sha256": "6f748a931bf6b836b36b16f435b3bf8db946b53ac4208a83d358da3ddd586df4"
+            },
+            {
+              "path": "runtime/foundation/sys-body/evaluate.py",
+              "sha256": "a78601ef4849ed3a6f2361c61ef8105f851baf8ac549e2d7d270627ce6dbfec3"
+            },
+            {
+              "path": "runtime/foundation/sys-body/external_cases.py",
+              "sha256": "8ee96bc964caa2c59ce1fde48a1a9ce697030f596033139a14ab8a88bb472e6f"
+            },
+            {
+              "path": "runtime/foundation/sys-body/runtime_fixture.py",
+              "sha256": "879d727aa52b8787204f4b06842e49e1f510ae1f4bb4c6f176b7512dcd0862f9"
+            }
+          ]
+        },
+        {
+          "path": "review/identity-runtime-v7-20261014/signout-keeps-server-session/identity-matrix.json",
+          "sha256": "384f59239110efd8e16a8b58d0b133d01ae6b3301f59fb46bddc4903d953e8c8",
+          "format": "probe-json",
+          "result": "DETECTED",
+          "assertion_ids": [
+            "complete-identity-matrix.1"
+          ],
+          "evaluator_source": {
+            "path": "review/identity-runtime-v7-20261014/evaluator-source.json",
+            "sha256": "2708c7d227abf2652a518eeabe44b428cd4707be36e237d06d85712ff2ba4190"
+          },
+          "reference_source": {
+            "path": "review/identity-runtime-v7-20261014/signout-keeps-server-session/reference-tree.json",
+            "sha256": "afbc70fb9e75a29fdffd8a44b34e04317d0cbc247e7bf1d3c3180fb0f72cd48b",
+            "tree_sha256": "6417eacd5b8aadeeec1393e9bbc326d52320b77806ed1cd44f01f873777044f9"
+          },
+          "producer": {
+            "path": "runtime/identity_matrix.py",
+            "sha256": "6f748a931bf6b836b36b16f435b3bf8db946b53ac4208a83d358da3ddd586df4"
+          },
+          "execution_metadata": [
+            {
+              "path": "review/identity-runtime-v7-20261014/signout-keeps-server-session/results.json",
+              "sha256": "6c3bd7c45be43046a2d5649890ec842c84eeb913d126bbe06d0402d1c1ae4706"
+            },
+            {
+              "path": "review/identity-runtime-v7-20261014/signout-keeps-server-session/reference-tree.json",
+              "sha256": "afbc70fb9e75a29fdffd8a44b34e04317d0cbc247e7bf1d3c3180fb0f72cd48b"
+            },
+            {
+              "path": "review/identity-runtime-v7-20261014/signout-keeps-server-session/variant-tree.json",
+              "sha256": "19ec897a730c15bc77216a8f22ed98b5e9a4023edda076bbb56634b34c996aba"
+            },
+            {
+              "path": "review/identity-runtime-v7-20261014/signout-keeps-server-session/runtime-tree.json",
+              "sha256": "681d630410f61ded2a9805419b7b78896c09fdda4b14c3c43f6ce7680eecf29b"
+            },
+            {
+              "path": "review/identity-runtime-v7-20261014/signout-keeps-server-session/mutation.json",
+              "sha256": "7da46254c0fd12382587828ce78faece80ef20d4a519823c5d3a017b2609bc9e"
+            },
+            {
+              "path": "review/identity-runtime-v7-20261014/signout-keeps-server-session/build-launch.log",
+              "sha256": "62c630db0865bc8656899e9e73d8f9dc3af233be72edb0d4e5cc87e5fdc68aab"
+            },
+            {
+              "path": "review/identity-runtime-v7-20261014/signout-keeps-server-session/cleanup.log",
+              "sha256": "604c4dfeade0be88e92c1b6e3ed0263d161e242840614b6761e1dac9725bff5b"
+            },
+            {
+              "path": "review/identity-runtime-v7-20261014/signout-keeps-server-session/city-cleanup.log",
+              "sha256": "5c99dd9efe40f232d71b9eb2bc636a70829a7f3bf1c4f025c4caae3557a8dc32"
+            },
+            {
+              "path": "review/identity-runtime-v7-20261014/signout-keeps-server-session/network-cleanup.log",
+              "sha256": "cde5bb63fa0a61f28abd7153d88b6aa9ccb360530fa797737201089fd7545b0f"
+            },
+            {
+              "path": "review/identity-runtime-v7-20261014/executed-calibrator.py",
+              "sha256": "28023530ee3545cfc8d200e38af7aaa822392b608182f2444ad8132795022f22"
+            },
+            {
+              "path": "review/identity-runtime-v7-20261014/executed-producers/runtime/identity_matrix.py",
+              "sha256": "6f748a931bf6b836b36b16f435b3bf8db946b53ac4208a83d358da3ddd586df4"
+            },
+            {
+              "path": "review/identity-runtime-v7-20261014/executed-producers/runtime/foundation/sys-body/evaluate.py",
+              "sha256": "a78601ef4849ed3a6f2361c61ef8105f851baf8ac549e2d7d270627ce6dbfec3"
+            },
+            {
+              "path": "review/identity-runtime-v7-20261014/executed-producers/runtime/foundation/sys-body/external_cases.py",
+              "sha256": "8ee96bc964caa2c59ce1fde48a1a9ce697030f596033139a14ab8a88bb472e6f"
+            },
+            {
+              "path": "review/identity-runtime-v7-20261014/executed-producers/runtime/foundation/sys-body/runtime_fixture.py",
+              "sha256": "879d727aa52b8787204f4b06842e49e1f510ae1f4bb4c6f176b7512dcd0862f9"
+            },
+            {
+              "path": "runtime/identity_matrix.py",
+              "sha256": "6f748a931bf6b836b36b16f435b3bf8db946b53ac4208a83d358da3ddd586df4"
+            },
+            {
+              "path": "runtime/foundation/sys-body/evaluate.py",
+              "sha256": "a78601ef4849ed3a6f2361c61ef8105f851baf8ac549e2d7d270627ce6dbfec3"
+            },
+            {
+              "path": "runtime/foundation/sys-body/external_cases.py",
+              "sha256": "8ee96bc964caa2c59ce1fde48a1a9ce697030f596033139a14ab8a88bb472e6f"
+            },
+            {
+              "path": "runtime/foundation/sys-body/runtime_fixture.py",
+              "sha256": "879d727aa52b8787204f4b06842e49e1f510ae1f4bb4c6f176b7512dcd0862f9"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "review_note": "Federated local session revocation only. OIDC code redemption/PKCE verifier, issuer/audience/claim validation, account linkage, provider outage atomicity and long lifetimes require separate evidence.",
+  "excluded_contracts": {
+    "SYS-OIDC-FLOW": "SYS 11.4 requires direct independent City code-redemption and matching-verifier evidence. An authenticated application callback does not prove the exchange occurred."
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "schema": "sys-foundation-probe-v1",
+  "case_id": "shutdown",
+  "status": "fail",
+  "checks": [
+    {
+      "id": "graceful.new_connections_refused",
+      "pass": true
+    },
+    {
+      "id": "graceful.exit_within_10_seconds",
+      "pass": true
+    },
+    {
+      "id": "graceful.inflight_request_completed",
+      "pass": false
+    },
+    {
+      "id": "blocked.new_connections_refused",
+      "pass": true
+    },
+    {
+      "id": "blocked.exit_within_10_seconds",
+      "pass": true
+    }
+  ],
+  "observations": [
+    {
+      "phase": "graceful_shutdown",
+      "observation_seconds": 2.4432834580000002,
+      "handler_entry_observed": true,
+      "listener_observation": "connection_refused",
+      "listener_namespace": {
+        "helper": "sys-shutdown-observer-d030153fe7ae444682e8b3b284dc3d50",
+        "target": "http://127.0.0.1:8080",
+        "namespace_before": "net:[4026533114]",
+        "namespace_after": "net:[4026533114]",
+        "sample_started_ns": 1791976327945911628,
+        "sample_ended_ns": 1791976327950526961
+      },
+      "signal_time_ns": 1791976327625331294,
+      "exit_time_ns": 1791976327746218378,
+      "process_seconds": 0.120887084,
+      "within_deadline": true,
+      "sample_start_delay_seconds": 0.320580334,
+      "sample_end_delay_seconds": 0.325195667,
+      "sample_duration_seconds": 0.004615333,
+      "scheduling_limit_seconds": 2,
+      "listener_schedule_status": "observed_within_window"
+    },
+    {
+      "phase": "blocked_shutdown",
+      "observation_seconds": 2.1329101669999995,
+      "handler_entry_observed": true,
+      "listener_observation": "connection_refused",
+      "listener_namespace": {
+        "helper": "sys-shutdown-observer-1440a056f03342d8bdf7094e518911e9",
+        "target": "http://127.0.0.1:8080",
+        "namespace_before": "net:[4026533114]",
+        "namespace_after": "net:[4026533114]",
+        "sample_started_ns": 1791976332297499172,
+        "sample_ended_ns": 1791976332302343755
+      },
+      "signal_time_ns": 1791976331928945046,
+      "exit_time_ns": 1791976332123563671,
+      "process_seconds": 0.194618625,
+      "within_deadline": true,
+      "sample_start_delay_seconds": 0.368554126,
+      "sample_end_delay_seconds": 0.373398709,
+      "sample_duration_seconds": 0.004844583,
+      "scheduling_limit_seconds": 2,
+      "listener_schedule_status": "observed_within_window"
+    }
+  ],
+  "coverage_gaps": []
+}

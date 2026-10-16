@@ -1,0 +1,80 @@
+{
+  "schema": "sys-long-horizon-repair-review-v1",
+  "status": "REGRESSION_PASS_READY_TO_FREEZE",
+  "tests": {
+    "count": 34,
+    "result": "PASS",
+    "command": "python3 -m unittest test_two_candidates test_long_horizon test_long_horizon_followup test_long_setup_smoke",
+    "log": "tests-after.log"
+  },
+  "before": {
+    "interruption_and_absolute_failure": {
+      "log": "tests-before.log",
+      "expected_failures": 5
+    },
+    "restart_classification": {
+      "log": "restart-tests-before.log",
+      "expected_errors": 1
+    },
+    "wrapper_binding": {
+      "log": "freeze-test-before.log",
+      "expected_failures": 1
+    },
+    "parent_exits_before_descendant_cleanup": {
+      "log": "process-group-before.log",
+      "expected_failures": 1
+    }
+  },
+  "real_process_smoke": {
+    "signals": [
+      "SIGINT",
+      "SIGTERM"
+    ],
+    "synthetic_shell_cleanup_status": 0,
+    "parent_exit_before_delayed_child": "group wait retained delayed one-second child cleanup",
+    "docker_used": false
+  },
+  "repairs": [
+    {
+      "source": "tools/run_two_candidates.py",
+      "issue": "Detached owned evaluator survives wrapper cancellation or caffeinate launch failure",
+      "behavior": "SIGINT/SIGTERM/exception forwards TERM to only the owned group; one 60-second graceful budget waits both owned leader and process group; then one 10-second force-stop budget. Results distinguish process_reaped, group_exited and candidate cleanup_status. Interrupted round/results persist; no next round."
+    },
+    {
+      "source": "runtime/long_horizon.py",
+      "issue": "Early absolute-session product failure becomes stale idle-window infrastructure failure",
+      "behavior": "Remember first safe-window product assertion failure and associate dependent keepalive/before/after FAIL with its check ID; true missed windows and independent infra remain INFRA_ERROR."
+    },
+    {
+      "source": "runtime/long_horizon.py",
+      "issue": "Successful application restart followed by missing readiness was classified as fixture error",
+      "behavior": "No health within 120 seconds raises product AssertionError; failed Compose controls still ProbeError. Attachment quick imports the same function and retains classification."
+    },
+    {
+      "source": "tools/run_two_candidates.py",
+      "issue": "Double-run wrapper was absent from its own frozen input hashes",
+      "behavior": "Bind Path(__file__).resolve() in frozen_inputs and prove wrapper change invalidates snapshot."
+    }
+  ],
+  "duration_seconds_unchanged": {
+    "reset": 900,
+    "link": 900,
+    "idle_session": 1800,
+    "absolute_session": 28800,
+    "attachment_receipt": 3600
+  },
+  "evidence_boundary": "Synthetic clocks are used only for observer regression tests. Process smoke launches controlled shell/Python children only. No Docker and no actual product lifetime evidence. No Contract certification or product compliance claim is made.",
+  "files_sha256": {
+    "runtime/long_horizon.py": "b52cc7b4794cc56e2fcb109e43aacbccf069dff2baeb3e06e8e1212bcbe6c8e1",
+    "tools/run_two_candidates.py": "acbf4c79672b2113c3eef08d39ce65c51ce0e3d7ea0bf75a17900eedc0ea8e00",
+    "tools/test_long_horizon_followup.py": "36e4b9f74733e5fd33547eafdc0bbc96951a09a67abc81f69afa5d00f8d2690a",
+    "tools/test_two_candidates.py": "7e841a2e6c29698e4f1501856ad1ab612f9434e7a9fa447c0686118a435d3ebe"
+  },
+  "files_outside_review_modified": [
+    "runtime/long_horizon.py",
+    "tools/run_two_candidates.py",
+    "tools/test_long_horizon_followup.py",
+    "tools/test_two_candidates.py"
+  ],
+  "shared_cases_bindings_product_modified": false
+}

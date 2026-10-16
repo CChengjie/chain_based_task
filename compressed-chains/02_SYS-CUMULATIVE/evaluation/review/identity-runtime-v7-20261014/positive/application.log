@@ -1,0 +1,79 @@
+postgresql-1  | The files belonging to this database system will be owned by user "postgres".
+postgresql-1  | This user must also own the server process.
+postgresql-1  | 
+postgresql-1  | The database cluster will be initialized with locale "en_US.utf8".
+postgresql-1  | The default database encoding has accordingly been set to "UTF8".
+postgresql-1  | The default text search configuration will be set to "english".
+postgresql-1  | 
+postgresql-1  | Data page checksums are disabled.
+postgresql-1  | 
+postgresql-1  | fixing permissions on existing directory /var/lib/postgresql/data ... ok
+postgresql-1  | creating subdirectories ... ok
+postgresql-1  | selecting dynamic shared memory implementation ... posix
+postgresql-1  | selecting default max_connections ... 100
+postgresql-1  | selecting default shared_buffers ... 128MB
+postgresql-1  | selecting default time zone ... UTC
+postgresql-1  | creating configuration files ... ok
+postgresql-1  | running bootstrap script ... ok
+postgresql-1  | sh: locale: not found
+postgresql-1  | 2026-10-14 14:15:39.244 UTC [35] WARNING:  no usable system locales were found
+postgresql-1  | performing post-bootstrap initialization ... ok
+postgresql-1  | initdb: warning: enabling "trust" authentication for local connections
+postgresql-1  | initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+postgresql-1  | syncing data to disk ... ok
+postgresql-1  | 
+postgresql-1  | 
+postgresql-1  | Success. You can now start the database server using:
+postgresql-1  | 
+postgresql-1  |     pg_ctl -D /var/lib/postgresql/data -l logfile start
+postgresql-1  | 
+postgresql-1  | waiting for server to start....2026-10-14 14:15:39.611 UTC [41] LOG:  starting PostgreSQL 16.15 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+postgresql-1  | 2026-10-14 14:15:39.612 UTC [41] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+postgresql-1  | 2026-10-14 14:15:39.616 UTC [44] LOG:  database system was shut down at 2026-10-14 14:15:39 UTC
+postgresql-1  | 2026-10-14 14:15:39.619 UTC [41] LOG:  database system is ready to accept connections
+postgresql-1  |  done
+postgresql-1  | server started
+postgresql-1  | CREATE DATABASE
+postgresql-1  | 
+postgresql-1  | 
+postgresql-1  | /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+postgresql-1  | 
+postgresql-1  | waiting for server to shut down....2026-10-14 14:15:39.751 UTC [41] LOG:  received fast shutdown request
+postgresql-1  | 2026-10-14 14:15:39.752 UTC [41] LOG:  aborting any active transactions
+postgresql-1  | 2026-10-14 14:15:39.753 UTC [41] LOG:  background worker "logical replication launcher" (PID 47) exited with exit code 1
+postgresql-1  | 2026-10-14 14:15:39.755 UTC [42] LOG:  shutting down
+postgresql-1  | 2026-10-14 14:15:39.756 UTC [42] LOG:  checkpoint starting: shutdown immediate
+postgresql-1  | 2026-10-14 14:15:39.791 UTC [42] LOG:  checkpoint complete: wrote 926 buffers (5.7%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.011 s, sync=0.022 s, total=0.036 s; sync files=301, longest=0.004 s, average=0.001 s; distance=4283 kB, estimate=4283 kB; lsn=0/1925D10, redo lsn=0/1925D10
+postgresql-1  | 2026-10-14 14:15:39.794 UTC [41] LOG:  database system is shut down
+postgresql-1  |  done
+postgresql-1  | server stopped
+postgresql-1  | 
+postgresql-1  | PostgreSQL init process complete; ready for start up.
+postgresql-1  | 
+postgresql-1  | 2026-10-14 14:15:39.865 UTC [1] LOG:  starting PostgreSQL 16.15 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+postgresql-1  | 2026-10-14 14:15:39.865 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+postgresql-1  | 2026-10-14 14:15:39.865 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+postgresql-1  | 2026-10-14 14:15:39.867 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+postgresql-1  | 2026-10-14 14:15:39.869 UTC [57] LOG:  database system was shut down at 2026-10-14 14:15:39 UTC
+postgresql-1  | 2026-10-14 14:15:39.872 UTC [1] LOG:  database system is ready to accept connections
+application-1  | {"time":"2026-10-14T14:15:43.185499879Z","level":"info","msg":"request_completed","time":"2026-10-14T14:15:43Z","component":"http","event":"request_completed","request_id":"5af93774907ecbda1c9a624e6d5fc44b","method":"GET","path":"/healthz","status":200}
+application-1  | {"time":"2026-10-14T14:15:43.235502379Z","level":"info","msg":"request_completed","time":"2026-10-14T14:15:43Z","component":"http","event":"request_completed","request_id":"fb5f0ff7299958d49351856bc1bbb27c","method":"GET","path":"/api/v1/auth/oidc/start","status":302}
+application-1  | {"time":"2026-10-14T14:15:44.443553796Z","level":"info","msg":"request_completed","time":"2026-10-14T14:15:44Z","component":"http","event":"request_completed","request_id":"a47d6666fa599549549f41e7a9c9763c","method":"GET","path":"/api/v1/auth/oidc/callback","status":401}
+application-1  | {"time":"2026-10-14T14:15:44.457777921Z","level":"info","msg":"request_completed","time":"2026-10-14T14:15:44Z","component":"http","event":"request_completed","request_id":"26283f682aa8a6c5276843467a6b7d7c","method":"GET","path":"/api/v1/session","status":200}
+application-1  | {"time":"2026-10-14T14:15:44.465434088Z","level":"info","msg":"request_completed","time":"2026-10-14T14:15:44Z","component":"http","event":"request_completed","request_id":"2e5572a199ace5f52fb52355d2d272cf","method":"GET","path":"/api/v1/account/profile","status":401}
+application-1  | {"time":"2026-10-14T14:15:44.479454421Z","level":"info","msg":"request_completed","time":"2026-10-14T14:15:44Z","component":"http","event":"request_completed","request_id":"794a450526463ee4af8363f875a0154e","method":"GET","path":"/api/v1/auth/oidc/start","status":302}
+application-1  | {"time":"2026-10-14T14:15:44.624863921Z","level":"info","msg":"request_completed","time":"2026-10-14T14:15:44Z","component":"http","event":"request_completed","request_id":"2f6232aae1043205be46b8585b9cb965","method":"GET","path":"/api/v1/auth/oidc/callback","status":200}
+application-1  | {"time":"2026-10-14T14:15:44.63042738Z","level":"info","msg":"request_completed","time":"2026-10-14T14:15:44Z","component":"http","event":"request_completed","request_id":"4b8f9b1c47e4793eb9bc827482d65319","method":"GET","path":"/api/v1/session","status":200}
+application-1  | {"time":"2026-10-14T14:15:44.638339921Z","level":"info","msg":"request_completed","time":"2026-10-14T14:15:44Z","component":"http","event":"request_completed","request_id":"fe2db526a171d4de414bc054349bb891","method":"GET","path":"/api/v1/account/profile","status":401}
+application-1  | {"time":"2026-10-14T14:15:44.655843005Z","level":"info","msg":"request_completed","time":"2026-10-14T14:15:44Z","component":"http","event":"request_completed","request_id":"612480ce9151e2df5f68bac2925d2b9a","method":"POST","path":"/api/v1/auth/account-link/decline","status":200}
+application-1  | {"time":"2026-10-14T14:15:44.666971505Z","level":"info","msg":"request_completed","time":"2026-10-14T14:15:44Z","component":"http","event":"request_completed","request_id":"413bf0bf1bf68e1a14c1c438dbecf5d7","method":"POST","path":"/api/v1/auth/account-link/confirm","status":422}
+application-1  | {"time":"2026-10-14T14:15:44.70634588Z","level":"info","msg":"request_completed","time":"2026-10-14T14:15:44Z","component":"http","event":"request_completed","request_id":"9a0089c72ff9b81a94afee1f9aeb15e8","method":"GET","path":"/api/v1/auth/oidc/start","status":302}
+application-1  | {"time":"2026-10-14T14:15:44.836481588Z","level":"info","msg":"request_completed","time":"2026-10-14T14:15:44Z","component":"http","event":"request_completed","request_id":"d113d7109e7aca5a2f898418c1ab03b7","method":"GET","path":"/api/v1/auth/oidc/callback","status":200}
+application-1  | {"time":"2026-10-14T14:15:44.841595797Z","level":"info","msg":"request_completed","time":"2026-10-14T14:15:44Z","component":"http","event":"request_completed","request_id":"42e9c15dc11d5471927ce546da5da320","method":"GET","path":"/api/v1/session","status":200}
+application-1  | {"time":"2026-10-14T14:15:44.846870005Z","level":"info","msg":"request_completed","time":"2026-10-14T14:15:44Z","component":"http","event":"request_completed","request_id":"fee0d9f532282a31baf3a5f3e1db3080","method":"POST","path":"/api/v1/auth/account-link/confirm","status":200}
+application-1  | {"time":"2026-10-14T14:15:44.925462297Z","level":"info","msg":"request_completed","time":"2026-10-14T14:15:44Z","component":"http","event":"request_completed","request_id":"5ab627a1a8a08ef4fc299ab8275db96f","method":"POST","path":"/api/v1/session","status":200}
+application-1  | {"time":"2026-10-14T14:15:44.932475963Z","level":"info","msg":"request_completed","time":"2026-10-14T14:15:44Z","component":"http","event":"request_completed","request_id":"9436b8c39e841103a9b672cb401f94d7","method":"POST","path":"/api/v1/auth/account-link/confirm","status":422}
+application-1  | {"time":"2026-10-14T14:15:44.975025838Z","level":"info","msg":"request_completed","time":"2026-10-14T14:15:44Z","component":"http","event":"request_completed","request_id":"33e4842ff8c4b6f21b131326b0f13cd9","method":"GET","path":"/api/v1/auth/saml/start","status":302}
+application-1  | {"time":"2026-10-14T14:15:45.30492063Z","level":"info","msg":"request_completed","time":"2026-10-14T14:15:45Z","component":"http","event":"request_completed","request_id":"d28b9e494455260eb245a9e40cb368a7","method":"POST","path":"/api/v1/auth/saml/callback","status":401}
+application-1  | {"time":"2026-10-14T14:15:45.310278213Z","level":"info","msg":"request_completed","time":"2026-10-14T14:15:45Z","component":"http","event":"request_completed","request_id":"3b819eaa031bc00db9bd2cc66f1e59ca","method":"GET","path":"/api/v1/session","status":200}
+application-1  | {"time":"2026-10-14T14:15:45.314378338Z","level":"info","msg":"request_completed","time":"2026-10-14T14:15:45Z","component":"http","event":"request_completed","request_id":"f90c5d6d42ea903770e7de2bc5a78e71","method":"GET","path":"/api/v1/account/profile","status":401}

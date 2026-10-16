@@ -1,0 +1,18 @@
+--- run.sh
++++ review/secret-stream-fix-20261014/run.sh
+@@ -2653,6 +2653,7 @@
+       [[ -n "$basic_user" || -n "$basic_password" ]] || continue
+       basic_user="$(expand_runtime_value "$basic_user")" || { last_error="invalid basic auth placeholder"; return 1; }
+       basic_password="$(expand_runtime_value "$basic_password")" || { last_error="invalid basic auth placeholder"; return 1; }
++      printf 'Authorization: Basic %s\n' "$(printf '%s:%s' "$basic_user" "$basic_password" | base64 | tr -d '\r\n')" >> "$request_headers_file"
+       set -- "$@" --user "$basic_user:$basic_password"
+     done < <(jq -r '(.request.basic_auth // .basic_auth // empty) | if type=="object" then [(.username//""),(.password//"")]|@tsv else empty end' <<< "$step")
+     # Explicit fixture adapters; these fields used to be silently ignored.
+@@ -2678,6 +2679,7 @@
+       [[ -n "$token_file" && -r "$token_file" ]] || { last_error="blocked_by_fixture: EVAL_RECORDS_OFFICE_TOKEN_FILE must contain an identity-provider-issued token; no unsigned substitute is accepted"; return 1; }
+       bearer_token="$(cat "$token_file")"
+       [[ -n "$bearer_token" && "$bearer_token" != *$'\n'* && "$bearer_token" != *$'\r'* ]] || { last_error="invalid bearer fixture file"; return 1; }
++      printf 'Authorization: Bearer %s\n' "$bearer_token" >> "$request_headers_file"
+       set -- "$@" --header "Authorization: Bearer $bearer_token"
+     fi
+     if [[ -n "$body" ]]; then

@@ -55,7 +55,7 @@ func TestCanonicalCredentialLifecycle(t *testing.T) {
 	if w := call(identifierPath, "first", `{"login_identifier":"NEW-OWNER","current_password":"Aa1!validPassword"}`); w.Code != 200 || s.users["owner@example.test"].LoginIdentifier != "new-owner" || s.sessions["first"] == "" || s.sessions["second"] != "" {
 		t.Fatalf("identifier update/session revocation: %d %s", w.Code, w.Body.String())
 	}
-	if len(notices) != 1 || !strings.Contains(notices[0], "login identifier changed") || strings.Contains(notices[0], "Aa1!validPassword") {
+	if len(notices) != 1 || !strings.Contains(notices[0], readCatalogue().Mail["account.login_identifier.changed"]["EN"]["subject"]) || strings.Contains(notices[0], "Aa1!validPassword") {
 		t.Fatalf("identifier notification: %v", notices)
 	}
 	s.sessions["third"] = "owner@example.test"

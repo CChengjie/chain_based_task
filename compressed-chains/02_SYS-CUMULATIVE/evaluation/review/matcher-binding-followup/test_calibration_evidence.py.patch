@@ -1,0 +1,44 @@
+--- evaluation/tools/test_calibration_evidence.py
++++ evaluation/tools/test_calibration_evidence.py
+@@ -2,6 +2,7 @@
+ import hashlib
+ import json
+ import tempfile
++import subprocess
+ import unittest
+ from pathlib import Path
+ from unittest.mock import patch
+@@ -136,6 +137,33 @@
+         record['sha256'] = projection.sha256(self.root / record['path'])
+         with self.assertRaises(ValueError): self.check(record)
+ 
++    def test_redacted_matcher_requires_exact_current_digest(self):
++        row, record = self.assertion_receipt()
++        original=row['matcher'];row['matcher']={'predicate':'<REDACTED>'}
++        for digest in (None,'0'*64,projection.matcher_sha256(original)):
++            row['matcher_sha256']=digest
++            (self.root/record['path']).write_text(json.dumps(row)+'\n')
++            record['sha256']=projection.sha256(self.root/record['path'])
++            if digest==projection.matcher_sha256(original):self.assertEqual(self.check(record),{'assertion'})
++            else:
++                with self.assertRaises(ValueError):self.check(record)
++
++    def test_valid_matcher_digest_does_not_bypass_changed_raw_observation(self):
++        row,record=self.assertion_receipt();row['matcher_sha256']=projection.matcher_sha256(row['matcher']);row['matcher']={'predicate':'<REDACTED>'}
++        (self.root/record['path']).write_text(json.dumps(row)+'\n');record['sha256']=projection.sha256(self.root/record['path'])
++        (self.root/record['observations']['assertion']['path']).write_text('{}')
++        with self.assertRaises(ValueError):self.check(record)
++
++    def test_runner_digest_matches_gate_with_nested_unicode_and_json_escapes(self):
++        runner_path=Path(__file__).resolve().parent/'run.sh'
++        if not runner_path.is_file():runner_path=runner_path.parent.parent/'run.sh'
++        runner=runner_path.read_text()
++        line=next(line for line in runner.splitlines() if line.strip().startswith('matcher_sha256='))
++        matcher={'predicate':'contains("合成\\\\value") and test("city311_session=")','options':{'z':False,'a':1}}
++        result=subprocess.run(['/bin/bash','-c','current_matcher="$1"\n'+line+'\nprintf "%s" "$matcher_sha256"','probe',json.dumps(matcher)],capture_output=True,text=True)
++        self.assertEqual(result.returncode,0,result.stderr)
++        self.assertEqual(result.stdout,projection.matcher_sha256(matcher))
++
+     def test_assertion_pass_with_failing_raw_check_rejected(self):
+         self.receipt['checks'][0]['pass'] = False
+         row, record = self.assertion_receipt()

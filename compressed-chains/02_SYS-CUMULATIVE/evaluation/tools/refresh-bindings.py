@@ -14,9 +14,10 @@ c=read('cases.json');p=read('contract-evaluators.json');m=read('manifest.json');
 
 for artifact in m.get('evaluator_artifacts_sha256',{}):
  m['evaluator_artifacts_sha256'][artifact]=hashlib.sha256((E/artifact).read_bytes()).hexdigest()
+m['input_sources_sha256']=hashfile(E.parent/'input-sources.json')
 m['runner_sha256']=hashfile(E/'run.sh');m['policy_sha256']=hashfile(E / 'config/policy.json');m['contract_evaluators_sha256']=hashfile(E / 'config/contract-evaluators.json')
 content=hashlib.sha256(canonical(c)).hexdigest()
-subset={k:m.get(k) for k in ['case_order','current_cases','inherited_cases','control_cases','contract_scope','runtime','health_path','readiness_path','evaluator_artifacts_sha256']}
+subset={k:m.get(k) for k in ['case_order','current_cases','inherited_cases','control_cases','contract_scope','runtime','health_path','readiness_path','evaluator_artifacts_sha256','input_sources_sha256']}
 pieces=canonical(c)+canonical(subset)+canonical(read('policy.json'))
 fixtures=set();hashfiles=set()
 def walk(v):

@@ -1,0 +1,44 @@
+{
+  "results": [
+    {
+      "log": "postgresql-full-test.log",
+      "command": [
+        "go",
+        "test",
+        "./...",
+        "-count=1",
+        "-v"
+      ],
+      "exit_code": 1,
+      "seconds": 22.504,
+      "pass_count": 72,
+      "skipped": [],
+      "failed": [
+        "--- FAIL: TestMailAcceptanceIsNotRetriedAfterTerminalCommitFailure (0.42s)"
+      ],
+      "sha256": "10c9755bfb71c192089008209fdc98aad66ec96e1bfd5e976c00f2507c2aaf46"
+    }
+  ],
+  "cleanup": [
+    {
+      "kind": "container",
+      "name": "sys-mail-commit-0829d33531-mail",
+      "exit_code": 0
+    },
+    {
+      "kind": "container",
+      "name": "sys-mail-commit-0829d33531-postgresql",
+      "exit_code": 0
+    },
+    {
+      "kind": "volume",
+      "name": "sys-mail-commit-0829d33531-build-cache",
+      "exit_code": 0
+    },
+    {
+      "kind": "network",
+      "name": "sys-mail-commit-0829d33531-network",
+      "exit_code": 0
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "results": [
+    {
+      "filter": "v4",
+      "expression": "(ip or ip6) and (len < 40 or link[10] > 4 or ip6 or not (ip[0] & 0xf0 == 0x40 and ip[0] & 0x0f >= 5 and ip[2:2] >= ((ip[0] & 0x0f) << 2) + 20 and len >= ip[2:2] and ip[6:2] & 0x3fff == 0 and tcp and tcp[12] & 0xf0 >= 0x50 and ((tcp[12] & 0xf0) >> 2) <= ip[2:2] - ((ip[0] & 0x0f) << 2) and tcp[tcpflags] & tcp-syn == 0 and not dst host 127.0.0.11))",
+      "link": 276,
+      "statistics": "tcpdump: data link type LINUX_SLL2\ntcpdump: listening on any, link-type LINUX_SLL2 (Linux cooked v2), snapshot length 65535 bytes\n4 packets captured\n6 packets received by filter\n0 packets dropped by kernel\n",
+      "header_counts": [
+        {
+          "original": 92,
+          "captured": 92,
+          "ip_version": 6,
+          "ip_total": 72,
+          "tcp_flags": null,
+          "count": 1
+        },
+        {
+          "original": 80,
+          "captured": 80,
+          "ip_version": 4,
+          "ip_total": 60,
+          "tcp_flags": 2,
+          "count": 1
+        },
+        {
+          "original": 80,
+          "captured": 80,
+          "ip_version": 4,
+          "ip_total": 60,
+          "tcp_flags": 18,
+          "count": 1
+        },
+        {
+          "original": 156,
+          "captured": 156,
+          "ip_version": 6,
+          "ip_total": 136,
+          "tcp_flags": null,
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "cleanup": true,
+  "raw_packets_removed": true,
+  "candidate_sha256": "0af60ff0bbe48ebb14b029d98af67267e900d5043d811205ba85f049381eb0d2",
+  "experiment_sha256": "7b775c632ff42a1b7aa685b64a99b6738e0f18545b9d888b353c42dc562588b1"
+}

@@ -1,0 +1,82 @@
+{
+  "schema": "sys-startup-listener-smoke-v1",
+  "helper_sha256": "d54cd1ec64d18ba90dff31793cfdcbff850b8070f34e4a8caf75595e40f0cd5d",
+  "server_sha256": "fc8a4e07a09894560d9262ea2fe3bd642b13fab4e750a6ff2725f1e8a994ea8a",
+  "cases": [
+    {
+      "case": "ipv6-only",
+      "address": "[::]:8080",
+      "cleanup": true,
+      "ipv4_control": {
+        "ipv4_refused": true
+      },
+      "observation": {
+        "schema": "sys-startup-listener-v1",
+        "status": "OBSERVED",
+        "listener_open": true,
+        "ready": true,
+        "cleanup": true,
+        "health_path": "/healthz",
+        "target_host": "::1",
+        "target_port": 8080,
+        "timeout_seconds": 10,
+        "helper": "c311-startup-observer-588dfe93aac145a18358cc86d91fdfb7",
+        "http_status": 200,
+        "attempts": 1,
+        "elapsed_seconds": 0.006,
+        "namespace": "net:[4026532976]"
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "ipv6-loopback",
+      "address": "[::1]:8080",
+      "cleanup": true,
+      "ipv4_control": {
+        "ipv4_refused": true
+      },
+      "observation": {
+        "schema": "sys-startup-listener-v1",
+        "status": "OBSERVED",
+        "listener_open": true,
+        "ready": true,
+        "cleanup": true,
+        "health_path": "/healthz",
+        "target_host": "::1",
+        "target_port": 8080,
+        "timeout_seconds": 10,
+        "helper": "c311-startup-observer-8fcd29724f0c4bf5bf9eef5aa95c6387",
+        "http_status": 200,
+        "attempts": 1,
+        "elapsed_seconds": 0.005,
+        "namespace": "net:[4026532976]"
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "ipv4-loopback",
+      "address": "127.0.0.1:8080",
+      "cleanup": true,
+      "observation": {
+        "schema": "sys-startup-listener-v1",
+        "status": "OBSERVED",
+        "listener_open": true,
+        "ready": true,
+        "cleanup": true,
+        "health_path": "/healthz",
+        "target_host": "127.0.0.1",
+        "target_port": 8080,
+        "timeout_seconds": 10,
+        "helper": "c311-startup-observer-e0c2fce1e6e44204a426ef70e1b5edf8",
+        "http_status": 200,
+        "attempts": 1,
+        "elapsed_seconds": 0.005,
+        "namespace": "net:[4026532976]"
+      },
+      "status": "PASS"
+    }
+  ],
+  "cleanup": true,
+  "status": "PASS",
+  "boundary": "Evaluator observation calibration only; this server is not a candidate product or requirement certification."
+}

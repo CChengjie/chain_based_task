@@ -1,0 +1,50 @@
+{
+  "schema": "sys-foundation-probe-v1",
+  "case_id": "shutdown",
+  "status": "fail",
+  "checks": [
+    {
+      "id": "graceful.new_connections_refused",
+      "pass": false
+    },
+    {
+      "id": "graceful.exit_within_10_seconds",
+      "pass": true
+    },
+    {
+      "id": "graceful.inflight_request_completed",
+      "pass": true
+    },
+    {
+      "id": "blocked.new_connections_refused",
+      "pass": true
+    },
+    {
+      "id": "blocked.exit_within_10_seconds",
+      "pass": true
+    }
+  ],
+  "observations": [
+    {
+      "phase": "graceful_shutdown",
+      "observation_seconds": 2.591627708,
+      "handler_entry_observed": true,
+      "listener_observation": "read_timeout",
+      "signal_time_ns": 1791972308521282629,
+      "exit_time_ns": 1791972308760556379,
+      "process_seconds": 0.23927375,
+      "within_deadline": true
+    },
+    {
+      "phase": "blocked_shutdown",
+      "observation_seconds": 4.422192083999999,
+      "handler_entry_observed": true,
+      "listener_observation": "connection_reset",
+      "signal_time_ns": 1791972312713012089,
+      "exit_time_ns": 1791972315763395716,
+      "process_seconds": 3.050383627,
+      "within_deadline": true
+    }
+  ],
+  "coverage_gaps": []
+}

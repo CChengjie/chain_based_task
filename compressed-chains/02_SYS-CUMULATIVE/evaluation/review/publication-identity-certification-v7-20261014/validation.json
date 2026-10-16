@@ -1,0 +1,150 @@
+{
+  "schema": "sys-publication-identity-proposal-validation-v1",
+  "status": "PROPOSALS_READY",
+  "recorded_at": "2026-10-14T22:20:16+0800",
+  "quick_assertions": "review/integrated-quick-v7-20261014/20261014130941-76974-2721826628-candidate/assertions.jsonl",
+  "publication": {
+    "variants": 36,
+    "positive_pass": 5,
+    "negative_detected": 31,
+    "validated_receipts": 72,
+    "roots": [
+      "review/publication-runtime-v7-a-20261014",
+      "review/publication-runtime-v7-b1-20261014",
+      "review/publication-runtime-v7-b2-20261014"
+    ]
+  },
+  "identity": {
+    "variants": 15,
+    "positive_pass": 5,
+    "negative_detected": 10,
+    "validated_matrix_receipts": 11,
+    "root": "review/identity-runtime-v7-20261014",
+    "temporary_unverified_principal_complete_claims": true,
+    "external_case_diagnostics": [
+      {
+        "variant": "positive",
+        "status": "PASS",
+        "cases": [
+          {
+            "case": "oidc_unverified",
+            "status": "PASS"
+          },
+          {
+            "case": "oidc_link",
+            "status": "PASS"
+          },
+          {
+            "case": "saml_tampered_signature",
+            "status": "PASS"
+          }
+        ]
+      },
+      {
+        "variant": "accept-unverified-email",
+        "status": "DETECTED",
+        "cases": [
+          {
+            "case": "oidc_unverified",
+            "status": "FAIL",
+            "reason": "unverified assertion was admitted"
+          }
+        ]
+      },
+      {
+        "variant": "retain-declined-link-token",
+        "status": "DETECTED",
+        "cases": [
+          {
+            "case": "oidc_link",
+            "status": "FAIL",
+            "reason": "declined token remained usable"
+          }
+        ]
+      },
+      {
+        "variant": "trust-unsigned-saml-fallback",
+        "status": "DETECTED",
+        "cases": [
+          {
+            "case": "saml_tampered_signature",
+            "status": "FAIL",
+            "reason": "tampered SAML assertion established a session"
+          }
+        ]
+      }
+    ]
+  },
+  "proposals": {
+    "publication": {
+      "path": "review/publication-identity-certification-v7-20261014/publication.json",
+      "sha256": "e67fdd71ec4d6a27f741b7e462f4e6b9c014210783420de9945e28ef044609cd",
+      "contracts": [
+        "SYS-BRANDING-FONTS",
+        "SYS-PUBLICATION-DRAFT",
+        "SYS-PUBLICATION-PREVIEW",
+        "SYS-PUBLICATION-CONCURRENCY",
+        "SYS-PUBLICATION-COMMIT",
+        "SYS-PUBLICATION-ROLLBACK",
+        "SYS-PUBLICATION-RECORDS",
+        "SYS-PUBLICATION-HISTORY",
+        "SYS-PUBLICATION-ADMIN-AUTHORITY"
+      ],
+      "observable_count": 25
+    },
+    "signout": {
+      "path": "review/publication-identity-certification-v7-20261014/signout.json",
+      "sha256": "70e472b23c28df8d46a0f1066ac585c281c288442072875bec604e981a1899cf",
+      "contracts": [
+        "SYS-FEDERATED-SIGNOUT"
+      ],
+      "observable_count": 1
+    }
+  },
+  "semantic_reviews_complete": true,
+  "effective_prerequisite_edges": [
+    {
+      "from": "SYS-PUBLICATION-COMMIT",
+      "to": "SYS-PUBLICATION-HISTORY",
+      "relation": "prerequisite",
+      "reason": "Publication history requires successfully published versions."
+    },
+    {
+      "from": "SYS-PUBLICATION-COMMIT",
+      "to": "SYS-PUBLICATION-ROLLBACK",
+      "relation": "prerequisite",
+      "reason": "Successful rollback requires two successfully published states."
+    }
+  ],
+  "external_prerequisites": [],
+  "pending": [],
+  "rejected": [],
+  "all_cleanup": true,
+  "all_evaluator_sources_unchanged": true,
+  "driver_exit_codes": {
+    "publication_a": 0,
+    "publication_b1_reported_by_root": 0,
+    "publication_b2_reported_by_runner": 0,
+    "identity": 0
+  },
+  "owned_driver_pids_no_longer_present": [
+    68950,
+    49395
+  ],
+  "remaining_calibration_resources": {
+    "containers": [],
+    "networks": [],
+    "volumes": []
+  },
+  "source_files_changed": false,
+  "shared_projection_changed": false,
+  "excluded_contracts": {
+    "SYS-OIDC-FLOW": "SYS 11.4 requires direct independent City code-redemption and matching-verifier evidence. An authenticated application callback does not prove the exchange occurred."
+  },
+  "limitations": [
+    "This is a 9-publication plus 1-signout evidence proposal, not whole-work-order completion.",
+    "Long lifetimes have not been observed by these calibration modules.",
+    "OIDC code-redemption and matching-verifier observations remain absent; SYS-OIDC-FLOW is explicitly excluded.",
+    "Temporary fixture claims isolate unverified-email behavior without changing original runtime input."
+  ]
+}

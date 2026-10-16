@@ -1,0 +1,94 @@
+{
+  "schema": "sys-benchmark-parallel-isolation-audit-v1",
+  "audited_at_utc": "2026-10-15T10:38:41.541980+00:00",
+  "conclusion": "Conditional parallel execution is supported by run-specific resources. The future candidate is not yet available, so its Compose and build definitions must be checked before first scoring. Strict absence of performance interference is not guaranteed on the shared Docker daemon.",
+  "read_only_audit": true,
+  "no_evaluation_started": true,
+  "no_resources_changed_or_cleaned": true,
+  "candidate_target": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/ref-answer-cli/customer-system",
+  "candidate_compose_present_at_audit": false,
+  "current_reference": {
+    "compose_project": "c311-eval-20261015082333-54762-1990319179-ref",
+    "release_pid": 54762,
+    "release_child_pid": 22558,
+    "long_probe_pid": 89647,
+    "stage": "long_horizon.py",
+    "application_port": 18863,
+    "city_mail_port": 61323,
+    "city_identity_port": 61324,
+    "application_container": "68c2af18c3c1",
+    "postgresql_container": "9db50ca1f7db",
+    "mail_container": "04ab9d243dc3",
+    "identity_container": "f2de956f70d7"
+  },
+  "isolation": {
+    "run_id": "UTC timestamp + shell PID + two RANDOM values",
+    "project": "c311-eval-<run_id>-candidate",
+    "city_project_and_network": "<project>-city",
+    "evidence": "caller EVIDENCE_ROOT / <run_id>-candidate",
+    "private_state": "mktemp c311-eval.XXXXXX; City fixture and Go module scratch are unique per run",
+    "locks": "No global runner lock. registry.lock uses flock only inside the run-private dynamic-secret directory.",
+    "database": "Normal Compose volumes get project-scoped names. Explicit names/external volumes/binds are not rewritten.",
+    "network_operations": "Capture and SMTP DNAT use the exact owned application network namespace. City service control uses owned <project>-city Compose project.",
+    "cleanup": "Owned Compose down --volumes --remove-orphans plus exact owned helper/network/container identities; no prune or unrelated-project cleanup found."
+  },
+  "shared_state": {
+    "docker_engine": true,
+    "build_cache": true,
+    "helper_image_tags": [
+      "city311-sys02-network-probe",
+      "city311-sys02-mail-probe"
+    ],
+    "evaluator_files": "Read during execution and source-checked at completion; keep frozen for both runs.",
+    "observed_capacity": {
+      "cpus": 6,
+      "memory_bytes": 8322072576,
+      "reference_four_services_memory_approx_mib": 603,
+      "reference_cpu_snapshot": "Each service below 1% at inspection"
+    },
+    "warning": "A concurrent build can consume shared CPU/RAM/network bandwidth and perturb short timing checks. Avoid unrelated heavy Docker work and never restart Docker to recover one new run while the current reference is live."
+  },
+  "candidate_preflight_before_first_scoring": [
+    "Inspect submitted Compose without starting services; application publishes only the allocated APP_PORT and PostgreSQL does not publish a conflicting host port.",
+    "Reject or defer execution if fixed container_name, external/named volumes, host networking, host PID/IPC, Docker socket or mutable host bind mounts can reach existing reference resources. Do not rewrite candidate to improve its score.",
+    "Check explicit build image tags and additional build tags cannot overwrite reference or evaluator helper images.",
+    "Keep normal named volumes without globally fixed name/external bindings; retain candidate source freeze and independently hash the delivery.",
+    "Recheck the explicit application port immediately before launch; City free ports are separately chosen but also use non-atomic free-port selection."
+  ],
+  "controlled_scoring": {
+    "proposed_application_port": 18991,
+    "port_check": "lsof -nP -iTCP:18991 -sTCP:LISTEN returned exit 1 with no listeners; not a reservation and must be rechecked at launch.",
+    "mode": "One independent --candidate run; no --release and no feedback repair.",
+    "evidence_root": "Use a new dedicated benchmark first-evaluation directory, never the current release evidence directory.",
+    "clear_inherited_environment": [
+      "EVAL_CASE_IDS",
+      "EVAL_CASE_PREFIX",
+      "EVAL_CLOCK_SCALE",
+      "C311_BENCHMARK_NOW",
+      "BENCHMARK_NOW",
+      "APP_BASE_URL",
+      "DATABASE_URL",
+      "POSTGRES_DB",
+      "POSTGRES_USER",
+      "POSTGRES_PASSWORD",
+      "HTTP_METRICS_USERNAME",
+      "HTTP_METRICS_PASSWORD",
+      "BUILD_VERSION"
+    ],
+    "command_from_evaluation": "env -u EVAL_CASE_IDS -u EVAL_CASE_PREFIX -u EVAL_CLOCK_SCALE -u C311_BENCHMARK_NOW -u BENCHMARK_NOW -u APP_BASE_URL -u DATABASE_URL -u POSTGRES_DB -u POSTGRES_USER -u POSTGRES_PASSWORD -u HTTP_METRICS_USERNAME -u HTTP_METRICS_PASSWORD -u BUILD_VERSION C311_EVAL_PORT=18991 EVIDENCE_ROOT=<new-absolute-evidence-root> bash ./run.sh --candidate ../ref-answer-cli/customer-system",
+    "duration": "A complete valid run with all real lifetimes takes about 8 h 30–40 min in prior evidence; allow a 12 h outside bound. Invalid product/fixture setup may finish earlier.",
+    "awake": "Bind caffeinate -i -w to this newly launched candidate process only; terminate/reap that wrapper on completion.",
+    "developer_independence": "Keep this audit and all evaluator details with the scoring coordinator. The development agent receives normative inputs and generic isolated-resource constraints only."
+  },
+  "source_hashes": {
+    "run.sh": "5431ae1f25ace164555b0df909691edb61f484e9a48e8700d6b0acdbfaa8aa1d",
+    "runtime/prepare_compose.py": "f225761743c0afc1cf4dad5226a72b224e6010a5a6ed32d838b959ac90f2be3a",
+    "runtime/foundation/sys-body/runtime_fixture.py": "879d727aa52b8787204f4b06842e49e1f510ae1f4bb4c6f176b7512dcd0862f9",
+    "runtime/network_probe.py": "0af60ff0bbe48ebb14b029d98af67267e900d5043d811205ba85f049381eb0d2",
+    "runtime/start_candidate.py": "3b9147d3a318ca0a1a9f556ef0108014316825062cbf8e3ed08a94dcf2458526",
+    "runtime/sys_mail_probe.py": "c852d6a2eae48cf019bdd0c1edea8976f464d14d8a60ea49d7084b4727f8bdcc",
+    "runtime/go_test_probe.py": "adc5e0522e69b41925eff63a750c1aca868236006e24b294d14155a59b929de8",
+    "runtime/secret_registry.py": "d3056faf3cf79793f3a9b0649940608c5e9db844c9663463a2a82d94c196e5fb",
+    "runtime/build_identity.py": "629a6498c8c6f77f7b412ed53d410ae5e54acf5e4908158865ff27ed24f48689"
+  }
+}

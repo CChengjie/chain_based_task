@@ -9,22 +9,21 @@ import (
 
 func init() { registrations = append(registrations, registerFND05) }
 
+var helpContexts = map[string]string{"public_request_submission": "public.request.submit", "anonymous_status_lookup": "public.request.lookup", "staff_triage": "staff.request.triage", "reassignment": "staff.request.reassign", "bulk_update": "staff.request.bulk-update", "workflow_authoring": "admin.workflow.author", "report_creation": "staff.report.create", "branding_publication": "admin.branding.publish"}
+
 func registerFND05(s *state, mux *http.ServeMux) {
 	s.stage = "C311-REF-FND-05"
 	// Work-order 12.1-12.23: EN/ES/VI help, vocabularies, fallback, language
-	// preference and cookie behavior are exposed below. Catalogue persistence
-	// and administrator-managed versioning remain outside this staged node.
+	// preference and cookie behavior are exposed below; help is provisioned
+	// into PostgreSQL once from the delivered catalogue.
 	// Work-order 12.1-12.23: public help, exact vocabularies, language selection
 	// and the session cookie are implemented below.
 	catalogue := readCatalogue()
-	helpContexts := map[string]string{"public_request_submission": "public.request.submit", "anonymous_status_lookup": "public.request.lookup", "staff_triage": "staff.request.triage", "reassignment": "staff.request.reassign", "bulk_update": "staff.request.bulk-update", "workflow_authoring": "admin.workflow.author", "report_creation": "staff.report.create", "branding_publication": "admin.branding.publish"}
+
 	langs := map[string]bool{"EN": true, "ES": true, "VI": true}
 	selectLanguage := func(r *http.Request) string {
 		// Work-order 12.14-12.18: only a supported query language overrides the session preference.
 		lang := strings.ToUpper(r.URL.Query().Get("language"))
-		if lang == "" {
-			lang = strings.ToUpper(r.URL.Query().Get("locale"))
-		}
 		if !langs[lang] {
 			if cookie, err := r.Cookie("city311_language"); err == nil {
 				lang = strings.ToUpper(cookie.Value)
@@ -44,10 +43,22 @@ func registerFND05(s *state, mux *http.ServeMux) {
 		item := catalogue.Help[contextKey]
 		updatedAt := time.Now().UTC().Format(time.RFC3339)
 		version := 1
-		if s.db != nil && s.ready {
+		if s.db != nil && s.isReady() {
 			var dbContext, content string
 			var updated time.Time
-			if err := s.db.QueryRow(`SELECT context_key, content, version, updated_at FROM help_content WHERE help_key = $1`, key).Scan(&dbContext, &content, &version, &updated); err == nil {
+			if err := s.db.QueryRowContext(r.Context(), `SELECT context_key, content, version, updated_at FROM help_content WHERE help_key = $1`, key).Scan(&dbContext, &content, &version, &updated); err == nil {
+				var provisioned map[string]string
+				if err := json.Unmarshal([]byte(content), &provisioned); err == nil && provisioned != nil {
+					item = provisioned
+				} else {
+					// Preserve earlier English-only rows without replacing them.
+					legacy := map[string]string{}
+					for lang, text := range catalogue.Help[dbContext] {
+						legacy[lang] = text
+					}
+					legacy["EN"] = content
+					item = legacy
+				}
 				contextKey = dbContext
 				ok = true
 				updatedAt = updated.UTC().Format(time.RFC3339)

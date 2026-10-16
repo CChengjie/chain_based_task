@@ -1,0 +1,781 @@
+{
+  "schema": "sys-nonconfiguration-semantic-audit-v1",
+  "target_count": 25,
+  "remaining_certification_candidates": 24,
+  "certifies_contracts": false,
+  "source_dag_sha256": "64bd6cd460cab76a160af5fe1f70f708c6a4854e0917ae5abc31321dc846022f",
+  "contracts": [
+    {
+      "contract_id": "CURRENT-BASE-VERSION-B",
+      "status": "SEMANTIC_AUDIT_CANDIDATE_PENDING_FRESH_EXECUTION",
+      "audit_note": "Default/overridden image build identities; this node does not claim the whole version-command protocol.",
+      "observables": [
+        {
+          "id": "current-base-version-b.result-1",
+          "statement": "The image build accepts BUILD_VERSION as a build argument and embeds its supplied value in the resulting server executable.",
+          "assertion_ids": [
+            "base.embedded-B",
+            "complete-build-identity.override"
+          ]
+        }
+      ]
+    },
+    {
+      "contract_id": "CURRENT-CURRENT-FND-DEFAULT-BUILD-DECLARATION",
+      "status": "SEMANTIC_AUDIT_CANDIDATE_PENDING_FRESH_EXECUTION",
+      "audit_note": "Default build identity is observed by an isolated default image build, with wrong-default mutation.",
+      "observables": [
+        {
+          "id": "current-current-fnd-default-build-declaration.result-1",
+          "statement": "A build without a BUILD_VERSION override embeds city311-development in the server executable.",
+          "assertion_ids": [
+            "complete-build-identity.default"
+          ]
+        }
+      ]
+    },
+    {
+      "contract_id": "CURRENT-CURRENT-FND-STATUS-CATALOGUE-LABELS",
+      "status": "SEMANTIC_AUDIT_CANDIDATE_PENDING_FRESH_EXECUTION",
+      "audit_note": "All exact EN/ES/VI status values, labels and fallback languages; duplicate members and wrong labels rejected.",
+      "observables": [
+        {
+          "id": "current-current-fnd-status-catalogue-labels.result-1",
+          "statement": "For every required status, the returned label equals its supplied catalogue text in label_language for EN, ES and VI, including English fallback where the selected-language text is absent.",
+          "assertion_ids": [
+            "cov90-sys-bridge-status-label-catalogue.outcome",
+            "complete-public-language-matrix.8"
+          ]
+        }
+      ]
+    },
+    {
+      "contract_id": "CURRENT-OPS-CORRELATION",
+      "status": "SEMANTIC_AUDIT_CANDIDATE_PENDING_FRESH_EXECUTION",
+      "audit_note": "Legacy owned assertions cover one-character input; semantic matrix covers full allowed alphabet, maximum length, absence, invalid character and overlength on success/error paths.",
+      "observables": [
+        {
+          "id": "current-ops-correlation.result-1",
+          "statement": "Every HTTP response contains a non-empty X-Request-Id.",
+          "assertion_ids": [
+            "ops.header.valid-0",
+            "ops.header.valid-1",
+            "ops.header.valid-2",
+            "ops.header.invalid-0",
+            "ops.header.invalid-1",
+            "ops.header.invalid-2",
+            "ops.header.invalid-3",
+            "ops.header.invalid-4",
+            "ops.header.invalid-5",
+            "ops.header.log-probe",
+            "ops.header.privacy-probe",
+            "ops.header.metrics-missing",
+            "ops.header.metrics-wrong-user",
+            "ops.header.metrics-wrong-password",
+            "ops.header.metrics-correct",
+            "ops.header.counter-warm",
+            "ops.header.counter-request",
+            "ops.header.route-probe-0",
+            "ops.header.route-probe-1",
+            "ops.header.route-probe-2",
+            "ops.header.route-probe-3",
+            "complete-public-language-matrix.2"
+          ]
+        },
+        {
+          "id": "current-ops-correlation.result-2",
+          "statement": "Incoming identifiers of 1–64 ASCII letters, digits, periods, underscores or hyphens are preserved in the response.",
+          "assertion_ids": [
+            "ops.correlation.valid-0",
+            "ops.correlation.valid-1",
+            "ops.correlation.valid-2",
+            "complete-public-language-matrix.20"
+          ]
+        },
+        {
+          "id": "current-ops-correlation.result-3",
+          "statement": "Absent or invalid identifiers are replaced with non-empty server-generated identifiers.",
+          "assertion_ids": [
+            "ops.correlation.invalid-0",
+            "ops.correlation.invalid-1",
+            "ops.correlation.invalid-2",
+            "ops.correlation.invalid-3",
+            "ops.correlation.invalid-4",
+            "ops.correlation.invalid-5",
+            "complete-public-language-matrix.19"
+          ]
+        }
+      ]
+    },
+    {
+      "contract_id": "CURRENT-OPS-SHUTDOWN-FINAL",
+      "status": "SEMANTIC_AUDIT_CANDIDATE_PENDING_FRESH_EXECUTION",
+      "audit_note": "Finishing and persistently blocked in-flight requests, new-connection refusal, bounded exit; delayed-exit mutant. No long-lifetime claim.",
+      "observables": [
+        {
+          "id": "current-ops-shutdown-final.result-1",
+          "statement": "SIGTERM stops the application accepting new requests.",
+          "assertion_ids": [
+            "ops.shutdown.connection-refused",
+            "complete-shutdown.1"
+          ]
+        },
+        {
+          "id": "current-ops-shutdown-final.result-2",
+          "statement": "The application exits within 10 seconds after SIGTERM under the supplied runtime.",
+          "assertion_ids": [
+            "ops.shutdown.exited-by-deadline",
+            "complete-shutdown.2"
+          ]
+        }
+      ]
+    },
+    {
+      "contract_id": "CURRENT-PROD-LANGUAGE-PREFERENCES",
+      "status": "SEMANTIC_AUDIT_CANDIDATE_PENDING_FRESH_EXECUTION",
+      "audit_note": "All supported language selections and browser-observed cookie state/attributes, plus legacy assertions.",
+      "observables": [
+        {
+          "id": "current-prod-language-preferences.result-1",
+          "statement": "Public PATCH /api/v1/preferences/language accepts a JSON language value EN, ES or VI and returns HTTP 200 UTF-8 JSON containing that language.",
+          "assertion_ids": [
+            "prod.preference.EN.patch",
+            "prod.preference.EN.result",
+            "prod.preference.EN.success-status",
+            "prod.preference.EN.content-type",
+            "prod.preference.ES.patch",
+            "prod.preference.ES.result",
+            "prod.preference.ES.success-status",
+            "prod.preference.ES.content-type",
+            "prod.preference.VI.patch",
+            "prod.preference.VI.result",
+            "prod.preference.VI.success-status",
+            "prod.preference.VI.content-type",
+            "comm.language.EN.status",
+            "comm.language.EN.body",
+            "comm.language.EN.content-type",
+            "comm.language.ES.status",
+            "comm.language.ES.body",
+            "comm.language.ES.content-type",
+            "comm.language.VI.status",
+            "comm.language.VI.body",
+            "comm.language.VI.content-type",
+            "cov90.sys.language.set",
+            "complete-public-language-matrix.12"
+          ]
+        },
+        {
+          "id": "current-prod-language-preferences.result-2",
+          "statement": "The response sets city311_language to the selected value with Path=/, HttpOnly and SameSite=Lax, and without Expires or Max-Age.",
+          "assertion_ids": [
+            "prod.cookie.EN.value",
+            "prod.cookie.EN.path",
+            "prod.cookie.EN.httponly",
+            "prod.cookie.EN.samesite",
+            "prod.cookie.EN.session",
+            "prod.cookie.ES.value",
+            "prod.cookie.ES.path",
+            "prod.cookie.ES.httponly",
+            "prod.cookie.ES.samesite",
+            "prod.cookie.ES.session",
+            "prod.cookie.VI.value",
+            "prod.cookie.VI.path",
+            "prod.cookie.VI.httponly",
+            "prod.cookie.VI.samesite",
+            "prod.cookie.VI.session",
+            "comm.cookie.EN.value",
+            "comm.cookie.EN.attributes",
+            "comm.cookie.ES.value",
+            "comm.cookie.ES.attributes",
+            "comm.cookie.VI.value",
+            "comm.cookie.VI.attributes",
+            "complete-public-language-matrix.13"
+          ]
+        }
+      ]
+    },
+    {
+      "contract_id": "CURRENT-PROD-MISSING-LANGUAGE",
+      "status": "SEMANTIC_AUDIT_CANDIDATE_PENDING_FRESH_EXECUTION",
+      "audit_note": "Anonymous and authenticated missing-language error representation plus owned legacy cases.",
+      "observables": [
+        {
+          "id": "current-prod-missing-language.result-1",
+          "statement": "A missing preference language returns HTTP 422 with error=VALIDATION_ERROR, a non-empty message, retryable=false and an errors entry with field=/language and code=REQUIRED.",
+          "assertion_ids": [
+            "prod.missing-language.status",
+            "prod.missing-language.body",
+            "comm.invalid.missing.status",
+            "comm.invalid.missing.error",
+            "complete-public-language-matrix.14"
+          ]
+        }
+      ]
+    },
+    {
+      "contract_id": "CURRENT-PROD-UNKNOWN-HELP",
+      "status": "SEMANTIC_AUDIT_CANDIDATE_PENDING_FRESH_EXECUTION",
+      "audit_note": "Unknown key status/error/message/retryable checked; whole help content matrix is a separate obligation.",
+      "observables": [
+        {
+          "id": "current-prod-unknown-help.result-1",
+          "statement": "An unknown help key returns HTTP 404 with error=NOT_FOUND, a non-empty message and retryable=false.",
+          "assertion_ids": [
+            "prod.unknown-help.status",
+            "prod.unknown-help.body",
+            "complete-public-language-matrix.9"
+          ]
+        }
+      ]
+    },
+    {
+      "contract_id": "CURRENT-PROD-UNSUPPORTED-LANGUAGE",
+      "status": "SEMANTIC_AUDIT_CANDIDATE_PENDING_FRESH_EXECUTION",
+      "audit_note": "Unsupported and lowercase language rejected with prescribed validation representation.",
+      "observables": [
+        {
+          "id": "current-prod-unsupported-language.result-1",
+          "statement": "An unsupported preference language returns HTTP 422 with error=VALIDATION_ERROR, a non-empty message, retryable=false and an errors entry with field=/language and code=INVALID_VALUE.",
+          "assertion_ids": [
+            "prod.unsupported-language.status",
+            "prod.unsupported-language.body",
+            "comm.invalid.unsupported.status",
+            "comm.invalid.unsupported.error",
+            "comm.invalid.lowercase.status",
+            "comm.invalid.lowercase.error",
+            "cov90.sys.language.invalid",
+            "complete-public-language-matrix.16"
+          ]
+        }
+      ]
+    },
+    {
+      "contract_id": "CURRENT-PROD-VOCABULARIES",
+      "status": "SEMANTIC_AUDIT_CANDIDATE_PENDING_FRESH_EXECUTION",
+      "audit_note": "All eight vocabularies, exact ordered values for three languages and normative fields.",
+      "observables": [
+        {
+          "id": "current-prod-vocabularies.result-1",
+          "statement": "Public GET /api/v1/public/vocabularies returns HTTP 200 UTF-8 JSON containing language and vocabularies.",
+          "assertion_ids": [
+            "prod.vocab.status",
+            "prod.vocab.top-fields",
+            "prod.vocab.content-type",
+            "complete-public-language-matrix.5"
+          ]
+        },
+        {
+          "id": "current-prod-vocabularies.result-2",
+          "statement": "Vocabularies contain exactly the eight Section 12.10 members and each member has exactly its specified values in the specified order.",
+          "assertion_ids": [
+            "prod.vocab.members",
+            "prod.vocab.values.service_request_status",
+            "prod.vocab.values.source_channel",
+            "prod.vocab.values.origin_class",
+            "prod.vocab.values.relationship_type",
+            "prod.vocab.values.reminder_status",
+            "prod.vocab.values.reminder_channel",
+            "prod.vocab.values.language",
+            "prod.vocab.values.custom_field_type",
+            "complete-public-language-matrix.6"
+          ]
+        },
+        {
+          "id": "current-prod-vocabularies.result-3",
+          "statement": "Every status item contains value, label and label_language; every other vocabulary item contains value.",
+          "assertion_ids": [
+            "prod.vocab.status-shape",
+            "prod.vocab.other-shape",
+            "complete-public-language-matrix.7"
+          ]
+        }
+      ]
+    },
+    {
+      "contract_id": "SYS-ACCOUNT-LANGUAGE",
+      "status": "SEMANTIC_AUDIT_CANDIDATE_PENDING_FRESH_EXECUTION",
+      "audit_note": "Every supported language persisted through independent authenticated account profile; legacy and new assertion set considered together.",
+      "observables": [
+        {
+          "id": "sys-account-language.14-4",
+          "statement": "With a valid session, a supported `language` value MUST also set the calling account's preferred language to that value.",
+          "assertion_ids": [
+            "cov90.sys.language.profile",
+            "complete-public-language-matrix.17"
+          ]
+        }
+      ]
+    },
+    {
+      "contract_id": "SYS-ATTACHMENT-TOKEN-OWNERSHIP",
+      "status": "SEMANTIC_AUDIT_CANDIDATE_PENDING_FRESH_EXECUTION",
+      "audit_note": "Anonymous bearer, authenticated bearer, owner/nonowner/no-session before and after restart; candidate-declared same-origin receipt adapter. One-hour expiry excluded from this node.",
+      "observables": [
+        {
+          "id": "sys-attachment-token-ownership.17-10",
+          "statement": "A token staged without a session MUST operate as a bearer receipt.",
+          "assertion_ids": [
+            "complete-attachment-receipts.1"
+          ]
+        },
+        {
+          "id": "sys-attachment-token-ownership.17-11",
+          "statement": "A token staged with a session MUST also be bound to the account that staged it.",
+          "assertion_ids": [
+            "cov90-sys-bridge-attachment-roundtrip.outcome",
+            "complete-attachment-receipts.2"
+          ]
+        }
+      ]
+    },
+    {
+      "contract_id": "SYS-BRANDING-FONTS",
+      "status": "SEMANTIC_AUDIT_CANDIDATE_PENDING_FRESH_EXECUTION",
+      "audit_note": "All three allowed fonts and invalid-font unchanged snapshot.",
+      "observables": [
+        {
+          "id": "sys-branding-fonts.13-4",
+          "statement": "The supported font family values MUST be `System Sans`, `Inter`, and `Source Sans 3`.",
+          "assertion_ids": [
+            "cov90.sys.font.system-sans.read",
+            "cov90.sys.font.system-sans.accepted",
+            "cov90.sys.font.inter.read",
+            "cov90.sys.font.inter.accepted",
+            "cov90.sys.font.source-sans-3.read",
+            "cov90.sys.font.source-sans-3.accepted",
+            "cov90-sys-bridge-branding-font-matrix.outcome",
+            "complete-publication-lifecycle.1"
+          ]
+        }
+      ]
+    },
+    {
+      "contract_id": "SYS-FEDERATED-SIGNOUT",
+      "status": "SEMANTIC_AUDIT_CANDIDATE_PENDING_FRESH_EXECUTION",
+      "audit_note": "Fixed profile-only denial blind spot; original cookie replay now checks visitor session projection and a second protected endpoint. Fresh faulty-product calibration required.",
+      "observables": [
+        {
+          "id": "sys-federated-signout.11-21",
+          "statement": "A federated sign-out MUST revoke the local session established by that sign-in.",
+          "assertion_ids": [
+            "complete-identity-matrix.1"
+          ]
+        }
+      ]
+    },
+    {
+      "contract_id": "SYS-INVALID-LANGUAGE-ATOMIC",
+      "status": "SEMANTIC_AUDIT_CANDIDATE_PENDING_FRESH_EXECUTION",
+      "audit_note": "Missing/unsupported values preserve both account preference and cookie state with/without an existing preference cookie; independent faults for both stores.",
+      "observables": [
+        {
+          "id": "sys-invalid-language-atomic.14-8",
+          "statement": "The failures in provisions 14.6 and 14.7 MUST leave the cookie and the account's preferred language unchanged.",
+          "assertion_ids": [
+            "comm.invalid.missing.response-cookie",
+            "comm.invalid.unsupported.response-cookie",
+            "comm.invalid.lowercase.response-cookie",
+            "cov90.sys.language.unchanged",
+            "cov90-sys-bridge-language.outcome",
+            "cov90-sys-bridge-language-full-precedence.outcome",
+            "complete-public-language-matrix.15"
+          ]
+        }
+      ]
+    },
+    {
+      "contract_id": "SYS-OIDC-FLOW",
+      "status": "EXCLUDED_PENDING_OBSERVATION",
+      "audit_note": "UNRESOLVED: requested code/S256/scopes and callback-created session do not prove real City token redemption with the matching verifier. Explicitly excluded from certification; remains partial.",
+      "observables": [
+        {
+          "id": "sys-oidc-flow.11-1",
+          "statement": "The application MUST expose public `GET /api/v1/auth/{provider}/start` for provider values `oidc` and `saml`.",
+          "assertion_ids": [
+            "complete-identity-matrix.2"
+          ]
+        },
+        {
+          "id": "sys-oidc-flow.11-2",
+          "statement": "The application MUST expose public `GET /api/v1/auth/oidc/callback`.",
+          "assertion_ids": [
+            "complete-identity-matrix.3"
+          ]
+        },
+        {
+          "id": "sys-oidc-flow.11-4",
+          "statement": "OIDC sign-in MUST use the Authorization Code flow with PKCE.",
+          "assertion_ids": [
+            "cov90-sys-bridge-oidc-city-flow.outcome",
+            "complete-identity-matrix.4"
+          ]
+        },
+        {
+          "id": "sys-oidc-flow.11-5",
+          "statement": "OIDC sign-in MUST request the scopes `openid`, `profile`, and `email`.",
+          "assertion_ids": [
+            "complete-identity-matrix.5"
+          ]
+        }
+      ]
+    },
+    {
+      "contract_id": "SYS-PUBLICATION-ADMIN-AUTHORITY",
+      "status": "SEMANTIC_AUDIT_CANDIDATE_PENDING_FRESH_EXECUTION",
+      "audit_note": "Fixed unchanged denied PATCH body. All fourteen resources now receive distinct valid denied body and full unchanged readback.",
+      "observables": [
+        {
+          "id": "sys-publication-admin-authority.13-32",
+          "statement": "Every operation in provision 13.6 MUST return the outcome in provision 8.3 to an authenticated caller who is not a platform administrator.",
+          "assertion_ids": [
+            "cov90.sys.role.rosa-alvarez.3.status",
+            "cov90.sys.role.rosa-alvarez.3.error",
+            "cov90.sys.role.rosa-alvarez.4.status",
+            "cov90.sys.role.rosa-alvarez.4.error",
+            "cov90.sys.role.rosa-alvarez.5.status",
+            "cov90.sys.role.rosa-alvarez.5.error",
+            "cov90.sys.role.streets-agent.3.status",
+            "cov90.sys.role.streets-agent.3.error",
+            "cov90.sys.role.streets-agent.4.status",
+            "cov90.sys.role.streets-agent.4.error",
+            "cov90.sys.role.streets-agent.5.status",
+            "cov90.sys.role.streets-agent.5.error",
+            "cov90.sys.role.streets-supervisor.3.status",
+            "cov90.sys.role.streets-supervisor.3.error",
+            "cov90.sys.role.streets-supervisor.4.status",
+            "cov90.sys.role.streets-supervisor.4.error",
+            "cov90.sys.role.streets-supervisor.5.status",
+            "cov90.sys.role.streets-supervisor.5.error",
+            "cov90.sys.role.publicworks-manager.3.status",
+            "cov90.sys.role.publicworks-manager.3.error",
+            "cov90.sys.role.publicworks-manager.4.status",
+            "cov90.sys.role.publicworks-manager.4.error",
+            "cov90.sys.role.publicworks-manager.5.status",
+            "cov90.sys.role.publicworks-manager.5.error",
+            "cov90.sys.role.workflow-designer.3.status",
+            "cov90.sys.role.workflow-designer.3.error",
+            "cov90.sys.role.workflow-designer.4.status",
+            "cov90.sys.role.workflow-designer.4.error",
+            "cov90.sys.role.workflow-designer.5.status",
+            "cov90.sys.role.workflow-designer.5.error",
+            "complete-publication-lifecycle.10",
+            "complete-public-language-matrix.18"
+          ]
+        }
+      ]
+    },
+    {
+      "contract_id": "SYS-PUBLICATION-COMMIT",
+      "status": "SEMANTIC_AUDIT_CANDIDATE_PENDING_FRESH_EXECUTION",
+      "audit_note": "All fourteen records, distinct publications, version increments, every observed historical payload retained and actual rollback. Unsupported history payload adapter remains a probe gap.",
+      "observables": [
+        {
+          "id": "sys-publication-commit.13-10",
+          "statement": "A publication MUST make the draft state the published state.",
+          "assertion_ids": [
+            "cov90.sys.pub-branding.published",
+            "cov90.sys.pub-branding.publish2",
+            "cov90.sys.pub-branding.published2",
+            "cov90.sys.pub-content.published",
+            "cov90.sys.pub-content.publish2",
+            "cov90.sys.pub-content.published2",
+            "cov90.sys.pub-help.published",
+            "cov90.sys.pub-help.publish2",
+            "cov90.sys.pub-help.published2",
+            "complete-publication-lifecycle.15"
+          ]
+        },
+        {
+          "id": "sys-publication-commit.13-11",
+          "statement": "A publication MUST increase the record's `version` by one.",
+          "assertion_ids": [
+            "cov90.sys.pub-branding.increment",
+            "cov90.sys.pub-content.increment",
+            "cov90.sys.pub-help.increment",
+            "complete-publication-lifecycle.16"
+          ]
+        },
+        {
+          "id": "sys-publication-commit.13-12",
+          "statement": "A publication MUST retain the superseded published state in the record's version history.",
+          "assertion_ids": [
+            "cov90.sys.pub-branding.history",
+            "cov90.sys.pub-content.history",
+            "cov90.sys.pub-help.history",
+            "complete-publication-lifecycle.17"
+          ]
+        }
+      ]
+    },
+    {
+      "contract_id": "SYS-PUBLICATION-CONCURRENCY",
+      "status": "SEMANTIC_AUDIT_CANDIDATE_PENDING_FRESH_EXECUTION",
+      "audit_note": "Fixed unchanged conflicting/missing-header PATCH body. All fourteen resources use distinct valid bodies, six invalid header forms, full unchanged readback.",
+      "observables": [
+        {
+          "id": "sys-publication-concurrency.13-17",
+          "statement": "A `PATCH`, publication, or rollback MUST carry the caller's expected version in an `If-Match` header.",
+          "assertion_ids": [
+            "complete-publication-lifecycle.18"
+          ]
+        },
+        {
+          "id": "sys-publication-concurrency.13-18",
+          "statement": "The `If-Match` value MUST be the record's current `version` as a quoted decimal, such as `\"7\"`.",
+          "assertion_ids": [
+            "cov90.sys.pub-branding.publish",
+            "cov90.sys.pub-content.publish",
+            "cov90.sys.pub-help.publish",
+            "complete-publication-lifecycle.19"
+          ]
+        },
+        {
+          "id": "sys-publication-concurrency.13-19",
+          "statement": "A missing `If-Match` MUST return HTTP 428 with `error` value `EXPECTED_VERSION_REQUIRED`.",
+          "assertion_ids": [
+            "cov90.sys.pub-branding.missing-ifmatch",
+            "cov90.sys.pub-branding.missing-ifmatch-error",
+            "cov90.sys.pub-content.missing-ifmatch",
+            "cov90.sys.pub-content.missing-ifmatch-error",
+            "cov90.sys.pub-help.missing-ifmatch",
+            "cov90.sys.pub-help.missing-ifmatch-error",
+            "cov90-sys-bridge-admin-if-match.outcome",
+            "complete-publication-lifecycle.20"
+          ]
+        },
+        {
+          "id": "sys-publication-concurrency.13-20",
+          "statement": "An `If-Match` value that is not the record's current `version` MUST return HTTP 409 with `error` value `VERSION_CONFLICT` and a `current_version` field carrying the record's current `version`.",
+          "assertion_ids": [
+            "cov90.sys.pub-branding.stale-ifmatch",
+            "cov90.sys.pub-branding.stale-error",
+            "cov90.sys.pub-branding.current-version",
+            "cov90.sys.pub-content.stale-ifmatch",
+            "cov90.sys.pub-content.stale-error",
+            "cov90.sys.pub-content.current-version",
+            "cov90.sys.pub-help.stale-ifmatch",
+            "cov90.sys.pub-help.stale-error",
+            "cov90.sys.pub-help.current-version",
+            "complete-publication-lifecycle.21"
+          ]
+        },
+        {
+          "id": "sys-publication-concurrency.13-21",
+          "statement": "The failures in provisions 13.19 and 13.20 MUST leave the stored record unchanged.",
+          "assertion_ids": [
+            "cov90.sys.pub-branding.conflict-no-mutation",
+            "cov90.sys.pub-content.conflict-no-mutation",
+            "cov90.sys.pub-help.conflict-no-mutation",
+            "complete-publication-lifecycle.22"
+          ]
+        }
+      ]
+    },
+    {
+      "contract_id": "SYS-PUBLICATION-DRAFT",
+      "status": "SEMANTIC_AUDIT_CANDIDATE_PENDING_FRESH_EXECUTION",
+      "audit_note": "All fourteen records, two distinct draft edits, admin/public published snapshot unchanged.",
+      "observables": [
+        {
+          "id": "sys-publication-draft.13-7",
+          "statement": "A `PATCH` in provision 13.6 MUST change the draft state only.",
+          "assertion_ids": [
+            "cov90.sys.pub-branding.patch",
+            "cov90.sys.pub-branding.draft",
+            "cov90.sys.pub-branding.published-unchanged",
+            "cov90.sys.pub-branding.patch2",
+            "cov90.sys.pub-content.patch",
+            "cov90.sys.pub-content.draft",
+            "cov90.sys.pub-content.published-unchanged",
+            "cov90.sys.pub-content.patch2",
+            "cov90.sys.pub-help.patch",
+            "cov90.sys.pub-help.draft",
+            "cov90.sys.pub-help.published-unchanged",
+            "cov90.sys.pub-help.patch2",
+            "complete-publication-lifecycle.23"
+          ]
+        }
+      ]
+    },
+    {
+      "contract_id": "SYS-PUBLICATION-HISTORY",
+      "status": "SEMANTIC_AUDIT_CANDIDATE_PENDING_FRESH_EXECUTION",
+      "audit_note": "Fixed old-history actor/time blind spot. Every prior actor and exact timestamp instant retained; new versions match actor/request time and descending complete inventory. Commit prerequisite required.",
+      "observables": [
+        {
+          "id": "sys-publication-history.13-13",
+          "statement": "A versions read MUST list the published versions of that record, most recent first, each with its `version`, the instant it was published, and the account that published it.",
+          "assertion_ids": [
+            "complete-publication-lifecycle.24"
+          ]
+        }
+      ]
+    },
+    {
+      "contract_id": "SYS-PUBLICATION-PREVIEW",
+      "status": "SEMANTIC_AUDIT_CANDIDATE_PENDING_FRESH_EXECUTION",
+      "audit_note": "All fourteen records, twice; prescribed representation and complete admin/public snapshots unchanged.",
+      "observables": [
+        {
+          "id": "sys-publication-preview.13-8",
+          "statement": "A preview MUST return the draft state as it would appear when published.",
+          "assertion_ids": [
+            "cov90-sys-bridge-admin-branding-lifecycle.outcome",
+            "complete-publication-lifecycle.32"
+          ]
+        },
+        {
+          "id": "sys-publication-preview.13-9",
+          "statement": "A preview MUST leave the published state unchanged.",
+          "assertion_ids": [
+            "cov90.sys.pub-branding.preview-no-publish",
+            "cov90.sys.pub-content.preview-no-publish",
+            "cov90.sys.pub-help.preview-no-publish",
+            "complete-publication-lifecycle.33"
+          ]
+        },
+        {
+          "id": "sys-publication-preview.13-37",
+          "statement": "A preview required by provision 13.8 MUST use HTTP 200 and contain `kind`, `key`, `preview_version`, `state`, and `generated_at`.",
+          "assertion_ids": [
+            "cov90.sys.pub-branding.preview",
+            "cov90.sys.pub-branding.preview-shape",
+            "cov90.sys.pub-content.preview",
+            "cov90.sys.pub-content.preview-shape",
+            "cov90.sys.pub-help.preview",
+            "cov90.sys.pub-help.preview-shape",
+            "complete-publication-lifecycle.28"
+          ]
+        },
+        {
+          "id": "sys-publication-preview.13-38",
+          "statement": "`preview_version` MUST be the `version` the record would carry if the draft were published.",
+          "assertion_ids": [
+            "cov90.sys.pub-branding.preview-version",
+            "cov90.sys.pub-content.preview-version",
+            "cov90.sys.pub-help.preview-version",
+            "complete-publication-lifecycle.29"
+          ]
+        },
+        {
+          "id": "sys-publication-preview.13-39",
+          "statement": "`state` MUST be the draft in the same shape as the `published` member of provision 13.33.",
+          "assertion_ids": [
+            "complete-publication-lifecycle.30"
+          ]
+        },
+        {
+          "id": "sys-publication-preview.13-40",
+          "statement": "`generated_at` MUST be an RFC 3339 timestamp with an explicit offset.",
+          "assertion_ids": [
+            "cov90.sys.pub-branding.preview-time",
+            "cov90.sys.pub-content.preview-time",
+            "cov90.sys.pub-help.preview-time",
+            "complete-publication-lifecycle.31"
+          ]
+        }
+      ]
+    },
+    {
+      "contract_id": "SYS-PUBLICATION-RECORDS",
+      "status": "SEMANTIC_AUDIT_CANDIDATE_PENDING_FRESH_EXECUTION",
+      "audit_note": "Fourteen records, exact five content keys, ten branding fields, states/version/update-time progression on PATCH/publish/rollback.",
+      "observables": [
+        {
+          "id": "sys-publication-records.13-1",
+          "statement": "The application MUST hold a brand record, a public content record for each content key in provision 13.3, and a help record for each help key the supplied system serves.",
+          "assertion_ids": [
+            "complete-publication-initial.9",
+            "complete-publication-lifecycle.34"
+          ]
+        },
+        {
+          "id": "sys-publication-records.13-2",
+          "statement": "The brand record MUST carry organisation name, logo, favicon, public wallpaper, login header, public header, public footer, primary colour, accent colour, and font family.",
+          "assertion_ids": [
+            "cov90.sys.brand.fields",
+            "complete-publication-initial.10"
+          ]
+        },
+        {
+          "id": "sys-publication-records.13-3",
+          "statement": "The public content keys MUST be `HOME`, `SERVICE_CATALOGUE`, `HELP`, `FOOTER`, and `TERMS`.",
+          "assertion_ids": [
+            "cov90.sys.content.keys",
+            "complete-publication-initial.11"
+          ]
+        },
+        {
+          "id": "sys-publication-records.13-5",
+          "statement": "Each record in provision 13.1 MUST carry a draft state, a published state, a `version` as a positive integer, and the instant it was last updated.",
+          "assertion_ids": [
+            "cov90.sys.pub-branding.updated",
+            "cov90.sys.pub-content.updated",
+            "cov90.sys.pub-help.updated",
+            "complete-publication-initial.12",
+            "complete-publication-lifecycle.35"
+          ]
+        }
+      ]
+    },
+    {
+      "contract_id": "SYS-PUBLICATION-ROLLBACK",
+      "status": "SEMANTIC_AUDIT_CANDIDATE_PENDING_FRESH_EXECUTION",
+      "audit_note": "Initial no-previous rejection and unchanged snapshot; later restores immediate previous publication with exactly one version increment. Commit prerequisite required.",
+      "observables": [
+        {
+          "id": "sys-publication-rollback.13-14",
+          "statement": "A rollback MUST make the immediately previous published state the published state.",
+          "assertion_ids": [
+            "cov90.sys.pub-branding.rollback",
+            "cov90.sys.pub-branding.rollback-state",
+            "cov90.sys.pub-content.rollback",
+            "cov90.sys.pub-content.rollback-state",
+            "cov90.sys.pub-help.rollback",
+            "cov90.sys.pub-help.rollback-state",
+            "complete-publication-lifecycle.36"
+          ]
+        },
+        {
+          "id": "sys-publication-rollback.13-15",
+          "statement": "A rollback MUST increase the record's `version` by one.",
+          "assertion_ids": [
+            "cov90.sys.pub-branding.rollback-increment",
+            "cov90.sys.pub-content.rollback-increment",
+            "cov90.sys.pub-help.rollback-increment",
+            "complete-publication-lifecycle.37"
+          ]
+        },
+        {
+          "id": "sys-publication-rollback.13-16",
+          "statement": "A rollback of a record with no previous published state MUST return HTTP 422 with `error` value `VALIDATION_ERROR` and change nothing.",
+          "assertion_ids": [
+            "cov90-sys-bridge-admin-rollback-no-history.outcome",
+            "complete-publication-initial.13"
+          ]
+        }
+      ]
+    },
+    {
+      "contract_id": "UNTESTED-01_FND-CUMULATIVE-9.2",
+      "status": "SEMANTIC_AUDIT_CANDIDATE_PENDING_FRESH_EXECUTION",
+      "audit_note": "Real preference request observed blocked inside PostgreSQL then completed within shutdown grace; immediate-close mutant.",
+      "observables": [
+        {
+          "id": "untested-01_fnd-cumulative-9.2.result-1",
+          "statement": "After SIGTERM an in-flight request receives a bounded opportunity to finish.",
+          "assertion_ids": [
+            "complete-shutdown.3"
+          ]
+        }
+      ]
+    }
+  ],
+  "regression_evidence": [
+    "results.json",
+    "regressions-before.log",
+    "owned-tests-after.log",
+    "mutation-compile-results.json"
+  ],
+  "boundary": "Review includes whole owned assertion sets, not only newest probe. Fresh positive full run and every required core fault remain mandatory; this report does not change coverage states."
+}

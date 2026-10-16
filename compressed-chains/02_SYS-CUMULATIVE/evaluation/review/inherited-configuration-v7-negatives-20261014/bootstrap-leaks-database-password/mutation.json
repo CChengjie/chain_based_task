@@ -1,0 +1,35 @@
+{
+  "variant": "bootstrap-leaks-database-password",
+  "edits": [
+    {
+      "file": "main.go",
+      "before": "map[string]string{\"level\": \"error\", \"component\": \"bootstrap\", \"event\": \"config_invalid\", \"input\": invalid}",
+      "after": "map[string]string{\"level\": \"error\", \"component\": \"bootstrap\", \"event\": \"config_invalid\", \"input\": invalid, \"unsafe_database_password\": calibrationDatabasePassword()}",
+      "appended_helper": "",
+      "original_sha256": "6835e4205b5482af2f382eecfcb450044909bd835895b8a7747dedd051a6607e",
+      "mutant_sha256": "a17d533adf878475c2b894d3ee37f81dec1b1a4da59930d3f599ecd7691801e6"
+    },
+    {
+      "file": "12_sys_config.go",
+      "before": null,
+      "after": null,
+      "appended_helper": "\n// Deliberately expose only the credential component in a temporary variant.\nfunc calibrationDatabasePassword() string {\n u, err := url.Parse(os.Getenv(\"DATABASE_URL\"))\n if err != nil || u.User == nil { return \"\" }\n password, _ := u.User.Password()\n return password\n}\n",
+      "original_sha256": "3d6530e6fb1107b42eaa785286f5a9a6aa4771004c106eb00d16e41948e1fb5b",
+      "mutant_sha256": "ba6d50f08db4bcf8ac3d79ec581f07f79bbd1637e74c76ebcff3ba88fe31a4d1"
+    }
+  ],
+  "selected_case_ids": [
+    "config-boundary-app-base-url-missing",
+    "config-boundary-http-addr-missing",
+    "inherited-config-form-database-url-credentialed-missing-database",
+    "config-boundary-log-level-missing",
+    "config-boundary-http-metrics-missing",
+    "config-boundary-http-metrics-name-missing",
+    "config-boundary-http-metrics-username-missing",
+    "config-boundary-http-metrics-password-missing"
+  ],
+  "reference_tree_sha256": "6417eacd5b8aadeeec1393e9bbc326d52320b77806ed1cd44f01f873777044f9",
+  "variant_tree_sha256": "aed3f0b4627b9b31b3956f51d8a25670033e10ed856ed3cfd365cb96c6bade90",
+  "calibrator_sha256": "ea7e01c7b6936e2274d9d4412b34b91be69757448051abb5f88e757223aa13f5",
+  "author_sha256": "dd57a6debbefc3ec258ee79629742d5e61ff2e803e2b112e11e1079d43672340"
+}

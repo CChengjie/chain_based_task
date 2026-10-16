@@ -1,6 +1,7 @@
 package main
 
 import (
+	"c311-ref-stage/migrations"
 	"context"
 	"crypto/rand"
 	"database/sql"
@@ -59,7 +60,7 @@ func loadConfig() (config, []string) {
 	// Work-order 4.1-4.3: every active input is required/validated before listen.
 	if c.BaseURL == "" {
 		bad = append(bad, "APP_BASE_URL")
-	} else if u, e := url.Parse(c.BaseURL); e != nil || u.Host == "" || (u.Scheme != "http" && u.Scheme != "https") || u.User != nil || u.RawQuery != "" || u.Fragment != "" {
+	} else if u, e := url.Parse(c.BaseURL); e != nil || u.Host == "" || (u.Scheme != "http" && u.Scheme != "https") || u.User != nil || u.Path != "" || u.RawPath != "" || u.RawQuery != "" || u.Fragment != "" {
 		bad = append(bad, "APP_BASE_URL")
 	}
 	if c.Addr == "" {
@@ -143,12 +144,18 @@ func main() {
 	sig := make(chan os.Signal, 1)
 	signal.Notify(sig, syscall.SIGTERM, syscall.SIGINT)
 	<-sig
-	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	ctx, cancel := context.WithTimeout(context.Background(), 8*time.Second)
 	defer cancel()
 	_ = server.Shutdown(ctx)
+	_ = server.Close()
 	close(s.stop)
 	if s.db != nil {
-		_ = s.db.Close()
+		closed := make(chan struct{})
+		go func() { _ = s.db.Close(); close(closed) }()
+		select {
+		case <-closed:
+		case <-time.After(time.Second):
+		}
 	}
 }
 func jsonResponse(w http.ResponseWriter, status int, body any) {
@@ -178,12 +185,19 @@ func requestID(next http.Handler) http.Handler {
 		}
 		rw := &statusWriter{ResponseWriter: w}
 		rw.Header().Set("X-Request-Id", id)
+		ctx, cancel := context.WithTimeout(r.Context(), 3*time.Second)
+		defer cancel()
+		*r = *r.WithContext(ctx)
 		next.ServeHTTP(rw, r)
 		if rw.status == 0 {
 			rw.status = 200
 		}
-		// Work-order 7.1-7.5: one structured completion event per request.
-		slog.Info("request_completed", "time", time.Now().Format(time.RFC3339), "component", "http", "event", "request_completed", "request_id", id, "method", r.Method, "path", r.URL.Path, "status", rw.status)
+		// Work-order 7.1-7.6: one structured completion event with a bounded route.
+		path := r.Pattern
+		if path == "" || path == "/" {
+			path = "unmatched"
+		}
+		slog.Info("request_completed", "time", time.Now().Format(time.RFC3339), "component", "http", "event", "request_completed", "request_id", id, "method", r.Method, "path", path, "status", rw.status)
 	})
 }
 func metrics(s *state, next *http.ServeMux) http.Handler {
@@ -221,34 +235,54 @@ func metrics(s *state, next *http.ServeMux) http.Handler {
 }
 func portNumber(s string) int { n, _ := strconv.Atoi(s); return n }
 
+func migrateAndProvision(ctx context.Context, s *state) error {
+	tx, err := s.db.BeginTx(ctx, nil)
+	if err != nil {
+		return err
+	}
+	defer tx.Rollback()
+	files, err := migrations.Files.ReadDir(".")
+	if err != nil {
+		return err
+	}
+	for _, file := range files {
+		content, err := migrations.Files.ReadFile(file.Name())
+		if err != nil {
+			return err
+		}
+		if _, err := tx.ExecContext(ctx, string(content)); err != nil {
+			return err
+		}
+	}
+	catalogue := readCatalogue()
+	for key, contextKey := range helpContexts {
+		content, err := json.Marshal(catalogue.Help[contextKey])
+		if err != nil {
+			return err
+		}
+		if _, err := tx.ExecContext(ctx, `INSERT INTO help_content(help_key, context_key, content) VALUES ($1,$2,$3) ON CONFLICT (help_key) DO NOTHING`, key, contextKey, string(content)); err != nil {
+			return err
+		}
+	}
+	return tx.Commit()
+}
+
 func initializeDatabase(s *state) {
-	// Work-order 5.7-5.12 and 14.6: keep retrying until the dependency recovers.
 	for {
-		if err := s.db.Ping(); err == nil {
-			_, err = s.db.Exec(`CREATE TABLE IF NOT EXISTS schema_migrations (version TEXT PRIMARY KEY, applied_at TIMESTAMPTZ NOT NULL DEFAULT now());
-CREATE TABLE IF NOT EXISTS runtime_sentinel (id INTEGER PRIMARY KEY CHECK (id = 1), value TEXT NOT NULL, created_at TIMESTAMPTZ NOT NULL DEFAULT now());
-CREATE TABLE IF NOT EXISTS help_content (help_key TEXT PRIMARY KEY, context_key TEXT NOT NULL, content TEXT NOT NULL, version INTEGER NOT NULL DEFAULT 1, updated_at TIMESTAMPTZ NOT NULL DEFAULT now());
-INSERT INTO schema_migrations(version) VALUES ('001_init') ON CONFLICT (version) DO NOTHING;
-INSERT INTO help_content(help_key, context_key, content) VALUES
- ('public_request_submission','public.request.submit','Describe the issue, choose its type, and provide the location where City service is needed.'),
- ('anonymous_status_lookup','public.request.lookup','Enter the request number and the email used when the request was submitted.'),
- ('staff_triage','staff.request.triage','Confirm the service type, owning department, location, priority, and possible duplicate group.'),
- ('reassignment','staff.request.reassign','Choose an authorised primary assignee and explain why responsibility is changing.'),
- ('bulk_update','staff.request.bulk-update','Review the selected requests and confirm that the same change should apply to every eligible record.'),
- ('workflow_authoring','admin.workflow.author','Choose a trigger, add conditions and actions, test the workflow, then activate it.'),
- ('report_creation','staff.report.create','Choose a report, apply filters, grouping, and sorting, then save or export the result.'),
- ('branding_publication','admin.branding.publish','Preview mobile, tablet, and desktop views before publishing the new brand version.')
- ON CONFLICT (help_key) DO NOTHING;`)
-			if err == nil {
-				s.mu.Lock()
-				s.ready = true
-				s.dbErr = nil
-				s.mu.Unlock()
-				return
-			}
-			s.dbErr = err
-		} else {
-			s.dbErr = err
+		ctx, cancel := context.WithTimeout(context.Background(), 3*time.Second)
+		err := s.db.PingContext(ctx)
+		if err == nil {
+			err = migrateAndProvision(ctx, s)
+		}
+		cancel()
+		s.mu.Lock()
+		s.dbErr = err
+		if err == nil {
+			s.ready = true
+		}
+		s.mu.Unlock()
+		if err == nil {
+			return
 		}
 		select {
 		case <-time.After(500 * time.Millisecond):
@@ -256,6 +290,12 @@ INSERT INTO help_content(help_key, context_key, content) VALUES
 			return
 		}
 	}
+}
+
+func (s *state) isReady() bool {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	return s.ready
 }
 
 type statusWriter struct {

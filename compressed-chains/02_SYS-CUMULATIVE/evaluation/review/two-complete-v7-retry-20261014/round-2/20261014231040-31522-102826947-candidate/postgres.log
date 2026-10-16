@@ -1,0 +1,187 @@
+The files belonging to this database system will be owned by user "postgres".
+This user must also own the server process.
+
+The database cluster will be initialized with locale "en_US.utf8".
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+fixing permissions on existing directory /var/lib/postgresql/data ... ok
+creating subdirectories ... ok
+selecting dynamic shared memory implementation ... posix
+selecting default max_connections ... 100
+selecting default shared_buffers ... 128MB
+selecting default time zone ... UTC
+creating configuration files ... ok
+running bootstrap script ... ok
+sh: locale: not found
+2026-10-14 23:10:56.278 UTC [34] WARNING:  no usable system locales were found
+performing post-bootstrap initialization ... ok
+initdb: warning: enabling "trust" authentication for local connections
+initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+syncing data to disk ... ok
+
+
+Success. You can now start the database server using:
+
+    pg_ctl -D /var/lib/postgresql/data -l logfile start
+
+waiting for server to start....2026-10-14 23:10:56.523 UTC [40] LOG:  starting PostgreSQL 16.15 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+2026-10-14 23:10:56.524 UTC [40] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-10-14 23:10:56.527 UTC [43] LOG:  database system was shut down at 2026-10-14 23:10:56 UTC
+2026-10-14 23:10:56.529 UTC [40] LOG:  database system is ready to accept connections
+ done
+server started
+CREATE DATABASE
+
+
+/usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+
+waiting for server to shut down....2026-10-14 23:10:56.644 UTC [40] LOG:  received fast shutdown request
+2026-10-14 23:10:56.645 UTC [40] LOG:  aborting any active transactions
+2026-10-14 23:10:56.646 UTC [40] LOG:  background worker "logical replication launcher" (PID 46) exited with exit code 1
+2026-10-14 23:10:56.646 UTC [41] LOG:  shutting down
+2026-10-14 23:10:56.646 UTC [41] LOG:  checkpoint starting: shutdown immediate
+2026-10-14 23:10:56.670 UTC [41] LOG:  checkpoint complete: wrote 926 buffers (5.7%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.005 s, sync=0.018 s, total=0.025 s; sync files=301, longest=0.004 s, average=0.001 s; distance=4283 kB, estimate=4283 kB; lsn=0/1925D10, redo lsn=0/1925D10
+2026-10-14 23:10:56.672 UTC [40] LOG:  database system is shut down
+ done
+server stopped
+
+PostgreSQL init process complete; ready for start up.
+
+2026-10-14 23:10:56.755 UTC [1] LOG:  starting PostgreSQL 16.15 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+2026-10-14 23:10:56.755 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-10-14 23:10:56.755 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-10-14 23:10:56.757 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-10-14 23:10:56.758 UTC [56] LOG:  database system was shut down at 2026-10-14 23:10:56 UTC
+2026-10-14 23:10:56.760 UTC [1] LOG:  database system is ready to accept connections
+2026-10-14 23:11:15.332 UTC [1] LOG:  received fast shutdown request
+2026-10-14 23:11:15.333 UTC [1] LOG:  aborting any active transactions
+2026-10-14 23:11:15.333 UTC [67] FATAL:  terminating connection due to administrator command
+2026-10-14 23:11:15.334 UTC [1] LOG:  background worker "logical replication launcher" (PID 59) exited with exit code 1
+2026-10-14 23:11:15.335 UTC [54] LOG:  shutting down
+2026-10-14 23:11:15.336 UTC [54] LOG:  checkpoint starting: shutdown immediate
+2026-10-14 23:11:15.346 UTC [54] LOG:  checkpoint complete: wrote 94 buffers (0.6%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.003 s, sync=0.006 s, total=0.011 s; sync files=86, longest=0.002 s, average=0.001 s; distance=620 kB, estimate=620 kB; lsn=0/19C0F58, redo lsn=0/19C0F58
+2026-10-14 23:11:15.349 UTC [1] LOG:  database system is shut down
+
+PostgreSQL Database directory appears to contain a database; Skipping initialization
+
+2026-10-14 23:11:15.628 UTC [1] LOG:  starting PostgreSQL 16.15 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+2026-10-14 23:11:15.628 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-10-14 23:11:15.628 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-10-14 23:11:15.632 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-10-14 23:11:15.635 UTC [29] LOG:  database system was shut down at 2026-10-14 23:11:15 UTC
+2026-10-14 23:11:15.637 UTC [1] LOG:  database system is ready to accept connections
+2026-10-14 23:11:28.195 UTC [398] ERROR:  canceling statement due to user request
+2026-10-14 23:11:28.195 UTC [398] STATEMENT:  SELECT id,payload FROM sys_accounts ORDER BY id
+2026-10-14 23:11:31.702 UTC [456] ERROR:  canceling statement due to user request
+2026-10-14 23:11:31.702 UTC [456] STATEMENT:  SELECT id,payload FROM sys_accounts ORDER BY id
+2026-10-14 23:11:35.939 UTC [507] ERROR:  canceling statement due to user request
+2026-10-14 23:11:35.939 UTC [507] STATEMENT:  CREATE TABLE IF NOT EXISTS schema_migrations (version TEXT PRIMARY KEY, applied_at TIMESTAMPTZ NOT NULL DEFAULT now());
+	CREATE TABLE IF NOT EXISTS runtime_sentinel (id INTEGER PRIMARY KEY CHECK (id=1), value TEXT NOT NULL, updated_at TIMESTAMPTZ NOT NULL DEFAULT now());
+	CREATE TABLE IF NOT EXISTS help_content (help_key TEXT PRIMARY KEY, context_key TEXT NOT NULL, content TEXT NOT NULL, version INTEGER NOT NULL DEFAULT 1, updated_at TIMESTAMPTZ NOT NULL DEFAULT now());
+	INSERT INTO schema_migrations(version) VALUES ('001_init') ON CONFLICT DO NOTHING;
+	
+2026-10-14 23:11:41.332 UTC [27] LOG:  checkpoint starting: immediate force wait
+2026-10-14 23:11:41.352 UTC [27] LOG:  checkpoint complete: wrote 70 buffers (0.4%); 1 WAL file(s) added, 0 removed, 0 recycled; write=0.003 s, sync=0.003 s, total=0.019 s; sync files=28, longest=0.002 s, average=0.001 s; distance=5054 kB, estimate=5054 kB; lsn=0/1EB08A8, redo lsn=0/1EB0870
+2026-10-14 23:11:57.408 UTC [877] FATAL:  password authentication failed for user "city311"
+2026-10-14 23:11:57.408 UTC [877] DETAIL:  Connection matched file "/var/lib/postgresql/data/pg_hba.conf" line 128: "host all all all scram-sha-256"
+2026-10-14 23:14:39.923 UTC [1] LOG:  received fast shutdown request
+2026-10-14 23:14:39.924 UTC [1] LOG:  aborting any active transactions
+2026-10-14 23:14:39.924 UTC [1198] FATAL:  terminating connection due to administrator command
+2026-10-14 23:14:39.928 UTC [1] LOG:  background worker "logical replication launcher" (PID 32) exited with exit code 1
+2026-10-14 23:14:39.930 UTC [27] LOG:  shutting down
+2026-10-14 23:14:39.931 UTC [27] LOG:  checkpoint starting: shutdown immediate
+2026-10-14 23:14:39.938 UTC [27] LOG:  checkpoint complete: wrote 46 buffers (0.3%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.003 s, sync=0.004 s, total=0.009 s; sync files=20, longest=0.003 s, average=0.001 s; distance=533 kB, estimate=4602 kB; lsn=0/1F35EB8, redo lsn=0/1F35EB8
+2026-10-14 23:14:39.941 UTC [1] LOG:  database system is shut down
+
+PostgreSQL Database directory appears to contain a database; Skipping initialization
+
+2026-10-14 23:14:47.769 UTC [1] LOG:  starting PostgreSQL 16.15 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+2026-10-14 23:14:47.769 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-10-14 23:14:47.769 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-10-14 23:14:47.771 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-10-14 23:14:47.777 UTC [28] LOG:  database system was shut down at 2026-10-14 23:14:39 UTC
+2026-10-14 23:14:47.783 UTC [1] LOG:  database system is ready to accept connections
+2026-10-14 23:19:47.810 UTC [26] LOG:  checkpoint starting: time
+2026-10-14 23:19:53.181 UTC [26] LOG:  checkpoint complete: wrote 54 buffers (0.3%); 0 WAL file(s) added, 0 removed, 1 recycled; write=5.361 s, sync=0.006 s, total=5.372 s; sync files=24, longest=0.004 s, average=0.001 s; distance=1666 kB, estimate=1666 kB; lsn=0/20ED9F8, redo lsn=0/20D6878
+2026-10-14 23:24:24.364 UTC [1] LOG:  received fast shutdown request
+2026-10-14 23:24:24.365 UTC [1] LOG:  aborting any active transactions
+2026-10-14 23:24:24.365 UTC [1423] FATAL:  terminating connection due to administrator command
+2026-10-14 23:24:24.367 UTC [1] LOG:  background worker "logical replication launcher" (PID 31) exited with exit code 1
+2026-10-14 23:24:24.367 UTC [26] LOG:  shutting down
+2026-10-14 23:24:24.368 UTC [26] LOG:  checkpoint starting: shutdown immediate
+2026-10-14 23:24:24.378 UTC [26] LOG:  checkpoint complete: wrote 146 buffers (0.9%); 0 WAL file(s) added, 0 removed, 1 recycled; write=0.005 s, sync=0.004 s, total=0.012 s; sync files=28, longest=0.002 s, average=0.001 s; distance=19715 kB, estimate=19715 kB; lsn=0/34177F0, redo lsn=0/34177F0
+2026-10-14 23:24:24.381 UTC [1] LOG:  database system is shut down
+
+PostgreSQL Database directory appears to contain a database; Skipping initialization
+
+2026-10-14 23:24:24.666 UTC [1] LOG:  starting PostgreSQL 16.15 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+2026-10-14 23:24:24.667 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-10-14 23:24:24.667 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-10-14 23:24:24.668 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-10-14 23:24:24.671 UTC [29] LOG:  database system was shut down at 2026-10-14 23:24:24 UTC
+2026-10-14 23:24:24.674 UTC [1] LOG:  database system is ready to accept connections
+2026-10-14 23:27:48.845 UTC [901] ERROR:  canceling statement due to user request
+2026-10-14 23:27:48.845 UTC [901] STATEMENT:  INSERT INTO sys_accounts (id,payload) VALUES($1,$2) ON CONFLICT(id) DO UPDATE SET payload=EXCLUDED.payload WHERE sys_accounts.payload IS DISTINCT FROM EXCLUDED.payload
+2026-10-14 23:29:24.675 UTC [27] LOG:  checkpoint starting: time
+2026-10-14 23:29:30.535 UTC [27] LOG:  checkpoint complete: wrote 60 buffers (0.4%); 0 WAL file(s) added, 0 removed, 0 recycled; write=5.851 s, sync=0.006 s, total=5.860 s; sync files=17, longest=0.004 s, average=0.001 s; distance=2505 kB, estimate=2505 kB; lsn=0/36B7A28, redo lsn=0/3689C68
+2026-10-14 23:34:24.537 UTC [27] LOG:  checkpoint starting: time
+2026-10-14 23:34:29.095 UTC [27] LOG:  checkpoint complete: wrote 44 buffers (0.3%); 0 WAL file(s) added, 0 removed, 0 recycled; write=4.546 s, sync=0.008 s, total=4.558 s; sync files=14, longest=0.006 s, average=0.001 s; distance=1712 kB, estimate=2425 kB; lsn=0/3835D40, redo lsn=0/3835D08
+2026-10-14 23:44:24.249 UTC [27] LOG:  checkpoint starting: time
+2026-10-14 23:44:26.654 UTC [27] LOG:  checkpoint complete: wrote 24 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=2.390 s, sync=0.006 s, total=2.406 s; sync files=6, longest=0.006 s, average=0.001 s; distance=162 kB, estimate=2199 kB; lsn=0/385E8D8, redo lsn=0/385E8A0
+2026-10-14 23:49:24.704 UTC [27] LOG:  checkpoint starting: time
+2026-10-14 23:49:27.826 UTC [27] LOG:  checkpoint complete: wrote 31 buffers (0.2%); 0 WAL file(s) added, 0 removed, 0 recycled; write=3.107 s, sync=0.007 s, total=3.123 s; sync files=10, longest=0.006 s, average=0.001 s; distance=378 kB, estimate=2017 kB; lsn=0/38BD1F0, redo lsn=0/38BD1B8
+2026-10-14 23:54:24.895 UTC [27] LOG:  checkpoint starting: time
+2026-10-14 23:54:27.280 UTC [27] LOG:  checkpoint complete: wrote 24 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=2.371 s, sync=0.005 s, total=2.386 s; sync files=6, longest=0.004 s, average=0.001 s; distance=163 kB, estimate=1832 kB; lsn=0/38E6098, redo lsn=0/38E6060
+2026-10-15 00:04:24.476 UTC [27] LOG:  checkpoint starting: time
+2026-10-15 00:04:26.878 UTC [27] LOG:  checkpoint complete: wrote 24 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=2.384 s, sync=0.008 s, total=2.402 s; sync files=6, longest=0.007 s, average=0.002 s; distance=199 kB, estimate=1668 kB; lsn=0/3917D28, redo lsn=0/3917CF0
+2026-10-15 00:14:24.991 UTC [27] LOG:  checkpoint starting: time
+2026-10-15 00:14:27.384 UTC [27] LOG:  checkpoint complete: wrote 24 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=2.380 s, sync=0.005 s, total=2.394 s; sync files=6, longest=0.004 s, average=0.001 s; distance=163 kB, estimate=1518 kB; lsn=0/3940AC0, redo lsn=0/3940A88
+2026-10-15 00:34:24.721 UTC [27] LOG:  checkpoint starting: time
+2026-10-15 00:34:27.770 UTC [27] LOG:  checkpoint complete: wrote 30 buffers (0.2%); 0 WAL file(s) added, 0 removed, 0 recycled; write=3.035 s, sync=0.008 s, total=3.050 s; sync files=10, longest=0.007 s, average=0.001 s; distance=312 kB, estimate=1397 kB; lsn=0/398EEB0, redo lsn=0/398EE78
+2026-10-15 00:54:25.031 UTC [27] LOG:  checkpoint starting: time
+2026-10-15 00:54:27.554 UTC [27] LOG:  checkpoint complete: wrote 25 buffers (0.2%); 0 WAL file(s) added, 0 removed, 0 recycled; write=2.509 s, sync=0.006 s, total=2.524 s; sync files=6, longest=0.005 s, average=0.001 s; distance=163 kB, estimate=1274 kB; lsn=0/39B7DB8, redo lsn=0/39B7D80
+2026-10-15 01:14:25.805 UTC [27] LOG:  checkpoint starting: time
+2026-10-15 01:14:28.361 UTC [27] LOG:  checkpoint complete: wrote 25 buffers (0.2%); 0 WAL file(s) added, 0 removed, 0 recycled; write=2.539 s, sync=0.008 s, total=2.557 s; sync files=6, longest=0.007 s, average=0.002 s; distance=163 kB, estimate=1163 kB; lsn=0/39E0D80, redo lsn=0/39E0D48
+2026-10-15 01:34:25.702 UTC [27] LOG:  checkpoint starting: time
+2026-10-15 01:34:28.281 UTC [27] LOG:  checkpoint complete: wrote 25 buffers (0.2%); 0 WAL file(s) added, 0 removed, 0 recycled; write=2.558 s, sync=0.008 s, total=2.580 s; sync files=6, longest=0.007 s, average=0.002 s; distance=163 kB, estimate=1063 kB; lsn=0/3A09D30, redo lsn=0/3A09CF8
+2026-10-15 01:54:25.569 UTC [27] LOG:  checkpoint starting: time
+2026-10-15 01:54:28.057 UTC [27] LOG:  checkpoint complete: wrote 25 buffers (0.2%); 0 WAL file(s) added, 0 removed, 0 recycled; write=2.473 s, sync=0.008 s, total=2.489 s; sync files=6, longest=0.007 s, average=0.002 s; distance=163 kB, estimate=973 kB; lsn=0/3A32C50, redo lsn=0/3A32C18
+2026-10-15 02:14:25.238 UTC [27] LOG:  checkpoint starting: time
+2026-10-15 02:14:27.711 UTC [27] LOG:  checkpoint complete: wrote 25 buffers (0.2%); 0 WAL file(s) added, 0 removed, 0 recycled; write=2.460 s, sync=0.005 s, total=2.474 s; sync files=6, longest=0.004 s, average=0.001 s; distance=163 kB, estimate=892 kB; lsn=0/3A5BB58, redo lsn=0/3A5BB20
+2026-10-15 02:34:25.811 UTC [27] LOG:  checkpoint starting: time
+2026-10-15 02:34:28.314 UTC [27] LOG:  checkpoint complete: wrote 25 buffers (0.2%); 0 WAL file(s) added, 0 removed, 0 recycled; write=2.484 s, sync=0.008 s, total=2.504 s; sync files=6, longest=0.007 s, average=0.002 s; distance=163 kB, estimate=819 kB; lsn=0/3A84A78, redo lsn=0/3A84A40
+2026-10-15 02:54:25.541 UTC [27] LOG:  checkpoint starting: time
+2026-10-15 02:54:28.020 UTC [27] LOG:  checkpoint complete: wrote 25 buffers (0.2%); 0 WAL file(s) added, 0 removed, 0 recycled; write=2.462 s, sync=0.008 s, total=2.480 s; sync files=6, longest=0.007 s, average=0.002 s; distance=163 kB, estimate=753 kB; lsn=0/3AAD980, redo lsn=0/3AAD948
+2026-10-15 03:14:25.234 UTC [27] LOG:  checkpoint starting: time
+2026-10-15 03:14:27.734 UTC [27] LOG:  checkpoint complete: wrote 25 buffers (0.2%); 0 WAL file(s) added, 0 removed, 0 recycled; write=2.482 s, sync=0.008 s, total=2.501 s; sync files=6, longest=0.007 s, average=0.002 s; distance=163 kB, estimate=694 kB; lsn=0/3AD68A0, redo lsn=0/3AD6868
+2026-10-15 03:34:25.867 UTC [27] LOG:  checkpoint starting: time
+2026-10-15 03:34:28.397 UTC [27] LOG:  checkpoint complete: wrote 25 buffers (0.2%); 0 WAL file(s) added, 0 removed, 0 recycled; write=2.521 s, sync=0.004 s, total=2.532 s; sync files=6, longest=0.003 s, average=0.001 s; distance=181 kB, estimate=643 kB; lsn=0/3B03E00, redo lsn=0/3B03DC8
+2026-10-15 03:54:25.717 UTC [27] LOG:  checkpoint starting: time
+2026-10-15 03:54:28.267 UTC [27] LOG:  checkpoint complete: wrote 25 buffers (0.2%); 0 WAL file(s) added, 0 removed, 0 recycled; write=2.530 s, sync=0.008 s, total=2.551 s; sync files=6, longest=0.007 s, average=0.002 s; distance=163 kB, estimate=595 kB; lsn=0/3B2CD20, redo lsn=0/3B2CCE8
+2026-10-15 04:14:25.516 UTC [27] LOG:  checkpoint starting: time
+2026-10-15 04:14:28.060 UTC [27] LOG:  checkpoint complete: wrote 25 buffers (0.2%); 0 WAL file(s) added, 0 removed, 0 recycled; write=2.529 s, sync=0.007 s, total=2.544 s; sync files=6, longest=0.006 s, average=0.002 s; distance=163 kB, estimate=552 kB; lsn=0/3B55C28, redo lsn=0/3B55BF0
+2026-10-15 04:34:25.140 UTC [27] LOG:  checkpoint starting: time
+2026-10-15 04:34:27.635 UTC [27] LOG:  checkpoint complete: wrote 25 buffers (0.2%); 0 WAL file(s) added, 0 removed, 0 recycled; write=2.483 s, sync=0.007 s, total=2.496 s; sync files=6, longest=0.006 s, average=0.002 s; distance=163 kB, estimate=513 kB; lsn=0/3B7EB48, redo lsn=0/3B7EB10
+2026-10-15 04:54:25.919 UTC [27] LOG:  checkpoint starting: time
+2026-10-15 04:54:28.440 UTC [27] LOG:  checkpoint complete: wrote 25 buffers (0.2%); 0 WAL file(s) added, 0 removed, 0 recycled; write=2.506 s, sync=0.006 s, total=2.521 s; sync files=6, longest=0.005 s, average=0.001 s; distance=163 kB, estimate=478 kB; lsn=0/3BA7A50, redo lsn=0/3BA7A18
+2026-10-15 05:14:25.492 UTC [27] LOG:  checkpoint starting: time
+2026-10-15 05:14:28.021 UTC [27] LOG:  checkpoint complete: wrote 25 buffers (0.2%); 0 WAL file(s) added, 0 removed, 0 recycled; write=2.517 s, sync=0.008 s, total=2.530 s; sync files=6, longest=0.006 s, average=0.002 s; distance=163 kB, estimate=447 kB; lsn=0/3BD0970, redo lsn=0/3BD0938
+2026-10-15 05:34:25.356 UTC [27] LOG:  checkpoint starting: time
+2026-10-15 05:34:27.837 UTC [27] LOG:  checkpoint complete: wrote 25 buffers (0.2%); 0 WAL file(s) added, 0 removed, 0 recycled; write=2.467 s, sync=0.005 s, total=2.482 s; sync files=6, longest=0.004 s, average=0.001 s; distance=163 kB, estimate=418 kB; lsn=0/3BF9878, redo lsn=0/3BF9840
+2026-10-15 05:54:25.981 UTC [27] LOG:  checkpoint starting: time
+2026-10-15 05:54:28.469 UTC [27] LOG:  checkpoint complete: wrote 25 buffers (0.2%); 0 WAL file(s) added, 0 removed, 0 recycled; write=2.477 s, sync=0.008 s, total=2.488 s; sync files=6, longest=0.007 s, average=0.002 s; distance=163 kB, estimate=393 kB; lsn=0/3C22798, redo lsn=0/3C22760
+2026-10-15 06:14:25.670 UTC [27] LOG:  checkpoint starting: time
+2026-10-15 06:14:28.167 UTC [27] LOG:  checkpoint complete: wrote 25 buffers (0.2%); 0 WAL file(s) added, 0 removed, 0 recycled; write=2.481 s, sync=0.007 s, total=2.497 s; sync files=6, longest=0.007 s, average=0.002 s; distance=163 kB, estimate=370 kB; lsn=0/3C4B6A0, redo lsn=0/3C4B668
+2026-10-15 06:34:25.465 UTC [27] LOG:  checkpoint starting: time
+2026-10-15 06:34:27.951 UTC [27] LOG:  checkpoint complete: wrote 25 buffers (0.2%); 0 WAL file(s) added, 0 removed, 0 recycled; write=2.473 s, sync=0.007 s, total=2.487 s; sync files=6, longest=0.007 s, average=0.002 s; distance=163 kB, estimate=349 kB; lsn=0/3C745C0, redo lsn=0/3C74588
+2026-10-15 06:54:26.154 UTC [27] LOG:  checkpoint starting: time
+2026-10-15 06:54:28.649 UTC [27] LOG:  checkpoint complete: wrote 25 buffers (0.2%); 0 WAL file(s) added, 0 removed, 0 recycled; write=2.481 s, sync=0.007 s, total=2.495 s; sync files=6, longest=0.006 s, average=0.002 s; distance=163 kB, estimate=331 kB; lsn=0/3C9D4C8, redo lsn=0/3C9D490
+2026-10-15 07:14:26.820 UTC [27] LOG:  checkpoint starting: time
+2026-10-15 07:14:29.341 UTC [27] LOG:  checkpoint complete: wrote 25 buffers (0.2%); 0 WAL file(s) added, 0 removed, 0 recycled; write=2.508 s, sync=0.005 s, total=2.522 s; sync files=6, longest=0.004 s, average=0.001 s; distance=163 kB, estimate=314 kB; lsn=0/3CC63E8, redo lsn=0/3CC63B0
+2026-10-15 07:34:26.520 UTC [27] LOG:  checkpoint starting: time
+2026-10-15 07:34:28.976 UTC [27] LOG:  checkpoint complete: wrote 25 buffers (0.2%); 0 WAL file(s) added, 0 removed, 0 recycled; write=2.449 s, sync=0.001 s, total=2.456 s; sync files=6, longest=0.001 s, average=0.001 s; distance=1151 kB, estimate=1151 kB; lsn=0/3E02938, redo lsn=0/3DE61D8
+2026-10-15 07:39:27.042 UTC [27] LOG:  checkpoint starting: time
+2026-10-15 07:39:38.775 UTC [27] LOG:  checkpoint complete: wrote 118 buffers (0.7%); 0 WAL file(s) added, 0 removed, 2 recycled; write=11.724 s, sync=0.002 s, total=11.733 s; sync files=21, longest=0.001 s, average=0.001 s; distance=34508 kB, estimate=34508 kB; lsn=0/61B1DD0, redo lsn=0/5F99270

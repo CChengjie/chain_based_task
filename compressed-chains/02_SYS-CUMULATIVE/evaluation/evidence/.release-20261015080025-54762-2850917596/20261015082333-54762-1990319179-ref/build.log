@@ -1,0 +1,567 @@
+ Image c311-eval-20261015082333-54762-1990319179-ref-application Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 862B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 642B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/golang:1.23-alpine
+#3 DONE 0.0s
+
+#4 [internal] load metadata for docker.io/library/alpine:3.20
+#4 DONE 0.0s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.0s
+
+#6 [stage-1 1/2] FROM docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+#6 resolve docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc done
+#6 DONE 0.0s
+
+#7 [build 1/6] FROM docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f
+#7 resolve docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f done
+#7 DONE 0.0s
+
+#8 [internal] load build context
+#8 transferring context: 7.17MB 0.1s done
+#8 DONE 0.2s
+
+#9 [build 2/6] WORKDIR /src
+#9 CACHED
+
+#10 [build 4/6] RUN --mount=type=cache,target=/go/pkg/mod go mod download
+#10 CACHED
+
+#11 [build 5/6] COPY . .
+#11 CACHED
+
+#12 [build 3/6] COPY go.mod go.sum ./
+#12 CACHED
+
+#13 [build 6/6] RUN --mount=type=cache,target=/go/pkg/mod --mount=type=cache,target=/root/.cache/go-build CGO_ENABLED=0 go build -trimpath -ldflags="-s -w -X main.buildVersion=city311-development" -o /out/c311-ref-stage ./cmd/app
+#13 CACHED
+
+#14 [stage-1 2/2] COPY --from=build /out/c311-ref-stage /usr/local/bin/c311-ref-stage
+#14 CACHED
+
+#15 exporting to image
+#15 exporting layers done
+#15 exporting manifest sha256:bdddf4bd41b9d0c92244f843ede314d9d819ccbba64ff4737609cf4238084b73 0.0s done
+#15 exporting config sha256:a9c4a8fd59f2638ab2ccd5b1fe34ce997e8755ff78d65a6d8f337910ddf6ff2a done
+#15 exporting attestation manifest sha256:6c865c9527c67f954a1d350f8782411ea95de301d985598f0ca6bea412f6dbc4 0.0s done
+#15 exporting manifest list sha256:6b1232f7621266becba3d9ab2b1aa678a9430ef3464fbc7e6eea241dd5432a0f done
+#15 naming to docker.io/library/c311-eval-20261015082333-54762-1990319179-ref-application:latest
+#15 naming to docker.io/library/c311-eval-20261015082333-54762-1990319179-ref-application:latest done
+#15 unpacking to docker.io/library/c311-eval-20261015082333-54762-1990319179-ref-application:latest 0.1s done
+#15 DONE 0.2s
+
+#16 resolving provenance for metadata file
+#16 DONE 0.0s
+ Image c311-eval-20261015082333-54762-1990319179-ref-application Built 
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 243B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/golang:1.23-alpine
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/alpine:3.20
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [stage-1 1/3] FROM docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+#5 resolve docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc 0.0s done
+#5 DONE 0.0s
+
+#6 [gate 1/4] FROM docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f
+#6 resolve docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f 0.0s done
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 transferring context: 29B done
+#7 DONE 0.0s
+
+#8 [gate 2/4] WORKDIR /src
+#8 CACHED
+
+#9 [gate 4/4] RUN CGO_ENABLED=0 go build -o /gate gate.go
+#9 CACHED
+
+#10 [gate 3/4] COPY gate.go .
+#10 CACHED
+
+#11 [stage-1 2/3] RUN apk add --no-cache tcpdump
+#11 CACHED
+
+#12 [stage-1 3/3] COPY --from=gate /gate /gate
+#12 CACHED
+
+#13 exporting to image
+#13 exporting layers done
+#13 exporting manifest sha256:66518242317662a25ef5d3901346fa04412095ec095f5b65a7c54da1467870aa done
+#13 exporting config sha256:f93c59320cdc0b3b2d45924f63681e005d132b7065158ce2d383228780f44fd6 done
+#13 exporting attestation manifest sha256:621d28c2a9bb06f9bbb0d7c68c5daa2ade333dee91764f4d76bae0600319b3f5 0.0s done
+#13 exporting manifest list sha256:6ea1561be31da79d5bf4567903ac4b68ebbe36002aa6b199fe6fc248ab863ef6 done
+#13 naming to docker.io/library/city311-sys02-network-probe:latest
+#13 naming to docker.io/library/city311-sys02-network-probe:latest done
+#13 unpacking to docker.io/library/city311-sys02-network-probe:latest 0.0s done
+#13 DONE 0.1s
+ Network c311-eval-20261015082333-54762-1990319179-ref-default Creating 
+ Network c311-eval-20261015082333-54762-1990319179-ref-default Created 
+ Volume c311-eval-20261015082333-54762-1990319179-ref_city311-db Creating 
+ Volume c311-eval-20261015082333-54762-1990319179-ref_city311-db Created 
+ Volume c311-eval-20261015082333-54762-1990319179-ref_city311-data Creating 
+ Volume c311-eval-20261015082333-54762-1990319179-ref_city311-data Created 
+ Container c311-eval-20261015082333-54762-1990319179-ref-postgresql-1 Creating 
+ Container c311-eval-20261015082333-54762-1990319179-ref-postgresql-1 Created 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Creating 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Created 
+ Container c311-eval-20261015082333-54762-1990319179-ref-postgresql-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-postgresql-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-postgresql-1 Waiting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-postgresql-1 Healthy 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started  Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreate 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Recreated 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Starting 
+ Container c311-eval-20261015082333-54762-1990319179-ref-application-1 Started 

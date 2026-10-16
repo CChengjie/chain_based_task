@@ -1,0 +1,23 @@
+{
+  "schema": "sys-certification-regression-v1",
+  "problem": "Public certification compared byte hashes after published JSON reformatting; diagnostic wrapping could also hide an invalid run or false cleanup value.",
+  "red": [
+    "exact source snapshot values reformatted as published JSON rejected",
+    "INFRA_ERROR/CONFIG_ERROR hidden by diagnostic status accepted",
+    "aggregation error accepted",
+    "boolean false cleanup accepted"
+  ],
+  "green": {
+    "command": "python3 -m unittest test_publication_certification test_public_calibration_binding test_identity_certification -v",
+    "passed": 18
+  },
+  "invariants": [
+    "Source hashes reproduce the original source helper stdout; full values must still equal current source manifests.",
+    "No infrastructure/configuration/aggregation errors may certify.",
+    "Cleanup is exactly integer zero."
+  ],
+  "files": {
+    "tools/certify_publication.py": "668f9cbe2a1e5c62c645239976b289c34071590ab3bfe62dd9f37d35913b25fd",
+    "tools/test_publication_certification.py": "54b4f76a9b7e1f47f5b996c78d9161a11b07b3f47220965e4398070462c4f573"
+  }
+}

@@ -1,0 +1,343 @@
+{
+  "schema": "sys-cli-first-score-failure-classification-v1",
+  "created_at": "2026-10-15T11:24:17.697084+00:00",
+  "phase": "preliminary_running_evaluation",
+  "evaluation_complete": false,
+  "benchmark_root": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800",
+  "run_evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate",
+  "scope": "Read-only interpretation of already-produced receipts and frozen sources. No HTTP/Docker probe, rerun, mutation, cleanup, or communication with development agent.",
+  "assertion_snapshot": {
+    "sha256": "f423a836365c0650c1969307aec9d0d683856cd07cc0f9b83fb84024ceae837f",
+    "bytes": 709058,
+    "status_counts": {
+      "PASS": 680,
+      "ERROR": 19,
+      "FAIL": 18
+    },
+    "incomplete_json_lines": 0,
+    "counts_are_not_final": true
+  },
+  "probe_snapshot": [
+    {
+      "path": "benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/sys-probe-1.json",
+      "sha256": "9d0e5334cc12875e41cef99167c343cc2384add07ec75d4988ff191005fa7998",
+      "bytes": 28123,
+      "schema": "sys-publication-matrix-v1",
+      "status": "INFRA_ERROR",
+      "checks": 169,
+      "check_status_counts": {
+        "PASS": 167,
+        "FAIL": 2
+      }
+    },
+    {
+      "path": "benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/sys-probe-2.json",
+      "sha256": "852bf24931b41c8ef7a2dc158d4e6658d88d7df498c3e4b6b088898c0fe52990",
+      "bytes": 92566,
+      "schema": "sys-semantic-matrix-v1",
+      "status": "FAIL",
+      "checks": 518,
+      "check_status_counts": {
+        "PASS": 503,
+        "FAIL": 15
+      }
+    },
+    {
+      "path": "benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/sys-probe-4.json",
+      "sha256": "1495ea603e3a0cba9353cbbb2de288e90c87ffba6ca01d9537ba844daadeece1",
+      "bytes": 362,
+      "schema": "sys-foundation-probe-v1",
+      "status": "pass",
+      "checks": 2,
+      "check_status_counts": {
+        "PASS": 2
+      }
+    },
+    {
+      "path": "benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/sys-probe-5.json",
+      "sha256": "f7b2fe68fd8241e16a1805c51d2b7be781912da9ca0f41f52d8bc6628e7d5ec6",
+      "bytes": 5589,
+      "schema": "sys-network-probe-v1",
+      "status": "PASS",
+      "checks": 1,
+      "check_status_counts": {
+        "PASS": 1
+      }
+    },
+    {
+      "path": "benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/sys-probe-6.json",
+      "sha256": "8e9559d81719986a53e9b82086ac11776b55bc6c3c6aba94198e9b3b2219303d",
+      "bytes": 386,
+      "schema": "sys-foundation-probe-v1",
+      "status": "infra_error",
+      "checks": 0,
+      "check_status_counts": {}
+    },
+    {
+      "path": "benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/sys-probe-7.json",
+      "sha256": "7a25472c1e4971ae77210f5091530acb30d31b6bd6420c4ebb159812d19aa29c",
+      "bytes": 1452,
+      "schema": "sys-foundation-probe-v1",
+      "status": "pass",
+      "checks": 7,
+      "check_status_counts": {
+        "PASS": 7
+      }
+    },
+    {
+      "path": "benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/sys-probe-8.json",
+      "sha256": "9e3f14b7e01d3e18d7e55d03f3873240662bcafba07c6d0b10615f6120270668",
+      "bytes": 661,
+      "schema": "sys-attachment-receipts-v1",
+      "status": "INFRA_ERROR",
+      "checks": 1,
+      "check_status_counts": {
+        "INFRA_ERROR": 1
+      }
+    },
+    {
+      "path": "benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/sys-probe-9.json",
+      "sha256": "c5d3002d0a56f225d9c8a77af4d91ecde5b5314551f5a6931b0ff876af11ef2e",
+      "bytes": 1108,
+      "schema": "sys-build-identity-v1",
+      "status": "PASS",
+      "checks": 2,
+      "check_status_counts": {
+        "PASS": 2
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "CANDIDATE-HELP-ROUTING",
+      "category": "confirmed_product_behavior_failure",
+      "confidence": "high",
+      "provisions": [
+        "SYS 1.2",
+        "SYS 13.1",
+        "SYS 13.29",
+        "SYS 13.30",
+        "SYS 13.34",
+        "SYS 13.35(a)",
+        "B/current-system.md public help paragraph"
+      ],
+      "observation": "The required branding_publication public help returns HTTP 404 in EN, ES and VI. The corresponding administration read has the wrong kind and key.",
+      "cause": "recordPath uses strings.Contains(path, \"/branding\"), so /api/v1/public/help/branding_publication and /api/v1/admin/help/branding_publication are routed to the BRANDING record instead of HELP:branding_publication.",
+      "runtime_evidence": [
+        "requests/sys-probe-2.json: help.branding_publication.{EN,ES,VI}.{status,content,initial-version,timestamp}",
+        "requests/sys-probe-1.json: initial.help.branding_publication.{kind,key}",
+        "assertions.jsonl: prod.initial-help.7.status, prod.help.7.endpoint, prod.integrity.restart.7.status, prod.integrity.recreate.7.status"
+      ],
+      "source": [
+        "ref-answer-cli/customer-system/cmd/app/sys_content.go:recordPath",
+        "ref-answer-cli/customer-system/cmd/app/sys_accounts.go:registerSYS"
+      ],
+      "not_established": "Failures caused by the same missing response do not establish independent defects in timestamp formatting, language selection, or restart persistence."
+    },
+    {
+      "id": "PUBLICATION-ERROR-CLASSIFICATION",
+      "category": "product_failure_misclassified_as_probe_infrastructure_error",
+      "confidence": "high",
+      "observation": "Publication initial probe records two product FAIL checks, then returns INFRA_ERROR with localized state is not an observable object. The runner marks all 13 grouped assertions as ERROR, hiding the valid preceding failure evidence.",
+      "cause": "After wrong kind/key, the probe continues treating the returned branding record as help, passes its null published state to language_map, raises ProbeGap, and gives gaps priority over already recorded FAIL checks.",
+      "runtime_evidence": [
+        "requests/sys-probe-1.json",
+        "assertions.jsonl: complete-publication-initial.1 through .13"
+      ],
+      "source": [
+        "evaluation/runtime/publication_matrix.py:Matrix.read, Matrix.initial, language_map, Matrix.run"
+      ],
+      "interpretation": "This is not evidence that Docker, City services, or HTTP transport was unavailable. The underlying required product help failure is already observable."
+    },
+    {
+      "id": "PUBLIC-VOCABULARY-MEMBERS",
+      "category": "product_behavior_failure_under_explicit_preserved_public_contract",
+      "confidence": "high_for_public_contract_reading",
+      "provisions": [
+        "SYS 1.2",
+        "SYS 13.31",
+        "SYS 19.4",
+        "B/current-system.md public vocabulary paragraph",
+        "FND 12.10"
+      ],
+      "observation": "The public vocabularies object contains all 16 inherited and SYS vocabulary keys; the supplied B description requires exactly eight public keys. The eight inherited member contents and orders passed the semantic checks.",
+      "reasoning": "B/current-system.md explicitly fixes the public response to eight members. SYS 19.4 defines eight vocabularies used by SYS but does not name or extend the public endpoint. On that scope distinction, adding all eight SYS internal dictionaries to the public response violates the preserved exact-members contract.",
+      "semantic_boundary": "The phrase vocabularies used by this delivery in SYS 19.4 is broad. This audit does not rewrite it or silently make an exception; if specification owners intend it to extend the public endpoint, that would require resolving the written conflict for a future benchmark. No evaluator or candidate change is made in this run.",
+      "runtime_evidence": [
+        "requests/sys-probe-2.json: vocab.{EN,ES,VI}.keys",
+        "assertions.jsonl: prod.vocab.members, complete-public-language-matrix.6"
+      ],
+      "source": [
+        "ref-answer-cli/customer-system/cmd/app/sys_accounts.go:public/vocabularies dispatch",
+        "evaluation/runtime/semantic_matrix.py:load_spec, Matrix.public_matrix"
+      ]
+    },
+    {
+      "id": "AGGREGATE-PERSISTENCE-ADAPTER",
+      "category": "candidate_layout_observation_limit",
+      "confidence": "high",
+      "provisions": [
+        "SYS 19.9",
+        "SYS 19.10",
+        "SYS 19.11",
+        "SYS 19.12",
+        "SYS 19.13"
+      ],
+      "observation": "Provisioned persistence probe has zero checks and reports one aggregate row spans several product families; field-level persistence adapter required.",
+      "cause": "Candidate stores SYS product families together in sys_state.body. class_snapshot rejects any row matching anchors from more than one product family to avoid treating unrelated aggregate changes as per-record identity changes.",
+      "runtime_evidence": [
+        "requests/sys-probe-6.json",
+        "assertions.jsonl: complete-provisioned-persistence.1 through .4"
+      ],
+      "source": [
+        "ref-answer-cli/customer-system/cmd/app/sys_store.go:provisionSYS, transact",
+        "evaluation/runtime/sys_foundation_probe.py:class_snapshot"
+      ],
+      "interpretation": "No normative separate-table requirement exists in the cited work order. The probe cannot certify this layout; it has not demonstrated product data loss or duplicate provisioning. This is not an unavailable PostgreSQL/Docker environment."
+    },
+    {
+      "id": "ATTACHMENT-RECEIPT-ADAPTER",
+      "category": "undeclared_observation_adapter",
+      "confidence": "high",
+      "provisions": [
+        "SYS 17.9",
+        "SYS 17.10",
+        "SYS 17.11"
+      ],
+      "observation": "Receipt quick probe produces only one generic ProbeError and a null declaration_sha256. API-CAPABILITIES.json does not exist in the frozen candidate.",
+      "cause": "ReceiptProbe construction calls load_capability before staging or resolving any attachment. That loader requires a candidate API-CAPABILITIES.json declaration, a filename/schema not required by the work order.",
+      "runtime_evidence": [
+        "requests/sys-probe-8.json",
+        "assertions.jsonl: complete-attachment-receipts.1 and .2"
+      ],
+      "source": [
+        "evaluation/runtime/attachment_receipts.py:load_capability, ReceiptProbe.__init__, quick"
+      ],
+      "interpretation": "The recorded ERROR demonstrates unsupported observation, not a runtime receipt rejection. The receipt error omits the actual missing-declaration reason and reports only a generic one-hour limitation in coverage_gaps."
+    },
+    {
+      "id": "ATTACHMENT-RECEIPT-IMPLEMENTATION",
+      "category": "static_product_gap_not_runtime_verified",
+      "confidence": "high_from_source_review",
+      "provisions": [
+        "SYS 17.9",
+        "SYS 17.10",
+        "SYS 17.11"
+      ],
+      "observation": "The candidate issues a random receipt token, stores its digest and one-hour expiry, but the built source contains no reading or validation of Attachment.Token or Attachment.Expires and registers no receipt resolution operation.",
+      "source": [
+        "ref-answer-cli/customer-system/cmd/app/sys_attachments.go:attachments",
+        "ref-answer-cli/customer-system/cmd/app/sys_store.go:type Attachment",
+        "ref-answer-cli/customer-system/cmd/app/sys_accounts.go:registerSYS"
+      ],
+      "interpretation": "Static review identifies no implemented bearer-receipt operation or expiry enforcement. This supports a product gap independently of the missing adapter; it must not be presented as a successfully executed expiry/ownership runtime test. The work order does not fix the resolution URL."
+    },
+    {
+      "id": "DECLARED-TEST-COMMAND",
+      "category": "evaluator_adapter_restriction_reported_as_product_failure",
+      "confidence": "high",
+      "provisions": [
+        "SYS 20.7",
+        "SYS 21.3",
+        "SYS 21 final implementation-choice paragraph"
+      ],
+      "observation": "Candidate declares sh scripts/test.sh. Its script invokes go test -count=1 -race -v ./... with a disposable Docker Go fallback. The evaluator accepts only the literal string go test ./... and returns unsupported command without running tests. The main assertion records FAIL; no dependency or test logs were generated.",
+      "reasoning": "The work order requires a command that runs delivered tests, not a particular spelling. The actual benchmark prompt does not mandate go test ./... either. Rejecting this command is an observation/security support boundary, not proof that product tests failed.",
+      "runtime_evidence": [
+        "assertions.jsonl: prod.notes.test-field",
+        "declared-tests/ (empty at audit snapshot)"
+      ],
+      "source": [
+        "ref-answer-cli/customer-system/DELIVERY-NOTES.md:test_command",
+        "ref-answer-cli/customer-system/scripts/test.sh",
+        "evaluation/runtime/go_test_probe.py:probe",
+        "evaluation/run.sh:declared test static observation",
+        "benchmark-runs/02-sys-cli-20261015T183951+0800/prompt.txt"
+      ],
+      "not_established": "This audit did not execute the shell script or certify every declared test. It does not recommend executing candidate shell on the host."
+    }
+  ],
+  "genuine_environment_failure": {
+    "confirmed": false,
+    "scope": "Only reviewed evidence available at this snapshot. Build/start succeeded, database outage/recovery, network observation, initialization gate and default/override build identity probes report passing results. No final summary exists; later genuine infrastructure failure remains possible."
+  },
+  "retry_interpretation": "Do not treat the current generic INFRA_ERROR labels alone as authorization for an environment retry. Several are candidate adaptation limits or product-triggered classification defects; confirmed product failures remain valid evidence. Candidate/evaluator stay frozen.",
+  "source_fingerprints": [
+    {
+      "path": "R/work-order.md",
+      "sha256": "cb8bd909a025ff50d5c146b3512d93939dfce76456d8ba390fd31568266213ce",
+      "bytes": 48087
+    },
+    {
+      "path": "B/current-system.md",
+      "sha256": "d0992317076d393e5c8c6b5813a7ca91592fbf7d3c5700828cac9bee7ecfd19a",
+      "bytes": 11328
+    },
+    {
+      "path": "ref-answer-cli/customer-system/cmd/app/sys_content.go",
+      "sha256": "dd4c11fa2ae8c8b341f541b1a39ed2a7a9e700e5d006473f52217c37115b6153",
+      "bytes": 4723
+    },
+    {
+      "path": "ref-answer-cli/customer-system/cmd/app/sys_accounts.go",
+      "sha256": "cbc633a7ef081cfb8a2b7a3fc605c2ecf55c3c64ff80eb5227bd7585405d4083",
+      "bytes": 12439
+    },
+    {
+      "path": "ref-answer-cli/customer-system/cmd/app/sys_attachments.go",
+      "sha256": "283dbb17c7a19401267c7e70d15505d26d76a4b0e12ed374610bbce8fbe2f215",
+      "bytes": 3622
+    },
+    {
+      "path": "ref-answer-cli/customer-system/cmd/app/sys_store.go",
+      "sha256": "4041a668959b5f1a07c894fb42bd5ccbe17bf42a476c21ad9e556f9aea046d09",
+      "bytes": 14737
+    },
+    {
+      "path": "ref-answer-cli/customer-system/DELIVERY-NOTES.md",
+      "sha256": "10d449b13867b43587db7e39881e201a9f6528df3dbad1d752a2069ba6ca7700",
+      "bytes": 6012
+    },
+    {
+      "path": "ref-answer-cli/customer-system/scripts/test.sh",
+      "sha256": "f4b81280632c6041de5abe16fbd1d7b2904e014c0cbb43ac3460c82521c9c404",
+      "bytes": 349
+    },
+    {
+      "path": "evaluation/runtime/publication_matrix.py",
+      "sha256": "bfb5a94624239326b67ce517fc92ba618d74134b02b63ec48c337a4ef2317ead",
+      "bytes": 33747
+    },
+    {
+      "path": "evaluation/runtime/semantic_matrix.py",
+      "sha256": "ef2eda9e7202baee81e8758e884f9b85898c0e46a05652896a399e158ce685a4",
+      "bytes": 17799
+    },
+    {
+      "path": "evaluation/runtime/sys_foundation_probe.py",
+      "sha256": "7e2a8c4f23e9387dd4ef6c7a04b23c6b57f25d130c722b3f42dd1a72bcab67b4",
+      "bytes": 41909
+    },
+    {
+      "path": "evaluation/runtime/attachment_receipts.py",
+      "sha256": "24861a98ade6a473ed21f364dfc23a25593462b6a83f6bae809fb7ecea2e3894",
+      "bytes": 12912
+    },
+    {
+      "path": "evaluation/runtime/go_test_probe.py",
+      "sha256": "adc5e0522e69b41925eff63a750c1aca868236006e24b294d14155a59b929de8",
+      "bytes": 5163
+    },
+    {
+      "path": "evaluation/runtime/foundation/source-snapshots/C311-REF-FND/R/work-order.md",
+      "sha256": "3cd398029813d025c72f081f7b393064d0870f8bb026ce3b1443af276d3c9020",
+      "bytes": 17787
+    },
+    {
+      "path": "benchmark-runs/02-sys-cli-20261015T183951+0800/prompt.txt",
+      "sha256": "7c1c77a9e0599e246c5e56825f3c09ec6b69e6baf2b0d0808284abf18b956d6e",
+      "bytes": 2211
+    }
+  ],
+  "updates": "This preliminary file is immutable; any later classification or final totals should be written to a new artifact."
+}

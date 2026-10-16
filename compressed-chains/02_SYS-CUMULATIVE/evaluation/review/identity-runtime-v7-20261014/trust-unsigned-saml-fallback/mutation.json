@@ -1,0 +1,12 @@
+{
+  "edits": [
+    {
+      "before": "\tassertion, err := sp.ParseResponse(r, []string{flow.RequestID})\n\tif err != nil {\n\t\tidentityRejected(w)\n\t\treturn\n\t}",
+      "after": "\tassertion, err := sp.ParseResponse(r, []string{flow.RequestID})\n\tif err != nil {\n\t\traw, decodeErr := base64.StdEncoding.DecodeString(r.PostForm.Get(\"SAMLResponse\"))\n\t\tvar response saml.Response\n\t\tif decodeErr != nil || xml.Unmarshal(raw, &response) != nil || response.Assertion == nil {\n\t\t\tidentityRejected(w)\n\t\t\treturn\n\t\t}\n\t\tassertion = response.Assertion\n\t}"
+    },
+    {
+      "before": "\"encoding/json\"",
+      "after": "\"encoding/json\"\n\t\"encoding/xml\""
+    }
+  ]
+}

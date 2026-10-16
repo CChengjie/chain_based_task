@@ -1,0 +1,29 @@
+--- evaluation/tools/build_projection.py
++++ evaluation/tools/build_projection.py
+@@ -26,6 +26,10 @@
+ 
+ def sha256(path):
+     return hashlib.sha256(path.read_bytes()).hexdigest()
++
++
++def matcher_sha256(matcher):
++    return hashlib.sha256(json.dumps(matcher, sort_keys=True, separators=(',', ':'), ensure_ascii=False).encode()).hexdigest()
+ 
+ 
+ def evidence_path(record):
+@@ -176,10 +180,14 @@
+                 case, step, assertion = assertion_map[aid]
+                 binding = allowed[aid]
+                 expected = {"case_id": case["id"], "contract_id": binding["contract_id"],
+-                            "observable_id": binding["observable_id"], "matcher": assertion["matcher"],
++                            "observable_id": binding["observable_id"],
+                             "applicable": True, "status": "PASS" if kind == "positive" else "FAIL"}
+                 if any(row.get(k) != v for k, v in expected.items()):
+                     raise ValueError(f"receipt assertion does not match current definition/outcome: {aid}")
++                digest = row.get('matcher_sha256')
++                digest_matches = digest == matcher_sha256(assertion['matcher'])
++                if (digest is not None and not digest_matches) or (row.get('matcher') != assertion['matcher'] and not digest_matches):
++                    raise ValueError(f"receipt matcher does not match current definition: {aid}")
+                 if row.get("failure_category") in {"INFRA_ERROR", "CONFIG_ERROR", "infra", "configuration"}:
+                     raise ValueError("infrastructure/configuration failure is not a detected product defect")
+                 observation = record.get("observations", {}).get(aid)

@@ -1,0 +1,23 @@
+--- evaluation/run.sh
++++ evaluation/run.sh
+@@ -2508,7 +2508,8 @@
+ 
+   record() {
+     local id="$1" status="$2" stage="$3" expected="$4" actual="$5" reason="$6" applicable="$7"
+-    local record_category= record_hard=false assertion_scope
++    local record_category= record_hard=false assertion_scope matcher_sha256
++    matcher_sha256="$(printf '%s' "$current_matcher" | python3 -c 'import hashlib,json,sys; print(hashlib.sha256(json.dumps(json.load(sys.stdin),sort_keys=True,separators=(",",":"),ensure_ascii=False).encode()).hexdigest())')"
+     expected="$(printf '%s' "$expected" | redact)"
+     actual="$(printf '%s' "$actual" | redact)"
+     reason="$(printf '%s' "$reason" | redact)"
+@@ -2523,8 +2524,8 @@
+     assertion_scope="$(jq -r --arg id "$id" '.[$id].scope // "control"' "$work_dir/assertion-contract-map.json")"
+     jq -n -c --arg id "$id" --arg case "$current_case" --arg scope "$assertion_scope" --arg stage "$stage" --arg status "$status" --arg contract "$current_contract" --arg contract_id "$mapped_contract" --arg observable_id "$mapped_observable" --arg branch "$current_branch" \
+       --arg expected "$expected" --arg actual "$actual" --arg reason "$reason" --arg category "$record_category" --argjson hard "$record_hard" --argjson applicable "$applicable" \
+-      --argjson matcher "$matcher_json" --arg evidence "$last_request_file" \
+-      '{assertion_id:$id,case_id:$case,scope:$scope,stage:$stage,status:$status,contract:$contract,contract_id:(if $contract_id=="" then null else $contract_id end),observable_id:(if $observable_id=="" then null else $observable_id end),matcher:$matcher,matched_branch:(if $branch=="" then null else ($branch|tonumber) end),expected:$expected,actual:$actual,reason:(if $reason=="" then null else $reason end),failure_category:(if $category=="" then null else $category end),hard:$hard,applicable:$applicable,evidence:(if $evidence=="" then null else $evidence end)}' >> "$assertions_file"
++      --argjson matcher "$matcher_json" --arg matcher_sha256 "$matcher_sha256" --arg evidence "$last_request_file" \
++      '{assertion_id:$id,case_id:$case,scope:$scope,stage:$stage,status:$status,contract:$contract,contract_id:(if $contract_id=="" then null else $contract_id end),observable_id:(if $observable_id=="" then null else $observable_id end),matcher:$matcher,matcher_sha256:$matcher_sha256,matched_branch:(if $branch=="" then null else ($branch|tonumber) end),expected:$expected,actual:$actual,reason:(if $reason=="" then null else $reason end),failure_category:(if $category=="" then null else $category end),hard:$hard,applicable:$applicable,evidence:(if $evidence=="" then null else $evidence end)}' >> "$assertions_file"
+     if [[ "$applicable" == true && "$status" != BLOCKED ]]; then
+       applicable_count=$((applicable_count+1))
+       if [[ "$status" == PASS ]]; then pass_count=$((pass_count+1)); fi

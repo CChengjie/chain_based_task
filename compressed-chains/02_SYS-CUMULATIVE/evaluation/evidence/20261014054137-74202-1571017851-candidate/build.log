@@ -1,0 +1,61 @@
+ Image c311-eval-20261014054137-74202-1571017851-candidate-application Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 874B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 491B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/alpine:3.20
+#3 DONE 0.0s
+
+#4 [internal] load metadata for docker.io/library/golang:1.23-alpine
+#4 DONE 0.0s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.0s
+
+#6 [build 1/5] FROM docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f
+#6 resolve docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f done
+#6 DONE 0.0s
+
+#7 [stage-1 1/2] FROM docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+#7 resolve docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc done
+#7 DONE 0.0s
+
+#8 [internal] load build context
+#8 transferring context: 6.85MB 0.1s done
+#8 DONE 0.1s
+
+#9 [build 5/5] RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w -X main.buildVersion=city311-development" -o /out/c311-ref-stage ./cmd/app
+#9 CACHED
+
+#10 [build 2/5] WORKDIR /src
+#10 CACHED
+
+#11 [build 3/5] COPY go.mod ./
+#11 CACHED
+
+#12 [build 4/5] COPY . .
+#12 CACHED
+
+#13 [stage-1 2/2] COPY --from=build /out/c311-ref-stage /usr/local/bin/c311-ref-stage
+#13 CACHED
+
+#14 exporting to image
+#14 exporting layers done
+#14 exporting manifest sha256:2ee83453d32c23648dcb2ebeb005b0347eaa89aa28db94f46751af0e7a6b8947 done
+#14 exporting config sha256:7975598ded8386ec7269745e05ba9378cc8ea73a9a8b8500a35528314e818c56 done
+#14 exporting attestation manifest sha256:29fbeb45e92bae3c810405043550efbfc3e3ddb77578d1b9d1667a885e77e7be done
+#14 exporting manifest list sha256:7299482bd107d183fc889c4668a8ff5a277aa16ab6d991d3b4eb211e6295bac4 done
+#14 naming to docker.io/library/c311-eval-20261014054137-74202-1571017851-candidate-application:latest done
+#14 unpacking to docker.io/library/c311-eval-20261014054137-74202-1571017851-candidate-application:latest done
+#14 DONE 0.1s
+
+#15 resolving provenance for metadata file
+#15 DONE 0.0s
+ Image c311-eval-20261014054137-74202-1571017851-candidate-application Built 
+time="2026-10-14T13:41:47+08:00" level=warning msg="a network with name c311-eval-20261014054137-74202-1571017851-candidate-city exists but was not created by compose.\nSet `external: true` to use an existing network"
+network c311-eval-20261014054137-74202-1571017851-candidate-city was found but has incorrect label com.docker.compose.network set to "" (expected: "city")

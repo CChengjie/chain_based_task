@@ -1,0 +1,74 @@
+{
+  "schema": "sys-python-case-bridge-v1",
+  "case_id": "SYS-IDENTITY-CONFIGURATION-CONCURRENCY",
+  "status": "pass",
+  "detail": "",
+  "failure_category": null,
+  "phase": "case_body",
+  "observations": [
+    {
+      "method": "POST",
+      "path": "/api/v1/session",
+      "status": 200,
+      "body_sha256": "9d33d0965e77f2980ef921ee525c65818f65511cfa6d2c1b2ee691e2cd8a1ce9"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/identity",
+      "status": 200,
+      "body_sha256": "83fb134f89b1de68e8e92016334e7dc668bde0cfb7b11e0dd2152be1423b508f"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/admin/identity",
+      "status": 428,
+      "body_sha256": "a83e6135a15cef9c173f873aef7738a2d0bbd3ea6df4ac0286c93b42fc7bc261"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/identity",
+      "status": 200,
+      "body_sha256": "83fb134f89b1de68e8e92016334e7dc668bde0cfb7b11e0dd2152be1423b508f"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/identity",
+      "status": 200,
+      "body_sha256": "83fb134f89b1de68e8e92016334e7dc668bde0cfb7b11e0dd2152be1423b508f"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/identity",
+      "status": 200,
+      "body_sha256": "87703132bafd56656c80adb564f6b0f70a2b2dbea7dc13d2d0db7e8e25790dd7"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/identity",
+      "status": 200,
+      "body_sha256": "87703132bafd56656c80adb564f6b0f70a2b2dbea7dc13d2d0db7e8e25790dd7"
+    }
+  ],
+  "source_binding": {
+    "task_id": "02_SYS-CUMULATIVE",
+    "workorder_sha256": "cb8bd909a025ff50d5c146b3512d93939dfce76456d8ba390fd31568266213ce"
+  },
+  "implementation_sha256": {
+    "evaluate.py": "734a0f22410e551acb568ea8406e6a2715923aff116c8545ec57ea3cbd799335",
+    "identity_cases.py": "9e979df5d6c120d72c7fc06614e9c6f6d712c64e80d03491c2005d89feba505f",
+    "service_cases.py": "79f9292fb33871785bcf9ef78fe1e3aa322b881f8dabaaf58a0ba22f677472d8",
+    "external_cases.py": "da62da9174c0a824b98f9e654c3a43a6033ce7485b8ceb8369d7c7c2e0f42f49",
+    "ops_cases.py": "2e7ea858ff00265831139523ca4b2b6d69074c5497e96e4af59fef2bd99dcfe5",
+    "runtime_fixture.py": "879d727aa52b8787204f4b06842e49e1f510ae1f4bb4c6f176b7512dcd0862f9",
+    "cases.json": "67fb9f0bec6fa63fb05402f49615c547438fc87821f1be478a9e7582560e16d8",
+    "identity-cases.json": "df12ee69f6aa86c4d204b67d41b89914b8a0417a30370a58c7cf8105129c5e99",
+    "service-cases.json": "7d5b0ede6fc0b30ebd6dac734ed7e280c3610f46d58147d4a4b9c9baccd02ced",
+    "external-cases.json": "f3dfdb8f4a41f37f0eb6728a2b3fa54745364e97166e94fc61a5d7c44c81494b",
+    "ops-cases.json": "c546ced94cbf2838cf3c82a150fec6c2faebdfc5d070d69378ba12a6d0c31958"
+  },
+  "partial_scope": {
+    "12.4": "tested",
+    "12.5": "tested"
+  },
+  "complete_semantic_coverage_certified": false
+}

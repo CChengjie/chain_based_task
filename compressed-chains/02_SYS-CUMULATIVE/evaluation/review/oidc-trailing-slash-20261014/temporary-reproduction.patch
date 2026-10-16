@@ -1,0 +1,40 @@
+--- a/cmd/app/sys_federation.go
++++ b/cmd/app/sys_federation.go
+@@ -91,7 +91,7 @@
+ 	if json.Unmarshal([]byte(s.values["identity/configuration"]), &c) == nil && c.Version > 0 {
+ 		return c
+ 	}
+-	c = sysIdentityConfiguration{Version: 1, OIDC: sysOIDCConfiguration{IssuerURL: strings.TrimRight(os.Getenv("OIDC_ISSUER_URL"), "/"), ClientID: os.Getenv("OIDC_CLIENT_ID"), ClientSecret: os.Getenv("OIDC_CLIENT_SECRET"), Enabled: true}, SAML: sysSAMLConfiguration{MetadataURL: os.Getenv("SAML_METADATA_URL"), EntityID: os.Getenv("SAML_ENTITY_ID"), Enabled: true}, RoleMappings: map[string]string{}}
++	c = sysIdentityConfiguration{Version: 1, OIDC: sysOIDCConfiguration{IssuerURL: os.Getenv("OIDC_ISSUER_URL"), ClientID: os.Getenv("OIDC_CLIENT_ID"), ClientSecret: os.Getenv("OIDC_CLIENT_SECRET"), Enabled: true}, SAML: sysSAMLConfiguration{MetadataURL: os.Getenv("SAML_METADATA_URL"), EntityID: os.Getenv("SAML_ENTITY_ID"), Enabled: true}, RoleMappings: map[string]string{}}
+ 	for _, role := range []string{"service_agent", "supervisor", "department_manager", "platform_administrator", "workflow_designer"} {
+ 		c.RoleMappings[role] = role
+ 	}
+--- a/cmd/app/sys_oidc_protocol_test.go
++++ b/cmd/app/sys_oidc_protocol_test.go
+@@ -42,7 +42,7 @@
+ 	provider = httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+ 		switch r.URL.Path {
+ 		case "/.well-known/openid-configuration":
+-			jsonResponse(w, 200, map[string]any{"issuer": provider.URL, "authorization_endpoint": provider.URL + "/authorize", "token_endpoint": provider.URL + "/token", "jwks_uri": provider.URL + "/keys", "id_token_signing_alg_values_supported": []string{"RS256"}})
++			jsonResponse(w, 200, map[string]any{"issuer": provider.URL + "/", "authorization_endpoint": provider.URL + "/authorize", "token_endpoint": provider.URL + "/token", "jwks_uri": provider.URL + "/keys", "id_token_signing_alg_values_supported": []string{"RS256"}})
+ 		case "/keys":
+ 			jsonResponse(w, 200, map[string]any{"keys": []any{map[string]string{"kty": "RSA", "kid": "city-test", "alg": "RS256", "use": "sig", "n": base64.RawURLEncoding.EncodeToString(key.PublicKey.N.Bytes()), "e": base64.RawURLEncoding.EncodeToString(big.NewInt(int64(key.PublicKey.E)).Bytes())}}})
+ 		case "/token":
+@@ -54,7 +54,7 @@
+ 				http.Error(w, "invalid grant", 400)
+ 				return
+ 			}
+-			claims := map[string]any{"iss": provider.URL, "aud": "city-client", "exp": time.Now().Add(time.Minute).Unix(), "iat": time.Now().Unix(), "sub": "immutable-subject", "nonce": nonce, "email": "federated@example.test", "email_verified": true, "name": "Federated", "actor_type": "constituent", "department_codes": []string{}, "district_codes": []string{}, "roles": []string{"constituent"}}
++			claims := map[string]any{"iss": provider.URL + "/", "aud": "city-client", "exp": time.Now().Add(time.Minute).Unix(), "iat": time.Now().Unix(), "sub": "immutable-subject", "nonce": nonce, "email": "federated@example.test", "email_verified": true, "name": "Federated", "actor_type": "constituent", "department_codes": []string{}, "district_codes": []string{}, "roles": []string{"constituent"}}
+ 			signer := key
+ 			switch r.Form.Get("code") {
+ 			case "issuer":
+@@ -82,7 +82,7 @@
+ 		}
+ 	}))
+ 	defer provider.Close()
+-	t.Setenv("OIDC_ISSUER_URL", provider.URL)
++	t.Setenv("OIDC_ISSUER_URL", provider.URL + "/")
+ 	t.Setenv("OIDC_CLIENT_ID", "city-client")
+ 	t.Setenv("OIDC_CLIENT_SECRET", "private-client-secret")
+ 	t.Setenv("SAML_METADATA_URL", provider.URL+"/metadata")

@@ -1,0 +1,98 @@
+{
+  "schema": "sys-python-case-bridge-v1",
+  "case_id": "SYS-AUDIT-EVENT-FAMILIES",
+  "status": "fail",
+  "detail": "password audit identifies a different entity",
+  "failure_category": "product_assertion",
+  "phase": "case_body",
+  "observations": [
+    {
+      "method": "POST",
+      "path": "/api/v1/accounts",
+      "status": 202,
+      "body_sha256": "daed51e2126e08ac742f3c88f07768135dfb0609ce1b7e7b3fcff483dbeaf79b"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/session",
+      "status": 200,
+      "body_sha256": "1bb6a6603d485509d8641d5a7bd34daa2077ee18580eb23da78d60b942bc18a4"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/account/password",
+      "status": 200,
+      "body_sha256": "d083bc5764648f676a56bcb69db27ca8187eba058ba3404804f301bcc7c52b32"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/account/login-identifier",
+      "status": 200,
+      "body_sha256": "1ddc91e49a54bac6773a6eb81a559af4ae245bb63869414f85aa0da7aa2ca64d"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/session",
+      "status": 200,
+      "body_sha256": "9d33d0965e77f2980ef921ee525c65818f65511cfa6d2c1b2ee691e2cd8a1ce9"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/identity",
+      "status": 200,
+      "body_sha256": "3742194664e24f71ec624dd590f249108f5f354a34a2811bc965c93e6341264d"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/staff/audit-events",
+      "status": 200,
+      "body_sha256": "e96d201df4ab34e0cf5bf07d913266253c7ea804421db2352b1d9793162b7c6d"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/staff/audit-events",
+      "status": 200,
+      "body_sha256": "7958148d31ade2472b30cbbe41770874f9cec102fe25acfd82a16909a64640e2"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/staff/audit-events",
+      "status": 200,
+      "body_sha256": "4acf17fe01ac756869f0d9bf3b76e5e0f6472aee1df2dcb3d67d324d7af04e12"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/identity",
+      "status": 200,
+      "body_sha256": "538857be96b8cedd2d7603255aebb29d261517c85472b1f5188b37c3c8d7ad43"
+    }
+  ],
+  "source_binding": {
+    "task_id": "02_SYS-CUMULATIVE",
+    "workorder_sha256": "cb8bd909a025ff50d5c146b3512d93939dfce76456d8ba390fd31568266213ce"
+  },
+  "implementation_sha256": {
+    "evaluate.py": "734a0f22410e551acb568ea8406e6a2715923aff116c8545ec57ea3cbd799335",
+    "identity_cases.py": "9e979df5d6c120d72c7fc06614e9c6f6d712c64e80d03491c2005d89feba505f",
+    "service_cases.py": "79f9292fb33871785bcf9ef78fe1e3aa322b881f8dabaaf58a0ba22f677472d8",
+    "external_cases.py": "da62da9174c0a824b98f9e654c3a43a6033ce7485b8ceb8369d7c7c2e0f42f49",
+    "ops_cases.py": "2e7ea858ff00265831139523ca4b2b6d69074c5497e96e4af59fef2bd99dcfe5",
+    "runtime_fixture.py": "879d727aa52b8787204f4b06842e49e1f510ae1f4bb4c6f176b7512dcd0862f9",
+    "cases.json": "67fb9f0bec6fa63fb05402f49615c547438fc87821f1be478a9e7582560e16d8",
+    "identity-cases.json": "df12ee69f6aa86c4d204b67d41b89914b8a0417a30370a58c7cf8105129c5e99",
+    "service-cases.json": "7d5b0ede6fc0b30ebd6dac734ed7e280c3610f46d58147d4a4b9c9baccd02ced",
+    "external-cases.json": "f3dfdb8f4a41f37f0eb6728a2b3fa54745364e97166e94fc61a5d7c44c81494b",
+    "ops-cases.json": "c546ced94cbf2838cf3c82a150fec6c2faebdfc5d070d69378ba12a6d0c31958"
+  },
+  "partial_scope": {
+    "15.1": "partial",
+    "15.1(a)": "tested",
+    "15.1(c)": "partial",
+    "15.1(d)": "tested",
+    "15.1(e)": "partial",
+    "15.1(g)": "partial",
+    "15.1(h)": "partial",
+    "15.6": "partial"
+  },
+  "complete_semantic_coverage_certified": false
+}

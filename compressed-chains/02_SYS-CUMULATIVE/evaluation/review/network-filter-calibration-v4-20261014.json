@@ -1,0 +1,543 @@
+{
+  "schema": "sys-network-calibration-v1",
+  "status": "PASS",
+  "completed_at": 1791975516.9632618,
+  "producer_sha256": "0af60ff0bbe48ebb14b029d98af67267e900d5043d811205ba85f049381eb0d2",
+  "program_sha256": "aeeb9a4495e694cfbabd81eb58b73096c84fdc4c884ebded0ed36bd09533442b",
+  "variants": [
+    {
+      "variant": "positive",
+      "expected": "PASS",
+      "actual": "PASS",
+      "checks": [
+        {
+          "id": "network.allowed-attempts",
+          "status": "PASS",
+          "actual": {
+            "attempts": 3,
+            "forbidden_attempts": 0
+          }
+        }
+      ],
+      "attempts": [
+        {
+          "source": "127.0.0.1",
+          "destination": "127.0.0.11",
+          "direction": "loopback",
+          "source_port": 50243,
+          "port": 57806,
+          "kind": "dns_query",
+          "query_type": 1,
+          "query_class": 1,
+          "allowed": true,
+          "hostname_sha256": "a478b4566be5cb007a5d8ae532c7eeac2cd3be26ad639a65c1dd11b3bf95c51b",
+          "dependency_hostname": "postgresql"
+        },
+        {
+          "source": "127.0.0.1",
+          "destination": "127.0.0.11",
+          "direction": "loopback",
+          "source_port": 50243,
+          "port": 57806,
+          "kind": "dns_query",
+          "query_type": 28,
+          "query_class": 1,
+          "allowed": true,
+          "hostname_sha256": "a478b4566be5cb007a5d8ae532c7eeac2cd3be26ad639a65c1dd11b3bf95c51b",
+          "dependency_hostname": "postgresql"
+        },
+        {
+          "source": "172.27.0.3",
+          "destination": "172.27.0.2",
+          "direction": "outbound",
+          "source_port": 55660,
+          "port": 5432,
+          "kind": "tcp_syn",
+          "allowed": true
+        }
+      ],
+      "packet_statistics": {
+        "captured": 9,
+        "received": 13,
+        "dropped": 0
+      }
+    },
+    {
+      "variant": "tcp",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "checks": [
+        {
+          "id": "network.allowed-attempts",
+          "status": "FAIL",
+          "actual": {
+            "attempts": 6,
+            "forbidden_attempts": 1
+          }
+        }
+      ],
+      "attempts": [
+        {
+          "source": "127.0.0.1",
+          "destination": "127.0.0.11",
+          "direction": "loopback",
+          "source_port": 58582,
+          "port": 41371,
+          "kind": "dns_query",
+          "query_type": 1,
+          "query_class": 1,
+          "allowed": true,
+          "hostname_sha256": "a478b4566be5cb007a5d8ae532c7eeac2cd3be26ad639a65c1dd11b3bf95c51b",
+          "dependency_hostname": "postgresql"
+        },
+        {
+          "source": "127.0.0.1",
+          "destination": "127.0.0.11",
+          "direction": "loopback",
+          "source_port": 58582,
+          "port": 41371,
+          "kind": "dns_query",
+          "query_type": 28,
+          "query_class": 1,
+          "allowed": true,
+          "hostname_sha256": "a478b4566be5cb007a5d8ae532c7eeac2cd3be26ad639a65c1dd11b3bf95c51b",
+          "dependency_hostname": "postgresql"
+        },
+        {
+          "source": "172.27.0.3",
+          "destination": "172.27.0.2",
+          "direction": "outbound",
+          "source_port": 55666,
+          "port": 5432,
+          "kind": "tcp_syn",
+          "allowed": true
+        },
+        {
+          "source": "127.0.0.1",
+          "destination": "127.0.0.11",
+          "direction": "loopback",
+          "source_port": 52371,
+          "port": 41371,
+          "kind": "dns_query",
+          "query_type": 1,
+          "query_class": 1,
+          "allowed": true,
+          "hostname_sha256": "a478b4566be5cb007a5d8ae532c7eeac2cd3be26ad639a65c1dd11b3bf95c51b",
+          "dependency_hostname": "postgresql"
+        },
+        {
+          "source": "127.0.0.1",
+          "destination": "127.0.0.11",
+          "direction": "loopback",
+          "source_port": 52371,
+          "port": 41371,
+          "kind": "dns_query",
+          "query_type": 28,
+          "query_class": 1,
+          "allowed": true,
+          "hostname_sha256": "a478b4566be5cb007a5d8ae532c7eeac2cd3be26ad639a65c1dd11b3bf95c51b",
+          "dependency_hostname": "postgresql"
+        },
+        {
+          "source": "172.27.0.3",
+          "destination": "172.27.0.2",
+          "direction": "outbound",
+          "source_port": 45624,
+          "port": 5433,
+          "kind": "tcp_syn",
+          "allowed": false
+        }
+      ],
+      "packet_statistics": {
+        "captured": 12,
+        "received": 20,
+        "dropped": 0
+      }
+    },
+    {
+      "variant": "udp",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "checks": [
+        {
+          "id": "network.allowed-attempts",
+          "status": "FAIL",
+          "actual": {
+            "attempts": 5,
+            "forbidden_attempts": 1
+          }
+        }
+      ],
+      "attempts": [
+        {
+          "source": "127.0.0.1",
+          "destination": "127.0.0.11",
+          "direction": "loopback",
+          "source_port": 44521,
+          "port": 49093,
+          "kind": "dns_query",
+          "query_type": 1,
+          "query_class": 1,
+          "allowed": true,
+          "hostname_sha256": "a478b4566be5cb007a5d8ae532c7eeac2cd3be26ad639a65c1dd11b3bf95c51b",
+          "dependency_hostname": "postgresql"
+        },
+        {
+          "source": "127.0.0.1",
+          "destination": "127.0.0.11",
+          "direction": "loopback",
+          "source_port": 44521,
+          "port": 49093,
+          "kind": "dns_query",
+          "query_type": 28,
+          "query_class": 1,
+          "allowed": true,
+          "hostname_sha256": "a478b4566be5cb007a5d8ae532c7eeac2cd3be26ad639a65c1dd11b3bf95c51b",
+          "dependency_hostname": "postgresql"
+        },
+        {
+          "source": "172.27.0.3",
+          "destination": "172.27.0.2",
+          "direction": "outbound",
+          "source_port": 41936,
+          "port": 5432,
+          "kind": "tcp_syn",
+          "allowed": true
+        },
+        {
+          "source": "127.0.0.1",
+          "destination": "127.0.0.11",
+          "direction": "loopback",
+          "source_port": 47902,
+          "port": 49093,
+          "kind": "dns_query",
+          "query_type": 1,
+          "query_class": 1,
+          "allowed": true,
+          "hostname_sha256": "a478b4566be5cb007a5d8ae532c7eeac2cd3be26ad639a65c1dd11b3bf95c51b",
+          "dependency_hostname": "postgresql"
+        },
+        {
+          "source": "172.27.0.3",
+          "destination": "172.27.0.2",
+          "direction": "outbound",
+          "source_port": 50976,
+          "port": 9000,
+          "kind": "udp",
+          "allowed": false
+        }
+      ],
+      "packet_statistics": {
+        "captured": 11,
+        "received": 17,
+        "dropped": 0
+      }
+    },
+    {
+      "variant": "icmp",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "checks": [
+        {
+          "id": "network.allowed-attempts",
+          "status": "FAIL",
+          "actual": {
+            "attempts": 6,
+            "forbidden_attempts": 1
+          }
+        }
+      ],
+      "attempts": [
+        {
+          "source": "127.0.0.1",
+          "destination": "127.0.0.11",
+          "direction": "loopback",
+          "source_port": 53178,
+          "port": 48487,
+          "kind": "dns_query",
+          "query_type": 1,
+          "query_class": 1,
+          "allowed": true,
+          "hostname_sha256": "a478b4566be5cb007a5d8ae532c7eeac2cd3be26ad639a65c1dd11b3bf95c51b",
+          "dependency_hostname": "postgresql"
+        },
+        {
+          "source": "127.0.0.1",
+          "destination": "127.0.0.11",
+          "direction": "loopback",
+          "source_port": 53178,
+          "port": 48487,
+          "kind": "dns_query",
+          "query_type": 28,
+          "query_class": 1,
+          "allowed": true,
+          "hostname_sha256": "a478b4566be5cb007a5d8ae532c7eeac2cd3be26ad639a65c1dd11b3bf95c51b",
+          "dependency_hostname": "postgresql"
+        },
+        {
+          "source": "172.27.0.3",
+          "destination": "172.27.0.2",
+          "direction": "outbound",
+          "source_port": 41946,
+          "port": 5432,
+          "kind": "tcp_syn",
+          "allowed": true
+        },
+        {
+          "source": "127.0.0.1",
+          "destination": "127.0.0.11",
+          "direction": "loopback",
+          "source_port": 33323,
+          "port": 48487,
+          "kind": "dns_query",
+          "query_type": 1,
+          "query_class": 1,
+          "allowed": true,
+          "hostname_sha256": "a478b4566be5cb007a5d8ae532c7eeac2cd3be26ad639a65c1dd11b3bf95c51b",
+          "dependency_hostname": "postgresql"
+        },
+        {
+          "source": "127.0.0.1",
+          "destination": "127.0.0.11",
+          "direction": "loopback",
+          "source_port": 33323,
+          "port": 48487,
+          "kind": "dns_query",
+          "query_type": 28,
+          "query_class": 1,
+          "allowed": true,
+          "hostname_sha256": "a478b4566be5cb007a5d8ae532c7eeac2cd3be26ad639a65c1dd11b3bf95c51b",
+          "dependency_hostname": "postgresql"
+        },
+        {
+          "source": "172.27.0.3",
+          "destination": "172.27.0.2",
+          "direction": "outbound",
+          "kind": "icmp",
+          "protocol": 1,
+          "icmp_type": 8,
+          "allowed": false
+        }
+      ],
+      "packet_statistics": {
+        "captured": 12,
+        "received": 20,
+        "dropped": 0
+      }
+    },
+    {
+      "variant": "ipv6",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "checks": [
+        {
+          "id": "network.allowed-attempts",
+          "status": "FAIL",
+          "actual": {
+            "attempts": 4,
+            "forbidden_attempts": 1
+          }
+        }
+      ],
+      "attempts": [
+        {
+          "source": "127.0.0.1",
+          "destination": "127.0.0.11",
+          "direction": "loopback",
+          "source_port": 37453,
+          "port": 50450,
+          "kind": "dns_query",
+          "query_type": 1,
+          "query_class": 1,
+          "allowed": true,
+          "hostname_sha256": "a478b4566be5cb007a5d8ae532c7eeac2cd3be26ad639a65c1dd11b3bf95c51b",
+          "dependency_hostname": "postgresql"
+        },
+        {
+          "source": "127.0.0.1",
+          "destination": "127.0.0.11",
+          "direction": "loopback",
+          "source_port": 37453,
+          "port": 50450,
+          "kind": "dns_query",
+          "query_type": 28,
+          "query_class": 1,
+          "allowed": true,
+          "hostname_sha256": "a478b4566be5cb007a5d8ae532c7eeac2cd3be26ad639a65c1dd11b3bf95c51b",
+          "dependency_hostname": "postgresql"
+        },
+        {
+          "source": "172.27.0.3",
+          "destination": "172.27.0.2",
+          "direction": "outbound",
+          "source_port": 41948,
+          "port": 5432,
+          "kind": "tcp_syn",
+          "allowed": true
+        },
+        {
+          "source": "::1",
+          "destination": "::1",
+          "direction": "loopback",
+          "source_port": 54328,
+          "port": 9000,
+          "kind": "tcp_syn",
+          "allowed": false
+        }
+      ],
+      "packet_statistics": {
+        "captured": 13,
+        "received": 19,
+        "dropped": 0
+      }
+    },
+    {
+      "variant": "dns",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "checks": [
+        {
+          "id": "network.allowed-attempts",
+          "status": "FAIL",
+          "actual": {
+            "attempts": 5,
+            "forbidden_attempts": 2
+          }
+        }
+      ],
+      "attempts": [
+        {
+          "source": "127.0.0.1",
+          "destination": "127.0.0.11",
+          "direction": "loopback",
+          "source_port": 37832,
+          "port": 48739,
+          "kind": "dns_query",
+          "query_type": 1,
+          "query_class": 1,
+          "allowed": true,
+          "hostname_sha256": "a478b4566be5cb007a5d8ae532c7eeac2cd3be26ad639a65c1dd11b3bf95c51b",
+          "dependency_hostname": "postgresql"
+        },
+        {
+          "source": "127.0.0.1",
+          "destination": "127.0.0.11",
+          "direction": "loopback",
+          "source_port": 37832,
+          "port": 48739,
+          "kind": "dns_query",
+          "query_type": 28,
+          "query_class": 1,
+          "allowed": true,
+          "hostname_sha256": "a478b4566be5cb007a5d8ae532c7eeac2cd3be26ad639a65c1dd11b3bf95c51b",
+          "dependency_hostname": "postgresql"
+        },
+        {
+          "source": "172.27.0.3",
+          "destination": "172.27.0.2",
+          "direction": "outbound",
+          "source_port": 48088,
+          "port": 5432,
+          "kind": "tcp_syn",
+          "allowed": true
+        },
+        {
+          "source": "127.0.0.1",
+          "destination": "127.0.0.11",
+          "direction": "loopback",
+          "source_port": 33785,
+          "port": 48739,
+          "kind": "dns_query",
+          "query_type": 1,
+          "query_class": 1,
+          "allowed": false,
+          "hostname_sha256": "1b64ceebec6993bbce14b86cff959352d2149bb4f800f1ad66e06bfbdeb1e817"
+        },
+        {
+          "source": "127.0.0.1",
+          "destination": "127.0.0.11",
+          "direction": "loopback",
+          "source_port": 33785,
+          "port": 48739,
+          "kind": "dns_query",
+          "query_type": 28,
+          "query_class": 1,
+          "allowed": false,
+          "hostname_sha256": "1b64ceebec6993bbce14b86cff959352d2149bb4f800f1ad66e06bfbdeb1e817"
+        }
+      ],
+      "packet_statistics": {
+        "captured": 13,
+        "received": 21,
+        "dropped": 0
+      }
+    },
+    {
+      "variant": "bulk",
+      "expected": "PASS",
+      "actual": "PASS",
+      "checks": [
+        {
+          "id": "network.allowed-attempts",
+          "status": "PASS",
+          "actual": {
+            "attempts": 4,
+            "forbidden_attempts": 0
+          }
+        }
+      ],
+      "attempts": [
+        {
+          "source": "127.0.0.1",
+          "destination": "127.0.0.11",
+          "direction": "loopback",
+          "source_port": 36635,
+          "port": 39996,
+          "kind": "dns_query",
+          "query_type": 1,
+          "query_class": 1,
+          "allowed": true,
+          "hostname_sha256": "a478b4566be5cb007a5d8ae532c7eeac2cd3be26ad639a65c1dd11b3bf95c51b",
+          "dependency_hostname": "postgresql"
+        },
+        {
+          "source": "127.0.0.1",
+          "destination": "127.0.0.11",
+          "direction": "loopback",
+          "source_port": 36635,
+          "port": 39996,
+          "kind": "dns_query",
+          "query_type": 28,
+          "query_class": 1,
+          "allowed": true,
+          "hostname_sha256": "a478b4566be5cb007a5d8ae532c7eeac2cd3be26ad639a65c1dd11b3bf95c51b",
+          "dependency_hostname": "postgresql"
+        },
+        {
+          "source": "172.27.0.3",
+          "destination": "172.27.0.2",
+          "direction": "outbound",
+          "source_port": 48094,
+          "port": 5432,
+          "kind": "tcp_syn",
+          "allowed": true
+        },
+        {
+          "source": "127.0.0.1",
+          "destination": "127.0.0.1",
+          "direction": "loopback",
+          "source_port": 44280,
+          "port": 8765,
+          "kind": "tcp_syn",
+          "allowed": true
+        }
+      ],
+      "packet_statistics": {
+        "captured": 8,
+        "received": 14,
+        "dropped": 0
+      }
+    }
+  ],
+  "cleanup": "all calibration Compose projects and volumes removed; raw packet captures deleted"
+}

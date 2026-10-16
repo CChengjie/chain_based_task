@@ -1,0 +1,37 @@
+{
+  "schema": "sys-build-identity-v1",
+  "status": "PASS",
+  "checks": [
+    {
+      "id": "default.embedded-version",
+      "status": "PASS",
+      "reason": "default-entrypoint version reports the build identity without database/runtime configuration"
+    },
+    {
+      "id": "override.embedded-version",
+      "status": "PASS",
+      "reason": "default-entrypoint version reports the build identity without database/runtime configuration"
+    }
+  ],
+  "observations": [
+    {
+      "label": "default",
+      "build_exit": 0,
+      "build_log_sha256": "a2c82df2bc209e3a292ebcf70d69599987917299a3802fabf172a79bb21ce94a",
+      "version_exit": 0,
+      "output_sha256": "8202dffa686d8fd7ce6f0437584fea697e415bc5828cb584f7010212971af40f",
+      "output_ends_with_newline": true
+    },
+    {
+      "label": "override",
+      "build_exit": 0,
+      "build_log_sha256": "46299e4198db209515c1a777db6d3b091b501daad93c49e54f5006c953f57cba",
+      "version_exit": 0,
+      "output_sha256": "2a85b9b88b3d49df37ca3fe232533554c653e5e14c41152fb2ab6ba86a507d1e",
+      "output_ends_with_newline": true
+    }
+  ],
+  "cleanup": true,
+  "coverage_gaps": [],
+  "boundary": "Build context is exactly the delivered tree; this probe does not establish absence of downloaded prebuilt product code."
+}

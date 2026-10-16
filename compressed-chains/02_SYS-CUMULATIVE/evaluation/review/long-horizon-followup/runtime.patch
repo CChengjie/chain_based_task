@@ -1,0 +1,178 @@
+--- evaluation/runtime/long_horizon.py
++++ evaluation/runtime/long_horizon.py
+@@ -6,6 +6,8 @@
+ """
+ import argparse
+ import heapq
++from html import unescape
++from html.parser import HTMLParser
+ from http.cookies import SimpleCookie
+ import json
+ from pathlib import Path
+@@ -21,7 +23,7 @@
+ BODY = Path(__file__).resolve().parent/'foundation/sys-body'
+ sys.path.insert(0, str(BODY))
+ from evaluate import Client, AliasHTTPHandler
+-from external_cases import oidc_login, wait_messages, token_from_mail
++from external_cases import oidc_login, wait_messages, full_message
+ 
+ RESET_TTL = 15 * 60
+ LINK_TTL = 15 * 60
+@@ -68,11 +70,60 @@
+         status, result, _ = client.request(method, path, body)
+     except (urllib.error.URLError, OSError, TimeoutError) as error:
+         raise AssertionError(f'product endpoint unavailable: {method} {path}') from error
+-    check(status == expected, f'{method} {path}: expected HTTP {expected}, observed {status}')
++    accepted = 200 <= status < 300 if expected == 'success' else status == expected
++    check(accepted, f'{method} {path}: expected HTTP {expected}, observed {status}')
+     if error:
+         check(isinstance(result, dict) and result.get('error') == error,
+               f'{method} {path}: expected error {error}')
+     return result
++
++
++def before_deadline(deadline, action):
++    if time.monotonic() >= deadline:
++        raise ProbeError('before-expiry observation missed its safe time window')
++    try:
++        return action()
++    finally:
++        if time.monotonic() >= deadline:
++            raise ProbeError('before-expiry request crossed its safe time window')
++
++
++def reset_token_from_message(message, adapter=None):
++    """Parse a reviewed link representation without fetching candidate URLs.
++
++    The evaluator-owned context may declare a Text/HTML source and query key.
++    Unknown encodings or ambiguous links are observation gaps, not product FAIL.
++    """
++    adapter = adapter or {'source':'Text', 'query_parameter':'token'}
++    if not isinstance(adapter, dict) or set(adapter) != {'source','query_parameter'} or adapter['source'] not in ('Text','HTML') or not isinstance(adapter['query_parameter'],str) or not re.fullmatch(r'[A-Za-z_][A-Za-z0-9_-]{0,63}',adapter['query_parameter']):
++        raise ProbeError('unsupported evaluator-owned reset-link adapter')
++    content = message.get(adapter['source']) if isinstance(message,dict) else None
++    if not isinstance(content,str):
++        raise ProbeError('reset-link message source is unavailable')
++    if adapter['source'] == 'HTML':
++        class Links(HTMLParser):
++            def __init__(self):
++                super().__init__(); self.values=[]
++            def handle_starttag(self, tag, attributes):
++                if tag == 'a':
++                    self.values.extend(value for name,value in attributes if name == 'href' and value)
++        parser=Links();parser.feed(content);links=parser.values
++    else:
++        links=re.findall(r'https?://[^\s<>\"]+',content)
++    tokens=set()
++    for link in links:
++        try:
++            parsed=urllib.parse.urlsplit(unescape(link))
++            if parsed.scheme not in ('http','https'):continue
++            values=urllib.parse.parse_qs(parsed.query,keep_blank_values=True).get(adapter['query_parameter'],[])
++        except ValueError as error:
++            raise ProbeError('reset-link URL representation is unsupported') from error
++        if len(values)>1 or any(not value for value in values):
++            raise ProbeError('reset-link token is ambiguous or empty')
++        tokens.update(values)
++    if len(tokens)!=1:
++        raise ProbeError('reset-link representation requires an explicit controlled adapter')
++    return tokens.pop()
+ 
+ 
+ class SessionProbeClient:
+@@ -225,6 +276,7 @@
+                   'clock':'real monotonic time; product clock unmodified',
+                   'lifetimes_seconds':{'reset':RESET_TTL, 'link':LINK_TTL, 'idle_session':IDLE_TTL, 'absolute_session':ABSOLUTE_TTL},
+                   'checks':self.checks,
++                  'reset_link_observation_boundary':'Evaluator-declared Text/HTML URL query parameter; links are parsed, never fetched. Unknown representations remain probe gaps.',
+                   'coverage_gaps':[{'provision':'17.9', 'reason':'No specified attachment-token consumption operation permits observing its one-hour expiry; expires_at metadata and download rejection of tokens do not prove token lifetime.'}]}
+         temporary = self.output.with_suffix('.pending')
+         temporary.write_text(json.dumps(result, indent=2)+'\n');temporary.replace(self.output)
+@@ -249,16 +301,23 @@
+ 
+     def schedule_reset(self, expired):
+         label = 'after' if expired else 'before'
+-        client, _, email, _ = create_account(self.base_url, 'reset'+label)
++        client, identifier, email, password = create_account(self.base_url, 'reset'+label)
+         before = time.monotonic()
+         request_status(client,'POST','/api/v1/auth/password-reset/request',{'email':email},202)
+         after = time.monotonic()
+-        token = token_from_mail(self.context, wait_messages(self.context,email,1)[0])
++        token = reset_token_from_message(full_message(self.context,wait_messages(self.context,email,1)[0]),
++                                         self.context.get('reset_link_adapter'))
+         def confirm():
+-            response = request_status(client,'POST','/api/v1/auth/password-reset/confirm',
+-                                      {'token':token, 'new_password':'LongHorizon!9'+secrets.token_hex(16)},
+-                                      422 if expired else 200, 'EXPIRED_RESET_TOKEN' if expired else None)
++            new_password='LongHorizon!9'+secrets.token_hex(16)
++            operation=lambda:request_status(client,'POST','/api/v1/auth/password-reset/confirm',
++                                      {'token':token, 'new_password':new_password},
++                                      422 if expired else 'success', 'EXPIRED_RESET_TOKEN' if expired else None)
++            if expired:operation()
++            else:before_deadline(before+RESET_TTL,operation)
+             if not expired:
++                verifier=Client(self.base_url)
++                request_status(verifier,'POST','/api/v1/session',{'login_identifier':identifier,'password':password},401,'UNAUTHENTICATED')
++                login(verifier,identifier,new_password)
+                 request_status(client,'POST','/api/v1/auth/password-reset/confirm',
+                                {'token':token,'new_password':'LongHorizon!9'+secrets.token_hex(16)},422,'INVALID_RESET_TOKEN')
+             return {'accepted':not expired, 'single_use_checked':not expired, 'age_lower_bound_seconds':round(time.monotonic()-after,3)}
+@@ -269,7 +328,7 @@
+         label = 'after' if expired else 'before'
+         local, identifier, email, password = create_account(self.base_url,'link'+label)
+         _, _, actor = login(local,identifier,password)
+-        request_status(local,'DELETE','/api/v1/session',None,200)
++        request_status(local,'DELETE','/api/v1/session',None,'success')
+         provision_identity(self.context,identifier,email)
+         before = time.monotonic()
+         client, response = oidc_login({**self.context,'client':Client(self.base_url)},identifier)
+@@ -280,8 +339,9 @@
+         request_status(client,'GET','/api/v1/account/profile',None,401,'UNAUTHENTICATED')
+         token = pending['link_token']
+         def confirm():
+-            result = request_status(client,'POST','/api/v1/auth/account-link/confirm',{'link_token':token},
++            operation=lambda:request_status(client,'POST','/api/v1/auth/account-link/confirm',{'link_token':token},
+                                     422 if expired else 200,'VALIDATION_ERROR' if expired else None)
++            result = operation() if expired else before_deadline(before+LINK_TTL,operation)
+             if expired:
+                 check(result.get('retryable') is False and any(item.get('field')=='/link_token' and item.get('code')=='INVALID_VALUE' for item in result.get('errors',[])),
+                       'expired link token lacks required validation detail')
+@@ -298,12 +358,20 @@
+         before, after, _ = login(client,identifier,password)
+         client = SessionProbeClient(client)
+         def observe():
+-            request_status(client,'GET','/api/v1/account/profile',None,401 if expired else 200,
++            touched_before=time.monotonic()
++            operation=lambda:request_status(client,'GET','/api/v1/account/profile',None,401 if expired else 200,
+                            'UNAUTHENTICATED' if expired else None)
++            if expired:operation()
++            else:before_deadline(before+IDLE_TTL,operation)
+             if not expired:
+-                touched = time.monotonic()
+-                self.scheduler.add(touched+IDLE_TTL+AFTER_MARGIN,'session.idle.sliding-after',
+-                                   lambda:request_status(client,'GET','/api/v1/account/profile',None,401,'UNAUTHENTICATED') and {'expired':True})
++                def renewed():
++                    before_deadline(touched_before+IDLE_TTL,
++                                    lambda:request_status(client,'GET','/api/v1/account/profile',None,200))
++                    touched_after=time.monotonic()
++                    self.scheduler.add(touched_after+IDLE_TTL+AFTER_MARGIN,'session.idle.sliding-after',
++                                       lambda:request_status(client,'GET','/api/v1/account/profile',None,401,'UNAUTHENTICATED') and {'expired':True})
++                    return {'authenticated_after_original_idle_deadline':True}
++                self.scheduler.add(after+IDLE_TTL+AFTER_MARGIN,'session.idle.sliding-before',renewed)
+             return {'expired':expired,'age_lower_bound_seconds':round(time.monotonic()-after,3)}
+         self.scheduler.add(after+IDLE_TTL+AFTER_MARGIN if expired else before+IDLE_TTL-BEFORE_MARGIN,'session.idle.'+label,observe)
+ 
+@@ -311,8 +379,12 @@
+         client, identifier, _, password = create_account(self.base_url,'absolute')
+         before, after, _ = login(client,identifier,password)
+         client = SessionProbeClient(client)
++        last_touch = [before]
+         def authenticated():
+-            request_status(client,'GET','/api/v1/account/profile',None,200)
++            touched_before=time.monotonic()
++            before_deadline(min(before+ABSOLUTE_TTL,last_touch[0]+IDLE_TTL),
++                            lambda:request_status(client,'GET','/api/v1/account/profile',None,200))
++            last_touch[0]=touched_before
+             return {'authenticated':True,'age_lower_bound_seconds':round(time.monotonic()-after,3)}
+         for offset in range(KEEPALIVE_INTERVAL,ABSOLUTE_TTL-BEFORE_MARGIN,KEEPALIVE_INTERVAL):
+             self.scheduler.add(after+offset, f'session.absolute.keepalive-{offset}', authenticated)

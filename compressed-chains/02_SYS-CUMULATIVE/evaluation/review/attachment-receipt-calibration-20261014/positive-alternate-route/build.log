@@ -1,0 +1,83 @@
+ Image c311-eval-receipts-52226-positive-alternate-route-application Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 823B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 642B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/alpine:3.20
+#3 DONE 0.0s
+
+#4 [internal] load metadata for docker.io/library/golang:1.23-alpine
+#4 DONE 0.0s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.0s
+
+#6 [stage-1 1/2] FROM docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+#6 resolve docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc 0.0s done
+#6 DONE 0.0s
+
+#7 [build 1/6] FROM docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f
+#7 resolve docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f 0.0s done
+#7 DONE 0.0s
+
+#8 [internal] load build context
+#8 transferring context: 107.02kB 0.0s done
+#8 DONE 0.0s
+
+#9 [build 2/6] WORKDIR /src
+#9 CACHED
+
+#10 [build 3/6] COPY go.mod go.sum ./
+#10 CACHED
+
+#11 [build 4/6] RUN --mount=type=cache,target=/go/pkg/mod go mod download
+#11 CACHED
+
+#12 [build 5/6] COPY . .
+#12 DONE 0.1s
+
+#13 [build 6/6] RUN --mount=type=cache,target=/go/pkg/mod --mount=type=cache,target=/root/.cache/go-build CGO_ENABLED=0 go build -trimpath -ldflags="-s -w -X main.buildVersion=C311-REF-SYS" -o /out/c311-ref-stage ./cmd/app
+#13 DONE 0.9s
+
+#6 [stage-1 1/2] FROM docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+#6 CACHED
+
+#14 [stage-1 2/2] COPY --from=build /out/c311-ref-stage /usr/local/bin/c311-ref-stage
+#14 DONE 0.0s
+
+#15 exporting to image
+#15 exporting layers
+#15 exporting layers 0.3s done
+#15 exporting manifest sha256:b25524a0d2db5c14971c762469177270603d6d18aa0c2b0eb1f322db4a6b7e10
+#15 exporting manifest sha256:b25524a0d2db5c14971c762469177270603d6d18aa0c2b0eb1f322db4a6b7e10 done
+#15 exporting config sha256:38601d14ff8b8bc84d1a46c0d36589b4c9004017ac2e1de5f37776facfdd38d7 done
+#15 exporting attestation manifest sha256:5b9546f81ad47f2cf76ba9ff9fddd214d5c4e30aed4b0b92420cfe134511bf81 done
+#15 exporting manifest list sha256:3a576c071fe13cbfb897ddefe872cceb2970ef70e82e8a6d6493df02f93561ad done
+#15 naming to docker.io/library/c311-eval-receipts-52226-positive-alternate-route-application:latest done
+#15 unpacking to docker.io/library/c311-eval-receipts-52226-positive-alternate-route-application:latest 0.0s done
+#15 DONE 0.4s
+
+#16 resolving provenance for metadata file
+#16 DONE 0.0s
+ Image c311-eval-receipts-52226-positive-alternate-route-application Built 
+ Network c311-eval-receipts-52226-positive-alternate-route_default Creating 
+ Network c311-eval-receipts-52226-positive-alternate-route_default Created 
+ Volume c311-eval-receipts-52226-positive-alternate-route_city311-db Creating 
+ Volume c311-eval-receipts-52226-positive-alternate-route_city311-db Created 
+ Volume c311-eval-receipts-52226-positive-alternate-route_city311-data Creating 
+ Volume c311-eval-receipts-52226-positive-alternate-route_city311-data Created 
+ Container c311-eval-receipts-52226-positive-alternate-route-postgresql-1 Creating 
+ Container c311-eval-receipts-52226-positive-alternate-route-postgresql-1 Created 
+ Container c311-eval-receipts-52226-positive-alternate-route-application-1 Creating 
+ Container c311-eval-receipts-52226-positive-alternate-route-application-1 Created 
+ Container c311-eval-receipts-52226-positive-alternate-route-postgresql-1 Starting 
+ Container c311-eval-receipts-52226-positive-alternate-route-postgresql-1 Started 
+ Container c311-eval-receipts-52226-positive-alternate-route-postgresql-1 Waiting 
+ Container c311-eval-receipts-52226-positive-alternate-route-postgresql-1 Healthy 
+ Container c311-eval-receipts-52226-positive-alternate-route-application-1 Starting 
+ Container c311-eval-receipts-52226-positive-alternate-route-application-1 Started 

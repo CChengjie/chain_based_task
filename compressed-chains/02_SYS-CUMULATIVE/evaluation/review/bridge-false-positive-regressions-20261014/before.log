@@ -1,0 +1,135 @@
+.F.F.E..
+======================================================================
+ERROR: test_ambiguous_or_unreadable_aliases_are_probe_errors (__main__.Regressions) (event={'before': {}, 'before_values': {'x': 1}})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/82/kg9nhvp106g7t46p9nb9pj9c0000gn/T/city311-bridge-review-9mkl9pjo/runtime/foundation/test_service_audit.py", line 177, in test_ambiguous_or_unreadable_aliases_are_probe_errors
+    with self.subTest(event=event), self.assertRaises(cases.AuditProbeError):
+AttributeError: module 'service_cases' has no attribute 'AuditProbeError'
+
+======================================================================
+ERROR: test_ambiguous_or_unreadable_aliases_are_probe_errors (__main__.Regressions) (event={'before': []})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/82/kg9nhvp106g7t46p9nb9pj9c0000gn/T/city311-bridge-review-9mkl9pjo/runtime/foundation/test_service_audit.py", line 177, in test_ambiguous_or_unreadable_aliases_are_probe_errors
+    with self.subTest(event=event), self.assertRaises(cases.AuditProbeError):
+AttributeError: module 'service_cases' has no attribute 'AuditProbeError'
+
+======================================================================
+ERROR: test_ambiguous_or_unreadable_aliases_are_probe_errors (__main__.Regressions) (event={'before': 'not-json'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/82/kg9nhvp106g7t46p9nb9pj9c0000gn/T/city311-bridge-review-9mkl9pjo/runtime/foundation/test_service_audit.py", line 177, in test_ambiguous_or_unreadable_aliases_are_probe_errors
+    with self.subTest(event=event), self.assertRaises(cases.AuditProbeError):
+AttributeError: module 'service_cases' has no attribute 'AuditProbeError'
+
+======================================================================
+ERROR: test_ambiguous_or_unreadable_aliases_are_probe_errors (__main__.Regressions) (event={})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/82/kg9nhvp106g7t46p9nb9pj9c0000gn/T/city311-bridge-review-9mkl9pjo/runtime/foundation/test_service_audit.py", line 177, in test_ambiguous_or_unreadable_aliases_are_probe_errors
+    with self.subTest(event=event), self.assertRaises(cases.AuditProbeError):
+AttributeError: module 'service_cases' has no attribute 'AuditProbeError'
+
+======================================================================
+ERROR: test_export_accepts_equivalent_api_fields_and_string_count (__main__.Regressions) (fields='json')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/82/kg9nhvp106g7t46p9nb9pj9c0000gn/T/city311-bridge-review-9mkl9pjo/runtime/foundation/test_service_audit.py", line 162, in test_export_accepts_equivalent_api_fields_and_string_count
+    self.run_case("SYS-EXPORT-AUDIT-EVIDENCE", Model(fields=fields))
+  File "/var/folders/82/kg9nhvp106g7t46p9nb9pj9c0000gn/T/city311-bridge-review-9mkl9pjo/runtime/foundation/test_service_audit.py", line 125, in run_case
+    cases.run_service_case(case, context)
+  File "/private/var/folders/82/kg9nhvp106g7t46p9nb9pj9c0000gn/T/city311-bridge-review-9mkl9pjo/runtime/foundation/sys-body/service_cases.py", line 558, in run_service_case
+    count = details.get("row_count")
+AttributeError: 'str' object has no attribute 'get'
+
+======================================================================
+ERROR: test_publication_accepts_equivalent_api_fields (__main__.Regressions) (fields='json')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/82/kg9nhvp106g7t46p9nb9pj9c0000gn/T/city311-bridge-review-9mkl9pjo/runtime/foundation/test_service_audit.py", line 153, in test_publication_accepts_equivalent_api_fields
+    self.run_case("SYS-AUDIT-PUBLICATION-EVIDENCE", Model(fields=fields))
+  File "/var/folders/82/kg9nhvp106g7t46p9nb9pj9c0000gn/T/city311-bridge-review-9mkl9pjo/runtime/foundation/test_service_audit.py", line 125, in run_case
+    cases.run_service_case(case, context)
+  File "/private/var/folders/82/kg9nhvp106g7t46p9nb9pj9c0000gn/T/city311-bridge-review-9mkl9pjo/runtime/foundation/sys-body/service_cases.py", line 610, in run_service_case
+    matching = [item for item in events if item.get("after_values", {}).get("published") == draft]
+  File "/private/var/folders/82/kg9nhvp106g7t46p9nb9pj9c0000gn/T/city311-bridge-review-9mkl9pjo/runtime/foundation/sys-body/service_cases.py", line 610, in <listcomp>
+    matching = [item for item in events if item.get("after_values", {}).get("published") == draft]
+AttributeError: 'str' object has no attribute 'get'
+
+======================================================================
+ERROR: test_unknown_audit_shape_is_explicit_probe_error (__main__.Regressions) (case='SYS-AUDIT-PUBLICATION-EVIDENCE')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/82/kg9nhvp106g7t46p9nb9pj9c0000gn/T/city311-bridge-review-9mkl9pjo/runtime/foundation/test_service_audit.py", line 171, in test_unknown_audit_shape_is_explicit_probe_error
+    with self.subTest(case=case), self.assertRaises(cases.AuditProbeError) as failure:
+AttributeError: module 'service_cases' has no attribute 'AuditProbeError'
+
+======================================================================
+ERROR: test_unknown_audit_shape_is_explicit_probe_error (__main__.Regressions)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/82/kg9nhvp106g7t46p9nb9pj9c0000gn/T/city311-bridge-review-9mkl9pjo/runtime/foundation/test_service_audit.py", line 173, in test_unknown_audit_shape_is_explicit_probe_error
+    self.assertEqual(adapter.classify_error(failure.exception, (cases.AuditProbeError,)), ("infra_error", "probe_error"))
+UnboundLocalError: local variable 'failure' referenced before assignment
+
+======================================================================
+FAIL: test_existing_vi_is_cleared_before_fallback (__main__.Regressions)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/82/kg9nhvp106g7t46p9nb9pj9c0000gn/T/city311-bridge-review-9mkl9pjo/runtime/foundation/test_service_audit.py", line 129, in test_existing_vi_is_cleared_before_fallback
+    self.run_case("SYS-PUBLIC-CONTENT-LANGUAGE", Model())
+  File "/var/folders/82/kg9nhvp106g7t46p9nb9pj9c0000gn/T/city311-bridge-review-9mkl9pjo/runtime/foundation/test_service_audit.py", line 125, in run_case
+    cases.run_service_case(case, context)
+  File "/private/var/folders/82/kg9nhvp106g7t46p9nb9pj9c0000gn/T/city311-bridge-review-9mkl9pjo/runtime/foundation/sys-body/service_cases.py", line 274, in run_service_case
+    check(status == 200 and body.get("content_language") == expected_language and body.get("content") == draft[expected_language], str(body))
+  File "/private/var/folders/82/kg9nhvp106g7t46p9nb9pj9c0000gn/T/city311-bridge-review-9mkl9pjo/runtime/foundation/sys-body/evaluate.py", line 192, in check
+    raise AssertionError(message)
+AssertionError: {'content_language': 'VI', 'content': 'Existing Vietnamese'}
+
+======================================================================
+FAIL: test_export_accepts_equivalent_api_fields_and_string_count (__main__.Regressions) (fields='short')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/82/kg9nhvp106g7t46p9nb9pj9c0000gn/T/city311-bridge-review-9mkl9pjo/runtime/foundation/test_service_audit.py", line 162, in test_export_accepts_equivalent_api_fields_and_string_count
+    self.run_case("SYS-EXPORT-AUDIT-EVIDENCE", Model(fields=fields))
+  File "/var/folders/82/kg9nhvp106g7t46p9nb9pj9c0000gn/T/city311-bridge-review-9mkl9pjo/runtime/foundation/test_service_audit.py", line 125, in run_case
+    cases.run_service_case(case, context)
+  File "/private/var/folders/82/kg9nhvp106g7t46p9nb9pj9c0000gn/T/city311-bridge-review-9mkl9pjo/runtime/foundation/sys-body/service_cases.py", line 562, in run_service_case
+    check(type(count) in (int, float) and count == len(rows) - 1 and actual_kind == kind,
+  File "/private/var/folders/82/kg9nhvp106g7t46p9nb9pj9c0000gn/T/city311-bridge-review-9mkl9pjo/runtime/foundation/sys-body/evaluate.py", line 192, in check
+    raise AssertionError(message)
+AssertionError: export audit kind/count differs from emitted CSV: {'event_id': 'event-1', 'entity_type': 'publication', 'entity_id': 'record-1', 'event_type': 'export.completed', 'actor_type': 'staff', 'actor_id': 'staff-1', 'occurred_at': '2026-10-14T00:00:00Z', 'source_channel': 'HTTP', 'correlation_id': 'request-2', 'before': {}, 'after': {'export_kind': 'audit-events', 'row_count': '0', 'applied_filters': '{"entity_type": "evaluator-empty-a5f2006334b5"}'}}
+
+======================================================================
+FAIL: test_pagination_uses_mandatory_publish_and_accepts_bootstrap_event (__main__.Regressions)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/82/kg9nhvp106g7t46p9nb9pj9c0000gn/T/city311-bridge-review-9mkl9pjo/runtime/foundation/test_service_audit.py", line 137, in test_pagination_uses_mandatory_publish_and_accepts_bootstrap_event
+    self.run_case("SYS-AUDIT-SHAPE-PAGINATION", model)
+  File "/var/folders/82/kg9nhvp106g7t46p9nb9pj9c0000gn/T/city311-bridge-review-9mkl9pjo/runtime/foundation/test_service_audit.py", line 125, in run_case
+    cases.run_service_case(case, context)
+  File "/private/var/folders/82/kg9nhvp106g7t46p9nb9pj9c0000gn/T/city311-bridge-review-9mkl9pjo/runtime/foundation/sys-body/service_cases.py", line 290, in run_service_case
+    check(all(isinstance(item[key], str) and item[key] for key in ("event_id", "entity_type", "entity_id", "event_type", "source_channel", "correlation_id")), str(item))
+  File "/private/var/folders/82/kg9nhvp106g7t46p9nb9pj9c0000gn/T/city311-bridge-review-9mkl9pjo/runtime/foundation/sys-body/evaluate.py", line 192, in check
+    raise AssertionError(message)
+AssertionError: {'event_id': 'event-0', 'entity_type': 'publication', 'entity_id': 'record-1', 'event_type': 'account.created', 'actor_type': 'system', 'actor_id': '', 'occurred_at': '2026-10-14T00:00:00Z', 'source_channel': 'SYSTEM', 'correlation_id': '', 'before': {}, 'after': {}}
+
+======================================================================
+FAIL: test_publication_accepts_equivalent_api_fields (__main__.Regressions) (fields='short')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/var/folders/82/kg9nhvp106g7t46p9nb9pj9c0000gn/T/city311-bridge-review-9mkl9pjo/runtime/foundation/test_service_audit.py", line 153, in test_publication_accepts_equivalent_api_fields
+    self.run_case("SYS-AUDIT-PUBLICATION-EVIDENCE", Model(fields=fields))
+  File "/var/folders/82/kg9nhvp106g7t46p9nb9pj9c0000gn/T/city311-bridge-review-9mkl9pjo/runtime/foundation/test_service_audit.py", line 125, in run_case
+    cases.run_service_case(case, context)
+  File "/private/var/folders/82/kg9nhvp106g7t46p9nb9pj9c0000gn/T/city311-bridge-review-9mkl9pjo/runtime/foundation/sys-body/service_cases.py", line 611, in run_service_case
+    check(len(matching) == 1, "publication did not produce exactly one corresponding audit event")
+  File "/private/var/folders/82/kg9nhvp106g7t46p9nb9pj9c0000gn/T/city311-bridge-review-9mkl9pjo/runtime/foundation/sys-body/evaluate.py", line 192, in check
+    raise AssertionError(message)
+AssertionError: publication did not produce exactly one corresponding audit event
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.011s
+
+FAILED (failures=4, errors=8)

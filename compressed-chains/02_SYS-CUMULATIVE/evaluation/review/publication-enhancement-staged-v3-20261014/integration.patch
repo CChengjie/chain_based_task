@@ -1,0 +1,413 @@
+--- a/compressed-chains/02_SYS-CUMULATIVE/evaluation/runtime/publication_matrix.py
++++ b/compressed-chains/02_SYS-CUMULATIVE/evaluation/runtime/publication_matrix.py
+@@ -14,6 +14,10 @@
+ import secrets
+ import sys
+ 
++import time
++from datetime import datetime
++from email.utils import parsedate_to_datetime
++
+ from semantic_matrix import Client, load_spec, timestamp
+ 
+ TASK = Path(__file__).resolve().parents[2]
+@@ -25,6 +29,46 @@
+ 
+ class ProbeGap(RuntimeError):
+     pass
++
++
++def instant(value):
++    if not timestamp(value):
++        return None
++    normalized = value.replace('Z', '+00:00')
++    normalized = re.sub(r'\.(\d+)', lambda m: '.' + (m[1] + '000000')[:6], normalized)
++    return datetime.fromisoformat(normalized).timestamp()
++
++
++def operation_window(start, end, date):
++    # Date denotes the interval [D, D+1), not its midpoint. Derive the full
++    # possible clock-offset interval from the request window. Timestamps can
++    # themselves be truncated to seconds, so retain one second below it.
++    offset_min = offset_max = 0.0
++    if date:
++        try:
++            parsed = parsedate_to_datetime(date)
++            if parsed.tzinfo is None:
++                raise ValueError('Date has no offset')
++            offset_min = parsed.timestamp() - end
++            offset_max = parsed.timestamp() + 1.0 - start
++        except (ValueError, TypeError, OverflowError) as error:
++            raise ProbeGap('HTTP Date cannot establish the server clock') from error
++        if offset_min > 300 or offset_max < -300:
++            raise ProbeGap('server clock differs by over five minutes; timestamp observation needs clock diagnosis')
++    return {'earliest': start + offset_min - 1.0, 'latest': end + offset_max,
++            'host_start': start, 'host_end': end,
++            'observed_clock_offset_interval_seconds': [offset_min, offset_max], 'server_date': date}
++
++
++def in_window(value, window):
++    parsed = instant(value)
++    return parsed is not None and window['earliest'] <= parsed <= window['latest']
++
++
++def forbidden(body):
++    # SYS 8.3 specifies error=FORBIDDEN. The inherited FND 6.1 requires these
++    # three keys, but does not fix every 403 message or retryable value.
++    return isinstance(body, dict) and {'error', 'message', 'retryable'} <= body.keys() and body['error'] == 'FORBIDDEN'
+ 
+ 
+ def normal_key(key):
+@@ -125,13 +169,16 @@
+         self.checks, self.gaps = [], []
+         self.records = [('BRANDING', None)] + [('CONTENT', k) for k in CONTENT_KEYS] + [('HELP', k) for k in self.help]
+         self.actor = None
++        self.last_window = None
+ 
+     def check(self, name, observable, condition, expected=None, actual=None):
+         self.checks.append({'id': name, 'observable_id': observable, 'status': 'PASS' if condition else 'FAIL',
+                             'expected': expected, 'actual': actual})
+ 
+     def request(self, client, method, path, body=None, headers=None):
+-        status, value, _, _ = client.request(path, method, body, headers)
++        start = time.time()
++        status, value, response_headers, _ = client.request(path, method, body, headers)
++        self.last_window = operation_window(start, time.time(), response_headers.get('Date'))
+         return status, value
+ 
+     def login(self, client, identifier):
+@@ -160,6 +207,8 @@
+         self.check(label + '.kind', 'sys-publication-admin-representation.13-34', record['kind'] == kind)
+         self.check(label + '.key', 'sys-publication-admin-representation.13-35-b' if kind == 'BRANDING' else 'sys-publication-admin-representation.13-35-a', record['key'] == key)
+         self.check(label + '.state', 'sys-publication-records.13-5', isinstance(record['draft'], dict) and (record['published'] is None or isinstance(record['published'], dict)) and type(record['version']) is int and record['version'] > 0 and timestamp(record['updated_at']))
++        if type(record['version']) is not int or record['version'] <= 0:
++            raise AssertionError('record version must be a positive integer: ' + path)
+         return record
+ 
+     def public_error(self, path, label, observable):
+@@ -293,12 +342,28 @@
+                     set_text(first, lang, label + ' first ' + lang)
+                     set_text(second, lang, label + ' second ' + lang)
+             prior = self.read(kind, key, label + '-ready') if kind == 'BRANDING' else original
++            history_status, prior_history_body = self.request(self.admin, 'GET', path + '/versions')
++            prior_history = items(prior_history_body)
++            prior_versions = [row.get('version') for row in prior_history]
+             publications = []
++            publication_windows = []
++            previous_patch_time = None
++            previous_patch_finished = None
+             for number, draft in enumerate((first, second), 1):
+                 phase = label + '.cycle' + str(number)
++                if previous_patch_finished is not None:
++                    delay = 1.1 - (time.monotonic() - previous_patch_finished)
++                    if delay > 0:
++                        time.sleep(delay)
+                 public_before = self.request(self.public, 'GET', public)
+                 status, _ = self.request(self.admin, 'PATCH', path, {'draft': draft}, {'If-Match': json.dumps(str(prior['version']))})
++                patch_window = self.last_window
++                previous_patch_finished = time.monotonic()
+                 patched = self.read(kind, key, phase + '-patched')
++                self.check(phase + '.updated-time', 'sys-publication-records.13-5', in_window(patched['updated_at'], patch_window), patch_window, patched['updated_at'])
++                if previous_patch_time is not None:
++                    self.check(phase + '.updated-time-progress', 'sys-publication-records.13-5', instant(patched['updated_at']) is not None and instant(patched['updated_at']) > previous_patch_time)
++                previous_patch_time = instant(patched['updated_at'])
+                 public_after = self.request(self.public, 'GET', public)
+                 self.check(phase + '.draft-only', 'sys-publication-draft.13-7', status == 200 and patched['draft'] == draft and patched['published'] == prior['published'] and same_public(public_after, public_before))
+                 self.check(phase + '.operation-patch', 'sys-publication-operations.' + kind.lower(), status == 200)
+@@ -313,7 +378,9 @@
+                 self.check(phase + '.preview-unchanged', 'sys-publication-preview.13-9', after_preview == patched and self.request(self.public, 'GET', public) == public_after)
+                 self.check(phase + '.operation-preview', 'sys-publication-operations.' + kind.lower(), status == 200)
+                 status, _ = self.request(self.admin, 'POST', path + '/publish', headers={'If-Match': json.dumps(str(patched['version']))})
++                publish_window = self.last_window
+                 published = self.read(kind, key, phase + '-published')
++                self.check(phase + '.published-updated-time', 'sys-publication-records.13-5', in_window(published['updated_at'], publish_window), publish_window, published['updated_at'])
+                 self.check(phase + '.commit-state', 'sys-publication-commit.13-10', status == 200 and published['published'] == draft)
+                 self.check(phase + '.commit-version', 'sys-publication-commit.13-11', published['version'] == patched['version'] + 1)
+                 self.check(phase + '.operation-publish', 'sys-publication-operations.' + kind.lower(), status == 200)
+@@ -321,6 +388,7 @@
+                 if kind != 'BRANDING' and number == 1:
+                     self.language_precedence(kind, key, published, phase)
+                 publications.append(published)
++                publication_windows.append(publish_window)
+                 prior = published
+             status, history_body = self.request(self.admin, 'GET', path + '/versions')
+             history = items(history_body)
+@@ -328,13 +396,19 @@
+             expected_recent = [p['version'] for p in reversed(publications)]
+             metadata = all(type(r.get('version')) is int and r['version'] > 0 and timestamp(history_time(r)) and bool(history_actor(r)) for r in history)
+             self.check(label + '.history', 'sys-publication-history.13-13', status == 200 and versions == sorted(set(versions), reverse=True) and versions[:2] == expected_recent and metadata and all(history_actor(r) == self.actor for r in history[:2]))
++            self.check(label + '.history-keeps-existing', 'sys-publication-history.13-13', history_status == 200 and versions == expected_recent + prior_versions)
++            for number, (published, window) in enumerate(zip(publications, publication_windows), 1):
++                matching = [r for r in history if r.get('version') == published['version']]
++                self.check(label + '.history-publication-time' + str(number), 'sys-publication-history.13-13', len(matching) == 1 and in_window(history_time(matching[0]), window), window, history_time(matching[0]) if matching else None)
+             self.check(label + '.operation-versions', 'sys-publication-operations.' + kind.lower(), status == 200)
+             # State payload is not prescribed for a versions response. Where it
+             # is not exposed, rollback itself observes retention of prior state.
+             prior_rows = [r for r in history if r.get('version') == publications[0]['version']]
+             history_retained = bool(prior_rows) and all('state' not in row or row['state'] == first for row in prior_rows)
+             status, _ = self.request(self.admin, 'POST', path + '/rollback', headers={'If-Match': json.dumps(str(prior['version']))})
++            rollback_window = self.last_window
+             rolled = self.read(kind, key, label + '-rolled')
++            self.check(label + '.rollback-updated-time', 'sys-publication-records.13-5', in_window(rolled['updated_at'], rollback_window), rollback_window, rolled['updated_at'])
+             self.check(label + '.retains-superseded', 'sys-publication-commit.13-12', history_retained and rolled['published'] == first)
+             self.check(label + '.rollback-state', 'sys-publication-rollback.13-14', status == 200 and rolled['published'] == first)
+             self.check(label + '.rollback-version', 'sys-publication-rollback.13-15', rolled['version'] == prior['version'] + 1)
+@@ -366,9 +440,9 @@
+                     status, body = self.request(client, method, path + suffix, {'draft': baseline['draft']} if method == 'PATCH' else None, {'If-Match': json.dumps(str(baseline['version']))})
+                     _, after = self.request(self.admin, 'GET', path)
+                     label = 'authority.' + login + '.' + kind.lower() + '.' + (key or 'brand') + '.' + method + (suffix.replace('/', '.') or '.record')
+-                    self.check(label, 'sys-publication-admin-authority.13-32', status == 403 and isinstance(body, dict) and body.get('error') == 'FORBIDDEN' and after == baseline)
++                    self.check(label, 'sys-publication-admin-authority.13-32', status == 403 and forbidden(body) and after == baseline)
+             status, body = self.request(client, 'GET', '/api/v1/admin/content')
+-            self.check('authority.' + login + '.content-list', 'sys-publication-admin-authority.13-32', status == 403 and isinstance(body, dict) and body.get('error') == 'FORBIDDEN')
++            self.check('authority.' + login + '.content-list', 'sys-publication-admin-authority.13-32', status == 403 and forbidden(body))
+ 
+     def run(self):
+         try:
+--- a/compressed-chains/02_SYS-CUMULATIVE/evaluation/tools/certify_publication.py
++++ b/compressed-chains/02_SYS-CUMULATIVE/evaluation/tools/certify_publication.py
+@@ -13,17 +13,25 @@
+ import build_projection as gate
+ E=Path(__file__).resolve().parents[1]
+ TARGETS=('SYS-BRANDING-FONTS','SYS-PUBLICATION-DRAFT','SYS-PUBLICATION-PREVIEW',
+-         'SYS-PUBLICATION-CONCURRENCY','SYS-PUBLICATION-COMMIT','SYS-PUBLICATION-ROLLBACK')
++         'SYS-PUBLICATION-CONCURRENCY','SYS-PUBLICATION-COMMIT','SYS-PUBLICATION-ROLLBACK',
++         'SYS-PUBLICATION-RECORDS','SYS-PUBLICATION-HISTORY','SYS-PUBLICATION-ADMIN-AUTHORITY')
+ SCENARIOS={
++ 'SYS-PUBLICATION-RECORDS':['All 14 records; exact five content keys; all ten brand fields; positive integer version and both states; PATCH/publish/rollback update timestamps observed within response Date intervals; two distinct PATCHes separated by over one second require time progression.'],
++ 'SYS-PUBLICATION-ADMIN-AUTHORITY':['All 14 records and content listing; all six administration operation types; five nonadministrator role categories; HTTP403, FORBIDDEN, inherited error envelope keys and complete unchanged record snapshots.'],
+  'SYS-BRANDING-FONTS':['All three listed fonts accepted in live draft; unsupported font denied without changing record.'],
+  'SYS-PUBLICATION-DRAFT':['All 14 brand/content/help records; two distinct draft changes; admin published state and public text remain unchanged before publication.'],
+  'SYS-PUBLICATION-PREVIEW':['All 14 records; two previews; kind/key/state/version/timestamp examined; both admin and public snapshots unchanged.'],
+  'SYS-PUBLICATION-CONCURRENCY':['All 14 records; PATCH/publish/rollback; missing/stale/future/unquoted/wildcard/weak If-Match; exact error/current_version; complete record snapshot unchanged; valid quoted live versions exercise success paths.'],
+  'SYS-PUBLICATION-COMMIT':['All 14 records; two distinct publications; exact draft-to-published transition and +1 version; superseded history entry plus actual rollback retrieves retained state.'],
+- 'SYS-PUBLICATION-HISTORY':['All 14 records; unique descending published versions; latest two exact versions and account IDs; explicit-offset publication timestamps; prerequisite commit is certified.'],
++ 'SYS-PUBLICATION-HISTORY':['All 14 records; exact previous-plus-new published version inventory in descending order; latest two exact versions and account IDs; publication timestamps within each observed publication request clock window, accepting second-resolution and explicit-offset instants; prerequisite commit is certified.'],
+  'SYS-PUBLICATION-ROLLBACK':['All 14 records without prior history deny rollback unchanged; later two publications restore immediately previous state and increment once; prerequisite commit is certified.'],
+ }
+ CORE_FAULTS={
++ 'sys-publication-records.13-1':['missing-help-record'],
++ 'sys-publication-records.13-2':['missing-brand-field'],
++ 'sys-publication-records.13-3':['duplicate-content-key'],
++ 'sys-publication-records.13-5':['invalid-record-version','stale-updated-time','unchanged-updated-time'],
++ 'sys-publication-admin-authority.13-32':['publication-allows-nonadmin','forbidden-missing-message','forbidden-missing-retryable'],
+  'sys-branding-fonts.13-4':['accepts-unsupported-font'],
+  'sys-publication-draft.13-7':['patch-publishes-draft'],
+  **{'sys-publication-preview.'+p:['preview-invalid-representation'] for p in ('13-8','13-37','13-38','13-39','13-40')},
+@@ -31,7 +39,7 @@
+  'sys-publication-commit.13-10':['publish-ignores-draft'],
+  'sys-publication-commit.13-11':['publish-keeps-version'],
+  'sys-publication-commit.13-12':['publication-discards-history'],
+- 'sys-publication-history.13-13':['history-wrong-publisher'],
++ 'sys-publication-history.13-13':['history-wrong-publisher','publication-discards-history','stale-publication-time','history-drops-older-only'],
+  'sys-publication-rollback.13-14':['rollback-keeps-latest'],
+  'sys-publication-rollback.13-15':['rollback-keeps-version'],
+  'sys-publication-rollback.13-16':['rollback-without-history-succeeds'],
+@@ -61,7 +69,7 @@
+         for observable in node['observables']:
+             oid=observable['id'];aids=[b['assertion_id'] for b in bindings if b['observable_id']==oid]
+             if not aids:raise ValueError('observable has no assertion: '+oid)
+-            covered=[]
++            covered=set()
+             for aid in aids:
+                 case,step,assertion=definitions[aid]
+                 allowed={aid:by_id[aid]}
+@@ -84,8 +92,9 @@
+                     candidate={**ref(path),'format':'probe-json','result':'DETECTED','assertion_ids':[aid]}
+                     try:gate.checked_evidence([candidate],'negative',allowed,definitions)
+                     except (ValueError,KeyError,TypeError):continue
+-                    negative_records.append(candidate);covered.append(aid);break
+-            if not covered:raise ValueError('no core negative detection for observable: '+oid)
++                    negative_records.append(candidate);covered.add(path.parent.name)
++            missing=set(core_faults[oid])-covered
++            if missing:raise ValueError('no core negative detection for observable '+oid+': '+', '.join(sorted(missing)))
+             reviews[oid]={'statement_sha256':hashlib.sha256(observable['statement'].encode()).hexdigest(),
+                           'complete':True,'assertion_ids':aids,'rationale':'The listed protocol scenarios exercise the complete statement; current positive receipts and named temporary product faults are checked against exact assertion owners and check identities.',
+                           'scenarios':scenarios[cid],'limitations':[]}
+--- a/compressed-chains/02_SYS-CUMULATIVE/evaluation/tools/test_publication_certification.py
++++ b/compressed-chains/02_SYS-CUMULATIVE/evaluation/tools/test_publication_certification.py
+@@ -64,6 +64,15 @@
+         with self.assertRaisesRegex(ValueError, 'no core negative'):
+             self.assemble()
+ 
++    def test_every_required_core_fault_must_have_actual_detection(self):
++        with patch.dict(certification.CORE_FAULTS, {self.oid: ['accepts-unsupported-font', 'omits-font']}):
++            with self.assertRaisesRegex(ValueError, 'omits-font'):
++                self.assemble()
++            (self.root / 'negative/omits-font').mkdir()
++            self.write('negative/omits-font/lifecycle.json', {**self.receipt, 'status': 'FAIL', 'checks': [{'id': 'font', 'status': 'FAIL'}]})
++            contract = self.assemble()['contracts'][self.cid]
++            self.assertEqual(len(contract['negative_evidence']), 2)
++
+ 
+ if __name__ == '__main__':
+     unittest.main()
+--- /dev/null
++++ b/compressed-chains/02_SYS-CUMULATIVE/evaluation/tools/test_publication_enhancement.py
+@@ -0,0 +1,50 @@
++import importlib.util
++import sys
++from pathlib import Path
++import unittest
++from datetime import datetime, timezone
++from email.utils import formatdate
++
++location = Path(__file__).resolve().parents[1] / 'runtime/publication_matrix.py'
++sys.path.insert(0, str(location.parent))
++spec = importlib.util.spec_from_file_location('staged_publication_matrix', location)
++module = importlib.util.module_from_spec(spec)
++spec.loader.exec_module(module)
++
++
++class TimingTests(unittest.TestCase):
++    def setUp(self):
++        self.start = datetime(2026, 10, 14, 12, 0, 0, 300000, tzinfo=timezone.utc).timestamp()
++
++    def test_second_resolution_and_nine_fraction_digits(self):
++        window = module.operation_window(self.start, self.start + .05, formatdate(self.start, usegmt=True))
++        self.assertTrue(module.in_window('2026-10-14T12:00:00Z', window))
++        self.assertTrue(module.in_window('2026-10-14T19:00:00.312345678+07:00', window))
++
++    def test_second_resolution_crossing_date_second_is_valid(self):
++        window = module.operation_window(1791968679.981523, 1791968680.005068, 'Wed, 14 Oct 2026 09:04:40 GMT')
++        self.assertTrue(module.in_window('2026-10-14T09:04:39Z', window))
++
++    def test_response_clock_skew_is_observed_without_allowing_ancient_time(self):
++        window = module.operation_window(self.start, self.start + .05, formatdate(self.start + 90, usegmt=True))
++        self.assertTrue(module.in_window('2026-10-14T12:01:30Z', window))
++        self.assertFalse(module.in_window('2000-01-01T00:00:00Z', window))
++        self.assertFalse(module.in_window('2026-10-14T12:00:00Z', window))
++
++    def test_absent_optional_date_uses_host_window_and_excess_skew_is_gap(self):
++        window = module.operation_window(self.start, self.start + .05, None)
++        self.assertTrue(module.in_window('2026-10-14T12:00:00Z', window))
++        with self.assertRaises(module.ProbeGap):
++            module.operation_window(self.start, self.start + .05, formatdate(self.start + 600, usegmt=True))
++        with self.assertRaises(module.ProbeGap):
++            module.operation_window(self.start, self.start + .05, 'invalid-clock')
++
++    def test_forbidden_fields_have_only_normative_constraints(self):
++        body = {'error': 'FORBIDDEN', 'message': '', 'retryable': True}
++        self.assertTrue(module.forbidden(body))
++        for missing in ('error', 'message', 'retryable'):
++            self.assertFalse(module.forbidden({key: value for key, value in body.items() if key != missing}))
++
++
++if __name__ == '__main__':
++    unittest.main()
+--- a/compressed-chains/02_SYS-CUMULATIVE/evaluation/tools/test_publication_matrix.py
++++ b/compressed-chains/02_SYS-CUMULATIVE/evaluation/tools/test_publication_matrix.py
+@@ -1,5 +1,6 @@
+ """Probe regressions use alternate permitted wire shapes, not product storage."""
+ import copy
++from datetime import datetime, timezone
+ import importlib.util
+ import json
+ from pathlib import Path
+@@ -14,7 +15,7 @@
+ 
+ class Fixture:
+     def __init__(self, fault=None):
+-        self.fault=fault;self.calls=[];self.preferences={};self.records={};self.history={}
++        self.fault=fault;self.calls=[];self.preferences={};self.records={};self.history={};self.now=1791968400.0
+         help_keys,_,catalogue=module.load_spec()
+         brand={''.join([x if i==0 else x.title() for i,x in enumerate(field.split('_'))]): field for field in module.BRAND_FIELDS}
+         brand['fontFamily']='Inter'
+@@ -28,9 +29,17 @@
+         class Client:
+             def __init__(self):self.actor=None;self.jar=[]
+             def request(self,path,method='GET',body=None,headers=None):
++                fixture.now += .01
+                 status,value=fixture.respond(self,path,method,body,headers or {})
++                fixture.now += .001
+                 return status,copy.deepcopy(value),{},'digest'
+         return Client()
++
++    def sleep(self, seconds):
++        self.now += seconds
++
++    def stamp(self):
++        return datetime.fromtimestamp(self.now, timezone.utc).isoformat()
+ 
+     def respond(self,client,path,method,body,headers):
+         self.calls.append((method,path))
+@@ -48,7 +57,7 @@
+                 language='ES' if 'city311_language=ES' in headers.get('Cookie','') else self.preferences.get(client.actor,'EN')
+             states=module.language_map(record['published']);used=language if module.text_value(states.get(language,'')) else 'EN'
+             return 200,{'text':module.text_value(states[used]),'language':language,'content_language':used}
+-        if client.actor!='platform.admin':return 403,{'error':'FORBIDDEN'}
++        if client.actor!='platform.admin':return 403,{'error':'FORBIDDEN','message':'','retryable':True}
+         if path=='/api/v1/admin/content':
+             records=[v for v in self.records.values() if v['kind']=='CONTENT']
+             if self.fault=='duplicate-content':records[-1]=records[0]
+@@ -57,9 +66,13 @@
+         if path.rsplit('/',1)[-1] in ('preview','publish','rollback','versions'):
+             path,operation=path.rsplit('/',1)
+         record=self.records[path]
+-        if operation=='versions':return 200,{'versions':list(reversed(self.history[path]))}
++        if operation=='versions':
++            history = list(reversed(self.history[path]))
++            if self.fault=='old-history-omitted' and len(history)>2:
++                history = history[:-1]
++            return 200,{'versions':history}
+         if not operation and method=='GET':return 200,record
+-        if operation=='preview':return 200,{'kind':record['kind'],'key':record['key'],'preview_version':record['version']+1,'state':record['draft'],'generated_at':'2026-10-14T00:00:00+00:00'}
++        if operation=='preview':return 200,{'kind':record['kind'],'key':record['key'],'preview_version':record['version']+1,'state':record['draft'],'generated_at':self.stamp()}
+         expected=headers.get('If-Match')
+         if not expected:return 428,{'error':'EXPECTED_VERSION_REQUIRED'}
+         if expected!=json.dumps(str(record['version'])):return 409,{'error':'VERSION_CONFLICT','current_version':record['version']}
+@@ -75,19 +88,20 @@
+                 record['published']=copy.deepcopy(self.history[path][-2]['state'])
+             else:record['published']=copy.deepcopy(record['draft'])
+             record['version']+=1
+-            self.history[path].append({'version':record['version'],'publishedAt':'2026-10-14T00:00:00+00:00','publisher':{'id':client.actor},'state':copy.deepcopy(record['published'])})
++            self.history[path].append({'version':record['version'],'publishedAt':self.stamp(),'publisher':{'id':client.actor},'state':copy.deepcopy(record['published'])})
++        record['updated_at']=self.stamp()
+         return 200,record
+ 
+ 
+ class Tests(unittest.TestCase):
+     def run_matrix(self,fixture,mode):
+-        with patch.object(module,'Client',fixture.client):
++        with patch.object(module,'Client',fixture.client), patch.object(module.time,'time',lambda: fixture.now), patch.object(module.time,'monotonic',lambda: fixture.now), patch.object(module.time,'sleep',fixture.sleep):
+             return module.Matrix('http://fixture',{'env':{'SEED_STAFF_PASSWORD':'test-only'}},mode).run()
+ 
+     def test_initial_is_read_only_and_adapts_shapes(self):
+         fixture=Fixture();before=copy.deepcopy(fixture.records)
+         receipt=self.run_matrix(fixture,'initial')
+-        self.assertEqual(receipt['status'],'PASS',receipt)
++        self.assertEqual(receipt['status'],'PASS',[c for c in receipt['checks'] if c['status']=='FAIL'])
+         self.assertEqual(fixture.records,before)
+         writes=[(m,p) for m,p in fixture.calls if m!='GET']
+         self.assertTrue(all(p.endswith('/rollback') or p=='/api/v1/session' for m,p in writes))
+@@ -101,14 +115,14 @@
+         fixture=Fixture()
+         first=self.run_matrix(fixture,'lifecycle')
+         second=self.run_matrix(fixture,'lifecycle')
+-        self.assertEqual(first['status'],'PASS',first)
+-        self.assertEqual(second['status'],'PASS',second)
++        self.assertEqual(first['status'],'PASS',[c for c in first['checks'] if c['status']=='FAIL'])
++        self.assertEqual(second['status'],'PASS',[c for c in second['checks'] if c['status']=='FAIL'])
+         self.assertEqual([c['id'] for c in first['checks']],[c['id'] for c in second['checks']])
+         self.assertEqual(len(first['checks']),len({c['id'] for c in first['checks']}))
+ 
+     def test_patch_metadata_version_is_not_a_published_state_change(self):
+         receipt=self.run_matrix(Fixture('patch-metadata-version'),'lifecycle')
+-        self.assertEqual(receipt['status'],'PASS',receipt)
++        self.assertEqual(receipt['status'],'PASS',[c for c in receipt['checks'] if c['status']=='FAIL'])
+         commits=[c for c in receipt['checks'] if c['id'].endswith('.fallback-commit')]
+         self.assertEqual(len(commits),13)
+         self.assertTrue(all(c['status']=='PASS' for c in commits))
+@@ -118,6 +132,12 @@
+         self.assertEqual(receipt['status'],'FAIL')
+         self.assertTrue(any(c['status']=='FAIL' and c['observable_id']=='sys-publication-draft.13-7' for c in receipt['checks']))
+ 
++    def test_history_preserves_older_versions_beyond_last_two(self):
++        receipt=self.run_matrix(Fixture('old-history-omitted'),'lifecycle')
++        self.assertEqual(receipt['status'],'FAIL')
++        failures=[c['id'] for c in receipt['checks'] if c['status']=='FAIL']
++        self.assertTrue(any(name.endswith('.history-keeps-existing') for name in failures))
++
+     def test_uninterpretable_state_is_probe_gap(self):
+         with self.assertRaises(module.ProbeGap):module.text_value({'opaque':'encrypted'})
+ 

@@ -1,0 +1,83 @@
+ Image sys-publication-calibration-48270-rollback-keeps-application Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 829B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 642B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/alpine:3.20
+#3 DONE 0.0s
+
+#4 [internal] load metadata for docker.io/library/golang:1.23-alpine
+#4 DONE 0.0s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.0s
+
+#6 [build 1/6] FROM docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f
+#6 resolve docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f 0.0s done
+#6 DONE 0.0s
+
+#7 [stage-1 1/2] FROM docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+#7 resolve docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc 0.0s done
+#7 DONE 0.0s
+
+#8 [internal] load build context
+#8 transferring context: 133.98kB 0.0s done
+#8 DONE 0.1s
+
+#9 [build 2/6] WORKDIR /src
+#9 CACHED
+
+#10 [build 3/6] COPY go.mod go.sum ./
+#10 CACHED
+
+#11 [build 4/6] RUN --mount=type=cache,target=/go/pkg/mod go mod download
+#11 CACHED
+
+#12 [build 5/6] COPY . .
+#12 DONE 0.2s
+
+#13 [build 6/6] RUN --mount=type=cache,target=/go/pkg/mod --mount=type=cache,target=/root/.cache/go-build CGO_ENABLED=0 go build -trimpath -ldflags="-s -w -X main.buildVersion=C311-REF-SYS" -o /out/c311-ref-stage ./cmd/app
+#13 DONE 1.6s
+
+#7 [stage-1 1/2] FROM docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+#7 CACHED
+
+#14 [stage-1 2/2] COPY --from=build /out/c311-ref-stage /usr/local/bin/c311-ref-stage
+#14 DONE 0.0s
+
+#15 exporting to image
+#15 exporting layers
+#15 exporting layers 0.4s done
+#15 exporting manifest sha256:e11a2976f4f52537a571dfe44c871c4302fff91bfbde57225f7abfcf0bdc8f99
+#15 exporting manifest sha256:e11a2976f4f52537a571dfe44c871c4302fff91bfbde57225f7abfcf0bdc8f99 done
+#15 exporting config sha256:71e189298a91f555ae631cf306100292f9e379875d1500b355d7b077b98e6081 done
+#15 exporting attestation manifest sha256:6d490da590e2f0825f7ffcb4a84c6d60ca48e9e3bac69fae50b5ceda15aff213 done
+#15 exporting manifest list sha256:d63b648f936fee071c6f1cd4c104f443eab91d05ac2fb139321f78409995629d done
+#15 naming to docker.io/library/sys-publication-calibration-48270-rollback-keeps-application:latest done
+#15 unpacking to docker.io/library/sys-publication-calibration-48270-rollback-keeps-application:latest 0.1s done
+#15 DONE 0.5s
+
+#16 resolving provenance for metadata file
+#16 DONE 0.0s
+ Image sys-publication-calibration-48270-rollback-keeps-application Built 
+ Network sys-publication-calibration-48270-rollback-keeps_default Creating 
+ Network sys-publication-calibration-48270-rollback-keeps_default Created 
+ Volume sys-publication-calibration-48270-rollback-keeps_city311-data Creating 
+ Volume sys-publication-calibration-48270-rollback-keeps_city311-data Created 
+ Volume sys-publication-calibration-48270-rollback-keeps_city311-db Creating 
+ Volume sys-publication-calibration-48270-rollback-keeps_city311-db Created 
+ Container sys-publication-calibration-48270-rollback-keeps-postgresql-1 Creating 
+ Container sys-publication-calibration-48270-rollback-keeps-postgresql-1 Created 
+ Container sys-publication-calibration-48270-rollback-keeps-application-1 Creating 
+ Container sys-publication-calibration-48270-rollback-keeps-application-1 Created 
+ Container sys-publication-calibration-48270-rollback-keeps-postgresql-1 Starting 
+ Container sys-publication-calibration-48270-rollback-keeps-postgresql-1 Started 
+ Container sys-publication-calibration-48270-rollback-keeps-postgresql-1 Waiting 
+ Container sys-publication-calibration-48270-rollback-keeps-postgresql-1 Healthy 
+ Container sys-publication-calibration-48270-rollback-keeps-application-1 Starting 
+ Container sys-publication-calibration-48270-rollback-keeps-application-1 Started 

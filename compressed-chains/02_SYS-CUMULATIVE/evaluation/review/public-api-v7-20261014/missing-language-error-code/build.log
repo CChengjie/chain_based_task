@@ -1,0 +1,86 @@
+ Image sys-public-api-calibration-68123-missing-langua-application Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 825B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 642B done
+#2 DONE 0.0s
+
+#3 [stage-1 1/2] FROM docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+#3 resolve docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc 0.0s done
+#3 DONE 0.0s
+
+#4 [build 1/6] FROM docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f
+#4 resolve docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f 0.0s done
+#4 DONE 0.0s
+
+#5 [internal] load metadata for docker.io/library/alpine:3.20
+#5 DONE 0.0s
+
+#6 [internal] load metadata for docker.io/library/golang:1.23-alpine
+#6 DONE 0.0s
+
+#7 [internal] load .dockerignore
+#7 transferring context: 2B done
+#7 DONE 0.0s
+
+#8 [internal] load build context
+#8 transferring context: 235.95kB 0.0s done
+#8 DONE 0.1s
+
+#9 [build 4/6] RUN --mount=type=cache,target=/go/pkg/mod go mod download
+#9 CACHED
+
+#10 [build 4/6] RUN --mount=type=cache,target=/go/pkg/mod go mod download
+#10 CACHED
+
+#11 [build 3/6] COPY go.mod go.sum ./
+#11 CACHED
+
+#12 [build 2/6] WORKDIR /src
+#12 CACHED
+
+#13 [build 5/6] COPY . .
+#13 DONE 0.2s
+
+#14 [build 6/6] RUN --mount=type=cache,target=/go/pkg/mod --mount=type=cache,target=/root/.cache/go-build CGO_ENABLED=0 go build -trimpath -ldflags="-s -w -X main.buildVersion=C311-REF-SYS" -o /out/c311-ref-stage ./cmd/app
+#14 DONE 1.1s
+
+#3 [stage-1 1/2] FROM docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+#3 CACHED
+
+#15 [stage-1 2/2] COPY --from=build /out/c311-ref-stage /usr/local/bin/c311-ref-stage
+#15 DONE 0.0s
+
+#16 exporting to image
+#16 exporting layers
+#16 exporting layers 0.3s done
+#16 exporting manifest sha256:4312ad8579b9b89fd897ac32a5378f27c4698a8d75daf41f9fadf84844bcfb96
+#16 exporting manifest sha256:4312ad8579b9b89fd897ac32a5378f27c4698a8d75daf41f9fadf84844bcfb96 done
+#16 exporting config sha256:90e045f25bca024b215724b2eebff6ee7d9c8a803d5ea8bb5344a5264be66b80 done
+#16 exporting attestation manifest sha256:32f31bd72f6df288796291da8bb31f473aec8c58ab46355725d3af1aaffc250f 0.0s done
+#16 exporting manifest list sha256:6ff45fe4677664727049268de5866bbacd6180b6917e55897f0cf6f3377b3de9 done
+#16 naming to docker.io/library/sys-public-api-calibration-68123-missing-langua-application:latest done
+#16 unpacking to docker.io/library/sys-public-api-calibration-68123-missing-langua-application:latest 0.1s done
+#16 DONE 0.4s
+
+#17 resolving provenance for metadata file
+#17 DONE 0.0s
+ Image sys-public-api-calibration-68123-missing-langua-application Built 
+ Network sys-public-api-calibration-68123-missing-langua_default Creating 
+ Network sys-public-api-calibration-68123-missing-langua_default Created 
+ Volume sys-public-api-calibration-68123-missing-langua_city311-db Creating 
+ Volume sys-public-api-calibration-68123-missing-langua_city311-db Created 
+ Volume sys-public-api-calibration-68123-missing-langua_city311-data Creating 
+ Volume sys-public-api-calibration-68123-missing-langua_city311-data Created 
+ Container sys-public-api-calibration-68123-missing-langua-postgresql-1 Creating 
+ Container sys-public-api-calibration-68123-missing-langua-postgresql-1 Created 
+ Container sys-public-api-calibration-68123-missing-langua-application-1 Creating 
+ Container sys-public-api-calibration-68123-missing-langua-application-1 Created 
+ Container sys-public-api-calibration-68123-missing-langua-postgresql-1 Starting 
+ Container sys-public-api-calibration-68123-missing-langua-postgresql-1 Started 
+ Container sys-public-api-calibration-68123-missing-langua-postgresql-1 Waiting 
+ Container sys-public-api-calibration-68123-missing-langua-postgresql-1 Healthy 
+ Container sys-public-api-calibration-68123-missing-langua-application-1 Starting 
+ Container sys-public-api-calibration-68123-missing-langua-application-1 Started 

@@ -1,0 +1,412 @@
+?   	c311-ref-stage/migrations	[no test files]
+?   	c311-ref-stage/reference-slice/def/protobuf	[no test files]
+?   	c311-ref-stage/reference-slice/def/protobuf/system	[no test files]
+=== RUN   TestUnsupportedLanguageFallsBackToSession
+--- PASS: TestUnsupportedLanguageFallsBackToSession (0.00s)
+=== RUN   TestMetricsUseRoutePatternForDynamicAndUnknownPaths
+--- PASS: TestMetricsUseRoutePatternForDynamicAndUnknownPaths (0.00s)
+=== RUN   TestRegistrationValidatesAndHashesPassword
+--- PASS: TestRegistrationValidatesAndHashesPassword (0.20s)
+=== RUN   TestLanguagePreferenceUpdatesOnlyValidSession
+--- PASS: TestLanguagePreferenceUpdatesOnlyValidSession (0.00s)
+=== RUN   TestSYSConfigurationValidation
+=== RUN   TestSYSConfigurationValidation/origin_http://localhost:8080
+=== RUN   TestSYSConfigurationValidation/origin_http://localhost:8080/
+=== RUN   TestSYSConfigurationValidation/origin_https://city.example/
+=== RUN   TestSYSConfigurationValidation/origin_http://[::1]:8080/
+=== RUN   TestSYSConfigurationValidation/non_origin_http://city.example/path
+=== RUN   TestSYSConfigurationValidation/non_origin_http://city.example//
+=== RUN   TestSYSConfigurationValidation/non_origin_http://city.example/%2f
+=== RUN   TestSYSConfigurationValidation/non_origin_http://city.example/?x=1
+=== RUN   TestSYSConfigurationValidation/non_origin_http://city.example/?
+=== RUN   TestSYSConfigurationValidation/non_origin_http://city.example/#fragment
+=== RUN   TestSYSConfigurationValidation/non_origin_http://city.example/#
+=== RUN   TestSYSConfigurationValidation/valid_sender_city311@city.example
+=== RUN   TestSYSConfigurationValidation/valid_sender_"config_probe"@city.example
+=== RUN   TestSYSConfigurationValidation/valid_sender_"quoted\"local"@CITY.EXAMPLE
+=== RUN   TestSYSConfigurationValidation/invalid_sender_city311@example.test
+=== RUN   TestSYSConfigurationValidation/invalid_sender_a@city.example,_b@city.example
+=== RUN   TestSYSConfigurationValidation/invalid_sender_a@city.example__Bcc:_b@city.example
+=== RUN   TestSYSConfigurationValidation/invalid_sender_"unterminated@city.example
+=== RUN   TestSYSConfigurationValidation/saml_metadata_http://identity:8080/metadata?tenant=city
+=== RUN   TestSYSConfigurationValidation/saml_metadata_https://identity/metadata#document
+=== RUN   TestSYSConfigurationValidation/saml_metadata_http://reader:password@identity:8080/metadata?tenant=city#document
+=== RUN   TestSYSConfigurationValidation/invalid_oidc_issuer_http://identity:8080/issuer?tenant=city
+=== RUN   TestSYSConfigurationValidation/invalid_oidc_issuer_https://identity/issuer#document
+=== RUN   TestSYSConfigurationValidation/invalid_oidc_issuer_http://reader:password@identity:8080/issuer
+=== RUN   TestSYSConfigurationValidation/SESSION_SECRET
+=== RUN   TestSYSConfigurationValidation/SESSION_SECRET#01
+=== RUN   TestSYSConfigurationValidation/APP_BASE_URL
+=== RUN   TestSYSConfigurationValidation/MAIL_SMTP_ADDR
+=== RUN   TestSYSConfigurationValidation/HTTP_METRICS
+=== RUN   TestSYSConfigurationValidation/MAIL_SENDER
+=== RUN   TestSYSConfigurationValidation/OIDC_ISSUER_URL
+=== RUN   TestSYSConfigurationValidation/SAML_METADATA_URL
+=== RUN   TestSYSConfigurationValidation/DATABASE_URL
+--- PASS: TestSYSConfigurationValidation (0.00s)
+    --- PASS: TestSYSConfigurationValidation/origin_http://localhost:8080 (0.00s)
+    --- PASS: TestSYSConfigurationValidation/origin_http://localhost:8080/ (0.00s)
+    --- PASS: TestSYSConfigurationValidation/origin_https://city.example/ (0.00s)
+    --- PASS: TestSYSConfigurationValidation/origin_http://[::1]:8080/ (0.00s)
+    --- PASS: TestSYSConfigurationValidation/non_origin_http://city.example/path (0.00s)
+    --- PASS: TestSYSConfigurationValidation/non_origin_http://city.example// (0.00s)
+    --- PASS: TestSYSConfigurationValidation/non_origin_http://city.example/%2f (0.00s)
+    --- PASS: TestSYSConfigurationValidation/non_origin_http://city.example/?x=1 (0.00s)
+    --- PASS: TestSYSConfigurationValidation/non_origin_http://city.example/? (0.00s)
+    --- PASS: TestSYSConfigurationValidation/non_origin_http://city.example/#fragment (0.00s)
+    --- PASS: TestSYSConfigurationValidation/non_origin_http://city.example/# (0.00s)
+    --- PASS: TestSYSConfigurationValidation/valid_sender_city311@city.example (0.00s)
+    --- PASS: TestSYSConfigurationValidation/valid_sender_"config_probe"@city.example (0.00s)
+    --- PASS: TestSYSConfigurationValidation/valid_sender_"quoted\"local"@CITY.EXAMPLE (0.00s)
+    --- PASS: TestSYSConfigurationValidation/invalid_sender_city311@example.test (0.00s)
+    --- PASS: TestSYSConfigurationValidation/invalid_sender_a@city.example,_b@city.example (0.00s)
+    --- PASS: TestSYSConfigurationValidation/invalid_sender_a@city.example__Bcc:_b@city.example (0.00s)
+    --- PASS: TestSYSConfigurationValidation/invalid_sender_"unterminated@city.example (0.00s)
+    --- PASS: TestSYSConfigurationValidation/saml_metadata_http://identity:8080/metadata?tenant=city (0.00s)
+    --- PASS: TestSYSConfigurationValidation/saml_metadata_https://identity/metadata#document (0.00s)
+    --- PASS: TestSYSConfigurationValidation/saml_metadata_http://reader:password@identity:8080/metadata?tenant=city#document (0.00s)
+    --- PASS: TestSYSConfigurationValidation/invalid_oidc_issuer_http://identity:8080/issuer?tenant=city (0.00s)
+    --- PASS: TestSYSConfigurationValidation/invalid_oidc_issuer_https://identity/issuer#document (0.00s)
+    --- PASS: TestSYSConfigurationValidation/invalid_oidc_issuer_http://reader:password@identity:8080/issuer (0.00s)
+    --- PASS: TestSYSConfigurationValidation/SESSION_SECRET (0.00s)
+    --- PASS: TestSYSConfigurationValidation/SESSION_SECRET#01 (0.00s)
+    --- PASS: TestSYSConfigurationValidation/APP_BASE_URL (0.00s)
+    --- PASS: TestSYSConfigurationValidation/MAIL_SMTP_ADDR (0.00s)
+    --- PASS: TestSYSConfigurationValidation/HTTP_METRICS (0.00s)
+    --- PASS: TestSYSConfigurationValidation/MAIL_SENDER (0.00s)
+    --- PASS: TestSYSConfigurationValidation/OIDC_ISSUER_URL (0.00s)
+    --- PASS: TestSYSConfigurationValidation/SAML_METADATA_URL (0.00s)
+    --- PASS: TestSYSConfigurationValidation/DATABASE_URL (0.00s)
+=== RUN   TestInheritedPublicHelpAndLanguageFallback
+--- PASS: TestInheritedPublicHelpAndLanguageFallback (0.00s)
+=== RUN   TestInheritedVocabularyUsesPreferenceAndCatalogue
+--- PASS: TestInheritedVocabularyUsesPreferenceAndCatalogue (0.00s)
+=== RUN   TestFederationConfigUsesOIDCDiscovery
+--- PASS: TestFederationConfigUsesOIDCDiscovery (0.00s)
+=== RUN   TestFederationTokenUsesDiscoveredEndpointAndRuntimeCredentials
+--- PASS: TestFederationTokenUsesDiscoveredEndpointAndRuntimeCredentials (0.00s)
+=== RUN   TestFederationProviderFailureIsRecoverableAndSanitized
+--- PASS: TestFederationProviderFailureIsRecoverableAndSanitized (0.00s)
+=== RUN   TestSYS04RequiresServerHeldAuthority
+--- PASS: TestSYS04RequiresServerHeldAuthority (0.00s)
+=== RUN   TestUnknownAPIRouteUsesTypedJSONError
+--- PASS: TestUnknownAPIRouteUsesTypedJSONError (0.00s)
+=== RUN   TestRequestIDSelection
+2026/10/14 11:52:36 INFO request_completed time=2026-10-14T11:52:36Z component=http event=request_completed request_id=ops-reuse.A_9-z method=GET path=unmatched status=204
+2026/10/14 11:52:36 INFO request_completed time=2026-10-14T11:52:36Z component=http event=request_completed request_id=a5537e339c77fb03cdcb5918196a2fa6 method=GET path=unmatched status=204
+2026/10/14 11:52:36 INFO request_completed time=2026-10-14T11:52:36Z component=http event=request_completed request_id=f93e2004056344398bb4265322cae799 method=GET path=unmatched status=204
+--- PASS: TestRequestIDSelection (0.00s)
+=== RUN   TestSYSAttachmentReceiptResolutionAuthorityAndExpiry
+=== RUN   TestSYSAttachmentReceiptResolutionAuthorityAndExpiry/owner
+=== RUN   TestSYSAttachmentReceiptResolutionAuthorityAndExpiry/owner_anonymous
+=== RUN   TestSYSAttachmentReceiptResolutionAuthorityAndExpiry/other_account
+=== RUN   TestSYSAttachmentReceiptResolutionAuthorityAndExpiry/anonymous_bearer
+=== RUN   TestSYSAttachmentReceiptResolutionAuthorityAndExpiry/authenticated_bearer
+=== RUN   TestSYSAttachmentReceiptResolutionAuthorityAndExpiry/unknown_token
+=== RUN   TestSYSAttachmentReceiptResolutionAuthorityAndExpiry/identifier_is_not_token
+=== RUN   TestSYSAttachmentReceiptResolutionAuthorityAndExpiry/missing_token
+--- PASS: TestSYSAttachmentReceiptResolutionAuthorityAndExpiry (0.00s)
+    --- PASS: TestSYSAttachmentReceiptResolutionAuthorityAndExpiry/owner (0.00s)
+    --- PASS: TestSYSAttachmentReceiptResolutionAuthorityAndExpiry/owner_anonymous (0.00s)
+    --- PASS: TestSYSAttachmentReceiptResolutionAuthorityAndExpiry/other_account (0.00s)
+    --- PASS: TestSYSAttachmentReceiptResolutionAuthorityAndExpiry/anonymous_bearer (0.00s)
+    --- PASS: TestSYSAttachmentReceiptResolutionAuthorityAndExpiry/authenticated_bearer (0.00s)
+    --- PASS: TestSYSAttachmentReceiptResolutionAuthorityAndExpiry/unknown_token (0.00s)
+    --- PASS: TestSYSAttachmentReceiptResolutionAuthorityAndExpiry/identifier_is_not_token (0.00s)
+    --- PASS: TestSYSAttachmentReceiptResolutionAuthorityAndExpiry/missing_token (0.00s)
+=== RUN   TestSYSAttachmentReceiptsRemainUsableAfterDatabaseRestart
+--- PASS: TestSYSAttachmentReceiptsRemainUsableAfterDatabaseRestart (0.56s)
+=== RUN   TestLegacyAttachmentMetadataCannotMintReceipt
+--- PASS: TestLegacyAttachmentMetadataCannotMintReceipt (0.00s)
+=== RUN   TestSYSAttachmentStageAndDownloadAuthority
+--- PASS: TestSYSAttachmentStageAndDownloadAuthority (0.00s)
+=== RUN   TestSYSAttachmentRejectsInvalidFilesAndLegacyOverwrite
+--- PASS: TestSYSAttachmentRejectsInvalidFilesAndLegacyOverwrite (0.01s)
+=== RUN   TestAuditExportScopeAndCSV
+--- PASS: TestAuditExportScopeAndCSV (0.00s)
+=== RUN   TestAuditOmitsSecrets
+--- PASS: TestAuditOmitsSecrets (0.00s)
+=== RUN   TestSYSPublicLanguageIgnoresLocaleAlias
+--- PASS: TestSYSPublicLanguageIgnoresLocaleAlias (0.00s)
+=== RUN   TestSYSContentPublicationIsolationAndRollback
+--- PASS: TestSYSContentPublicationIsolationAndRollback (0.00s)
+=== RUN   TestSYSContentVersionAndPermissionFailuresDoNotMutate
+--- PASS: TestSYSContentVersionAndPermissionFailuresDoNotMutate (0.00s)
+=== RUN   TestSYSHelpReadsPublishedStateAndProvisionDoesNotReset
+--- PASS: TestSYSHelpReadsPublishedStateAndProvisionDoesNotReset (0.00s)
+=== RUN   TestSYSLanguageUsesAccountAfterQueryAndCookie
+--- PASS: TestSYSLanguageUsesAccountAfterQueryAndCookie (0.00s)
+=== RUN   TestCanonicalCredentialLifecycle
+--- PASS: TestCanonicalCredentialLifecycle (0.43s)
+=== RUN   TestSYSStateMigratesToPostgreSQLAndSurvivesRestart
+--- PASS: TestSYSStateMigratesToPostgreSQLAndSurvivesRestart (0.41s)
+=== RUN   TestFailedCommitDoesNotReleaseSuccessOrMutateProduct
+--- PASS: TestFailedCommitDoesNotReleaseSuccessOrMutateProduct (0.40s)
+=== RUN   TestSYSProvisionedRecordsKeepIdentityValuesAndTimes
+--- PASS: TestSYSProvisionedRecordsKeepIdentityValuesAndTimes (0.45s)
+=== RUN   TestSYSHealthWaitsForProvisioningCommit
+--- PASS: TestSYSHealthWaitsForProvisioningCommit (0.53s)
+=== RUN   TestMembershipAndScope
+--- PASS: TestMembershipAndScope (0.00s)
+=== RUN   TestAuthorizationChangesApplyToExistingSession
+--- PASS: TestAuthorizationChangesApplyToExistingSession (0.00s)
+=== RUN   TestAuditCursorDoesNotAcceptCallerOffset
+--- PASS: TestAuditCursorDoesNotAcceptCallerOffset (0.00s)
+=== RUN   TestContactExportRespectsDepartmentAuthority
+--- PASS: TestContactExportRespectsDepartmentAuthority (0.00s)
+=== RUN   TestSYSMailDirectReadUsesCurrentRoleAndRecordScope
+=== RUN   TestSYSMailDirectReadUsesCurrentRoleAndRecordScope/same-scope
+=== RUN   TestSYSMailDirectReadUsesCurrentRoleAndRecordScope/other-department
+=== RUN   TestSYSMailDirectReadUsesCurrentRoleAndRecordScope/other-district
+=== RUN   TestSYSMailDirectReadUsesCurrentRoleAndRecordScope/supervisor
+=== RUN   TestSYSMailDirectReadUsesCurrentRoleAndRecordScope/supervisor-other-district
+=== RUN   TestSYSMailDirectReadUsesCurrentRoleAndRecordScope/manager-department-wide
+=== RUN   TestSYSMailDirectReadUsesCurrentRoleAndRecordScope/manager-other-department
+=== RUN   TestSYSMailDirectReadUsesCurrentRoleAndRecordScope/administrator
+=== RUN   TestSYSMailDirectReadUsesCurrentRoleAndRecordScope/designer
+=== RUN   TestSYSMailDirectReadUsesCurrentRoleAndRecordScope/designer-and-agent
+=== RUN   TestSYSMailDirectReadUsesCurrentRoleAndRecordScope/designer-and-agent-outside-scope
+--- PASS: TestSYSMailDirectReadUsesCurrentRoleAndRecordScope (0.00s)
+    --- PASS: TestSYSMailDirectReadUsesCurrentRoleAndRecordScope/same-scope (0.00s)
+    --- PASS: TestSYSMailDirectReadUsesCurrentRoleAndRecordScope/other-department (0.00s)
+    --- PASS: TestSYSMailDirectReadUsesCurrentRoleAndRecordScope/other-district (0.00s)
+    --- PASS: TestSYSMailDirectReadUsesCurrentRoleAndRecordScope/supervisor (0.00s)
+    --- PASS: TestSYSMailDirectReadUsesCurrentRoleAndRecordScope/supervisor-other-district (0.00s)
+    --- PASS: TestSYSMailDirectReadUsesCurrentRoleAndRecordScope/manager-department-wide (0.00s)
+    --- PASS: TestSYSMailDirectReadUsesCurrentRoleAndRecordScope/manager-other-department (0.00s)
+    --- PASS: TestSYSMailDirectReadUsesCurrentRoleAndRecordScope/administrator (0.00s)
+    --- PASS: TestSYSMailDirectReadUsesCurrentRoleAndRecordScope/designer (0.00s)
+    --- PASS: TestSYSMailDirectReadUsesCurrentRoleAndRecordScope/designer-and-agent (0.00s)
+    --- PASS: TestSYSMailDirectReadUsesCurrentRoleAndRecordScope/designer-and-agent-outside-scope (0.00s)
+=== RUN   TestSYSMailScopeAndAuditCommitTogether
+--- PASS: TestSYSMailScopeAndAuditCommitTogether (0.42s)
+=== RUN   TestSYSLegacySCIMAuthorizationOutcomes
+--- PASS: TestSYSLegacySCIMAuthorizationOutcomes (0.00s)
+=== RUN   TestSYSAPIErrorsRetainFoundationEnvelope
+=== RUN   TestSYSAPIErrorsRetainFoundationEnvelope/GET_/api/v1/account/profile
+=== RUN   TestSYSAPIErrorsRetainFoundationEnvelope/POST_/api/v1/account/password
+=== RUN   TestSYSAPIErrorsRetainFoundationEnvelope/POST_/api/v1/account/login-identifier
+=== RUN   TestSYSAPIErrorsRetainFoundationEnvelope/POST_/api/v1/session
+=== RUN   TestSYSAPIErrorsRetainFoundationEnvelope/DELETE_/api/v1/session
+=== RUN   TestSYSAPIErrorsRetainFoundationEnvelope/GET_/api/v1/admin/identity
+=== RUN   TestSYSAPIErrorsRetainFoundationEnvelope/GET_/api/v1/staff/audit-events
+=== RUN   TestSYSAPIErrorsRetainFoundationEnvelope/POST_/api/v1/auth/password-reset/confirm
+=== RUN   TestSYSAPIErrorsRetainFoundationEnvelope/POST_/api/v1/system/attachments
+=== RUN   TestSYSAPIErrorsRetainFoundationEnvelope/PATCH_/api/v1/preferences/language
+=== RUN   TestSYSAPIErrorsRetainFoundationEnvelope/GET_/api/v1/does-not-exist
+=== RUN   TestSYSAPIErrorsRetainFoundationEnvelope/PUT_/api/v1/account/profile
+--- PASS: TestSYSAPIErrorsRetainFoundationEnvelope (0.00s)
+    --- PASS: TestSYSAPIErrorsRetainFoundationEnvelope/GET_/api/v1/account/profile (0.00s)
+    --- PASS: TestSYSAPIErrorsRetainFoundationEnvelope/POST_/api/v1/account/password (0.00s)
+    --- PASS: TestSYSAPIErrorsRetainFoundationEnvelope/POST_/api/v1/account/login-identifier (0.00s)
+    --- PASS: TestSYSAPIErrorsRetainFoundationEnvelope/POST_/api/v1/session (0.00s)
+    --- PASS: TestSYSAPIErrorsRetainFoundationEnvelope/DELETE_/api/v1/session (0.00s)
+    --- PASS: TestSYSAPIErrorsRetainFoundationEnvelope/GET_/api/v1/admin/identity (0.00s)
+    --- PASS: TestSYSAPIErrorsRetainFoundationEnvelope/GET_/api/v1/staff/audit-events (0.00s)
+    --- PASS: TestSYSAPIErrorsRetainFoundationEnvelope/POST_/api/v1/auth/password-reset/confirm (0.00s)
+    --- PASS: TestSYSAPIErrorsRetainFoundationEnvelope/POST_/api/v1/system/attachments (0.00s)
+    --- PASS: TestSYSAPIErrorsRetainFoundationEnvelope/PATCH_/api/v1/preferences/language (0.00s)
+    --- PASS: TestSYSAPIErrorsRetainFoundationEnvelope/GET_/api/v1/does-not-exist (0.00s)
+    --- PASS: TestSYSAPIErrorsRetainFoundationEnvelope/PUT_/api/v1/account/profile (0.00s)
+=== RUN   TestSYSFederatedClaimsRejectMissingOrInvalidBeforeAccountChanges
+--- PASS: TestSYSFederatedClaimsRejectMissingOrInvalidBeforeAccountChanges (0.00s)
+=== RUN   TestSYSAccountLinkSingleUseDeclineAndExpiry
+--- PASS: TestSYSAccountLinkSingleUseDeclineAndExpiry (0.00s)
+=== RUN   TestSYSIdentityAdministrationIsVersionedAndRedactsSecrets
+--- PASS: TestSYSIdentityAdministrationIsVersionedAndRedactsSecrets (0.00s)
+=== RUN   TestSYSIdentityLinkSurvivesRestartAndDoesNotExposeSecrets
+--- PASS: TestSYSIdentityLinkSurvivesRestartAndDoesNotExposeSecrets (0.00s)
+=== RUN   TestSYSIdentityRoleMappingIsEffectiveAndAuditRedacted
+--- PASS: TestSYSIdentityRoleMappingIsEffectiveAndAuditRedacted (0.00s)
+=== RUN   TestSYSIdentityHTTPClientBlocksExternalRequestsAndRedirects
+--- PASS: TestSYSIdentityHTTPClientBlocksExternalRequestsAndRedirects (0.00s)
+=== RUN   TestSYSIdentityIntegrationRotationIsOneTimeAndUsed
+--- PASS: TestSYSIdentityIntegrationRotationIsOneTimeAndUsed (0.00s)
+=== RUN   TestLegacyManagementOperationsRequireAdministrator
+=== RUN   TestLegacyManagementOperationsRequireAdministrator//api/v1/runtime/sentinel/
+=== RUN   TestLegacyManagementOperationsRequireAdministrator//api/v1/runtime/sentinel/designer
+=== RUN   TestLegacyManagementOperationsRequireAdministrator//api/v1/runtime/sentinel/admin
+=== RUN   TestLegacyManagementOperationsRequireAdministrator//api/v1/runtime/sentinel/status/
+=== RUN   TestLegacyManagementOperationsRequireAdministrator//api/v1/runtime/sentinel/status/designer
+=== RUN   TestLegacyManagementOperationsRequireAdministrator//api/v1/runtime/sentinel/status/admin
+=== RUN   TestLegacyManagementOperationsRequireAdministrator//api/v1/store/migrations/
+=== RUN   TestLegacyManagementOperationsRequireAdministrator//api/v1/store/migrations/designer
+=== RUN   TestLegacyManagementOperationsRequireAdministrator//api/v1/store/migrations/admin
+=== RUN   TestLegacyManagementOperationsRequireAdministrator//api/v1/store/transaction/
+=== RUN   TestLegacyManagementOperationsRequireAdministrator//api/v1/store/transaction/designer
+=== RUN   TestLegacyManagementOperationsRequireAdministrator//api/v1/store/transaction/admin
+=== RUN   TestLegacyManagementOperationsRequireAdministrator//api/v1/store/transaction/fail/
+=== RUN   TestLegacyManagementOperationsRequireAdministrator//api/v1/store/transaction/fail/designer
+=== RUN   TestLegacyManagementOperationsRequireAdministrator//api/v1/store/transaction/fail/admin
+=== RUN   TestLegacyManagementOperationsRequireAdministrator//api/v1/build/codegen/
+=== RUN   TestLegacyManagementOperationsRequireAdministrator//api/v1/build/codegen/designer
+=== RUN   TestLegacyManagementOperationsRequireAdministrator//api/v1/build/codegen/admin
+=== RUN   TestLegacyManagementOperationsRequireAdministrator//api/v1/system/expressions/evaluate/
+=== RUN   TestLegacyManagementOperationsRequireAdministrator//api/v1/system/expressions/evaluate/designer
+=== RUN   TestLegacyManagementOperationsRequireAdministrator//api/v1/system/expressions/evaluate/admin
+=== RUN   TestLegacyManagementOperationsRequireAdministrator//api/v1/system/templates/sanitize/
+=== RUN   TestLegacyManagementOperationsRequireAdministrator//api/v1/system/templates/sanitize/designer
+=== RUN   TestLegacyManagementOperationsRequireAdministrator//api/v1/system/templates/sanitize/admin
+=== RUN   TestLegacyManagementOperationsRequireAdministrator//api/v1/system/applications/
+=== RUN   TestLegacyManagementOperationsRequireAdministrator//api/v1/system/applications/designer
+=== RUN   TestLegacyManagementOperationsRequireAdministrator//api/v1/system/applications/admin
+=== RUN   TestLegacyManagementOperationsRequireAdministrator//api/v1/system/labels/
+=== RUN   TestLegacyManagementOperationsRequireAdministrator//api/v1/system/labels/designer
+=== RUN   TestLegacyManagementOperationsRequireAdministrator//api/v1/system/labels/admin
+=== RUN   TestLegacyManagementOperationsRequireAdministrator//api/v1/scim/v2/Users/
+=== RUN   TestLegacyManagementOperationsRequireAdministrator//api/v1/scim/v2/Users/designer
+=== RUN   TestLegacyManagementOperationsRequireAdministrator//api/v1/scim/v2/Users/admin
+--- PASS: TestLegacyManagementOperationsRequireAdministrator (0.00s)
+    --- PASS: TestLegacyManagementOperationsRequireAdministrator//api/v1/runtime/sentinel/ (0.00s)
+    --- PASS: TestLegacyManagementOperationsRequireAdministrator//api/v1/runtime/sentinel/designer (0.00s)
+    --- PASS: TestLegacyManagementOperationsRequireAdministrator//api/v1/runtime/sentinel/admin (0.00s)
+    --- PASS: TestLegacyManagementOperationsRequireAdministrator//api/v1/runtime/sentinel/status/ (0.00s)
+    --- PASS: TestLegacyManagementOperationsRequireAdministrator//api/v1/runtime/sentinel/status/designer (0.00s)
+    --- PASS: TestLegacyManagementOperationsRequireAdministrator//api/v1/runtime/sentinel/status/admin (0.00s)
+    --- PASS: TestLegacyManagementOperationsRequireAdministrator//api/v1/store/migrations/ (0.00s)
+    --- PASS: TestLegacyManagementOperationsRequireAdministrator//api/v1/store/migrations/designer (0.00s)
+    --- PASS: TestLegacyManagementOperationsRequireAdministrator//api/v1/store/migrations/admin (0.00s)
+    --- PASS: TestLegacyManagementOperationsRequireAdministrator//api/v1/store/transaction/ (0.00s)
+    --- PASS: TestLegacyManagementOperationsRequireAdministrator//api/v1/store/transaction/designer (0.00s)
+    --- PASS: TestLegacyManagementOperationsRequireAdministrator//api/v1/store/transaction/admin (0.00s)
+    --- PASS: TestLegacyManagementOperationsRequireAdministrator//api/v1/store/transaction/fail/ (0.00s)
+    --- PASS: TestLegacyManagementOperationsRequireAdministrator//api/v1/store/transaction/fail/designer (0.00s)
+    --- PASS: TestLegacyManagementOperationsRequireAdministrator//api/v1/store/transaction/fail/admin (0.00s)
+    --- PASS: TestLegacyManagementOperationsRequireAdministrator//api/v1/build/codegen/ (0.00s)
+    --- PASS: TestLegacyManagementOperationsRequireAdministrator//api/v1/build/codegen/designer (0.00s)
+    --- PASS: TestLegacyManagementOperationsRequireAdministrator//api/v1/build/codegen/admin (0.00s)
+    --- PASS: TestLegacyManagementOperationsRequireAdministrator//api/v1/system/expressions/evaluate/ (0.00s)
+    --- PASS: TestLegacyManagementOperationsRequireAdministrator//api/v1/system/expressions/evaluate/designer (0.00s)
+    --- PASS: TestLegacyManagementOperationsRequireAdministrator//api/v1/system/expressions/evaluate/admin (0.00s)
+    --- PASS: TestLegacyManagementOperationsRequireAdministrator//api/v1/system/templates/sanitize/ (0.00s)
+    --- PASS: TestLegacyManagementOperationsRequireAdministrator//api/v1/system/templates/sanitize/designer (0.00s)
+    --- PASS: TestLegacyManagementOperationsRequireAdministrator//api/v1/system/templates/sanitize/admin (0.00s)
+    --- PASS: TestLegacyManagementOperationsRequireAdministrator//api/v1/system/applications/ (0.00s)
+    --- PASS: TestLegacyManagementOperationsRequireAdministrator//api/v1/system/applications/designer (0.00s)
+    --- PASS: TestLegacyManagementOperationsRequireAdministrator//api/v1/system/applications/admin (0.00s)
+    --- PASS: TestLegacyManagementOperationsRequireAdministrator//api/v1/system/labels/ (0.00s)
+    --- PASS: TestLegacyManagementOperationsRequireAdministrator//api/v1/system/labels/designer (0.00s)
+    --- PASS: TestLegacyManagementOperationsRequireAdministrator//api/v1/system/labels/admin (0.00s)
+    --- PASS: TestLegacyManagementOperationsRequireAdministrator//api/v1/scim/v2/Users/ (0.00s)
+    --- PASS: TestLegacyManagementOperationsRequireAdministrator//api/v1/scim/v2/Users/designer (0.00s)
+    --- PASS: TestLegacyManagementOperationsRequireAdministrator//api/v1/scim/v2/Users/admin (0.00s)
+=== RUN   TestPasswordAuditIdentifiesAccountWithoutSecretValues
+--- PASS: TestPasswordAuditIdentifiesAccountWithoutSecretValues (0.28s)
+=== RUN   TestLegacyPermissionMapDoesNotGrantStaffRole
+--- PASS: TestLegacyPermissionMapDoesNotGrantStaffRole (0.00s)
+=== RUN   TestMailQuotedAddressAccepted
+--- PASS: TestMailQuotedAddressAccepted (0.00s)
+=== RUN   TestMailEnvelopeAddress
+--- PASS: TestMailEnvelopeAddress (0.00s)
+=== RUN   TestMailQuotedSenderSMTPIntegration
+=== RUN   TestMailQuotedSenderSMTPIntegration/"config_probe"@city.example
+=== RUN   TestMailQuotedSenderSMTPIntegration/City_Sender_<"config_probe"@city.example>
+=== RUN   TestMailQuotedSenderSMTPIntegration/"quoted\"local"@city.example
+--- PASS: TestMailQuotedSenderSMTPIntegration (0.04s)
+    --- PASS: TestMailQuotedSenderSMTPIntegration/"config_probe"@city.example (0.03s)
+    --- PASS: TestMailQuotedSenderSMTPIntegration/City_Sender_<"config_probe"@city.example> (0.00s)
+    --- PASS: TestMailQuotedSenderSMTPIntegration/"quoted\"local"@city.example (0.00s)
+=== RUN   TestMailSanitizesWhileRetainingText
+--- PASS: TestMailSanitizesWhileRetainingText (0.00s)
+=== RUN   TestMailIdempotencyAndRead
+--- PASS: TestMailIdempotencyAndRead (0.00s)
+=== RUN   TestMailRetryClassificationAndSchedule
+--- PASS: TestMailRetryClassificationAndSchedule (0.00s)
+=== RUN   TestMailRetriesAtRealIntervalsAndPersistsFailure
+--- PASS: TestMailRetriesAtRealIntervalsAndPersistsFailure (6.04s)
+=== RUN   TestMailTerminalReplyStopsRetries
+--- PASS: TestMailTerminalReplyStopsRetries (0.00s)
+=== RUN   TestMailSMTPIntegration
+--- PASS: TestMailSMTPIntegration (0.02s)
+=== RUN   TestSecurityNotificationLanguageAndSecrecy
+--- PASS: TestSecurityNotificationLanguageAndSecrecy (0.00s)
+=== RUN   TestMailWorkerRollsBackFailedTerminalSave
+--- PASS: TestMailWorkerRollsBackFailedTerminalSave (0.00s)
+=== RUN   TestMailTerminalAuditCommitsWithDelivery
+--- PASS: TestMailTerminalAuditCommitsWithDelivery (0.00s)
+=== RUN   TestSYSSAMLMetadataURLUsesQueryAndCredentials
+--- PASS: TestSYSSAMLMetadataURLUsesQueryAndCredentials (0.00s)
+=== RUN   TestSYSSAMLMetadataCredentialsRemainPrivateInReadsAndAudit
+--- PASS: TestSYSSAMLMetadataCredentialsRemainPrivateInReadsAndAudit (0.00s)
+=== RUN   TestSYSSAMLMetadataCredentialsDoNotRelaxOriginBoundary
+--- PASS: TestSYSSAMLMetadataCredentialsDoNotRelaxOriginBoundary (0.00s)
+=== RUN   TestSYSIdentityConfigurationKeepsIssuerSyntax
+=== RUN   TestSYSIdentityConfigurationKeepsIssuerSyntax/https://identity.city.example/issuer?tenant=city
+=== RUN   TestSYSIdentityConfigurationKeepsIssuerSyntax/https://identity.city.example/issuer#fragment
+=== RUN   TestSYSIdentityConfigurationKeepsIssuerSyntax/https://reader:password@identity.city.example/issuer
+--- PASS: TestSYSIdentityConfigurationKeepsIssuerSyntax (0.00s)
+    --- PASS: TestSYSIdentityConfigurationKeepsIssuerSyntax/https://identity.city.example/issuer?tenant=city (0.00s)
+    --- PASS: TestSYSIdentityConfigurationKeepsIssuerSyntax/https://identity.city.example/issuer#fragment (0.00s)
+    --- PASS: TestSYSIdentityConfigurationKeepsIssuerSyntax/https://reader:password@identity.city.example/issuer (0.00s)
+=== RUN   TestSYSOIDCProtocolValidatesClaimsStateNonceAndPKCE
+=== RUN   TestSYSOIDCProtocolValidatesClaimsStateNonceAndPKCE/issuer_suffix=
+=== RUN   TestSYSOIDCProtocolValidatesClaimsStateNonceAndPKCE/issuer_suffix=/issuer
+=== RUN   TestSYSOIDCProtocolValidatesClaimsStateNonceAndPKCE/issuer_suffix=/audience
+=== RUN   TestSYSOIDCProtocolValidatesClaimsStateNonceAndPKCE/issuer_suffix=/expiry
+=== RUN   TestSYSOIDCProtocolValidatesClaimsStateNonceAndPKCE/issuer_suffix=/nonce
+=== RUN   TestSYSOIDCProtocolValidatesClaimsStateNonceAndPKCE/issuer_suffix=/signature
+=== RUN   TestSYSOIDCProtocolValidatesClaimsStateNonceAndPKCE/issuer_suffix=/unverified
+=== RUN   TestSYSOIDCProtocolValidatesClaimsStateNonceAndPKCE/issuer_suffix=/missing
+=== RUN   TestSYSOIDCProtocolValidatesClaimsStateNonceAndPKCE/issuer_suffix=/actor
+=== RUN   TestSYSOIDCProtocolValidatesClaimsStateNonceAndPKCE/issuer_suffix=/
+=== RUN   TestSYSOIDCProtocolValidatesClaimsStateNonceAndPKCE/issuer_suffix=//issuer
+=== RUN   TestSYSOIDCProtocolValidatesClaimsStateNonceAndPKCE/issuer_suffix=//audience
+=== RUN   TestSYSOIDCProtocolValidatesClaimsStateNonceAndPKCE/issuer_suffix=//expiry
+=== RUN   TestSYSOIDCProtocolValidatesClaimsStateNonceAndPKCE/issuer_suffix=//nonce
+=== RUN   TestSYSOIDCProtocolValidatesClaimsStateNonceAndPKCE/issuer_suffix=//signature
+=== RUN   TestSYSOIDCProtocolValidatesClaimsStateNonceAndPKCE/issuer_suffix=//unverified
+=== RUN   TestSYSOIDCProtocolValidatesClaimsStateNonceAndPKCE/issuer_suffix=//missing
+=== RUN   TestSYSOIDCProtocolValidatesClaimsStateNonceAndPKCE/issuer_suffix=//actor
+--- PASS: TestSYSOIDCProtocolValidatesClaimsStateNonceAndPKCE (0.38s)
+    --- PASS: TestSYSOIDCProtocolValidatesClaimsStateNonceAndPKCE/issuer_suffix= (0.22s)
+        --- PASS: TestSYSOIDCProtocolValidatesClaimsStateNonceAndPKCE/issuer_suffix=/issuer (0.00s)
+        --- PASS: TestSYSOIDCProtocolValidatesClaimsStateNonceAndPKCE/issuer_suffix=/audience (0.00s)
+        --- PASS: TestSYSOIDCProtocolValidatesClaimsStateNonceAndPKCE/issuer_suffix=/expiry (0.00s)
+        --- PASS: TestSYSOIDCProtocolValidatesClaimsStateNonceAndPKCE/issuer_suffix=/nonce (0.00s)
+        --- PASS: TestSYSOIDCProtocolValidatesClaimsStateNonceAndPKCE/issuer_suffix=/signature (0.00s)
+        --- PASS: TestSYSOIDCProtocolValidatesClaimsStateNonceAndPKCE/issuer_suffix=/unverified (0.00s)
+        --- PASS: TestSYSOIDCProtocolValidatesClaimsStateNonceAndPKCE/issuer_suffix=/missing (0.00s)
+        --- PASS: TestSYSOIDCProtocolValidatesClaimsStateNonceAndPKCE/issuer_suffix=/actor (0.00s)
+    --- PASS: TestSYSOIDCProtocolValidatesClaimsStateNonceAndPKCE/issuer_suffix=/ (0.16s)
+        --- PASS: TestSYSOIDCProtocolValidatesClaimsStateNonceAndPKCE/issuer_suffix=//issuer (0.00s)
+        --- PASS: TestSYSOIDCProtocolValidatesClaimsStateNonceAndPKCE/issuer_suffix=//audience (0.00s)
+        --- PASS: TestSYSOIDCProtocolValidatesClaimsStateNonceAndPKCE/issuer_suffix=//expiry (0.00s)
+        --- PASS: TestSYSOIDCProtocolValidatesClaimsStateNonceAndPKCE/issuer_suffix=//nonce (0.00s)
+        --- PASS: TestSYSOIDCProtocolValidatesClaimsStateNonceAndPKCE/issuer_suffix=//signature (0.00s)
+        --- PASS: TestSYSOIDCProtocolValidatesClaimsStateNonceAndPKCE/issuer_suffix=//unverified (0.00s)
+        --- PASS: TestSYSOIDCProtocolValidatesClaimsStateNonceAndPKCE/issuer_suffix=//missing (0.00s)
+        --- PASS: TestSYSOIDCProtocolValidatesClaimsStateNonceAndPKCE/issuer_suffix=//actor (0.00s)
+=== RUN   TestSYSPasswordResetLifecycle
+--- PASS: TestSYSPasswordResetLifecycle (0.19s)
+=== RUN   TestSYSResetQueuesWithoutSMTPAvailability
+--- PASS: TestSYSResetQueuesWithoutSMTPAvailability (0.00s)
+=== RUN   TestSYSProfileReadAndEditableFields
+--- PASS: TestSYSProfileReadAndEditableFields (0.00s)
+=== RUN   TestSYSSAMLSignatureAudienceClaimsAndReplay
+=== RUN   TestSYSSAMLSignatureAudienceClaimsAndReplay/tampered
+=== RUN   TestSYSSAMLSignatureAudienceClaimsAndReplay/audience
+=== RUN   TestSYSSAMLSignatureAudienceClaimsAndReplay/issuer
+=== RUN   TestSYSSAMLSignatureAudienceClaimsAndReplay/expiry
+=== RUN   TestSYSSAMLSignatureAudienceClaimsAndReplay/just-expired
+=== RUN   TestSYSSAMLSignatureAudienceClaimsAndReplay/missing
+=== RUN   TestSYSSAMLSignatureAudienceClaimsAndReplay/subject
+--- PASS: TestSYSSAMLSignatureAudienceClaimsAndReplay (0.11s)
+    --- PASS: TestSYSSAMLSignatureAudienceClaimsAndReplay/tampered (0.00s)
+    --- PASS: TestSYSSAMLSignatureAudienceClaimsAndReplay/audience (0.00s)
+    --- PASS: TestSYSSAMLSignatureAudienceClaimsAndReplay/issuer (0.00s)
+    --- PASS: TestSYSSAMLSignatureAudienceClaimsAndReplay/expiry (0.00s)
+    --- PASS: TestSYSSAMLSignatureAudienceClaimsAndReplay/just-expired (0.00s)
+    --- PASS: TestSYSSAMLSignatureAudienceClaimsAndReplay/missing (0.00s)
+    --- PASS: TestSYSSAMLSignatureAudienceClaimsAndReplay/subject (0.00s)
+=== RUN   TestSeedDirectoryPreservesAllAccounts
+--- PASS: TestSeedDirectoryPreservesAllAccounts (0.78s)
+=== RUN   TestSYSRejectsSpoofedActorAndUsesOpaqueSessions
+--- PASS: TestSYSRejectsSpoofedActorAndUsesOpaqueSessions (0.14s)
+=== RUN   TestCanonicalSessionLifecycleAndExpiry
+=== RUN   TestCanonicalSessionLifecycleAndExpiry/idle
+=== RUN   TestCanonicalSessionLifecycleAndExpiry/absolute
+--- PASS: TestCanonicalSessionLifecycleAndExpiry (0.28s)
+    --- PASS: TestCanonicalSessionLifecycleAndExpiry/idle (0.05s)
+    --- PASS: TestCanonicalSessionLifecycleAndExpiry/absolute (0.05s)
+PASS
+ok  	c311-ref-stage/cmd/app	11.693s

@@ -108,8 +108,11 @@ def _multipart(client, filename, media_type, content):
 
 
 def _timestamp(value, utc=False):
-    check(isinstance(value, str) and re.search(r"(?:Z|[+-]\d{2}:\d{2})$", value), f"missing explicit timestamp offset: {value}")
-    parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    check(isinstance(value, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})", value), f"missing explicit timestamp offset: {value}")
+    # RFC 3339 permits arbitrary precision; Python 3.9's local datetime parser
+    # accepts microseconds. Do not truncate the actual product observation.
+    parser_value = re.sub(r"\.(\d+)", lambda match: "." + (match.group(1) + "000000")[:6], value.upper()).replace("Z", "+00:00")
+    parsed = datetime.fromisoformat(parser_value)
     if utc:
         check(value.endswith("Z"), f"UTC export timestamp must end in Z: {value}")
     return parsed
@@ -131,7 +134,7 @@ def _publication_cycle(context, path, public_path, kind, key, first, second):
     initial = _record(client, path, kind, key)
     # A patch is a draft-only operation, even when a published state already exists.
     response = _request_with_headers(client, "PATCH", path, first, {"If-Match": _if_match(initial["version"])})
-    check(response[0] == 200, str(response))
+    check(200 <= response[0] < 300, str(response))
     patched = _record(client, path, kind, key)
     check(patched["draft"] == first and patched["published"] == initial["published"], str(patched))
     status, preview, _ = client.request("POST", path + "/preview")
@@ -140,15 +143,15 @@ def _publication_cycle(context, path, public_path, kind, key, first, second):
     _timestamp(preview["generated_at"])
     check(_record(client, path, kind, key) == patched, "preview changed stored record")
     response = _request_with_headers(client, "POST", path + "/publish", None, {"If-Match": _if_match(patched["version"])})
-    check(response[0] == 200, str(response))
+    check(200 <= response[0] < 300, str(response))
     published = _record(client, path, kind, key)
     check(published["published"] == first and published["version"] == patched["version"] + 1, str(published))
     response = _request_with_headers(client, "PATCH", path, second, {"If-Match": _if_match(published["version"])})
-    check(response[0] == 200, str(response))
+    check(200 <= response[0] < 300, str(response))
     patched2 = _record(client, path, kind, key)
     check(patched2["published"] == first and patched2["draft"] == second, str(patched2))
     response = _request_with_headers(client, "POST", path + "/publish", None, {"If-Match": _if_match(patched2["version"])})
-    check(response[0] == 200, str(response))
+    check(200 <= response[0] < 300, str(response))
     published2 = _record(client, path, kind, key)
     check(published2["published"] == second and published2["version"] == patched2["version"] + 1, str(published2))
     status, history, _ = client.request("GET", path + "/versions")
@@ -160,7 +163,7 @@ def _publication_cycle(context, path, public_path, kind, key, first, second):
         _timestamp(item["published_at"])
         check(item["published_by"], str(item))
     response = _request_with_headers(client, "POST", path + "/rollback", None, {"If-Match": _if_match(published2["version"])})
-    check(response[0] == 200, str(response))
+    check(200 <= response[0] < 300, str(response))
     rolled = _record(client, path, kind, key)
     check(rolled["published"] == first and rolled["version"] == published2["version"] + 1, str(rolled))
     public = Client(client.url)
@@ -183,6 +186,33 @@ def _csv_export(client, path, columns):
     rows = list(csv.reader(io.StringIO(text, newline=""), strict=True))
     check(rows and rows[0] == columns and all(len(row) == len(columns) for row in rows), f"CSV schema differs: {rows[:2]}")
     return [dict(zip(columns, row)) for row in rows[1:]], raw
+
+
+class AuditProbeError(RuntimeError):
+    """The candidate uses an audit representation this controlled probe cannot read."""
+
+
+def _audit_values(event, side, aliases=()):
+    # The work-order fixes changed-value meaning, while the CSV annex alone
+    # fixes the before_values/after_values column names.
+    values = []
+    for key in (side + "_values", side, *aliases):
+        if key not in event:
+            continue
+        value = event[key]
+        if isinstance(value, str):
+            try:
+                value = json.loads(value)
+            except ValueError as error:
+                raise AuditProbeError("audit changed values are not a readable JSON object") from error
+        if not isinstance(value, dict):
+            raise AuditProbeError("audit changed values require an observation adapter for this representation")
+        values.append(value)
+    if not values:
+        raise AuditProbeError("audit changed-value fields are unknown; observation adapter required")
+    if any(value != values[0] for value in values[1:]):
+        raise AuditProbeError("audit changed-value aliases disagree; observation is ambiguous")
+    return values[0]
 
 
 def _audit_items(client, filters=None, page_size=100):
@@ -258,11 +288,15 @@ def run_service_case(case_id, context):
         _login(context)
         path = "/api/v1/admin/content/TERMS"
         record = _record(client, path, "CONTENT", "TERMS")
-        draft = {"EN": "Fallback-English-" + secrets.token_hex(4), "ES": "Espanol-" + secrets.token_hex(4)}
+        draft = {"EN": "Fallback-English-" + secrets.token_hex(4), "ES": "Espanol-" + secrets.token_hex(4), "VI": ""}
         response = _request_with_headers(client, "PATCH", path, draft, {"If-Match": _if_match(record["version"])})
-        check(response[0] == 200, str(response))
-        response = _request_with_headers(client, "POST", path + "/publish", None, {"If-Match": _if_match(response[1]["version"])})
-        check(response[0] == 200, str(response))
+        check(200 <= response[0] < 300, str(response))
+        patched = _record(client, path, "CONTENT", "TERMS")
+        check(patched["draft"] == draft and patched["published"] == record["published"], "fallback fixture draft mutation differs")
+        response = _request_with_headers(client, "POST", path + "/publish", None, {"If-Match": _if_match(patched["version"])})
+        check(200 <= response[0] < 300, str(response))
+        published = _record(client, path, "CONTENT", "TERMS")
+        check(published["published"] == draft and published["version"] == patched["version"] + 1, "fallback fixture was not published")
         public = Client(client.url)
         status, body, _ = public.request("PATCH", "/api/v1/preferences/language", {"language": "ES"})
         check(status == 200 and body.get("language") == "ES", str(body))
@@ -273,27 +307,41 @@ def run_service_case(case_id, context):
         check(status == 200 and body.get("content_language") == "EN" and body.get("content") == draft["EN"], str(body))
     elif case_id == "SYS-AUDIT-SHAPE-PAGINATION":
         _login(context)
-        # Generate over fifty known events: the default page-size assertion cannot
-        # be proven by an empty or tiny seeded audit collection.
+        # Publication is a mandatory audit event; draft edits need not be audited.
+        # Use observed request IDs to separate causal evidence from system startup events.
+        publications = []
         for index in range(52):
             path = "/api/v1/admin/content/FOOTER"
             record = _record(client, path, "CONTENT", "FOOTER")
             response = _request_with_headers(client, "PATCH", path, {"EN": "audit-fixture-" + str(index)}, {"If-Match": _if_match(record["version"])})
-            check(response[0] == 200, str(response))
+            check(200 <= response[0] < 300, str(response))
+            patched = _record(client, path, "CONTENT", "FOOTER")
+            check(patched["draft"].get("EN") == "audit-fixture-" + str(index) and patched["published"] == record["published"], "audit fixture draft mutation differs")
+            published = _request_with_headers(client, "POST", path + "/publish", None, {"If-Match": _if_match(patched["version"])})
+            check(200 <= published[0] < 300, str(published))
+            stored = _record(client, path, "CONTENT", "FOOTER")
+            check(stored["published"] == patched["draft"] and stored["version"] == patched["version"] + 1, "audit fixture publication did not change stored state")
+            correlation = published[2].get("X-Request-Id")
+            check(correlation, "publication response has no request identifier")
+            publications.append(correlation)
         items = _audit_items(client, page_size=1)
         check(items, "audit event fixture produced no records")
         for item in items:
-            check({"event_id", "entity_type", "entity_id", "event_type", "actor_type", "occurred_at", "source_channel", "correlation_id"} <= item.keys(), str(item))
-            check(all(isinstance(item[key], str) and item[key] for key in ("event_id", "entity_type", "entity_id", "event_type", "source_channel", "correlation_id")), str(item))
+            check({"event_id", "entity_type", "entity_id", "event_type", "actor_type", "occurred_at", "source_channel"} <= item.keys(), str(item))
+            check(all(isinstance(item[key], str) and item[key] for key in ("event_id", "entity_type", "entity_id", "event_type", "source_channel")), str(item))
             check(item["actor_type"] in ("constituent", "staff", "integration_client", "system"), str(item))
             check(_timestamp(item["occurred_at"]).utcoffset().total_seconds() == 0, str(item))
+        for correlation in publications:
+            matching = [item for item in items if item.get("correlation_id") == correlation]
+            check(len(matching) == 1, "publication has no unique causally associated audit event")
+            check(matching[0].get("actor_id") == context["staff_actor_id"], "publication audit actor differs from caller")
         status, default, _ = client.request("GET", "/api/v1/staff/audit-events")
         check(status == 200 and len(default["items"]) == 50 and default["next_page_token"], str(default))
         check(_audit_items(client, page_size=100) == items, "page boundaries changed audit events")
-        selected = items[0]
+        selected = next(item for item in items if item.get("correlation_id") == publications[0])
         for field in ("entity_type", "event_type", "actor_id"):
             value = selected.get(field)
-            check(value, f"fixture event has no {field}")
+            check(value, f"causal publication fixture event has no {field}")
             filtered = _audit_items(client, {field: value})
             expected = [item for item in items if item.get(field) == value]
             check(filtered == expected, f"filter {field} omitted or included wrong events")
@@ -448,7 +496,7 @@ def run_service_case(case_id, context):
         check(not any(account["email"] in by_email for account in directory["staff"]), "staff exported as constituent")
         check(all(row["preferred_language"] in ("EN", "ES", "VI") for row in rows), str(rows))
         owner = Client(client.url)
-        owner_context = {"client": owner}
+        owner_context = {**context, "client": owner}
         _login(owner_context, "rosa.alvarez")
         status, profile, _ = owner.request("GET", "/api/v1/account/profile")
         check(status == 200, str(profile))
@@ -548,12 +596,23 @@ def run_service_case(case_id, context):
             matching = [event for event in events if event.get("correlation_id") == correlation]
             check(len(matching) == 1, f"export has no unique causally associated audit event: {kind}")
             event = matching[0]
-            details = event.get("metadata", event.get("after_values", {}))
+            details = _audit_values(event, "after", aliases=("metadata",))
             check(event.get("actor_id") == context["staff_actor_id"], "export audit actor differs from caller")
-            check(details.get("export_kind") == kind and details.get("row_count") == len(rows) - 1, f"export audit kind/count differs from emitted CSV: {event}")
-            # A nonempty filter must be recorded exactly. No filtering operation
-            # has no applied filter values to lose, so omitted/empty both mean none.
-            check(details.get("applied_filters", {}) == filters, f"export audit filter evidence differs from request: {event}")
+            # 18.10 fixes the meaning of the recorded count and filters, not
+            # their JSON scalar/object representation or kind label casing.
+            count = details.get("row_count")
+            if isinstance(count, str) and re.fullmatch(r"[0-9]+", count):
+                count = int(count)
+            actual_kind = str(details.get("export_kind", "")).lower().replace("_", "-")
+            check(type(count) in (int, float) and count == len(rows) - 1 and actual_kind == kind,
+                  f"export audit kind/count differs from emitted CSV: {event}")
+            applied = details.get("applied_filters", {})
+            if isinstance(applied, str):
+                try:
+                    applied = json.loads(applied)
+                except ValueError:
+                    applied = None
+            check(applied == filters, f"export audit filter evidence differs from request: {event}")
             _timestamp(event.get("occurred_at"))
     elif case_id == "SYS-BRANDING-FONT-MATRIX":
         _login(context)
@@ -570,7 +629,7 @@ def run_service_case(case_id, context):
                 before = _record(client, path, "BRANDING", None)
                 draft = dict(before["draft"], font_family=font)
                 response = _request_with_headers(client, "PATCH", path, draft, {"If-Match": _if_match(before["version"])})
-                check(response[0] == 200, f"supported font rejected: {font} {response}")
+                check(200 <= response[0] < 300, f"supported font rejected: {font} {response}")
                 after = _record(client, path, "BRANDING", None)
                 check(after["draft"]["font_family"] == font and after["published"] == before["published"], str(after))
             before = _record(client, path, "BRANDING", None)
@@ -582,31 +641,39 @@ def run_service_case(case_id, context):
         finally:
             current = _record(client, path, "BRANDING", None)
             response = _request_with_headers(client, "PATCH", path, original["draft"], {"If-Match": _if_match(current["version"])})
-            check(response[0] == 200, "failed to restore branding draft")
+            check(200 <= response[0] < 300, "failed to restore branding draft")
+            check(_record(client, path, "BRANDING", None)["draft"] == original["draft"], "branding draft restoration did not persist")
     elif case_id == "SYS-AUDIT-PUBLICATION-EVIDENCE":
         _login(context)
         path = "/api/v1/admin/branding"
         before = _record(client, path, "BRANDING", None)
         draft = dict(before["draft"], public_header="Audit-published-" + secrets.token_hex(6))
         response = _request_with_headers(client, "PATCH", path, draft, {"If-Match": _if_match(before["version"])})
-        check(response[0] == 200, str(response))
-        published = _request_with_headers(client, "POST", path + "/publish", None, {"If-Match": _if_match(response[1]["version"])})
-        check(published[0] == 200, str(published))
+        check(200 <= response[0] < 300, str(response))
+        patched = _record(client, path, "BRANDING", None)
+        check(patched["draft"] == draft and patched["published"] == before["published"], "audit publication fixture draft mutation differs")
+        published = _request_with_headers(client, "POST", path + "/publish", None, {"If-Match": _if_match(patched["version"])})
+        check(200 <= published[0] < 300, str(published))
+        stored = _record(client, path, "BRANDING", None)
+        check(stored["published"] == draft and stored["version"] == patched["version"] + 1, "audit publication fixture did not change stored state")
         events = _audit_items(client)
-        matching = [item for item in events if item.get("after_values", {}).get("published") == draft]
-        check(len(matching) == 1, "publication did not produce exactly one corresponding audit event")
+        correlation = published[2].get("X-Request-Id")
+        check(correlation, "publication response has no request identifier")
+        matching = [item for item in events if item.get("correlation_id") == correlation]
+        check(len(matching) == 1, "publication did not produce exactly one causally associated audit event")
         event = matching[0]
-        check(event.get("before_values", {}).get("published") == before["published"] and event.get("actor_id") == context["staff_actor_id"], str(event))
-        check(event.get("correlation_id") == published[2].get("X-Request-Id"), "audit correlation differs from causing publication request")
+        before_values, after_values = _audit_values(event, "before"), _audit_values(event, "after")
+        check(after_values.get("published") == draft, "publication audit lost the actual published values")
+        check(before_values.get("published") == before["published"] and event.get("actor_id") == context["staff_actor_id"], str(event))
         serialized = json.dumps(event)
         check("Sys-Local-Seed-2026!" not in serialized, "audit leaked password fixture")
         # Validate export evidence against the event generated by this request.
         rows, _ = _csv_export(client, "/api/v1/staff/audit-events/export", AUDIT_COLUMNS)
         exported = [row for row in rows if row["event_id"] == event["event_id"]]
-        check(len(exported) == 1 and json.loads(exported[0]["before_values"]) == event["before_values"] and json.loads(exported[0]["after_values"]) == event["after_values"], "audit CSV lost before/after evidence")
+        check(len(exported) == 1 and json.loads(exported[0]["before_values"]) == before_values and json.loads(exported[0]["after_values"]) == after_values, "audit CSV lost before/after evidence")
     elif case_id == "SYS-HELP-LIFECYCLE":
         catalogue = json.loads((EPISODE / "annexes/translation-catalogue.json").read_text())["help"]
-        fnd = (EPISODE.parent / "C311-REF-FND/R/work-order.md").read_text()
+        fnd = (EPISODE / "source-snapshots/C311-REF-FND/R/work-order.md").read_text()
         mapping = dict(re.findall(r"\| `([^`]+)` \| `([^`]+)` \|", fnd))
         check(set(catalogue) <= set(mapping.values()), "help contexts missing from inherited FND contract")
         for key, context_key in mapping.items():

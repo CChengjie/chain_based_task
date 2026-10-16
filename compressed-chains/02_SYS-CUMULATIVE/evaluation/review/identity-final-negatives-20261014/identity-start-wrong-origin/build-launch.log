@@ -1,0 +1,83 @@
+ Image sys-identity-calibration-52336-identity-start-wro-application Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 825B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 642B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/golang:1.23-alpine
+#3 DONE 0.0s
+
+#4 [internal] load metadata for docker.io/library/alpine:3.20
+#4 DONE 0.0s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.0s
+
+#6 [stage-1 1/2] FROM docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+#6 resolve docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc done
+#6 DONE 0.0s
+
+#7 [build 1/6] FROM docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f
+#7 resolve docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f done
+#7 DONE 0.0s
+
+#8 [internal] load build context
+#8 transferring context: 134.95kB 0.0s done
+#8 DONE 0.0s
+
+#9 [build 3/6] COPY go.mod go.sum ./
+#9 CACHED
+
+#10 [build 2/6] WORKDIR /src
+#10 CACHED
+
+#11 [build 4/6] RUN --mount=type=cache,target=/go/pkg/mod go mod download
+#11 CACHED
+
+#12 [build 5/6] COPY . .
+#12 DONE 0.1s
+
+#13 [build 6/6] RUN --mount=type=cache,target=/go/pkg/mod --mount=type=cache,target=/root/.cache/go-build CGO_ENABLED=0 go build -trimpath -ldflags="-s -w -X main.buildVersion=C311-REF-SYS" -o /out/c311-ref-stage ./cmd/app
+#13 DONE 0.7s
+
+#6 [stage-1 1/2] FROM docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+#6 CACHED
+
+#14 [stage-1 2/2] COPY --from=build /out/c311-ref-stage /usr/local/bin/c311-ref-stage
+#14 DONE 0.0s
+
+#15 exporting to image
+#15 exporting layers
+#15 exporting layers 0.3s done
+#15 exporting manifest sha256:1ae727a8582f065413a3983eb7975f3172a972f07332de69ff5a3c36065cbc3e
+#15 exporting manifest sha256:1ae727a8582f065413a3983eb7975f3172a972f07332de69ff5a3c36065cbc3e done
+#15 exporting config sha256:39ea65210e4798e9d276dd7aafc1275bdfb4b4a5ad0061680e5e8a9c9ae07771 done
+#15 exporting attestation manifest sha256:ae80b675b6fb905542bc61e63d2e58dacee7573ca66c5e1e008009c6dd7722b4 done
+#15 exporting manifest list sha256:ed80f735ba57581ecd4e6a72b745e3113c133b10bfa4344a1488b83eb78c82ea done
+#15 naming to docker.io/library/sys-identity-calibration-52336-identity-start-wro-application:latest done
+#15 unpacking to docker.io/library/sys-identity-calibration-52336-identity-start-wro-application:latest 0.0s done
+#15 DONE 0.4s
+
+#16 resolving provenance for metadata file
+#16 DONE 0.0s
+ Image sys-identity-calibration-52336-identity-start-wro-application Built 
+ Network sys-identity-calibration-52336-identity-start-wro_default Creating 
+ Network sys-identity-calibration-52336-identity-start-wro_default Created 
+ Volume sys-identity-calibration-52336-identity-start-wro_city311-db Creating 
+ Volume sys-identity-calibration-52336-identity-start-wro_city311-db Created 
+ Volume sys-identity-calibration-52336-identity-start-wro_city311-data Creating 
+ Volume sys-identity-calibration-52336-identity-start-wro_city311-data Created 
+ Container sys-identity-calibration-52336-identity-start-wro-postgresql-1 Creating 
+ Container sys-identity-calibration-52336-identity-start-wro-postgresql-1 Created 
+ Container sys-identity-calibration-52336-identity-start-wro-application-1 Creating 
+ Container sys-identity-calibration-52336-identity-start-wro-application-1 Created 
+ Container sys-identity-calibration-52336-identity-start-wro-postgresql-1 Starting 
+ Container sys-identity-calibration-52336-identity-start-wro-postgresql-1 Started 
+ Container sys-identity-calibration-52336-identity-start-wro-postgresql-1 Waiting 
+ Container sys-identity-calibration-52336-identity-start-wro-postgresql-1 Healthy 
+ Container sys-identity-calibration-52336-identity-start-wro-application-1 Starting 
+ Container sys-identity-calibration-52336-identity-start-wro-application-1 Started 

@@ -1,0 +1,128 @@
+{
+  "schema": "sys-next-certification-audit-v1",
+  "scope": "Read-only audit after publication/identity probes were frozen; no runtime/cases/manifest mutation.",
+  "contracts": [
+    {
+      "contract_id": "SYS-CITY-PEOPLE-PROVISIONING",
+      "ready": false,
+      "existing": [
+        "Eight directory accounts log in with supplied seed password; seed projection checks roles/scopes; catalog probe preserves all eight accounts, four departments and three districts across restart and recreation."
+      ],
+      "gaps": [
+        "Catalog class_snapshot permits multiple matching rows and compares before/after only; pre-existing duplicate directory entities can remain unchanged and pass.",
+        "No targeted actual missing-person/wrong-membership/duplicate-seed mutant is tied to every observable.",
+        "Complete clean-deployment directory equality and stable canonical identity need an explicit adapter that distinguishes records from audit/materialized copies."
+      ],
+      "next_probe": [
+        "Run on empty isolated database before account writes; enumerate/identify eight canonical people and complete department/district records using public projections plus supported catalog adapter.",
+        "Repeat provisioning, compare canonical identity and exact memberships; inject one omitted staff, omitted constituent, wrong role/scope, duplicate provisioned entity and wrong initial password."
+      ]
+    },
+    {
+      "contract_id": "SYS-DRAFT-PROVISIONING",
+      "ready": false,
+      "existing": [
+        "Legacy SYS-OPS-CLEAN-DRAFTS compares initial brand and all five content drafts to original annexes and requires unpublished state.",
+        "Publication initial proves no public brand/content publication; provisioned-persistence protects observed drafts after restart/recreate; reseed mutant is detected."
+      ],
+      "gaps": [
+        "19.7 and19.8 currently lack assertion owners even though some observations exist in legacy case.",
+        "Clean-drafts compares exact flat JSON dictionaries; compliant nested translation/semantic brand representations need the controlled adapter already used in publication matrix.",
+        "No explicit once-only canonical record count; missing/altered seed content and eager-publication negatives are not calibrated for all three observables."
+      ],
+      "next_probe": [
+        "Separate initial seeded-value comparison by brand and each of five content records using semantic adapters; assert absence of published state/public404; take record identity snapshot and repeat startup.",
+        "Temporary faults: wrong original brand value, wrong/missing translation, auto-publish seed, replace edited seed on restart."
+      ]
+    },
+    {
+      "contract_id": "SYS-PUBLICATION-RECORDS",
+      "ready": false,
+      "existing": [
+        "Publication initial/lifecycle read all14 records, exact content key inventory, semantic brand field inventory, draft/published/version/timestamp representation."
+      ],
+      "gaps": [
+        "13.5 checks timestamp syntax only, not that updated_at reflects an actual later update. A product retaining one ancient valid timestamp passes this observation.",
+        "No real missing-record, missing-brand-field, duplicate-key, invalid-version or stale-updated-time fault calibration; unit duplicate-key regression is not substitute for product mutation."
+      ],
+      "next_probe": [
+        "For every record make two nonidentical updates separated by the supported timestamp resolution; compare updated_at with operation window and increasing change order.",
+        "Add targeted temporary record/field/key/version/timestamp mutations, keeping current exact inventories and confirming alternative semantic field/nested representations."
+      ]
+    },
+    {
+      "contract_id": "SYS-PUBLICATION-ADMIN-AUTHORITY",
+      "ready": false,
+      "existing": [
+        "All14 records and every Section13.6 operation are denied to all five nonadmin role categories, with full stored record comparison."
+      ],
+      "gaps": [
+        "Current matrix checks403/FORBIDDEN but omits non-empty message and retryable=false required through8.3; legacy bound assertions do not close this for every operation.",
+        "No targeted real authorization-bypass mutant for this matrix."
+      ],
+      "next_probe": [
+        "Add complete8.3 response checks per role/operation; permit nonadmin writes only in temporary copy and confirm denial observation plus unchanged-record checks reject it."
+      ]
+    },
+    {
+      "contract_id": "SYS-IDENTITY-ADMIN-AUTHORITY",
+      "ready": false,
+      "existing": [
+        "Five nonadmin roles denied on three legacy identity/integration reads."
+      ],
+      "gaps": [
+        "PATCH identity, integration detail/status and rotation operations not covered across all roles.",
+        "Missing full8.3 error envelope per operation and targeted bypass mutation."
+      ],
+      "next_probe": [
+        "Read each operation from Section12 and test nonadmin GET/PATCH/rotate with a valid current version; snapshot config/credentials before and after."
+      ]
+    },
+    {
+      "contract_id": "SYS-ACCOUNT-RECORD",
+      "ready": false,
+      "existing": [
+        "Seed/local profiles, persistent identities and constituent contact categories are exercised in scattered cases."
+      ],
+      "gaps": [
+        "Eight of ten observable IDs currently unbound.",
+        "Immutable ID, local identifier boundaries, all actor types and full record fields require direct assertions for seeded, registered and federated accounts.",
+        "Cannot infer canonical account record completeness from successful login alone."
+      ],
+      "next_probe": [
+        "Use seeded staff/constituent plus independent registered and federated accounts; compare complete public account/profile contract, then mutate editable profile and restart to verify immutable ID."
+      ]
+    },
+    {
+      "contract_id": "SYS-ROLE-AUTHORITY / SYS-ACCOUNT-MEMBERSHIPS / SYS-SCOPED-RECORD-READS / SYS-AUDIT-SCOPE",
+      "ready": false,
+      "existing": [
+        "Seed role/scope projections and one combined role-operation case; individual audit endpoint checks."
+      ],
+      "gaps": [
+        "All individual role-table rows except combination lack owned assertions.",
+        "No full role-combination, multi-department/district, list-vs-direct-read and immediate change matrix.",
+        "No controlled account membership adapter in the current evaluator to create these alternate legal fixtures; URL/storage shape is not fixed by the work-order."
+      ],
+      "next_probe": [
+        "Define explicit supported admin/state adapter independently of reference internals; create crossed department/district/role fixtures and records; exercise list/search/direct reads and effective changes.",
+        "Use real wrong-union, ignored-district, stale-authority and direct-read bypass mutants; unknown adapter is probe gap."
+      ]
+    },
+    {
+      "contract_id": "SYS-EXPORT-AUTHORITY",
+      "ready": false,
+      "existing": [
+        "A nonmanager/nonadministrator is rejected by both export endpoints."
+      ],
+      "gaps": [
+        "Not all forbidden role categories or complete8.3 error fields are checked.",
+        "No targeted export-only authorization mutation."
+      ],
+      "next_probe": [
+        "Exercise both exports for service_agent, supervisor, workflow_designer and constituent; verify full403 envelope and no export side effects; calibrate a per-role bypass."
+      ]
+    }
+  ],
+  "note": "Ready=false means certification evidence is incomplete, not necessarily product implementation failure. Existing successful checks remain useful partial evidence."
+}

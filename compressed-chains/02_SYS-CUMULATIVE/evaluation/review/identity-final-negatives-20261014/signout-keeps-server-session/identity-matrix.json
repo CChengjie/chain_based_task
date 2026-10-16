@@ -1,0 +1,130 @@
+{
+  "schema": "sys-identity-matrix-v1",
+  "status": "FAIL",
+  "checks": [
+    {
+      "id": "oidc.1.start",
+      "observable_id": "sys-oidc-flow.11-1",
+      "status": "PASS"
+    },
+    {
+      "id": "oidc.1.code",
+      "observable_id": "sys-oidc-flow.11-4",
+      "status": "PASS"
+    },
+    {
+      "id": "oidc.1.pkce",
+      "observable_id": "sys-oidc-flow.11-4",
+      "status": "PASS"
+    },
+    {
+      "id": "oidc.1.scopes",
+      "observable_id": "sys-oidc-flow.11-5",
+      "status": "PASS"
+    },
+    {
+      "id": "oidc.1.callback-path",
+      "observable_id": "sys-oidc-flow.11-2",
+      "status": "PASS"
+    },
+    {
+      "id": "oidc.1.callback",
+      "observable_id": "sys-oidc-flow.11-2",
+      "status": "PASS"
+    },
+    {
+      "id": "oidc.1.code-exchange",
+      "observable_id": "sys-oidc-flow.11-4",
+      "status": "PASS"
+    },
+    {
+      "id": "oidc.2.start",
+      "observable_id": "sys-oidc-flow.11-1",
+      "status": "PASS"
+    },
+    {
+      "id": "oidc.2.code",
+      "observable_id": "sys-oidc-flow.11-4",
+      "status": "PASS"
+    },
+    {
+      "id": "oidc.2.pkce",
+      "observable_id": "sys-oidc-flow.11-4",
+      "status": "PASS"
+    },
+    {
+      "id": "oidc.2.scopes",
+      "observable_id": "sys-oidc-flow.11-5",
+      "status": "PASS"
+    },
+    {
+      "id": "oidc.2.callback-path",
+      "observable_id": "sys-oidc-flow.11-2",
+      "status": "PASS"
+    },
+    {
+      "id": "oidc.2.callback",
+      "observable_id": "sys-oidc-flow.11-2",
+      "status": "PASS"
+    },
+    {
+      "id": "oidc.2.code-exchange",
+      "observable_id": "sys-oidc-flow.11-4",
+      "status": "PASS"
+    },
+    {
+      "id": "oidc.before-replay",
+      "observable_id": "sys-federated-signout.11-21",
+      "status": "PASS"
+    },
+    {
+      "id": "oidc.signout",
+      "observable_id": "sys-federated-signout.11-21",
+      "status": "PASS"
+    },
+    {
+      "id": "oidc.old-cookie-rejected",
+      "observable_id": "sys-federated-signout.11-21",
+      "status": "FAIL"
+    },
+    {
+      "id": "oidc.prerequisite",
+      "observable_id": "control",
+      "status": "FAIL",
+      "reason": "oidc.old-cookie-rejected"
+    },
+    {
+      "id": "saml.1.start",
+      "observable_id": "sys-oidc-flow.11-1",
+      "status": "PASS"
+    },
+    {
+      "id": "saml.2.start",
+      "observable_id": "sys-oidc-flow.11-1",
+      "status": "PASS"
+    },
+    {
+      "id": "saml.before-replay",
+      "observable_id": "sys-federated-signout.11-21",
+      "status": "PASS"
+    },
+    {
+      "id": "saml.signout",
+      "observable_id": "sys-federated-signout.11-21",
+      "status": "PASS"
+    },
+    {
+      "id": "saml.old-cookie-rejected",
+      "observable_id": "sys-federated-signout.11-21",
+      "status": "FAIL"
+    },
+    {
+      "id": "saml.prerequisite",
+      "observable_id": "control",
+      "status": "FAIL",
+      "reason": "saml.old-cookie-rejected"
+    }
+  ],
+  "coverage_gaps": [],
+  "boundary": "Real supplied Keycloak realm and its PKCE S256 client; public callbacks; captured pre-signout session cookie replayed without browser deletion; OIDC and SAML independent sessions."
+}

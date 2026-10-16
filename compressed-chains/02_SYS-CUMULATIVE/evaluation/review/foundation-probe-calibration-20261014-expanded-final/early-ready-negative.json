@@ -1,0 +1,104 @@
+{
+  "schema": "sys-foundation-probe-v1",
+  "case_id": "initialization-gate",
+  "status": "fail",
+  "checks": [
+    {
+      "id": "existing_database.not_healthy_before_database_work",
+      "pass": false
+    },
+    {
+      "id": "existing_database.healthy_after_unblock",
+      "pass": true
+    },
+    {
+      "id": "empty_database.not_healthy_before_database_work",
+      "pass": false
+    },
+    {
+      "id": "empty_database.healthy_after_unblock",
+      "pass": true
+    },
+    {
+      "id": "empty_database.created_product_schema",
+      "pass": true
+    },
+    {
+      "id": "empty_database.created_persisted_account",
+      "pass": true
+    },
+    {
+      "id": "initialization.temporary_resources_removed",
+      "pass": true
+    }
+  ],
+  "observations": [
+    {
+      "phase": "existing_database",
+      "startup_database_wait_observed": true,
+      "health_samples": [
+        null,
+        null,
+        null,
+        null,
+        200,
+        200,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "phase": "existing_database_recovered",
+      "seconds": 0.00530625000000029
+    },
+    {
+      "phase": "empty_database",
+      "startup_database_wait_observed": true,
+      "health_samples": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ]
+    },
+    {
+      "phase": "empty_database_recovered",
+      "seconds": 0.006569959000000125
+    },
+    {
+      "phase": "empty_database_product_record",
+      "schema_sha256": "8261c0db37ed4d87421490807ddc585c8609130cf7473a2724fb7d5d0c2ee194",
+      "record_sha256": {
+        "\"public\".\"sys_accounts\"": [
+          "df69741df0a3a494c5701ab6d6e0bd4e7e65420ecf8893089135c92951420070"
+        ]
+      }
+    }
+  ],
+  "coverage_gaps": []
+}

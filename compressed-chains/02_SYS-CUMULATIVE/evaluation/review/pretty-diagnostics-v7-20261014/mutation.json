@@ -1,0 +1,32 @@
+{
+  "kind": "allowed-positive-response-format",
+  "file": "cmd/app/main.go",
+  "before": "\t\t_ = json.NewEncoder(os.Stderr).Encode(map[string]string{\"level\": \"error\", \"component\": \"bootstrap\", \"event\": \"config_invalid\", \"input\": invalid})",
+  "after": "\t\tencoder := json.NewEncoder(os.Stderr)\n\t\tencoder.SetIndent(\"\", \"  \")\n\t\t_ = encoder.Encode(map[string]string{\"level\": \"error\", \"component\": \"bootstrap\", \"event\": \"config_invalid\", \"input\": invalid})",
+  "original_sha256": "6835e4205b5482af2f382eecfcb450044909bd835895b8a7747dedd051a6607e",
+  "variant_sha256": "5604825953a097e680df35afb443e08f025dfd85531c25f270746ccd34d634b4",
+  "reference_tree_sha256": "6417eacd5b8aadeeec1393e9bbc326d52320b77806ed1cd44f01f873777044f9",
+  "variant_tree_sha256": "fa8e6f9b4f887ad11f05c340e213501abf3662dac87acf7aff6eb5c1a9b665fe",
+  "calibrator_sha256": "3617b0d80efaac2e9af5c2d3f74fd7c34e35dffae5ca6cd76a4a0e69e89490c9",
+  "selected_case_ids": [
+    "config-boundary-app-base-url-missing",
+    "config-boundary-http-addr-missing",
+    "config-boundary-database-url-missing",
+    "config-boundary-log-level-missing",
+    "config-boundary-http-metrics-missing",
+    "config-boundary-http-metrics-name-missing",
+    "config-boundary-http-metrics-username-missing",
+    "config-boundary-http-metrics-password-missing",
+    "config-boundary-session-secret-missing",
+    "config-boundary-seed-staff-password-missing",
+    "config-boundary-mail-smtp-addr-missing",
+    "config-boundary-mail-smtp-username-missing",
+    "config-boundary-mail-smtp-password-missing",
+    "config-boundary-mail-sender-missing",
+    "config-boundary-oidc-issuer-url-missing",
+    "config-boundary-oidc-client-id-missing",
+    "config-boundary-oidc-client-secret-missing",
+    "config-boundary-saml-metadata-url-missing",
+    "config-boundary-saml-entity-id-missing"
+  ]
+}

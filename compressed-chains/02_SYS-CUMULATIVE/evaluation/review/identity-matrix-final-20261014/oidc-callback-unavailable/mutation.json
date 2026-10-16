@@ -1,0 +1,4 @@
+{
+  "before": "mux.HandleFunc(\"/api/v1/auth/oidc/callback\", s.oidcCallback)",
+  "after": "mux.HandleFunc(\"/api/v1/auth/oidc/callback\", func(w http.ResponseWriter, r *http.Request) { identityRejected(w) })"
+}

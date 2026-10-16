@@ -1,0 +1,112 @@
+--- a/evaluation/runtime/test_sys_foundation_probe.py
++++ b/evaluation/runtime/test_sys_foundation_probe.py
+@@ -121,13 +121,15 @@
+         instance.release_lock=Mock()
+         instance.request=Mock(return_value=(200,{}))
+         instance.sql=Mock(return_value='t')
+-        instance.compose_run=Mock()
++        instance.compose_run=Mock(return_value='a'*64)
++        instance.env={'HTTP_ADDR':':8080'}
+         instance.healthy=Mock()
+         class ImmediateThread:
+             def __init__(self,target,**kwargs):self.target=target
+             def start(self):self.target()
+             def join(self,*args):pass
+-        with patch.object(probe.threading,'Thread',ImmediateThread):
++        listener=Mock();listener.start.return_value=listener
++        with patch.object(probe.threading,'Thread',ImmediateThread), patch.object(probe,'NamespaceListener',return_value=listener):
+             with self.assertRaisesRegex(probe.ProbeError,'not still waiting'):
+                 instance.shutdown()
+         self.assertNotIn(('kill','-s','SIGTERM','application'),[call.args for call in instance.compose_run.call_args_list])
+@@ -159,4 +161,91 @@
+                 instance.clean_database_gate()
+         self.assertIn({'id':'initialization.temporary_resources_removed','pass':False},instance.checks)
+ 
++
++class NamespaceListenerTests(unittest.TestCase):
++    def test_controlled_direct_addresses(self):
++        for value,base in ((':8080','http://127.0.0.1:8080'),('0.0.0.0:80','http://127.0.0.1:80'),('[::]:8080','http://[::1]:8080'),('127.0.0.2:8080','http://127.0.0.2:8080')):
++            self.assertEqual(probe.NamespaceListener('owned',value).base,base)
++        for value in (None,'bad','localhost:0','localhost:65536'):
++            with self.assertRaises(probe.ProbeError):probe.NamespaceListener('owned',value)
++
++    def test_timeout_and_response_are_never_refusal(self):
++        listener=probe.NamespaceListener('owned',':8080');listener.metadata={'namespace_before':'net:[42]'}
++        for reason in ('read_timeout','connect_timeout','response_received'):
++            listener.execute=Mock(return_value={'refused':False,'reason':reason,'namespace':'net:[42]','sample_started_ns':1,'sample_ended_ns':2})
++            self.assertEqual(listener.observe(),(False,reason))
++            self.assertEqual(listener.metadata['sample_started_ns'],1)
++            self.assertEqual(listener.metadata['sample_ended_ns'],2)
++        listener.execute=Mock(return_value={'refused':True,'reason':'connection_refused','namespace':'net:[42]','sample_started_ns':1,'sample_ended_ns':2})
++        self.assertEqual(listener.observe(),(True,'connection_refused'))
++
++    def test_changed_or_unreadable_namespace_cannot_pass(self):
++        listener=probe.NamespaceListener('owned',':8080');listener.metadata={'namespace_before':'net:[42]'}
++        for result in ({'refused':True,'reason':'connection_refused','namespace':'net:[43]'}, {'refused':None,'reason':'observation_error','namespace':'net:[42]'}):
++            listener.execute=Mock(return_value=result)
++            with self.assertRaises(probe.ProbeError):listener.observe()
++
++    def test_fixed_helper_boundaries_and_health_preflight(self):
++        listener=probe.NamespaceListener('owned',':8080')
++        listener.execute=Mock(return_value={'status':200,'namespace':'net:[42]'})
++        with patch.object(probe.subprocess,'run',return_value=SimpleNamespace(returncode=0,stdout='id',stderr='')) as run:
++            listener.start();listener.close()
++        command=run.call_args_list[0].args[0]
++        self.assertEqual(command[command.index('--network')+1],'container:owned')
++        self.assertIn('python:3.12-alpine',command)
++        self.assertIn('--pull=never',command);self.assertIn('--read-only',command)
++        self.assertIn('--cap-drop',command);self.assertNotIn('--mount',command)
++        self.assertEqual(run.call_args_list[-1].args[0],['docker','rm','-f',listener.name])
++
++    def test_bad_preflight_removes_helper(self):
++        listener=probe.NamespaceListener('owned',':8080');listener.execute=Mock(return_value={'status':503,'namespace':'net:[42]'})
++        with patch.object(probe.subprocess,'run',return_value=SimpleNamespace(returncode=0,stdout='id',stderr='')) as run:
++            with self.assertRaises(probe.ProbeError):listener.start()
++        self.assertEqual(run.call_args_list[-1].args[0],['docker','rm','-f',listener.name])
++
++    def test_helper_cleanup_failure_is_probe_error(self):
++        listener=probe.NamespaceListener('owned',':8080')
++        with patch.object(probe.subprocess,'run',return_value=SimpleNamespace(returncode=1,stdout='',stderr='daemon unavailable')):
++            with self.assertRaises(probe.ProbeError):listener.close()
++
++    def test_two_second_scheduling_window_is_inclusive(self):
++        result=probe.shutdown_listener_timing(1_000_000_000,1_200_000_000,3_000_000_000)
++        self.assertEqual(result['sample_start_delay_seconds'],.2)
++        self.assertEqual(result['sample_end_delay_seconds'],2)
++        with self.assertRaisesRegex(probe.ProbeError,'scheduling window'):
++            probe.shutdown_listener_timing(1_000_000_000,1_200_000_000,3_000_000_001)
++
++    def test_pre_signal_reversed_and_missing_timestamps_are_probe_errors(self):
++        for values in ((10,9,11),(10,12,11),(None,12,13),(10,True,13),(10,12,None)):
++            with self.assertRaises(probe.ProbeError):probe.shutdown_listener_timing(*values)
++
++    def test_late_sample_keeps_timing_and_does_not_emit_product_check(self):
++        instance=probe.Probe.__new__(probe.Probe)
++        instance.prepare_account=Mock(return_value=('actor','marker','previous'))
++        instance.snapshot=Mock(return_value={'record_sha256':{'public.accounts':[]}})
++        instance.acquire_lock=Mock(return_value=object());instance.release_lock=Mock()
++        instance.request=Mock(return_value=(200,{}));instance.sql=Mock(return_value='t')
++        instance.compose_run=Mock(return_value='a'*64);instance.healthy=Mock()
++        instance.env={'HTTP_ADDR':':8080'};instance.checks=[];instance.details=[]
++        class DelayedThread:
++            def __init__(self,target,**kwargs):self.target=target
++            def start(self):pass
++            def join(self,*args):pass
++        listener=Mock();listener.start.return_value=listener
++        listener.observe.return_value=(True,'connection_refused')
++        listener.metadata={'namespace_before':'net:[42]','namespace_after':'net:[42]','sample_started_ns':3_000_000_000,'sample_ended_ns':3_100_000_000}
++        events=[{'Action':'kill','Actor':{'ID':'a'*64,'Attributes':{'signal':'15'}},'timeNano':1_000_000_000},
++                {'Action':'die','Actor':{'ID':'a'*64,'Attributes':{}},'timeNano':1_300_000_000}]
++        def run(args,**kwargs):
++            return SimpleNamespace(returncode=0,stdout=json.dumps({'started_at':'2026-10-14T00:00:00Z','restart':{'Name':'no','MaximumRetryCount':0}}) if args[1]=='inspect' else '',stderr='')
++        with patch.object(probe.threading,'Thread',DelayedThread), patch.object(probe,'NamespaceListener',return_value=listener), patch.object(probe.subprocess,'run',side_effect=run), patch.object(probe,'collect_shutdown_events',return_value=events), patch.object(probe.time,'sleep'):
++            with self.assertRaisesRegex(probe.ProbeError,'scheduling window'):instance.shutdown()
++        self.assertEqual(listener.observe.call_count,1)
++        self.assertEqual(instance.checks,[])
++        self.assertEqual(instance.details[0]['listener_namespace']['sample_started_ns'],3_000_000_000)
++        self.assertEqual(instance.details[0]['signal_time_ns'],1_000_000_000)
++        self.assertEqual(instance.details[0]['listener_schedule_status'],'probe_error')
++        listener.close.assert_called_once()
++        self.assertIn(('start','application'),[call.args for call in instance.compose_run.call_args_list])
++
+ if __name__=='__main__':unittest.main()

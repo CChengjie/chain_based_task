@@ -1,0 +1,28 @@
+{
+  "variant": "accepts-invalid-inherited-input",
+  "edits": [
+    {
+      "file": "main.go",
+      "before": "\tif invalid := validateSYSConfig(); invalid != \"\" {",
+      "after": "\n // Deliberately supply defaults for missing required inputs in this temporary mutant.\n for name, value := range map[string]string{\n  \"APP_BASE_URL\":\"http://city.example\", \"HTTP_ADDR\":\":8080\",\n  \"DATABASE_URL\":\"postgres://calibration@postgresql:5432/city311?sslmode=disable\",\n  \"LOG_LEVEL\":\"info\", \"HTTP_METRICS\":\"true\", \"HTTP_METRICS_NAME\":\"calibration\",\n  \"HTTP_METRICS_USERNAME\":\"calibration\", \"HTTP_METRICS_PASSWORD\":\"calibration\",\n } {\n  if os.Getenv(name) == \"\" || (name == \"HTTP_METRICS\" && os.Getenv(name) == \"false\") { _ = os.Setenv(name, value) }\n }\n\tif invalid := validateSYSConfig(); invalid != \"\" {",
+      "appended_helper": "",
+      "original_sha256": "e7287a1f11db1ef92dd91f8bb5133190e14e0ef0615cf012a7540eb583333691",
+      "mutant_sha256": "555e9cd216d3ef45e50a5a8d191b05569c366e342adb97dc15180e483c0dca9c"
+    }
+  ],
+  "selected_case_ids": [
+    "config-boundary-app-base-url-missing",
+    "config-boundary-http-addr-missing",
+    "config-boundary-database-url-missing",
+    "config-boundary-log-level-missing",
+    "config-boundary-http-metrics-missing",
+    "config-boundary-http-metrics-name-missing",
+    "config-boundary-http-metrics-username-missing",
+    "config-boundary-http-metrics-password-missing",
+    "base-invalid-http_metrics"
+  ],
+  "reference_tree_sha256": "bb849e3dbb940d84dd8899884a3b2a4d478c77f825af16f1b026bdf1fe411524",
+  "variant_tree_sha256": "618e7d285fb2687e618027de41252b540cb4e3df885b3aff98693d7563ff25a0",
+  "calibrator_sha256": "ea7e01c7b6936e2274d9d4412b34b91be69757448051abb5f88e757223aa13f5",
+  "author_sha256": "dd57a6debbefc3ec258ee79629742d5e61ff2e803e2b112e11e1079d43672340"
+}

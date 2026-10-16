@@ -1,0 +1,28 @@
+{
+  "results": [
+    {
+      "filter": "v4",
+      "expression": "(ip or ip6) and (len < 40 or link[10] > 4 or ip6 or not (ip[0] & 0xf0 == 0x40 and ip[0] & 0x0f >= 5 and ip[2:2] >= ((ip[0] & 0x0f) << 2) + 20 and len >= ip[2:2] and ip[6:2] & 0x3fff == 0 and tcp and tcp[12] & 0xf0 >= 0x50 and ((tcp[12] & 0xf0) >> 2) <= ip[2:2] - ((ip[0] & 0x0f) << 2) and tcp[tcpflags] & tcp-syn == 0 and not dst host 127.0.0.11))",
+      "link": 276,
+      "statistics": "tcpdump: data link type LINUX_SLL2\ntcpdump: listening on any, link-type LINUX_SLL2 (Linux cooked v2), snapshot length 65535 bytes\n2 packets captured\n4 packets received by filter\n0 packets dropped by kernel\n",
+      "header_counts": [
+        {
+          "original": 80,
+          "captured": 80,
+          "ip_total": 60,
+          "tcp_flags": 2,
+          "count": 1
+        },
+        {
+          "original": 80,
+          "captured": 80,
+          "ip_total": 60,
+          "tcp_flags": 18,
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "cleanup": true,
+  "raw_packets_removed": true
+}

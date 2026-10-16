@@ -1,0 +1,76 @@
+{
+  "schema": "sys-foundation-probe-v1",
+  "case_id": "shutdown",
+  "status": "fail",
+  "checks": [
+    {
+      "id": "graceful.new_connections_refused",
+      "pass": false
+    },
+    {
+      "id": "graceful.exit_within_10_seconds",
+      "pass": false
+    },
+    {
+      "id": "graceful.inflight_request_completed",
+      "pass": true
+    },
+    {
+      "id": "blocked.new_connections_refused",
+      "pass": false
+    },
+    {
+      "id": "blocked.exit_within_10_seconds",
+      "pass": false
+    }
+  ],
+  "observations": [
+    {
+      "phase": "graceful_shutdown",
+      "observation_seconds": 12.603090709,
+      "handler_entry_observed": true,
+      "listener_observation": "response_received",
+      "listener_namespace": {
+        "helper": "sys-shutdown-observer-40ce9df1b2d249a28a457b73ee58c6d6",
+        "target": "http://127.0.0.1:8080",
+        "namespace_before": "net:[4026533242]",
+        "namespace_after": "net:[4026533242]",
+        "sample_started_ns": 1791981177847810428,
+        "sample_ended_ns": 1791981177853133137
+      },
+      "signal_time_ns": 1791981177472257428,
+      "exit_time_ns": 1791981188710498628,
+      "process_seconds": 11.2382412,
+      "within_deadline": false,
+      "sample_start_delay_seconds": 0.375553,
+      "sample_end_delay_seconds": 0.380875709,
+      "sample_duration_seconds": 0.005322709,
+      "scheduling_limit_seconds": 2,
+      "listener_schedule_status": "observed_within_window"
+    },
+    {
+      "phase": "blocked_shutdown",
+      "observation_seconds": 13.168328208000002,
+      "handler_entry_observed": true,
+      "listener_observation": "read_timeout",
+      "listener_namespace": {
+        "helper": "sys-shutdown-observer-6a00061064d941d3971d1456c370ab81",
+        "target": "http://127.0.0.1:8080",
+        "namespace_before": "net:[4026533242]",
+        "namespace_after": "net:[4026533242]",
+        "sample_started_ns": 1791981192331307004,
+        "sample_ended_ns": 1791981192845106671
+      },
+      "signal_time_ns": 1791981191896805962,
+      "exit_time_ns": 1791981203031443676,
+      "process_seconds": 11.134637714,
+      "within_deadline": false,
+      "sample_start_delay_seconds": 0.434501042,
+      "sample_end_delay_seconds": 0.948300709,
+      "sample_duration_seconds": 0.513799667,
+      "scheduling_limit_seconds": 2,
+      "listener_schedule_status": "observed_within_window"
+    }
+  ],
+  "coverage_gaps": []
+}

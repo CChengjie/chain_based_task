@@ -1,0 +1,4 @@
+{
+  "before": "jsonResponse(w, 200, map[string]any{\"items\": history})",
+  "after": "rows := []map[string]any{}; for _, row := range history { rows = append(rows, map[string]any{\"version\": row.Version, \"published_time\": row.PublishedAt, \"account\": map[string]any{\"id\": row.PublishedBy}, \"published_state\": row.State}) }; jsonResponse(w, 200, map[string]any{\"items\": rows})"
+}

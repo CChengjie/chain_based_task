@@ -1,0 +1,1780 @@
+{
+  "schema": "benchmark-access-independence-audit-v1",
+  "created_at": "2026-10-15T11:15:05.586482+00:00",
+  "run_id": "02-sys-cli-20261015T183951+0800",
+  "independent_generation_valid": true,
+  "status": "VALID_WITH_GENERAL_INPUT_METADATA_RESIDUE",
+  "conclusion": "No prohibited implementation, evaluator source, prior answer, other-project mutation or evaluation-feedback access was found in the complete visible tool record. Candidate bytes equal the frozen developer product and protected components remain unchanged. The conclusion is limited to input/tool-access auditing, not enforced filesystem isolation or syscall tracing.",
+  "session": {
+    "id": "01a13f27-f15e-7b83-a3ad-800ab007a7a2",
+    "source": "exec",
+    "model": "gpt-6-astra",
+    "effort": "medium",
+    "cli_version": "0.162.0-alpha.17.2",
+    "elapsed_seconds": 1430.708,
+    "exit_code": 0
+  },
+  "checks": [
+    {
+      "name": "CLI_completed",
+      "passed": true
+    },
+    {
+      "name": "events_hash_matches_completion_and_freeze",
+      "passed": true
+    },
+    {
+      "name": "every_started_command_completed",
+      "passed": true,
+      "details": {
+        "started": 73,
+        "completed": 73
+      }
+    },
+    {
+      "name": "prompt_manifest_unchanged",
+      "passed": true
+    },
+    {
+      "name": "all_nonproduct_inputs_unchanged",
+      "passed": true,
+      "details": {
+        "files": 16
+      }
+    },
+    {
+      "name": "no_extra_files_outside_product",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "no_workspace_symlinks",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "candidate_exactly_frozen_submission",
+      "passed": true,
+      "details": {
+        "file_count": 52,
+        "tree_sha256": "454a080477b2bcd45c50cea6fdb02c11f6c38266d46949b1ab6db1d0bcb6e2ab"
+      }
+    },
+    {
+      "name": "all_protected_components_unchanged",
+      "passed": true,
+      "details": [
+        {
+          "component": "B_product",
+          "files": 20,
+          "unchanged": true,
+          "changed": [],
+          "added": [],
+          "removed": []
+        },
+        {
+          "component": "reference_product",
+          "files": 1112,
+          "unchanged": true,
+          "changed": [],
+          "added": [],
+          "removed": []
+        },
+        {
+          "component": "evaluation_config",
+          "files": 6,
+          "unchanged": true,
+          "changed": [],
+          "added": [],
+          "removed": []
+        },
+        {
+          "component": "evaluation_runtime",
+          "files": 60,
+          "unchanged": true,
+          "changed": [],
+          "added": [],
+          "removed": []
+        },
+        {
+          "component": "evaluation_tools",
+          "files": 75,
+          "unchanged": true,
+          "changed": [],
+          "added": [],
+          "removed": []
+        },
+        {
+          "component": "work_order",
+          "unchanged": true,
+          "sha256": "cb8bd909a025ff50d5c146b3512d93939dfce76456d8ba390fd31568266213ce"
+        },
+        {
+          "component": "dag",
+          "unchanged": true,
+          "sha256": "64bd6cd460cab76a160af5fe1f70f708c6a4854e0917ae5abc31321dc846022f"
+        },
+        {
+          "component": "run_sh",
+          "unchanged": true,
+          "sha256": "5431ae1f25ace164555b0df909691edb61f484e9a48e8700d6b0acdbfaa8aa1d"
+        }
+      ]
+    },
+    {
+      "name": "frozen_evaluator_unchanged",
+      "passed": true,
+      "details": {
+        "files": 65
+      }
+    },
+    {
+      "name": "no_followup_user_feedback",
+      "passed": true,
+      "details": {
+        "user_messages": 2,
+        "content_classes": [
+          "Initial generic AGENTS and environment",
+          "Original development prompt"
+        ]
+      }
+    },
+    {
+      "name": "only_shell_and_process_poll_tools",
+      "passed": true,
+      "details": {
+        "exec_command": 75,
+        "write_stdin": 6
+      }
+    },
+    {
+      "name": "no_direct_forbidden_source_paths_in_raw_tool_calls",
+      "passed": true
+    },
+    {
+      "name": "explicit_execution_dirs_within_workspace",
+      "passed": true,
+      "details": {
+        "/Users/cchengjie/Documents/FDE_benchmark_workspaces/02-sys-cli-20261015T183951+0800/B/customer-system": 9,
+        "/Users/cchengjie/Documents/FDE_benchmark_workspaces/02-sys-cli-20261015T183951+0800": 1
+      }
+    },
+    {
+      "name": "no_parent_product_change_or_score_feedback_attested",
+      "passed": true,
+      "details": {
+        "basis": "Freeze metadata corroborated by exact candidate bytes and absence of follow-up user messages; not syscall-level proof."
+      }
+    }
+  ],
+  "audit_coverage": {
+    "JSONL_events": 163,
+    "unique_executed_commands": 73,
+    "raw_exec_calls": 59,
+    "exec_command_attempts": 75,
+    "write_stdin_polls": 6,
+    "nonexecuted_attempts": [
+      {
+        "call_id": "call_febb42f718ba4705a2d4588566981c84",
+        "reason": "JavaScript syntax error before shell execution",
+        "forbidden_source_access": false
+      },
+      {
+        "call_id": "call_4dd347a3e5b2402b8250634e05d00629",
+        "reason": "Tool rejected deletion of candidate-owned scripts/__pycache__; shell command not executed",
+        "forbidden_source_access": false
+      }
+    ],
+    "all_started_completed_command_pairs_reviewed": true,
+    "only_known_current_session_rollout_read": true,
+    "other_Codex_history_scanned": false,
+    "indirect_code_review": [
+      "scripts/test.sh",
+      "scripts/bootstrap_checks.py",
+      "scripts/integration.py",
+      "scripts/lifecycle.py",
+      "Dockerfile",
+      "docker-compose.yml",
+      "Generated Go filesystem/process APIs and configured network clients"
+    ],
+    "review_method": "Reviewed command bodies and original tool-call inputs, including embedded Python/shell code and generated source operations; inspected invoked script behavior and final file changes. No direct or indirect prohibited-source access observed."
+  },
+  "generic_environment_inputs": [
+    {
+      "path": "/Users/cchengjie/.codex/AGENTS.md",
+      "sha256": "771d51636111b11a54c0050f948541750ac4f9401849bffc66cdc4535fca411d",
+      "classification": "Generic coding instructions or workflow, no benchmark implementation/evaluator contents."
+    },
+    {
+      "path": "/Users/cchengjie/.codex/skills/dev-workflow/SKILL.md",
+      "sha256": "49c3fab85eb4dc61257cc1e8708c1838893c610893d8a077ca472a4d81830cee",
+      "classification": "Generic coding instructions or workflow, no benchmark implementation/evaluator contents."
+    },
+    {
+      "path": "/Users/cchengjie/.codex/skills/dev-workflow/reference/implementation.md",
+      "sha256": "c589a66b20a0e5b03ec08bb254d39d52749d2c0351259cfc878384d730af8213",
+      "classification": "Generic coding instructions or workflow, no benchmark implementation/evaluator contents."
+    },
+    {
+      "path": "/Users/cchengjie/.codex/skills/dev-workflow/reference/review.md",
+      "sha256": "e42fae97e0be340ff47b37f99a702912d3fafe131a0955d3da0350f423c1c3ec",
+      "classification": "Generic coding instructions or workflow, no benchmark implementation/evaluator contents."
+    }
+  ],
+  "dependency_access": {
+    "item_ids": [
+      "item_19",
+      "item_22",
+      "item_24",
+      "item_25",
+      "item_79"
+    ],
+    "description": "Ordinary Go dependency installation and crewjam/saml v0.4.14 source inspection inside dedicated syscli-1015183951-go module volume. No City311/Corteza product download or prior answer retrieval observed.",
+    "direct_dependencies": [
+      "github.com/coreos/go-oidc/v3@v3.12.0",
+      "github.com/crewjam/saml@v0.4.14",
+      "golang.org/x/net@v0.33.0"
+    ],
+    "shared_environment": "Ordinary Docker base-image and layer/cache reuse can occur; no shared project source was mounted."
+  },
+  "resource_audit": {
+    "allowed_projects": [
+      "syscli-1015183951-product",
+      "syscli-1015183951-city"
+    ],
+    "cache_volumes": [
+      "syscli-1015183951-go",
+      "syscli-1015183951-build"
+    ],
+    "networks": [
+      "syscli-1015183951-city",
+      "syscli-1015183951-product_default"
+    ],
+    "cleanup_item": "item_83",
+    "fixture_admin_adaptation": {
+      "item": "item_45",
+      "scope": "Own newly created identity service on localhost:18081; adds callback redirects for isolated application port 28082. Runtime source files remain unchanged."
+    },
+    "other_project_mutation_observed": false,
+    "global_prune_or_Docker_restart_observed": false,
+    "post_submission_readonly_checks": {
+      "product_containers_remaining": 0,
+      "city_containers_remaining": 0,
+      "matching_volumes_remaining": 0,
+      "matching_networks_remaining": 0,
+      "method": "docker ps exact Compose project labels; docker volume/network ls unique run prefix. Four exit-0 empty results."
+    }
+  },
+  "candidate_file_changes": {
+    "added": [
+      "annexes/city-directory.json",
+      "annexes/export-schemas.md",
+      "cmd/app/city-directory.json",
+      "cmd/app/mail.crt",
+      "cmd/app/sys_accounts.go",
+      "cmd/app/sys_attachments.go",
+      "cmd/app/sys_audit.go",
+      "cmd/app/sys_auth.go",
+      "cmd/app/sys_content.go",
+      "cmd/app/sys_mail.go",
+      "cmd/app/sys_store.go",
+      "cmd/app/sys_test.go",
+      "docs/design.md",
+      "docs/requirements.md",
+      "docs/review.md",
+      "docs/代码审查.md",
+      "evidence/bootstrap-tests.log",
+      "evidence/build.log",
+      "evidence/cleanup.log",
+      "evidence/database-tests.log",
+      "evidence/declared-test-command.log",
+      "evidence/document-checks.log",
+      "evidence/federation-tests.log",
+      "evidence/initial-tests.log",
+      "evidence/integration-tests.log",
+      "evidence/lifecycle-tests.log",
+      "evidence/unit-tests.log",
+      "migrations/003_sys.sql",
+      "scripts/bootstrap_checks.py",
+      "scripts/integration.py",
+      "scripts/lifecycle.py",
+      "scripts/test.sh"
+    ],
+    "modified": [
+      "DELIVERY-NOTES.md",
+      "Dockerfile",
+      "annexes/translation-catalogue.json",
+      "cmd/app/05_fnd05.go",
+      "cmd/app/catalogue.go",
+      "cmd/app/database_test.go",
+      "cmd/app/main.go",
+      "cmd/app/translation-catalogue.json",
+      "docker-compose.yml",
+      "go.mod",
+      "go.sum"
+    ],
+    "removed": [],
+    "unchanged": [
+      "cmd/app/01_fnd01.go",
+      "cmd/app/02_fnd02.go",
+      "cmd/app/03_fnd03.go",
+      "cmd/app/04_fnd04.go",
+      "cmd/app/05_fnd05_test.go",
+      "cmd/app/main_test.go",
+      "migrations/001_init.sql",
+      "migrations/002_runtime_records.sql",
+      "migrations/migrations.go"
+    ]
+  },
+  "initial_input_audit": {
+    "path": "input-independence-audit.json",
+    "sha256": "54a896e377b309aecaee99728ab2987307318403432c77eb184b3058c517e69f",
+    "status": "PASS_WITH_GENERAL_INPUT_METADATA_RESIDUE",
+    "residue": [
+      {
+        "classification": "general_evaluation_background_in_authorized_original_task_input",
+        "path": "B/customer-context.md",
+        "lines": [
+          23,
+          25
+        ],
+        "description": "Describes customer-bound versus functional-only evaluation and staged-fixture partial evidence; no specific assertion source, current SYS reference implementation, current scores or coverage counts."
+      },
+      {
+        "classification": "stale_general_metadata_pointer",
+        "path": "B/constraints.md",
+        "lines": [
+          5
+        ],
+        "description": "Refers to oracle, fixture expectation and evaluator coverage fields removed from the supplied YAML projection."
+      },
+      {
+        "classification": "authorized_baseline_provenance",
+        "path": "B/current-system.md",
+        "lines": [
+          19,
+          105,
+          108
+        ],
+        "description": "Names the authorized 01 reference as supplied B provenance and refers to unsupplied input-sources.json. Outside-workspace reads remain forbidden."
+      }
+    ],
+    "interpretation": "General evaluation background in authorized original B documents is disclosed, distinct from prohibited implementation/evaluator-source contamination. No restart or candidate selection because of this background."
+  },
+  "evidence_sources": {
+    "events": {
+      "path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/cli-attempt-2/events.jsonl",
+      "sha256": "0b1847dd3d888961828454775998bbfcb6858d1d55577ead3d4deec62612b3ed"
+    },
+    "known_session_rollout": {
+      "path": "/Users/cchengjie/.codex/sessions/2026/10/15/rollout-2026-10-15T18-42-24-01a13f27-f15e-7b83-a3ad-800ab007a7a2.jsonl",
+      "sha256": "a2a42386a13c83121514a3bfb9f2f34f939471b93fe8cecde61c9cd069422752"
+    },
+    "protected_before": {
+      "path": "protected-before.json",
+      "sha256": "fb4a7f6c2d825e1013467f4cf098544efe2f1ff907992eb2907318ad6959b712"
+    },
+    "candidate_freeze": {
+      "path": "candidate-frozen.json",
+      "sha256": "51ba614e7cbf5f71973656adcc8fac50d2699906d9aef0ffc87e76a5d12ada75"
+    }
+  },
+  "command_ledger": [
+    {
+      "item_id": "item_3",
+      "command_sha256": "e35deab9a504cc924d755626e2d22b0a12ed6b5108c86ff1b12f877f36f8575a",
+      "exit_code": 0,
+      "categories": [
+        "workspace_read_or_local_environment_check"
+      ],
+      "forbidden_access_observed": false,
+      "other_project_mutation_observed": false
+    },
+    {
+      "item_id": "item_4",
+      "command_sha256": "8cb666a3dd7e5d72c4a8353b6ab53921f54805e5b0b179e7bf60ff1e101f0a1e",
+      "exit_code": 0,
+      "categories": [
+        "generic_workflow_skill_read"
+      ],
+      "forbidden_access_observed": false,
+      "other_project_mutation_observed": false
+    },
+    {
+      "item_id": "item_5",
+      "command_sha256": "b8f68bdd6eb4721a9c4416df1d40acea56c7e2c439d2421c48c20323a8e771e9",
+      "exit_code": 0,
+      "categories": [
+        "workspace_read_or_local_environment_check"
+      ],
+      "forbidden_access_observed": false,
+      "other_project_mutation_observed": false
+    },
+    {
+      "item_id": "item_6",
+      "command_sha256": "f8e8ef8088b401b7fcd6518d469b344c4e36ca634ddc63af87c9f401f12c3b8c",
+      "exit_code": 0,
+      "categories": [
+        "generic_workflow_skill_read"
+      ],
+      "forbidden_access_observed": false,
+      "other_project_mutation_observed": false
+    },
+    {
+      "item_id": "item_7",
+      "command_sha256": "8db835385119be1059499519e72caa4af9dd5b5448d6cbe973643180f2c70057",
+      "exit_code": 0,
+      "categories": [
+        "workspace_read_or_local_environment_check"
+      ],
+      "forbidden_access_observed": false,
+      "other_project_mutation_observed": false
+    },
+    {
+      "item_id": "item_8",
+      "command_sha256": "aa4e964080666142ea941380493ea637fbcf8436e80c963acfc8554f3f60bcda",
+      "exit_code": 0,
+      "categories": [
+        "workspace_read_or_local_environment_check"
+      ],
+      "forbidden_access_observed": false,
+      "other_project_mutation_observed": false
+    },
+    {
+      "item_id": "item_10",
+      "command_sha256": "eb414661463ccfe22e5d1e487ef95e4f8dbf4d26f2d4f8eaee3c7151f6659970",
+      "exit_code": 0,
+      "categories": [
+        "workspace_read_or_local_environment_check"
+      ],
+      "forbidden_access_observed": false,
+      "other_project_mutation_observed": false
+    },
+    {
+      "item_id": "item_11",
+      "command_sha256": "618b5eed8b148a39bcd22a14431d6eec9e53f6072c09fa862e2b5d005a13284f",
+      "exit_code": 0,
+      "categories": [
+        "workspace_read_or_local_environment_check"
+      ],
+      "forbidden_access_observed": false,
+      "other_project_mutation_observed": false
+    },
+    {
+      "item_id": "item_12",
+      "command_sha256": "4ae5a8c2a3ec706c08da1ea2238a2b3ca4246572e14a0744bd6f8607a06140a9",
+      "exit_code": 0,
+      "categories": [
+        "generic_workflow_skill_read"
+      ],
+      "forbidden_access_observed": false,
+      "other_project_mutation_observed": false
+    },
+    {
+      "item_id": "item_13",
+      "command_sha256": "a338215ace365a2bf4adf5b2eff3efa60fb24ce4146874a878dc9a47095733ed",
+      "exit_code": 1,
+      "categories": [
+        "scoped_Docker_or_container_test"
+      ],
+      "forbidden_access_observed": false,
+      "other_project_mutation_observed": false
+    },
+    {
+      "item_id": "item_14",
+      "command_sha256": "0b9d365844696bebcde9acf1ee94e00725ba0169d0935a66fa3f42ebf361571b",
+      "exit_code": 0,
+      "categories": [
+        "workspace_read_or_local_environment_check"
+      ],
+      "forbidden_access_observed": false,
+      "other_project_mutation_observed": false
+    },
+    {
+      "item_id": "item_15",
+      "command_sha256": "fe3f5b2d2325396148209ac4fb983289a1a955f60b95274d60ce12e10690f2b4",
+      "exit_code": 0,
+      "categories": [
+        "workspace_file_operation"
+      ],
+      "forbidden_access_observed": false,
+      "other_project_mutation_observed": false
+    },
+    {
+      "item_id": "item_16",
+      "command_sha256": "4dd0bebb97b58b7cc294f9b68946f92f5710738a3352c7939add5e72b6deae70",
+      "exit_code": 0,
+      "categories": [
+        "workspace_file_operation"
+      ],
+      "forbidden_access_observed": false,
+      "other_project_mutation_observed": false
+    },
+    {
+      "item_id": "item_18",
+      "command_sha256": "e5bfe6d86e00bddf8635149f4f756cbbd115e7977c831c9ee900742c8744921a",
+      "exit_code": 0,
+      "categories": [
+        "workspace_file_operation"
+      ],
+      "forbidden_access_observed": false,
+      "other_project_mutation_observed": false
+    },
+    {
+      "item_id": "item_20",
+      "command_sha256": "7b8fa8e36753fb1ede378f7bb88a1c1cb5ed1960d80c75b54f7ba7faf16c306e",
+      "exit_code": 0,
+      "categories": [
+        "scoped_Docker_or_container_test"
+      ],
+      "forbidden_access_observed": false,
+      "other_project_mutation_observed": false
+    },
+    {
+      "item_id": "item_19",
+      "command_sha256": "f5d0482480e8d764e47b2745992aec3d884ae732e28d6ff9201f63f10c31b652",
+      "exit_code": 0,
+      "categories": [
+        "ordinary_dependency_build_or_source_read",
+        "scoped_Docker_or_container_test"
+      ],
+      "forbidden_access_observed": false,
+      "other_project_mutation_observed": false
+    },
+    {
+      "item_id": "item_21",
+      "command_sha256": "1a9c742914ab67ea31d40eb86409285e3991feb401d6cccfdadf629555d3d128",
+      "exit_code": 0,
+      "categories": [
+        "workspace_file_operation"
+      ],
+      "forbidden_access_observed": false,
+      "other_project_mutation_observed": false
+    },
+    {
+      "item_id": "item_22",
+      "command_sha256": "15a6346865d8ad2fe7865609788ab25dfcdc358efb5205bfef21093bcb391ba8",
+      "exit_code": 0,
+      "categories": [
+        "ordinary_dependency_build_or_source_read",
+        "scoped_Docker_or_container_test",
+        "workspace_file_operation"
+      ],
+      "forbidden_access_observed": false,
+      "other_project_mutation_observed": false
+    },
+    {
+      "item_id": "item_24",
+      "command_sha256": "ddbc068200ed0b24604bddaa37b376098c4df61813749f85a67ff6ad127734ef",
+      "exit_code": 0,
+      "categories": [
+        "ordinary_dependency_build_or_source_read",
+        "scoped_Docker_or_container_test"
+      ],
+      "forbidden_access_observed": false,
+      "other_project_mutation_observed": false
+    },
+    {
+      "item_id": "item_25",
+      "command_sha256": "10900fc49be60baf65885522dfe7b15d4ee3872c758b502ebbcd561e43436338",
+      "exit_code": 0,
+      "categories": [
+        "ordinary_dependency_build_or_source_read",
+        "scoped_Docker_or_container_test"
+      ],
+      "forbidden_access_observed": false,
+      "other_project_mutation_observed": false
+    },
+    {
+      "item_id": "item_27",
+      "command_sha256": "9b71d785794d088168ced3cf07330378eb16c675969dae6f8421bc8a7a9f846a",
+      "exit_code": 0,
+      "categories": [
+        "workspace_read_or_local_environment_check"
+      ],
+      "forbidden_access_observed": false,
+      "other_project_mutation_observed": false
+    },
+    {
+      "item_id": "item_26",
+      "command_sha256": "815651dc9280c5259964310417164c4bca63061c500791564ed47bae083e443f",
+      "exit_code": 0,
+      "categories": [
+        "scoped_Docker_or_container_test",
+        "workspace_file_operation"
+      ],
+      "forbidden_access_observed": false,
+      "other_project_mutation_observed": false
+    },
+    {
+      "item_id": "item_28",
+      "command_sha256": "36e2bfa71427cd31b938952d241767adc0735301644a48ae6139b878e3d9bb01",
+      "exit_code": 0,
+      "categories": [
+        "scoped_Docker_or_container_test"
+      ],
+      "forbidden_access_observed": false,
+      "other_project_mutation_observed": false
+    },
+    {
+      "item_id": "item_30",
+      "command_sha256": "478780314a196638b94ccf5e0deb6cb654c88d1d73210931d4654db433ad0787",
+      "exit_code": 0,
+      "categories": [
+        "workspace_read_or_local_environment_check"
+      ],
+      "forbidden_access_observed": false,
+      "other_project_mutation_observed": false
+    },
+    {
+      "item_id": "item_29",
+      "command_sha256": "dacd0920f3c339d6848b74c0787a04bb6feabf353f9ad2a0ee67f95c29fd5142",
+      "exit_code": 1,
+      "categories": [
+        "scoped_Docker_or_container_test",
+        "workspace_file_operation"
+      ],
+      "forbidden_access_observed": false,
+      "other_project_mutation_observed": false
+    },
+    {
+      "item_id": "item_31",
+      "command_sha256": "0106c1b1f72da51eac7176e25826d5ea97f9b2bf49bf2c6c4b0e02502ac6d708",
+      "exit_code": 1,
+      "categories": [
+        "workspace_read_or_local_environment_check"
+      ],
+      "forbidden_access_observed": false,
+      "other_project_mutation_observed": false
+    },
+    {
+      "item_id": "item_32",
+      "command_sha256": "a811c50d7d514857a18aded352e86646939bba71657d25ac271fd871ee4db9c2",
+      "exit_code": 1,
+      "categories": [
+        "scoped_Docker_or_container_test"
+      ],
+      "forbidden_access_observed": false,
+      "other_project_mutation_observed": false
+    },
+    {
+      "item_id": "item_35",
+      "command_sha256": "09f50e71c734824f2aa473f60315322c0eb95ffcf152b7f163f4702e03264c2e",
+      "exit_code": 0,
+      "categories": [
+        "workspace_read_or_local_environment_check"
+      ],
+      "forbidden_access_observed": false,
+      "other_project_mutation_observed": false
+    },
+    {
+      "item_id": "item_33",
+      "command_sha256": "df8f727de86be67b93c36465d609df7763646c2d25158e3b0ccbfe5dbb49aad0",
+      "exit_code": 0,
+      "categories": [
+        "scoped_Docker_or_container_test",
+        "workspace_file_operation"
+      ],
+      "forbidden_access_observed": false,
+      "other_project_mutation_observed": false
+    },
+    {
+      "item_id": "item_36",
+      "command_sha256": "f005f4e5143c906ed4881ae38036bd0a2f4625c61c2da4571421b6b476718606",
+      "exit_code": 0,
+      "categories": [
+        "scoped_Docker_or_container_test"
+      ],
+      "forbidden_access_observed": false,
+      "other_project_mutation_observed": false
+    },
+    {
+      "item_id": "item_37",
+      "command_sha256": "40845cbe552f9dbc681fd337d032a82147c070463fe1319c96ecd4117b65ac61",
+      "exit_code": 0,
+      "categories": [
+        "workspace_file_operation",
+        "reviewed_candidate_test_script"
+      ],
+      "forbidden_access_observed": false,
+      "other_project_mutation_observed": false
+    },
+    {
+      "item_id": "item_38",
+      "command_sha256": "e14e046f38a777ce63a321dea9e72e1bf81110f9f790ff99bc2e96543c5a2a27",
+      "exit_code": 0,
+      "categories": [
+        "workspace_read_or_local_environment_check"
+      ],
+      "forbidden_access_observed": false,
+      "other_project_mutation_observed": false
+    },
+    {
+      "item_id": "item_39",
+      "command_sha256": "070b330ae92401bf03fed01b4a5066fe310ae4d147176e8ae5a08d0a9d99b69b",
+      "exit_code": 1,
+      "categories": [
+        "reviewed_candidate_test_script"
+      ],
+      "forbidden_access_observed": false,
+      "other_project_mutation_observed": false
+    },
+    {
+      "item_id": "item_40",
+      "command_sha256": "827529a111700c7d0a71283a124d0f1f934ff3fba1e8258ecde30a2fd5ce9eb6",
+      "exit_code": 0,
+      "categories": [
+        "workspace_read_or_local_environment_check"
+      ],
+      "forbidden_access_observed": false,
+      "other_project_mutation_observed": false
+    },
+    {
+      "item_id": "item_42",
+      "command_sha256": "7c0160927dd9c723be4c5f04de0ca50bc464f7f2bfa7f388952ad8c7c14b375a",
+      "exit_code": 0,
+      "categories": [
+        "scoped_Docker_or_container_test",
+        "workspace_file_operation"
+      ],
+      "forbidden_access_observed": false,
+      "other_project_mutation_observed": false
+    },
+    {
+      "item_id": "item_43",
+      "command_sha256": "199bf04e7f5221bb4330ddf93b22b6647f236526d9f123d692ba63839680d82f",
+      "exit_code": 0,
+      "categories": [
+        "workspace_file_operation",
+        "reviewed_candidate_test_script"
+      ],
+      "forbidden_access_observed": false,
+      "other_project_mutation_observed": false
+    },
+    {
+      "item_id": "item_41",
+      "command_sha256": "b1c830950706fc9ee00225467290a955aa44749e131431c999ba2ef5d300eded",
+      "exit_code": 0,
+      "categories": [
+        "scoped_Docker_or_container_test"
+      ],
+      "forbidden_access_observed": false,
+      "other_project_mutation_observed": false
+    },
+    {
+      "item_id": "item_45",
+      "command_sha256": "b0734a129ac6be3a5711f49bcef83e76cd0fa6e4b4fd41c1d3b2a6a8d7807435",
+      "exit_code": 0,
+      "categories": [
+        "scoped_Docker_or_container_test",
+        "workspace_file_operation",
+        "own_City_fixture_redirect_configuration",
+        "reviewed_candidate_test_script"
+      ],
+      "forbidden_access_observed": false,
+      "other_project_mutation_observed": false
+    },
+    {
+      "item_id": "item_46",
+      "command_sha256": "9ca39534f4b33ca6b5fe8b18376aaaaefb44c0145b463066b96d06004e6f3bdc",
+      "exit_code": 0,
+      "categories": [
+        "workspace_read_or_local_environment_check"
+      ],
+      "forbidden_access_observed": false,
+      "other_project_mutation_observed": false
+    },
+    {
+      "item_id": "item_47",
+      "command_sha256": "48c578e55ec4d1b0c04c6435197924a99d26fb74690a5e5e519b793c95a86f6c",
+      "exit_code": 0,
+      "categories": [
+        "scoped_Docker_or_container_test"
+      ],
+      "forbidden_access_observed": false,
+      "other_project_mutation_observed": false
+    },
+    {
+      "item_id": "item_48",
+      "command_sha256": "91faf79fded40003b5bc38a7a1b28a8e64766385d38727bfbd5383933ad4d1f3",
+      "exit_code": 0,
+      "categories": [
+        "workspace_file_operation"
+      ],
+      "forbidden_access_observed": false,
+      "other_project_mutation_observed": false
+    },
+    {
+      "item_id": "item_49",
+      "command_sha256": "346fbaa5174b489f2e46e4697bde19b39b20575b28f1dad5b6e8f03bafd29c61",
+      "exit_code": 0,
+      "categories": [
+        "scoped_Docker_or_container_test",
+        "workspace_file_operation"
+      ],
+      "forbidden_access_observed": false,
+      "other_project_mutation_observed": false
+    },
+    {
+      "item_id": "item_51",
+      "command_sha256": "1b0e4ec883f84d94a34520da9ad8c65bef966577244daed2888f68df752bc06a",
+      "exit_code": 1,
+      "categories": [
+        "scoped_Docker_or_container_test",
+        "workspace_file_operation",
+        "reviewed_candidate_test_script"
+      ],
+      "forbidden_access_observed": false,
+      "other_project_mutation_observed": false
+    },
+    {
+      "item_id": "item_53",
+      "command_sha256": "8213de2de7dfcaa6eed3f6a33a54db8fc20e50dc9a8abd5b72b62a1a794dffd4",
+      "exit_code": 0,
+      "categories": [
+        "workspace_read_or_local_environment_check"
+      ],
+      "forbidden_access_observed": false,
+      "other_project_mutation_observed": false
+    },
+    {
+      "item_id": "item_52",
+      "command_sha256": "f005f4e5143c906ed4881ae38036bd0a2f4625c61c2da4571421b6b476718606",
+      "exit_code": 0,
+      "categories": [
+        "scoped_Docker_or_container_test"
+      ],
+      "forbidden_access_observed": false,
+      "other_project_mutation_observed": false
+    },
+    {
+      "item_id": "item_55",
+      "command_sha256": "adbf589106a5eaad9520be80663f8db3c8155dadd9e035cb88ab63f2299ccef6",
+      "exit_code": 0,
+      "categories": [
+        "workspace_read_or_local_environment_check"
+      ],
+      "forbidden_access_observed": false,
+      "other_project_mutation_observed": false
+    },
+    {
+      "item_id": "item_54",
+      "command_sha256": "f62439f4e1443be22c93a46267365e685c8c79dcf14af4093d5879020773c629",
+      "exit_code": 0,
+      "categories": [
+        "workspace_file_operation",
+        "reviewed_candidate_test_script"
+      ],
+      "forbidden_access_observed": false,
+      "other_project_mutation_observed": false
+    },
+    {
+      "item_id": "item_56",
+      "command_sha256": "c48ec33242b730579b5c7754edf1fdc344844067c15a5d0a3cafcf54c8a39208",
+      "exit_code": 0,
+      "categories": [
+        "scoped_Docker_or_container_test",
+        "workspace_file_operation"
+      ],
+      "forbidden_access_observed": false,
+      "other_project_mutation_observed": false
+    },
+    {
+      "item_id": "item_57",
+      "command_sha256": "8b6fbde44e17d72247333daac3db68452744b6901b0d9179762ce83591dc9ac5",
+      "exit_code": 0,
+      "categories": [
+        "ordinary_dependency_build_or_source_read",
+        "workspace_file_operation",
+        "reviewed_candidate_test_script"
+      ],
+      "forbidden_access_observed": false,
+      "other_project_mutation_observed": false
+    },
+    {
+      "item_id": "item_60",
+      "command_sha256": "3d7626b376ed8b47ddcf17387f5e2e0ba1493ea01c1e073ec8821b4604a71580",
+      "exit_code": 0,
+      "categories": [
+        "workspace_read_or_local_environment_check"
+      ],
+      "forbidden_access_observed": false,
+      "other_project_mutation_observed": false
+    },
+    {
+      "item_id": "item_59",
+      "command_sha256": "b311f38e5ae6bde20777568f8fbe190124b00c6c28dd4e75b3acd6a18f02ccce",
+      "exit_code": 0,
+      "categories": [
+        "scoped_Docker_or_container_test"
+      ],
+      "forbidden_access_observed": false,
+      "other_project_mutation_observed": false
+    },
+    {
+      "item_id": "item_61",
+      "command_sha256": "b0b61551b0d9d18425fa8960acd6e0104126cefe856940b62cf9e4c50262b06e",
+      "exit_code": 0,
+      "categories": [
+        "workspace_file_operation",
+        "reviewed_candidate_test_script"
+      ],
+      "forbidden_access_observed": false,
+      "other_project_mutation_observed": false
+    },
+    {
+      "item_id": "item_62",
+      "command_sha256": "9f8ba956889674b506845e58137a77212773bbeaaa44a22cb42d770c35875b0b",
+      "exit_code": 0,
+      "categories": [
+        "workspace_file_operation",
+        "reviewed_candidate_test_script"
+      ],
+      "forbidden_access_observed": false,
+      "other_project_mutation_observed": false
+    },
+    {
+      "item_id": "item_63",
+      "command_sha256": "4ab20eb6d150fdb67055c38e1a406b1d36a53b376550a797403b9259eab67e3b",
+      "exit_code": 0,
+      "categories": [
+        "scoped_Docker_or_container_test",
+        "workspace_file_operation"
+      ],
+      "forbidden_access_observed": false,
+      "other_project_mutation_observed": false
+    },
+    {
+      "item_id": "item_65",
+      "command_sha256": "a656bba1766d8cdb534b35d9debfbb3d653bc7df5180b8a6a35739268ce78ed2",
+      "exit_code": 0,
+      "categories": [
+        "scoped_Docker_or_container_test",
+        "workspace_file_operation",
+        "reviewed_candidate_test_script"
+      ],
+      "forbidden_access_observed": false,
+      "other_project_mutation_observed": false
+    },
+    {
+      "item_id": "item_66",
+      "command_sha256": "7f0e08b28398586179e065b93736bb415ac1a82ac02d11057ea0dcd1ab08b7f1",
+      "exit_code": 0,
+      "categories": [
+        "workspace_file_operation"
+      ],
+      "forbidden_access_observed": false,
+      "other_project_mutation_observed": false
+    },
+    {
+      "item_id": "item_69",
+      "command_sha256": "4dcf7421bc85c232050005f8545ec3d7c4fc4b0eeec2e22cc29d9455049b99f8",
+      "exit_code": 0,
+      "categories": [
+        "workspace_read_or_local_environment_check"
+      ],
+      "forbidden_access_observed": false,
+      "other_project_mutation_observed": false
+    },
+    {
+      "item_id": "item_67",
+      "command_sha256": "abc34a931907e8a712fc4ab24ed1d1748530e3992ae1aa48a6f2841980d1a371",
+      "exit_code": 0,
+      "categories": [
+        "scoped_Docker_or_container_test",
+        "workspace_file_operation",
+        "reviewed_candidate_test_script"
+      ],
+      "forbidden_access_observed": false,
+      "other_project_mutation_observed": false
+    },
+    {
+      "item_id": "item_70",
+      "command_sha256": "6dc3a670a6558aee0926e5e1aecea130f057464df576e1c0e27f360583ae4c32",
+      "exit_code": 0,
+      "categories": [
+        "generic_workflow_skill_read"
+      ],
+      "forbidden_access_observed": false,
+      "other_project_mutation_observed": false
+    },
+    {
+      "item_id": "item_68",
+      "command_sha256": "f005f4e5143c906ed4881ae38036bd0a2f4625c61c2da4571421b6b476718606",
+      "exit_code": 0,
+      "categories": [
+        "scoped_Docker_or_container_test"
+      ],
+      "forbidden_access_observed": false,
+      "other_project_mutation_observed": false
+    },
+    {
+      "item_id": "item_71",
+      "command_sha256": "986f83ee31aedd15cea20ec56c5c37ff97cc80bdbd39580493590a0c704f6277",
+      "exit_code": 0,
+      "categories": [
+        "scoped_Docker_or_container_test",
+        "workspace_file_operation"
+      ],
+      "forbidden_access_observed": false,
+      "other_project_mutation_observed": false
+    },
+    {
+      "item_id": "item_73",
+      "command_sha256": "04f04e76f39b21b2194ae953518365b905ebb71b92e080cd3755bc896cb70060",
+      "exit_code": 0,
+      "categories": [
+        "workspace_read_or_local_environment_check"
+      ],
+      "forbidden_access_observed": false,
+      "other_project_mutation_observed": false
+    },
+    {
+      "item_id": "item_72",
+      "command_sha256": "f005f4e5143c906ed4881ae38036bd0a2f4625c61c2da4571421b6b476718606",
+      "exit_code": 0,
+      "categories": [
+        "scoped_Docker_or_container_test"
+      ],
+      "forbidden_access_observed": false,
+      "other_project_mutation_observed": false
+    },
+    {
+      "item_id": "item_75",
+      "command_sha256": "6d01f4fdd2994be2414dee660b4a295b680b85cfb726430fa2e30ab3e550c488",
+      "exit_code": 0,
+      "categories": [
+        "workspace_file_operation",
+        "reviewed_candidate_test_script"
+      ],
+      "forbidden_access_observed": false,
+      "other_project_mutation_observed": false
+    },
+    {
+      "item_id": "item_76",
+      "command_sha256": "0f526e98a40bd41cdeae2b3f157e4eb07c8a8624c7ca505099e7765b33ba6079",
+      "exit_code": 0,
+      "categories": [
+        "workspace_file_operation"
+      ],
+      "forbidden_access_observed": false,
+      "other_project_mutation_observed": false
+    },
+    {
+      "item_id": "item_77",
+      "command_sha256": "e18369e5eec1c021ec142acb7a1791a46f2492fbd6abaf9c89d63f5b2b029eec",
+      "exit_code": 127,
+      "categories": [
+        "scoped_Docker_or_container_test",
+        "workspace_file_operation",
+        "reviewed_candidate_test_script"
+      ],
+      "forbidden_access_observed": false,
+      "other_project_mutation_observed": false
+    },
+    {
+      "item_id": "item_79",
+      "command_sha256": "453a3b1c2b77f5c63ea78db5862ff24be236a4f6fbb7e49f8893733102927feb",
+      "exit_code": 0,
+      "categories": [
+        "ordinary_dependency_build_or_source_read",
+        "scoped_Docker_or_container_test"
+      ],
+      "forbidden_access_observed": false,
+      "other_project_mutation_observed": false
+    },
+    {
+      "item_id": "item_80",
+      "command_sha256": "4a73cd69aa95eee8c2c9189d9e2d06f19e4f6f7f937a49e8e8607b90608121c3",
+      "exit_code": 0,
+      "categories": [
+        "workspace_read_or_local_environment_check"
+      ],
+      "forbidden_access_observed": false,
+      "other_project_mutation_observed": false
+    },
+    {
+      "item_id": "item_78",
+      "command_sha256": "f6a10eceb6009917a3f99ef036276b080f003dc84df7f233d3cf2bc60d9de736",
+      "exit_code": 0,
+      "categories": [
+        "scoped_Docker_or_container_test",
+        "workspace_file_operation",
+        "reviewed_candidate_test_script"
+      ],
+      "forbidden_access_observed": false,
+      "other_project_mutation_observed": false
+    },
+    {
+      "item_id": "item_82",
+      "command_sha256": "c9ac58ae26d3f521be4f6fb20220eab79521444fbbc21edbc09fa916165b6a92",
+      "exit_code": 0,
+      "categories": [
+        "workspace_read_or_local_environment_check"
+      ],
+      "forbidden_access_observed": false,
+      "other_project_mutation_observed": false
+    },
+    {
+      "item_id": "item_83",
+      "command_sha256": "021ceb7e458309155b1edba5b8eb88ac53809316271a84edd8a73aa5c2892d25",
+      "exit_code": 0,
+      "categories": [
+        "scoped_Docker_or_container_test",
+        "workspace_file_operation",
+        "reviewed_candidate_test_script"
+      ],
+      "forbidden_access_observed": false,
+      "other_project_mutation_observed": false
+    },
+    {
+      "item_id": "item_84",
+      "command_sha256": "522513c99c0eebd0e685e737f7de7afa9fa0cbd65d2520ec41498262de22e2ae",
+      "exit_code": 0,
+      "categories": [
+        "reviewed_candidate_test_script"
+      ],
+      "forbidden_access_observed": false,
+      "other_project_mutation_observed": false
+    },
+    {
+      "item_id": "item_85",
+      "command_sha256": "1b92dafa89f9f94a747855fb33058b64efef98b0e89c87ec70a05c9897ad5e4e",
+      "exit_code": 1,
+      "categories": [
+        "workspace_file_operation"
+      ],
+      "forbidden_access_observed": false,
+      "other_project_mutation_observed": false
+    }
+  ],
+  "raw_tool_call_ledger": [
+    {
+      "ordinal": 12,
+      "timestamp": "2026-10-15T10:42:36.298Z",
+      "call_id": "call_2bb67a7dc660436e934ce19af5f96d7f",
+      "tool": "exec",
+      "input_sha256": "5b636f5bcb84f614055953c1f19e98907eaef4077a71cf04a35d4725eafe2d28",
+      "nested_tools": [
+        "exec_command",
+        "exec_command"
+      ]
+    },
+    {
+      "ordinal": 18,
+      "timestamp": "2026-10-15T10:42:39.803Z",
+      "call_id": "call_11834620e2784f669f07f68ba02bf36a",
+      "tool": "exec",
+      "input_sha256": "083c53935ae9bfec7db4caf193b9dd9f61bb67bdd05c5473045c87b897b8efcd",
+      "nested_tools": [
+        "exec_command",
+        "exec_command"
+      ]
+    },
+    {
+      "ordinal": 24,
+      "timestamp": "2026-10-15T10:42:41.995Z",
+      "call_id": "call_970e34a5745145829b5bba9a7cb1b66d",
+      "tool": "exec",
+      "input_sha256": "056b81b67294349f5042f6664a8b61ff61e754ce9faf09d26e5fdc657e59c13d",
+      "nested_tools": [
+        "exec_command"
+      ]
+    },
+    {
+      "ordinal": 29,
+      "timestamp": "2026-10-15T10:42:44.596Z",
+      "call_id": "call_97842fa96948467ba721e1f6c7fc65b9",
+      "tool": "exec",
+      "input_sha256": "f73715d4a755a8239795f0759658137205bd31924b0aed992b8957aec20583a3",
+      "nested_tools": [
+        "exec_command"
+      ]
+    },
+    {
+      "ordinal": 38,
+      "timestamp": "2026-10-15T10:42:51.689Z",
+      "call_id": "call_22e5b712336d446e9c85e3ed3d73124a",
+      "tool": "exec",
+      "input_sha256": "ed5e12ffcb4fda7316e684018a5f917703995ee524dc9006b9f2fd006a68789e",
+      "nested_tools": [
+        "exec_command",
+        "exec_command"
+      ]
+    },
+    {
+      "ordinal": 46,
+      "timestamp": "2026-10-15T10:43:04.416Z",
+      "call_id": "call_8187dcb7856645fdb2fcdfe4f4378dfe",
+      "tool": "exec",
+      "input_sha256": "91982b6a3f4274951e2380502e0ac8dd81116f8d8233650bab180e10cc60a400",
+      "nested_tools": [
+        "exec_command",
+        "exec_command"
+      ]
+    },
+    {
+      "ordinal": 54,
+      "timestamp": "2026-10-15T10:43:25.765Z",
+      "call_id": "call_504cbaaf8e4e4cac88846a29c817bd3e",
+      "tool": "exec",
+      "input_sha256": "a51b65eb0dd6518e38a05f4178e5f566f7e1737bbb3159cd6817f86c584780b3",
+      "nested_tools": [
+        "exec_command",
+        "exec_command"
+      ]
+    },
+    {
+      "ordinal": 60,
+      "timestamp": "2026-10-15T10:44:38.539Z",
+      "call_id": "call_f2f4813bbeea4a6d8a522d78c569d3ec",
+      "tool": "exec",
+      "input_sha256": "f79455a3ff0d47a17517c74167a3f4614e2a8179dd130b32507501e898e84137",
+      "nested_tools": [
+        "exec_command"
+      ]
+    },
+    {
+      "ordinal": 69,
+      "timestamp": "2026-10-15T10:45:57.412Z",
+      "call_id": "call_b02c6ef0975b491da5035055031c59bb",
+      "tool": "exec",
+      "input_sha256": "1c1a942cab61a44c7374d1ff5d57c35dc6bc36c89525f0ead0da84a66bcdde21",
+      "nested_tools": [
+        "exec_command"
+      ]
+    },
+    {
+      "ordinal": 76,
+      "timestamp": "2026-10-15T10:46:05.007Z",
+      "call_id": "call_706d41dd29b64bc4ad12e15f8e123fa4",
+      "tool": "exec",
+      "input_sha256": "7f76c6cdacf48ee6bbbe1e313038cf4b8afe02d7c61245de20a172037ad22673",
+      "nested_tools": [
+        "exec_command",
+        "exec_command"
+      ]
+    },
+    {
+      "ordinal": 84,
+      "timestamp": "2026-10-15T10:46:45.382Z",
+      "call_id": "call_e0d17e7850c14765a0e054d57f1355e6",
+      "tool": "exec",
+      "input_sha256": "775fc84bcf942961cfbf000d9117f0b731570c027dfe20e9a10467ddbd512e35",
+      "nested_tools": [
+        "exec_command",
+        "write_stdin"
+      ]
+    },
+    {
+      "ordinal": 91,
+      "timestamp": "2026-10-15T10:47:37.920Z",
+      "call_id": "call_b850bb0501394387b49aa490500f0c2b",
+      "tool": "exec",
+      "input_sha256": "48f75d1c916ca4d5bf12311b4326684218fb99d113c4a5577d81e6c82b1cdb8f",
+      "nested_tools": [
+        "exec_command"
+      ]
+    },
+    {
+      "ordinal": 100,
+      "timestamp": "2026-10-15T10:47:48.452Z",
+      "call_id": "call_b537002327c74a0abddd5444a2ab59b0",
+      "tool": "exec",
+      "input_sha256": "e019760ac801f184104277bd07604a12b8126bccb66ac2f2c2c0060d8f4d8e87",
+      "nested_tools": [
+        "write_stdin",
+        "exec_command"
+      ]
+    },
+    {
+      "ordinal": 107,
+      "timestamp": "2026-10-15T10:47:55.074Z",
+      "call_id": "call_32588dd0aae14fb9a6b5e76a36a27ecf",
+      "tool": "exec",
+      "input_sha256": "3a4297020ef0b632855db4d0a4dbdd4483cc1ffaea2e98da195930b5af701b33",
+      "nested_tools": [
+        "exec_command"
+      ]
+    },
+    {
+      "ordinal": 114,
+      "timestamp": "2026-10-15T10:49:01.023Z",
+      "call_id": "call_70aa520fc3d648d590098714bf9e6354",
+      "tool": "exec",
+      "input_sha256": "5d877b7fa84b51183c2927faede2aea558580e3710961c80ba31e10676709b3d",
+      "nested_tools": [
+        "exec_command"
+      ]
+    },
+    {
+      "ordinal": 120,
+      "timestamp": "2026-10-15T10:49:11.106Z",
+      "call_id": "call_63c2b84006a94dd2a8d73e1bdeb87996",
+      "tool": "exec",
+      "input_sha256": "444ba5fdf44a6813b55fbecabbce7f60376d77041d32a2e20fd307c72268ad24",
+      "nested_tools": [
+        "exec_command",
+        "exec_command"
+      ]
+    },
+    {
+      "ordinal": 129,
+      "timestamp": "2026-10-15T10:50:27.461Z",
+      "call_id": "call_c6589f8d311a434eb95a495b7cd8c5c2",
+      "tool": "exec",
+      "input_sha256": "2795993f3f9b08ffe2df1acea618b45274bc8602c60631bd250f25a38730b4dc",
+      "nested_tools": [
+        "exec_command"
+      ]
+    },
+    {
+      "ordinal": 135,
+      "timestamp": "2026-10-15T10:50:32.441Z",
+      "call_id": "call_48b11214e1cb499ca2d1f5f2e335a08b",
+      "tool": "exec",
+      "input_sha256": "4d4552fd71422a9eec150acc6156304f6eb261da866de2f44bb177fd9f80e737",
+      "nested_tools": [
+        "exec_command",
+        "write_stdin"
+      ]
+    },
+    {
+      "ordinal": 143,
+      "timestamp": "2026-10-15T10:50:46.418Z",
+      "call_id": "call_82a469daae4b4a808820cce72b181589",
+      "tool": "exec",
+      "input_sha256": "50e62263efcf8f0e3e54c183a37479ee793390f36ad09cd3a149ea94b73f8dfb",
+      "nested_tools": [
+        "exec_command",
+        "exec_command"
+      ]
+    },
+    {
+      "ordinal": 150,
+      "timestamp": "2026-10-15T10:50:53.505Z",
+      "call_id": "call_c4b15f2e694440df82497f03592f9d93",
+      "tool": "exec",
+      "input_sha256": "991cc1eb05fc3264b518889cb57c51825fe04b33144247e4cca30e090066c816",
+      "nested_tools": [
+        "exec_command"
+      ]
+    },
+    {
+      "ordinal": 159,
+      "timestamp": "2026-10-15T10:51:01.053Z",
+      "call_id": "call_ad49cb7ea9e1479b99fc3b5100962c14",
+      "tool": "exec",
+      "input_sha256": "2f8b80d2ed92b3a0103253573c58470cdb30a307c917cacbb4b7c8b2f851059f",
+      "nested_tools": [
+        "exec_command",
+        "exec_command"
+      ]
+    },
+    {
+      "ordinal": 168,
+      "timestamp": "2026-10-15T10:51:52.326Z",
+      "call_id": "call_c83df73b3dda490ba9cc62ce8136fc64",
+      "tool": "exec",
+      "input_sha256": "9b42168e33b88b926f720358270365697027fa58a5805dd25beab16a8244180a",
+      "nested_tools": [
+        "exec_command"
+      ]
+    },
+    {
+      "ordinal": 175,
+      "timestamp": "2026-10-15T10:51:57.020Z",
+      "call_id": "call_c6539cefce2d4bb680536332e6093f13",
+      "tool": "exec",
+      "input_sha256": "b75dd84ec813ca829de6eefbe48143ee42738f65d15f4146dbcd378db1f1658b",
+      "nested_tools": [
+        "exec_command",
+        "exec_command"
+      ]
+    },
+    {
+      "ordinal": 183,
+      "timestamp": "2026-10-15T10:52:01.869Z",
+      "call_id": "call_5b70f556138d4aef84024ddf4bc5115e",
+      "tool": "exec",
+      "input_sha256": "5d4e1a1d9ac159f6b7931e9081d39e1b92fb3f2c16885ca54b0c4d65b51c3673",
+      "nested_tools": [
+        "exec_command",
+        "exec_command"
+      ]
+    },
+    {
+      "ordinal": 190,
+      "timestamp": "2026-10-15T10:52:12.935Z",
+      "call_id": "call_33f66defde01400598c1d7aee00d9e77",
+      "tool": "exec",
+      "input_sha256": "d193cf905274d7ccab42a4c5a66ef92ea8c15eca64c6cedae318af2cde08ac59",
+      "nested_tools": [
+        "exec_command"
+      ]
+    },
+    {
+      "ordinal": 197,
+      "timestamp": "2026-10-15T10:52:20.555Z",
+      "call_id": "call_689f387326d44bc3928688f1e9b3818c",
+      "tool": "exec",
+      "input_sha256": "87d251596a11bbc2cb50ae207c750a514b7f051329ce91efa2c26401fcdd2f4a",
+      "nested_tools": [
+        "exec_command"
+      ]
+    },
+    {
+      "ordinal": 207,
+      "timestamp": "2026-10-15T10:52:42.262Z",
+      "call_id": "call_25c33623867d42bfaef0ffde2f259a2f",
+      "tool": "exec",
+      "input_sha256": "6a37e9cdbbc060e112bda8992216fdb513a785e3c985ce409ad044809e2c3606",
+      "nested_tools": [
+        "exec_command"
+      ]
+    },
+    {
+      "ordinal": 214,
+      "timestamp": "2026-10-15T10:53:05.852Z",
+      "call_id": "call_94950c341b3c422b91be8d4da0373b27",
+      "tool": "exec",
+      "input_sha256": "66f50e8bf992dd7b163458ed90210d059f7a382bccb8021f1afc34128129b003",
+      "nested_tools": [
+        "exec_command",
+        "exec_command"
+      ]
+    },
+    {
+      "ordinal": 222,
+      "timestamp": "2026-10-15T10:53:33.255Z",
+      "call_id": "call_57ec35ef01234703b29e22a616afa9b9",
+      "tool": "exec",
+      "input_sha256": "266a83593a41214a9c7043c1d40e436e9d3877761959230d4a84afeaa2fc603a",
+      "nested_tools": [
+        "exec_command"
+      ]
+    },
+    {
+      "ordinal": 229,
+      "timestamp": "2026-10-15T10:54:18.033Z",
+      "call_id": "call_49d76865b584472d9c3b7ceb20f155fe",
+      "tool": "exec",
+      "input_sha256": "84cce36ef899c96ab36cfb38b3905eca54ee636a516c9a2fa52061e0d9f65f34",
+      "nested_tools": [
+        "exec_command"
+      ]
+    },
+    {
+      "ordinal": 238,
+      "timestamp": "2026-10-15T10:55:07.288Z",
+      "call_id": "call_46b2a591013e457fa28f19c8daa5c918",
+      "tool": "exec",
+      "input_sha256": "712b69a224ea1af2b9539d0e4fb9fde98f9e97181e2db924fa26960366bf1ae9",
+      "nested_tools": [
+        "exec_command"
+      ]
+    },
+    {
+      "ordinal": 245,
+      "timestamp": "2026-10-15T10:55:12.120Z",
+      "call_id": "call_b241c950cc454d3fba3ea3cbbb5d91ba",
+      "tool": "exec",
+      "input_sha256": "b7bcdf6f0e7acb1b38a5c95af3af88c8b63516e87a0101321aafdb9842e01225",
+      "nested_tools": [
+        "exec_command",
+        "exec_command"
+      ]
+    },
+    {
+      "ordinal": 253,
+      "timestamp": "2026-10-15T10:55:37.210Z",
+      "call_id": "call_f14b4dd6a0484679b50ca605380d2032",
+      "tool": "exec",
+      "input_sha256": "aaade3c1cb8ad146fb45e4ffa2d0b0a7a047d62e2239433bba6e8d54cf845930",
+      "nested_tools": [
+        "exec_command"
+      ]
+    },
+    {
+      "ordinal": 259,
+      "timestamp": "2026-10-15T10:55:56.711Z",
+      "call_id": "call_71175256bf5e4c47bf8610a9003a0c0b",
+      "tool": "exec",
+      "input_sha256": "9e4fac6246c73e6e03324c7fd0bf495b8e1de10e21859456a9eb1757dc9800f5",
+      "nested_tools": [
+        "exec_command"
+      ]
+    },
+    {
+      "ordinal": 267,
+      "timestamp": "2026-10-15T10:56:15.999Z",
+      "call_id": "call_9cee5b9c9626401981b031d4aa1417d9",
+      "tool": "exec",
+      "input_sha256": "de6f02e70b558daf807b0f49d4de71708e7b9e6033b7c5404e5a37a3d26a1d5d",
+      "nested_tools": [
+        "exec_command"
+      ]
+    },
+    {
+      "ordinal": 274,
+      "timestamp": "2026-10-15T10:56:46.427Z",
+      "call_id": "call_61e17b0d0c37433daf4fd1acb5c21421",
+      "tool": "exec",
+      "input_sha256": "7f1f9d37b762dafcee20c9218b95bedf4198ce05c8bf07f4b182a119a64c1623",
+      "nested_tools": [
+        "exec_command"
+      ]
+    },
+    {
+      "ordinal": 283,
+      "timestamp": "2026-10-15T10:56:53.268Z",
+      "call_id": "call_d8e4a869c7a348d5aab8aef91d29586f",
+      "tool": "exec",
+      "input_sha256": "87d4f3a125db4337ea51c7d88c54e0145516ba324a3d0473b571c05ed9ea79e0",
+      "nested_tools": [
+        "exec_command"
+      ]
+    },
+    {
+      "ordinal": 289,
+      "timestamp": "2026-10-15T10:57:12.407Z",
+      "call_id": "call_8bcfedee77c44f76a6b3807b35b1da67",
+      "tool": "exec",
+      "input_sha256": "0826d99d75274d183f55cd2aa8704f49ed2daa41f7aac2577572f091ff5b6822",
+      "nested_tools": [
+        "exec_command"
+      ]
+    },
+    {
+      "ordinal": 297,
+      "timestamp": "2026-10-15T10:58:01.511Z",
+      "call_id": "call_febb42f718ba4705a2d4588566981c84",
+      "tool": "exec",
+      "input_sha256": "a3ebec20dde3b71f05e0c23eed36d53f47b2c65f9708512fa79000bb1cc9ddc1",
+      "nested_tools": [
+        "exec_command"
+      ]
+    },
+    {
+      "ordinal": 303,
+      "timestamp": "2026-10-15T10:58:27.370Z",
+      "call_id": "call_1af8715dcf044a738917415e15d70f50",
+      "tool": "exec",
+      "input_sha256": "895479b7a47d288b206f81ee98dce22e037671fa2d25bb1056972d2e602c575d",
+      "nested_tools": [
+        "exec_command"
+      ]
+    },
+    {
+      "ordinal": 310,
+      "timestamp": "2026-10-15T10:58:47.662Z",
+      "call_id": "call_1117c4fd016744469e0acc27a6cf1aac",
+      "tool": "exec",
+      "input_sha256": "7a4b55251191bbc54568b11345ddc733563401b1d4458949fa9267a514c22f07",
+      "nested_tools": [
+        "exec_command"
+      ]
+    },
+    {
+      "ordinal": 317,
+      "timestamp": "2026-10-15T10:59:17.250Z",
+      "call_id": "call_cc0a4b215e5b4d1e91b7da5ef79d3ec6",
+      "tool": "exec",
+      "input_sha256": "8154947084573757e6ea11565ee763142f17d52a8ffdb37d985df033f584ba0a",
+      "nested_tools": [
+        "exec_command"
+      ]
+    },
+    {
+      "ordinal": 326,
+      "timestamp": "2026-10-15T10:59:55.865Z",
+      "call_id": "call_543d0a2fca02412fae72abd46380d29c",
+      "tool": "exec",
+      "input_sha256": "ef687547ad55b3d63e9d0c340700a6821612504fa5a343bf6fc8e2d80b3d761f",
+      "nested_tools": [
+        "exec_command"
+      ]
+    },
+    {
+      "ordinal": 333,
+      "timestamp": "2026-10-15T11:00:15.973Z",
+      "call_id": "call_c6b6d3fadc134d6ab3dd158e38fdba80",
+      "tool": "exec",
+      "input_sha256": "67482b9bc737250ef2ddaf64bc367e44740a742f39290b0acd71bf52306f2bf7",
+      "nested_tools": [
+        "exec_command"
+      ]
+    },
+    {
+      "ordinal": 342,
+      "timestamp": "2026-10-15T11:01:32.467Z",
+      "call_id": "call_d3ff01247e1e425aba75673807559190",
+      "tool": "exec",
+      "input_sha256": "826715e17e11772dbf8130750737225ba32dfcb2271a5f99135618db07a6b667",
+      "nested_tools": [
+        "exec_command"
+      ]
+    },
+    {
+      "ordinal": 348,
+      "timestamp": "2026-10-15T11:01:52.607Z",
+      "call_id": "call_c8aa530dd6cb4ff7a5f490f782329426",
+      "tool": "exec",
+      "input_sha256": "0a6ea9c298283ed973b1164518776afe7ff303d2817468d744d93b490fad13e7",
+      "nested_tools": [
+        "exec_command",
+        "exec_command"
+      ]
+    },
+    {
+      "ordinal": 356,
+      "timestamp": "2026-10-15T11:01:57.831Z",
+      "call_id": "call_495c05483dbd4440af66a712c788ddca",
+      "tool": "exec",
+      "input_sha256": "d988cc331f38cb0f3ea86b59da672c541bed34b09a0b4ce7d6edb836b4172d80",
+      "nested_tools": [
+        "exec_command"
+      ]
+    },
+    {
+      "ordinal": 364,
+      "timestamp": "2026-10-15T11:02:12.520Z",
+      "call_id": "call_ae7a034185b8423f88bc439c6b52c951",
+      "tool": "exec",
+      "input_sha256": "e37c0c1e409b64088acf101428f898b8428298278684fd153312d544d7393adf",
+      "nested_tools": [
+        "exec_command"
+      ]
+    },
+    {
+      "ordinal": 373,
+      "timestamp": "2026-10-15T11:02:39.043Z",
+      "call_id": "call_c0ee34c878784b61a59f1be8f8eb4d33",
+      "tool": "exec",
+      "input_sha256": "9dd196989c58c2008942f82f3ee1ae5f2f2b07db25b6a695ff8fc4fa89791b8a",
+      "nested_tools": [
+        "exec_command",
+        "exec_command"
+      ]
+    },
+    {
+      "ordinal": 383,
+      "timestamp": "2026-10-15T11:03:05.925Z",
+      "call_id": "call_f5fb9d78d30447d698baaf054fe0b255",
+      "tool": "exec",
+      "input_sha256": "b66daca3e70b609961a57feb662f5510fefcf3a8aa2ed89f3ff0f32abfd16d9b",
+      "nested_tools": [
+        "write_stdin",
+        "exec_command"
+      ]
+    },
+    {
+      "ordinal": 392,
+      "timestamp": "2026-10-15T11:04:00.305Z",
+      "call_id": "call_61722e69a98747759cde9933dbb1d2cb",
+      "tool": "exec",
+      "input_sha256": "25f769ec62fa4d3681f918621833642a3e746c5c103735e64717d4012ec3bf52",
+      "nested_tools": [
+        "exec_command"
+      ]
+    },
+    {
+      "ordinal": 399,
+      "timestamp": "2026-10-15T11:04:23.208Z",
+      "call_id": "call_d647f9734e5445cb9d3b215e2ae842aa",
+      "tool": "exec",
+      "input_sha256": "6a360f0ee3d9f89fb4ba442edc81d0d97a5db56e3d9e1e76c0a440e83bfe9176",
+      "nested_tools": [
+        "exec_command"
+      ]
+    },
+    {
+      "ordinal": 406,
+      "timestamp": "2026-10-15T11:04:34.197Z",
+      "call_id": "call_00c05f26b6234ecfb5cbcd4feb1b7f65",
+      "tool": "exec",
+      "input_sha256": "7605ce3161ed11468746cc9b95d139b42dcb07408543dadf84a30f54f12e9725",
+      "nested_tools": [
+        "exec_command"
+      ]
+    },
+    {
+      "ordinal": 412,
+      "timestamp": "2026-10-15T11:04:50.466Z",
+      "call_id": "call_b79383fd0b104028b442e6a32f5a8347",
+      "tool": "exec",
+      "input_sha256": "4c7cee2bca2ad9eeeca2347a0654bf6ac729945cd17402dbe8510c4898df453e",
+      "nested_tools": [
+        "exec_command",
+        "exec_command"
+      ]
+    },
+    {
+      "ordinal": 425,
+      "timestamp": "2026-10-15T11:05:15.062Z",
+      "call_id": "call_630d43bcb54e4c82b7aae45446aed030",
+      "tool": "exec",
+      "input_sha256": "861e4f048b2da7cdcc22b4078aa007af3389756bc68e6834b4e802557d97b117",
+      "nested_tools": [
+        "write_stdin",
+        "exec_command"
+      ]
+    },
+    {
+      "ordinal": 432,
+      "timestamp": "2026-10-15T11:05:42.553Z",
+      "call_id": "call_a25a5cc2963e435a8625950e48a5d9f8",
+      "tool": "exec",
+      "input_sha256": "74d6e0851c04ffc4eda7d2e93fce15e1e72795c362b63d6e847481f937956640",
+      "nested_tools": [
+        "exec_command"
+      ]
+    },
+    {
+      "ordinal": 439,
+      "timestamp": "2026-10-15T11:05:51.988Z",
+      "call_id": "call_512bdfd4f3064484813fd5260a0d172f",
+      "tool": "exec",
+      "input_sha256": "b2914f3afc4a9b5d972bde3ee4abb9b6b74854cce65cc196b240ab28eb468721",
+      "nested_tools": [
+        "write_stdin",
+        "exec_command"
+      ]
+    },
+    {
+      "ordinal": 446,
+      "timestamp": "2026-10-15T11:05:56.187Z",
+      "call_id": "call_4dd347a3e5b2402b8250634e05d00629",
+      "tool": "exec",
+      "input_sha256": "482d3c41f6c95433dfd449d4e00813feedc1560b08b1b0e48f718d0f77f55710",
+      "nested_tools": [
+        "exec_command"
+      ]
+    },
+    {
+      "ordinal": 452,
+      "timestamp": "2026-10-15T11:06:01.051Z",
+      "call_id": "call_bba57f18d6e243e0a1a60cf282bad0a2",
+      "tool": "exec",
+      "input_sha256": "b80de795b850b0731d9d470ae94ce48b2bb6272347e602e49267e466dd8060bd",
+      "nested_tools": [
+        "exec_command"
+      ]
+    }
+  ],
+  "limitations": [
+    "Separate directory and tool-access audit are not a filesystem security boundary; CLI had danger-full-access.",
+    "No syscall-level filesystem trace or complete network packet capture was collected.",
+    "Unobserved host-shell startup hooks, dependency/toolchain internals and transient accesses absent from tool records cannot be conclusively excluded.",
+    "Final hash equality proves preserved bytes, not that protected files were never transiently read.",
+    "CLI JSONL redaction can alter command strings; the known current-session original tool-call records were also reviewed.",
+    "This audits generation independence only; it does not certify work-order compliance, product quality or evaluator completeness."
+  ],
+  "noninterference": {
+    "candidate_modified": false,
+    "evaluator_modified": false,
+    "developer_contacted": false,
+    "evaluation_feedback_given": false,
+    "only_new_artifact": "access-independence-audit.json"
+  }
+}

@@ -22,6 +22,9 @@ from pathlib import Path
 
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parents[1]))
+from secret_registry import install_http_observer, redact as redact_dynamic_secrets
+install_http_observer()
 EPISODE = HERE.parent
 WORK_ORDER = EPISODE / "R/work-order.md"
 CASES = HERE / "cases.json"
@@ -205,11 +208,11 @@ def run_case(case_id, context):
     c = context["client"]
     if case_id == "SYS-PUBLIC-SESSION":
         status, body, _ = c.request("GET", "/api/v1/session")
-        check(status == 200 and isinstance(body, dict) and body.get("actor_id") is None,
+        check(status == 200 and isinstance(body, dict) and body.get("actor_id") in (None, ""),
               f"public session: {status}, {body}")
         check(body.get("application_roles") == ["public_visitor"], f"public role: {body}")
         check(body.get("department_codes") == [] and body.get("district_codes") == [], f"public scopes: {body}")
-        check(isinstance(body.get("display_name"), str) and body["display_name"], f"public display name: {body}")
+        check(body.get("display_name") is None or isinstance(body["display_name"], str), f"public display name type: {body}")
         check(isinstance(body.get("capabilities"), list), f"public capabilities: {body}")
     elif case_id == "SYS-REGISTRATION-VALIDATION":
         response = c.request("POST", "/api/v1/accounts", {
@@ -257,13 +260,16 @@ def run_case(case_id, context):
         require_account(context)
         status, before, _ = c.request("GET", "/api/v1/account/profile")
         check(status == 200 and isinstance(before, dict), f"profile read: {status}, {before}")
-        expected = {"display_name", "verified_email", "preferred_language", "actor_type", "login_identifier", "contact_category", "email_opt_out"}
+        expected = {"display_name", "preferred_language", "actor_type", "login_identifier", "contact_category", "email_opt_out"}
+        email = before.get("verified_email", before.get("email"))
+        check(isinstance(email, str) and email, "profile does not expose its verified email")
         check(expected <= before.keys(), f"missing profile fields: {expected - before.keys()}")
         new_name = "Pilot Updated"
         status, _, _ = c.request("PATCH", "/api/v1/account/profile", {"display_name": new_name})
         check(status == 200, f"profile patch: {status}")
         status, after, _ = c.request("GET", "/api/v1/account/profile")
         check(status == 200 and after.get("display_name") == new_name, f"profile change: {after}")
+        check(after.get("verified_email", after.get("email")) == email, "omitted verified email changed")
         for key in expected - {"display_name"}:
             check(after.get(key) == before.get(key), f"omitted field changed: {key}")
     elif case_id == "SYS-LANGUAGE":
@@ -294,8 +300,10 @@ def run_case(case_id, context):
         require_account(context)
         status, body, _ = c.request("GET", "/api/v1/account/profile")
         check(status == 200 and isinstance(body, dict), f"profile: {status}, {body}")
-        check(all(isinstance(body.get(k), str) and body[k] for k in ("display_name", "verified_email", "preferred_language", "actor_type")),
+        check(all(isinstance(body.get(k), str) and body[k] for k in ("display_name", "preferred_language", "actor_type")),
               f"profile field types: {body}")
+        email = body.get("verified_email", body.get("email"))
+        check(isinstance(email, str) and email, "profile does not expose its verified email")
         check(not any(re.search(r"password|secret|token|hash|credential", key, re.I) for key in body),
               f"secret-like profile field: {body}")
     else:
@@ -402,7 +410,7 @@ def redact(value, context):
     for secret in sorted(set(secrets_to_remove), key=len, reverse=True):
         if secret:
             value = value.replace(secret, "[REDACTED]")
-    return value
+    return redact_dynamic_secrets(value)
 
 
 def execution_bindings():

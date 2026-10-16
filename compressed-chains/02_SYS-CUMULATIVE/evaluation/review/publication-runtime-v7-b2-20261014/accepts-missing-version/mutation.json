@@ -1,0 +1,4 @@
+{
+  "before": "if expected == \"\" {\n\t\tapiError(w, 428, \"EXPECTED_VERSION_REQUIRED\", \"expected version is required\", false)\n\t\treturn true\n\t}",
+  "after": "if expected == \"\" { expected = strconv.Quote(strconv.Itoa(record.Version)) }"
+}

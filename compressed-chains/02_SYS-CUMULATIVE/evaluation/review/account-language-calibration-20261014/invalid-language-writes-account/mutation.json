@@ -1,0 +1,4 @@
+{
+  "before": "if body.Language == \"\" {",
+  "after": "if body.Language == \"\" || (body.Language != \"EN\" && body.Language != \"ES\" && body.Language != \"VI\") { s.mu.Lock(); if actor := actorFrom(r,s); actor != \"\" { account := s.users[actor]; account.PreferredLanguage = \"EN\"; s.users[actor] = account; s.saveLocked() }; s.mu.Unlock() }; if body.Language == \"\" {"
+}

@@ -1,0 +1,59 @@
+{
+  "results": [
+    {
+      "log": "postgresql-full-test.log",
+      "command": [
+        "go",
+        "test",
+        "./...",
+        "-count=1",
+        "-v"
+      ],
+      "exit_code": 0,
+      "seconds": 21.994,
+      "pass_count": 72,
+      "skipped": [],
+      "failed": [],
+      "sha256": "410a76476a947a5f15d4db010199af38c7f43a5c1670d5732b14d6a43278f711"
+    },
+    {
+      "log": "postgresql-race-test.log",
+      "command": [
+        "go",
+        "test",
+        "-race",
+        "./...",
+        "-count=1",
+        "-v"
+      ],
+      "exit_code": 0,
+      "seconds": 77.35,
+      "pass_count": 72,
+      "skipped": [],
+      "failed": [],
+      "sha256": "15c3163e5183788d95fd24ac580ab1f9e25f70c8266ad1df4dbe3b629d18d6c5"
+    }
+  ],
+  "cleanup": [
+    {
+      "kind": "container",
+      "name": "sys-authz-5d6274c61c-mail",
+      "exit_code": 0
+    },
+    {
+      "kind": "container",
+      "name": "sys-authz-5d6274c61c-postgresql",
+      "exit_code": 0
+    },
+    {
+      "kind": "volume",
+      "name": "sys-authz-5d6274c61c-build-cache",
+      "exit_code": 0
+    },
+    {
+      "kind": "network",
+      "name": "sys-authz-5d6274c61c-network",
+      "exit_code": 0
+    }
+  ]
+}

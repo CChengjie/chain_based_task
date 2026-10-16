@@ -1,0 +1,82 @@
+ Image sys-identity-calibration-49395-oidc-omits-email-s-application Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 825B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 642B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/alpine:3.20
+#3 DONE 0.0s
+
+#4 [internal] load metadata for docker.io/library/golang:1.23-alpine
+#4 DONE 0.0s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.0s
+
+#6 [stage-1 1/2] FROM docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+#6 resolve docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc done
+#6 DONE 0.0s
+
+#7 [build 1/6] FROM docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f
+#7 resolve docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f done
+#7 DONE 0.0s
+
+#8 [internal] load build context
+#8 transferring context: 124.17kB 0.0s done
+#8 DONE 0.0s
+
+#9 [build 3/6] COPY go.mod go.sum ./
+#9 CACHED
+
+#10 [build 2/6] WORKDIR /src
+#10 CACHED
+
+#11 [build 4/6] RUN --mount=type=cache,target=/go/pkg/mod go mod download
+#11 CACHED
+
+#12 [build 5/6] COPY . .
+#12 DONE 0.1s
+
+#13 [build 6/6] RUN --mount=type=cache,target=/go/pkg/mod --mount=type=cache,target=/root/.cache/go-build CGO_ENABLED=0 go build -trimpath -ldflags="-s -w -X main.buildVersion=C311-REF-SYS" -o /out/c311-ref-stage ./cmd/app
+#13 DONE 0.8s
+
+#6 [stage-1 1/2] FROM docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+#6 CACHED
+
+#14 [stage-1 2/2] COPY --from=build /out/c311-ref-stage /usr/local/bin/c311-ref-stage
+#14 DONE 0.0s
+
+#15 exporting to image
+#15 exporting layers
+#15 exporting layers 0.2s done
+#15 exporting manifest sha256:3d337606a52d151c1f0ec52b9b2698ca824f4d5b09bde7a3b831e4cb36236851 done
+#15 exporting config sha256:d7e01bcc3ce8621fa389479d7e22c435db79e926100addcd7866d2fea3824c60 done
+#15 exporting attestation manifest sha256:9b1a2f961f428aaf37a81d74ac3f434e4ffa710c1f56592d83e2e3a805bf18c1 done
+#15 exporting manifest list sha256:56087d5dac1ef6f8a94f65b1bfbd2d1a0f2c6f88201020ea2b515282cc34f139 done
+#15 naming to docker.io/library/sys-identity-calibration-49395-oidc-omits-email-s-application:latest done
+#15 unpacking to docker.io/library/sys-identity-calibration-49395-oidc-omits-email-s-application:latest 0.0s done
+#15 DONE 0.3s
+
+#16 resolving provenance for metadata file
+#16 DONE 0.0s
+ Image sys-identity-calibration-49395-oidc-omits-email-s-application Built 
+ Network sys-identity-calibration-49395-oidc-omits-email-s_default Creating 
+ Network sys-identity-calibration-49395-oidc-omits-email-s_default Created 
+ Volume sys-identity-calibration-49395-oidc-omits-email-s_city311-db Creating 
+ Volume sys-identity-calibration-49395-oidc-omits-email-s_city311-db Created 
+ Volume sys-identity-calibration-49395-oidc-omits-email-s_city311-data Creating 
+ Volume sys-identity-calibration-49395-oidc-omits-email-s_city311-data Created 
+ Container sys-identity-calibration-49395-oidc-omits-email-s-postgresql-1 Creating 
+ Container sys-identity-calibration-49395-oidc-omits-email-s-postgresql-1 Created 
+ Container sys-identity-calibration-49395-oidc-omits-email-s-application-1 Creating 
+ Container sys-identity-calibration-49395-oidc-omits-email-s-application-1 Created 
+ Container sys-identity-calibration-49395-oidc-omits-email-s-postgresql-1 Starting 
+ Container sys-identity-calibration-49395-oidc-omits-email-s-postgresql-1 Started 
+ Container sys-identity-calibration-49395-oidc-omits-email-s-postgresql-1 Waiting 
+ Container sys-identity-calibration-49395-oidc-omits-email-s-postgresql-1 Healthy 
+ Container sys-identity-calibration-49395-oidc-omits-email-s-application-1 Starting 
+ Container sys-identity-calibration-49395-oidc-omits-email-s-application-1 Started 

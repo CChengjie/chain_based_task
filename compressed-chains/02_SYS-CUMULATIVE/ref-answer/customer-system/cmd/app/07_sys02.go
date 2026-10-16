@@ -48,8 +48,8 @@ func registerSYS02(s *state, mux *http.ServeMux) {
 		s.sessionTimes[token] = sessionLifetime{CreatedAt: time.Now(), LastUsed: time.Now()}
 		s.recordLocked(candidate.Email, "session", "created", nil)
 		s.mu.Unlock()
-		http.SetCookie(w, &http.Cookie{Name: "c311_session", Value: token, Path: "/", HttpOnly: true, SameSite: http.SameSiteLaxMode, Secure: secureSessionCookie()})
-		jsonResponse(w, 200, map[string]string{"session": token})
+		http.SetCookie(w, &http.Cookie{Name: "city311_session", Value: token, Path: "/", HttpOnly: true, SameSite: http.SameSiteLaxMode, Secure: secureSessionCookie()})
+		jsonResponse(w, 200, map[string]string{"status": "authenticated"})
 	})
 	mux.HandleFunc("/api/v1/auth/session", func(w http.ResponseWriter, r *http.Request) {
 		if !requireMethod(w, r, http.MethodGet) {
@@ -105,7 +105,7 @@ func registerSYS02(s *state, mux *http.ServeMux) {
 				delete(s.sessionTimes, token)
 			}
 		}
-		s.recordLocked(actor, "password", "changed", nil)
+		s.recordLocked(actor, candidate.ID, "password.changed", nil)
 		s.mu.Unlock()
 		jsonResponse(w, http.StatusOK, map[string]string{"status": "changed"})
 	})
@@ -127,13 +127,19 @@ func registerSYS02(s *state, mux *http.ServeMux) {
 		delete(s.sessionTimes, token)
 		s.recordLocked(actor, "session", "revoked", nil)
 		s.mu.Unlock()
-		http.SetCookie(w, &http.Cookie{Name: "c311_session", Value: "", Path: "/", MaxAge: -1, HttpOnly: true, SameSite: http.SameSiteLaxMode, Secure: secureSessionCookie()})
+		http.SetCookie(w, &http.Cookie{Name: "city311_session", Value: "", Path: "/", MaxAge: -1, HttpOnly: true, SameSite: http.SameSiteLaxMode, Secure: secureSessionCookie()})
 		jsonResponse(w, 200, map[string]string{"status": "revoked"})
 	})
 	mux.HandleFunc("/api/v1/auth/federation/config", func(w http.ResponseWriter, r *http.Request) {
 		// Work-order SYS-02 (7.5.1-7.5.2): provider metadata comes from the configured
 		// discovery document; unavailable or malformed providers fail closed.
 		if !requireMethod(w, r, http.MethodGet) {
+			return
+		}
+		s.mu.Lock()
+		_, allowed := requireRoleLocked(w, r, s, "platform_administrator")
+		s.mu.Unlock()
+		if !allowed {
 			return
 		}
 		discovery, err := identity.discovery(r.Context())
@@ -147,8 +153,10 @@ func registerSYS02(s *state, mux *http.ServeMux) {
 		})
 	})
 	mux.HandleFunc("/api/v1/scim/v2/Users", func(w http.ResponseWriter, r *http.Request) {
-		if r.Header.Get("Authorization") != "Bearer scim-test-token" {
-			jsonResponse(w, 401, map[string]string{"error": "UNAUTHENTICATED"})
+		s.mu.Lock()
+		_, allowed := requireRoleLocked(w, r, s, "platform_administrator")
+		s.mu.Unlock()
+		if !allowed {
 			return
 		}
 		if !requireMethod(w, r, http.MethodGet) {

@@ -1,0 +1,28 @@
+{
+  "draft_only": true,
+  "source_sha256": "8f32c7f9ebb3b113cc0f2449c061bfbde0d8dd247c8c6fd59583c6147798bc79",
+  "assertion_updates": [
+    {
+      "id": "complete-real-time-lifetimes.4",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "json_response"
+      },
+      "matcher": {
+        "predicate": "[\"session.idle.before\", \"session.idle.after\", \"session.idle.sliding-before\", \"session.idle.sliding-after\"] as $wanted | [.checks[]|select(.id as $id | $wanted|index($id))] as $actual | ($actual|map(.id)|sort)==($wanted|sort) and all($actual[]; .status==\"PASS\" or .pass==true)"
+      },
+      "rule": "Fixed probe observations: session.idle.before, session.idle.after, session.idle.sliding-before, session.idle.sliding-after",
+      "workorder_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "9.9"
+          ]
+        }
+      ]
+    }
+  ]
+}

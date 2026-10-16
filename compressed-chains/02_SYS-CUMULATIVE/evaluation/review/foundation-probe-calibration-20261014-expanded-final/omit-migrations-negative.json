@@ -1,0 +1,76 @@
+{
+  "schema": "sys-foundation-probe-v1",
+  "case_id": "initialization-gate",
+  "status": "fail",
+  "checks": [
+    {
+      "id": "existing_database.not_healthy_before_database_work",
+      "pass": true
+    },
+    {
+      "id": "existing_database.healthy_after_unblock",
+      "pass": true
+    },
+    {
+      "id": "empty_database.not_healthy_before_database_work",
+      "pass": true
+    },
+    {
+      "id": "initialization.temporary_resources_removed",
+      "pass": true
+    }
+  ],
+  "observations": [
+    {
+      "phase": "existing_database",
+      "startup_database_wait_observed": true,
+      "health_samples": [
+        null,
+        null,
+        null,
+        503,
+        503,
+        null,
+        null,
+        null,
+        503
+      ]
+    },
+    {
+      "phase": "existing_database_recovered",
+      "seconds": 0.5193678330000004
+    },
+    {
+      "phase": "empty_database",
+      "startup_database_wait_observed": false,
+      "health_samples": [
+        503,
+        503,
+        503,
+        503,
+        503,
+        503,
+        503,
+        503,
+        503,
+        503,
+        503,
+        503,
+        503,
+        503,
+        503,
+        503,
+        503,
+        503,
+        503,
+        503,
+        503,
+        503,
+        503
+      ]
+    }
+  ],
+  "coverage_gaps": [],
+  "failure_category": "product_assertion",
+  "detail": "health did not reach HTTP 200 within 120 seconds"
+}
