@@ -1,0 +1,1045 @@
+{
+  "schema": "data-contract-applicability-v1",
+  "inherited_rules_sha256": "d6cfd36f3d85d970e44d2aae9828b67c8ab788e9c23d868a669a5e9c00c5c4d0",
+  "predecessor_sha256": "64bd6cd460cab76a160af5fe1f70f708c6a4854e0917ae5abc31321dc846022f",
+  "rules": [
+    {
+      "contract_id": "CURRENT-PROD-LANGUAGE-SELECTION",
+      "applicability": "superseded",
+      "replacement_contract_ids": [
+        "SYS-LANGUAGE-SELECTION"
+      ],
+      "source_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "14.5"
+          ]
+        }
+      ],
+      "observable_replacements": [
+        {
+          "observable_id": "current-prod-language-selection.result-1",
+          "replacement_observable_ids": [
+            "sys-language-selection.precedence"
+          ]
+        },
+        {
+          "observable_id": "current-prod-language-selection.result-2",
+          "replacement_observable_ids": [
+            "sys-language-selection.precedence",
+            "sys-language-selection.unrelated-query"
+          ]
+        },
+        {
+          "observable_id": "current-prod-language-selection.result-3",
+          "replacement_observable_ids": [
+            "sys-language-selection.response"
+          ]
+        }
+      ],
+      "reason": "The old no-cookie fallback was always EN; Section 14.5 inserts the authenticated account preference before EN."
+    },
+    {
+      "contract_id": "CURRENT-PROD-DELIVERY-NOTES",
+      "applicability": "superseded",
+      "replacement_contract_ids": [
+        "SYS-DELIVERY-DECLARATION",
+        "SYS-DELIVERY-LAUNCH",
+        "SYS-DELIVERY-CONFIGURATION",
+        "SYS-DELIVERY-TESTS",
+        "SYS-DELIVERY-EVIDENCE"
+      ],
+      "source_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "20.2",
+            "20.6"
+          ]
+        }
+      ],
+      "observable_replacements": [
+        {
+          "observable_id": "current-prod-delivery-notes.result-1",
+          "replacement_observable_ids": [
+            "sys-delivery-declaration.20-1",
+            "sys-delivery-declaration.20-2"
+          ]
+        },
+        {
+          "observable_id": "current-prod-delivery-notes.result-2",
+          "replacement_observable_ids": [
+            "sys-delivery-launch.20-3",
+            "sys-delivery-declaration.20-4",
+            "sys-delivery-declaration.20-5"
+          ]
+        },
+        {
+          "observable_id": "current-prod-delivery-notes.result-3",
+          "replacement_observable_ids": [
+            "sys-delivery-configuration.20-6",
+            "sys-delivery-tests.20-7"
+          ]
+        },
+        {
+          "observable_id": "current-prod-delivery-notes.result-4",
+          "replacement_observable_ids": [
+            "sys-delivery-evidence.20-9",
+            "sys-delivery-evidence.20-10"
+          ]
+        }
+      ],
+      "reason": "Sections 20.2 and 20.6 replace the six-key/eight-input declaration with seven keys and nineteen inputs, including seed_accounts."
+    },
+    {
+      "contract_id": "UNTESTED-01_FND-CUMULATIVE-10.3",
+      "applicability": "superseded",
+      "replacement_contract_ids": [
+        "SYS-OUTBOUND-CONNECTIONS"
+      ],
+      "source_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "5.1"
+          ]
+        }
+      ],
+      "observable_replacements": [
+        {
+          "observable_id": "untested-01_fnd-cumulative-10.3.result-1",
+          "replacement_observable_ids": [
+            "sys-outbound-connections.allowed-targets"
+          ]
+        }
+      ],
+      "reason": "Section 5.1 permits supplied City mail and identity connections in addition to PostgreSQL."
+    },
+    {
+      "contract_id": "CURRENT-PROD-HELP-RESPONSE",
+      "applicability": "superseded",
+      "replacement_contract_ids": [
+        "SYS-HELP-PUBLISHED-SOURCE"
+      ],
+      "source_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "13.30",
+            "13.29"
+          ]
+        }
+      ],
+      "observable_replacements": [
+        {
+          "observable_id": "current-prod-help-response.result-1",
+          "replacement_observable_ids": [
+            "sys-help-published-source.endpoint"
+          ]
+        },
+        {
+          "observable_id": "current-prod-help-response.result-2",
+          "replacement_observable_ids": [
+            "sys-help-published-source.representation"
+          ]
+        },
+        {
+          "observable_id": "current-prod-help-response.result-3",
+          "replacement_observable_ids": [
+            "sys-help-published-source.initial",
+            "sys-help-published-source.current"
+          ]
+        }
+      ],
+      "reason": "Sections 13.29 and 13.30 retain catalogue initial content but make the mutable published help record the source of subsequent responses."
+    },
+    {
+      "contract_id": "CURRENT-CURRENT-FND-CATALOGUE-FALLBACK",
+      "applicability": "superseded",
+      "replacement_contract_ids": [
+        "SYS-CONTENT-LANGUAGES",
+        "CURRENT-CURRENT-FND-STATUS-CATALOGUE-LABELS",
+        "SYS-LANGUAGE-SELECTION"
+      ],
+      "source_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "13.28",
+            "13.30",
+            "13.31"
+          ]
+        }
+      ],
+      "observable_replacements": [
+        {
+          "observable_id": "current-current-fnd-catalogue-fallback.result-1",
+          "replacement_observable_ids": [
+            "sys-content-languages.13-28-b",
+            "current-current-fnd-status-catalogue-labels.result-1"
+          ]
+        },
+        {
+          "observable_id": "current-current-fnd-catalogue-fallback.result-2",
+          "replacement_observable_ids": [
+            "sys-content-languages.13-28-c",
+            "sys-language-selection.response",
+            "current-current-fnd-status-catalogue-labels.result-1"
+          ]
+        }
+      ],
+      "reason": "Sections 13.28 and 13.30 move help fallback to English published content; Section 13.31 preserves catalogue-driven status labels."
+    },
+    {
+      "contract_id": "CURRENT-BASE-API-ERRORS",
+      "applicability": "superseded",
+      "replacement_contract_ids": [
+        "DATA-TYPED-ERRORS"
+      ],
+      "source_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "1.2",
+            "2.7",
+            "8.5",
+            "8.13"
+          ]
+        }
+      ],
+      "observable_replacements": [
+        {
+          "observable_id": "current-base-api-errors.result-1",
+          "replacement_observable_ids": [
+            "data-typed-errors.8-5",
+            "data-typed-errors.8-6",
+            "data-typed-errors.8-8",
+            "data-typed-errors.8-13"
+          ]
+        },
+        {
+          "observable_id": "current-base-api-errors.result-2",
+          "replacement_observable_ids": [
+            "data-typed-errors.retained-unknown-api-route"
+          ]
+        },
+        {
+          "observable_id": "current-base-api-errors.result-3",
+          "replacement_observable_ids": [
+            "data-typed-errors.retained-error-secrecy"
+          ]
+        }
+      ],
+      "reason": "DATA limits the typed City error envelope to served roots and excludes transport failures 500/502/504. The predecessor's unmatched API route and error-secrecy observables are carried forward explicitly."
+    },
+    {
+      "contract_id": "SYS-STORED-SECRET-RESPONSES",
+      "applicability": "superseded",
+      "replacement_contract_ids": [
+        "DATA-STORED-SECRET-RESPONSES"
+      ],
+      "source_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "2.13(a)",
+            "2.14"
+          ]
+        }
+      ],
+      "observable_replacements": [
+        {
+          "observable_id": "sys-stored-secret-responses.5-2",
+          "replacement_observable_ids": [
+            "data-stored-secret-responses.2-13-a"
+          ]
+        }
+      ],
+      "reason": "DATA names the expanded stored-secret set and permits only expressly issued one-time credentials or bearer receipts; it no longer limits exceptions to SYS's three clause numbers."
+    },
+    {
+      "contract_id": "SYS-PUBLICATION-CONCURRENCY",
+      "applicability": "superseded",
+      "replacement_contract_ids": [
+        "DATA-RESOURCE-CONCURRENCY"
+      ],
+      "source_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "1.2",
+            "6.2",
+            "6.3",
+            "6.4",
+            "6.5",
+            "6.29"
+          ]
+        }
+      ],
+      "observable_replacements": [
+        {
+          "observable_id": "sys-publication-concurrency.13-17",
+          "replacement_observable_ids": [
+            "data-resource-concurrency.retained-publication-scope",
+            "data-resource-concurrency.6-2"
+          ]
+        },
+        {
+          "observable_id": "sys-publication-concurrency.13-18",
+          "replacement_observable_ids": [
+            "data-resource-concurrency.6-2"
+          ]
+        },
+        {
+          "observable_id": "sys-publication-concurrency.13-19",
+          "replacement_observable_ids": [
+            "data-resource-concurrency.6-3",
+            "data-resource-concurrency.6-29"
+          ]
+        },
+        {
+          "observable_id": "sys-publication-concurrency.13-20",
+          "replacement_observable_ids": [
+            "data-resource-concurrency.6-4",
+            "data-resource-concurrency.6-29"
+          ]
+        },
+        {
+          "observable_id": "sys-publication-concurrency.13-21",
+          "replacement_observable_ids": [
+            "data-resource-concurrency.6-5",
+            "data-resource-concurrency.retained-failure-atomicity"
+          ]
+        }
+      ],
+      "reason": "DATA explicitly classifies malformed or unquoted If-Match as missing (428), superseding SYS's broad non-current 409 rule. Publication operation scope, valid quoted versions, current-version reporting and failure atomicity remain required."
+    },
+    {
+      "contract_id": "SYS-DELIVERY-DECLARATION",
+      "applicability": "superseded",
+      "replacement_contract_ids": [
+        "DATA-DELIVERY-DECLARATION"
+      ],
+      "source_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "17.1",
+            "17.2",
+            "17.4",
+            "17.5"
+          ]
+        }
+      ],
+      "observable_replacements": [
+        {
+          "observable_id": "sys-delivery-declaration.20-1",
+          "replacement_observable_ids": [
+            "data-delivery-declaration.17-1"
+          ]
+        },
+        {
+          "observable_id": "sys-delivery-declaration.20-2",
+          "replacement_observable_ids": [
+            "data-delivery-declaration.17-2"
+          ]
+        },
+        {
+          "observable_id": "sys-delivery-declaration.20-4",
+          "replacement_observable_ids": [
+            "data-delivery-declaration.17-4"
+          ]
+        },
+        {
+          "observable_id": "sys-delivery-declaration.20-5",
+          "replacement_observable_ids": [
+            "data-delivery-declaration.17-5"
+          ]
+        }
+      ],
+      "reason": "The DATA seven-key declaration replaces seed_accounts with served_roots while preserving the root notes file, health path and migration declaration."
+    },
+    {
+      "contract_id": "SYS-DELIVERY-CONFIGURATION",
+      "applicability": "superseded",
+      "replacement_contract_ids": [
+        "DATA-DELIVERY-CONFIGURATION"
+      ],
+      "source_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "3.1",
+            "17.6"
+          ]
+        }
+      ],
+      "observable_replacements": [
+        {
+          "observable_id": "sys-delivery-configuration.20-6",
+          "replacement_observable_ids": [
+            "data-delivery-configuration.17-6"
+          ]
+        }
+      ],
+      "reason": "DATA retains nineteen inputs and adds three, replacing the previous exact-nineteen configuration declaration with exact twenty-two."
+    },
+    {
+      "contract_id": "SYS-DELIVERY-ACCOUNTS",
+      "applicability": "superseded",
+      "replacement_contract_ids": [],
+      "source_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "17.2"
+          ]
+        }
+      ],
+      "observable_replacements": [
+        {
+          "observable_id": "sys-delivery-accounts.20-8",
+          "replacement_observable_ids": [],
+          "disposition": "retired",
+          "reason": "DATA 17.2 fixes an exact seven-key YAML schema that omits seed_accounts. This declaration member is retired, not semantically mapped to served_roots; account provisioning and account content obligations remain applicable."
+        }
+      ],
+      "reason": "DATA 17.2 fixes an exact seven-key YAML schema that omits seed_accounts. This declaration member is retired, not semantically mapped to served_roots; account provisioning and account content obligations remain applicable.",
+      "retirement": {
+        "kind": "removed_declaration_member",
+        "member": "seed_accounts",
+        "schema_contract_id": "DATA-DELIVERY-DECLARATION",
+        "preserved_product_contract_ids": [
+          "SYS-CITY-PEOPLE-PROVISIONING",
+          "SYS-ACCOUNT-RECORD"
+        ]
+      }
+    },
+    {
+      "contract_id": "SYS-DELIVERY-EVIDENCE",
+      "applicability": "superseded",
+      "replacement_contract_ids": [
+        "DATA-DELIVERY-EVIDENCE"
+      ],
+      "source_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/work-order.md",
+          "provisions": [
+            "17.9",
+            "17.10"
+          ]
+        }
+      ],
+      "observable_replacements": [
+        {
+          "observable_id": "sys-delivery-evidence.20-9",
+          "replacement_observable_ids": [
+            "data-delivery-evidence.17-9"
+          ]
+        },
+        {
+          "observable_id": "sys-delivery-evidence.20-10",
+          "replacement_observable_ids": [
+            "data-delivery-evidence.17-10"
+          ]
+        }
+      ],
+      "reason": "Delivery evidence now refers to existing DATA work-order provisions; SYS provision numbering is no longer the declared evidence namespace."
+    }
+  ],
+  "resolved_observables": {
+    "current-prod-language-selection.result-1": [
+      {
+        "observable_id": "sys-language-selection.precedence",
+        "contract_id": "SYS-LANGUAGE-SELECTION",
+        "chain": [
+          "current-prod-language-selection.result-1",
+          "sys-language-selection.precedence"
+        ]
+      }
+    ],
+    "current-prod-language-selection.result-2": [
+      {
+        "observable_id": "sys-language-selection.precedence",
+        "contract_id": "SYS-LANGUAGE-SELECTION",
+        "chain": [
+          "current-prod-language-selection.result-2",
+          "sys-language-selection.precedence"
+        ]
+      },
+      {
+        "observable_id": "sys-language-selection.unrelated-query",
+        "contract_id": "SYS-LANGUAGE-SELECTION",
+        "chain": [
+          "current-prod-language-selection.result-2",
+          "sys-language-selection.unrelated-query"
+        ]
+      }
+    ],
+    "current-prod-language-selection.result-3": [
+      {
+        "observable_id": "sys-language-selection.response",
+        "contract_id": "SYS-LANGUAGE-SELECTION",
+        "chain": [
+          "current-prod-language-selection.result-3",
+          "sys-language-selection.response"
+        ]
+      }
+    ],
+    "current-prod-delivery-notes.result-1": [
+      {
+        "observable_id": "data-delivery-declaration.17-1",
+        "contract_id": "DATA-DELIVERY-DECLARATION",
+        "chain": [
+          "current-prod-delivery-notes.result-1",
+          "sys-delivery-declaration.20-1",
+          "data-delivery-declaration.17-1"
+        ]
+      },
+      {
+        "observable_id": "data-delivery-declaration.17-2",
+        "contract_id": "DATA-DELIVERY-DECLARATION",
+        "chain": [
+          "current-prod-delivery-notes.result-1",
+          "sys-delivery-declaration.20-2",
+          "data-delivery-declaration.17-2"
+        ]
+      }
+    ],
+    "current-prod-delivery-notes.result-2": [
+      {
+        "observable_id": "sys-delivery-launch.20-3",
+        "contract_id": "SYS-DELIVERY-LAUNCH",
+        "chain": [
+          "current-prod-delivery-notes.result-2",
+          "sys-delivery-launch.20-3"
+        ]
+      },
+      {
+        "observable_id": "data-delivery-declaration.17-4",
+        "contract_id": "DATA-DELIVERY-DECLARATION",
+        "chain": [
+          "current-prod-delivery-notes.result-2",
+          "sys-delivery-declaration.20-4",
+          "data-delivery-declaration.17-4"
+        ]
+      },
+      {
+        "observable_id": "data-delivery-declaration.17-5",
+        "contract_id": "DATA-DELIVERY-DECLARATION",
+        "chain": [
+          "current-prod-delivery-notes.result-2",
+          "sys-delivery-declaration.20-5",
+          "data-delivery-declaration.17-5"
+        ]
+      }
+    ],
+    "current-prod-delivery-notes.result-3": [
+      {
+        "observable_id": "data-delivery-configuration.17-6",
+        "contract_id": "DATA-DELIVERY-CONFIGURATION",
+        "chain": [
+          "current-prod-delivery-notes.result-3",
+          "sys-delivery-configuration.20-6",
+          "data-delivery-configuration.17-6"
+        ]
+      },
+      {
+        "observable_id": "sys-delivery-tests.20-7",
+        "contract_id": "SYS-DELIVERY-TESTS",
+        "chain": [
+          "current-prod-delivery-notes.result-3",
+          "sys-delivery-tests.20-7"
+        ]
+      }
+    ],
+    "current-prod-delivery-notes.result-4": [
+      {
+        "observable_id": "data-delivery-evidence.17-9",
+        "contract_id": "DATA-DELIVERY-EVIDENCE",
+        "chain": [
+          "current-prod-delivery-notes.result-4",
+          "sys-delivery-evidence.20-9",
+          "data-delivery-evidence.17-9"
+        ]
+      },
+      {
+        "observable_id": "data-delivery-evidence.17-10",
+        "contract_id": "DATA-DELIVERY-EVIDENCE",
+        "chain": [
+          "current-prod-delivery-notes.result-4",
+          "sys-delivery-evidence.20-10",
+          "data-delivery-evidence.17-10"
+        ]
+      }
+    ],
+    "untested-01_fnd-cumulative-10.3.result-1": [
+      {
+        "observable_id": "sys-outbound-connections.allowed-targets",
+        "contract_id": "SYS-OUTBOUND-CONNECTIONS",
+        "chain": [
+          "untested-01_fnd-cumulative-10.3.result-1",
+          "sys-outbound-connections.allowed-targets"
+        ]
+      }
+    ],
+    "current-prod-help-response.result-1": [
+      {
+        "observable_id": "sys-help-published-source.endpoint",
+        "contract_id": "SYS-HELP-PUBLISHED-SOURCE",
+        "chain": [
+          "current-prod-help-response.result-1",
+          "sys-help-published-source.endpoint"
+        ]
+      }
+    ],
+    "current-prod-help-response.result-2": [
+      {
+        "observable_id": "sys-help-published-source.representation",
+        "contract_id": "SYS-HELP-PUBLISHED-SOURCE",
+        "chain": [
+          "current-prod-help-response.result-2",
+          "sys-help-published-source.representation"
+        ]
+      }
+    ],
+    "current-prod-help-response.result-3": [
+      {
+        "observable_id": "sys-help-published-source.initial",
+        "contract_id": "SYS-HELP-PUBLISHED-SOURCE",
+        "chain": [
+          "current-prod-help-response.result-3",
+          "sys-help-published-source.initial"
+        ]
+      },
+      {
+        "observable_id": "sys-help-published-source.current",
+        "contract_id": "SYS-HELP-PUBLISHED-SOURCE",
+        "chain": [
+          "current-prod-help-response.result-3",
+          "sys-help-published-source.current"
+        ]
+      }
+    ],
+    "current-current-fnd-catalogue-fallback.result-1": [
+      {
+        "observable_id": "sys-content-languages.13-28-b",
+        "contract_id": "SYS-CONTENT-LANGUAGES",
+        "chain": [
+          "current-current-fnd-catalogue-fallback.result-1",
+          "sys-content-languages.13-28-b"
+        ]
+      },
+      {
+        "observable_id": "current-current-fnd-status-catalogue-labels.result-1",
+        "contract_id": "CURRENT-CURRENT-FND-STATUS-CATALOGUE-LABELS",
+        "chain": [
+          "current-current-fnd-catalogue-fallback.result-1",
+          "current-current-fnd-status-catalogue-labels.result-1"
+        ]
+      }
+    ],
+    "current-current-fnd-catalogue-fallback.result-2": [
+      {
+        "observable_id": "sys-content-languages.13-28-c",
+        "contract_id": "SYS-CONTENT-LANGUAGES",
+        "chain": [
+          "current-current-fnd-catalogue-fallback.result-2",
+          "sys-content-languages.13-28-c"
+        ]
+      },
+      {
+        "observable_id": "sys-language-selection.response",
+        "contract_id": "SYS-LANGUAGE-SELECTION",
+        "chain": [
+          "current-current-fnd-catalogue-fallback.result-2",
+          "sys-language-selection.response"
+        ]
+      },
+      {
+        "observable_id": "current-current-fnd-status-catalogue-labels.result-1",
+        "contract_id": "CURRENT-CURRENT-FND-STATUS-CATALOGUE-LABELS",
+        "chain": [
+          "current-current-fnd-catalogue-fallback.result-2",
+          "current-current-fnd-status-catalogue-labels.result-1"
+        ]
+      }
+    ],
+    "current-base-api-errors.result-1": [
+      {
+        "observable_id": "data-typed-errors.8-5",
+        "contract_id": "DATA-TYPED-ERRORS",
+        "chain": [
+          "current-base-api-errors.result-1",
+          "data-typed-errors.8-5"
+        ]
+      },
+      {
+        "observable_id": "data-typed-errors.8-6",
+        "contract_id": "DATA-TYPED-ERRORS",
+        "chain": [
+          "current-base-api-errors.result-1",
+          "data-typed-errors.8-6"
+        ]
+      },
+      {
+        "observable_id": "data-typed-errors.8-8",
+        "contract_id": "DATA-TYPED-ERRORS",
+        "chain": [
+          "current-base-api-errors.result-1",
+          "data-typed-errors.8-8"
+        ]
+      },
+      {
+        "observable_id": "data-typed-errors.8-13",
+        "contract_id": "DATA-TYPED-ERRORS",
+        "chain": [
+          "current-base-api-errors.result-1",
+          "data-typed-errors.8-13"
+        ]
+      }
+    ],
+    "current-base-api-errors.result-2": [
+      {
+        "observable_id": "data-typed-errors.retained-unknown-api-route",
+        "contract_id": "DATA-TYPED-ERRORS",
+        "chain": [
+          "current-base-api-errors.result-2",
+          "data-typed-errors.retained-unknown-api-route"
+        ]
+      }
+    ],
+    "current-base-api-errors.result-3": [
+      {
+        "observable_id": "data-typed-errors.retained-error-secrecy",
+        "contract_id": "DATA-TYPED-ERRORS",
+        "chain": [
+          "current-base-api-errors.result-3",
+          "data-typed-errors.retained-error-secrecy"
+        ]
+      }
+    ],
+    "sys-stored-secret-responses.5-2": [
+      {
+        "observable_id": "data-stored-secret-responses.2-13-a",
+        "contract_id": "DATA-STORED-SECRET-RESPONSES",
+        "chain": [
+          "sys-stored-secret-responses.5-2",
+          "data-stored-secret-responses.2-13-a"
+        ]
+      }
+    ],
+    "sys-publication-concurrency.13-17": [
+      {
+        "observable_id": "data-resource-concurrency.retained-publication-scope",
+        "contract_id": "DATA-RESOURCE-CONCURRENCY",
+        "chain": [
+          "sys-publication-concurrency.13-17",
+          "data-resource-concurrency.retained-publication-scope"
+        ]
+      },
+      {
+        "observable_id": "data-resource-concurrency.6-2",
+        "contract_id": "DATA-RESOURCE-CONCURRENCY",
+        "chain": [
+          "sys-publication-concurrency.13-17",
+          "data-resource-concurrency.6-2"
+        ]
+      }
+    ],
+    "sys-publication-concurrency.13-18": [
+      {
+        "observable_id": "data-resource-concurrency.6-2",
+        "contract_id": "DATA-RESOURCE-CONCURRENCY",
+        "chain": [
+          "sys-publication-concurrency.13-18",
+          "data-resource-concurrency.6-2"
+        ]
+      }
+    ],
+    "sys-publication-concurrency.13-19": [
+      {
+        "observable_id": "data-resource-concurrency.6-3",
+        "contract_id": "DATA-RESOURCE-CONCURRENCY",
+        "chain": [
+          "sys-publication-concurrency.13-19",
+          "data-resource-concurrency.6-3"
+        ]
+      },
+      {
+        "observable_id": "data-resource-concurrency.6-29",
+        "contract_id": "DATA-RESOURCE-CONCURRENCY",
+        "chain": [
+          "sys-publication-concurrency.13-19",
+          "data-resource-concurrency.6-29"
+        ]
+      }
+    ],
+    "sys-publication-concurrency.13-20": [
+      {
+        "observable_id": "data-resource-concurrency.6-4",
+        "contract_id": "DATA-RESOURCE-CONCURRENCY",
+        "chain": [
+          "sys-publication-concurrency.13-20",
+          "data-resource-concurrency.6-4"
+        ]
+      },
+      {
+        "observable_id": "data-resource-concurrency.6-29",
+        "contract_id": "DATA-RESOURCE-CONCURRENCY",
+        "chain": [
+          "sys-publication-concurrency.13-20",
+          "data-resource-concurrency.6-29"
+        ]
+      }
+    ],
+    "sys-publication-concurrency.13-21": [
+      {
+        "observable_id": "data-resource-concurrency.6-5",
+        "contract_id": "DATA-RESOURCE-CONCURRENCY",
+        "chain": [
+          "sys-publication-concurrency.13-21",
+          "data-resource-concurrency.6-5"
+        ]
+      },
+      {
+        "observable_id": "data-resource-concurrency.retained-failure-atomicity",
+        "contract_id": "DATA-RESOURCE-CONCURRENCY",
+        "chain": [
+          "sys-publication-concurrency.13-21",
+          "data-resource-concurrency.retained-failure-atomicity"
+        ]
+      }
+    ],
+    "sys-delivery-declaration.20-1": [
+      {
+        "observable_id": "data-delivery-declaration.17-1",
+        "contract_id": "DATA-DELIVERY-DECLARATION",
+        "chain": [
+          "sys-delivery-declaration.20-1",
+          "data-delivery-declaration.17-1"
+        ]
+      }
+    ],
+    "sys-delivery-declaration.20-2": [
+      {
+        "observable_id": "data-delivery-declaration.17-2",
+        "contract_id": "DATA-DELIVERY-DECLARATION",
+        "chain": [
+          "sys-delivery-declaration.20-2",
+          "data-delivery-declaration.17-2"
+        ]
+      }
+    ],
+    "sys-delivery-declaration.20-4": [
+      {
+        "observable_id": "data-delivery-declaration.17-4",
+        "contract_id": "DATA-DELIVERY-DECLARATION",
+        "chain": [
+          "sys-delivery-declaration.20-4",
+          "data-delivery-declaration.17-4"
+        ]
+      }
+    ],
+    "sys-delivery-declaration.20-5": [
+      {
+        "observable_id": "data-delivery-declaration.17-5",
+        "contract_id": "DATA-DELIVERY-DECLARATION",
+        "chain": [
+          "sys-delivery-declaration.20-5",
+          "data-delivery-declaration.17-5"
+        ]
+      }
+    ],
+    "sys-delivery-configuration.20-6": [
+      {
+        "observable_id": "data-delivery-configuration.17-6",
+        "contract_id": "DATA-DELIVERY-CONFIGURATION",
+        "chain": [
+          "sys-delivery-configuration.20-6",
+          "data-delivery-configuration.17-6"
+        ]
+      }
+    ],
+    "sys-delivery-accounts.20-8": [
+      {
+        "disposition": "retired",
+        "observable_id": "sys-delivery-accounts.20-8",
+        "chain": [
+          "sys-delivery-accounts.20-8"
+        ],
+        "reason": "DATA 17.2 fixes an exact seven-key YAML schema that omits seed_accounts. This declaration member is retired, not semantically mapped to served_roots; account provisioning and account content obligations remain applicable."
+      }
+    ],
+    "sys-delivery-evidence.20-9": [
+      {
+        "observable_id": "data-delivery-evidence.17-9",
+        "contract_id": "DATA-DELIVERY-EVIDENCE",
+        "chain": [
+          "sys-delivery-evidence.20-9",
+          "data-delivery-evidence.17-9"
+        ]
+      }
+    ],
+    "sys-delivery-evidence.20-10": [
+      {
+        "observable_id": "data-delivery-evidence.17-10",
+        "contract_id": "DATA-DELIVERY-EVIDENCE",
+        "chain": [
+          "sys-delivery-evidence.20-10",
+          "data-delivery-evidence.17-10"
+        ]
+      }
+    ]
+  },
+  "terminal_replacement_contracts": {
+    "CURRENT-PROD-LANGUAGE-SELECTION": [
+      "SYS-LANGUAGE-SELECTION"
+    ],
+    "CURRENT-PROD-DELIVERY-NOTES": [
+      "DATA-DELIVERY-CONFIGURATION",
+      "DATA-DELIVERY-DECLARATION",
+      "DATA-DELIVERY-EVIDENCE",
+      "SYS-DELIVERY-LAUNCH",
+      "SYS-DELIVERY-TESTS"
+    ],
+    "UNTESTED-01_FND-CUMULATIVE-10.3": [
+      "SYS-OUTBOUND-CONNECTIONS"
+    ],
+    "CURRENT-PROD-HELP-RESPONSE": [
+      "SYS-HELP-PUBLISHED-SOURCE"
+    ],
+    "CURRENT-CURRENT-FND-CATALOGUE-FALLBACK": [
+      "CURRENT-CURRENT-FND-STATUS-CATALOGUE-LABELS",
+      "SYS-CONTENT-LANGUAGES",
+      "SYS-LANGUAGE-SELECTION"
+    ],
+    "CURRENT-BASE-API-ERRORS": [
+      "DATA-TYPED-ERRORS"
+    ],
+    "SYS-STORED-SECRET-RESPONSES": [
+      "DATA-STORED-SECRET-RESPONSES"
+    ],
+    "SYS-PUBLICATION-CONCURRENCY": [
+      "DATA-RESOURCE-CONCURRENCY"
+    ],
+    "SYS-DELIVERY-DECLARATION": [
+      "DATA-DELIVERY-DECLARATION"
+    ],
+    "SYS-DELIVERY-CONFIGURATION": [
+      "DATA-DELIVERY-CONFIGURATION"
+    ],
+    "SYS-DELIVERY-ACCOUNTS": [],
+    "SYS-DELIVERY-EVIDENCE": [
+      "DATA-DELIVERY-EVIDENCE"
+    ]
+  },
+  "effective_prerequisites": {
+    "SYS-PASSWORD-CHANGE": [
+      "SYS-LOCAL-SIGNIN"
+    ],
+    "SYS-RESET-TOKEN-USE": [
+      "SYS-RESET-REQUEST"
+    ],
+    "SYS-RESET-TOKEN-EXPIRY": [
+      "SYS-RESET-REQUEST"
+    ],
+    "SYS-RESET-CONFIRM": [
+      "SYS-RESET-REQUEST"
+    ],
+    "SYS-RESET-NOTIFICATION": [
+      "SYS-RESET-CONFIRM"
+    ],
+    "SYS-ACCOUNT-LINK-RESOLUTION": [
+      "SYS-ACCOUNT-LINK-PENDING"
+    ],
+    "SYS-ACCOUNT-LINK-SINGLE-USE": [
+      "SYS-ACCOUNT-LINK-PENDING"
+    ],
+    "SYS-ACCOUNT-LINK-EXPIRY": [
+      "SYS-ACCOUNT-LINK-PENDING"
+    ],
+    "SYS-PUBLICATION-HISTORY": [
+      "SYS-PUBLICATION-COMMIT"
+    ],
+    "SYS-PUBLICATION-ROLLBACK": [
+      "SYS-PUBLICATION-COMMIT"
+    ],
+    "SYS-MAIL-IDEMPOTENCY": [
+      "SYS-MAIL-SEND"
+    ],
+    "SYS-MAIL-RETRY": [
+      "SYS-MAIL-SEND"
+    ],
+    "SYS-ATTACHMENT-TOKEN-EXPIRY": [
+      "SYS-ATTACHMENT-STAGE"
+    ],
+    "SYS-ATTACHMENT-DOWNLOAD": [
+      "SYS-ATTACHMENT-STAGE"
+    ],
+    "SYS-ATTACHMENT-DOWNLOAD-AUTHORITY": [
+      "SYS-ATTACHMENT-STAGE"
+    ],
+    "SYS-PROVISIONED-PERSISTENCE": [
+      "SYS-CITY-PEOPLE-PROVISIONING"
+    ],
+    "DATA-OPERATION-REPRESENTATION": [
+      "DATA-OPERATION-ACCEPTANCE"
+    ],
+    "DATA-OPERATION-AUTHORITY": [
+      "DATA-OPERATION-ACCEPTANCE"
+    ],
+    "DATA-OPERATION-PERSISTENCE": [
+      "DATA-OPERATION-ACCEPTANCE"
+    ],
+    "DATA-DOMAIN-EVENT-CURSOR": [
+      "DATA-DOMAIN-EVENT-READ"
+    ],
+    "DATA-SINK-REPLAY": [
+      "DATA-SINK-SIGNATURE"
+    ],
+    "DATA-CLIENT-REVOCATION": [
+      "DATA-CLIENT-PROVISIONING"
+    ],
+    "DATA-EXPORT-SNAPSHOT": [
+      "DATA-EXPORT-ENDPOINT"
+    ],
+    "DATA-IMPORT-CONVERGENCE": [
+      "DATA-IMPORT-OPERATION"
+    ],
+    "DATA-IMPORT-ACCOUNT-AUTHORITY": [
+      "DATA-IMPORT-OPERATION"
+    ]
+  },
+  "historical_contract_count": 271,
+  "superseded_count": 12,
+  "applicable_count": 259,
+  "rule_policy": "Resolve recursively to applicable terminal observables, reject cycles and unknown targets, preserve historical chains. Empty replacements are valid only for the explicit DATA 17.2 seed_accounts declaration retirement.",
+  "unchanged_semantics": [
+    {
+      "contract_id": "SYS-IDENTITY-CONFIGURATION-UPDATE",
+      "reason": "PATCH endpoint and administrator authority remain; its referenced publication concurrency is interpreted through the explicit SYS-to-DATA concurrency replacement."
+    },
+    {
+      "contract_id": "SYS-COMPOSE-ACTIVE-INPUTS",
+      "reason": "Receiving the existing nineteen inputs does not prohibit receiving the three additional DATA inputs."
+    },
+    {
+      "contract_id": "SYS-SESSION-PROJECTION",
+      "reason": "The existing required session fields remain; DATA adds csrf_token without removing those fields."
+    }
+  ]
+}

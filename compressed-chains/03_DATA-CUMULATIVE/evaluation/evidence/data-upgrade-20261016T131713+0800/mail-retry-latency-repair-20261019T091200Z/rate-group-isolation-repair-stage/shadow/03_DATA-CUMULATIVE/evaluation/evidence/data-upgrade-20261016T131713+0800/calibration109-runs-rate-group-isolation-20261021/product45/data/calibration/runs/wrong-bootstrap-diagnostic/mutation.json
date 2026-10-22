@@ -1,0 +1,20 @@
+{
+  "calibrator_sha256": "46e8e6b72d9d212ba7b913c720bec1f74a02e6e0c68e47b90e958f82cb86178c",
+  "edits": [
+    {
+      "after": "if invalid := validateDATAConfig(); invalid != \"\" {\n\t\t_ = json.NewEncoder(os.Stderr).Encode(map[string]string{\"level\": \"error\", \"component\": \"bootstrap\", \"event\": \"wrong_config_event\", \"input\": invalid})",
+      "before": "if invalid := validateDATAConfig(); invalid != \"\" {\n\t\t_ = json.NewEncoder(os.Stderr).Encode(map[string]string{\"level\": \"error\", \"component\": \"bootstrap\", \"event\": \"config_invalid\", \"input\": invalid})",
+      "file": "cmd/app/main.go",
+      "mutant_sha256": "edafae23dab0301f082fc673d8f0d8eba98fd7121215881a47ed98cedf8aa6a5",
+      "original_sha256": "24f7c8d90226b2f89578d8835c32f1afd0955bf5a5c7853ff57bf1bfa34f9cd3"
+    }
+  ],
+  "reference_tree_sha256": "af671e533347b3677fcf6d2af3a17d5b4950585c7619c059bcc242199d0b4f97",
+  "selected_case_ids": [
+    "data-config-gateway-sink-secret-invalid-missing",
+    "data-config-oauth-audience-invalid-missing",
+    "data-config-export-page-size-default-invalid-missing"
+  ],
+  "variant": "wrong-bootstrap-diagnostic",
+  "variant_tree_sha256": "5dd676cd55d79a6859060a831111c76f751e480d342d93e95cb12960900a1853"
+}

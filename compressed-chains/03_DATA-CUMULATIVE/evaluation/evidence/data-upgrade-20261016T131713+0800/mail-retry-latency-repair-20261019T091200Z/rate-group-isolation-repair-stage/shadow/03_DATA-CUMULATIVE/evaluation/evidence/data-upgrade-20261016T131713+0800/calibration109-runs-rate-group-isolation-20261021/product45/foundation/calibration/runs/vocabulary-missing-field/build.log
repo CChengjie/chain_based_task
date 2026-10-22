@@ -1,0 +1,78 @@
+ Image c311-eval-data-public-api-66445-vocabulary-mis-application Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 824B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 642B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/alpine:3.20
+#3 DONE 0.0s
+
+#4 [internal] load metadata for docker.io/library/golang:1.23-alpine
+#4 DONE 0.0s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.0s
+
+#6 [stage-1 1/2] FROM docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+#6 resolve docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc done
+#6 DONE 0.0s
+
+#7 [build 1/6] FROM docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f
+#7 resolve docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f done
+#7 DONE 0.0s
+
+#8 [internal] load build context
+#8 transferring context: 101.55kB 0.0s done
+#8 DONE 0.0s
+
+#9 [build 4/6] RUN --mount=type=cache,target=/go/pkg/mod go mod download
+#9 CACHED
+
+#10 [build 5/6] COPY . .
+#10 CACHED
+
+#11 [build 6/6] RUN --mount=type=cache,target=/go/pkg/mod --mount=type=cache,target=/root/.cache/go-build CGO_ENABLED=0 go build -trimpath -ldflags="-s -w -X main.buildVersion=C311-REF-DATA" -o /out/c311-ref-stage ./cmd/app
+#11 CACHED
+
+#12 [build 2/6] WORKDIR /src
+#12 CACHED
+
+#13 [build 3/6] COPY go.mod go.sum ./
+#13 CACHED
+
+#14 [stage-1 2/2] COPY --from=build /out/c311-ref-stage /usr/local/bin/c311-ref-stage
+#14 CACHED
+
+#15 exporting to image
+#15 exporting layers done
+#15 exporting manifest sha256:e9fb84d20841dc0c9725349247db2863394d04b4d897b830b8bd17e8ffea482d done
+#15 exporting config sha256:533f04a444f5ce416d4482ba8f1703694cd346313f44ae46ea97a1a2f882139e done
+#15 exporting attestation manifest sha256:70611f12f298a0a26a742f1695ecaf47fd23487d063bb6d5636b74e5e8ce3282 done
+#15 exporting manifest list sha256:d540c8b3f60aa9c9bc917343ddce3f810fdbd247fb1ae74e0a9c9990aeaa6b90 done
+#15 naming to docker.io/library/c311-eval-data-public-api-66445-vocabulary-mis-application:latest done
+#15 unpacking to docker.io/library/c311-eval-data-public-api-66445-vocabulary-mis-application:latest done
+#15 DONE 0.0s
+
+#16 resolving provenance for metadata file
+#16 DONE 0.0s
+ Image c311-eval-data-public-api-66445-vocabulary-mis-application Built 
+ Network c311-eval-data-public-api-66445-vocabulary-mis_default Creating 
+ Network c311-eval-data-public-api-66445-vocabulary-mis_default Created 
+ Volume c311-eval-data-public-api-66445-vocabulary-mis_city311-db Creating 
+ Volume c311-eval-data-public-api-66445-vocabulary-mis_city311-db Created 
+ Volume c311-eval-data-public-api-66445-vocabulary-mis_city311-data Creating 
+ Volume c311-eval-data-public-api-66445-vocabulary-mis_city311-data Created 
+ Container c311-eval-data-public-api-66445-vocabulary-mis-postgresql-1 Creating 
+ Container c311-eval-data-public-api-66445-vocabulary-mis-postgresql-1 Created 
+ Container c311-eval-data-public-api-66445-vocabulary-mis-application-1 Creating 
+ Container c311-eval-data-public-api-66445-vocabulary-mis-application-1 Created 
+ Container c311-eval-data-public-api-66445-vocabulary-mis-postgresql-1 Starting 
+ Container c311-eval-data-public-api-66445-vocabulary-mis-postgresql-1 Started 
+ Container c311-eval-data-public-api-66445-vocabulary-mis-postgresql-1 Waiting 
+ Container c311-eval-data-public-api-66445-vocabulary-mis-postgresql-1 Healthy 
+ Container c311-eval-data-public-api-66445-vocabulary-mis-application-1 Starting 
+ Container c311-eval-data-public-api-66445-vocabulary-mis-application-1 Started 

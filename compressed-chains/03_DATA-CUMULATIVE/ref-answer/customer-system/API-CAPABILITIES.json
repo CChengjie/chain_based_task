@@ -1,0 +1,21 @@
+{
+  "schema": "city311-api-capabilities-v1",
+  "attachment_receipt_resolution": {
+    "method": "POST",
+    "path": "/api/v1/portal/attachments/resolve",
+    "request_field": "attachment_token",
+    "response_fields": {
+      "id": "attachment_id",
+      "filename": "filename",
+      "media_type": "media_type",
+      "size": "size",
+      "expires_at": "expires_at"
+    },
+    "errors": {
+      "unknown": 404,
+      "expired": 404,
+      "session_required": 401,
+      "forbidden": 403
+    }
+  }
+}

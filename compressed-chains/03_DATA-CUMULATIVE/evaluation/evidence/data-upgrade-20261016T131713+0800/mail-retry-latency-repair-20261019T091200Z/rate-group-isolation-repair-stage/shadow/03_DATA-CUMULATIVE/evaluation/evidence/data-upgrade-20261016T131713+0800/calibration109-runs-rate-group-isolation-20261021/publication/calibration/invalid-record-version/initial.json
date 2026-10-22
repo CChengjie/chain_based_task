@@ -1,0 +1,77 @@
+{
+  "schema": "sys-publication-matrix-v1",
+  "mode": "initial",
+  "status": "FAIL",
+  "checks": [
+    {
+      "id": "initial.content.exact-keys",
+      "observable_id": "sys-publication-records.13-3",
+      "status": "PASS",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "id": "initial.help.staff_triage.read",
+      "observable_id": "sys-publication-admin-representation.13-33",
+      "status": "PASS",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "id": "initial.help.staff_triage.record",
+      "observable_id": "sys-publication-records.13-1",
+      "status": "PASS",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "id": "initial.help.staff_triage.kind",
+      "observable_id": "sys-publication-admin-representation.13-34",
+      "status": "PASS",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "id": "initial.help.staff_triage.key",
+      "observable_id": "sys-publication-admin-representation.13-35-a",
+      "status": "PASS",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "id": "initial.help.staff_triage.state",
+      "observable_id": "sys-publication-records.13-5",
+      "status": "FAIL",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "id": "probe.product-prerequisite",
+      "observable_id": "control",
+      "status": "FAIL",
+      "expected": "complete required product representation",
+      "actual": "AssertionError: record version must be a positive integer: /api/v1/admin/help/staff_triage"
+    }
+  ],
+  "coverage_gaps": [],
+  "adapter_boundary": "Flat or translations/languages map with string or content/text/body values; semantic brand field aliases; items/versions history wrapper. Unsupported layouts require an explicit controlled adapter.",
+  "calibration": {
+    "selection": {
+      "variant": "invalid-record-version",
+      "mode": "initial",
+      "phase": "initial",
+      "records": [
+        [
+          "HELP",
+          "staff_triage"
+        ]
+      ],
+      "authority_accounts": [],
+      "target_checks": [
+        "initial.help.staff_triage.state"
+      ]
+    },
+    "setup_status": "PASS",
+    "termination": "product-failure"
+  }
+}

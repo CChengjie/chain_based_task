@@ -1,281 +1,224 @@
 package main
 
 import (
-	"crypto/rand"
-	"encoding/hex"
+	"context"
 	"encoding/json"
-	"fmt"
+	"errors"
 	"io"
+	"mime"
 	"net/http"
-	"net/mail"
-	"sort"
 	"strconv"
 	"strings"
 	"time"
 )
 
-type dataImportOperation struct {
-	OperationID string `json:"operation_id"`
-	Kind        string `json:"kind"`
-	Status      string `json:"status"`
-	Progress    int    `json:"progress"`
-	Result      any    `json:"result"`
-	Error       any    `json:"error"`
-	CreatedAt   string `json:"created_at"`
-	UpdatedAt   string `json:"updated_at"`
-	Actor       string `json:"actor"`
-	Model       string `json:"model"`
-	RecordCount int    `json:"record_count"`
+func dataOperationProjection(operation dataImportOperation) map[string]any {
+	row := dataObject(operation)
+	delete(row, "document")
+	delete(row, "actor")
+	delete(row, "correlation_id")
+	return row
 }
-
-type importedResident struct {
-	Email, LoginIdentifier, DisplayName, ContactCategory, PreferredLanguage string
-	EmailOptOut                                                             bool
-}
-
-type importIssue struct {
-	Field string `json:"field"`
-	Code  string `json:"code"`
-}
-
-func init() { registrations = append(registrations, registerDATAImports) }
-
-func registerDATAImports(s *state, mux *http.ServeMux) {
-	// DATA work-order 14.9-14.10 and 7.3: import operations are administrator-owned.
-	admin := func(w http.ResponseWriter, r *http.Request) (string, bool) {
-		s.mu.Lock()
-		defer s.mu.Unlock()
-		actor := actorFrom(r, s)
-		if actor == "" {
-			apiError(w, http.StatusUnauthorized, "UNAUTHENTICATED", "authentication required", false)
-			return "", false
-		}
-		if s.users[actor].ActorType != "platform_administrator" {
-			apiError(w, http.StatusForbidden, "FORBIDDEN", "administrator required", false)
-			return "", false
-		}
-		return actor, true
+func submitDATAImportLocked(s *state, actor string, body []byte) (dataImportOperation, error) {
+	s.ensureDATAStateLocked()
+	id, e := newSessionToken()
+	if e != nil {
+		return dataImportOperation{}, e
 	}
-	mux.HandleFunc("/api/v1/admin/imports", func(w http.ResponseWriter, r *http.Request) {
-		if r.Method != http.MethodPost && r.Method != http.MethodGet {
-			requireMethod(w, r, http.MethodGet)
-			return
+	now := time.Now().UTC().Format(time.RFC3339Nano)
+	operation := dataImportOperation{OperationID: id, Kind: "resident_account_import", Status: "PENDING", Progress: 0, CreatedAt: now, UpdatedAt: now, Actor: actor, CorrelationID: s.requestID, Model: "resident_account", Document: append(json.RawMessage{}, body...)}
+	// Preserve malformed JSON as quoted bytes so even a failing import is a
+	// durable asynchronous operation instead of breaking state serialization.
+	if !json.Valid(body) {
+		operation.Document, _ = json.Marshal(string(body))
+	}
+	var doc struct {
+		Records []json.RawMessage `json:"records"`
+	}
+	_ = json.Unmarshal(body, &doc)
+	operation.RecordCount = len(doc.Records)
+	s.data.Imports[id] = operation
+	s.saveLocked()
+	return operation, s.transactionError
+}
+func processDATAImports(s *state) {
+	if !s.hasPendingDATAWork("operation", "status", []string{"PENDING", "RUNNING"}) {
+		return
+	}
+	s.txMu.Lock()
+	defer s.txMu.Unlock()
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	base := s.ctx
+	if base == nil {
+		base = context.Background()
+	}
+	commitContext, cancel := context.WithTimeout(base, 2*time.Minute)
+	defer cancel()
+	if err := s.beginDATAChangeLocked(commitContext); err != nil {
+		s.dbErr = err
+		return
+	}
+	defer s.cancelDATAChangeLocked()
+	s.ensureDATAStateLocked()
+	for id, op := range s.data.Imports {
+		if op.Status != "PENDING" && op.Status != "RUNNING" {
+			continue
 		}
-		actor, ok := admin(w, r)
-		if !ok {
-			return
-		}
-		if r.Method == http.MethodGet {
-			s.mu.Lock()
-			items := make([]dataImportOperation, 0, len(s.imports))
-			for _, operation := range s.imports {
-				items = append(items, operation)
-			}
-			s.mu.Unlock()
-			sort.Slice(items, func(i, j int) bool {
-				if items[i].CreatedAt == items[j].CreatedAt {
-					return items[i].OperationID < items[j].OperationID
-				}
-				return items[i].CreatedAt > items[j].CreatedAt
-			})
-			jsonResponse(w, http.StatusOK, map[string]any{"items": items})
-			return
-		}
-		if !strings.HasPrefix(r.Header.Get("Content-Type"), "application/json") {
-			jsonResponse(w, http.StatusUnprocessableEntity, map[string]any{"error": "VALIDATION_ERROR", "errors": []importIssue{{Field: "/", Code: "INVALID_FORMAT"}}})
-			return
-		}
-		body, err := io.ReadAll(io.LimitReader(r.Body, (8<<20)+1))
-		if err != nil || len(body) > 8<<20 {
-			jsonResponse(w, http.StatusUnprocessableEntity, map[string]any{"error": "VALIDATION_ERROR", "errors": []importIssue{{Field: "/records", Code: "TOO_MANY_ITEMS"}}})
-			return
-		}
-		rows, count, issue := decodeResidentImport(body)
-		id := make([]byte, 16)
-		if _, err := rand.Read(id); err != nil {
-			http.Error(w, "operation unavailable", http.StatusInternalServerError)
-			return
-		}
-		now := time.Now().UTC().Format(time.RFC3339Nano)
-		op := dataImportOperation{OperationID: hex.EncodeToString(id), Kind: "resident_account_import", Status: "SUCCEEDED", Progress: 100, CreatedAt: now, UpdatedAt: now, Actor: actor, Model: "resident_account", RecordCount: count}
-		s.mu.Lock()
+		previous, _ := json.Marshal(s.snapshot())
+		s.transactionError = nil
+		s.requestActive = true
+		s.requestActor = op.Actor
+		s.requestID = op.CorrelationID
+		rows, _, issue := decodeResidentImportState(s, op.Document)
+		count := op.RecordCount
 		if issue == nil {
 			issue = validateImportedResidents(s, rows)
 		}
-		if issue != nil {
-			op.Status = "FAILED"
-			op.Error = map[string]any{"error": "VALIDATION_ERROR", "errors": []importIssue{*issue}}
-		} else {
-			// Generate all identifiers before changing any account, so entropy
-			// failure cannot leave a partially applied import.
-			newIDs := map[string]string{}
+		now := time.Now().UTC().Format(time.RFC3339Nano)
+		if issue == nil {
 			for _, row := range rows {
-				if _, exists := s.users[row.Email]; exists {
-					continue
-				}
-				accountID := make([]byte, 16)
-				if _, err := rand.Read(accountID); err != nil {
-					s.mu.Unlock()
-					http.Error(w, "operation unavailable", http.StatusInternalServerError)
-					return
-				}
-				newIDs[row.Email] = hex.EncodeToString(accountID)
-			}
-			for _, row := range rows {
-				prior, exists := s.users[row.Email]
+				u, exists := s.users[row.Email]
 				if !exists {
-					prior = user{ID: newIDs[row.Email], Email: row.Email, ActorType: "constituent", Active: true, CreatedAt: now}
+					accountID, e := newSessionToken()
+					if e != nil {
+						s.transactionError = e
+						break
+					}
+					u = user{ID: accountID, Email: row.Email, ActorType: "constituent", Active: true, CreatedAt: now, Roles: []string{"constituent"}}
 				}
-				prior.LoginIdentifier, prior.DisplayName, prior.ContactCategory = row.LoginIdentifier, row.DisplayName, row.ContactCategory
-				prior.PreferredLanguage, prior.EmailOptOut = row.PreferredLanguage, row.EmailOptOut
-				s.users[row.Email] = prior
-				s.importedEmails[row.Email] = true
+				u.LoginIdentifier, u.DisplayName, u.ContactCategory = row.LoginIdentifier, row.DisplayName, row.ContactCategory
+				u.PreferredLanguage, u.EmailOptOut = row.PreferredLanguage, row.EmailOptOut
+				s.users[row.Email] = u
+				s.data.ImportedEmails[row.Email] = true
 			}
+			op.Status = "SUCCEEDED"
 			op.Result = map[string]any{"record_count": len(rows)}
+			op.Error = nil
+		} else {
+			op.Status = "FAILED"
+			op.Result = nil
+			op.Error = map[string]any{"error": "VALIDATION_ERROR", "message": "import validation failed", "retryable": false, "errors": []importIssue{*issue}}
 		}
-		s.imports[op.OperationID] = op
-		s.recordLocked(actor, "resident_account", "import."+strings.ToLower(op.Status), map[string]string{"row_count": strconv.Itoa(count), "outcome": op.Status, "instant": now})
+		op.Progress = 100
+		op.UpdatedAt = now
+		op.Document = nil
+		s.data.Imports[id] = op
+		s.recordLocked(op.Actor, "resident_account", "import."+strings.ToLower(op.Status), map[string]string{"model": "resident_account", "row_count": strconv.Itoa(count), "outcome": op.Status, "instant": now})
+		s.requestActive = false
+		if s.transactionError == nil {
+			s.transactionError = s.finishDATAChangeLocked(commitContext)
+		}
+
+		if s.transactionError != nil {
+			var restored persistedState
+			_ = json.Unmarshal(previous, &restored)
+			s.restore(restored)
+		}
+		s.requestActor = ""
+		s.requestID = ""
+		return
+	}
+}
+func startDATAWorker(s *state) {
+	go func() {
+		ticker := time.NewTicker(100 * time.Millisecond)
+		defer ticker.Stop()
+		for {
+			select {
+			case <-ticker.C:
+				processDATAImports(s)
+			case <-s.stop:
+				return
+			case <-s.ctx.Done():
+				return
+			}
+		}
+	}()
+}
+func waitDATAImport(ctx context.Context, s *state, id string) (dataImportOperation, error) {
+	for {
+		processDATAImports(s)
+		s.mu.Lock()
+		operation, ok := s.data.Imports[id]
 		s.mu.Unlock()
-		w.Header().Set("Location", "/api/v1/operations/"+op.OperationID)
-		jsonResponse(w, http.StatusAccepted, op)
+		if !ok {
+			return operation, errors.New("operation missing")
+		}
+		if operation.Status == "SUCCEEDED" {
+			return operation, nil
+		}
+		if operation.Status == "FAILED" || operation.Status == "CANCELLED" {
+			return operation, errors.New("operation failed")
+		}
+		select {
+		case <-ctx.Done():
+			return operation, ctx.Err()
+		case <-time.After(50 * time.Millisecond):
+		}
+	}
+}
+func registerDATAImports(s *state, mux routeRegistrar) {
+	mux.HandleFunc("/api/v1/admin/imports", func(w http.ResponseWriter, r *http.Request) {
+		if r.Method != "GET" && r.Method != "POST" {
+			requireMethod(w, r, "GET")
+			return
+		}
+		s.mu.Lock()
+		defer s.mu.Unlock()
+		actor, ok := dataAdminLocked(w, r, s)
+		if !ok {
+			return
+		}
+		s.ensureDATAStateLocked()
+		if r.Method == "GET" {
+			rows := []map[string]any{}
+			for _, operation := range s.data.Imports {
+				rows = append(rows, dataOperationProjection(operation))
+			}
+			serveDATAListLocked(w, r, s, "imports", actor, rows)
+			return
+		}
+		media, _, e := mime.ParseMediaType(r.Header.Get("Content-Type"))
+		if e != nil || media != "application/json" {
+			dataIssue(w, "/", "INVALID_FORMAT")
+			return
+		}
+		body, e := io.ReadAll(io.LimitReader(r.Body, 64<<20))
+		if e != nil {
+			dataIssue(w, "/", "INVALID_FORMAT")
+			return
+		}
+		operation, e := submitDATAImportLocked(s, actor, body)
+		if e != nil {
+			apiError(w, 503, "TEMPORARILY_UNAVAILABLE", "cannot accept import", true)
+			return
+		}
+		w.Header().Set("Location", "/api/v1/operations/"+operation.OperationID)
+		jsonResponse(w, 202, dataOperationProjection(operation))
 	})
 	mux.HandleFunc("/api/v1/operations/", func(w http.ResponseWriter, r *http.Request) {
-		if !requireMethod(w, r, http.MethodGet) {
+		if !requireMethod(w, r, "GET") {
 			return
 		}
 		s.mu.Lock()
 		defer s.mu.Unlock()
 		actor := actorFrom(r, s)
 		if actor == "" {
-			apiError(w, http.StatusUnauthorized, "UNAUTHENTICATED", "authentication required", false)
+			apiError(w, 401, "UNAUTHENTICATED", "authentication required", false)
 			return
 		}
 		id := strings.TrimPrefix(r.URL.Path, "/api/v1/operations/")
-		op, exists := s.imports[id]
-		if !exists || strings.Contains(id, "/") {
-			apiError(w, http.StatusNotFound, "NOT_FOUND", "operation not found", false)
+		op, ok := s.data.Imports[id]
+		if !ok {
+			apiError(w, 404, "NOT_FOUND", "operation not found", false)
 			return
 		}
 		if op.Actor != actor {
-			apiError(w, http.StatusForbidden, "FORBIDDEN", "operation belongs to another actor", false)
+			apiError(w, 403, "FORBIDDEN", "operation belongs to another actor", false)
 			return
 		}
-		jsonResponse(w, http.StatusOK, op)
+		jsonResponse(w, 200, dataOperationProjection(op))
 	})
 }
-
-func decodeResidentImport(body []byte) ([]importedResident, int, *importIssue) {
-	var doc map[string]json.RawMessage
-	if json.Unmarshal(body, &doc) != nil || doc == nil || len(doc) != 2 {
-		return nil, 0, &importIssue{"/", "INVALID_FORMAT"}
-	}
-	if _, ok := doc["model"]; !ok {
-		return nil, 0, &importIssue{"/model", "REQUIRED"}
-	}
-	if _, ok := doc["records"]; !ok {
-		return nil, 0, &importIssue{"/records", "REQUIRED"}
-	}
-	var model string
-	if json.Unmarshal(doc["model"], &model) != nil || model != "resident_account" {
-		return nil, 0, &importIssue{"/model", "INVALID_VALUE"}
-	}
-	var rawRows []json.RawMessage
-	if json.Unmarshal(doc["records"], &rawRows) != nil || rawRows == nil {
-		return nil, 0, &importIssue{"/records", "INVALID_FORMAT"}
-	}
-	if len(rawRows) > 10000 {
-		return nil, len(rawRows), &importIssue{"/records", "TOO_MANY_ITEMS"}
-	}
-	rows := make([]importedResident, 0, len(rawRows))
-	for index, raw := range rawRows {
-		var fields map[string]json.RawMessage
-		if json.Unmarshal(raw, &fields) != nil || fields == nil {
-			return nil, len(rawRows), &importIssue{fmt.Sprintf("/records/%d", index), "INVALID_FORMAT"}
-		}
-		for key := range fields {
-			switch key {
-			case "email", "login_identifier", "display_name", "contact_category", "preferred_language", "email_opt_out":
-			default:
-				return nil, len(rawRows), &importIssue{fmt.Sprintf("/records/%d/%s", index, key), "INVALID_VALUE"}
-			}
-		}
-		field := func(key string, required bool) (string, *importIssue) {
-			raw, present := fields[key]
-			if !present {
-				if required {
-					return "", &importIssue{fmt.Sprintf("/records/%d/%s", index, key), "REQUIRED"}
-				}
-				return "", nil
-			}
-			var value string
-			if json.Unmarshal(raw, &value) != nil || strings.TrimSpace(value) == "" {
-				return "", &importIssue{fmt.Sprintf("/records/%d/%s", index, key), "INVALID_FORMAT"}
-			}
-			return value, nil
-		}
-		var row importedResident
-		var issue *importIssue
-		if row.Email, issue = field("email", true); issue != nil {
-			return nil, len(rawRows), issue
-		}
-		row.Email = strings.ToLower(strings.TrimSpace(row.Email))
-		parsed, err := mail.ParseAddress(row.Email)
-		if err != nil || parsed.Address != row.Email || strings.ContainsAny(row.Email, " \t\r\n") {
-			return nil, len(rawRows), &importIssue{fmt.Sprintf("/records/%d/email", index), "INVALID_FORMAT"}
-		}
-		if row.LoginIdentifier, issue = field("login_identifier", true); issue != nil {
-			return nil, len(rawRows), issue
-		}
-		if !localIdentifier.MatchString(row.LoginIdentifier) {
-			return nil, len(rawRows), &importIssue{fmt.Sprintf("/records/%d/login_identifier", index), "INVALID_FORMAT"}
-		}
-		row.LoginIdentifier = strings.ToLower(row.LoginIdentifier)
-		if row.DisplayName, issue = field("display_name", true); issue != nil {
-			return nil, len(rawRows), issue
-		}
-		if row.ContactCategory, issue = field("contact_category", true); issue != nil {
-			return nil, len(rawRows), issue
-		}
-		if !validContactCategory(row.ContactCategory) {
-			return nil, len(rawRows), &importIssue{fmt.Sprintf("/records/%d/contact_category", index), "INACTIVE_VALUE"}
-		}
-		row.PreferredLanguage = "EN"
-		if _, present := fields["preferred_language"]; present {
-			if row.PreferredLanguage, issue = field("preferred_language", false); issue != nil {
-				return nil, len(rawRows), issue
-			}
-			if row.PreferredLanguage != "EN" && row.PreferredLanguage != "ES" && row.PreferredLanguage != "VI" {
-				return nil, len(rawRows), &importIssue{fmt.Sprintf("/records/%d/preferred_language", index), "INVALID_VALUE"}
-			}
-		}
-		if raw, present := fields["email_opt_out"]; present && (string(raw) == "null" || json.Unmarshal(raw, &row.EmailOptOut) != nil) {
-			return nil, len(rawRows), &importIssue{fmt.Sprintf("/records/%d/email_opt_out", index), "INVALID_FORMAT"}
-		}
-		rows = append(rows, row)
-	}
-	return rows, len(rawRows), nil
-}
-
-func validateImportedResidents(s *state, rows []importedResident) *importIssue {
-	seenEmails := map[string]bool{}
-	seenLogins := map[string]bool{}
-	for index, row := range rows {
-		if seenEmails[row.Email] {
-			return &importIssue{fmt.Sprintf("/records/%d/email", index), "DUPLICATE"}
-		}
-		seenEmails[row.Email] = true
-		if seenLogins[row.LoginIdentifier] {
-			return &importIssue{fmt.Sprintf("/records/%d/login_identifier", index), "DUPLICATE"}
-		}
-		seenLogins[row.LoginIdentifier] = true
-		for email, existing := range s.users {
-			if strings.EqualFold(email, row.Email) && !s.importedEmails[strings.ToLower(email)] {
-				return &importIssue{fmt.Sprintf("/records/%d/email", index), "DUPLICATE"}
-			}
-			if existing.LoginIdentifier == row.LoginIdentifier && !strings.EqualFold(email, row.Email) {
-				return &importIssue{fmt.Sprintf("/records/%d/login_identifier", index), "DUPLICATE"}
-			}
-		}
-	}
-	return nil
-}
+func init() { registrations = append(registrations, registerDATAImports) }

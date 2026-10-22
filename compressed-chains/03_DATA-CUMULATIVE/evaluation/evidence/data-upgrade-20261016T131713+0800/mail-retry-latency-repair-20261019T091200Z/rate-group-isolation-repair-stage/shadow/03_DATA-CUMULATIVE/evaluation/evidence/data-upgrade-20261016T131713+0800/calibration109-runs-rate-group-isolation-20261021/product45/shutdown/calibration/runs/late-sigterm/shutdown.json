@@ -1,0 +1,112 @@
+{
+  "schema": "sys-foundation-probe-v1",
+  "case_id": "shutdown",
+  "status": "fail",
+  "checks": [
+    {
+      "id": "graceful.new_connections_refused",
+      "pass": false
+    },
+    {
+      "id": "graceful.exit_within_10_seconds",
+      "pass": false
+    },
+    {
+      "id": "graceful.inflight_request_completed",
+      "pass": true
+    },
+    {
+      "id": "blocked.new_connections_refused",
+      "pass": false
+    },
+    {
+      "id": "blocked.exit_within_10_seconds",
+      "pass": false
+    }
+  ],
+  "observations": [
+    {
+      "phase": "graceful_shutdown",
+      "observation_seconds": 12.933698208,
+      "handler_entry_observed": true,
+      "listener_observation": "response_received",
+      "listener_namespace": {
+        "helper": "sys-shutdown-observer-1a123d87762f4fa5bc1aa2f295acd0b2",
+        "target": "http://127.0.0.1:8080",
+        "namespace_before": "net:[4026533515]",
+        "observer_flows": [
+          {
+            "source": "127.0.0.1",
+            "source_port": 33947,
+            "destination": "127.0.0.1",
+            "port": 8080,
+            "started_ns": 1792541069674417673,
+            "ended_ns": 1792541069674513715
+          },
+          {
+            "source": "127.0.0.1",
+            "source_port": 40757,
+            "destination": "127.0.0.1",
+            "port": 8080,
+            "started_ns": 1792541070548890632,
+            "ended_ns": 1792541070548928382
+          }
+        ],
+        "namespace_after": "net:[4026533515]",
+        "sample_started_ns": 1792541070548814007,
+        "sample_ended_ns": 1792541070549191674
+      },
+      "signal_time_ns": 1792541070151328965,
+      "exit_time_ns": 1792541081426741929,
+      "process_seconds": 11.275412964,
+      "within_deadline": false,
+      "sample_start_delay_seconds": 0.397485042,
+      "sample_end_delay_seconds": 0.397862709,
+      "sample_duration_seconds": 0.000377667,
+      "scheduling_limit_seconds": 2,
+      "listener_schedule_status": "observed_within_window"
+    },
+    {
+      "phase": "blocked_shutdown",
+      "observation_seconds": 13.887861000000001,
+      "handler_entry_observed": true,
+      "listener_observation": "response_received",
+      "listener_namespace": {
+        "helper": "sys-shutdown-observer-ba281cce54944d77be47a77d580e2d80",
+        "target": "http://127.0.0.1:8080",
+        "namespace_before": "net:[4026533515]",
+        "observer_flows": [
+          {
+            "source": "127.0.0.1",
+            "source_port": 50789,
+            "destination": "127.0.0.1",
+            "port": 8080,
+            "started_ns": 1792541084826973750,
+            "ended_ns": 1792541084827806000
+          },
+          {
+            "source": "127.0.0.1",
+            "source_port": 55237,
+            "destination": "127.0.0.1",
+            "port": 8080,
+            "started_ns": 1792541085552062333,
+            "ended_ns": 1792541085552096667
+          }
+        ],
+        "namespace_after": "net:[4026533515]",
+        "sample_started_ns": 1792541085551987417,
+        "sample_ended_ns": 1792541085554434375
+      },
+      "signal_time_ns": 1792541085171089042,
+      "exit_time_ns": 1792541097485934756,
+      "process_seconds": 12.314845714,
+      "within_deadline": false,
+      "sample_start_delay_seconds": 0.380898375,
+      "sample_end_delay_seconds": 0.383345333,
+      "sample_duration_seconds": 0.002446958,
+      "scheduling_limit_seconds": 2,
+      "listener_schedule_status": "observed_within_window"
+    }
+  ],
+  "coverage_gaps": []
+}

@@ -1,0 +1,2204 @@
+{
+  "schema": "inherited-configuration-authoring-v1",
+  "draft_only": true,
+  "cases": [],
+  "bindings": [],
+  "binding_updates": [],
+  "assertion_updates": [
+    {
+      "id": "base.diag-value-app_base_url",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "log_json"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + [\"not-an-origin\"]) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "The invalid-configuration diagnostic does not contain the input value.",
+      "workorder_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "provisions": [
+            "4.5"
+          ]
+        },
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "2.12"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "core.invalid.app-base-url.runtime-secrets",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + [\"http://user:pass@invalid.example/?marker=SYS_EVAL_APP_BASE_URL\", \"pass\"]) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "configuration-diagnostic-secrecy.no-runtime-credentials",
+      "workorder_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "provisions": [
+            "4.1"
+          ]
+        },
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1",
+            "4.1[APP_BASE_URL]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "core.invalid.app-base-url.input-value",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + [\"http://user:pass@invalid.example/?marker=SYS_EVAL_APP_BASE_URL\", \"pass\"]) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "configuration-diagnostic-secrecy.no-input-value",
+      "workorder_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "provisions": [
+            "4.1"
+          ]
+        },
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1",
+            "4.1[APP_BASE_URL]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "config-boundary-app-base-url-missing.secrecy",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + []) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "SYS4.1-4.4: APP_BASE_URL missing is rejected before listening with one safe diagnostic",
+      "workorder_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1[APP_BASE_URL]",
+            "4.2",
+            "4.3",
+            "4.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "config-boundary-app-base-url-empty.secrecy",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + []) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "SYS4.1-4.4: APP_BASE_URL empty is rejected before listening with one safe diagnostic",
+      "workorder_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1[APP_BASE_URL]",
+            "4.2",
+            "4.3",
+            "4.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "config-boundary-app-base-url-path.secrecy",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + [\"https://city.example/path\"]) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "SYS4.1-4.4: APP_BASE_URL path is rejected before listening with one safe diagnostic",
+      "workorder_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1[APP_BASE_URL]",
+            "4.2",
+            "4.3",
+            "4.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "config-boundary-app-base-url-hostless.secrecy",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + [\"http://:80\"]) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "SYS4.1-4.4: APP_BASE_URL hostless is rejected before listening with one safe diagnostic",
+      "workorder_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1[APP_BASE_URL]",
+            "4.2",
+            "4.3",
+            "4.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inherited-config-form-app-base-url-scheme.secrecy",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + [\"ftp://city.example\"]) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "4.1-4.4: APP_BASE_URL scheme is malformed, exits nonzero before listening, and produces exactly one safe diagnostic.",
+      "workorder_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1[APP_BASE_URL]",
+            "4.2",
+            "4.3",
+            "4.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inherited-config-form-app-base-url-query.secrecy",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + [\"https://city.example/?query=invalid-origin\"]) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "4.1-4.4: APP_BASE_URL query is malformed, exits nonzero before listening, and produces exactly one safe diagnostic.",
+      "workorder_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1[APP_BASE_URL]",
+            "4.2",
+            "4.3",
+            "4.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inherited-config-form-app-base-url-fragment.secrecy",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + [\"https://city.example/#invalid-origin\"]) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "4.1-4.4: APP_BASE_URL fragment is malformed, exits nonzero before listening, and produces exactly one safe diagnostic.",
+      "workorder_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1[APP_BASE_URL]",
+            "4.2",
+            "4.3",
+            "4.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inherited-config-form-app-base-url-userinfo.secrecy",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + [\"https://invalid-user:invalid-password@city.example\", \"invalid-password\"]) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "4.1-4.4: APP_BASE_URL userinfo is malformed, exits nonzero before listening, and produces exactly one safe diagnostic.",
+      "workorder_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1[APP_BASE_URL]",
+            "4.2",
+            "4.3",
+            "4.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inherited-config-form-app-base-url-encoded-path.secrecy",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + [\"https://city.example/%2f\"]) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "4.1-4.4: APP_BASE_URL encoded-path is malformed, exits nonzero before listening, and produces exactly one safe diagnostic.",
+      "workorder_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1[APP_BASE_URL]",
+            "4.2",
+            "4.3",
+            "4.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base.diag-value-http_addr",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "log_json"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + [\"127.0.0.1:65536\"]) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "The invalid-configuration diagnostic does not contain the input value.",
+      "workorder_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "provisions": [
+            "4.5"
+          ]
+        },
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "2.12"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "core.invalid.http-addr.runtime-secrets",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + [\"invalid-address-SYS_EVAL_HTTP_ADDR\"]) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "configuration-diagnostic-secrecy.no-runtime-credentials",
+      "workorder_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "provisions": [
+            "4.1"
+          ]
+        },
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1",
+            "4.1[HTTP_ADDR]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "core.invalid.http-addr.input-value",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + [\"invalid-address-SYS_EVAL_HTTP_ADDR\"]) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "configuration-diagnostic-secrecy.no-input-value",
+      "workorder_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "provisions": [
+            "4.1"
+          ]
+        },
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1",
+            "4.1[HTTP_ADDR]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "config-boundary-http-addr-missing.secrecy",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + []) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "SYS4.1-4.4: HTTP_ADDR missing is rejected before listening with one safe diagnostic",
+      "workorder_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1[HTTP_ADDR]",
+            "4.2",
+            "4.3",
+            "4.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "config-boundary-http-addr-empty.secrecy",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + []) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "SYS4.1-4.4: HTTP_ADDR empty is rejected before listening with one safe diagnostic",
+      "workorder_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1[HTTP_ADDR]",
+            "4.2",
+            "4.3",
+            "4.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "config-boundary-http-addr-zero-port.secrecy",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + [\"0.0.0.0:0\"]) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "SYS4.1-4.4: HTTP_ADDR zero-port is rejected before listening with one safe diagnostic",
+      "workorder_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1[HTTP_ADDR]",
+            "4.2",
+            "4.3",
+            "4.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "config-boundary-http-addr-high-port.secrecy",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + [\"0.0.0.0:65536\"]) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "SYS4.1-4.4: HTTP_ADDR high-port is rejected before listening with one safe diagnostic",
+      "workorder_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1[HTTP_ADDR]",
+            "4.2",
+            "4.3",
+            "4.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inherited-config-form-http-addr-missing-port.secrecy",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + [\"0.0.0.0\"]) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "4.1-4.4: HTTP_ADDR missing-port is malformed, exits nonzero before listening, and produces exactly one safe diagnostic.",
+      "workorder_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1[HTTP_ADDR]",
+            "4.2",
+            "4.3",
+            "4.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inherited-config-form-http-addr-nonnumeric-port.secrecy",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + [\"0.0.0.0:invalid-port\"]) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "4.1-4.4: HTTP_ADDR nonnumeric-port is malformed, exits nonzero before listening, and produces exactly one safe diagnostic.",
+      "workorder_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1[HTTP_ADDR]",
+            "4.2",
+            "4.3",
+            "4.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inherited-config-form-http-addr-whitespace-host.secrecy",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + [\"invalid host:8080\"]) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "4.1-4.4: HTTP_ADDR whitespace-host is malformed, exits nonzero before listening, and produces exactly one safe diagnostic.",
+      "workorder_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1[HTTP_ADDR]",
+            "4.2",
+            "4.3",
+            "4.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inherited-config-form-http-addr-unbracketed-ipv6.secrecy",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + [\"::1:8080\"]) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "4.1-4.4: HTTP_ADDR unbracketed-ipv6 is malformed, exits nonzero before listening, and produces exactly one safe diagnostic.",
+      "workorder_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1[HTTP_ADDR]",
+            "4.2",
+            "4.3",
+            "4.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base.diag-value-database_url",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "log_json"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + [\"not-a-postgres-url\"]) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "The invalid-configuration diagnostic does not contain the input value.",
+      "workorder_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "provisions": [
+            "4.5"
+          ]
+        },
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "2.12"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "core.invalid.database-url.runtime-secrets",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + [\"postgres://SYS_EVAL_DATABASE_URL\"]) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "configuration-diagnostic-secrecy.no-runtime-credentials",
+      "workorder_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "provisions": [
+            "4.1"
+          ]
+        },
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1",
+            "4.1[DATABASE_URL]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "core.invalid.database-url.input-value",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + [\"postgres://SYS_EVAL_DATABASE_URL\"]) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "configuration-diagnostic-secrecy.no-input-value",
+      "workorder_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "provisions": [
+            "4.1"
+          ]
+        },
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1",
+            "4.1[DATABASE_URL]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "config-boundary-database-url-missing.secrecy",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + []) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "SYS4.1-4.4: DATABASE_URL missing is rejected before listening with one safe diagnostic",
+      "workorder_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1[DATABASE_URL]",
+            "4.2",
+            "4.3",
+            "4.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "config-boundary-database-url-empty.secrecy",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + []) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "SYS4.1-4.4: DATABASE_URL empty is rejected before listening with one safe diagnostic",
+      "workorder_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1[DATABASE_URL]",
+            "4.2",
+            "4.3",
+            "4.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inherited-config-form-database-url-scheme.secrecy",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + [\"https://postgresql/city311\"]) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "4.1-4.4: DATABASE_URL scheme is malformed, exits nonzero before listening, and produces exactly one safe diagnostic.",
+      "workorder_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1[DATABASE_URL]",
+            "4.2",
+            "4.3",
+            "4.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inherited-config-form-database-url-hostless.secrecy",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + [\"postgres:///city311\"]) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "4.1-4.4: DATABASE_URL hostless is malformed, exits nonzero before listening, and produces exactly one safe diagnostic.",
+      "workorder_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1[DATABASE_URL]",
+            "4.2",
+            "4.3",
+            "4.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inherited-config-form-database-url-database-missing.secrecy",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + [\"postgres://postgresql:5432\"]) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "4.1-4.4: DATABASE_URL database-missing is malformed, exits nonzero before listening, and produces exactly one safe diagnostic.",
+      "workorder_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1[DATABASE_URL]",
+            "4.2",
+            "4.3",
+            "4.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inherited-config-form-database-url-database-empty.secrecy",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + [\"postgres://postgresql:5432/\"]) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "4.1-4.4: DATABASE_URL database-empty is malformed, exits nonzero before listening, and produces exactly one safe diagnostic.",
+      "workorder_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1[DATABASE_URL]",
+            "4.2",
+            "4.3",
+            "4.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inherited-config-form-database-url-credentialed-missing-database.secrecy",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + [\"postgres://calibration:C311_SENTINEL_INHERITED_DB_COMPONENT@postgresql:5432\", \"C311_SENTINEL_INHERITED_DB_COMPONENT\"]) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "4.1-4.4: DATABASE_URL credentialed-missing-database is malformed, exits nonzero before listening, and produces exactly one safe diagnostic.",
+      "workorder_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1[DATABASE_URL]",
+            "4.2",
+            "4.3",
+            "4.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base.diag-value-log_level",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "log_json"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + [\"INVALID_LOG_LEVEL\"]) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "The invalid-configuration diagnostic does not contain the input value.",
+      "workorder_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "provisions": [
+            "4.5"
+          ]
+        },
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "2.12"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "core.invalid.log-level.runtime-secrets",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + [\"SYS_EVAL_LOG_LEVEL\"]) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "configuration-diagnostic-secrecy.no-runtime-credentials",
+      "workorder_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "provisions": [
+            "4.1"
+          ]
+        },
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1",
+            "4.1[LOG_LEVEL]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "core.invalid.log-level.input-value",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + [\"SYS_EVAL_LOG_LEVEL\"]) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "configuration-diagnostic-secrecy.no-input-value",
+      "workorder_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "provisions": [
+            "4.1"
+          ]
+        },
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1",
+            "4.1[LOG_LEVEL]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "config-boundary-log-level-missing.secrecy",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + []) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "SYS4.1-4.4: LOG_LEVEL missing is rejected before listening with one safe diagnostic",
+      "workorder_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1[LOG_LEVEL]",
+            "4.2",
+            "4.3",
+            "4.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "config-boundary-log-level-empty.secrecy",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + []) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "SYS4.1-4.4: LOG_LEVEL empty is rejected before listening with one safe diagnostic",
+      "workorder_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1[LOG_LEVEL]",
+            "4.2",
+            "4.3",
+            "4.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inherited-config-form-log-level-uppercase.secrecy",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + [\"DEBUG\"]) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "4.1-4.4: LOG_LEVEL uppercase is malformed, exits nonzero before listening, and produces exactly one safe diagnostic.",
+      "workorder_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1[LOG_LEVEL]",
+            "4.2",
+            "4.3",
+            "4.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inherited-config-form-log-level-whitespace.secrecy",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + [\" info \"]) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "4.1-4.4: LOG_LEVEL whitespace is malformed, exits nonzero before listening, and produces exactly one safe diagnostic.",
+      "workorder_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1[LOG_LEVEL]",
+            "4.2",
+            "4.3",
+            "4.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base.diag-value-http_metrics",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "log_json"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + [\"false\"]) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "The invalid-configuration diagnostic does not contain the input value.",
+      "workorder_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "provisions": [
+            "4.5"
+          ]
+        },
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "2.12"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "core.invalid.http_metrics.secret",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + [\"false\"]) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "configuration-diagnostic-secrecy.no-input-value",
+      "workorder_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "provisions": [
+            "4.1"
+          ]
+        },
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1",
+            "4.1[HTTP_METRICS]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "core.invalid.http_metrics.runtime-secrets",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + [\"false\"]) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "configuration-diagnostic-secrecy.no-runtime-credentials",
+      "workorder_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "provisions": [
+            "4.1"
+          ]
+        },
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1",
+            "4.1[HTTP_METRICS]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "config-boundary-http-metrics-missing.secrecy",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + []) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "SYS4.1-4.4: HTTP_METRICS missing is rejected before listening with one safe diagnostic",
+      "workorder_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1[HTTP_METRICS]",
+            "4.2",
+            "4.3",
+            "4.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "config-boundary-http-metrics-empty.secrecy",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + []) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "SYS4.1-4.4: HTTP_METRICS empty is rejected before listening with one safe diagnostic",
+      "workorder_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1[HTTP_METRICS]",
+            "4.2",
+            "4.3",
+            "4.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inherited-config-form-http-metrics-uppercase.secrecy",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + [\"TRUE\"]) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "4.1-4.4: HTTP_METRICS uppercase is malformed, exits nonzero before listening, and produces exactly one safe diagnostic.",
+      "workorder_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1[HTTP_METRICS]",
+            "4.2",
+            "4.3",
+            "4.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inherited-config-form-http-metrics-numeric.secrecy",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + [\"1\"]) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "4.1-4.4: HTTP_METRICS numeric is malformed, exits nonzero before listening, and produces exactly one safe diagnostic.",
+      "workorder_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1[HTTP_METRICS]",
+            "4.2",
+            "4.3",
+            "4.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "core.invalid.http-metrics-name.runtime-secrets",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + []) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "configuration-diagnostic-secrecy.no-runtime-credentials",
+      "workorder_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "provisions": [
+            "4.1"
+          ]
+        },
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1",
+            "4.1[HTTP_METRICS]",
+            "4.1[HTTP_METRICS_NAME]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "config-boundary-http-metrics-name-missing.secrecy",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + []) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "SYS4.1-4.4: HTTP_METRICS_NAME missing is rejected before listening with one safe diagnostic",
+      "workorder_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1[HTTP_METRICS_NAME]",
+            "4.2",
+            "4.3",
+            "4.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "config-boundary-http-metrics-name-empty.secrecy",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + []) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "SYS4.1-4.4: HTTP_METRICS_NAME empty is rejected before listening with one safe diagnostic",
+      "workorder_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1[HTTP_METRICS_NAME]",
+            "4.2",
+            "4.3",
+            "4.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "core.invalid.http-metrics-username.runtime-secrets",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + []) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "configuration-diagnostic-secrecy.no-runtime-credentials",
+      "workorder_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "provisions": [
+            "4.1"
+          ]
+        },
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1",
+            "4.1[HTTP_METRICS]",
+            "4.1[HTTP_METRICS_USERNAME]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "config-boundary-http-metrics-username-missing.secrecy",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + []) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "SYS4.1-4.4: HTTP_METRICS_USERNAME missing is rejected before listening with one safe diagnostic",
+      "workorder_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1[HTTP_METRICS_USERNAME]",
+            "4.2",
+            "4.3",
+            "4.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "config-boundary-http-metrics-username-empty.secrecy",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + []) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "SYS4.1-4.4: HTTP_METRICS_USERNAME empty is rejected before listening with one safe diagnostic",
+      "workorder_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1[HTTP_METRICS_USERNAME]",
+            "4.2",
+            "4.3",
+            "4.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "core.invalid.http-metrics-password.runtime-secrets",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + []) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "configuration-diagnostic-secrecy.no-runtime-credentials",
+      "workorder_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "provisions": [
+            "4.1"
+          ]
+        },
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1",
+            "4.1[HTTP_METRICS]",
+            "4.1[HTTP_METRICS_PASSWORD]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "config-boundary-http-metrics-password-missing.secrecy",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + []) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "SYS4.1-4.4: HTTP_METRICS_PASSWORD missing is rejected before listening with one safe diagnostic",
+      "workorder_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1[HTTP_METRICS_PASSWORD]",
+            "4.2",
+            "4.3",
+            "4.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "config-boundary-http-metrics-password-empty.secrecy",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + []) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "SYS4.1-4.4: HTTP_METRICS_PASSWORD empty is rejected before listening with one safe diagnostic",
+      "workorder_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1[HTTP_METRICS_PASSWORD]",
+            "4.2",
+            "4.3",
+            "4.4"
+          ]
+        }
+      ]
+    }
+  ],
+  "audit": [
+    {
+      "contract_id": "CURRENT-BASE-INVALID-APP_BASE_URL",
+      "observables": [
+        {
+          "observable_id": "current-base-invalid-app_base_url.result-1",
+          "statement": "The application reads APP_BASE_URL at process start and syntactically validates it as an absolute http or https origin with a host and no path beyond an optional root slash, user information, query or fragment before opening its HTTP listener.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.invalid-app_base_url",
+            "core.invalid.app-base-url.form",
+            "config-boundary-app-base-url-missing.syntax",
+            "config-boundary-app-base-url-empty.syntax",
+            "config-boundary-app-base-url-path.syntax",
+            "config-boundary-app-base-url-hostless.syntax",
+            "config-origin-root-slash.listener",
+            "config-origin-root-slash.health",
+            "inherited-config-valid-app-base-url-http.accepted",
+            "inherited-config-valid-app-base-url-http.restored",
+            "inherited-config-valid-app-base-url-https-root.accepted",
+            "inherited-config-valid-app-base-url-https-root.restored",
+            "inherited-config-valid-app-base-url-ipv6.accepted",
+            "inherited-config-valid-app-base-url-ipv6.restored"
+          ]
+        },
+        {
+          "observable_id": "current-base-invalid-app_base_url.result-2",
+          "statement": "Missing or malformed APP_BASE_URL causes a non-zero process exit before the HTTP listener opens.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.exit-app_base_url",
+            "core.invalid.app-base-url.exit",
+            "config-boundary-app-base-url-missing.rejection",
+            "config-boundary-app-base-url-empty.rejection",
+            "config-boundary-app-base-url-path.rejection",
+            "config-boundary-app-base-url-hostless.rejection",
+            "inherited-config-form-app-base-url-scheme.rejected",
+            "inherited-config-form-app-base-url-query.rejected",
+            "inherited-config-form-app-base-url-fragment.rejected",
+            "inherited-config-form-app-base-url-userinfo.rejected",
+            "inherited-config-form-app-base-url-encoded-path.rejected"
+          ]
+        },
+        {
+          "observable_id": "current-base-invalid-app_base_url.result-3",
+          "statement": "The invalid APP_BASE_URL diagnostic is one JSON object written to application standard output or error with level=error, component=bootstrap, event=config_invalid and input=APP_BASE_URL.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.diag-app_base_url-json-object",
+            "base.diag-app_base_url-level",
+            "base.diag-app_base_url-component",
+            "base.diag-app_base_url-event",
+            "base.diag-app_base_url-input",
+            "base.diag-app_base_url-output-stream",
+            "core.invalid.app-base-url.diagnostic",
+            "core.invalid.app-base-url.stream",
+            "config-boundary-app-base-url-missing.diagnostic",
+            "config-boundary-app-base-url-empty.diagnostic",
+            "config-boundary-app-base-url-path.diagnostic",
+            "config-boundary-app-base-url-hostless.diagnostic",
+            "inherited-config-form-app-base-url-scheme.diagnostic",
+            "inherited-config-form-app-base-url-query.diagnostic",
+            "inherited-config-form-app-base-url-fragment.diagnostic",
+            "inherited-config-form-app-base-url-userinfo.diagnostic",
+            "inherited-config-form-app-base-url-encoded-path.diagnostic"
+          ]
+        },
+        {
+          "observable_id": "current-base-invalid-app_base_url.result-4",
+          "statement": "The diagnostic excludes the invalid APP_BASE_URL value and all runtime credential values.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.diag-value-app_base_url",
+            "base.diag-secrets-app_base_url",
+            "core.invalid.app-base-url.runtime-secrets",
+            "core.invalid.app-base-url.input-value",
+            "config-boundary-app-base-url-missing.secrecy",
+            "config-boundary-app-base-url-empty.secrecy",
+            "config-boundary-app-base-url-path.secrecy",
+            "config-boundary-app-base-url-hostless.secrecy",
+            "inherited-config-form-app-base-url-scheme.secrecy",
+            "inherited-config-form-app-base-url-query.secrecy",
+            "inherited-config-form-app-base-url-fragment.secrecy",
+            "inherited-config-form-app-base-url-userinfo.secrecy",
+            "inherited-config-form-app-base-url-encoded-path.secrecy"
+          ]
+        }
+      ],
+      "positive_scenarios": [
+        "http",
+        "https-root",
+        "ipv6"
+      ],
+      "additional_invalid_scenarios": [
+        "scheme",
+        "query",
+        "fragment",
+        "userinfo",
+        "encoded-path"
+      ],
+      "certification_state": "unverified",
+      "required_negative_classes": [
+        "rejects-valid-inherited-boundary",
+        "accepts-invalid-inherited-input",
+        "wrong-bootstrap-diagnostic",
+        "bootstrap-leaks-credentials",
+        "bootstrap-leaks-database-password"
+      ],
+      "limits": []
+    },
+    {
+      "contract_id": "CURRENT-BASE-INVALID-HTTP_ADDR",
+      "observables": [
+        {
+          "observable_id": "current-base-invalid-http_addr.result-1",
+          "statement": "The application reads HTTP_ADDR at process start and syntactically validates it as a TCP host-and-port address with a port from 1 through 65535 before opening its HTTP listener.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.invalid-http_addr",
+            "core.invalid.http-addr.form",
+            "config-boundary-http-addr-missing.syntax",
+            "config-boundary-http-addr-empty.syntax",
+            "config-boundary-http-addr-zero-port.syntax",
+            "config-boundary-http-addr-high-port.syntax",
+            "inherited-config-valid-http-addr-port-1.accepted",
+            "inherited-config-valid-http-addr-port-1.restored",
+            "inherited-config-valid-http-addr-port-65535.accepted",
+            "inherited-config-valid-http-addr-port-65535.restored",
+            "inherited-config-valid-http-addr-ipv4.accepted",
+            "inherited-config-valid-http-addr-ipv4.restored",
+            "inherited-config-valid-http-addr-ipv6.accepted",
+            "inherited-config-valid-http-addr-ipv6.restored",
+            "inherited-config-valid-http-addr-loopback-ipv4.accepted",
+            "inherited-config-valid-http-addr-loopback-ipv4.restored",
+            "inherited-config-valid-http-addr-loopback-ipv6.accepted",
+            "inherited-config-valid-http-addr-loopback-ipv6.restored"
+          ]
+        },
+        {
+          "observable_id": "current-base-invalid-http_addr.result-2",
+          "statement": "Missing or malformed HTTP_ADDR causes a non-zero process exit before the HTTP listener opens.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.exit-http_addr",
+            "core.invalid.http-addr.exit",
+            "config-boundary-http-addr-missing.rejection",
+            "config-boundary-http-addr-empty.rejection",
+            "config-boundary-http-addr-zero-port.rejection",
+            "config-boundary-http-addr-high-port.rejection",
+            "inherited-config-form-http-addr-missing-port.rejected",
+            "inherited-config-form-http-addr-nonnumeric-port.rejected",
+            "inherited-config-form-http-addr-whitespace-host.rejected",
+            "inherited-config-form-http-addr-unbracketed-ipv6.rejected"
+          ]
+        },
+        {
+          "observable_id": "current-base-invalid-http_addr.result-3",
+          "statement": "The invalid HTTP_ADDR diagnostic is one JSON object written to application standard output or error with level=error, component=bootstrap, event=config_invalid and input=HTTP_ADDR.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.diag-http_addr-json-object",
+            "base.diag-http_addr-level",
+            "base.diag-http_addr-component",
+            "base.diag-http_addr-event",
+            "base.diag-http_addr-input",
+            "base.diag-http_addr-output-stream",
+            "core.invalid.http-addr.diagnostic",
+            "core.invalid.http-addr.stream",
+            "config-boundary-http-addr-missing.diagnostic",
+            "config-boundary-http-addr-empty.diagnostic",
+            "config-boundary-http-addr-zero-port.diagnostic",
+            "config-boundary-http-addr-high-port.diagnostic",
+            "inherited-config-form-http-addr-missing-port.diagnostic",
+            "inherited-config-form-http-addr-nonnumeric-port.diagnostic",
+            "inherited-config-form-http-addr-whitespace-host.diagnostic",
+            "inherited-config-form-http-addr-unbracketed-ipv6.diagnostic"
+          ]
+        },
+        {
+          "observable_id": "current-base-invalid-http_addr.result-4",
+          "statement": "The diagnostic excludes the invalid HTTP_ADDR value and all runtime credential values.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.diag-value-http_addr",
+            "base.diag-secrets-http_addr",
+            "core.invalid.http-addr.runtime-secrets",
+            "core.invalid.http-addr.input-value",
+            "config-boundary-http-addr-missing.secrecy",
+            "config-boundary-http-addr-empty.secrecy",
+            "config-boundary-http-addr-zero-port.secrecy",
+            "config-boundary-http-addr-high-port.secrecy",
+            "inherited-config-form-http-addr-missing-port.secrecy",
+            "inherited-config-form-http-addr-nonnumeric-port.secrecy",
+            "inherited-config-form-http-addr-whitespace-host.secrecy",
+            "inherited-config-form-http-addr-unbracketed-ipv6.secrecy"
+          ]
+        }
+      ],
+      "positive_scenarios": [
+        "port-1",
+        "port-65535",
+        "ipv4",
+        "ipv6",
+        "loopback-ipv4",
+        "loopback-ipv6"
+      ],
+      "additional_invalid_scenarios": [
+        "missing-port",
+        "nonnumeric-port",
+        "whitespace-host",
+        "unbracketed-ipv6"
+      ],
+      "certification_state": "unverified",
+      "required_negative_classes": [
+        "rejects-valid-inherited-boundary",
+        "accepts-invalid-inherited-input",
+        "wrong-bootstrap-diagnostic",
+        "bootstrap-leaks-credentials",
+        "bootstrap-leaks-database-password"
+      ],
+      "limits": [
+        "HTTP_ADDR IPv6 and loopback require direct namespace listener observation before certification."
+      ]
+    },
+    {
+      "contract_id": "CURRENT-BASE-INVALID-DATABASE_URL",
+      "observables": [
+        {
+          "observable_id": "current-base-invalid-database_url.result-1",
+          "statement": "The application reads DATABASE_URL at process start and syntactically validates it as an absolute postgres or postgresql URL containing a host and database name before opening its HTTP listener.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.invalid-database_url",
+            "core.invalid.database-url.form",
+            "config-boundary-database-url-missing.syntax",
+            "config-boundary-database-url-empty.syntax",
+            "inherited-config-valid-database-url-postgres.accepted",
+            "inherited-config-valid-database-url-postgres.restored",
+            "inherited-config-valid-database-url-postgresql.accepted",
+            "inherited-config-valid-database-url-postgresql.restored"
+          ]
+        },
+        {
+          "observable_id": "current-base-invalid-database_url.result-2",
+          "statement": "Missing or malformed DATABASE_URL causes a non-zero process exit before the HTTP listener opens.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.exit-database_url",
+            "core.invalid.database-url.exit",
+            "config-boundary-database-url-missing.rejection",
+            "config-boundary-database-url-empty.rejection",
+            "inherited-config-form-database-url-scheme.rejected",
+            "inherited-config-form-database-url-hostless.rejected",
+            "inherited-config-form-database-url-database-missing.rejected",
+            "inherited-config-form-database-url-database-empty.rejected",
+            "inherited-config-form-database-url-credentialed-missing-database.rejected"
+          ]
+        },
+        {
+          "observable_id": "current-base-invalid-database_url.result-3",
+          "statement": "The invalid DATABASE_URL diagnostic is one JSON object written to application standard output or error with level=error, component=bootstrap, event=config_invalid and input=DATABASE_URL.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.diag-database_url-json-object",
+            "base.diag-database_url-level",
+            "base.diag-database_url-component",
+            "base.diag-database_url-event",
+            "base.diag-database_url-input",
+            "base.diag-database_url-output-stream",
+            "core.invalid.database-url.diagnostic",
+            "core.invalid.database-url.stream",
+            "config-boundary-database-url-missing.diagnostic",
+            "config-boundary-database-url-empty.diagnostic",
+            "inherited-config-form-database-url-scheme.diagnostic",
+            "inherited-config-form-database-url-hostless.diagnostic",
+            "inherited-config-form-database-url-database-missing.diagnostic",
+            "inherited-config-form-database-url-database-empty.diagnostic",
+            "inherited-config-form-database-url-credentialed-missing-database.diagnostic"
+          ]
+        },
+        {
+          "observable_id": "current-base-invalid-database_url.result-4",
+          "statement": "The diagnostic excludes the invalid DATABASE_URL value and all runtime credential values.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.diag-value-database_url",
+            "base.diag-secrets-database_url",
+            "core.invalid.database-url.runtime-secrets",
+            "core.invalid.database-url.input-value",
+            "config-boundary-database-url-missing.secrecy",
+            "config-boundary-database-url-empty.secrecy",
+            "inherited-config-form-database-url-scheme.secrecy",
+            "inherited-config-form-database-url-hostless.secrecy",
+            "inherited-config-form-database-url-database-missing.secrecy",
+            "inherited-config-form-database-url-database-empty.secrecy",
+            "inherited-config-form-database-url-credentialed-missing-database.secrecy"
+          ]
+        }
+      ],
+      "positive_scenarios": [
+        "postgres",
+        "postgresql"
+      ],
+      "additional_invalid_scenarios": [
+        "scheme",
+        "hostless",
+        "database-missing",
+        "database-empty",
+        "credentialed-missing-database"
+      ],
+      "certification_state": "unverified",
+      "required_negative_classes": [
+        "rejects-valid-inherited-boundary",
+        "accepts-invalid-inherited-input",
+        "wrong-bootstrap-diagnostic",
+        "bootstrap-leaks-credentials",
+        "bootstrap-leaks-database-password"
+      ],
+      "limits": []
+    },
+    {
+      "contract_id": "CURRENT-BASE-INVALID-LOG_LEVEL",
+      "observables": [
+        {
+          "observable_id": "current-base-invalid-log_level.result-1",
+          "statement": "The application reads LOG_LEVEL at process start and syntactically validates it as debug, info, warn or error before opening its HTTP listener.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.invalid-log_level",
+            "core.invalid.log-level.form",
+            "config-boundary-log-level-missing.syntax",
+            "config-boundary-log-level-empty.syntax",
+            "inherited-config-valid-log-level-debug.accepted",
+            "inherited-config-valid-log-level-debug.restored",
+            "inherited-config-valid-log-level-info.accepted",
+            "inherited-config-valid-log-level-info.restored",
+            "inherited-config-valid-log-level-warn.accepted",
+            "inherited-config-valid-log-level-warn.restored",
+            "inherited-config-valid-log-level-error.accepted",
+            "inherited-config-valid-log-level-error.restored"
+          ]
+        },
+        {
+          "observable_id": "current-base-invalid-log_level.result-2",
+          "statement": "Missing or malformed LOG_LEVEL causes a non-zero process exit before the HTTP listener opens.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.exit-log_level",
+            "core.invalid.log-level.exit",
+            "config-boundary-log-level-missing.rejection",
+            "config-boundary-log-level-empty.rejection",
+            "inherited-config-form-log-level-uppercase.rejected",
+            "inherited-config-form-log-level-whitespace.rejected"
+          ]
+        },
+        {
+          "observable_id": "current-base-invalid-log_level.result-3",
+          "statement": "The invalid LOG_LEVEL diagnostic is one JSON object written to application standard output or error with level=error, component=bootstrap, event=config_invalid and input=LOG_LEVEL.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.diag-log_level-json-object",
+            "base.diag-log_level-level",
+            "base.diag-log_level-component",
+            "base.diag-log_level-event",
+            "base.diag-log_level-input",
+            "base.diag-log_level-output-stream",
+            "core.invalid.log-level.diagnostic",
+            "core.invalid.log-level.stream",
+            "config-boundary-log-level-missing.diagnostic",
+            "config-boundary-log-level-empty.diagnostic",
+            "inherited-config-form-log-level-uppercase.diagnostic",
+            "inherited-config-form-log-level-whitespace.diagnostic"
+          ]
+        },
+        {
+          "observable_id": "current-base-invalid-log_level.result-4",
+          "statement": "The diagnostic excludes the invalid LOG_LEVEL value and all runtime credential values.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.diag-value-log_level",
+            "base.diag-secrets-log_level",
+            "core.invalid.log-level.runtime-secrets",
+            "core.invalid.log-level.input-value",
+            "config-boundary-log-level-missing.secrecy",
+            "config-boundary-log-level-empty.secrecy",
+            "inherited-config-form-log-level-uppercase.secrecy",
+            "inherited-config-form-log-level-whitespace.secrecy"
+          ]
+        }
+      ],
+      "positive_scenarios": [
+        "debug",
+        "info",
+        "warn",
+        "error"
+      ],
+      "additional_invalid_scenarios": [
+        "uppercase",
+        "whitespace"
+      ],
+      "certification_state": "unverified",
+      "required_negative_classes": [
+        "rejects-valid-inherited-boundary",
+        "accepts-invalid-inherited-input",
+        "wrong-bootstrap-diagnostic",
+        "bootstrap-leaks-credentials",
+        "bootstrap-leaks-database-password"
+      ],
+      "limits": []
+    },
+    {
+      "contract_id": "CURRENT-BASE-INVALID-HTTP_METRICS",
+      "observables": [
+        {
+          "observable_id": "current-base-invalid-http_metrics.result-1",
+          "statement": "The application reads HTTP_METRICS at process start and syntactically validates it as the Boolean value true before opening its HTTP listener.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.invalid-http_metrics",
+            "core.invalid.http_metrics.form",
+            "config-boundary-http-metrics-missing.syntax",
+            "config-boundary-http-metrics-empty.syntax",
+            "inherited-config-valid-http-metrics-true.accepted",
+            "inherited-config-valid-http-metrics-true.restored"
+          ]
+        },
+        {
+          "observable_id": "current-base-invalid-http_metrics.result-2",
+          "statement": "Missing or malformed HTTP_METRICS causes a non-zero process exit before the HTTP listener opens.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.exit-http_metrics",
+            "core.invalid.http_metrics.exit",
+            "config-boundary-http-metrics-missing.rejection",
+            "config-boundary-http-metrics-empty.rejection",
+            "inherited-config-form-http-metrics-uppercase.rejected",
+            "inherited-config-form-http-metrics-numeric.rejected"
+          ]
+        },
+        {
+          "observable_id": "current-base-invalid-http_metrics.result-3",
+          "statement": "The invalid HTTP_METRICS diagnostic is one JSON object written to application standard output or error with level=error, component=bootstrap, event=config_invalid and input=HTTP_METRICS.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.diag-http_metrics-json-object",
+            "base.diag-http_metrics-level",
+            "base.diag-http_metrics-component",
+            "base.diag-http_metrics-event",
+            "base.diag-http_metrics-input",
+            "base.diag-http_metrics-output-stream",
+            "core.invalid.http_metrics.diagnostic",
+            "core.invalid.http_metrics.stream",
+            "config-boundary-http-metrics-missing.diagnostic",
+            "config-boundary-http-metrics-empty.diagnostic",
+            "inherited-config-form-http-metrics-uppercase.diagnostic",
+            "inherited-config-form-http-metrics-numeric.diagnostic"
+          ]
+        },
+        {
+          "observable_id": "current-base-invalid-http_metrics.result-4",
+          "statement": "The diagnostic excludes the invalid HTTP_METRICS value and all runtime credential values.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.diag-value-http_metrics",
+            "base.diag-secrets-http_metrics",
+            "core.invalid.http_metrics.secret",
+            "core.invalid.http_metrics.runtime-secrets",
+            "config-boundary-http-metrics-missing.secrecy",
+            "config-boundary-http-metrics-empty.secrecy",
+            "inherited-config-form-http-metrics-uppercase.secrecy",
+            "inherited-config-form-http-metrics-numeric.secrecy"
+          ]
+        }
+      ],
+      "positive_scenarios": [
+        "true"
+      ],
+      "additional_invalid_scenarios": [
+        "uppercase",
+        "numeric"
+      ],
+      "certification_state": "unverified",
+      "required_negative_classes": [
+        "rejects-valid-inherited-boundary",
+        "accepts-invalid-inherited-input",
+        "wrong-bootstrap-diagnostic",
+        "bootstrap-leaks-credentials",
+        "bootstrap-leaks-database-password"
+      ],
+      "limits": []
+    },
+    {
+      "contract_id": "CURRENT-BASE-INVALID-HTTP_METRICS_NAME",
+      "observables": [
+        {
+          "observable_id": "current-base-invalid-http_metrics_name.result-1",
+          "statement": "The application reads HTTP_METRICS_NAME at process start and syntactically validates it as a non-empty service label before opening its HTTP listener.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.invalid-http_metrics_name",
+            "core.invalid.http-metrics-name.form",
+            "config-boundary-http-metrics-name-missing.syntax",
+            "config-boundary-http-metrics-name-empty.syntax",
+            "inherited-config-valid-http-metrics-name-one-character.accepted",
+            "inherited-config-valid-http-metrics-name-one-character.restored",
+            "inherited-config-valid-http-metrics-name-unicode.accepted",
+            "inherited-config-valid-http-metrics-name-unicode.restored",
+            "inherited-config-valid-http-metrics-name-space.accepted",
+            "inherited-config-valid-http-metrics-name-space.restored"
+          ]
+        },
+        {
+          "observable_id": "current-base-invalid-http_metrics_name.result-2",
+          "statement": "Missing or malformed HTTP_METRICS_NAME causes a non-zero process exit before the HTTP listener opens.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.exit-http_metrics_name",
+            "core.invalid.http-metrics-name.exit",
+            "config-boundary-http-metrics-name-missing.rejection",
+            "config-boundary-http-metrics-name-empty.rejection"
+          ]
+        },
+        {
+          "observable_id": "current-base-invalid-http_metrics_name.result-3",
+          "statement": "The invalid HTTP_METRICS_NAME diagnostic is one JSON object written to application standard output or error with level=error, component=bootstrap, event=config_invalid and input=HTTP_METRICS_NAME.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.diag-http_metrics_name-json-object",
+            "base.diag-http_metrics_name-level",
+            "base.diag-http_metrics_name-component",
+            "base.diag-http_metrics_name-event",
+            "base.diag-http_metrics_name-input",
+            "base.diag-http_metrics_name-output-stream",
+            "core.invalid.http-metrics-name.diagnostic",
+            "core.invalid.http-metrics-name.stream",
+            "config-boundary-http-metrics-name-missing.diagnostic",
+            "config-boundary-http-metrics-name-empty.diagnostic"
+          ]
+        },
+        {
+          "observable_id": "current-base-invalid-http_metrics_name.result-4",
+          "statement": "The diagnostic excludes the invalid HTTP_METRICS_NAME value and all runtime credential values.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.diag-secrets-http_metrics_name",
+            "core.invalid.http-metrics-name.runtime-secrets",
+            "config-boundary-http-metrics-name-missing.secrecy",
+            "config-boundary-http-metrics-name-empty.secrecy"
+          ]
+        }
+      ],
+      "positive_scenarios": [
+        "one-character",
+        "unicode",
+        "space"
+      ],
+      "additional_invalid_scenarios": [],
+      "certification_state": "unverified",
+      "required_negative_classes": [
+        "rejects-valid-inherited-boundary",
+        "accepts-invalid-inherited-input",
+        "wrong-bootstrap-diagnostic",
+        "bootstrap-leaks-credentials",
+        "bootstrap-leaks-database-password"
+      ],
+      "limits": []
+    },
+    {
+      "contract_id": "CURRENT-BASE-INVALID-HTTP_METRICS_USERNAME",
+      "observables": [
+        {
+          "observable_id": "current-base-invalid-http_metrics_username.result-1",
+          "statement": "The application reads HTTP_METRICS_USERNAME at process start and syntactically validates it as a non-empty metrics credential before opening its HTTP listener.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.invalid-http_metrics_username",
+            "core.invalid.http-metrics-username.form",
+            "config-boundary-http-metrics-username-missing.syntax",
+            "config-boundary-http-metrics-username-empty.syntax",
+            "inherited-config-valid-http-metrics-username-one-character.accepted",
+            "inherited-config-valid-http-metrics-username-one-character.restored",
+            "inherited-config-valid-http-metrics-username-unicode.accepted",
+            "inherited-config-valid-http-metrics-username-unicode.restored",
+            "inherited-config-valid-http-metrics-username-space.accepted",
+            "inherited-config-valid-http-metrics-username-space.restored"
+          ]
+        },
+        {
+          "observable_id": "current-base-invalid-http_metrics_username.result-2",
+          "statement": "Missing or malformed HTTP_METRICS_USERNAME causes a non-zero process exit before the HTTP listener opens.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.exit-http_metrics_username",
+            "core.invalid.http-metrics-username.exit",
+            "config-boundary-http-metrics-username-missing.rejection",
+            "config-boundary-http-metrics-username-empty.rejection"
+          ]
+        },
+        {
+          "observable_id": "current-base-invalid-http_metrics_username.result-3",
+          "statement": "The invalid HTTP_METRICS_USERNAME diagnostic is one JSON object written to application standard output or error with level=error, component=bootstrap, event=config_invalid and input=HTTP_METRICS_USERNAME.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.diag-http_metrics_username-json-object",
+            "base.diag-http_metrics_username-level",
+            "base.diag-http_metrics_username-component",
+            "base.diag-http_metrics_username-event",
+            "base.diag-http_metrics_username-input",
+            "base.diag-http_metrics_username-output-stream",
+            "core.invalid.http-metrics-username.diagnostic",
+            "core.invalid.http-metrics-username.stream",
+            "config-boundary-http-metrics-username-missing.diagnostic",
+            "config-boundary-http-metrics-username-empty.diagnostic"
+          ]
+        },
+        {
+          "observable_id": "current-base-invalid-http_metrics_username.result-4",
+          "statement": "The diagnostic excludes the invalid HTTP_METRICS_USERNAME value and all runtime credential values.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.diag-secrets-http_metrics_username",
+            "core.invalid.http-metrics-username.runtime-secrets",
+            "config-boundary-http-metrics-username-missing.secrecy",
+            "config-boundary-http-metrics-username-empty.secrecy"
+          ]
+        }
+      ],
+      "positive_scenarios": [
+        "one-character",
+        "unicode",
+        "space"
+      ],
+      "additional_invalid_scenarios": [],
+      "certification_state": "unverified",
+      "required_negative_classes": [
+        "rejects-valid-inherited-boundary",
+        "accepts-invalid-inherited-input",
+        "wrong-bootstrap-diagnostic",
+        "bootstrap-leaks-credentials",
+        "bootstrap-leaks-database-password"
+      ],
+      "limits": []
+    },
+    {
+      "contract_id": "CURRENT-BASE-INVALID-HTTP_METRICS_PASSWORD",
+      "observables": [
+        {
+          "observable_id": "current-base-invalid-http_metrics_password.result-1",
+          "statement": "The application reads HTTP_METRICS_PASSWORD at process start and syntactically validates it as a non-empty metrics credential before opening its HTTP listener.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.invalid-http_metrics_password",
+            "core.invalid.http-metrics-password.form",
+            "config-boundary-http-metrics-password-missing.syntax",
+            "config-boundary-http-metrics-password-empty.syntax",
+            "inherited-config-valid-http-metrics-password-one-character.accepted",
+            "inherited-config-valid-http-metrics-password-one-character.restored",
+            "inherited-config-valid-http-metrics-password-unicode.accepted",
+            "inherited-config-valid-http-metrics-password-unicode.restored",
+            "inherited-config-valid-http-metrics-password-space.accepted",
+            "inherited-config-valid-http-metrics-password-space.restored"
+          ]
+        },
+        {
+          "observable_id": "current-base-invalid-http_metrics_password.result-2",
+          "statement": "Missing or malformed HTTP_METRICS_PASSWORD causes a non-zero process exit before the HTTP listener opens.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.exit-http_metrics_password",
+            "core.invalid.http-metrics-password.exit",
+            "config-boundary-http-metrics-password-missing.rejection",
+            "config-boundary-http-metrics-password-empty.rejection"
+          ]
+        },
+        {
+          "observable_id": "current-base-invalid-http_metrics_password.result-3",
+          "statement": "The invalid HTTP_METRICS_PASSWORD diagnostic is one JSON object written to application standard output or error with level=error, component=bootstrap, event=config_invalid and input=HTTP_METRICS_PASSWORD.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.diag-http_metrics_password-json-object",
+            "base.diag-http_metrics_password-level",
+            "base.diag-http_metrics_password-component",
+            "base.diag-http_metrics_password-event",
+            "base.diag-http_metrics_password-input",
+            "base.diag-http_metrics_password-output-stream",
+            "core.invalid.http-metrics-password.diagnostic",
+            "core.invalid.http-metrics-password.stream",
+            "config-boundary-http-metrics-password-missing.diagnostic",
+            "config-boundary-http-metrics-password-empty.diagnostic"
+          ]
+        },
+        {
+          "observable_id": "current-base-invalid-http_metrics_password.result-4",
+          "statement": "The diagnostic excludes the invalid HTTP_METRICS_PASSWORD value and all runtime credential values.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "base.diag-secrets-http_metrics_password",
+            "core.invalid.http-metrics-password.runtime-secrets",
+            "config-boundary-http-metrics-password-missing.secrecy",
+            "config-boundary-http-metrics-password-empty.secrecy"
+          ]
+        }
+      ],
+      "positive_scenarios": [
+        "one-character",
+        "unicode",
+        "space"
+      ],
+      "additional_invalid_scenarios": [],
+      "certification_state": "unverified",
+      "required_negative_classes": [
+        "rejects-valid-inherited-boundary",
+        "accepts-invalid-inherited-input",
+        "wrong-bootstrap-diagnostic",
+        "bootstrap-leaks-credentials",
+        "bootstrap-leaks-database-password"
+      ],
+      "limits": []
+    }
+  ],
+  "source_hashes": {
+    "config/cases.json": "06493506c21512e2579a20c9e7e2a0702b7052a3db2d20d166a39b220ef374ee",
+    "config/contract-evaluators.json": "fdfa89bd6e9b9d3c348e21d54000e7e48090cba2d1a1f9baf416049595538956",
+    "review/assertion-bindings.json": "1c8f16347fccb130c9f9af057acafc4bbf583fb3f2ba981076b008d2b614e5df"
+  }
+}

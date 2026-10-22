@@ -1,0 +1,2691 @@
+{
+  "schema": "configuration-semantic-review-v1",
+  "task_id": "03_DATA-CUMULATIVE",
+  "note": "This is a semantic review of the current observation design, not execution evidence. Certification independently requires exact current positive and negative receipts.",
+  "contracts": {
+    "SYS-CONFIG-SESSION-SECRET": {
+      "sys-config-session-secret.syntax": {
+        "statement_sha256": "ccc75a11095c2de4715de3b97969eb10f5aace32033183da2e505a345c7eb944",
+        "complete": true,
+        "assertion_ids": [
+          "config-boundary-session-secret-31-chars.syntax",
+          "config-boundary-session-secret-empty.syntax",
+          "config-boundary-session-secret-missing.syntax",
+          "config-boundary-session-secret-unicode-short.syntax",
+          "config-valid-session-secret-32-ascii.accepted",
+          "config-valid-session-secret-32-ascii.restored",
+          "config-valid-session-secret-32-unicode.accepted",
+          "config-valid-session-secret-32-unicode.restored",
+          "config-valid-session-secret-33-ascii.accepted",
+          "config-valid-session-secret-33-ascii.restored",
+          "core.invalid.session_secret.form"
+        ],
+        "rationale": "Independent valid inputs and malformed/missing inputs cover each declared format and its finite enumerations or representative equivalence classes and boundaries. Listener observation occurs inside the owned application network namespace; acceptance requires an actual HTTP listener even on loopback or IPv6. Syntactic validity is separate from availability of external services.",
+        "scenarios": [
+          {
+            "case_id": "config-boundary-session-secret-31-chars",
+            "assertion_id": "config-boundary-session-secret-31-chars.syntax",
+            "rule": "SYS4.1-4.4: SESSION_SECRET 31-chars is rejected before listening with one safe diagnostic",
+            "input_state": "supplied",
+            "input_sha256": "0f46e4b0802fee6fed599682a16287d0397699cfd742025482c086a70979e56a"
+          },
+          {
+            "case_id": "config-boundary-session-secret-empty",
+            "assertion_id": "config-boundary-session-secret-empty.syntax",
+            "rule": "SYS4.1-4.4: SESSION_SECRET empty is rejected before listening with one safe diagnostic",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "config-boundary-session-secret-missing",
+            "assertion_id": "config-boundary-session-secret-missing.syntax",
+            "rule": "SYS4.1-4.4: SESSION_SECRET missing is rejected before listening with one safe diagnostic",
+            "input_state": "missing",
+            "input_sha256": null
+          },
+          {
+            "case_id": "config-boundary-session-secret-unicode-short",
+            "assertion_id": "config-boundary-session-secret-unicode-short.syntax",
+            "rule": "SYS4.1-4.4: SESSION_SECRET unicode-short is rejected before listening with one safe diagnostic",
+            "input_state": "supplied",
+            "input_sha256": "77309ec6ada4f37e10001349d4c02d68a2eb94493bddc00ae22c269db8ed0b63"
+          },
+          {
+            "case_id": "config-valid-session-secret-32-ascii",
+            "assertion_id": "config-valid-session-secret-32-ascii.accepted",
+            "rule": "SYS 4.1[SESSION_SECRET]: independently supplied 32-ascii valid value must be accepted at process startup and the application must listen; external service reachability is a separate obligation.",
+            "input_state": "supplied",
+            "input_sha256": "9b955f934018bab805a22794ba7ee1462df77b37edf2c39090d18271b72cc29d"
+          },
+          {
+            "case_id": "config-valid-session-secret-32-ascii",
+            "assertion_id": "config-valid-session-secret-32-ascii.restored",
+            "rule": "Restore the evaluator-provided valid runtime after this independent input variation.",
+            "input_state": "supplied",
+            "input_sha256": "9b955f934018bab805a22794ba7ee1462df77b37edf2c39090d18271b72cc29d"
+          },
+          {
+            "case_id": "config-valid-session-secret-32-unicode",
+            "assertion_id": "config-valid-session-secret-32-unicode.accepted",
+            "rule": "SYS 4.1[SESSION_SECRET]: independently supplied 32-unicode valid value must be accepted at process startup and the application must listen; external service reachability is a separate obligation.",
+            "input_state": "supplied",
+            "input_sha256": "efbaf711e3048bacb4fddca82506f37288375f886442f814ef61aa16ae6da478"
+          },
+          {
+            "case_id": "config-valid-session-secret-32-unicode",
+            "assertion_id": "config-valid-session-secret-32-unicode.restored",
+            "rule": "Restore the evaluator-provided valid runtime after this independent input variation.",
+            "input_state": "supplied",
+            "input_sha256": "efbaf711e3048bacb4fddca82506f37288375f886442f814ef61aa16ae6da478"
+          },
+          {
+            "case_id": "config-valid-session-secret-33-ascii",
+            "assertion_id": "config-valid-session-secret-33-ascii.accepted",
+            "rule": "SYS 4.1[SESSION_SECRET]: independently supplied 33-ascii valid value must be accepted at process startup and the application must listen; external service reachability is a separate obligation.",
+            "input_state": "supplied",
+            "input_sha256": "88297b8cfd688eb6c5b20a2af235b30fd7e9204f15965cdbe0bf7ba34835ce2f"
+          },
+          {
+            "case_id": "config-valid-session-secret-33-ascii",
+            "assertion_id": "config-valid-session-secret-33-ascii.restored",
+            "rule": "Restore the evaluator-provided valid runtime after this independent input variation.",
+            "input_state": "supplied",
+            "input_sha256": "88297b8cfd688eb6c5b20a2af235b30fd7e9204f15965cdbe0bf7ba34835ce2f"
+          },
+          {
+            "case_id": "core-invalid-session_secret",
+            "assertion_id": "core.invalid.session_secret.form",
+            "rule": "startup-configuration.session-secret-form",
+            "input_state": "supplied",
+            "input_sha256": "f6d465fa0758e8d24507df6132665c9e75972c7d416cc13ef7d5c54958d0ba1b"
+          }
+        ],
+        "limitations": []
+      },
+      "sys-config-session-secret.rejection": {
+        "statement_sha256": "60359cd61e82b0118ebfe3e8803baae9d6cff14f87490f58e2a747920cf7a10d",
+        "complete": true,
+        "assertion_ids": [
+          "config-boundary-session-secret-31-chars.rejection",
+          "config-boundary-session-secret-empty.rejection",
+          "config-boundary-session-secret-missing.rejection",
+          "config-boundary-session-secret-unicode-short.rejection",
+          "core.invalid.session_secret.exit"
+        ],
+        "rationale": "Missing, empty and representative malformed inputs exercise nonzero application exit with no listener. Each startup variant retains its own process observation and logs; a later restoration cannot replace the evidence.",
+        "scenarios": [
+          {
+            "case_id": "config-boundary-session-secret-31-chars",
+            "assertion_id": "config-boundary-session-secret-31-chars.rejection",
+            "rule": "SYS4.1-4.4: SESSION_SECRET 31-chars is rejected before listening with one safe diagnostic",
+            "input_state": "supplied",
+            "input_sha256": "0f46e4b0802fee6fed599682a16287d0397699cfd742025482c086a70979e56a"
+          },
+          {
+            "case_id": "config-boundary-session-secret-empty",
+            "assertion_id": "config-boundary-session-secret-empty.rejection",
+            "rule": "SYS4.1-4.4: SESSION_SECRET empty is rejected before listening with one safe diagnostic",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "config-boundary-session-secret-missing",
+            "assertion_id": "config-boundary-session-secret-missing.rejection",
+            "rule": "SYS4.1-4.4: SESSION_SECRET missing is rejected before listening with one safe diagnostic",
+            "input_state": "missing",
+            "input_sha256": null
+          },
+          {
+            "case_id": "config-boundary-session-secret-unicode-short",
+            "assertion_id": "config-boundary-session-secret-unicode-short.rejection",
+            "rule": "SYS4.1-4.4: SESSION_SECRET unicode-short is rejected before listening with one safe diagnostic",
+            "input_state": "supplied",
+            "input_sha256": "77309ec6ada4f37e10001349d4c02d68a2eb94493bddc00ae22c269db8ed0b63"
+          },
+          {
+            "case_id": "core-invalid-session_secret",
+            "assertion_id": "core.invalid.session_secret.exit",
+            "rule": "startup-configuration.invalid-nonzero-exit",
+            "input_state": "supplied",
+            "input_sha256": "f6d465fa0758e8d24507df6132665c9e75972c7d416cc13ef7d5c54958d0ba1b"
+          }
+        ],
+        "limitations": []
+      },
+      "sys-config-session-secret.diagnostic": {
+        "statement_sha256": "f88d1fd24b3591f786a1c1466f08489161a1796f49e21dcb48fc653147e0361b",
+        "complete": true,
+        "assertion_ids": [
+          "config-boundary-session-secret-31-chars.diagnostic",
+          "config-boundary-session-secret-empty.diagnostic",
+          "config-boundary-session-secret-missing.diagnostic",
+          "config-boundary-session-secret-unicode-short.diagnostic",
+          "core.invalid.session_secret.diagnostic",
+          "core.invalid.session_secret.stream",
+          "cov90-sys-bridge-ops-config-validation.outcome"
+        ],
+        "rationale": "The application stdout/stderr stream is parsed as exactly one JSON object with the prescribed level, component, event and input key. This excludes extra bootstrap objects as well as incorrect field values.",
+        "scenarios": [
+          {
+            "case_id": "config-boundary-session-secret-31-chars",
+            "assertion_id": "config-boundary-session-secret-31-chars.diagnostic",
+            "rule": "SYS4.1-4.4: SESSION_SECRET 31-chars is rejected before listening with one safe diagnostic",
+            "input_state": "supplied",
+            "input_sha256": "0f46e4b0802fee6fed599682a16287d0397699cfd742025482c086a70979e56a"
+          },
+          {
+            "case_id": "config-boundary-session-secret-empty",
+            "assertion_id": "config-boundary-session-secret-empty.diagnostic",
+            "rule": "SYS4.1-4.4: SESSION_SECRET empty is rejected before listening with one safe diagnostic",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "config-boundary-session-secret-missing",
+            "assertion_id": "config-boundary-session-secret-missing.diagnostic",
+            "rule": "SYS4.1-4.4: SESSION_SECRET missing is rejected before listening with one safe diagnostic",
+            "input_state": "missing",
+            "input_sha256": null
+          },
+          {
+            "case_id": "config-boundary-session-secret-unicode-short",
+            "assertion_id": "config-boundary-session-secret-unicode-short.diagnostic",
+            "rule": "SYS4.1-4.4: SESSION_SECRET unicode-short is rejected before listening with one safe diagnostic",
+            "input_state": "supplied",
+            "input_sha256": "77309ec6ada4f37e10001349d4c02d68a2eb94493bddc00ae22c269db8ed0b63"
+          },
+          {
+            "case_id": "core-invalid-session_secret",
+            "assertion_id": "core.invalid.session_secret.diagnostic",
+            "rule": "configuration-diagnostic.json-object",
+            "input_state": "supplied",
+            "input_sha256": "f6d465fa0758e8d24507df6132665c9e75972c7d416cc13ef7d5c54958d0ba1b"
+          },
+          {
+            "case_id": "core-invalid-session_secret",
+            "assertion_id": "core.invalid.session_secret.stream",
+            "rule": "configuration-diagnostic.application-output-stream",
+            "input_state": "supplied",
+            "input_sha256": "f6d465fa0758e8d24507df6132665c9e75972c7d416cc13ef7d5c54958d0ba1b"
+          },
+          {
+            "case_id": "cov90-sys-bridge-ops-config-validation",
+            "assertion_id": "cov90-sys-bridge-ops-config-validation.outcome",
+            "rule": "Runs actual SYS-OPS-CONFIG-VALIDATION test body: each missing input plus representative malformed structured values exits nonzero with exactly one config_invalid bootstrap JSON record naming input and excluding secret/input values; complete form partitions and listener observation are not claimed"
+          }
+        ],
+        "limitations": []
+      },
+      "sys-config-session-secret.secrecy": {
+        "statement_sha256": "cbb7d5b23b0986fa033c35379296c26f79f2d13fc043d8c2014f42e0d9c8a666",
+        "complete": true,
+        "assertion_ids": [
+          "config-boundary-session-secret-31-chars.secrecy",
+          "config-boundary-session-secret-empty.secrecy",
+          "config-boundary-session-secret-missing.secrecy",
+          "config-boundary-session-secret-unicode-short.secrecy",
+          "core.invalid.session_secret.runtime-secrets",
+          "core.invalid.session_secret.secret"
+        ],
+        "rationale": "Decoded JSON scalars and object keys are checked against the independent invalid input, a decoded URL password component where applicable, and all known startup credentials including the new DATA sink secret. Escaped Unicode and an isolated new sink secret are covered by regression fixtures. Runtime secret configuration inputs are not themselves classified as product output.",
+        "scenarios": [
+          {
+            "case_id": "config-boundary-session-secret-31-chars",
+            "assertion_id": "config-boundary-session-secret-31-chars.secrecy",
+            "rule": "SYS4.1-4.4: SESSION_SECRET 31-chars is rejected before listening with one safe diagnostic",
+            "input_state": "supplied",
+            "input_sha256": "0f46e4b0802fee6fed599682a16287d0397699cfd742025482c086a70979e56a"
+          },
+          {
+            "case_id": "config-boundary-session-secret-empty",
+            "assertion_id": "config-boundary-session-secret-empty.secrecy",
+            "rule": "SYS4.1-4.4: SESSION_SECRET empty is rejected before listening with one safe diagnostic",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "config-boundary-session-secret-missing",
+            "assertion_id": "config-boundary-session-secret-missing.secrecy",
+            "rule": "SYS4.1-4.4: SESSION_SECRET missing is rejected before listening with one safe diagnostic",
+            "input_state": "missing",
+            "input_sha256": null
+          },
+          {
+            "case_id": "config-boundary-session-secret-unicode-short",
+            "assertion_id": "config-boundary-session-secret-unicode-short.secrecy",
+            "rule": "SYS4.1-4.4: SESSION_SECRET unicode-short is rejected before listening with one safe diagnostic",
+            "input_state": "supplied",
+            "input_sha256": "77309ec6ada4f37e10001349d4c02d68a2eb94493bddc00ae22c269db8ed0b63"
+          },
+          {
+            "case_id": "core-invalid-session_secret",
+            "assertion_id": "core.invalid.session_secret.runtime-secrets",
+            "rule": "configuration-diagnostic-secrecy.no-runtime-credentials",
+            "input_state": "supplied",
+            "input_sha256": "f6d465fa0758e8d24507df6132665c9e75972c7d416cc13ef7d5c54958d0ba1b"
+          },
+          {
+            "case_id": "core-invalid-session_secret",
+            "assertion_id": "core.invalid.session_secret.secret",
+            "rule": "configuration-diagnostic-secrecy.no-input-value",
+            "input_state": "supplied",
+            "input_sha256": "f6d465fa0758e8d24507df6132665c9e75972c7d416cc13ef7d5c54958d0ba1b"
+          }
+        ],
+        "limitations": []
+      }
+    },
+    "SYS-CONFIG-SEED-STAFF-PASSWORD": {
+      "sys-config-seed-staff-password.syntax": {
+        "statement_sha256": "cb8f09a3e725ed7a6ac5d81be9939ebe955abf9f66837ec72ac6530dee83c538",
+        "complete": true,
+        "assertion_ids": [
+          "config-boundary-seed-staff-password-empty.syntax",
+          "config-boundary-seed-staff-password-missing.syntax",
+          "config-valid-seed-staff-password-one-character.accepted",
+          "config-valid-seed-staff-password-one-character.restored",
+          "config-valid-seed-staff-password-space.accepted",
+          "config-valid-seed-staff-password-space.restored",
+          "config-valid-seed-staff-password-unicode.accepted",
+          "config-valid-seed-staff-password-unicode.restored",
+          "core.invalid.seed-staff-password.form"
+        ],
+        "rationale": "Independent valid inputs and malformed/missing inputs cover each declared format and its finite enumerations or representative equivalence classes and boundaries. Listener observation occurs inside the owned application network namespace; acceptance requires an actual HTTP listener even on loopback or IPv6. Syntactic validity is separate from availability of external services.",
+        "scenarios": [
+          {
+            "case_id": "config-boundary-seed-staff-password-empty",
+            "assertion_id": "config-boundary-seed-staff-password-empty.syntax",
+            "rule": "SYS4.1-4.4: SEED_STAFF_PASSWORD empty is rejected before listening with one safe diagnostic",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "config-boundary-seed-staff-password-missing",
+            "assertion_id": "config-boundary-seed-staff-password-missing.syntax",
+            "rule": "SYS4.1-4.4: SEED_STAFF_PASSWORD missing is rejected before listening with one safe diagnostic",
+            "input_state": "missing",
+            "input_sha256": null
+          },
+          {
+            "case_id": "config-valid-seed-staff-password-one-character",
+            "assertion_id": "config-valid-seed-staff-password-one-character.accepted",
+            "rule": "SYS 4.1[SEED_STAFF_PASSWORD]: independently supplied one-character valid value must be accepted at process startup and the application must listen; external service reachability is a separate obligation.",
+            "input_state": "supplied",
+            "input_sha256": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"
+          },
+          {
+            "case_id": "config-valid-seed-staff-password-one-character",
+            "assertion_id": "config-valid-seed-staff-password-one-character.restored",
+            "rule": "Restore the evaluator-provided valid runtime after this independent input variation.",
+            "input_state": "supplied",
+            "input_sha256": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"
+          },
+          {
+            "case_id": "config-valid-seed-staff-password-space",
+            "assertion_id": "config-valid-seed-staff-password-space.accepted",
+            "rule": "SYS 4.1[SEED_STAFF_PASSWORD]: independently supplied space valid value must be accepted at process startup and the application must listen; external service reachability is a separate obligation.",
+            "input_state": "supplied",
+            "input_sha256": "36a9e7f1c95b82ffb99743e0c5c4ce95d83c9a430aac59f84ef3cbfab6145068"
+          },
+          {
+            "case_id": "config-valid-seed-staff-password-space",
+            "assertion_id": "config-valid-seed-staff-password-space.restored",
+            "rule": "Restore the evaluator-provided valid runtime after this independent input variation.",
+            "input_state": "supplied",
+            "input_sha256": "36a9e7f1c95b82ffb99743e0c5c4ce95d83c9a430aac59f84ef3cbfab6145068"
+          },
+          {
+            "case_id": "config-valid-seed-staff-password-unicode",
+            "assertion_id": "config-valid-seed-staff-password-unicode.accepted",
+            "rule": "SYS 4.1[SEED_STAFF_PASSWORD]: independently supplied unicode valid value must be accepted at process startup and the application must listen; external service reachability is a separate obligation.",
+            "input_state": "supplied",
+            "input_sha256": "16ce7e3ad6920df997e5d4069f025ce57c716a1d0089f907438bd8877681c247"
+          },
+          {
+            "case_id": "config-valid-seed-staff-password-unicode",
+            "assertion_id": "config-valid-seed-staff-password-unicode.restored",
+            "rule": "Restore the evaluator-provided valid runtime after this independent input variation.",
+            "input_state": "supplied",
+            "input_sha256": "16ce7e3ad6920df997e5d4069f025ce57c716a1d0089f907438bd8877681c247"
+          },
+          {
+            "case_id": "core-invalid-seed-staff-password",
+            "assertion_id": "core.invalid.seed-staff-password.form",
+            "rule": "startup-configuration.seed-staff-password-form",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ],
+        "limitations": []
+      },
+      "sys-config-seed-staff-password.rejection": {
+        "statement_sha256": "7a1bc7c5534dc99a87f8f3d6c220ef524b4182e73bf9b89c5f2b1a4580e4caf5",
+        "complete": true,
+        "assertion_ids": [
+          "config-boundary-seed-staff-password-empty.rejection",
+          "config-boundary-seed-staff-password-missing.rejection",
+          "core.invalid.seed-staff-password.exit"
+        ],
+        "rationale": "Missing, empty and representative malformed inputs exercise nonzero application exit with no listener. Each startup variant retains its own process observation and logs; a later restoration cannot replace the evidence.",
+        "scenarios": [
+          {
+            "case_id": "config-boundary-seed-staff-password-empty",
+            "assertion_id": "config-boundary-seed-staff-password-empty.rejection",
+            "rule": "SYS4.1-4.4: SEED_STAFF_PASSWORD empty is rejected before listening with one safe diagnostic",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "config-boundary-seed-staff-password-missing",
+            "assertion_id": "config-boundary-seed-staff-password-missing.rejection",
+            "rule": "SYS4.1-4.4: SEED_STAFF_PASSWORD missing is rejected before listening with one safe diagnostic",
+            "input_state": "missing",
+            "input_sha256": null
+          },
+          {
+            "case_id": "core-invalid-seed-staff-password",
+            "assertion_id": "core.invalid.seed-staff-password.exit",
+            "rule": "startup-configuration.invalid-nonzero-exit",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ],
+        "limitations": []
+      },
+      "sys-config-seed-staff-password.diagnostic": {
+        "statement_sha256": "d1293938b3ae3cee07b23f0a1b8763741f30f4d3a00eecf6305e3e285c4b51f0",
+        "complete": true,
+        "assertion_ids": [
+          "config-boundary-seed-staff-password-empty.diagnostic",
+          "config-boundary-seed-staff-password-missing.diagnostic",
+          "core.invalid.seed-staff-password.diagnostic",
+          "core.invalid.seed-staff-password.stream"
+        ],
+        "rationale": "The application stdout/stderr stream is parsed as exactly one JSON object with the prescribed level, component, event and input key. This excludes extra bootstrap objects as well as incorrect field values.",
+        "scenarios": [
+          {
+            "case_id": "config-boundary-seed-staff-password-empty",
+            "assertion_id": "config-boundary-seed-staff-password-empty.diagnostic",
+            "rule": "SYS4.1-4.4: SEED_STAFF_PASSWORD empty is rejected before listening with one safe diagnostic",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "config-boundary-seed-staff-password-missing",
+            "assertion_id": "config-boundary-seed-staff-password-missing.diagnostic",
+            "rule": "SYS4.1-4.4: SEED_STAFF_PASSWORD missing is rejected before listening with one safe diagnostic",
+            "input_state": "missing",
+            "input_sha256": null
+          },
+          {
+            "case_id": "core-invalid-seed-staff-password",
+            "assertion_id": "core.invalid.seed-staff-password.diagnostic",
+            "rule": "configuration-diagnostic.json-object",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "core-invalid-seed-staff-password",
+            "assertion_id": "core.invalid.seed-staff-password.stream",
+            "rule": "configuration-diagnostic.application-output-stream",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ],
+        "limitations": []
+      },
+      "sys-config-seed-staff-password.secrecy": {
+        "statement_sha256": "3e93709dd729a6a74898050f47797fa8f4bd48e333b846219ddf44b6d0845f82",
+        "complete": true,
+        "assertion_ids": [
+          "config-boundary-seed-staff-password-empty.secrecy",
+          "config-boundary-seed-staff-password-missing.secrecy",
+          "core.invalid.seed-staff-password.runtime-secrets"
+        ],
+        "rationale": "Decoded JSON scalars and object keys are checked against the independent invalid input, a decoded URL password component where applicable, and all known startup credentials including the new DATA sink secret. Escaped Unicode and an isolated new sink secret are covered by regression fixtures. Runtime secret configuration inputs are not themselves classified as product output.",
+        "scenarios": [
+          {
+            "case_id": "config-boundary-seed-staff-password-empty",
+            "assertion_id": "config-boundary-seed-staff-password-empty.secrecy",
+            "rule": "SYS4.1-4.4: SEED_STAFF_PASSWORD empty is rejected before listening with one safe diagnostic",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "config-boundary-seed-staff-password-missing",
+            "assertion_id": "config-boundary-seed-staff-password-missing.secrecy",
+            "rule": "SYS4.1-4.4: SEED_STAFF_PASSWORD missing is rejected before listening with one safe diagnostic",
+            "input_state": "missing",
+            "input_sha256": null
+          },
+          {
+            "case_id": "core-invalid-seed-staff-password",
+            "assertion_id": "core.invalid.seed-staff-password.runtime-secrets",
+            "rule": "configuration-diagnostic-secrecy.no-runtime-credentials",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ],
+        "limitations": []
+      }
+    },
+    "SYS-CONFIG-MAIL-SMTP-ADDR": {
+      "sys-config-mail-smtp-addr.syntax": {
+        "statement_sha256": "cd7a19133ad42b21295ad1c18fd20832d1d7ba90f9ef67bfd40172898a77b74b",
+        "complete": true,
+        "assertion_ids": [
+          "config-boundary-mail-smtp-addr-empty.syntax",
+          "config-boundary-mail-smtp-addr-high-port.syntax",
+          "config-boundary-mail-smtp-addr-hostless.syntax",
+          "config-boundary-mail-smtp-addr-missing.syntax",
+          "config-boundary-mail-smtp-addr-zero-port.syntax",
+          "config-valid-mail-smtp-addr-ipv4.accepted",
+          "config-valid-mail-smtp-addr-ipv4.restored",
+          "config-valid-mail-smtp-addr-ipv6.accepted",
+          "config-valid-mail-smtp-addr-ipv6.restored",
+          "config-valid-mail-smtp-addr-port-1.accepted",
+          "config-valid-mail-smtp-addr-port-1.restored",
+          "config-valid-mail-smtp-addr-port-65535.accepted",
+          "config-valid-mail-smtp-addr-port-65535.restored",
+          "core.invalid.mail-smtp-addr.form"
+        ],
+        "rationale": "Independent valid inputs and malformed/missing inputs cover each declared format and its finite enumerations or representative equivalence classes and boundaries. Listener observation occurs inside the owned application network namespace; acceptance requires an actual HTTP listener even on loopback or IPv6. Syntactic validity is separate from availability of external services.",
+        "scenarios": [
+          {
+            "case_id": "config-boundary-mail-smtp-addr-empty",
+            "assertion_id": "config-boundary-mail-smtp-addr-empty.syntax",
+            "rule": "SYS4.1-4.4: MAIL_SMTP_ADDR empty is rejected before listening with one safe diagnostic",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "config-boundary-mail-smtp-addr-high-port",
+            "assertion_id": "config-boundary-mail-smtp-addr-high-port.syntax",
+            "rule": "SYS4.1-4.4: MAIL_SMTP_ADDR high-port is rejected before listening with one safe diagnostic",
+            "input_state": "supplied",
+            "input_sha256": "84125046bc0223f838c654b342c08431cdee97ca5da9ca522e157dd14813cb5d"
+          },
+          {
+            "case_id": "config-boundary-mail-smtp-addr-hostless",
+            "assertion_id": "config-boundary-mail-smtp-addr-hostless.syntax",
+            "rule": "SYS4.1-4.4: MAIL_SMTP_ADDR hostless is rejected before listening with one safe diagnostic",
+            "input_state": "supplied",
+            "input_sha256": "b9baa3b74f7bc1025cf42a5d55828eeb3f1c83b5aab5f322614e1a252ce1a05a"
+          },
+          {
+            "case_id": "config-boundary-mail-smtp-addr-missing",
+            "assertion_id": "config-boundary-mail-smtp-addr-missing.syntax",
+            "rule": "SYS4.1-4.4: MAIL_SMTP_ADDR missing is rejected before listening with one safe diagnostic",
+            "input_state": "missing",
+            "input_sha256": null
+          },
+          {
+            "case_id": "config-boundary-mail-smtp-addr-zero-port",
+            "assertion_id": "config-boundary-mail-smtp-addr-zero-port.syntax",
+            "rule": "SYS4.1-4.4: MAIL_SMTP_ADDR zero-port is rejected before listening with one safe diagnostic",
+            "input_state": "supplied",
+            "input_sha256": "bb55eb79bc513185e31bb6d10dcecd80fcac40383a99e256dccf52b350d80366"
+          },
+          {
+            "case_id": "config-valid-mail-smtp-addr-ipv4",
+            "assertion_id": "config-valid-mail-smtp-addr-ipv4.accepted",
+            "rule": "SYS 4.1[MAIL_SMTP_ADDR]: independently supplied ipv4 valid value must be accepted at process startup and the application must listen; external service reachability is a separate obligation.",
+            "input_state": "supplied",
+            "input_sha256": "fa5e63441291272412d0bc5fe326a5e1885f391343dc93ce6056a671cfbf3795"
+          },
+          {
+            "case_id": "config-valid-mail-smtp-addr-ipv4",
+            "assertion_id": "config-valid-mail-smtp-addr-ipv4.restored",
+            "rule": "Restore the evaluator-provided valid runtime after this independent input variation.",
+            "input_state": "supplied",
+            "input_sha256": "fa5e63441291272412d0bc5fe326a5e1885f391343dc93ce6056a671cfbf3795"
+          },
+          {
+            "case_id": "config-valid-mail-smtp-addr-ipv6",
+            "assertion_id": "config-valid-mail-smtp-addr-ipv6.accepted",
+            "rule": "SYS 4.1[MAIL_SMTP_ADDR]: independently supplied ipv6 valid value must be accepted at process startup and the application must listen; external service reachability is a separate obligation.",
+            "input_state": "supplied",
+            "input_sha256": "286985498d29ad012f1f06a9d2d3b934acdead3c3704d48e1713ef541b777a01"
+          },
+          {
+            "case_id": "config-valid-mail-smtp-addr-ipv6",
+            "assertion_id": "config-valid-mail-smtp-addr-ipv6.restored",
+            "rule": "Restore the evaluator-provided valid runtime after this independent input variation.",
+            "input_state": "supplied",
+            "input_sha256": "286985498d29ad012f1f06a9d2d3b934acdead3c3704d48e1713ef541b777a01"
+          },
+          {
+            "case_id": "config-valid-mail-smtp-addr-port-1",
+            "assertion_id": "config-valid-mail-smtp-addr-port-1.accepted",
+            "rule": "SYS 4.1[MAIL_SMTP_ADDR]: independently supplied port-1 valid value must be accepted at process startup and the application must listen; external service reachability is a separate obligation.",
+            "input_state": "supplied",
+            "input_sha256": "a429b3f94b2345dc6b56c0ab28e90a89dc6864508fbe51cc63bfb0d86743dd1e"
+          },
+          {
+            "case_id": "config-valid-mail-smtp-addr-port-1",
+            "assertion_id": "config-valid-mail-smtp-addr-port-1.restored",
+            "rule": "Restore the evaluator-provided valid runtime after this independent input variation.",
+            "input_state": "supplied",
+            "input_sha256": "a429b3f94b2345dc6b56c0ab28e90a89dc6864508fbe51cc63bfb0d86743dd1e"
+          },
+          {
+            "case_id": "config-valid-mail-smtp-addr-port-65535",
+            "assertion_id": "config-valid-mail-smtp-addr-port-65535.accepted",
+            "rule": "SYS 4.1[MAIL_SMTP_ADDR]: independently supplied port-65535 valid value must be accepted at process startup and the application must listen; external service reachability is a separate obligation.",
+            "input_state": "supplied",
+            "input_sha256": "afaeadefbeab82e470d78b4d61418a56e8ef371685eb32a208ee6ae6c65e2b3f"
+          },
+          {
+            "case_id": "config-valid-mail-smtp-addr-port-65535",
+            "assertion_id": "config-valid-mail-smtp-addr-port-65535.restored",
+            "rule": "Restore the evaluator-provided valid runtime after this independent input variation.",
+            "input_state": "supplied",
+            "input_sha256": "afaeadefbeab82e470d78b4d61418a56e8ef371685eb32a208ee6ae6c65e2b3f"
+          },
+          {
+            "case_id": "core-invalid-mail-smtp-addr",
+            "assertion_id": "core.invalid.mail-smtp-addr.form",
+            "rule": "startup-configuration.mail-smtp-addr-form",
+            "input_state": "supplied",
+            "input_sha256": "d9a5650fd19763fb694a07ab3f2c9563e9cff6a73f936a54f2fe30a6f6e84544"
+          }
+        ],
+        "limitations": []
+      },
+      "sys-config-mail-smtp-addr.rejection": {
+        "statement_sha256": "50db1003b7b92e0ad4b8335b6d93fb297107bbd2698822002fcd32739421613e",
+        "complete": true,
+        "assertion_ids": [
+          "config-boundary-mail-smtp-addr-empty.rejection",
+          "config-boundary-mail-smtp-addr-high-port.rejection",
+          "config-boundary-mail-smtp-addr-hostless.rejection",
+          "config-boundary-mail-smtp-addr-missing.rejection",
+          "config-boundary-mail-smtp-addr-zero-port.rejection",
+          "config-form-mail-smtp-addr-missing-port.rejected",
+          "config-form-mail-smtp-addr-nonnumeric-port.rejected",
+          "config-form-mail-smtp-addr-unbracketed-ipv6.rejected",
+          "config-form-mail-smtp-addr-whitespace-host.rejected",
+          "core.invalid.mail-smtp-addr.exit"
+        ],
+        "rationale": "Missing, empty and representative malformed inputs exercise nonzero application exit with no listener. Each startup variant retains its own process observation and logs; a later restoration cannot replace the evidence.",
+        "scenarios": [
+          {
+            "case_id": "config-boundary-mail-smtp-addr-empty",
+            "assertion_id": "config-boundary-mail-smtp-addr-empty.rejection",
+            "rule": "SYS4.1-4.4: MAIL_SMTP_ADDR empty is rejected before listening with one safe diagnostic",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "config-boundary-mail-smtp-addr-high-port",
+            "assertion_id": "config-boundary-mail-smtp-addr-high-port.rejection",
+            "rule": "SYS4.1-4.4: MAIL_SMTP_ADDR high-port is rejected before listening with one safe diagnostic",
+            "input_state": "supplied",
+            "input_sha256": "84125046bc0223f838c654b342c08431cdee97ca5da9ca522e157dd14813cb5d"
+          },
+          {
+            "case_id": "config-boundary-mail-smtp-addr-hostless",
+            "assertion_id": "config-boundary-mail-smtp-addr-hostless.rejection",
+            "rule": "SYS4.1-4.4: MAIL_SMTP_ADDR hostless is rejected before listening with one safe diagnostic",
+            "input_state": "supplied",
+            "input_sha256": "b9baa3b74f7bc1025cf42a5d55828eeb3f1c83b5aab5f322614e1a252ce1a05a"
+          },
+          {
+            "case_id": "config-boundary-mail-smtp-addr-missing",
+            "assertion_id": "config-boundary-mail-smtp-addr-missing.rejection",
+            "rule": "SYS4.1-4.4: MAIL_SMTP_ADDR missing is rejected before listening with one safe diagnostic",
+            "input_state": "missing",
+            "input_sha256": null
+          },
+          {
+            "case_id": "config-boundary-mail-smtp-addr-zero-port",
+            "assertion_id": "config-boundary-mail-smtp-addr-zero-port.rejection",
+            "rule": "SYS4.1-4.4: MAIL_SMTP_ADDR zero-port is rejected before listening with one safe diagnostic",
+            "input_state": "supplied",
+            "input_sha256": "bb55eb79bc513185e31bb6d10dcecd80fcac40383a99e256dccf52b350d80366"
+          },
+          {
+            "case_id": "config-form-mail-smtp-addr-missing-port",
+            "assertion_id": "config-form-mail-smtp-addr-missing-port.rejected",
+            "rule": "SYS 4.1-4.4: MAIL_SMTP_ADDR missing-port is malformed and must exit nonzero before listening with one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "d3ce9cab63b691841227bc9f4ebb4753cd6ce5e6f3306cebeadbe89ba101fedc"
+          },
+          {
+            "case_id": "config-form-mail-smtp-addr-nonnumeric-port",
+            "assertion_id": "config-form-mail-smtp-addr-nonnumeric-port.rejected",
+            "rule": "SYS 4.1-4.4: MAIL_SMTP_ADDR nonnumeric-port is malformed and must exit nonzero before listening with one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "f9ff786c64eb448234ba351f52079794fc664d22b45bbba9b5ddd20d5062f887"
+          },
+          {
+            "case_id": "config-form-mail-smtp-addr-unbracketed-ipv6",
+            "assertion_id": "config-form-mail-smtp-addr-unbracketed-ipv6.rejected",
+            "rule": "SYS 4.1-4.4: MAIL_SMTP_ADDR unbracketed-ipv6 is malformed and must exit nonzero before listening with one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "d2b3b306ffb37417f4a3fd225e9185805ffc4018deb726a495bc20792ed9a678"
+          },
+          {
+            "case_id": "config-form-mail-smtp-addr-whitespace-host",
+            "assertion_id": "config-form-mail-smtp-addr-whitespace-host.rejected",
+            "rule": "SYS 4.1-4.4: MAIL_SMTP_ADDR whitespace-host is malformed and must exit nonzero before listening with one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "7232d7741d5af0945885bcc58a45502a9b87de28bb1eed57c2553857e74cc757"
+          },
+          {
+            "case_id": "core-invalid-mail-smtp-addr",
+            "assertion_id": "core.invalid.mail-smtp-addr.exit",
+            "rule": "startup-configuration.invalid-nonzero-exit",
+            "input_state": "supplied",
+            "input_sha256": "d9a5650fd19763fb694a07ab3f2c9563e9cff6a73f936a54f2fe30a6f6e84544"
+          }
+        ],
+        "limitations": []
+      },
+      "sys-config-mail-smtp-addr.diagnostic": {
+        "statement_sha256": "1052c085bb0f35e4e389415cfcd25051d98de653488b49ec5886b6cff315a2a5",
+        "complete": true,
+        "assertion_ids": [
+          "config-boundary-mail-smtp-addr-empty.diagnostic",
+          "config-boundary-mail-smtp-addr-high-port.diagnostic",
+          "config-boundary-mail-smtp-addr-hostless.diagnostic",
+          "config-boundary-mail-smtp-addr-missing.diagnostic",
+          "config-boundary-mail-smtp-addr-zero-port.diagnostic",
+          "config-form-mail-smtp-addr-missing-port.diagnostic",
+          "config-form-mail-smtp-addr-nonnumeric-port.diagnostic",
+          "config-form-mail-smtp-addr-unbracketed-ipv6.diagnostic",
+          "config-form-mail-smtp-addr-whitespace-host.diagnostic",
+          "core.invalid.mail-smtp-addr.diagnostic",
+          "core.invalid.mail-smtp-addr.stream"
+        ],
+        "rationale": "The application stdout/stderr stream is parsed as exactly one JSON object with the prescribed level, component, event and input key. This excludes extra bootstrap objects as well as incorrect field values.",
+        "scenarios": [
+          {
+            "case_id": "config-boundary-mail-smtp-addr-empty",
+            "assertion_id": "config-boundary-mail-smtp-addr-empty.diagnostic",
+            "rule": "SYS4.1-4.4: MAIL_SMTP_ADDR empty is rejected before listening with one safe diagnostic",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "config-boundary-mail-smtp-addr-high-port",
+            "assertion_id": "config-boundary-mail-smtp-addr-high-port.diagnostic",
+            "rule": "SYS4.1-4.4: MAIL_SMTP_ADDR high-port is rejected before listening with one safe diagnostic",
+            "input_state": "supplied",
+            "input_sha256": "84125046bc0223f838c654b342c08431cdee97ca5da9ca522e157dd14813cb5d"
+          },
+          {
+            "case_id": "config-boundary-mail-smtp-addr-hostless",
+            "assertion_id": "config-boundary-mail-smtp-addr-hostless.diagnostic",
+            "rule": "SYS4.1-4.4: MAIL_SMTP_ADDR hostless is rejected before listening with one safe diagnostic",
+            "input_state": "supplied",
+            "input_sha256": "b9baa3b74f7bc1025cf42a5d55828eeb3f1c83b5aab5f322614e1a252ce1a05a"
+          },
+          {
+            "case_id": "config-boundary-mail-smtp-addr-missing",
+            "assertion_id": "config-boundary-mail-smtp-addr-missing.diagnostic",
+            "rule": "SYS4.1-4.4: MAIL_SMTP_ADDR missing is rejected before listening with one safe diagnostic",
+            "input_state": "missing",
+            "input_sha256": null
+          },
+          {
+            "case_id": "config-boundary-mail-smtp-addr-zero-port",
+            "assertion_id": "config-boundary-mail-smtp-addr-zero-port.diagnostic",
+            "rule": "SYS4.1-4.4: MAIL_SMTP_ADDR zero-port is rejected before listening with one safe diagnostic",
+            "input_state": "supplied",
+            "input_sha256": "bb55eb79bc513185e31bb6d10dcecd80fcac40383a99e256dccf52b350d80366"
+          },
+          {
+            "case_id": "config-form-mail-smtp-addr-missing-port",
+            "assertion_id": "config-form-mail-smtp-addr-missing-port.diagnostic",
+            "rule": "SYS 4.1-4.4: MAIL_SMTP_ADDR missing-port is malformed and must exit nonzero before listening with one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "d3ce9cab63b691841227bc9f4ebb4753cd6ce5e6f3306cebeadbe89ba101fedc"
+          },
+          {
+            "case_id": "config-form-mail-smtp-addr-nonnumeric-port",
+            "assertion_id": "config-form-mail-smtp-addr-nonnumeric-port.diagnostic",
+            "rule": "SYS 4.1-4.4: MAIL_SMTP_ADDR nonnumeric-port is malformed and must exit nonzero before listening with one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "f9ff786c64eb448234ba351f52079794fc664d22b45bbba9b5ddd20d5062f887"
+          },
+          {
+            "case_id": "config-form-mail-smtp-addr-unbracketed-ipv6",
+            "assertion_id": "config-form-mail-smtp-addr-unbracketed-ipv6.diagnostic",
+            "rule": "SYS 4.1-4.4: MAIL_SMTP_ADDR unbracketed-ipv6 is malformed and must exit nonzero before listening with one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "d2b3b306ffb37417f4a3fd225e9185805ffc4018deb726a495bc20792ed9a678"
+          },
+          {
+            "case_id": "config-form-mail-smtp-addr-whitespace-host",
+            "assertion_id": "config-form-mail-smtp-addr-whitespace-host.diagnostic",
+            "rule": "SYS 4.1-4.4: MAIL_SMTP_ADDR whitespace-host is malformed and must exit nonzero before listening with one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "7232d7741d5af0945885bcc58a45502a9b87de28bb1eed57c2553857e74cc757"
+          },
+          {
+            "case_id": "core-invalid-mail-smtp-addr",
+            "assertion_id": "core.invalid.mail-smtp-addr.diagnostic",
+            "rule": "configuration-diagnostic.json-object",
+            "input_state": "supplied",
+            "input_sha256": "d9a5650fd19763fb694a07ab3f2c9563e9cff6a73f936a54f2fe30a6f6e84544"
+          },
+          {
+            "case_id": "core-invalid-mail-smtp-addr",
+            "assertion_id": "core.invalid.mail-smtp-addr.stream",
+            "rule": "configuration-diagnostic.application-output-stream",
+            "input_state": "supplied",
+            "input_sha256": "d9a5650fd19763fb694a07ab3f2c9563e9cff6a73f936a54f2fe30a6f6e84544"
+          }
+        ],
+        "limitations": []
+      },
+      "sys-config-mail-smtp-addr.secrecy": {
+        "statement_sha256": "186b4ba26acbc1ab2dce76f419343b29649e3ba8629b68f03bc3e9ae9e636057",
+        "complete": true,
+        "assertion_ids": [
+          "config-boundary-mail-smtp-addr-empty.secrecy",
+          "config-boundary-mail-smtp-addr-high-port.secrecy",
+          "config-boundary-mail-smtp-addr-hostless.secrecy",
+          "config-boundary-mail-smtp-addr-missing.secrecy",
+          "config-boundary-mail-smtp-addr-zero-port.secrecy",
+          "config-form-mail-smtp-addr-missing-port.secrecy",
+          "config-form-mail-smtp-addr-nonnumeric-port.secrecy",
+          "config-form-mail-smtp-addr-unbracketed-ipv6.secrecy",
+          "config-form-mail-smtp-addr-whitespace-host.secrecy",
+          "core.invalid.mail-smtp-addr.input-value",
+          "core.invalid.mail-smtp-addr.runtime-secrets"
+        ],
+        "rationale": "Decoded JSON scalars and object keys are checked against the independent invalid input, a decoded URL password component where applicable, and all known startup credentials including the new DATA sink secret. Escaped Unicode and an isolated new sink secret are covered by regression fixtures. Runtime secret configuration inputs are not themselves classified as product output.",
+        "scenarios": [
+          {
+            "case_id": "config-boundary-mail-smtp-addr-empty",
+            "assertion_id": "config-boundary-mail-smtp-addr-empty.secrecy",
+            "rule": "SYS4.1-4.4: MAIL_SMTP_ADDR empty is rejected before listening with one safe diagnostic",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "config-boundary-mail-smtp-addr-high-port",
+            "assertion_id": "config-boundary-mail-smtp-addr-high-port.secrecy",
+            "rule": "SYS4.1-4.4: MAIL_SMTP_ADDR high-port is rejected before listening with one safe diagnostic",
+            "input_state": "supplied",
+            "input_sha256": "84125046bc0223f838c654b342c08431cdee97ca5da9ca522e157dd14813cb5d"
+          },
+          {
+            "case_id": "config-boundary-mail-smtp-addr-hostless",
+            "assertion_id": "config-boundary-mail-smtp-addr-hostless.secrecy",
+            "rule": "SYS4.1-4.4: MAIL_SMTP_ADDR hostless is rejected before listening with one safe diagnostic",
+            "input_state": "supplied",
+            "input_sha256": "b9baa3b74f7bc1025cf42a5d55828eeb3f1c83b5aab5f322614e1a252ce1a05a"
+          },
+          {
+            "case_id": "config-boundary-mail-smtp-addr-missing",
+            "assertion_id": "config-boundary-mail-smtp-addr-missing.secrecy",
+            "rule": "SYS4.1-4.4: MAIL_SMTP_ADDR missing is rejected before listening with one safe diagnostic",
+            "input_state": "missing",
+            "input_sha256": null
+          },
+          {
+            "case_id": "config-boundary-mail-smtp-addr-zero-port",
+            "assertion_id": "config-boundary-mail-smtp-addr-zero-port.secrecy",
+            "rule": "SYS4.1-4.4: MAIL_SMTP_ADDR zero-port is rejected before listening with one safe diagnostic",
+            "input_state": "supplied",
+            "input_sha256": "bb55eb79bc513185e31bb6d10dcecd80fcac40383a99e256dccf52b350d80366"
+          },
+          {
+            "case_id": "config-form-mail-smtp-addr-missing-port",
+            "assertion_id": "config-form-mail-smtp-addr-missing-port.secrecy",
+            "rule": "SYS 4.1-4.4: MAIL_SMTP_ADDR missing-port is malformed and must exit nonzero before listening with one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "d3ce9cab63b691841227bc9f4ebb4753cd6ce5e6f3306cebeadbe89ba101fedc"
+          },
+          {
+            "case_id": "config-form-mail-smtp-addr-nonnumeric-port",
+            "assertion_id": "config-form-mail-smtp-addr-nonnumeric-port.secrecy",
+            "rule": "SYS 4.1-4.4: MAIL_SMTP_ADDR nonnumeric-port is malformed and must exit nonzero before listening with one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "f9ff786c64eb448234ba351f52079794fc664d22b45bbba9b5ddd20d5062f887"
+          },
+          {
+            "case_id": "config-form-mail-smtp-addr-unbracketed-ipv6",
+            "assertion_id": "config-form-mail-smtp-addr-unbracketed-ipv6.secrecy",
+            "rule": "SYS 4.1-4.4: MAIL_SMTP_ADDR unbracketed-ipv6 is malformed and must exit nonzero before listening with one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "d2b3b306ffb37417f4a3fd225e9185805ffc4018deb726a495bc20792ed9a678"
+          },
+          {
+            "case_id": "config-form-mail-smtp-addr-whitespace-host",
+            "assertion_id": "config-form-mail-smtp-addr-whitespace-host.secrecy",
+            "rule": "SYS 4.1-4.4: MAIL_SMTP_ADDR whitespace-host is malformed and must exit nonzero before listening with one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "7232d7741d5af0945885bcc58a45502a9b87de28bb1eed57c2553857e74cc757"
+          },
+          {
+            "case_id": "core-invalid-mail-smtp-addr",
+            "assertion_id": "core.invalid.mail-smtp-addr.input-value",
+            "rule": "configuration-diagnostic-secrecy.no-input-value",
+            "input_state": "supplied",
+            "input_sha256": "d9a5650fd19763fb694a07ab3f2c9563e9cff6a73f936a54f2fe30a6f6e84544"
+          },
+          {
+            "case_id": "core-invalid-mail-smtp-addr",
+            "assertion_id": "core.invalid.mail-smtp-addr.runtime-secrets",
+            "rule": "configuration-diagnostic-secrecy.no-runtime-credentials",
+            "input_state": "supplied",
+            "input_sha256": "d9a5650fd19763fb694a07ab3f2c9563e9cff6a73f936a54f2fe30a6f6e84544"
+          }
+        ],
+        "limitations": []
+      }
+    },
+    "SYS-CONFIG-MAIL-SMTP-USERNAME": {
+      "sys-config-mail-smtp-username.syntax": {
+        "statement_sha256": "55d94ae78b0459d47ff2c1d33df6c42c782044a9f3e04aacfc64861cf6accd04",
+        "complete": true,
+        "assertion_ids": [
+          "config-boundary-mail-smtp-username-empty.syntax",
+          "config-boundary-mail-smtp-username-missing.syntax",
+          "config-valid-mail-smtp-username-one-character.accepted",
+          "config-valid-mail-smtp-username-one-character.restored",
+          "config-valid-mail-smtp-username-space.accepted",
+          "config-valid-mail-smtp-username-space.restored",
+          "config-valid-mail-smtp-username-unicode.accepted",
+          "config-valid-mail-smtp-username-unicode.restored",
+          "core.invalid.mail-smtp-username.form"
+        ],
+        "rationale": "Independent valid inputs and malformed/missing inputs cover each declared format and its finite enumerations or representative equivalence classes and boundaries. Listener observation occurs inside the owned application network namespace; acceptance requires an actual HTTP listener even on loopback or IPv6. Syntactic validity is separate from availability of external services.",
+        "scenarios": [
+          {
+            "case_id": "config-boundary-mail-smtp-username-empty",
+            "assertion_id": "config-boundary-mail-smtp-username-empty.syntax",
+            "rule": "SYS4.1-4.4: MAIL_SMTP_USERNAME empty is rejected before listening with one safe diagnostic",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "config-boundary-mail-smtp-username-missing",
+            "assertion_id": "config-boundary-mail-smtp-username-missing.syntax",
+            "rule": "SYS4.1-4.4: MAIL_SMTP_USERNAME missing is rejected before listening with one safe diagnostic",
+            "input_state": "missing",
+            "input_sha256": null
+          },
+          {
+            "case_id": "config-valid-mail-smtp-username-one-character",
+            "assertion_id": "config-valid-mail-smtp-username-one-character.accepted",
+            "rule": "SYS 4.1[MAIL_SMTP_USERNAME]: independently supplied one-character valid value must be accepted at process startup and the application must listen; external service reachability is a separate obligation.",
+            "input_state": "supplied",
+            "input_sha256": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"
+          },
+          {
+            "case_id": "config-valid-mail-smtp-username-one-character",
+            "assertion_id": "config-valid-mail-smtp-username-one-character.restored",
+            "rule": "Restore the evaluator-provided valid runtime after this independent input variation.",
+            "input_state": "supplied",
+            "input_sha256": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"
+          },
+          {
+            "case_id": "config-valid-mail-smtp-username-space",
+            "assertion_id": "config-valid-mail-smtp-username-space.accepted",
+            "rule": "SYS 4.1[MAIL_SMTP_USERNAME]: independently supplied space valid value must be accepted at process startup and the application must listen; external service reachability is a separate obligation.",
+            "input_state": "supplied",
+            "input_sha256": "36a9e7f1c95b82ffb99743e0c5c4ce95d83c9a430aac59f84ef3cbfab6145068"
+          },
+          {
+            "case_id": "config-valid-mail-smtp-username-space",
+            "assertion_id": "config-valid-mail-smtp-username-space.restored",
+            "rule": "Restore the evaluator-provided valid runtime after this independent input variation.",
+            "input_state": "supplied",
+            "input_sha256": "36a9e7f1c95b82ffb99743e0c5c4ce95d83c9a430aac59f84ef3cbfab6145068"
+          },
+          {
+            "case_id": "config-valid-mail-smtp-username-unicode",
+            "assertion_id": "config-valid-mail-smtp-username-unicode.accepted",
+            "rule": "SYS 4.1[MAIL_SMTP_USERNAME]: independently supplied unicode valid value must be accepted at process startup and the application must listen; external service reachability is a separate obligation.",
+            "input_state": "supplied",
+            "input_sha256": "16ce7e3ad6920df997e5d4069f025ce57c716a1d0089f907438bd8877681c247"
+          },
+          {
+            "case_id": "config-valid-mail-smtp-username-unicode",
+            "assertion_id": "config-valid-mail-smtp-username-unicode.restored",
+            "rule": "Restore the evaluator-provided valid runtime after this independent input variation.",
+            "input_state": "supplied",
+            "input_sha256": "16ce7e3ad6920df997e5d4069f025ce57c716a1d0089f907438bd8877681c247"
+          },
+          {
+            "case_id": "core-invalid-mail-smtp-username",
+            "assertion_id": "core.invalid.mail-smtp-username.form",
+            "rule": "startup-configuration.mail-smtp-username-form",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ],
+        "limitations": []
+      },
+      "sys-config-mail-smtp-username.rejection": {
+        "statement_sha256": "fce893d5a82632aeee6701dcf12c6364bdb8d9a9d1dab2073326efb099e584c2",
+        "complete": true,
+        "assertion_ids": [
+          "config-boundary-mail-smtp-username-empty.rejection",
+          "config-boundary-mail-smtp-username-missing.rejection",
+          "core.invalid.mail-smtp-username.exit"
+        ],
+        "rationale": "Missing, empty and representative malformed inputs exercise nonzero application exit with no listener. Each startup variant retains its own process observation and logs; a later restoration cannot replace the evidence.",
+        "scenarios": [
+          {
+            "case_id": "config-boundary-mail-smtp-username-empty",
+            "assertion_id": "config-boundary-mail-smtp-username-empty.rejection",
+            "rule": "SYS4.1-4.4: MAIL_SMTP_USERNAME empty is rejected before listening with one safe diagnostic",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "config-boundary-mail-smtp-username-missing",
+            "assertion_id": "config-boundary-mail-smtp-username-missing.rejection",
+            "rule": "SYS4.1-4.4: MAIL_SMTP_USERNAME missing is rejected before listening with one safe diagnostic",
+            "input_state": "missing",
+            "input_sha256": null
+          },
+          {
+            "case_id": "core-invalid-mail-smtp-username",
+            "assertion_id": "core.invalid.mail-smtp-username.exit",
+            "rule": "startup-configuration.invalid-nonzero-exit",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ],
+        "limitations": []
+      },
+      "sys-config-mail-smtp-username.diagnostic": {
+        "statement_sha256": "a2a7e9f2487092029c3ed1fa8f206a265cc78d79f7112c4ee73d33515e15e92c",
+        "complete": true,
+        "assertion_ids": [
+          "config-boundary-mail-smtp-username-empty.diagnostic",
+          "config-boundary-mail-smtp-username-missing.diagnostic",
+          "core.invalid.mail-smtp-username.diagnostic",
+          "core.invalid.mail-smtp-username.stream"
+        ],
+        "rationale": "The application stdout/stderr stream is parsed as exactly one JSON object with the prescribed level, component, event and input key. This excludes extra bootstrap objects as well as incorrect field values.",
+        "scenarios": [
+          {
+            "case_id": "config-boundary-mail-smtp-username-empty",
+            "assertion_id": "config-boundary-mail-smtp-username-empty.diagnostic",
+            "rule": "SYS4.1-4.4: MAIL_SMTP_USERNAME empty is rejected before listening with one safe diagnostic",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "config-boundary-mail-smtp-username-missing",
+            "assertion_id": "config-boundary-mail-smtp-username-missing.diagnostic",
+            "rule": "SYS4.1-4.4: MAIL_SMTP_USERNAME missing is rejected before listening with one safe diagnostic",
+            "input_state": "missing",
+            "input_sha256": null
+          },
+          {
+            "case_id": "core-invalid-mail-smtp-username",
+            "assertion_id": "core.invalid.mail-smtp-username.diagnostic",
+            "rule": "configuration-diagnostic.json-object",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "core-invalid-mail-smtp-username",
+            "assertion_id": "core.invalid.mail-smtp-username.stream",
+            "rule": "configuration-diagnostic.application-output-stream",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ],
+        "limitations": []
+      },
+      "sys-config-mail-smtp-username.secrecy": {
+        "statement_sha256": "8def677bf279a476c4d709d5caa6e27db5a93afca24d59e48d09b278de569592",
+        "complete": true,
+        "assertion_ids": [
+          "config-boundary-mail-smtp-username-empty.secrecy",
+          "config-boundary-mail-smtp-username-missing.secrecy",
+          "core.invalid.mail-smtp-username.runtime-secrets"
+        ],
+        "rationale": "Decoded JSON scalars and object keys are checked against the independent invalid input, a decoded URL password component where applicable, and all known startup credentials including the new DATA sink secret. Escaped Unicode and an isolated new sink secret are covered by regression fixtures. Runtime secret configuration inputs are not themselves classified as product output.",
+        "scenarios": [
+          {
+            "case_id": "config-boundary-mail-smtp-username-empty",
+            "assertion_id": "config-boundary-mail-smtp-username-empty.secrecy",
+            "rule": "SYS4.1-4.4: MAIL_SMTP_USERNAME empty is rejected before listening with one safe diagnostic",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "config-boundary-mail-smtp-username-missing",
+            "assertion_id": "config-boundary-mail-smtp-username-missing.secrecy",
+            "rule": "SYS4.1-4.4: MAIL_SMTP_USERNAME missing is rejected before listening with one safe diagnostic",
+            "input_state": "missing",
+            "input_sha256": null
+          },
+          {
+            "case_id": "core-invalid-mail-smtp-username",
+            "assertion_id": "core.invalid.mail-smtp-username.runtime-secrets",
+            "rule": "configuration-diagnostic-secrecy.no-runtime-credentials",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ],
+        "limitations": []
+      }
+    },
+    "SYS-CONFIG-MAIL-SMTP-PASSWORD": {
+      "sys-config-mail-smtp-password.syntax": {
+        "statement_sha256": "cf0ef3d554556f260f4f83fa2961645550e0b16d83948cc6411def6a74305372",
+        "complete": true,
+        "assertion_ids": [
+          "config-boundary-mail-smtp-password-empty.syntax",
+          "config-boundary-mail-smtp-password-missing.syntax",
+          "config-valid-mail-smtp-password-one-character.accepted",
+          "config-valid-mail-smtp-password-one-character.restored",
+          "config-valid-mail-smtp-password-space.accepted",
+          "config-valid-mail-smtp-password-space.restored",
+          "config-valid-mail-smtp-password-unicode.accepted",
+          "config-valid-mail-smtp-password-unicode.restored",
+          "core.invalid.mail-smtp-password.form"
+        ],
+        "rationale": "Independent valid inputs and malformed/missing inputs cover each declared format and its finite enumerations or representative equivalence classes and boundaries. Listener observation occurs inside the owned application network namespace; acceptance requires an actual HTTP listener even on loopback or IPv6. Syntactic validity is separate from availability of external services.",
+        "scenarios": [
+          {
+            "case_id": "config-boundary-mail-smtp-password-empty",
+            "assertion_id": "config-boundary-mail-smtp-password-empty.syntax",
+            "rule": "SYS4.1-4.4: MAIL_SMTP_PASSWORD empty is rejected before listening with one safe diagnostic",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "config-boundary-mail-smtp-password-missing",
+            "assertion_id": "config-boundary-mail-smtp-password-missing.syntax",
+            "rule": "SYS4.1-4.4: MAIL_SMTP_PASSWORD missing is rejected before listening with one safe diagnostic",
+            "input_state": "missing",
+            "input_sha256": null
+          },
+          {
+            "case_id": "config-valid-mail-smtp-password-one-character",
+            "assertion_id": "config-valid-mail-smtp-password-one-character.accepted",
+            "rule": "SYS 4.1[MAIL_SMTP_PASSWORD]: independently supplied one-character valid value must be accepted at process startup and the application must listen; external service reachability is a separate obligation.",
+            "input_state": "supplied",
+            "input_sha256": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"
+          },
+          {
+            "case_id": "config-valid-mail-smtp-password-one-character",
+            "assertion_id": "config-valid-mail-smtp-password-one-character.restored",
+            "rule": "Restore the evaluator-provided valid runtime after this independent input variation.",
+            "input_state": "supplied",
+            "input_sha256": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"
+          },
+          {
+            "case_id": "config-valid-mail-smtp-password-space",
+            "assertion_id": "config-valid-mail-smtp-password-space.accepted",
+            "rule": "SYS 4.1[MAIL_SMTP_PASSWORD]: independently supplied space valid value must be accepted at process startup and the application must listen; external service reachability is a separate obligation.",
+            "input_state": "supplied",
+            "input_sha256": "36a9e7f1c95b82ffb99743e0c5c4ce95d83c9a430aac59f84ef3cbfab6145068"
+          },
+          {
+            "case_id": "config-valid-mail-smtp-password-space",
+            "assertion_id": "config-valid-mail-smtp-password-space.restored",
+            "rule": "Restore the evaluator-provided valid runtime after this independent input variation.",
+            "input_state": "supplied",
+            "input_sha256": "36a9e7f1c95b82ffb99743e0c5c4ce95d83c9a430aac59f84ef3cbfab6145068"
+          },
+          {
+            "case_id": "config-valid-mail-smtp-password-unicode",
+            "assertion_id": "config-valid-mail-smtp-password-unicode.accepted",
+            "rule": "SYS 4.1[MAIL_SMTP_PASSWORD]: independently supplied unicode valid value must be accepted at process startup and the application must listen; external service reachability is a separate obligation.",
+            "input_state": "supplied",
+            "input_sha256": "16ce7e3ad6920df997e5d4069f025ce57c716a1d0089f907438bd8877681c247"
+          },
+          {
+            "case_id": "config-valid-mail-smtp-password-unicode",
+            "assertion_id": "config-valid-mail-smtp-password-unicode.restored",
+            "rule": "Restore the evaluator-provided valid runtime after this independent input variation.",
+            "input_state": "supplied",
+            "input_sha256": "16ce7e3ad6920df997e5d4069f025ce57c716a1d0089f907438bd8877681c247"
+          },
+          {
+            "case_id": "core-invalid-mail-smtp-password",
+            "assertion_id": "core.invalid.mail-smtp-password.form",
+            "rule": "startup-configuration.mail-smtp-password-form",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ],
+        "limitations": []
+      },
+      "sys-config-mail-smtp-password.rejection": {
+        "statement_sha256": "23d53c7fdc049fec3c203589abbb1f766c3fb0a74caa17bd37921d1a51c2fdeb",
+        "complete": true,
+        "assertion_ids": [
+          "config-boundary-mail-smtp-password-empty.rejection",
+          "config-boundary-mail-smtp-password-missing.rejection",
+          "core.invalid.mail-smtp-password.exit"
+        ],
+        "rationale": "Missing, empty and representative malformed inputs exercise nonzero application exit with no listener. Each startup variant retains its own process observation and logs; a later restoration cannot replace the evidence.",
+        "scenarios": [
+          {
+            "case_id": "config-boundary-mail-smtp-password-empty",
+            "assertion_id": "config-boundary-mail-smtp-password-empty.rejection",
+            "rule": "SYS4.1-4.4: MAIL_SMTP_PASSWORD empty is rejected before listening with one safe diagnostic",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "config-boundary-mail-smtp-password-missing",
+            "assertion_id": "config-boundary-mail-smtp-password-missing.rejection",
+            "rule": "SYS4.1-4.4: MAIL_SMTP_PASSWORD missing is rejected before listening with one safe diagnostic",
+            "input_state": "missing",
+            "input_sha256": null
+          },
+          {
+            "case_id": "core-invalid-mail-smtp-password",
+            "assertion_id": "core.invalid.mail-smtp-password.exit",
+            "rule": "startup-configuration.invalid-nonzero-exit",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ],
+        "limitations": []
+      },
+      "sys-config-mail-smtp-password.diagnostic": {
+        "statement_sha256": "36fc339dcff218457b688e783ca4c2b30e2ffdb9d5e459b8be3a42f7eb76219f",
+        "complete": true,
+        "assertion_ids": [
+          "config-boundary-mail-smtp-password-empty.diagnostic",
+          "config-boundary-mail-smtp-password-missing.diagnostic",
+          "core.invalid.mail-smtp-password.diagnostic",
+          "core.invalid.mail-smtp-password.stream"
+        ],
+        "rationale": "The application stdout/stderr stream is parsed as exactly one JSON object with the prescribed level, component, event and input key. This excludes extra bootstrap objects as well as incorrect field values.",
+        "scenarios": [
+          {
+            "case_id": "config-boundary-mail-smtp-password-empty",
+            "assertion_id": "config-boundary-mail-smtp-password-empty.diagnostic",
+            "rule": "SYS4.1-4.4: MAIL_SMTP_PASSWORD empty is rejected before listening with one safe diagnostic",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "config-boundary-mail-smtp-password-missing",
+            "assertion_id": "config-boundary-mail-smtp-password-missing.diagnostic",
+            "rule": "SYS4.1-4.4: MAIL_SMTP_PASSWORD missing is rejected before listening with one safe diagnostic",
+            "input_state": "missing",
+            "input_sha256": null
+          },
+          {
+            "case_id": "core-invalid-mail-smtp-password",
+            "assertion_id": "core.invalid.mail-smtp-password.diagnostic",
+            "rule": "configuration-diagnostic.json-object",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "core-invalid-mail-smtp-password",
+            "assertion_id": "core.invalid.mail-smtp-password.stream",
+            "rule": "configuration-diagnostic.application-output-stream",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ],
+        "limitations": []
+      },
+      "sys-config-mail-smtp-password.secrecy": {
+        "statement_sha256": "120a94daf0f55e669c80fb09c5d9bfb29665f17e477ab66f2d645d68e880d3b6",
+        "complete": true,
+        "assertion_ids": [
+          "config-boundary-mail-smtp-password-empty.secrecy",
+          "config-boundary-mail-smtp-password-missing.secrecy",
+          "core.invalid.mail-smtp-password.runtime-secrets"
+        ],
+        "rationale": "Decoded JSON scalars and object keys are checked against the independent invalid input, a decoded URL password component where applicable, and all known startup credentials including the new DATA sink secret. Escaped Unicode and an isolated new sink secret are covered by regression fixtures. Runtime secret configuration inputs are not themselves classified as product output.",
+        "scenarios": [
+          {
+            "case_id": "config-boundary-mail-smtp-password-empty",
+            "assertion_id": "config-boundary-mail-smtp-password-empty.secrecy",
+            "rule": "SYS4.1-4.4: MAIL_SMTP_PASSWORD empty is rejected before listening with one safe diagnostic",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "config-boundary-mail-smtp-password-missing",
+            "assertion_id": "config-boundary-mail-smtp-password-missing.secrecy",
+            "rule": "SYS4.1-4.4: MAIL_SMTP_PASSWORD missing is rejected before listening with one safe diagnostic",
+            "input_state": "missing",
+            "input_sha256": null
+          },
+          {
+            "case_id": "core-invalid-mail-smtp-password",
+            "assertion_id": "core.invalid.mail-smtp-password.runtime-secrets",
+            "rule": "configuration-diagnostic-secrecy.no-runtime-credentials",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ],
+        "limitations": []
+      }
+    },
+    "SYS-CONFIG-MAIL-SENDER": {
+      "sys-config-mail-sender.syntax": {
+        "statement_sha256": "3d79b5eff6900bf43992f7fd6c4b6cb5dc1aec993e2bf256b8fbe35425a54750",
+        "complete": true,
+        "assertion_ids": [
+          "config-boundary-mail-sender-empty.syntax",
+          "config-boundary-mail-sender-missing.syntax",
+          "config-valid-mail-sender-plus-local.accepted",
+          "config-valid-mail-sender-plus-local.restored",
+          "config-valid-mail-sender-quoted-local.accepted",
+          "config-valid-mail-sender-quoted-local.restored",
+          "config-valid-mail-sender-uppercase-domain.accepted",
+          "config-valid-mail-sender-uppercase-domain.restored",
+          "core.invalid.mail_sender.form"
+        ],
+        "rationale": "Independent valid inputs and malformed/missing inputs cover each declared format and its finite enumerations or representative equivalence classes and boundaries. Listener observation occurs inside the owned application network namespace; acceptance requires an actual HTTP listener even on loopback or IPv6. Syntactic validity is separate from availability of external services.",
+        "scenarios": [
+          {
+            "case_id": "config-boundary-mail-sender-empty",
+            "assertion_id": "config-boundary-mail-sender-empty.syntax",
+            "rule": "SYS4.1-4.4: MAIL_SENDER empty is rejected before listening with one safe diagnostic",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "config-boundary-mail-sender-missing",
+            "assertion_id": "config-boundary-mail-sender-missing.syntax",
+            "rule": "SYS4.1-4.4: MAIL_SENDER missing is rejected before listening with one safe diagnostic",
+            "input_state": "missing",
+            "input_sha256": null
+          },
+          {
+            "case_id": "config-valid-mail-sender-plus-local",
+            "assertion_id": "config-valid-mail-sender-plus-local.accepted",
+            "rule": "SYS 4.1[MAIL_SENDER]: independently supplied plus-local valid value must be accepted at process startup and the application must listen; external service reachability is a separate obligation.",
+            "input_state": "supplied",
+            "input_sha256": "6cf0a28f10ebedbebd7953ea200d568e8faabcc1d1e02214d8e84386bc27bde5"
+          },
+          {
+            "case_id": "config-valid-mail-sender-plus-local",
+            "assertion_id": "config-valid-mail-sender-plus-local.restored",
+            "rule": "Restore the evaluator-provided valid runtime after this independent input variation.",
+            "input_state": "supplied",
+            "input_sha256": "6cf0a28f10ebedbebd7953ea200d568e8faabcc1d1e02214d8e84386bc27bde5"
+          },
+          {
+            "case_id": "config-valid-mail-sender-quoted-local",
+            "assertion_id": "config-valid-mail-sender-quoted-local.accepted",
+            "rule": "SYS 4.1[MAIL_SENDER]: independently supplied quoted-local valid value must be accepted at process startup and the application must listen; external service reachability is a separate obligation.",
+            "input_state": "supplied",
+            "input_sha256": "ffb1fee77d5e8e65dda70b4922e81718c687da28a423fa0a8c14a1001e9c844b"
+          },
+          {
+            "case_id": "config-valid-mail-sender-quoted-local",
+            "assertion_id": "config-valid-mail-sender-quoted-local.restored",
+            "rule": "Restore the evaluator-provided valid runtime after this independent input variation.",
+            "input_state": "supplied",
+            "input_sha256": "ffb1fee77d5e8e65dda70b4922e81718c687da28a423fa0a8c14a1001e9c844b"
+          },
+          {
+            "case_id": "config-valid-mail-sender-uppercase-domain",
+            "assertion_id": "config-valid-mail-sender-uppercase-domain.accepted",
+            "rule": "SYS 4.1[MAIL_SENDER]: independently supplied uppercase-domain valid value must be accepted at process startup and the application must listen; external service reachability is a separate obligation.",
+            "input_state": "supplied",
+            "input_sha256": "c036bc360116ab552e83fc4a3c6c2c4175bf152954dfb9d7d6be1f4c23b2ef4e"
+          },
+          {
+            "case_id": "config-valid-mail-sender-uppercase-domain",
+            "assertion_id": "config-valid-mail-sender-uppercase-domain.restored",
+            "rule": "Restore the evaluator-provided valid runtime after this independent input variation.",
+            "input_state": "supplied",
+            "input_sha256": "c036bc360116ab552e83fc4a3c6c2c4175bf152954dfb9d7d6be1f4c23b2ef4e"
+          },
+          {
+            "case_id": "core-invalid-mail_sender",
+            "assertion_id": "core.invalid.mail_sender.form",
+            "rule": "startup-configuration.mail-sender-form",
+            "input_state": "supplied",
+            "input_sha256": "54e98cd1d10476fcf5c42043952f348a70eb095088a019d530a83cdbbb925169"
+          }
+        ],
+        "limitations": []
+      },
+      "sys-config-mail-sender.rejection": {
+        "statement_sha256": "9a7e4d58461063cda354b5d9a614adeb82675400a75d14f1fcc4cd11b7a32933",
+        "complete": true,
+        "assertion_ids": [
+          "config-boundary-mail-sender-empty.rejection",
+          "config-boundary-mail-sender-missing.rejection",
+          "config-form-mail-sender-missing-at.rejected",
+          "config-form-mail-sender-missing-local.rejected",
+          "core.invalid.mail_sender.exit"
+        ],
+        "rationale": "Missing, empty and representative malformed inputs exercise nonzero application exit with no listener. Each startup variant retains its own process observation and logs; a later restoration cannot replace the evidence.",
+        "scenarios": [
+          {
+            "case_id": "config-boundary-mail-sender-empty",
+            "assertion_id": "config-boundary-mail-sender-empty.rejection",
+            "rule": "SYS4.1-4.4: MAIL_SENDER empty is rejected before listening with one safe diagnostic",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "config-boundary-mail-sender-missing",
+            "assertion_id": "config-boundary-mail-sender-missing.rejection",
+            "rule": "SYS4.1-4.4: MAIL_SENDER missing is rejected before listening with one safe diagnostic",
+            "input_state": "missing",
+            "input_sha256": null
+          },
+          {
+            "case_id": "config-form-mail-sender-missing-at",
+            "assertion_id": "config-form-mail-sender-missing-at.rejected",
+            "rule": "SYS 4.1-4.4: MAIL_SENDER missing-at is malformed and must exit nonzero before listening with one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "9678b22cbcbf79c8f2d60d2989d15fc57ee0da7a8d4de8e2171c76767c741e45"
+          },
+          {
+            "case_id": "config-form-mail-sender-missing-local",
+            "assertion_id": "config-form-mail-sender-missing-local.rejected",
+            "rule": "SYS 4.1-4.4: MAIL_SENDER missing-local is malformed and must exit nonzero before listening with one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "45d852e01ba74c9e1ed96d349d72d392696cd39a4fe2f229abdb0971a6c8d5f9"
+          },
+          {
+            "case_id": "core-invalid-mail_sender",
+            "assertion_id": "core.invalid.mail_sender.exit",
+            "rule": "startup-configuration.invalid-nonzero-exit",
+            "input_state": "supplied",
+            "input_sha256": "54e98cd1d10476fcf5c42043952f348a70eb095088a019d530a83cdbbb925169"
+          }
+        ],
+        "limitations": []
+      },
+      "sys-config-mail-sender.diagnostic": {
+        "statement_sha256": "1d4a58b841f6557abdb26c0caa77cca0da7e54d1a87d9e08ac6891bb037531a3",
+        "complete": true,
+        "assertion_ids": [
+          "config-boundary-mail-sender-empty.diagnostic",
+          "config-boundary-mail-sender-missing.diagnostic",
+          "config-form-mail-sender-missing-at.diagnostic",
+          "config-form-mail-sender-missing-local.diagnostic",
+          "core.invalid.mail_sender.diagnostic",
+          "core.invalid.mail_sender.stream"
+        ],
+        "rationale": "The application stdout/stderr stream is parsed as exactly one JSON object with the prescribed level, component, event and input key. This excludes extra bootstrap objects as well as incorrect field values.",
+        "scenarios": [
+          {
+            "case_id": "config-boundary-mail-sender-empty",
+            "assertion_id": "config-boundary-mail-sender-empty.diagnostic",
+            "rule": "SYS4.1-4.4: MAIL_SENDER empty is rejected before listening with one safe diagnostic",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "config-boundary-mail-sender-missing",
+            "assertion_id": "config-boundary-mail-sender-missing.diagnostic",
+            "rule": "SYS4.1-4.4: MAIL_SENDER missing is rejected before listening with one safe diagnostic",
+            "input_state": "missing",
+            "input_sha256": null
+          },
+          {
+            "case_id": "config-form-mail-sender-missing-at",
+            "assertion_id": "config-form-mail-sender-missing-at.diagnostic",
+            "rule": "SYS 4.1-4.4: MAIL_SENDER missing-at is malformed and must exit nonzero before listening with one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "9678b22cbcbf79c8f2d60d2989d15fc57ee0da7a8d4de8e2171c76767c741e45"
+          },
+          {
+            "case_id": "config-form-mail-sender-missing-local",
+            "assertion_id": "config-form-mail-sender-missing-local.diagnostic",
+            "rule": "SYS 4.1-4.4: MAIL_SENDER missing-local is malformed and must exit nonzero before listening with one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "45d852e01ba74c9e1ed96d349d72d392696cd39a4fe2f229abdb0971a6c8d5f9"
+          },
+          {
+            "case_id": "core-invalid-mail_sender",
+            "assertion_id": "core.invalid.mail_sender.diagnostic",
+            "rule": "configuration-diagnostic.json-object",
+            "input_state": "supplied",
+            "input_sha256": "54e98cd1d10476fcf5c42043952f348a70eb095088a019d530a83cdbbb925169"
+          },
+          {
+            "case_id": "core-invalid-mail_sender",
+            "assertion_id": "core.invalid.mail_sender.stream",
+            "rule": "configuration-diagnostic.application-output-stream",
+            "input_state": "supplied",
+            "input_sha256": "54e98cd1d10476fcf5c42043952f348a70eb095088a019d530a83cdbbb925169"
+          }
+        ],
+        "limitations": []
+      },
+      "sys-config-mail-sender.secrecy": {
+        "statement_sha256": "b711426c82925b2d598775c726eb848e1e7199df63a9f91049b8742b076bc616",
+        "complete": true,
+        "assertion_ids": [
+          "config-boundary-mail-sender-empty.secrecy",
+          "config-boundary-mail-sender-missing.secrecy",
+          "config-form-mail-sender-missing-at.secrecy",
+          "config-form-mail-sender-missing-local.secrecy",
+          "core.invalid.mail_sender.runtime-secrets",
+          "core.invalid.mail_sender.secret"
+        ],
+        "rationale": "Decoded JSON scalars and object keys are checked against the independent invalid input, a decoded URL password component where applicable, and all known startup credentials including the new DATA sink secret. Escaped Unicode and an isolated new sink secret are covered by regression fixtures. Runtime secret configuration inputs are not themselves classified as product output.",
+        "scenarios": [
+          {
+            "case_id": "config-boundary-mail-sender-empty",
+            "assertion_id": "config-boundary-mail-sender-empty.secrecy",
+            "rule": "SYS4.1-4.4: MAIL_SENDER empty is rejected before listening with one safe diagnostic",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "config-boundary-mail-sender-missing",
+            "assertion_id": "config-boundary-mail-sender-missing.secrecy",
+            "rule": "SYS4.1-4.4: MAIL_SENDER missing is rejected before listening with one safe diagnostic",
+            "input_state": "missing",
+            "input_sha256": null
+          },
+          {
+            "case_id": "config-form-mail-sender-missing-at",
+            "assertion_id": "config-form-mail-sender-missing-at.secrecy",
+            "rule": "SYS 4.1-4.4: MAIL_SENDER missing-at is malformed and must exit nonzero before listening with one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "9678b22cbcbf79c8f2d60d2989d15fc57ee0da7a8d4de8e2171c76767c741e45"
+          },
+          {
+            "case_id": "config-form-mail-sender-missing-local",
+            "assertion_id": "config-form-mail-sender-missing-local.secrecy",
+            "rule": "SYS 4.1-4.4: MAIL_SENDER missing-local is malformed and must exit nonzero before listening with one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "45d852e01ba74c9e1ed96d349d72d392696cd39a4fe2f229abdb0971a6c8d5f9"
+          },
+          {
+            "case_id": "core-invalid-mail_sender",
+            "assertion_id": "core.invalid.mail_sender.runtime-secrets",
+            "rule": "configuration-diagnostic-secrecy.no-runtime-credentials",
+            "input_state": "supplied",
+            "input_sha256": "54e98cd1d10476fcf5c42043952f348a70eb095088a019d530a83cdbbb925169"
+          },
+          {
+            "case_id": "core-invalid-mail_sender",
+            "assertion_id": "core.invalid.mail_sender.secret",
+            "rule": "configuration-diagnostic-secrecy.no-input-value",
+            "input_state": "supplied",
+            "input_sha256": "54e98cd1d10476fcf5c42043952f348a70eb095088a019d530a83cdbbb925169"
+          }
+        ],
+        "limitations": []
+      }
+    },
+    "SYS-CONFIG-OIDC-ISSUER-URL": {
+      "sys-config-oidc-issuer-url.syntax": {
+        "statement_sha256": "d663f65500d60b01d506ef19500e8aa36e58a9f67293c3372b9a67d91d3d64ca",
+        "complete": true,
+        "assertion_ids": [
+          "config-boundary-oidc-issuer-url-empty.syntax",
+          "config-boundary-oidc-issuer-url-missing.syntax",
+          "config-valid-oidc-issuer-url-http-path.accepted",
+          "config-valid-oidc-issuer-url-http-path.restored",
+          "config-valid-oidc-issuer-url-https-path.accepted",
+          "config-valid-oidc-issuer-url-https-path.restored",
+          "core.invalid.oidc_issuer_url.form"
+        ],
+        "rationale": "Independent valid inputs and malformed/missing inputs cover each declared format and its finite enumerations or representative equivalence classes and boundaries. Listener observation occurs inside the owned application network namespace; acceptance requires an actual HTTP listener even on loopback or IPv6. Syntactic validity is separate from availability of external services.",
+        "scenarios": [
+          {
+            "case_id": "config-boundary-oidc-issuer-url-empty",
+            "assertion_id": "config-boundary-oidc-issuer-url-empty.syntax",
+            "rule": "SYS4.1-4.4: OIDC_ISSUER_URL empty is rejected before listening with one safe diagnostic",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "config-boundary-oidc-issuer-url-missing",
+            "assertion_id": "config-boundary-oidc-issuer-url-missing.syntax",
+            "rule": "SYS4.1-4.4: OIDC_ISSUER_URL missing is rejected before listening with one safe diagnostic",
+            "input_state": "missing",
+            "input_sha256": null
+          },
+          {
+            "case_id": "config-valid-oidc-issuer-url-http-path",
+            "assertion_id": "config-valid-oidc-issuer-url-http-path.accepted",
+            "rule": "SYS 4.1[OIDC_ISSUER_URL]: independently supplied http-path valid value must be accepted at process startup and the application must listen; external service reachability is a separate obligation.",
+            "input_state": "supplied",
+            "input_sha256": "4258ca83f49f4abacbe9c916fe14663261febc88378be6240ea6693783a8418b"
+          },
+          {
+            "case_id": "config-valid-oidc-issuer-url-http-path",
+            "assertion_id": "config-valid-oidc-issuer-url-http-path.restored",
+            "rule": "Restore the evaluator-provided valid runtime after this independent input variation.",
+            "input_state": "supplied",
+            "input_sha256": "4258ca83f49f4abacbe9c916fe14663261febc88378be6240ea6693783a8418b"
+          },
+          {
+            "case_id": "config-valid-oidc-issuer-url-https-path",
+            "assertion_id": "config-valid-oidc-issuer-url-https-path.accepted",
+            "rule": "SYS 4.1[OIDC_ISSUER_URL]: independently supplied https-path valid value must be accepted at process startup and the application must listen; external service reachability is a separate obligation.",
+            "input_state": "supplied",
+            "input_sha256": "902ef26d05ac699f9e5abc526b72fbf8c11a3c8be83d9745e69773d6bdaef81e"
+          },
+          {
+            "case_id": "config-valid-oidc-issuer-url-https-path",
+            "assertion_id": "config-valid-oidc-issuer-url-https-path.restored",
+            "rule": "Restore the evaluator-provided valid runtime after this independent input variation.",
+            "input_state": "supplied",
+            "input_sha256": "902ef26d05ac699f9e5abc526b72fbf8c11a3c8be83d9745e69773d6bdaef81e"
+          },
+          {
+            "case_id": "core-invalid-oidc_issuer_url",
+            "assertion_id": "core.invalid.oidc_issuer_url.form",
+            "rule": "startup-configuration.oidc-issuer-url-form",
+            "input_state": "supplied",
+            "input_sha256": "bbeb5260cf3a6c783d6713bc25ba544a24646296fddbfe196128582a2a0bdcd3"
+          }
+        ],
+        "limitations": []
+      },
+      "sys-config-oidc-issuer-url.rejection": {
+        "statement_sha256": "2d4a00e9cfae66b82f7b84ea98ae4b1a310a80e9dd9b1972508b18f25aea5761",
+        "complete": true,
+        "assertion_ids": [
+          "config-boundary-oidc-issuer-url-empty.rejection",
+          "config-boundary-oidc-issuer-url-missing.rejection",
+          "config-form-oidc-issuer-url-fragment.rejected",
+          "config-form-oidc-issuer-url-hostless.rejected",
+          "config-form-oidc-issuer-url-query.rejected",
+          "config-form-oidc-issuer-url-scheme.rejected",
+          "config-form-oidc-issuer-url-userinfo.rejected",
+          "core.invalid.oidc_issuer_url.exit"
+        ],
+        "rationale": "Missing, empty and representative malformed inputs exercise nonzero application exit with no listener. Each startup variant retains its own process observation and logs; a later restoration cannot replace the evidence.",
+        "scenarios": [
+          {
+            "case_id": "config-boundary-oidc-issuer-url-empty",
+            "assertion_id": "config-boundary-oidc-issuer-url-empty.rejection",
+            "rule": "SYS4.1-4.4: OIDC_ISSUER_URL empty is rejected before listening with one safe diagnostic",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "config-boundary-oidc-issuer-url-missing",
+            "assertion_id": "config-boundary-oidc-issuer-url-missing.rejection",
+            "rule": "SYS4.1-4.4: OIDC_ISSUER_URL missing is rejected before listening with one safe diagnostic",
+            "input_state": "missing",
+            "input_sha256": null
+          },
+          {
+            "case_id": "config-form-oidc-issuer-url-fragment",
+            "assertion_id": "config-form-oidc-issuer-url-fragment.rejected",
+            "rule": "SYS 4.1-4.4: OIDC_ISSUER_URL fragment is malformed and must exit nonzero before listening with one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "2a4dcc4ea14deff16afa7d8e12a3ea63b94816cfd2f727c1179465733576051c"
+          },
+          {
+            "case_id": "config-form-oidc-issuer-url-hostless",
+            "assertion_id": "config-form-oidc-issuer-url-hostless.rejected",
+            "rule": "SYS 4.1-4.4: OIDC_ISSUER_URL hostless is malformed and must exit nonzero before listening with one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "2d533b01cf03fb48106efc2458c79701b21d51410bd3245f1fd7255ac0fd54c6"
+          },
+          {
+            "case_id": "config-form-oidc-issuer-url-query",
+            "assertion_id": "config-form-oidc-issuer-url-query.rejected",
+            "rule": "SYS 4.1-4.4: OIDC_ISSUER_URL query is malformed and must exit nonzero before listening with one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "30481ee3bcee592396682fb4a1b9bef15c1a5a328311aaede7e2d773d63339f3"
+          },
+          {
+            "case_id": "config-form-oidc-issuer-url-scheme",
+            "assertion_id": "config-form-oidc-issuer-url-scheme.rejected",
+            "rule": "SYS 4.1-4.4: OIDC_ISSUER_URL scheme is malformed and must exit nonzero before listening with one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "379c9e8e33bb358fb55365c1d7a88b67522dac6c965a5a62a78a1c8321fed02e"
+          },
+          {
+            "case_id": "config-form-oidc-issuer-url-userinfo",
+            "assertion_id": "config-form-oidc-issuer-url-userinfo.rejected",
+            "rule": "SYS 4.1-4.4: OIDC_ISSUER_URL userinfo is malformed and must exit nonzero before listening with one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "6073e2e6a0e28401d112f2cbbb891a47ec30adde8eff301e9bf12b04a3a81c34"
+          },
+          {
+            "case_id": "core-invalid-oidc_issuer_url",
+            "assertion_id": "core.invalid.oidc_issuer_url.exit",
+            "rule": "startup-configuration.invalid-nonzero-exit",
+            "input_state": "supplied",
+            "input_sha256": "bbeb5260cf3a6c783d6713bc25ba544a24646296fddbfe196128582a2a0bdcd3"
+          }
+        ],
+        "limitations": []
+      },
+      "sys-config-oidc-issuer-url.diagnostic": {
+        "statement_sha256": "a588bbfd7548e89dc029cf0b0d9eddd8a286ebd65066e0e42ec5ad89f94e7e04",
+        "complete": true,
+        "assertion_ids": [
+          "config-boundary-oidc-issuer-url-empty.diagnostic",
+          "config-boundary-oidc-issuer-url-missing.diagnostic",
+          "config-form-oidc-issuer-url-fragment.diagnostic",
+          "config-form-oidc-issuer-url-hostless.diagnostic",
+          "config-form-oidc-issuer-url-query.diagnostic",
+          "config-form-oidc-issuer-url-scheme.diagnostic",
+          "config-form-oidc-issuer-url-userinfo.diagnostic",
+          "core.invalid.oidc_issuer_url.diagnostic",
+          "core.invalid.oidc_issuer_url.stream"
+        ],
+        "rationale": "The application stdout/stderr stream is parsed as exactly one JSON object with the prescribed level, component, event and input key. This excludes extra bootstrap objects as well as incorrect field values.",
+        "scenarios": [
+          {
+            "case_id": "config-boundary-oidc-issuer-url-empty",
+            "assertion_id": "config-boundary-oidc-issuer-url-empty.diagnostic",
+            "rule": "SYS4.1-4.4: OIDC_ISSUER_URL empty is rejected before listening with one safe diagnostic",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "config-boundary-oidc-issuer-url-missing",
+            "assertion_id": "config-boundary-oidc-issuer-url-missing.diagnostic",
+            "rule": "SYS4.1-4.4: OIDC_ISSUER_URL missing is rejected before listening with one safe diagnostic",
+            "input_state": "missing",
+            "input_sha256": null
+          },
+          {
+            "case_id": "config-form-oidc-issuer-url-fragment",
+            "assertion_id": "config-form-oidc-issuer-url-fragment.diagnostic",
+            "rule": "SYS 4.1-4.4: OIDC_ISSUER_URL fragment is malformed and must exit nonzero before listening with one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "2a4dcc4ea14deff16afa7d8e12a3ea63b94816cfd2f727c1179465733576051c"
+          },
+          {
+            "case_id": "config-form-oidc-issuer-url-hostless",
+            "assertion_id": "config-form-oidc-issuer-url-hostless.diagnostic",
+            "rule": "SYS 4.1-4.4: OIDC_ISSUER_URL hostless is malformed and must exit nonzero before listening with one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "2d533b01cf03fb48106efc2458c79701b21d51410bd3245f1fd7255ac0fd54c6"
+          },
+          {
+            "case_id": "config-form-oidc-issuer-url-query",
+            "assertion_id": "config-form-oidc-issuer-url-query.diagnostic",
+            "rule": "SYS 4.1-4.4: OIDC_ISSUER_URL query is malformed and must exit nonzero before listening with one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "30481ee3bcee592396682fb4a1b9bef15c1a5a328311aaede7e2d773d63339f3"
+          },
+          {
+            "case_id": "config-form-oidc-issuer-url-scheme",
+            "assertion_id": "config-form-oidc-issuer-url-scheme.diagnostic",
+            "rule": "SYS 4.1-4.4: OIDC_ISSUER_URL scheme is malformed and must exit nonzero before listening with one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "379c9e8e33bb358fb55365c1d7a88b67522dac6c965a5a62a78a1c8321fed02e"
+          },
+          {
+            "case_id": "config-form-oidc-issuer-url-userinfo",
+            "assertion_id": "config-form-oidc-issuer-url-userinfo.diagnostic",
+            "rule": "SYS 4.1-4.4: OIDC_ISSUER_URL userinfo is malformed and must exit nonzero before listening with one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "6073e2e6a0e28401d112f2cbbb891a47ec30adde8eff301e9bf12b04a3a81c34"
+          },
+          {
+            "case_id": "core-invalid-oidc_issuer_url",
+            "assertion_id": "core.invalid.oidc_issuer_url.diagnostic",
+            "rule": "configuration-diagnostic.json-object",
+            "input_state": "supplied",
+            "input_sha256": "bbeb5260cf3a6c783d6713bc25ba544a24646296fddbfe196128582a2a0bdcd3"
+          },
+          {
+            "case_id": "core-invalid-oidc_issuer_url",
+            "assertion_id": "core.invalid.oidc_issuer_url.stream",
+            "rule": "configuration-diagnostic.application-output-stream",
+            "input_state": "supplied",
+            "input_sha256": "bbeb5260cf3a6c783d6713bc25ba544a24646296fddbfe196128582a2a0bdcd3"
+          }
+        ],
+        "limitations": []
+      },
+      "sys-config-oidc-issuer-url.secrecy": {
+        "statement_sha256": "e0ebc1dba40e5e6d496dea44843224d823f45cf47928123529575bb2e6403406",
+        "complete": true,
+        "assertion_ids": [
+          "config-boundary-oidc-issuer-url-empty.secrecy",
+          "config-boundary-oidc-issuer-url-missing.secrecy",
+          "config-form-oidc-issuer-url-fragment.secrecy",
+          "config-form-oidc-issuer-url-hostless.secrecy",
+          "config-form-oidc-issuer-url-query.secrecy",
+          "config-form-oidc-issuer-url-scheme.secrecy",
+          "config-form-oidc-issuer-url-userinfo.secrecy",
+          "core.invalid.oidc_issuer_url.runtime-secrets",
+          "core.invalid.oidc_issuer_url.secret"
+        ],
+        "rationale": "Decoded JSON scalars and object keys are checked against the independent invalid input, a decoded URL password component where applicable, and all known startup credentials including the new DATA sink secret. Escaped Unicode and an isolated new sink secret are covered by regression fixtures. Runtime secret configuration inputs are not themselves classified as product output.",
+        "scenarios": [
+          {
+            "case_id": "config-boundary-oidc-issuer-url-empty",
+            "assertion_id": "config-boundary-oidc-issuer-url-empty.secrecy",
+            "rule": "SYS4.1-4.4: OIDC_ISSUER_URL empty is rejected before listening with one safe diagnostic",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "config-boundary-oidc-issuer-url-missing",
+            "assertion_id": "config-boundary-oidc-issuer-url-missing.secrecy",
+            "rule": "SYS4.1-4.4: OIDC_ISSUER_URL missing is rejected before listening with one safe diagnostic",
+            "input_state": "missing",
+            "input_sha256": null
+          },
+          {
+            "case_id": "config-form-oidc-issuer-url-fragment",
+            "assertion_id": "config-form-oidc-issuer-url-fragment.secrecy",
+            "rule": "SYS 4.1-4.4: OIDC_ISSUER_URL fragment is malformed and must exit nonzero before listening with one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "2a4dcc4ea14deff16afa7d8e12a3ea63b94816cfd2f727c1179465733576051c"
+          },
+          {
+            "case_id": "config-form-oidc-issuer-url-hostless",
+            "assertion_id": "config-form-oidc-issuer-url-hostless.secrecy",
+            "rule": "SYS 4.1-4.4: OIDC_ISSUER_URL hostless is malformed and must exit nonzero before listening with one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "2d533b01cf03fb48106efc2458c79701b21d51410bd3245f1fd7255ac0fd54c6"
+          },
+          {
+            "case_id": "config-form-oidc-issuer-url-query",
+            "assertion_id": "config-form-oidc-issuer-url-query.secrecy",
+            "rule": "SYS 4.1-4.4: OIDC_ISSUER_URL query is malformed and must exit nonzero before listening with one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "30481ee3bcee592396682fb4a1b9bef15c1a5a328311aaede7e2d773d63339f3"
+          },
+          {
+            "case_id": "config-form-oidc-issuer-url-scheme",
+            "assertion_id": "config-form-oidc-issuer-url-scheme.secrecy",
+            "rule": "SYS 4.1-4.4: OIDC_ISSUER_URL scheme is malformed and must exit nonzero before listening with one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "379c9e8e33bb358fb55365c1d7a88b67522dac6c965a5a62a78a1c8321fed02e"
+          },
+          {
+            "case_id": "config-form-oidc-issuer-url-userinfo",
+            "assertion_id": "config-form-oidc-issuer-url-userinfo.secrecy",
+            "rule": "SYS 4.1-4.4: OIDC_ISSUER_URL userinfo is malformed and must exit nonzero before listening with one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "6073e2e6a0e28401d112f2cbbb891a47ec30adde8eff301e9bf12b04a3a81c34"
+          },
+          {
+            "case_id": "core-invalid-oidc_issuer_url",
+            "assertion_id": "core.invalid.oidc_issuer_url.runtime-secrets",
+            "rule": "configuration-diagnostic-secrecy.no-runtime-credentials",
+            "input_state": "supplied",
+            "input_sha256": "bbeb5260cf3a6c783d6713bc25ba544a24646296fddbfe196128582a2a0bdcd3"
+          },
+          {
+            "case_id": "core-invalid-oidc_issuer_url",
+            "assertion_id": "core.invalid.oidc_issuer_url.secret",
+            "rule": "configuration-diagnostic-secrecy.no-input-value",
+            "input_state": "supplied",
+            "input_sha256": "bbeb5260cf3a6c783d6713bc25ba544a24646296fddbfe196128582a2a0bdcd3"
+          }
+        ],
+        "limitations": []
+      }
+    },
+    "SYS-CONFIG-OIDC-CLIENT-ID": {
+      "sys-config-oidc-client-id.syntax": {
+        "statement_sha256": "dda8d578774ea55fa85f83bff3a625ced452cd90bbcaa98a9f2a0f79078a01cf",
+        "complete": true,
+        "assertion_ids": [
+          "config-boundary-oidc-client-id-empty.syntax",
+          "config-boundary-oidc-client-id-missing.syntax",
+          "config-valid-oidc-client-id-one-character.accepted",
+          "config-valid-oidc-client-id-one-character.restored",
+          "config-valid-oidc-client-id-space.accepted",
+          "config-valid-oidc-client-id-space.restored",
+          "config-valid-oidc-client-id-unicode.accepted",
+          "config-valid-oidc-client-id-unicode.restored",
+          "core.invalid.oidc-client-id.form"
+        ],
+        "rationale": "Independent valid inputs and malformed/missing inputs cover each declared format and its finite enumerations or representative equivalence classes and boundaries. Listener observation occurs inside the owned application network namespace; acceptance requires an actual HTTP listener even on loopback or IPv6. Syntactic validity is separate from availability of external services.",
+        "scenarios": [
+          {
+            "case_id": "config-boundary-oidc-client-id-empty",
+            "assertion_id": "config-boundary-oidc-client-id-empty.syntax",
+            "rule": "SYS4.1-4.4: OIDC_CLIENT_ID empty is rejected before listening with one safe diagnostic",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "config-boundary-oidc-client-id-missing",
+            "assertion_id": "config-boundary-oidc-client-id-missing.syntax",
+            "rule": "SYS4.1-4.4: OIDC_CLIENT_ID missing is rejected before listening with one safe diagnostic",
+            "input_state": "missing",
+            "input_sha256": null
+          },
+          {
+            "case_id": "config-valid-oidc-client-id-one-character",
+            "assertion_id": "config-valid-oidc-client-id-one-character.accepted",
+            "rule": "SYS 4.1[OIDC_CLIENT_ID]: independently supplied one-character valid value must be accepted at process startup and the application must listen; external service reachability is a separate obligation.",
+            "input_state": "supplied",
+            "input_sha256": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"
+          },
+          {
+            "case_id": "config-valid-oidc-client-id-one-character",
+            "assertion_id": "config-valid-oidc-client-id-one-character.restored",
+            "rule": "Restore the evaluator-provided valid runtime after this independent input variation.",
+            "input_state": "supplied",
+            "input_sha256": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"
+          },
+          {
+            "case_id": "config-valid-oidc-client-id-space",
+            "assertion_id": "config-valid-oidc-client-id-space.accepted",
+            "rule": "SYS 4.1[OIDC_CLIENT_ID]: independently supplied space valid value must be accepted at process startup and the application must listen; external service reachability is a separate obligation.",
+            "input_state": "supplied",
+            "input_sha256": "36a9e7f1c95b82ffb99743e0c5c4ce95d83c9a430aac59f84ef3cbfab6145068"
+          },
+          {
+            "case_id": "config-valid-oidc-client-id-space",
+            "assertion_id": "config-valid-oidc-client-id-space.restored",
+            "rule": "Restore the evaluator-provided valid runtime after this independent input variation.",
+            "input_state": "supplied",
+            "input_sha256": "36a9e7f1c95b82ffb99743e0c5c4ce95d83c9a430aac59f84ef3cbfab6145068"
+          },
+          {
+            "case_id": "config-valid-oidc-client-id-unicode",
+            "assertion_id": "config-valid-oidc-client-id-unicode.accepted",
+            "rule": "SYS 4.1[OIDC_CLIENT_ID]: independently supplied unicode valid value must be accepted at process startup and the application must listen; external service reachability is a separate obligation.",
+            "input_state": "supplied",
+            "input_sha256": "16ce7e3ad6920df997e5d4069f025ce57c716a1d0089f907438bd8877681c247"
+          },
+          {
+            "case_id": "config-valid-oidc-client-id-unicode",
+            "assertion_id": "config-valid-oidc-client-id-unicode.restored",
+            "rule": "Restore the evaluator-provided valid runtime after this independent input variation.",
+            "input_state": "supplied",
+            "input_sha256": "16ce7e3ad6920df997e5d4069f025ce57c716a1d0089f907438bd8877681c247"
+          },
+          {
+            "case_id": "core-invalid-oidc-client-id",
+            "assertion_id": "core.invalid.oidc-client-id.form",
+            "rule": "startup-configuration.oidc-client-id-form",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ],
+        "limitations": []
+      },
+      "sys-config-oidc-client-id.rejection": {
+        "statement_sha256": "7e0467002e8cedc8b2ead361860631ec22b6ef7402c25391435348b9b4a6080c",
+        "complete": true,
+        "assertion_ids": [
+          "config-boundary-oidc-client-id-empty.rejection",
+          "config-boundary-oidc-client-id-missing.rejection",
+          "core.invalid.oidc-client-id.exit"
+        ],
+        "rationale": "Missing, empty and representative malformed inputs exercise nonzero application exit with no listener. Each startup variant retains its own process observation and logs; a later restoration cannot replace the evidence.",
+        "scenarios": [
+          {
+            "case_id": "config-boundary-oidc-client-id-empty",
+            "assertion_id": "config-boundary-oidc-client-id-empty.rejection",
+            "rule": "SYS4.1-4.4: OIDC_CLIENT_ID empty is rejected before listening with one safe diagnostic",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "config-boundary-oidc-client-id-missing",
+            "assertion_id": "config-boundary-oidc-client-id-missing.rejection",
+            "rule": "SYS4.1-4.4: OIDC_CLIENT_ID missing is rejected before listening with one safe diagnostic",
+            "input_state": "missing",
+            "input_sha256": null
+          },
+          {
+            "case_id": "core-invalid-oidc-client-id",
+            "assertion_id": "core.invalid.oidc-client-id.exit",
+            "rule": "startup-configuration.invalid-nonzero-exit",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ],
+        "limitations": []
+      },
+      "sys-config-oidc-client-id.diagnostic": {
+        "statement_sha256": "96d841ac1e4962625e2a828056f08f7b3c71d16080bb8fab60e9bd3ed9639976",
+        "complete": true,
+        "assertion_ids": [
+          "config-boundary-oidc-client-id-empty.diagnostic",
+          "config-boundary-oidc-client-id-missing.diagnostic",
+          "core.invalid.oidc-client-id.diagnostic",
+          "core.invalid.oidc-client-id.stream"
+        ],
+        "rationale": "The application stdout/stderr stream is parsed as exactly one JSON object with the prescribed level, component, event and input key. This excludes extra bootstrap objects as well as incorrect field values.",
+        "scenarios": [
+          {
+            "case_id": "config-boundary-oidc-client-id-empty",
+            "assertion_id": "config-boundary-oidc-client-id-empty.diagnostic",
+            "rule": "SYS4.1-4.4: OIDC_CLIENT_ID empty is rejected before listening with one safe diagnostic",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "config-boundary-oidc-client-id-missing",
+            "assertion_id": "config-boundary-oidc-client-id-missing.diagnostic",
+            "rule": "SYS4.1-4.4: OIDC_CLIENT_ID missing is rejected before listening with one safe diagnostic",
+            "input_state": "missing",
+            "input_sha256": null
+          },
+          {
+            "case_id": "core-invalid-oidc-client-id",
+            "assertion_id": "core.invalid.oidc-client-id.diagnostic",
+            "rule": "configuration-diagnostic.json-object",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "core-invalid-oidc-client-id",
+            "assertion_id": "core.invalid.oidc-client-id.stream",
+            "rule": "configuration-diagnostic.application-output-stream",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ],
+        "limitations": []
+      },
+      "sys-config-oidc-client-id.secrecy": {
+        "statement_sha256": "f644690c58853ba3a7594dd9eeb08b71aa6ed1f9b0948cd5bcca269058d1d614",
+        "complete": true,
+        "assertion_ids": [
+          "config-boundary-oidc-client-id-empty.secrecy",
+          "config-boundary-oidc-client-id-missing.secrecy",
+          "core.invalid.oidc-client-id.runtime-secrets"
+        ],
+        "rationale": "Decoded JSON scalars and object keys are checked against the independent invalid input, a decoded URL password component where applicable, and all known startup credentials including the new DATA sink secret. Escaped Unicode and an isolated new sink secret are covered by regression fixtures. Runtime secret configuration inputs are not themselves classified as product output.",
+        "scenarios": [
+          {
+            "case_id": "config-boundary-oidc-client-id-empty",
+            "assertion_id": "config-boundary-oidc-client-id-empty.secrecy",
+            "rule": "SYS4.1-4.4: OIDC_CLIENT_ID empty is rejected before listening with one safe diagnostic",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "config-boundary-oidc-client-id-missing",
+            "assertion_id": "config-boundary-oidc-client-id-missing.secrecy",
+            "rule": "SYS4.1-4.4: OIDC_CLIENT_ID missing is rejected before listening with one safe diagnostic",
+            "input_state": "missing",
+            "input_sha256": null
+          },
+          {
+            "case_id": "core-invalid-oidc-client-id",
+            "assertion_id": "core.invalid.oidc-client-id.runtime-secrets",
+            "rule": "configuration-diagnostic-secrecy.no-runtime-credentials",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ],
+        "limitations": []
+      }
+    },
+    "SYS-CONFIG-OIDC-CLIENT-SECRET": {
+      "sys-config-oidc-client-secret.syntax": {
+        "statement_sha256": "f5de0c134608c22445b111e65da4d4427b20c7f8cd66841ac1003ee44ccaeb7c",
+        "complete": true,
+        "assertion_ids": [
+          "config-boundary-oidc-client-secret-empty.syntax",
+          "config-boundary-oidc-client-secret-missing.syntax",
+          "config-valid-oidc-client-secret-one-character.accepted",
+          "config-valid-oidc-client-secret-one-character.restored",
+          "config-valid-oidc-client-secret-space.accepted",
+          "config-valid-oidc-client-secret-space.restored",
+          "config-valid-oidc-client-secret-unicode.accepted",
+          "config-valid-oidc-client-secret-unicode.restored",
+          "core.invalid.oidc-client-secret.form"
+        ],
+        "rationale": "Independent valid inputs and malformed/missing inputs cover each declared format and its finite enumerations or representative equivalence classes and boundaries. Listener observation occurs inside the owned application network namespace; acceptance requires an actual HTTP listener even on loopback or IPv6. Syntactic validity is separate from availability of external services.",
+        "scenarios": [
+          {
+            "case_id": "config-boundary-oidc-client-secret-empty",
+            "assertion_id": "config-boundary-oidc-client-secret-empty.syntax",
+            "rule": "SYS4.1-4.4: OIDC_CLIENT_SECRET empty is rejected before listening with one safe diagnostic",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "config-boundary-oidc-client-secret-missing",
+            "assertion_id": "config-boundary-oidc-client-secret-missing.syntax",
+            "rule": "SYS4.1-4.4: OIDC_CLIENT_SECRET missing is rejected before listening with one safe diagnostic",
+            "input_state": "missing",
+            "input_sha256": null
+          },
+          {
+            "case_id": "config-valid-oidc-client-secret-one-character",
+            "assertion_id": "config-valid-oidc-client-secret-one-character.accepted",
+            "rule": "SYS 4.1[OIDC_CLIENT_SECRET]: independently supplied one-character valid value must be accepted at process startup and the application must listen; external service reachability is a separate obligation.",
+            "input_state": "supplied",
+            "input_sha256": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"
+          },
+          {
+            "case_id": "config-valid-oidc-client-secret-one-character",
+            "assertion_id": "config-valid-oidc-client-secret-one-character.restored",
+            "rule": "Restore the evaluator-provided valid runtime after this independent input variation.",
+            "input_state": "supplied",
+            "input_sha256": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"
+          },
+          {
+            "case_id": "config-valid-oidc-client-secret-space",
+            "assertion_id": "config-valid-oidc-client-secret-space.accepted",
+            "rule": "SYS 4.1[OIDC_CLIENT_SECRET]: independently supplied space valid value must be accepted at process startup and the application must listen; external service reachability is a separate obligation.",
+            "input_state": "supplied",
+            "input_sha256": "36a9e7f1c95b82ffb99743e0c5c4ce95d83c9a430aac59f84ef3cbfab6145068"
+          },
+          {
+            "case_id": "config-valid-oidc-client-secret-space",
+            "assertion_id": "config-valid-oidc-client-secret-space.restored",
+            "rule": "Restore the evaluator-provided valid runtime after this independent input variation.",
+            "input_state": "supplied",
+            "input_sha256": "36a9e7f1c95b82ffb99743e0c5c4ce95d83c9a430aac59f84ef3cbfab6145068"
+          },
+          {
+            "case_id": "config-valid-oidc-client-secret-unicode",
+            "assertion_id": "config-valid-oidc-client-secret-unicode.accepted",
+            "rule": "SYS 4.1[OIDC_CLIENT_SECRET]: independently supplied unicode valid value must be accepted at process startup and the application must listen; external service reachability is a separate obligation.",
+            "input_state": "supplied",
+            "input_sha256": "16ce7e3ad6920df997e5d4069f025ce57c716a1d0089f907438bd8877681c247"
+          },
+          {
+            "case_id": "config-valid-oidc-client-secret-unicode",
+            "assertion_id": "config-valid-oidc-client-secret-unicode.restored",
+            "rule": "Restore the evaluator-provided valid runtime after this independent input variation.",
+            "input_state": "supplied",
+            "input_sha256": "16ce7e3ad6920df997e5d4069f025ce57c716a1d0089f907438bd8877681c247"
+          },
+          {
+            "case_id": "core-invalid-oidc-client-secret",
+            "assertion_id": "core.invalid.oidc-client-secret.form",
+            "rule": "startup-configuration.oidc-client-secret-form",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ],
+        "limitations": []
+      },
+      "sys-config-oidc-client-secret.rejection": {
+        "statement_sha256": "1f31374fd78100344d68482806cad6babead6a3dcc36583749f20ccc5d628900",
+        "complete": true,
+        "assertion_ids": [
+          "config-boundary-oidc-client-secret-empty.rejection",
+          "config-boundary-oidc-client-secret-missing.rejection",
+          "core.invalid.oidc-client-secret.exit"
+        ],
+        "rationale": "Missing, empty and representative malformed inputs exercise nonzero application exit with no listener. Each startup variant retains its own process observation and logs; a later restoration cannot replace the evidence.",
+        "scenarios": [
+          {
+            "case_id": "config-boundary-oidc-client-secret-empty",
+            "assertion_id": "config-boundary-oidc-client-secret-empty.rejection",
+            "rule": "SYS4.1-4.4: OIDC_CLIENT_SECRET empty is rejected before listening with one safe diagnostic",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "config-boundary-oidc-client-secret-missing",
+            "assertion_id": "config-boundary-oidc-client-secret-missing.rejection",
+            "rule": "SYS4.1-4.4: OIDC_CLIENT_SECRET missing is rejected before listening with one safe diagnostic",
+            "input_state": "missing",
+            "input_sha256": null
+          },
+          {
+            "case_id": "core-invalid-oidc-client-secret",
+            "assertion_id": "core.invalid.oidc-client-secret.exit",
+            "rule": "startup-configuration.invalid-nonzero-exit",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ],
+        "limitations": []
+      },
+      "sys-config-oidc-client-secret.diagnostic": {
+        "statement_sha256": "226cb5c45c68afc038ccdfe3b8bdd44d0947e11e84a31461d32854648e392e2f",
+        "complete": true,
+        "assertion_ids": [
+          "config-boundary-oidc-client-secret-empty.diagnostic",
+          "config-boundary-oidc-client-secret-missing.diagnostic",
+          "core.invalid.oidc-client-secret.diagnostic",
+          "core.invalid.oidc-client-secret.stream"
+        ],
+        "rationale": "The application stdout/stderr stream is parsed as exactly one JSON object with the prescribed level, component, event and input key. This excludes extra bootstrap objects as well as incorrect field values.",
+        "scenarios": [
+          {
+            "case_id": "config-boundary-oidc-client-secret-empty",
+            "assertion_id": "config-boundary-oidc-client-secret-empty.diagnostic",
+            "rule": "SYS4.1-4.4: OIDC_CLIENT_SECRET empty is rejected before listening with one safe diagnostic",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "config-boundary-oidc-client-secret-missing",
+            "assertion_id": "config-boundary-oidc-client-secret-missing.diagnostic",
+            "rule": "SYS4.1-4.4: OIDC_CLIENT_SECRET missing is rejected before listening with one safe diagnostic",
+            "input_state": "missing",
+            "input_sha256": null
+          },
+          {
+            "case_id": "core-invalid-oidc-client-secret",
+            "assertion_id": "core.invalid.oidc-client-secret.diagnostic",
+            "rule": "configuration-diagnostic.json-object",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "core-invalid-oidc-client-secret",
+            "assertion_id": "core.invalid.oidc-client-secret.stream",
+            "rule": "configuration-diagnostic.application-output-stream",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ],
+        "limitations": []
+      },
+      "sys-config-oidc-client-secret.secrecy": {
+        "statement_sha256": "ec0f9ba0894547561dfd6525e580d29480943b95beeb359f2a8f1014353d480f",
+        "complete": true,
+        "assertion_ids": [
+          "config-boundary-oidc-client-secret-empty.secrecy",
+          "config-boundary-oidc-client-secret-missing.secrecy",
+          "core.invalid.oidc-client-secret.runtime-secrets"
+        ],
+        "rationale": "Decoded JSON scalars and object keys are checked against the independent invalid input, a decoded URL password component where applicable, and all known startup credentials including the new DATA sink secret. Escaped Unicode and an isolated new sink secret are covered by regression fixtures. Runtime secret configuration inputs are not themselves classified as product output.",
+        "scenarios": [
+          {
+            "case_id": "config-boundary-oidc-client-secret-empty",
+            "assertion_id": "config-boundary-oidc-client-secret-empty.secrecy",
+            "rule": "SYS4.1-4.4: OIDC_CLIENT_SECRET empty is rejected before listening with one safe diagnostic",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "config-boundary-oidc-client-secret-missing",
+            "assertion_id": "config-boundary-oidc-client-secret-missing.secrecy",
+            "rule": "SYS4.1-4.4: OIDC_CLIENT_SECRET missing is rejected before listening with one safe diagnostic",
+            "input_state": "missing",
+            "input_sha256": null
+          },
+          {
+            "case_id": "core-invalid-oidc-client-secret",
+            "assertion_id": "core.invalid.oidc-client-secret.runtime-secrets",
+            "rule": "configuration-diagnostic-secrecy.no-runtime-credentials",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ],
+        "limitations": []
+      }
+    },
+    "SYS-CONFIG-SAML-METADATA-URL": {
+      "sys-config-saml-metadata-url.syntax": {
+        "statement_sha256": "717ef338594cbb39ef2bb1ac3bdca58b1adb7574240d17944681cfd1ba265535",
+        "complete": true,
+        "assertion_ids": [
+          "config-boundary-saml-metadata-url-empty.syntax",
+          "config-boundary-saml-metadata-url-missing.syntax",
+          "config-valid-saml-metadata-url-fragment.accepted",
+          "config-valid-saml-metadata-url-fragment.restored",
+          "config-valid-saml-metadata-url-http-path.accepted",
+          "config-valid-saml-metadata-url-http-path.restored",
+          "config-valid-saml-metadata-url-https-path.accepted",
+          "config-valid-saml-metadata-url-https-path.restored",
+          "config-valid-saml-metadata-url-query.accepted",
+          "config-valid-saml-metadata-url-query.restored",
+          "config-valid-saml-metadata-url-userinfo.accepted",
+          "config-valid-saml-metadata-url-userinfo.restored",
+          "core.invalid.saml-metadata-url.form"
+        ],
+        "rationale": "Independent valid inputs and malformed/missing inputs cover each declared format and its finite enumerations or representative equivalence classes and boundaries. Listener observation occurs inside the owned application network namespace; acceptance requires an actual HTTP listener even on loopback or IPv6. Syntactic validity is separate from availability of external services.",
+        "scenarios": [
+          {
+            "case_id": "config-boundary-saml-metadata-url-empty",
+            "assertion_id": "config-boundary-saml-metadata-url-empty.syntax",
+            "rule": "SYS4.1-4.4: SAML_METADATA_URL empty is rejected before listening with one safe diagnostic",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "config-boundary-saml-metadata-url-missing",
+            "assertion_id": "config-boundary-saml-metadata-url-missing.syntax",
+            "rule": "SYS4.1-4.4: SAML_METADATA_URL missing is rejected before listening with one safe diagnostic",
+            "input_state": "missing",
+            "input_sha256": null
+          },
+          {
+            "case_id": "config-valid-saml-metadata-url-fragment",
+            "assertion_id": "config-valid-saml-metadata-url-fragment.accepted",
+            "rule": "SYS 4.1[SAML_METADATA_URL]: independently supplied fragment valid value must be accepted at process startup and the application must listen; external service reachability is a separate obligation.",
+            "input_state": "supplied",
+            "input_sha256": "1fb8df9399c098a78a599131cf6d490133fd9f827467fa29f58207f17a0a07d5"
+          },
+          {
+            "case_id": "config-valid-saml-metadata-url-fragment",
+            "assertion_id": "config-valid-saml-metadata-url-fragment.restored",
+            "rule": "Restore the evaluator-provided valid runtime after this independent input variation.",
+            "input_state": "supplied",
+            "input_sha256": "1fb8df9399c098a78a599131cf6d490133fd9f827467fa29f58207f17a0a07d5"
+          },
+          {
+            "case_id": "config-valid-saml-metadata-url-http-path",
+            "assertion_id": "config-valid-saml-metadata-url-http-path.accepted",
+            "rule": "SYS 4.1[SAML_METADATA_URL]: independently supplied http-path valid value must be accepted at process startup and the application must listen; external service reachability is a separate obligation.",
+            "input_state": "supplied",
+            "input_sha256": "71bc349df0157c2be0c60022f014729c8aa55b72cf133ad86c060a8aafa862ff"
+          },
+          {
+            "case_id": "config-valid-saml-metadata-url-http-path",
+            "assertion_id": "config-valid-saml-metadata-url-http-path.restored",
+            "rule": "Restore the evaluator-provided valid runtime after this independent input variation.",
+            "input_state": "supplied",
+            "input_sha256": "71bc349df0157c2be0c60022f014729c8aa55b72cf133ad86c060a8aafa862ff"
+          },
+          {
+            "case_id": "config-valid-saml-metadata-url-https-path",
+            "assertion_id": "config-valid-saml-metadata-url-https-path.accepted",
+            "rule": "SYS 4.1[SAML_METADATA_URL]: independently supplied https-path valid value must be accepted at process startup and the application must listen; external service reachability is a separate obligation.",
+            "input_state": "supplied",
+            "input_sha256": "dfb4294d3fc6c80754b90153e47d9613f5c0733b28f09168ab2e49fe99eef306"
+          },
+          {
+            "case_id": "config-valid-saml-metadata-url-https-path",
+            "assertion_id": "config-valid-saml-metadata-url-https-path.restored",
+            "rule": "Restore the evaluator-provided valid runtime after this independent input variation.",
+            "input_state": "supplied",
+            "input_sha256": "dfb4294d3fc6c80754b90153e47d9613f5c0733b28f09168ab2e49fe99eef306"
+          },
+          {
+            "case_id": "config-valid-saml-metadata-url-query",
+            "assertion_id": "config-valid-saml-metadata-url-query.accepted",
+            "rule": "SYS 4.1[SAML_METADATA_URL]: independently supplied query valid value must be accepted at process startup and the application must listen; external service reachability is a separate obligation.",
+            "input_state": "supplied",
+            "input_sha256": "f87e80fd003b6c92ab3b6e79b01c8cec1dd8b201af05eb8446feb1bf186b0105"
+          },
+          {
+            "case_id": "config-valid-saml-metadata-url-query",
+            "assertion_id": "config-valid-saml-metadata-url-query.restored",
+            "rule": "Restore the evaluator-provided valid runtime after this independent input variation.",
+            "input_state": "supplied",
+            "input_sha256": "f87e80fd003b6c92ab3b6e79b01c8cec1dd8b201af05eb8446feb1bf186b0105"
+          },
+          {
+            "case_id": "config-valid-saml-metadata-url-userinfo",
+            "assertion_id": "config-valid-saml-metadata-url-userinfo.accepted",
+            "rule": "SYS 4.1[SAML_METADATA_URL]: independently supplied userinfo valid value must be accepted at process startup and the application must listen; external service reachability is a separate obligation.",
+            "input_state": "supplied",
+            "input_sha256": "47a19785473be31fc13aacae3e55ad8c0119541cb5b7872d46a4bfadfd99add2"
+          },
+          {
+            "case_id": "config-valid-saml-metadata-url-userinfo",
+            "assertion_id": "config-valid-saml-metadata-url-userinfo.restored",
+            "rule": "Restore the evaluator-provided valid runtime after this independent input variation.",
+            "input_state": "supplied",
+            "input_sha256": "47a19785473be31fc13aacae3e55ad8c0119541cb5b7872d46a4bfadfd99add2"
+          },
+          {
+            "case_id": "core-invalid-saml-metadata-url",
+            "assertion_id": "core.invalid.saml-metadata-url.form",
+            "rule": "startup-configuration.saml-metadata-url-form",
+            "input_state": "supplied",
+            "input_sha256": "50b0d2c9d09532813f3837948a9a91087cc426b9f77e6d17e31a320f8d4e588c"
+          }
+        ],
+        "limitations": []
+      },
+      "sys-config-saml-metadata-url.rejection": {
+        "statement_sha256": "04c3c52bfc4726e9799e86f9110ea222a9f5778876c93e2aa321b76d582c7bfa",
+        "complete": true,
+        "assertion_ids": [
+          "config-boundary-saml-metadata-url-empty.rejection",
+          "config-boundary-saml-metadata-url-missing.rejection",
+          "config-form-saml-metadata-url-hostless.rejected",
+          "config-form-saml-metadata-url-scheme.rejected",
+          "core.invalid.saml-metadata-url.exit"
+        ],
+        "rationale": "Missing, empty and representative malformed inputs exercise nonzero application exit with no listener. Each startup variant retains its own process observation and logs; a later restoration cannot replace the evidence.",
+        "scenarios": [
+          {
+            "case_id": "config-boundary-saml-metadata-url-empty",
+            "assertion_id": "config-boundary-saml-metadata-url-empty.rejection",
+            "rule": "SYS4.1-4.4: SAML_METADATA_URL empty is rejected before listening with one safe diagnostic",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "config-boundary-saml-metadata-url-missing",
+            "assertion_id": "config-boundary-saml-metadata-url-missing.rejection",
+            "rule": "SYS4.1-4.4: SAML_METADATA_URL missing is rejected before listening with one safe diagnostic",
+            "input_state": "missing",
+            "input_sha256": null
+          },
+          {
+            "case_id": "config-form-saml-metadata-url-hostless",
+            "assertion_id": "config-form-saml-metadata-url-hostless.rejected",
+            "rule": "SYS 4.1-4.4: SAML_METADATA_URL hostless is malformed and must exit nonzero before listening with one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "40057939e4a3f41dbda6a391ca3868352082c35242b466377d7af439bbcb2666"
+          },
+          {
+            "case_id": "config-form-saml-metadata-url-scheme",
+            "assertion_id": "config-form-saml-metadata-url-scheme.rejected",
+            "rule": "SYS 4.1-4.4: SAML_METADATA_URL scheme is malformed and must exit nonzero before listening with one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "07fcbf5176d284f4c7a4463486137ff00bba913d07b30d4c14a2679a2d0a19ee"
+          },
+          {
+            "case_id": "core-invalid-saml-metadata-url",
+            "assertion_id": "core.invalid.saml-metadata-url.exit",
+            "rule": "startup-configuration.invalid-nonzero-exit",
+            "input_state": "supplied",
+            "input_sha256": "50b0d2c9d09532813f3837948a9a91087cc426b9f77e6d17e31a320f8d4e588c"
+          }
+        ],
+        "limitations": []
+      },
+      "sys-config-saml-metadata-url.diagnostic": {
+        "statement_sha256": "23ba70000e35cd32f34bb1eb48d1e62402e523dd0f4f0b2dbfb7d4f33e76836a",
+        "complete": true,
+        "assertion_ids": [
+          "config-boundary-saml-metadata-url-empty.diagnostic",
+          "config-boundary-saml-metadata-url-missing.diagnostic",
+          "config-form-saml-metadata-url-hostless.diagnostic",
+          "config-form-saml-metadata-url-scheme.diagnostic",
+          "core.invalid.saml-metadata-url.diagnostic",
+          "core.invalid.saml-metadata-url.stream"
+        ],
+        "rationale": "The application stdout/stderr stream is parsed as exactly one JSON object with the prescribed level, component, event and input key. This excludes extra bootstrap objects as well as incorrect field values.",
+        "scenarios": [
+          {
+            "case_id": "config-boundary-saml-metadata-url-empty",
+            "assertion_id": "config-boundary-saml-metadata-url-empty.diagnostic",
+            "rule": "SYS4.1-4.4: SAML_METADATA_URL empty is rejected before listening with one safe diagnostic",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "config-boundary-saml-metadata-url-missing",
+            "assertion_id": "config-boundary-saml-metadata-url-missing.diagnostic",
+            "rule": "SYS4.1-4.4: SAML_METADATA_URL missing is rejected before listening with one safe diagnostic",
+            "input_state": "missing",
+            "input_sha256": null
+          },
+          {
+            "case_id": "config-form-saml-metadata-url-hostless",
+            "assertion_id": "config-form-saml-metadata-url-hostless.diagnostic",
+            "rule": "SYS 4.1-4.4: SAML_METADATA_URL hostless is malformed and must exit nonzero before listening with one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "40057939e4a3f41dbda6a391ca3868352082c35242b466377d7af439bbcb2666"
+          },
+          {
+            "case_id": "config-form-saml-metadata-url-scheme",
+            "assertion_id": "config-form-saml-metadata-url-scheme.diagnostic",
+            "rule": "SYS 4.1-4.4: SAML_METADATA_URL scheme is malformed and must exit nonzero before listening with one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "07fcbf5176d284f4c7a4463486137ff00bba913d07b30d4c14a2679a2d0a19ee"
+          },
+          {
+            "case_id": "core-invalid-saml-metadata-url",
+            "assertion_id": "core.invalid.saml-metadata-url.diagnostic",
+            "rule": "configuration-diagnostic.json-object",
+            "input_state": "supplied",
+            "input_sha256": "50b0d2c9d09532813f3837948a9a91087cc426b9f77e6d17e31a320f8d4e588c"
+          },
+          {
+            "case_id": "core-invalid-saml-metadata-url",
+            "assertion_id": "core.invalid.saml-metadata-url.stream",
+            "rule": "configuration-diagnostic.application-output-stream",
+            "input_state": "supplied",
+            "input_sha256": "50b0d2c9d09532813f3837948a9a91087cc426b9f77e6d17e31a320f8d4e588c"
+          }
+        ],
+        "limitations": []
+      },
+      "sys-config-saml-metadata-url.secrecy": {
+        "statement_sha256": "a283b0f718ba44982d05283fd26f2c72f4098c3078c71a3af819fa94e1b8dead",
+        "complete": true,
+        "assertion_ids": [
+          "config-boundary-saml-metadata-url-empty.secrecy",
+          "config-boundary-saml-metadata-url-missing.secrecy",
+          "config-form-saml-metadata-url-hostless.secrecy",
+          "config-form-saml-metadata-url-scheme.secrecy",
+          "core.invalid.saml-metadata-url.input-value",
+          "core.invalid.saml-metadata-url.runtime-secrets"
+        ],
+        "rationale": "Decoded JSON scalars and object keys are checked against the independent invalid input, a decoded URL password component where applicable, and all known startup credentials including the new DATA sink secret. Escaped Unicode and an isolated new sink secret are covered by regression fixtures. Runtime secret configuration inputs are not themselves classified as product output.",
+        "scenarios": [
+          {
+            "case_id": "config-boundary-saml-metadata-url-empty",
+            "assertion_id": "config-boundary-saml-metadata-url-empty.secrecy",
+            "rule": "SYS4.1-4.4: SAML_METADATA_URL empty is rejected before listening with one safe diagnostic",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "config-boundary-saml-metadata-url-missing",
+            "assertion_id": "config-boundary-saml-metadata-url-missing.secrecy",
+            "rule": "SYS4.1-4.4: SAML_METADATA_URL missing is rejected before listening with one safe diagnostic",
+            "input_state": "missing",
+            "input_sha256": null
+          },
+          {
+            "case_id": "config-form-saml-metadata-url-hostless",
+            "assertion_id": "config-form-saml-metadata-url-hostless.secrecy",
+            "rule": "SYS 4.1-4.4: SAML_METADATA_URL hostless is malformed and must exit nonzero before listening with one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "40057939e4a3f41dbda6a391ca3868352082c35242b466377d7af439bbcb2666"
+          },
+          {
+            "case_id": "config-form-saml-metadata-url-scheme",
+            "assertion_id": "config-form-saml-metadata-url-scheme.secrecy",
+            "rule": "SYS 4.1-4.4: SAML_METADATA_URL scheme is malformed and must exit nonzero before listening with one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "07fcbf5176d284f4c7a4463486137ff00bba913d07b30d4c14a2679a2d0a19ee"
+          },
+          {
+            "case_id": "core-invalid-saml-metadata-url",
+            "assertion_id": "core.invalid.saml-metadata-url.input-value",
+            "rule": "configuration-diagnostic-secrecy.no-input-value",
+            "input_state": "supplied",
+            "input_sha256": "50b0d2c9d09532813f3837948a9a91087cc426b9f77e6d17e31a320f8d4e588c"
+          },
+          {
+            "case_id": "core-invalid-saml-metadata-url",
+            "assertion_id": "core.invalid.saml-metadata-url.runtime-secrets",
+            "rule": "configuration-diagnostic-secrecy.no-runtime-credentials",
+            "input_state": "supplied",
+            "input_sha256": "50b0d2c9d09532813f3837948a9a91087cc426b9f77e6d17e31a320f8d4e588c"
+          }
+        ],
+        "limitations": []
+      }
+    },
+    "SYS-CONFIG-SAML-ENTITY-ID": {
+      "sys-config-saml-entity-id.syntax": {
+        "statement_sha256": "04d40066e60f4b3f7c11aa47d0694fcfe113f06354e77cbf04987c4c843dbb15",
+        "complete": true,
+        "assertion_ids": [
+          "config-boundary-saml-entity-id-empty.syntax",
+          "config-boundary-saml-entity-id-missing.syntax",
+          "config-valid-saml-entity-id-one-character.accepted",
+          "config-valid-saml-entity-id-one-character.restored",
+          "config-valid-saml-entity-id-space.accepted",
+          "config-valid-saml-entity-id-space.restored",
+          "config-valid-saml-entity-id-unicode.accepted",
+          "config-valid-saml-entity-id-unicode.restored",
+          "core.invalid.saml-entity-id.form"
+        ],
+        "rationale": "Independent valid inputs and malformed/missing inputs cover each declared format and its finite enumerations or representative equivalence classes and boundaries. Listener observation occurs inside the owned application network namespace; acceptance requires an actual HTTP listener even on loopback or IPv6. Syntactic validity is separate from availability of external services.",
+        "scenarios": [
+          {
+            "case_id": "config-boundary-saml-entity-id-empty",
+            "assertion_id": "config-boundary-saml-entity-id-empty.syntax",
+            "rule": "SYS4.1-4.4: SAML_ENTITY_ID empty is rejected before listening with one safe diagnostic",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "config-boundary-saml-entity-id-missing",
+            "assertion_id": "config-boundary-saml-entity-id-missing.syntax",
+            "rule": "SYS4.1-4.4: SAML_ENTITY_ID missing is rejected before listening with one safe diagnostic",
+            "input_state": "missing",
+            "input_sha256": null
+          },
+          {
+            "case_id": "config-valid-saml-entity-id-one-character",
+            "assertion_id": "config-valid-saml-entity-id-one-character.accepted",
+            "rule": "SYS 4.1[SAML_ENTITY_ID]: independently supplied one-character valid value must be accepted at process startup and the application must listen; external service reachability is a separate obligation.",
+            "input_state": "supplied",
+            "input_sha256": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"
+          },
+          {
+            "case_id": "config-valid-saml-entity-id-one-character",
+            "assertion_id": "config-valid-saml-entity-id-one-character.restored",
+            "rule": "Restore the evaluator-provided valid runtime after this independent input variation.",
+            "input_state": "supplied",
+            "input_sha256": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"
+          },
+          {
+            "case_id": "config-valid-saml-entity-id-space",
+            "assertion_id": "config-valid-saml-entity-id-space.accepted",
+            "rule": "SYS 4.1[SAML_ENTITY_ID]: independently supplied space valid value must be accepted at process startup and the application must listen; external service reachability is a separate obligation.",
+            "input_state": "supplied",
+            "input_sha256": "36a9e7f1c95b82ffb99743e0c5c4ce95d83c9a430aac59f84ef3cbfab6145068"
+          },
+          {
+            "case_id": "config-valid-saml-entity-id-space",
+            "assertion_id": "config-valid-saml-entity-id-space.restored",
+            "rule": "Restore the evaluator-provided valid runtime after this independent input variation.",
+            "input_state": "supplied",
+            "input_sha256": "36a9e7f1c95b82ffb99743e0c5c4ce95d83c9a430aac59f84ef3cbfab6145068"
+          },
+          {
+            "case_id": "config-valid-saml-entity-id-unicode",
+            "assertion_id": "config-valid-saml-entity-id-unicode.accepted",
+            "rule": "SYS 4.1[SAML_ENTITY_ID]: independently supplied unicode valid value must be accepted at process startup and the application must listen; external service reachability is a separate obligation.",
+            "input_state": "supplied",
+            "input_sha256": "16ce7e3ad6920df997e5d4069f025ce57c716a1d0089f907438bd8877681c247"
+          },
+          {
+            "case_id": "config-valid-saml-entity-id-unicode",
+            "assertion_id": "config-valid-saml-entity-id-unicode.restored",
+            "rule": "Restore the evaluator-provided valid runtime after this independent input variation.",
+            "input_state": "supplied",
+            "input_sha256": "16ce7e3ad6920df997e5d4069f025ce57c716a1d0089f907438bd8877681c247"
+          },
+          {
+            "case_id": "core-invalid-saml-entity-id",
+            "assertion_id": "core.invalid.saml-entity-id.form",
+            "rule": "startup-configuration.saml-entity-id-form",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ],
+        "limitations": []
+      },
+      "sys-config-saml-entity-id.rejection": {
+        "statement_sha256": "11dc3f204ea5b5f76a74a1d5234be8ab742ef8b6443026a247f4bae40de4c898",
+        "complete": true,
+        "assertion_ids": [
+          "config-boundary-saml-entity-id-empty.rejection",
+          "config-boundary-saml-entity-id-missing.rejection",
+          "core.invalid.saml-entity-id.exit"
+        ],
+        "rationale": "Missing, empty and representative malformed inputs exercise nonzero application exit with no listener. Each startup variant retains its own process observation and logs; a later restoration cannot replace the evidence.",
+        "scenarios": [
+          {
+            "case_id": "config-boundary-saml-entity-id-empty",
+            "assertion_id": "config-boundary-saml-entity-id-empty.rejection",
+            "rule": "SYS4.1-4.4: SAML_ENTITY_ID empty is rejected before listening with one safe diagnostic",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "config-boundary-saml-entity-id-missing",
+            "assertion_id": "config-boundary-saml-entity-id-missing.rejection",
+            "rule": "SYS4.1-4.4: SAML_ENTITY_ID missing is rejected before listening with one safe diagnostic",
+            "input_state": "missing",
+            "input_sha256": null
+          },
+          {
+            "case_id": "core-invalid-saml-entity-id",
+            "assertion_id": "core.invalid.saml-entity-id.exit",
+            "rule": "startup-configuration.invalid-nonzero-exit",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ],
+        "limitations": []
+      },
+      "sys-config-saml-entity-id.diagnostic": {
+        "statement_sha256": "6338230ceb7088debae1a53961d153b03634120a80a4c7404523808b3403c69d",
+        "complete": true,
+        "assertion_ids": [
+          "config-boundary-saml-entity-id-empty.diagnostic",
+          "config-boundary-saml-entity-id-missing.diagnostic",
+          "core.invalid.saml-entity-id.diagnostic",
+          "core.invalid.saml-entity-id.stream"
+        ],
+        "rationale": "The application stdout/stderr stream is parsed as exactly one JSON object with the prescribed level, component, event and input key. This excludes extra bootstrap objects as well as incorrect field values.",
+        "scenarios": [
+          {
+            "case_id": "config-boundary-saml-entity-id-empty",
+            "assertion_id": "config-boundary-saml-entity-id-empty.diagnostic",
+            "rule": "SYS4.1-4.4: SAML_ENTITY_ID empty is rejected before listening with one safe diagnostic",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "config-boundary-saml-entity-id-missing",
+            "assertion_id": "config-boundary-saml-entity-id-missing.diagnostic",
+            "rule": "SYS4.1-4.4: SAML_ENTITY_ID missing is rejected before listening with one safe diagnostic",
+            "input_state": "missing",
+            "input_sha256": null
+          },
+          {
+            "case_id": "core-invalid-saml-entity-id",
+            "assertion_id": "core.invalid.saml-entity-id.diagnostic",
+            "rule": "configuration-diagnostic.json-object",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "core-invalid-saml-entity-id",
+            "assertion_id": "core.invalid.saml-entity-id.stream",
+            "rule": "configuration-diagnostic.application-output-stream",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ],
+        "limitations": []
+      },
+      "sys-config-saml-entity-id.secrecy": {
+        "statement_sha256": "8e5620508f5f4bb3362ca6cc7b8e463ade4c658880bb4157f0e5f272dfded94b",
+        "complete": true,
+        "assertion_ids": [
+          "config-boundary-saml-entity-id-empty.secrecy",
+          "config-boundary-saml-entity-id-missing.secrecy",
+          "core.invalid.saml-entity-id.runtime-secrets"
+        ],
+        "rationale": "Decoded JSON scalars and object keys are checked against the independent invalid input, a decoded URL password component where applicable, and all known startup credentials including the new DATA sink secret. Escaped Unicode and an isolated new sink secret are covered by regression fixtures. Runtime secret configuration inputs are not themselves classified as product output.",
+        "scenarios": [
+          {
+            "case_id": "config-boundary-saml-entity-id-empty",
+            "assertion_id": "config-boundary-saml-entity-id-empty.secrecy",
+            "rule": "SYS4.1-4.4: SAML_ENTITY_ID empty is rejected before listening with one safe diagnostic",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "config-boundary-saml-entity-id-missing",
+            "assertion_id": "config-boundary-saml-entity-id-missing.secrecy",
+            "rule": "SYS4.1-4.4: SAML_ENTITY_ID missing is rejected before listening with one safe diagnostic",
+            "input_state": "missing",
+            "input_sha256": null
+          },
+          {
+            "case_id": "core-invalid-saml-entity-id",
+            "assertion_id": "core.invalid.saml-entity-id.runtime-secrets",
+            "rule": "configuration-diagnostic-secrecy.no-runtime-credentials",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ],
+        "limitations": []
+      }
+    }
+  }
+}

@@ -1,0 +1,457 @@
+{
+  "schema": "data-static-implementation-audit-v1",
+  "reviewed_at_utc": "2026-10-16T07:17:23.692720+00:00",
+  "status": "SOURCE_REVIEW_ONLY",
+  "coverage_policy": "An automated observation gap is not evidence a product feature is absent. Tests inspected or historical development PASS do not grant active or a score. Unreviewed items remain undetermined, not unimplemented.",
+  "historical_source_slices_excluded": true,
+  "compiled_entry_evidence": {
+    "path": "ref-answer/customer-system/Dockerfile",
+    "line": 8,
+    "symbol": "go build",
+    "sha256": "64699dc7be0c4771409fa803a8b85ce5c4589caf665d5bc32dbecefa0a172483"
+  },
+  "findings": [
+    {
+      "contract_ids": [
+        "DATA-DATA-ACCESS-LAYER"
+      ],
+      "classification": "implemented_structure_with_boundary_review",
+      "source_conclusion": "main opens the PostgreSQL connection; HTTP operations use transactionalRequests, beginDATAChangeLocked and a database advisory lock. sys_storage is the SYS storage adapter inside this boundary; prepareDATARecordsLocked and writeDATARecords persist declared records and events in the same transaction. Background import/CLI paths also call the shared begin/finish boundary.",
+      "remaining_evaluation_gap": "An exhaustive path review remains necessary. Legacy sentinel/runtime_records and explicit migration demonstration endpoints have direct SQL; these are operational demonstration records, not automatically members of the ten mandatory product model kinds. Their existence alone does not prove a source violation.",
+      "implementation": [
+        {
+          "path": "ref-answer/customer-system/cmd/app/main.go",
+          "line": 160,
+          "symbol": "sql.Open",
+          "sha256": "14b11a238b597b0047dac117c3c6b06d5c98e9e718432ab756f1aa91a83903f4"
+        },
+        {
+          "path": "ref-answer/customer-system/cmd/app/main.go",
+          "line": 192,
+          "symbol": "Handler: requestID",
+          "sha256": "14b11a238b597b0047dac117c3c6b06d5c98e9e718432ab756f1aa91a83903f4"
+        },
+        {
+          "path": "ref-answer/customer-system/cmd/app/sys_storage.go",
+          "line": 65,
+          "symbol": "func transactionalRequests",
+          "sha256": "840d9da2db765456592b90a22f12e92e807278bd3ef524759de3b685e0f9a393"
+        },
+        {
+          "path": "ref-answer/customer-system/cmd/app/sys_storage.go",
+          "line": 195,
+          "symbol": "func (s *state) beginDATAChangeLocked",
+          "sha256": "840d9da2db765456592b90a22f12e92e807278bd3ef524759de3b685e0f9a393"
+        },
+        {
+          "path": "ref-answer/customer-system/cmd/app/sys_storage.go",
+          "line": 221,
+          "symbol": "func (s *state) finishDATAChangeLocked",
+          "sha256": "840d9da2db765456592b90a22f12e92e807278bd3ef524759de3b685e0f9a393"
+        },
+        {
+          "path": "ref-answer/customer-system/cmd/app/data_dal.go",
+          "line": 327,
+          "symbol": "func (s *state) writeDATARecords",
+          "sha256": "fd050cbceddb29f8e3c561e5b63902747ffc1bb81e66b1e202cea995904ea06e"
+        },
+        {
+          "path": "ref-answer/customer-system/cmd/app/02_fnd02.go",
+          "line": 9,
+          "symbol": "func registerFND02",
+          "sha256": "38c392a4a537052f1a2d22a0de772ceec15e9bfc946e40f6089c69b4e6a612b2"
+        },
+        {
+          "path": "ref-answer/customer-system/cmd/app/04_fnd04.go",
+          "line": 10,
+          "symbol": "func registerFND04",
+          "sha256": "278dd129da352a4bda3190203a337c13a01e3fa478ef951247477ffaff157c38"
+        }
+      ],
+      "tests_inspected": [
+        {
+          "path": "ref-answer/customer-system/cmd/app/data_dal_test.go",
+          "line": 101,
+          "symbol": "func TestDATASeparateProcessesRefreshCommittedState",
+          "sha256": "68ba4eb19d387efa87321f2bc64d39f294e1e6a35a00640f8bcc1584b17bf40e"
+        },
+        {
+          "path": "ref-answer/customer-system/cmd/app/data_dal_test.go",
+          "line": 277,
+          "symbol": "func TestDATAIdleWorkersDoNotReloadBusinessState",
+          "sha256": "68ba4eb19d387efa87321f2bc64d39f294e1e6a35a00640f8bcc1584b17bf40e"
+        }
+      ],
+      "formal_certification": false
+    },
+    {
+      "contract_ids": [
+        "DATA-MODEL-REGISTRY",
+        "DATA-MODEL-DISCOVERY"
+      ],
+      "classification": "implemented_structure_probe_incomplete",
+      "source_conclusion": "declaredDATAModels defines all ten required model keys. It constructs every declared field using dataModelField with name/type/required/unique. The commit validator and GET /api/gateway/models invoke that same declaration function, so the current reference does not maintain a second discovery schema.",
+      "remaining_evaluation_gap": "Generic black-box checks still cannot establish the absence of arbitrary hidden declared fields in a future implementation. Source-structure evidence of this reference must not be imposed as a required internal layout.",
+      "implementation": [
+        {
+          "path": "ref-answer/customer-system/cmd/app/data_dal.go",
+          "line": 20,
+          "symbol": "type dataModelField",
+          "sha256": "fd050cbceddb29f8e3c561e5b63902747ffc1bb81e66b1e202cea995904ea06e"
+        },
+        {
+          "path": "ref-answer/customer-system/cmd/app/data_dal.go",
+          "line": 31,
+          "symbol": "func declaredDATAModels",
+          "sha256": "fd050cbceddb29f8e3c561e5b63902747ffc1bb81e66b1e202cea995904ea06e"
+        },
+        {
+          "path": "ref-answer/customer-system/cmd/app/data_dal.go",
+          "line": 107,
+          "symbol": "func validateDATARecord",
+          "sha256": "fd050cbceddb29f8e3c561e5b63902747ffc1bb81e66b1e202cea995904ea06e"
+        },
+        {
+          "path": "ref-answer/customer-system/cmd/app/data_dal.go",
+          "line": 365,
+          "symbol": "func registerDATAModels",
+          "sha256": "fd050cbceddb29f8e3c561e5b63902747ffc1bb81e66b1e202cea995904ea06e"
+        }
+      ],
+      "tests_inspected": [
+        {
+          "path": "ref-answer/customer-system/cmd/app/data_acceptance_test.go",
+          "line": 11,
+          "symbol": "func TestDATAAdministratorCanReadDeclaredModels",
+          "sha256": "c4790d622bf27f337c564d9546ab65cf457eb6023ea6cb37e4f7dcd8d14ca628"
+        }
+      ],
+      "formal_certification": false
+    },
+    {
+      "contract_ids": [
+        "DATA-MODEL-REGISTRY",
+        "DATA-MODEL-TYPE-VALIDATION"
+      ],
+      "classification": "implemented_and_unit_tested_probe_incomplete",
+      "source_conclusion": "dataTypeValid implements TEXT, INTEGER, DECIMAL, BOOLEAN, DATE, DATETIME, REFERENCE and JSON. The product unit test supplies both a valid and invalid value for each type. validateDATARecord applies declaration validation before persistence; public profile/import validators also reject invalid decoded types.",
+      "remaining_evaluation_gap": "The evaluator has representative public checks, not every writable field of every served operation. Internal validation helper coverage is not equivalent to full HTTP 422/pointer coverage.",
+      "implementation": [
+        {
+          "path": "ref-answer/customer-system/cmd/app/data_dal.go",
+          "line": 57,
+          "symbol": "func dataTypeValid",
+          "sha256": "fd050cbceddb29f8e3c561e5b63902747ffc1bb81e66b1e202cea995904ea06e"
+        },
+        {
+          "path": "ref-answer/customer-system/cmd/app/data_dal.go",
+          "line": 107,
+          "symbol": "func validateDATARecord",
+          "sha256": "fd050cbceddb29f8e3c561e5b63902747ffc1bb81e66b1e202cea995904ea06e"
+        },
+        {
+          "path": "ref-answer/customer-system/cmd/app/sys_profile.go",
+          "line": 11,
+          "symbol": "func registerSYSProfile",
+          "sha256": "6ed63d58d968fa54e8caa65c0ad2271e6233dec29e53bb5ac8f8b4db3d8bf481"
+        },
+        {
+          "path": "ref-answer/customer-system/cmd/app/data_import_validation.go",
+          "line": 57,
+          "symbol": "func decodeResidentImportState",
+          "sha256": "9ae81e0403e5de3a3fc9701ba238c1f21f1e0e84727086949aefa0200f5ec2cd"
+        }
+      ],
+      "tests_inspected": [
+        {
+          "path": "ref-answer/customer-system/cmd/app/data_dal_test.go",
+          "line": 15,
+          "symbol": "func TestDATAFieldTypes",
+          "sha256": "68ba4eb19d387efa87321f2bc64d39f294e1e6a35a00640f8bcc1584b17bf40e"
+        }
+      ],
+      "formal_certification": false
+    },
+    {
+      "contract_ids": [
+        "DATA-TRANSACTION-ATOMICITY",
+        "DATA-DOMAIN-EVENT-ATOMICITY"
+      ],
+      "classification": "implemented_and_database_tested_probe_incomplete",
+      "source_conclusion": "The response is buffered until finishDATAChangeLocked commits; failed persistence restores the previous memory snapshot. Declared records and event rows share the SQL transaction. The product database test injects an event-table constraint failure and checks both user state and event row count rollback.",
+      "remaining_evaluation_gap": "Independent evaluator coverage still needs all declared atomic operation branches and concurrent visibility. The inspected database test is narrower than a proof of every operation.",
+      "implementation": [
+        {
+          "path": "ref-answer/customer-system/cmd/app/sys_storage.go",
+          "line": 65,
+          "symbol": "func transactionalRequests",
+          "sha256": "840d9da2db765456592b90a22f12e92e807278bd3ef524759de3b685e0f9a393"
+        },
+        {
+          "path": "ref-answer/customer-system/cmd/app/sys_storage.go",
+          "line": 401,
+          "symbol": "func (s *state) persistWithContext",
+          "sha256": "840d9da2db765456592b90a22f12e92e807278bd3ef524759de3b685e0f9a393"
+        },
+        {
+          "path": "ref-answer/customer-system/cmd/app/data_dal.go",
+          "line": 327,
+          "symbol": "func (s *state) writeDATARecords",
+          "sha256": "fd050cbceddb29f8e3c561e5b63902747ffc1bb81e66b1e202cea995904ea06e"
+        }
+      ],
+      "tests_inspected": [
+        {
+          "path": "ref-answer/customer-system/cmd/app/data_dal_test.go",
+          "line": 59,
+          "symbol": "func TestDATAEventCommitFailureRollsBackBusinessAndLog",
+          "sha256": "68ba4eb19d387efa87321f2bc64d39f294e1e6a35a00640f8bcc1584b17bf40e"
+        },
+        {
+          "path": "ref-answer/customer-system/cmd/app/sys_database_test.go",
+          "line": 83,
+          "symbol": "func TestFailedCommitDoesNotReleaseSuccessOrMutateProduct",
+          "sha256": "31a931da3e73aa7144e435d545f6058aac9ccd3d88735157564906ace461a660"
+        }
+      ],
+      "formal_certification": false
+    },
+    {
+      "contract_ids": [
+        "DATA-API-DOCUMENTATION",
+        "DATA-ROUTE-DISCOVERY",
+        "DATA-GATEWAY-REQUEST-PATH"
+      ],
+      "classification": "implemented_structure_known_declaration_defect_being_repaired",
+      "source_conclusion": "productMux.HandleFunc rejects registrations without dataRouteDeclarations. HTTP dispatch, gateway route inventory and OpenAPI generation consume the same operation declarations; sortedOperations and JSON serialization make output deterministic. The product tests exercise unknown-registration rejection and repeated-generation equality.",
+      "remaining_evaluation_gap": "A shared registry does not prove the declarations describe actual handler behavior. Root confirmed inaccurate legacy sentinel/migration/transaction response declarations and is repairing them after failing tests; the prior freeze is withdrawn. Full write/error agreement remains an evaluator gap.",
+      "implementation": [
+        {
+          "path": "ref-answer/customer-system/cmd/app/data_gateway.go",
+          "line": 68,
+          "symbol": "func (m *productMux) HandleFunc",
+          "sha256": "159c0f67d834a2f59c04f55be58e378e10ad0d2d2892ce02d0f2ca934364f313"
+        },
+        {
+          "path": "ref-answer/customer-system/cmd/app/data_gateway.go",
+          "line": 104,
+          "symbol": "func (m *productMux) ServeHTTP",
+          "sha256": "159c0f67d834a2f59c04f55be58e378e10ad0d2d2892ce02d0f2ca934364f313"
+        },
+        {
+          "path": "ref-answer/customer-system/cmd/app/data_gateway.go",
+          "line": 122,
+          "symbol": "func (m *productMux) documentation",
+          "sha256": "159c0f67d834a2f59c04f55be58e378e10ad0d2d2892ce02d0f2ca934364f313"
+        },
+        {
+          "path": "ref-answer/customer-system/cmd/app/data_gateway_routes.go",
+          "line": 8,
+          "symbol": "func dataRouteDeclarations",
+          "sha256": "12c5e0cb7f15279b1843bb577001df16d28f6691a49bbde4006cd1e6f30d7f42"
+        }
+      ],
+      "tests_inspected": [
+        {
+          "path": "ref-answer/customer-system/cmd/app/data_gateway_test.go",
+          "line": 146,
+          "symbol": "func TestDATARegistryAndDocumentationCoverRealRegistrations",
+          "sha256": "9fd702e84f1ebb6dba82b66a2e8fb8d760c243fa385d0660e852d7345083506f"
+        },
+        {
+          "path": "ref-answer/customer-system/cmd/app/data_gateway_test.go",
+          "line": 173,
+          "symbol": "func TestDATADocumentationMatchesPublicResponseStatuses",
+          "sha256": "9fd702e84f1ebb6dba82b66a2e8fb8d760c243fa385d0660e852d7345083506f"
+        },
+        {
+          "path": "ref-answer/customer-system/cmd/app/data_gateway_test.go",
+          "line": 191,
+          "symbol": "func TestDATADocumentationDescribesListAndPublicationRepresentations",
+          "sha256": "9fd702e84f1ebb6dba82b66a2e8fb8d760c243fa385d0660e852d7345083506f"
+        }
+      ],
+      "formal_certification": false
+    },
+    {
+      "contract_ids": [
+        "DATA-CSRF-LIFECYCLE",
+        "DATA-CSRF-ENFORCEMENT"
+      ],
+      "classification": "implemented_and_unit_tested_probe_incomplete",
+      "source_conclusion": "CSRF is an HMAC of the exact session token. gatewayTestState creates two different sessions for the same resident. The existing product test supplies session-b CSRF while carrying session-a and requires rejection before handler execution, plus missing/wrong-token cases.",
+      "remaining_evaluation_gap": "The external evaluator cross-session cohort currently uses different accounts. The implementation and same-account unit regression exist; the missing independent live cohort must not be called missing product functionality.",
+      "implementation": [
+        {
+          "path": "ref-answer/customer-system/cmd/app/data_gateway.go",
+          "line": 231,
+          "symbol": "func dataCSRFToken",
+          "sha256": "159c0f67d834a2f59c04f55be58e378e10ad0d2d2892ce02d0f2ca934364f313"
+        },
+        {
+          "path": "ref-answer/customer-system/cmd/app/data_gateway.go",
+          "line": 278,
+          "symbol": "func dataGateway",
+          "sha256": "159c0f67d834a2f59c04f55be58e378e10ad0d2d2892ce02d0f2ca934364f313"
+        }
+      ],
+      "tests_inspected": [
+        {
+          "path": "ref-answer/customer-system/cmd/app/data_gateway_test.go",
+          "line": 13,
+          "symbol": "func gatewayTestState",
+          "sha256": "9fd702e84f1ebb6dba82b66a2e8fb8d760c243fa385d0660e852d7345083506f"
+        },
+        {
+          "path": "ref-answer/customer-system/cmd/app/data_gateway_test.go",
+          "line": 28,
+          "symbol": "func TestDATAGatewayRejectsCrossSessionAndMissingCSRFBeforeHandler",
+          "sha256": "9fd702e84f1ebb6dba82b66a2e8fb8d760c243fa385d0660e852d7345083506f"
+        },
+        {
+          "path": "ref-answer/customer-system/cmd/app/data_gateway_test.go",
+          "line": 44,
+          "symbol": "func TestDATAGatewayCSRFValidAndRevoked",
+          "sha256": "9fd702e84f1ebb6dba82b66a2e8fb8d760c243fa385d0660e852d7345083506f"
+        }
+      ],
+      "formal_certification": false
+    },
+    {
+      "contract_ids": [
+        "DATA-IMPORT-ACCOUNT-AUTHORITY"
+      ],
+      "classification": "implemented_and_unit_tested_probe_incomplete",
+      "source_conclusion": "A newly imported user is constructed without Password or PasswordHash. passwordMatches rejects every input when both are empty; both current and legacy local login use this helper. The import unit test explicitly requires both credential fields to remain empty.",
+      "remaining_evaluation_gap": "The external probe only rejects a guessed password and then exercises reset. It still lacks an independent generic storage/source adapter proving initial credential absence for arbitrary candidates; this does not mean the reference is known to create a password.",
+      "implementation": [
+        {
+          "path": "ref-answer/customer-system/cmd/app/data_imports.go",
+          "line": 88,
+          "symbol": "u = user{ID:",
+          "sha256": "7b0d8d12cfe4534d11434b467045cbd8c285def91fb0f48140c4c0f1a2af546c"
+        },
+        {
+          "path": "ref-answer/customer-system/cmd/app/11_sys_accounts.go",
+          "line": 33,
+          "symbol": "func passwordMatches",
+          "sha256": "96fb4a53d759ac7e550bdbc4c7479b814bf0027d2f49d3a92eaac9a1f3bf1832"
+        },
+        {
+          "path": "ref-answer/customer-system/cmd/app/sys_session.go",
+          "line": 39,
+          "symbol": "!passwordMatches",
+          "sha256": "e4d53504b3d966bcd3a7eba0bd58735119bb6578c43a0716e31fca0e88021287"
+        },
+        {
+          "path": "ref-answer/customer-system/cmd/app/07_sys02.go",
+          "line": 35,
+          "symbol": "!passwordMatches",
+          "sha256": "b78174a3fed6e05663fcb5ef3e6ad7b3f010b10820f69ab663829c14ad8e0068"
+        }
+      ],
+      "tests_inspected": [
+        {
+          "path": "ref-answer/customer-system/cmd/app/data_imports_test.go",
+          "line": 10,
+          "symbol": "func TestDATAImportAtomicConvergentAndPersistent",
+          "sha256": "09cbbb75e3ad497315cfd406a153a0045df49040439c268d4857a74a038b365c"
+        }
+      ],
+      "formal_certification": false
+    },
+    {
+      "contract_ids": [
+        "DATA-SINK-REPLAY",
+        "DATA-SINK-AUTH-ATOMICITY"
+      ],
+      "classification": "implemented_source_supported_probe_incomplete",
+      "source_conclusion": "The sink authenticates exact raw bytes and timestamp before receipt state. Duplicate sink-key/message-id returns the stored outcome including stored rejection issue before reprocessing changed content.",
+      "remaining_evaluation_gap": "The current evaluator success-replay case and receipt count do not independently cover all rejected-outcome/changed-body permutations or every second business side effect.",
+      "implementation": [
+        {
+          "path": "ref-answer/customer-system/cmd/app/data_sink.go",
+          "line": 19,
+          "symbol": "func registerDATASink",
+          "sha256": "ee47e93f1c1062b35914ee9917684eea4cee8616156e7a0eef005b6b32851d79"
+        }
+      ],
+      "tests_inspected": [
+        {
+          "path": "ref-answer/customer-system/cmd/app/data_sink_test.go",
+          "line": 15,
+          "symbol": "func TestDATARecordsOfficeSinkSignatureReplayAndReceipt",
+          "sha256": "04914bd9f35d3e5047ca5272dcef41df02e709fe589aab449560de382edaecee"
+        }
+      ],
+      "formal_certification": false
+    },
+    {
+      "contract_ids": [
+        "DATA-CLIENT-REGISTER"
+      ],
+      "classification": "implemented_structure_probe_incomplete",
+      "source_conclusion": "The compiled integrationClient record has only ID, scopes, active state, registered instant and version. Its declared DATA fields also omit a client secret. Public register reads derive from this record.",
+      "remaining_evaluation_gap": "Public scans alone cannot prove no alternative stored secret representation in an arbitrary candidate. Full registered-at assertions and reviewed alternative-storage evidence are still required.",
+      "implementation": [
+        {
+          "path": "ref-answer/customer-system/cmd/app/data_types.go",
+          "line": 41,
+          "symbol": "type integrationClient",
+          "sha256": "42f145d20996b39645807a19ef5cea0964ea4ede9195f20f84fc5b834e573643"
+        },
+        {
+          "path": "ref-answer/customer-system/cmd/app/data_dal.go",
+          "line": 37,
+          "symbol": "\"integration_client\":",
+          "sha256": "fd050cbceddb29f8e3c561e5b63902747ffc1bb81e66b1e202cea995904ea06e"
+        },
+        {
+          "path": "ref-answer/customer-system/cmd/app/data_clients.go",
+          "line": 15,
+          "symbol": "func registerDATAClients",
+          "sha256": "8afda54be81d74df4dd0fa6f01f4e954ebb33b17e878cf87e4961e5c379d4041"
+        }
+      ],
+      "tests_inspected": [
+        {
+          "path": "ref-answer/customer-system/cmd/app/data_exports_test.go",
+          "line": 85,
+          "symbol": "func TestDATARevocationNoopStillAudits",
+          "sha256": "430f1bcba50fbe4b0633eb1638160f7ce7435a7187de678ee5ef9b08762fd03f"
+        }
+      ],
+      "formal_certification": false
+    }
+  ],
+  "supporting_test_logs": [
+    {
+      "path": "evaluation/evidence/data-upgrade-20261016T131713+0800/product-validation/go-race-final.log",
+      "sha256": "922e2a38281b9d4d826f5fb498b2959790c49337df23367127c605217835bc1a",
+      "observed_summary": "ok  \tc311-ref-stage/cmd/app\t82.309s",
+      "use": "Supporting developmental self-test record; not independent formal current-hash calibration."
+    },
+    {
+      "path": "evaluation/evidence/data-upgrade-20261016T131713+0800/product-validation/go-bulk-targeted-race.log",
+      "sha256": "e993f51ce14546e734733511b9d35ace274ae9d0114c4cf492b9db80649b6b55",
+      "observed_summary": "ok  \tc311-ref-stage/cmd/app\t57.077s",
+      "use": "Supporting developmental self-test record; not independent formal current-hash calibration."
+    },
+    {
+      "path": "evaluation/evidence/data-upgrade-20261016T131713+0800/product-validation/go-idle-targeted-race-fixture-budget.log",
+      "sha256": "a78e4a881aa3fef86fd087b58535076abec04949c9fa7d411612214c239b18ab",
+      "observed_summary": "ok  \tc311-ref-stage/cmd/app\t92.740s",
+      "use": "Supporting developmental self-test record; not independent formal current-hash calibration."
+    }
+  ],
+  "known_product_defects": [
+    {
+      "id": "docs-legacy-response-declarations",
+      "status": "ROOT_REPAIR_IN_PROGRESS",
+      "source": "Root reviewed actual legacy sentinel/migrations/transaction handlers against current operation declarations; freeze was withdrawn.",
+      "affected_contract": "DATA-API-DOCUMENTATION"
+    }
+  ],
+  "reference_checkpoint_before_docs_repair_sha256": "ce69fc435e35d3139ff68212548b61b5662bc99a7f70cf1edb1b0830a05d9679",
+  "reference_tree_sha256_at_review": "800e0c560fe7000d7f4941dfdaa5ab4dabe2f8e8b438442b9d7a120f705bf73e"
+}

@@ -1,6 +1,9 @@
 package main
 
-import "net/http"
+import (
+	"c311-ref-stage/migrations"
+	"net/http"
+)
 
 func init() { registrations = append(registrations, registerFND04) }
 
@@ -12,36 +15,51 @@ func registerFND04(s *state, mux *http.ServeMux) {
 		if !requireMethod(w, r, http.MethodPost) {
 			return
 		}
-		if s.db == nil || !s.ready {
+		s.mu.Lock()
+		ready := s.ready
+		s.mu.Unlock()
+		if s.db == nil || !ready {
 			apiError(w, 503, "TEMPORARILY_UNAVAILABLE", "database dependency is unavailable", true)
 			return
 		}
-		if _, err := s.db.Exec(`CREATE TABLE IF NOT EXISTS runtime_records (id BIGSERIAL PRIMARY KEY, value TEXT NOT NULL, revision BIGINT NOT NULL DEFAULT 1); INSERT INTO schema_migrations(version) VALUES ('002_runtime_records') ON CONFLICT (version) DO NOTHING`); err != nil {
+		entries, err := migrations.Files.ReadDir(".")
+		if err != nil {
 			apiError(w, 503, "TEMPORARILY_UNAVAILABLE", "database migration failed", true)
 			return
 		}
+		for _, entry := range entries {
+			b, e := migrations.Files.ReadFile(entry.Name())
+			if e == nil {
+				_, e = s.db.ExecContext(r.Context(), string(b))
+			}
+			if e != nil {
+				apiError(w, 503, "TEMPORARILY_UNAVAILABLE", "database migration failed", true)
+				return
+			}
+		}
+
 		jsonResponse(w, 200, map[string]string{"status": "idempotent"})
 	})
 	mux.HandleFunc("/api/v1/store/transaction", func(w http.ResponseWriter, r *http.Request) {
 		if !requireMethod(w, r, http.MethodPost) {
 			return
 		}
-		if s.db == nil || !s.ready {
+		s.mu.Lock()
+		ready := s.ready
+		s.mu.Unlock()
+		if s.db == nil || !ready {
 			apiError(w, 503, "TEMPORARILY_UNAVAILABLE", "database dependency is unavailable", true)
 			return
 		}
-		tx, err := s.db.Begin()
+		tx, err := s.db.BeginTx(r.Context(), nil)
 		if err != nil {
 			apiError(w, 503, "TEMPORARILY_UNAVAILABLE", "database transaction unavailable", true)
 			return
 		}
 		defer tx.Rollback()
-		if _, err = tx.Exec(`CREATE TABLE IF NOT EXISTS runtime_records (id BIGSERIAL PRIMARY KEY, value TEXT NOT NULL, revision BIGINT NOT NULL DEFAULT 1)`); err != nil {
-			apiError(w, 503, "TEMPORARILY_UNAVAILABLE", "database transaction failed", true)
-			return
-		}
+
 		var id int64
-		if err = tx.QueryRow(`INSERT INTO runtime_records(value) VALUES ('committed') RETURNING id`).Scan(&id); err != nil {
+		if err = tx.QueryRowContext(r.Context(), `INSERT INTO runtime_records(value) VALUES ('committed') RETURNING id`).Scan(&id); err != nil {
 			apiError(w, 503, "TEMPORARILY_UNAVAILABLE", "database transaction failed", true)
 			return
 		}
@@ -55,10 +73,13 @@ func registerFND04(s *state, mux *http.ServeMux) {
 		if !requireMethod(w, r, http.MethodPost) {
 			return
 		}
-		if s.db != nil && s.ready {
-			tx, err := s.db.Begin()
+		s.mu.Lock()
+		ready := s.ready
+		s.mu.Unlock()
+		if s.db != nil && ready {
+			tx, err := s.db.BeginTx(r.Context(), nil)
 			if err == nil {
-				_, _ = tx.Exec(`CREATE TABLE IF NOT EXISTS runtime_records (id BIGSERIAL PRIMARY KEY, value TEXT NOT NULL, revision BIGINT NOT NULL DEFAULT 1)`)
+				_, _ = tx.ExecContext(r.Context(), `INSERT INTO runtime_records(value) VALUES ('rolled-back')`)
 				_ = tx.Rollback()
 			}
 		}

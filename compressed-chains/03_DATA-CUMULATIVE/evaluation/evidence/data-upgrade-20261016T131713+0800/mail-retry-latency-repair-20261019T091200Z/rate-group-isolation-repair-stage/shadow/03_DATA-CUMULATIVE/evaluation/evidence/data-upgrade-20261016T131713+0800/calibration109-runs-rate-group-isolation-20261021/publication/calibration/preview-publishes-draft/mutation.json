@@ -1,0 +1,10 @@
+{
+  "patches": [
+    {
+      "path": "cmd/app/sys_content.go",
+      "before": "if operation == \"preview\" {",
+      "after": "if operation == \"preview\" {\n\t\trecord.Published = copyContent(record.Draft)\n\t\ts.putContent(record)\n\t\ts.saveLocked()",
+      "expected_count": 1
+    }
+  ]
+}

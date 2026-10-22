@@ -12,11 +12,15 @@ def canonical(value):
  return subprocess.check_output(['jq','-S','-c','.'],input=(json.dumps(value)+'\n').encode())
 c=read('cases.json');p=read('contract-evaluators.json');m=read('manifest.json');b=read('baseline.json')
 
-for artifact in m.get('evaluator_artifacts_sha256',{}):
- m['evaluator_artifacts_sha256'][artifact]=hashlib.sha256((E/artifact).read_bytes()).hexdigest()
+artifacts=set(m.get('evaluator_artifacts_sha256',{}))
+artifacts.update(str(path.relative_to(E)) for path in (E/'runtime').rglob('*') if path.is_file() and '__pycache__' not in path.parts)
+artifacts.update(['tools/build_projection.py','review/assertion-bindings.json','review/data-supersession.json','review/data-source-manifest.json','review/data-certification-readiness.json','review/data-source-resolutions.json'])
+m['evaluator_artifacts_sha256']={artifact:hashfile(E/artifact) for artifact in sorted(artifacts)}
+m['behavior']='R/acceptance-behavior.md'
+m['input_sources_sha256']=hashfile(E.parent/'input-sources.json')
 m['runner_sha256']=hashfile(E/'run.sh');m['policy_sha256']=hashfile(E / 'config/policy.json');m['contract_evaluators_sha256']=hashfile(E / 'config/contract-evaluators.json')
 content=hashlib.sha256(canonical(c)).hexdigest()
-subset={k:m.get(k) for k in ['case_order','current_cases','inherited_cases','control_cases','contract_scope','runtime','health_path','readiness_path','evaluator_artifacts_sha256']}
+subset={k:m.get(k) for k in ['case_order','current_cases','inherited_cases','control_cases','contract_scope','runtime','health_path','readiness_path','evaluator_artifacts_sha256','input_sources_sha256']}
 pieces=canonical(c)+canonical(subset)+canonical(read('policy.json'))
 fixtures=set();hashfiles=set()
 def walk(v):
@@ -37,7 +41,7 @@ assertions=sorted(set(a for n in p['nodes'] for o in n['observables'] for a in o
 b['assertion_ids']=assertions;b['atomic_assertion_count']=len(assertions);b['control_assertion_ids']=[a['assertion_id'] for a in p['controls']['assertions']]
 b['validation_expectations']={k:[n['contract_id'] for n in p['nodes'] if n['validation_expectations'][role]==value] for k,role,value in [('ref_pass_contract_ids','ref','PASS'),('b_pass_contract_ids','B','PASS'),('b_non_pass_contract_ids','B','NON_PASS'),('b_pass_already_present_contract_ids','B','PASS_ALREADY_PRESENT')]}
 b['contract_inventory']=[{k:n[k] for k in ['contract_id','scope','weight','prerequisites']} | {'observable_ids':[o['observable_id'] for o in n['observables']],'ref_expectation':n['validation_expectations']['ref'],'b_expectation':n['validation_expectations']['B']} for n in p['nodes']]
-b['source_hashes']={'behavior':None,'dag':p['sources']['dag']['sha256']}
+b['source_hashes']={'behavior':p['sources']['behavior']['sha256'] if p['sources'].get('behavior') else None,'dag':p['sources']['dag']['sha256']}
 b['case_inventory']=[{k:x[k] for k in ['id','stage','applies_to']} for x in c['cases']]
 b['binding_note']='Declarative expected inventory refreshed; no reference execution results are inferred.'
 write('manifest.json',m);write('baseline.json',b)

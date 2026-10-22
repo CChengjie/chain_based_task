@@ -1,6 +1,9 @@
 package main
 
-import "testing"
+import (
+	"strings"
+	"testing"
+)
 
 func TestDATAAddedConfiguration(t *testing.T) {
 	t.Setenv("GATEWAY_SINK_SECRET", "minimum-32-character-gateway-secret")
@@ -28,5 +31,22 @@ func TestDATAAddedConfiguration(t *testing.T) {
 		default:
 			t.Setenv(tc.name, "23")
 		}
+	}
+}
+
+func TestDATASinkSecretMinimumCountsCharacters(t *testing.T) {
+	t.Setenv("OAUTH_AUDIENCE", "city-311-crm")
+	t.Setenv("EXPORT_PAGE_SIZE_DEFAULT", "50")
+	for _, tc := range []struct {
+		name, value string
+		valid       bool
+	}{{"ascii31", strings.Repeat("a", 31), false}, {"ascii32", strings.Repeat("a", 32), true}, {"unicode31", strings.Repeat("密", 31), false}, {"unicode32", strings.Repeat("密", 32), true}, {"unicode33", strings.Repeat("密", 33), true}} {
+		t.Run(tc.name, func(t *testing.T) {
+			t.Setenv("GATEWAY_SINK_SECRET", tc.value)
+			got := validateDATAConfig()
+			if (got == "") != tc.valid {
+				t.Fatalf("character limit validity=%v got %q", tc.valid, got)
+			}
+		})
 	}
 }

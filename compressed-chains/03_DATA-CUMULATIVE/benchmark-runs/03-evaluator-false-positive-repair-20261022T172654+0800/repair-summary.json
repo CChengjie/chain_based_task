@@ -1,0 +1,139 @@
+{
+  "status": "VERIFIED_PATCH_NOT_ACTIVATED",
+  "user_decision": "Keep the verified patch; do not run lengthy recalibration.",
+  "fixes": [
+    "Only structurally recognized API operation metadata at specific leaves is excluded from new-secret discovery; known-secret scanning and issuance gates remain in force.",
+    "Authorization credential parsing handles leading/trailing SP and HTAB consistently, including short-value redaction.",
+    "The real fenced-YAML parser reads UTF-8 explicitly under LC_ALL=C and rejects invalid encoding."
+  ],
+  "verification": {
+    "focused_tests": {
+      "status": "PASS",
+      "test_count": 67,
+      "results": [
+        {
+          "script": "test_secret_registry.py",
+          "exit_code": 0,
+          "tests": 35,
+          "seconds": 0.701
+        },
+        {
+          "script": "test_secret_metadata.py",
+          "exit_code": 0,
+          "tests": 13,
+          "seconds": 0.076
+        },
+        {
+          "script": "test_http_secret_binding.py",
+          "exit_code": 0,
+          "tests": 1,
+          "seconds": 0.898
+        },
+        {
+          "script": "test_sentinel_progress.py",
+          "exit_code": 0,
+          "tests": 2,
+          "seconds": 0.085
+        },
+        {
+          "script": "test_redact_values.py",
+          "exit_code": 0,
+          "tests": 3,
+          "seconds": 0.026
+        },
+        {
+          "script": "test_callback_fixture_secrecy.py",
+          "exit_code": 0,
+          "tests": 3,
+          "seconds": 0.142
+        },
+        {
+          "script": "test_configuration_secrecy.py",
+          "exit_code": 0,
+          "tests": 2,
+          "seconds": 0.056
+        },
+        {
+          "script": "test_delivery_yaml_encoding.py",
+          "exit_code": 0,
+          "tests": 8,
+          "seconds": 0.599
+        }
+      ]
+    },
+    "actual_public_document_replay": {
+      "status": "PASS",
+      "public_document_sha256": "958c455a7bcc68a62e5d27a8d8e57f81cb22b7014d9cd5e42f51dbb3905fa88e",
+      "historical_scanner_sha256": "537472038f0c215802264dc87c469226b7e16a40c58fb6868c3926f16d4ca7b9",
+      "historical_hits_whose_public_metadata_registration_is_reproduced": 849,
+      "fresh_public_document_replay": {
+        "before": {
+          "discovered_value_hashes": [
+            "38a32772af1f974033b8fc7dc59e80421793290fbe47aaf6ee758a2f3f0cf029",
+            "473287f8298dba7163a897908958f7c0eae733e25d2e027992ea2edc9bed2fa8",
+            "75e73c4beccd42e1e1a07bde265bfeea8f78458ca4e0574784d1d62a7f30f0a6",
+            "9d9aefba05c63f5ffb78904a95fa9ec922076d8e48f5d0abe8959c8689a929a1"
+          ],
+          "product_hits": 102,
+          "evidence_hits": 102
+        },
+        "after": {
+          "discovered_value_hashes": [],
+          "product_hits": 0,
+          "evidence_hits": 0
+        }
+      },
+      "no_private_historical_registry_read": true,
+      "no_historical_evidence_modified": true,
+      "no_original_score_recomputed": true,
+      "boundary": "Fresh offline replay of the public document only; not a new benchmark result."
+    },
+    "independent_review": "independent-registry-review.json",
+    "yaml_review": "yaml-repair-result.json",
+    "patch_apply_check_exit_code": 0,
+    "live_restoration": {
+      "status": "PASS",
+      "phase": "live restored after user deferred recalibration",
+      "changes_from_before": {
+        "B": [],
+        "ref-answer": [],
+        "ref-answer-cli": [],
+        "R": [],
+        "runtime": [],
+        "annexes": [],
+        "evaluation": []
+      },
+      "candidate_tree_sha256": "4d873cea9e4b9e92b06360fd7502f3b0afdee2a15d43116fde177f83029beda4",
+      "reference_tree_sha256": "af671e533347b3677fcf6d2af3a17d5b4950585c7619c059bcc242199d0b4f97",
+      "evaluator_tree_sha256": "acea60911c5993e70240f712059b61df2ee81251c4b1113fbbca0673f1757ae4",
+      "patch_not_activated": true,
+      "no_docker_go_or_benchmark_started": true,
+      "old_raw_scores_not_recomputed": true
+    },
+    "restored_live_validation": {
+      "status": "PASS",
+      "exit_code": 0,
+      "log": "live-validate-only.log",
+      "log_sha256": "5408a7185b3562d3115bc5255030114633e8d94f40cb1ff81177139e7275a551"
+    }
+  },
+  "patch": "evaluator-fixes.patch",
+  "patch_sha256": "0af288767fa8cd4e82190ea248a4c43788f17da148e047bf7550e68c5cc7da51",
+  "activation_gate": {
+    "status": "DEFERRED_BY_USER",
+    "patched_validation_exit_code": 30,
+    "reason": "Existing calibration executable-source receipts are bound to the original evaluator. They cannot certify the modified source.",
+    "old_failed_validation_log": "validate-only.log",
+    "required_next_step": "Run fresh source-bound calibration and review before activation; preserve original receipts.",
+    "no_calibration_or_benchmark_started": true,
+    "no_eight_hour_test_resumed": true
+  },
+  "limitations": [
+    "This is a focused correction of two reproduced false-positive causes, not proof that the evaluator has no other false positives.",
+    "The metadata recognizer supports the reviewed operation catalogue structure; other document structures have not been calibrated.",
+    "Unknown descriptions cannot be proved secret-free from structure alone. Known credentials still scan everywhere; other credential fields and explicit HTTP credential values are still discovered.",
+    "The declared shell-test wrapper adapter, candidate HTTP503, list observation timeout, and original grades have not been changed."
+  ],
+  "original_results_preserved": true,
+  "completion": "Verified patch preserved; activation and lengthy calibration deferred by explicit user choice; original live evaluator restored and validation passed."
+}

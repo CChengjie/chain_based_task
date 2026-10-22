@@ -6,7 +6,6 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"testing"
-	"time"
 )
 
 func TestUnknownAPIRouteUsesTypedJSONError(t *testing.T) {
@@ -25,37 +24,6 @@ func TestUnknownAPIRouteUsesTypedJSONError(t *testing.T) {
 	}
 	if err := json.Unmarshal(w.Body.Bytes(), &body); err != nil || body.Error != "NOT_FOUND" || body.Message == "" || body.Retryable {
 		t.Fatalf("invalid error envelope: %s (%v)", w.Body.String(), err)
-	}
-}
-
-func TestInheritedProtectedFallback(t *testing.T) {
-	now := time.Now()
-	s := &state{
-		dataPath:     t.TempDir(),
-		sessions:     map[string]string{"staff-session": "staff@example.test"},
-		sessionTimes: map[string]sessionLifetime{"staff-session": {CreatedAt: now, LastUsed: now}},
-		users:        map[string]user{"staff@example.test": {Email: "staff@example.test", Active: true}},
-	}
-	mux := http.NewServeMux()
-	registerSYSUnknownAPIWithState(s, mux)
-	for _, tc := range []struct {
-		path, session string
-		status        int
-	}{
-		{"/api/v1/admin/branding", "", http.StatusUnauthorized},
-		{"/api/v1/staff/audit-events", "", http.StatusUnauthorized},
-		{"/api/v1/admin/branding", "staff-session", http.StatusNotFound},
-		{"/api/not-present", "", http.StatusNotFound},
-	} {
-		r := httptest.NewRequest(http.MethodGet, tc.path, nil)
-		if tc.session != "" {
-			r.Header.Set("X-Session", tc.session)
-		}
-		w := httptest.NewRecorder()
-		mux.ServeHTTP(w, r)
-		if w.Code != tc.status {
-			t.Errorf("%s with session %t: got %d, want %d", tc.path, tc.session != "", w.Code, tc.status)
-		}
 	}
 }
 

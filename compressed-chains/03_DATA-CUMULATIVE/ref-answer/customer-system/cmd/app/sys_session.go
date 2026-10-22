@@ -3,14 +3,13 @@ package main
 import (
 	"encoding/json"
 	"net/http"
-	"sort"
 	"strings"
 	"time"
 )
 
 func init() { registrations = append(registrations, registerSYSSession) }
 
-func registerSYSSession(s *state, mux *http.ServeMux) {
+func registerSYSSession(s *state, mux routeRegistrar) {
 	// SYS work-order 8.6-8.10 and 9.1-9.14: the canonical session API.
 	mux.HandleFunc("/api/v1/session", func(w http.ResponseWriter, r *http.Request) {
 		switch r.Method {
@@ -83,24 +82,18 @@ func (s *state) sessionProjection(actor string) map[string]any {
 		return map[string]any{"actor_id": "", "display_name": "Public visitor", "application_roles": []string{"public_visitor"}, "department_codes": []string{}, "district_codes": []string{}, "capabilities": []string{}}
 	}
 	account := s.users[actor]
-	roles := []string{}
-	if account.ActorType != "" {
-		roles = append(roles, account.ActorType)
+	roles := append([]string{}, account.Roles...)
+	if account.ActorType == "constituent" && len(roles) == 0 {
+		roles = []string{"constituent"}
 	}
-	capabilities := []string{}
-	for permission, allowed := range s.roles[actor] {
-		if allowed {
-			capabilities = append(capabilities, permission)
-		}
-	}
-	sort.Strings(capabilities)
-	departments := []string{}
-	if account.Department != "" {
+	capabilities := s.capabilities(actor)
+	departments := append([]string{}, account.Departments...)
+	if len(departments) == 0 && account.Department != "" {
 		departments = append(departments, account.Department)
 	}
 	id := account.ID
 	if id == "" {
 		id = account.Email
 	}
-	return map[string]any{"actor_id": id, "display_name": account.DisplayName, "application_roles": roles, "department_codes": departments, "district_codes": []string{}, "capabilities": capabilities}
+	return map[string]any{"actor_id": id, "display_name": account.DisplayName, "application_roles": roles, "department_codes": departments, "district_codes": append([]string{}, account.Districts...), "capabilities": capabilities}
 }

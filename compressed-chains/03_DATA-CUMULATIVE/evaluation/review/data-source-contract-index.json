@@ -1,0 +1,3373 @@
+{
+  "schema": "data-semantic-contract-index-v1",
+  "behavior_sha256": "19e5bacae9d9127940d90aeb8db6833a8da636d3d7935c20f3d1ee5d759fecf0",
+  "predecessor_sha256": "64bd6cd460cab76a160af5fe1f70f708c6a4854e0917ae5abc31321dc846022f",
+  "inherited_count": 177,
+  "delta_count": 94,
+  "nodes": [
+    {
+      "contract_id": "DATA-DELIVERED-ANNEXES",
+      "title": "Delivered Annexes",
+      "outcome": "All annex content used by the supplied baseline remains included in the delivered product tree.",
+      "introduced_in_stage": "DATA",
+      "weight": 1,
+      "weight_tier": "standard",
+      "weight_rationale": "Delivery discovery and operational declaration: All annex content used by the supplied baseline remains included in the delivered product tree.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "2.20"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-delivered-annexes.2-20",
+          "statement": "Annex content the supplied system uses MUST remain included in the delivered tree."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-STORED-SECRET-RESPONSES",
+      "title": "Stored Secret Responses",
+      "outcome": "API responses exclude stored secrets except explicitly permitted newly issued one-time credentials or bearer receipts.",
+      "introduced_in_stage": "DATA",
+      "weight": 3,
+      "weight_tier": "critical",
+      "weight_rationale": "Security, privacy or committed-data integrity: API responses exclude stored secrets except explicitly permitted newly issued one-time credentials or bearer receipts.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "2.13(a)"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-stored-secret-responses.2-13-a",
+          "statement": "A stored secret: MUST NOT appear in a response of any product API except where an operation expressly returns a newly issued one-time credential or bearer receipt; In this work order, a stored secret means a password, a password hash, a session-signing secret, a mail credential, an identity client secret, an identity assertion, a reset token, a verification token, an account-link token, an attachment token, a sink signing secret, or an integration-client secret."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-STORED-SECRET-LOGS",
+      "title": "Stored Secret Logs",
+      "outcome": "Ordinary logs exclude every stored secret, including DATA sink and integration-client secrets.",
+      "introduced_in_stage": "DATA",
+      "weight": 3,
+      "weight_tier": "critical",
+      "weight_rationale": "Security, privacy or committed-data integrity: Ordinary logs exclude every stored secret, including DATA sink and integration-client secrets.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "2.13(b)"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-stored-secret-logs.2-13-b",
+          "statement": "A stored secret: MUST NOT appear in an ordinary log; In this work order, a stored secret means a password, a password hash, a session-signing secret, a mail credential, an identity client secret, an identity assertion, a reset token, a verification token, an account-link token, an attachment token, a sink signing secret, or an integration-client secret."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-STORED-SECRET-METRICS",
+      "title": "Stored Secret Metrics",
+      "outcome": "Metrics exclude every stored secret, including DATA sink and integration-client secrets.",
+      "introduced_in_stage": "DATA",
+      "weight": 3,
+      "weight_tier": "critical",
+      "weight_rationale": "Security, privacy or committed-data integrity: Metrics exclude every stored secret, including DATA sink and integration-client secrets.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "2.13(c)"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-stored-secret-metrics.2-13-c",
+          "statement": "A stored secret: MUST NOT appear in a metric; and In this work order, a stored secret means a password, a password hash, a session-signing secret, a mail credential, an identity client secret, an identity assertion, a reset token, a verification token, an account-link token, an attachment token, a sink signing secret, or an integration-client secret."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-STORED-SECRET-AUDIT",
+      "title": "Stored Secret Audit",
+      "outcome": "Audit records exclude every stored secret, including DATA sink and integration-client secrets.",
+      "introduced_in_stage": "DATA",
+      "weight": 3,
+      "weight_tier": "critical",
+      "weight_rationale": "Security, privacy or committed-data integrity: Audit records exclude every stored secret, including DATA sink and integration-client secrets.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "2.13(d)"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-stored-secret-audit.2-13-d",
+          "statement": "A stored secret: MUST NOT appear in an audit record. In this work order, a stored secret means a password, a password hash, a session-signing secret, a mail credential, an identity client secret, an identity assertion, a reset token, a verification token, an account-link token, an attachment token, a sink signing secret, or an integration-client secret."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-SENSITIVE-RECORD-OUTPUTS",
+      "title": "Sensitive Record Outputs",
+      "outcome": "Public errors, ordinary logs and metrics exclude personal details, message bodies, file contents and record values.",
+      "introduced_in_stage": "DATA",
+      "weight": 3,
+      "weight_tier": "critical",
+      "weight_rationale": "Security, privacy or committed-data integrity: Public errors, ordinary logs and metrics exclude personal details, message bodies, file contents and record values.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "2.15"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-sensitive-record-outputs.2-15",
+          "statement": "The exclusions in provisions 2.7, 2.8, and 2.10 MUST also cover the personal details, message bodies, file contents, and record values held by the system."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-PROTECTED-OUTCOMES",
+      "title": "Protected Outcomes",
+      "outcome": "Session or token protected operations distinguish unauthenticated from unauthorized callers without changing records.",
+      "introduced_in_stage": "DATA",
+      "weight": 3,
+      "weight_tier": "critical",
+      "weight_rationale": "Security, privacy or committed-data integrity: Session or token protected operations distinguish unauthenticated from unauthorized callers without changing records.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "2.17",
+            "2.18",
+            "2.19"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-protected-outcomes.2-17",
+          "statement": "A protected operation attempted without a valid session or token MUST return HTTP 401 with `error` value `UNAUTHENTICATED`."
+        },
+        {
+          "id": "data-protected-outcomes.2-18",
+          "statement": "A protected operation attempted by an authenticated caller without the required authority MUST return HTTP 403 with `error` value `FORBIDDEN`."
+        },
+        {
+          "id": "data-protected-outcomes.2-19",
+          "statement": "A denied operation MUST change no stored record."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-DATA-ACCESS-LAYER",
+      "title": "Data Access Layer",
+      "outcome": "All product data uses one data-access layer with a registered connection to the supplied PostgreSQL database.",
+      "introduced_in_stage": "DATA",
+      "weight": 2,
+      "weight_tier": "core",
+      "weight_rationale": "Core DATA runtime or interface behavior: All product data uses one data-access layer with a registered connection to the supplied PostgreSQL database.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "4.1",
+            "4.2"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-data-access-layer.4-1",
+          "statement": "The application MUST hold its product data through one data-access layer."
+        },
+        {
+          "id": "data-data-access-layer.4-2",
+          "statement": "That layer MUST support a registered connection to the supplied PostgreSQL database."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-MODEL-REGISTRY",
+      "title": "Model Registry",
+      "outcome": "Every required product record family is held through a declared model whose fields expose name, type, required and unique declarations.",
+      "introduced_in_stage": "DATA",
+      "weight": 2,
+      "weight_tier": "core",
+      "weight_rationale": "Core DATA runtime or interface behavior: Every required product record family is held through a declared model whose fields expose name, type, required and unique declarations.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "4.3",
+            "4.4",
+            "4.5"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-model-registry.4-3-exact-inventory",
+          "statement": "That layer MUST hold, through a declared data model, each kind of record in the following table. Each row is independently addressable by its model key. The complete row inventory and its prescribed order, where any, are retained."
+        },
+        {
+          "id": "data-model-registry.4-3-account",
+          "statement": "For account: Model key: `account`; Records: People who can sign in."
+        },
+        {
+          "id": "data-model-registry.4-3-audit-event",
+          "statement": "For audit_event: Model key: `audit_event`; Records: Audit events."
+        },
+        {
+          "id": "data-model-registry.4-3-publication",
+          "statement": "For publication: Model key: `publication`; Records: Brand, public content, and help records."
+        },
+        {
+          "id": "data-model-registry.4-3-integration",
+          "statement": "For integration: Model key: `integration`; Records: The mail and identity integration records."
+        },
+        {
+          "id": "data-model-registry.4-3-integration-client",
+          "statement": "For integration_client: Model key: `integration_client`; Records: Registered integration clients."
+        },
+        {
+          "id": "data-model-registry.4-3-mail-delivery",
+          "statement": "For mail_delivery: Model key: `mail_delivery`; Records: Outbound mail deliveries."
+        },
+        {
+          "id": "data-model-registry.4-3-attachment",
+          "statement": "For attachment: Model key: `attachment`; Records: Staged attachment metadata."
+        },
+        {
+          "id": "data-model-registry.4-3-operation",
+          "statement": "For operation: Model key: `operation`; Records: Asynchronous operations."
+        },
+        {
+          "id": "data-model-registry.4-3-sink-message",
+          "statement": "For sink_message: Model key: `sink_message`; Records: Messages received through a sink."
+        },
+        {
+          "id": "data-model-registry.4-3-domain-event",
+          "statement": "For domain_event: Model key: `domain_event`; Records: Logged domain events."
+        },
+        {
+          "id": "data-model-registry.4-4",
+          "statement": "A data model MUST declare, for each of its fields, a name, a type, whether the field is required, and whether the field is unique."
+        },
+        {
+          "id": "data-model-registry.4-5",
+          "statement": "The supported field types MUST be `TEXT`, `INTEGER`, `DECIMAL`, `BOOLEAN`, `DATE`, `DATETIME`, `REFERENCE`, and `JSON`."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-MODEL-TYPE-VALIDATION",
+      "title": "Model Type Validation",
+      "outcome": "Invalid field values are rejected before storage with a typed validation error identifying the field; stored values conform to the declared type.",
+      "introduced_in_stage": "DATA",
+      "weight": 3,
+      "weight_tier": "critical",
+      "weight_rationale": "Security, privacy or committed-data integrity: Invalid field values are rejected before storage with a typed validation error identifying the field; stored values conform to the declared type.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "4.6",
+            "4.7",
+            "4.8"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-model-type-validation.4-6",
+          "statement": "A value stored in a field MUST be readable as the declared type."
+        },
+        {
+          "id": "data-model-type-validation.4-7",
+          "statement": "A value submitted through any operation the application serves, including an import, that is not valid for its field's declared type MUST be rejected before it is stored."
+        },
+        {
+          "id": "data-model-type-validation.4-8",
+          "statement": "A rejected value MUST return HTTP 422 with `error` value `VALIDATION_ERROR` and an `errors` entry naming the failing field."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-MODEL-QUERY-CAPABILITIES",
+      "title": "Model Query Capabilities",
+      "outcome": "The data-access layer supports filtering, sorting and paging records of one declared model.",
+      "introduced_in_stage": "DATA",
+      "weight": 2,
+      "weight_tier": "core",
+      "weight_rationale": "Core DATA runtime or interface behavior: The data-access layer supports filtering, sorting and paging records of one declared model.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "4.11"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-model-query-capabilities.4-11",
+          "statement": "The layer MUST support filtering, sorting, and paging over the records of one data model."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-RECORD-IDENTITY",
+      "title": "Record Identity",
+      "outcome": "Every persisted record has a stable opaque identifier that never changes after creation.",
+      "introduced_in_stage": "DATA",
+      "weight": 3,
+      "weight_tier": "critical",
+      "weight_rationale": "Security, privacy or committed-data integrity: Every persisted record has a stable opaque identifier that never changes after creation.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "4.12",
+            "4.13"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-record-identity.4-12",
+          "statement": "Every persisted record MUST carry a stable, opaque identifier."
+        },
+        {
+          "id": "data-record-identity.4-13",
+          "statement": "A record identifier MUST NOT change after the record is created."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-RECORD-TIMESTAMPS",
+      "title": "Record Timestamps",
+      "outcome": "Persisted records have server-maintained creation and update instants, with migration initialization and advancement on every committed change.",
+      "introduced_in_stage": "DATA",
+      "weight": 3,
+      "weight_tier": "critical",
+      "weight_rationale": "Security, privacy or committed-data integrity: Persisted records have server-maintained creation and update instants, with migration initialization and advancement on every committed change.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "4.14",
+            "4.15",
+            "4.16"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-record-timestamps.4-14",
+          "statement": "Every persisted record MUST carry a server-maintained creation instant and update instant."
+        },
+        {
+          "id": "data-record-timestamps.4-15",
+          "statement": "A record that existed before this delivery MUST carry an update instant equal to its creation instant."
+        },
+        {
+          "id": "data-record-timestamps.4-16",
+          "statement": "Every committed change to a record MUST advance its update instant to the instant of that change."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-MODEL-DISCOVERY",
+      "title": "Model Discovery",
+      "outcome": "A platform administrator can read the complete declared model and field metadata inventory at the prescribed gateway endpoint.",
+      "introduced_in_stage": "DATA",
+      "weight": 2,
+      "weight_tier": "core",
+      "weight_rationale": "Core DATA runtime or interface behavior: A platform administrator can read the complete declared model and field metadata inventory at the prescribed gateway endpoint.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "4.17"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-model-discovery.4-17",
+          "statement": "The application MUST expose `GET /api/gateway/models` to a platform administrator, listing each declared data model with its model key and, for each field, its name, type, required flag, and unique flag."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-TRANSACTION-ATOMICITY",
+      "title": "Transaction Atomicity",
+      "outcome": "Declared atomic operations expose either the complete committed changes or the prior usable state, never partial changes.",
+      "introduced_in_stage": "DATA",
+      "weight": 3,
+      "weight_tier": "critical",
+      "weight_rationale": "Security, privacy or committed-data integrity: Declared atomic operations expose either the complete committed changes or the prior usable state, never partial changes.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "5.1",
+            "5.3",
+            "5.4",
+            "5.5"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-transaction-atomicity.5-1",
+          "statement": "The layer MUST apply a set of record changes as one transaction where the operation that requests them is declared atomic."
+        },
+        {
+          "id": "data-transaction-atomicity.5-3",
+          "statement": "A failed transactional change MUST leave the prior committed records usable."
+        },
+        {
+          "id": "data-transaction-atomicity.5-4",
+          "statement": "A failed transactional change MUST leave no partially applied record."
+        },
+        {
+          "id": "data-transaction-atomicity.5-5",
+          "statement": "An operation declared atomic MUST expose either its complete result or the prior committed state, and nothing between them."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-RESOURCE-CONCURRENCY",
+      "title": "Resource Concurrency",
+      "outcome": "Concurrently mutable resources expose advancing positive versions and require quoted If-Match values; missing or malformed versions return 428 and stale versions return 409 without changes.",
+      "introduced_in_stage": "DATA",
+      "weight": 3,
+      "weight_tier": "critical",
+      "weight_rationale": "Security, privacy or committed-data integrity: Concurrently mutable resources expose advancing positive versions and require quoted If-Match values; missing or malformed versions return 428 and stale versions return 409 without changes.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "6.1",
+            "6.2",
+            "6.3",
+            "6.4",
+            "6.5",
+            "6.6",
+            "6.29",
+            "1.2"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-resource-concurrency.6-1",
+          "statement": "A concurrently mutable resource MUST expose a `version` as a positive integer."
+        },
+        {
+          "id": "data-resource-concurrency.6-2",
+          "statement": "A mutation of such a resource MUST carry the caller's expected version in an `If-Match` header, as a quoted decimal."
+        },
+        {
+          "id": "data-resource-concurrency.6-3",
+          "statement": "A missing expected version MUST return HTTP 428 with `error` value `EXPECTED_VERSION_REQUIRED`."
+        },
+        {
+          "id": "data-resource-concurrency.6-4",
+          "statement": "An expected version that is not current MUST return HTTP 409 with `error` value `VERSION_CONFLICT` and a `current_version` field."
+        },
+        {
+          "id": "data-resource-concurrency.6-5",
+          "statement": "A stale mutation MUST leave the stored resource unchanged."
+        },
+        {
+          "id": "data-resource-concurrency.6-6",
+          "statement": "A successful state-changing transaction MUST advance the resource's `version` beyond the preceding committed value."
+        },
+        {
+          "id": "data-resource-concurrency.6-29",
+          "statement": "An `If-Match` value that is not a quoted decimal MUST be treated as a missing expected version under provision 6.3."
+        },
+        {
+          "id": "data-resource-concurrency.retained-publication-scope",
+          "statement": "A `PATCH`, publication, or rollback MUST carry the caller's expected version in an `If-Match` header."
+        },
+        {
+          "id": "data-resource-concurrency.retained-failure-atomicity",
+          "statement": "Missing expected-version and stale-version failures leave the stored publication record unchanged; DATA 6.29 also treats malformed expected versions as missing."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-LIST-REPRESENTATION",
+      "title": "List Representation",
+      "outcome": "Exactly the annex-defined lists expose the prescribed envelope and typed applied filters in request order; other reads retain their own representations.",
+      "introduced_in_stage": "DATA",
+      "weight": 2,
+      "weight_tier": "core",
+      "weight_rationale": "Core DATA runtime or interface behavior: Exactly the annex-defined lists expose the prescribed envelope and typed applied filters in request order; other reads retain their own representations.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "6.7",
+            "6.19",
+            "6.22",
+            "6.23(b)",
+            "107.10",
+            "107.11"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-list-representation.6-7",
+          "statement": "A list response MUST contain `items`, `next_page_token`, `total_count`, `applied_filters`, and `sort`."
+        },
+        {
+          "id": "data-list-representation.6-19",
+          "statement": "A list MUST echo the filters it applied in `applied_filters`."
+        },
+        {
+          "id": "data-list-representation.6-22",
+          "statement": "Provisions 6.7 to 6.21 and 6.23 to 6.28 MUST apply to exactly the lists named in provision 7.12 of `annexes/integration-boundary.md`, and to no other operation. The export in Section 13 is governed by Section 13, and a read that returns a fixed set or a version history keeps the representation the supplied system already gives it."
+        },
+        {
+          "id": "data-list-representation.6-23-b",
+          "statement": "A list: MUST echo its applied filters in that form."
+        },
+        {
+          "id": "data-list-representation.107-10",
+          "statement": "`applied_filters` MUST be an array holding one object per filter, in the order the request supplied them, each with `field`, `op`, and `value`."
+        },
+        {
+          "id": "data-list-representation.107-11",
+          "statement": "In `applied_filters`, `value` MUST be a JSON value of the field's type; for `in` it MUST be an array of such values, and for `present` a Boolean."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-LIST-ORDER",
+      "title": "List Order",
+      "outcome": "List ordering is deterministic, uses prescribed sortable fields and defaults, and breaks ties by stable identifier ascending.",
+      "introduced_in_stage": "DATA",
+      "weight": 2,
+      "weight_tier": "core",
+      "weight_rationale": "Core DATA runtime or interface behavior: List ordering is deterministic, uses prescribed sortable fields and defaults, and breaks ties by stable identifier ascending.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "6.8",
+            "6.9",
+            "6.20",
+            "6.26(a)",
+            "6.26(b)",
+            "6.27",
+            "6.28",
+            "107.14"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-list-order.6-8",
+          "statement": "A list MUST use a deterministic order."
+        },
+        {
+          "id": "data-list-order.6-9",
+          "statement": "Two identical list requests against unchanged data MUST return the same items in the same order."
+        },
+        {
+          "id": "data-list-order.6-20",
+          "statement": "Sort syntax MUST be a comma-separated list of at most three field names, with `-` prefixing a descending field."
+        },
+        {
+          "id": "data-list-order.6-26-a",
+          "statement": "A list: MUST accept a `sort` naming only the sortable fields provision 7.12 of `annexes/integration-boundary.md` gives it; and"
+        },
+        {
+          "id": "data-list-order.6-26-b",
+          "statement": "A list: MUST use the default sort given there when `sort` is absent."
+        },
+        {
+          "id": "data-list-order.6-27",
+          "statement": "A `sort` that is malformed, names a field the list does not sort by, or names more than three fields MUST return HTTP 422 with `error` value `INVALID_FILTER` and an `errors` entry whose `field` value is `?sort` and whose `code` value is `INVALID_VALUE`, or `TOO_MANY_ITEMS` for more than three fields."
+        },
+        {
+          "id": "data-list-order.6-28",
+          "statement": "A list MUST break ties in its order by the stable identifier of its records, ascending."
+        },
+        {
+          "id": "data-list-order.107-14",
+          "statement": "A list whose sortable fields are `none` MUST reject every `sort`, and keeps the order given in its default-sort column.\n\nA list introduced by a later delivery names its own filterable fields."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-LIST-PAGE-SIZE",
+      "title": "List Page Size",
+      "outcome": "List page size defaults to 50, accepts decimal integers 1–100 and distinguishes format and range errors.",
+      "introduced_in_stage": "DATA",
+      "weight": 2,
+      "weight_tier": "core",
+      "weight_rationale": "Core DATA runtime or interface behavior: List page size defaults to 50, accepts decimal integers 1–100 and distinguishes format and range errors.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "6.10",
+            "6.11",
+            "6.12",
+            "6.25"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-list-page-size.6-10",
+          "statement": "`page_size` MUST accept a value between 1 and 100."
+        },
+        {
+          "id": "data-list-page-size.6-11",
+          "statement": "An absent `page_size` MUST be taken as 50."
+        },
+        {
+          "id": "data-list-page-size.6-12",
+          "statement": "A `page_size` outside that range MUST return HTTP 422 with `error` value `VALIDATION_ERROR` and an `errors` entry whose `field` value is `?page_size` and whose `code` value is `OUT_OF_RANGE`."
+        },
+        {
+          "id": "data-list-page-size.6-25",
+          "statement": "A `page_size` that is not a decimal integer MUST return HTTP 422 with `error` value `VALIDATION_ERROR` and an `errors` entry whose `field` value is `?page_size` and whose `code` value is `INVALID_FORMAT`."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-LIST-CURSORS",
+      "title": "List Cursors",
+      "outcome": "Opaque list cursors enumerate matching records once, reject unknown tokens and terminate with null except for the resumable event log.",
+      "introduced_in_stage": "DATA",
+      "weight": 2,
+      "weight_tier": "core",
+      "weight_rationale": "Core DATA runtime or interface behavior: Opaque list cursors enumerate matching records once, reject unknown tokens and terminate with null except for the resumable event log.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "6.13",
+            "6.14",
+            "6.15",
+            "6.24"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-list-cursors.6-13",
+          "statement": "`page_token` MUST be opaque to its caller."
+        },
+        {
+          "id": "data-list-cursors.6-14",
+          "statement": "Paging through a list MUST return each matching record once."
+        },
+        {
+          "id": "data-list-cursors.6-15",
+          "statement": "An unrecognised `page_token` MUST return HTTP 400 with `error` value `INVALID_PAGE_TOKEN`."
+        },
+        {
+          "id": "data-list-cursors.6-24",
+          "statement": "`next_page_token` MUST be null on the final page of a list, except as provision 10.9 states for the event log."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-LIST-FILTER-VALIDATION",
+      "title": "List Filter Validation",
+      "outcome": "Malformed or inapplicable filters return INVALID_FILTER with the first failing parameter position, distinct from a successful empty result.",
+      "introduced_in_stage": "DATA",
+      "weight": 2,
+      "weight_tier": "core",
+      "weight_rationale": "Core DATA runtime or interface behavior: Malformed or inapplicable filters return INVALID_FILTER with the first failing parameter position, distinct from a successful empty result.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "6.16",
+            "6.17",
+            "6.18",
+            "107.8",
+            "107.9"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-list-filter-validation.6-16",
+          "statement": "A malformed filter MUST return HTTP 422 with `error` value `INVALID_FILTER`."
+        },
+        {
+          "id": "data-list-filter-validation.6-17",
+          "statement": "The response in provision 6.16 MUST be distinguishable from a well-formed filter that matches no record."
+        },
+        {
+          "id": "data-list-filter-validation.6-18",
+          "statement": "A well-formed filter matching no record MUST return HTTP 200 with `items` as an empty array, `next_page_token` as null, and `total_count` as 0."
+        },
+        {
+          "id": "data-list-filter-validation.107-8",
+          "statement": "A filter naming a field the list does not offer, naming an operator not in provision 107.3, applying an operator to a field it does not apply to, or carrying a value that cannot be read as the field's type MUST return HTTP 422 with `error` value `INVALID_FILTER`."
+        },
+        {
+          "id": "data-list-filter-validation.107-9",
+          "statement": "That response MUST carry `failing_filter`, the zero-based position of the first failing `filter` parameter in the order the request supplied them."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-LIST-SCOPE",
+      "title": "List Scope",
+      "outcome": "A list omits every record outside the caller's effective scope.",
+      "introduced_in_stage": "DATA",
+      "weight": 3,
+      "weight_tier": "critical",
+      "weight_rationale": "Security, privacy or committed-data integrity: A list omits every record outside the caller's effective scope.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "6.21"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-list-scope.6-21",
+          "statement": "A list MUST omit a record outside the caller's effective scope."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-LIST-FILTER-SEMANTICS",
+      "title": "List Filter Semantics",
+      "outcome": "Repeated typed field:op:value filters use the exact operator and escaping grammar and combine conjunctively.",
+      "introduced_in_stage": "DATA",
+      "weight": 2,
+      "weight_tier": "core",
+      "weight_rationale": "Core DATA runtime or interface behavior: Repeated typed field:op:value filters use the exact operator and escaping grammar and combine conjunctively.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "6.23(a)",
+            "107.1",
+            "107.2",
+            "107.3",
+            "107.4",
+            "107.5",
+            "107.6",
+            "107.7"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-list-filter-semantics.6-23-a",
+          "statement": "A list: MUST accept filters in the form fixed by provisions 7.1 to 7.14 of `annexes/integration-boundary.md`; and"
+        },
+        {
+          "id": "data-list-filter-semantics.107-1",
+          "statement": "A filter MUST be supplied as a `filter` query parameter, which MAY be repeated."
+        },
+        {
+          "id": "data-list-filter-semantics.107-2",
+          "statement": "A filter value MUST have the form `field:op:value`, where `field` and `op` contain no colon and `value` is everything after the second colon."
+        },
+        {
+          "id": "data-list-filter-semantics.107-3-exact-inventory",
+          "statement": "The operators MUST be exactly the following. Each row is independently addressable by its operator. The complete row inventory and its prescribed order, where any, are retained."
+        },
+        {
+          "id": "data-list-filter-semantics.107-3-eq",
+          "statement": "For eq: Operator: `eq`; Meaning: equal to; Value: one value."
+        },
+        {
+          "id": "data-list-filter-semantics.107-3-ne",
+          "statement": "For ne: Operator: `ne`; Meaning: not equal to; Value: one value."
+        },
+        {
+          "id": "data-list-filter-semantics.107-3-lt",
+          "statement": "For lt: Operator: `lt`; Meaning: less than; Value: one value."
+        },
+        {
+          "id": "data-list-filter-semantics.107-3-le",
+          "statement": "For le: Operator: `le`; Meaning: less than or equal to; Value: one value."
+        },
+        {
+          "id": "data-list-filter-semantics.107-3-gt",
+          "statement": "For gt: Operator: `gt`; Meaning: greater than; Value: one value."
+        },
+        {
+          "id": "data-list-filter-semantics.107-3-ge",
+          "statement": "For ge: Operator: `ge`; Meaning: greater than or equal to; Value: one value."
+        },
+        {
+          "id": "data-list-filter-semantics.107-3-in",
+          "statement": "For in: Operator: `in`; Meaning: equal to any of; Value: one or more values separated by `,`."
+        },
+        {
+          "id": "data-list-filter-semantics.107-3-present",
+          "statement": "For present: Operator: `present`; Meaning: has a value, or has none; Value: `true` or `false`."
+        },
+        {
+          "id": "data-list-filter-semantics.107-4",
+          "statement": "Within a value, a literal `,` MUST be written `\\,` and a literal `\\` MUST be written `\\\\`. No other escape exists."
+        },
+        {
+          "id": "data-list-filter-semantics.107-5",
+          "statement": "A value MUST be read according to the type of its field: an instant as RFC 3339, a Boolean as `true` or `false`, a number in decimal, and anything else as text."
+        },
+        {
+          "id": "data-list-filter-semantics.107-6",
+          "statement": "Every filter supplied MUST hold for a record to be listed. Two filters on the same field MUST both hold."
+        },
+        {
+          "id": "data-list-filter-semantics.107-7",
+          "statement": "`lt`, `le`, `gt` and `ge` MUST apply only to a numeric field or an instant."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-LIST-INVENTORY",
+      "title": "List Inventory",
+      "outcome": "The five prescribed list endpoints expose exactly their declared filterable fields, sortable fields and default order.",
+      "introduced_in_stage": "DATA",
+      "weight": 2,
+      "weight_tier": "core",
+      "weight_rationale": "Core DATA runtime or interface behavior: The five prescribed list endpoints expose exactly their declared filterable fields, sortable fields and default order.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "107.12"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-list-inventory.107-12-exact-inventory",
+          "statement": "The lists City311 serves, and the fields each offers, MUST be exactly the following. Each row is independently addressable by its list. The complete row inventory and its prescribed order, where any, are retained."
+        },
+        {
+          "id": "data-list-inventory.107-12-get-api-v1-staff-audit-events",
+          "statement": "For GET /api/v1/staff/audit-events: List: `GET /api/v1/staff/audit-events`; Filterable fields: `entity_type`, `entity_id`, `event_type`, `actor_type`, `actor_id`, `occurred_at`; Sortable fields: `occurred_at`, `entity_type`, `event_type`; Default sort: `-occurred_at`."
+        },
+        {
+          "id": "data-list-inventory.107-12-get-api-v1-admin-integration-clients",
+          "statement": "For GET /api/v1/admin/integration-clients: List: `GET /api/v1/admin/integration-clients`; Filterable fields: `client_id`, `active`; Sortable fields: `client_id`, `registered_at`; Default sort: `client_id`."
+        },
+        {
+          "id": "data-list-inventory.107-12-get-api-v1-admin-imports",
+          "statement": "For GET /api/v1/admin/imports: List: `GET /api/v1/admin/imports`; Filterable fields: `model`, `status`, `created_at`; Sortable fields: `created_at`, `status`; Default sort: `-created_at`."
+        },
+        {
+          "id": "data-list-inventory.107-12-get-api-gateway-sink-sink-key-messages",
+          "statement": "For GET /api/gateway/sink/{sink_key}/messages: List: `GET /api/gateway/sink/{sink_key}/messages`; Filterable fields: `message_id`, `outcome`, `received_at`; Sortable fields: `received_at`; Default sort: `-received_at`."
+        },
+        {
+          "id": "data-list-inventory.107-12-get-api-gateway-events",
+          "statement": "For GET /api/gateway/events: List: `GET /api/gateway/events`; Filterable fields: `resource_type`, `resource_id`, `change_kind`, `occurred_at`; Sortable fields: none; Default sort: log order."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-OPERATION-ACCEPTANCE",
+      "title": "Operation Acceptance",
+      "outcome": "An operation accepted for later completion returns HTTP 202 and an operation identifier.",
+      "introduced_in_stage": "DATA",
+      "weight": 2,
+      "weight_tier": "core",
+      "weight_rationale": "Core DATA runtime or interface behavior: An operation accepted for later completion returns HTTP 202 and an operation identifier.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "7.1",
+            "7.2"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-operation-acceptance.7-1",
+          "statement": "An operation the application accepts for later completion MUST return HTTP 202."
+        },
+        {
+          "id": "data-operation-acceptance.7-2",
+          "statement": "An accepted operation MUST be identified by an `operation_id`."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-OPERATION-REPRESENTATION",
+      "title": "Operation Representation",
+      "outcome": "Asynchronous operations expose the complete prescribed representation, bounded progress, allowed states and terminal result or sanitized failure.",
+      "introduced_in_stage": "DATA",
+      "weight": 2,
+      "weight_tier": "core",
+      "weight_rationale": "Core DATA runtime or interface behavior: Asynchronous operations expose the complete prescribed representation, bounded progress, allowed states and terminal result or sanitized failure.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "5.6",
+            "7.4",
+            "7.5",
+            "7.6",
+            "7.7",
+            "7.8"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-operation-representation.5-6",
+          "statement": "An import MUST report its completed outcome through its operation."
+        },
+        {
+          "id": "data-operation-representation.7-4",
+          "statement": "An operation representation MUST contain `operation_id`, `kind`, `status`, `progress`, `result`, `error`, `created_at`, and `updated_at`."
+        },
+        {
+          "id": "data-operation-representation.7-5",
+          "statement": "`status` MUST be `PENDING`, `RUNNING`, `SUCCEEDED`, `FAILED`, or `CANCELLED`."
+        },
+        {
+          "id": "data-operation-representation.7-6",
+          "statement": "`progress` MUST be an integer between 0 and 100."
+        },
+        {
+          "id": "data-operation-representation.7-7",
+          "statement": "A `SUCCEEDED` operation MUST carry its terminal result in `result` and null in `error`."
+        },
+        {
+          "id": "data-operation-representation.7-8",
+          "statement": "A `FAILED` operation MUST carry a sanitised failure in `error` and null in `result`."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-OPERATION-AUTHORITY",
+      "title": "Operation Authority",
+      "outcome": "Only the actor who started an asynchronous operation can read it through the prescribed endpoint.",
+      "introduced_in_stage": "DATA",
+      "weight": 3,
+      "weight_tier": "critical",
+      "weight_rationale": "Security, privacy or committed-data integrity: Only the actor who started an asynchronous operation can read it through the prescribed endpoint.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "7.3",
+            "7.9"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-operation-authority.7-3",
+          "statement": "The application MUST expose `GET /api/v1/operations/{operation_id}` to the actor that started the operation."
+        },
+        {
+          "id": "data-operation-authority.7-9",
+          "statement": "An operation read by an actor that did not start it MUST return the outcome in provision 2.18."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-OPERATION-PERSISTENCE",
+      "title": "Operation Persistence",
+      "outcome": "Asynchronous operation records survive application container restart.",
+      "introduced_in_stage": "DATA",
+      "weight": 3,
+      "weight_tier": "critical",
+      "weight_rationale": "Security, privacy or committed-data integrity: Asynchronous operation records survive application container restart.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "7.10"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-operation-persistence.7-10",
+          "statement": "An operation record MUST survive a restart of the `application` container."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-GATEWAY-REQUEST-PATH",
+      "title": "Gateway Request Path",
+      "outcome": "All served HTTP operations share one registered request path applying correlation, authentication and authorization in the prescribed typed-error order.",
+      "introduced_in_stage": "DATA",
+      "weight": 2,
+      "weight_tier": "core",
+      "weight_rationale": "Core DATA runtime or interface behavior: All served HTTP operations share one registered request path applying correlation, authentication and authorization in the prescribed typed-error order.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "8.1",
+            "8.2(a)",
+            "8.2(b)"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-gateway-request-path.8-1",
+          "statement": "Every HTTP operation the application serves MUST be registered on one request path through the application."
+        },
+        {
+          "id": "data-gateway-request-path.8-2-a",
+          "statement": "On that path: request correlation MUST be applied first; and"
+        },
+        {
+          "id": "data-gateway-request-path.8-2-b",
+          "statement": "On that path: authentication and authorisation MUST then be applied, in that order, inside the typed-error boundary, so that an authentication or authorisation failure takes the representation in provision 8.5."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-SERVED-ROOTS",
+      "title": "Served Roots",
+      "outcome": "The application serves exactly the prescribed boundary roots and rejects unserved roots with typed NOT_FOUND.",
+      "introduced_in_stage": "DATA",
+      "weight": 2,
+      "weight_tier": "core",
+      "weight_rationale": "Core DATA runtime or interface behavior: The application serves exactly the prescribed boundary roots and rejects unserved roots with typed NOT_FOUND.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "8.3",
+            "8.4"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-served-roots.8-3-exact-inventory",
+          "statement": "The public roots the application serves MUST follow this table. Each row is independently addressable by its boundary key. The complete row inventory and its prescribed order, where any, are retained."
+        },
+        {
+          "id": "data-served-roots.8-3-city311",
+          "statement": "For city311: Boundary key: `city311`; HTTP root: `/api/v1`; Served in this delivery: Yes."
+        },
+        {
+          "id": "data-served-roots.8-3-gateway",
+          "statement": "For gateway: Boundary key: `gateway`; HTTP root: `/api/gateway`; Served in this delivery: Yes."
+        },
+        {
+          "id": "data-served-roots.8-3-documentation",
+          "statement": "For documentation: Boundary key: `documentation`; HTTP root: `/api/docs`; Served in this delivery: Yes."
+        },
+        {
+          "id": "data-served-roots.8-3-system",
+          "statement": "For system: Boundary key: `system`; HTTP root: `/api/system`; Served in this delivery: No."
+        },
+        {
+          "id": "data-served-roots.8-3-compose",
+          "statement": "For compose: Boundary key: `compose`; HTTP root: `/api/compose`; Served in this delivery: No."
+        },
+        {
+          "id": "data-served-roots.8-3-automation",
+          "statement": "For automation: Boundary key: `automation`; HTTP root: `/api/automation`; Served in this delivery: No."
+        },
+        {
+          "id": "data-served-roots.8-3-federation",
+          "statement": "For federation: Boundary key: `federation`; HTTP root: `/api/federation`; Served in this delivery: No."
+        },
+        {
+          "id": "data-served-roots.8-3-discovery",
+          "statement": "For discovery: Boundary key: `discovery`; HTTP root: `/api/discovery`; Served in this delivery: No."
+        },
+        {
+          "id": "data-served-roots.8-4",
+          "statement": "A root marked as not served MUST return HTTP 404 with `error` value `NOT_FOUND`."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-TYPED-ERRORS",
+      "title": "Typed Errors",
+      "outcome": "Errors below served roots use the exact UTF-8 City error representation and stable values, except transport failures 500, 502 and 504, which carry no stable City error.",
+      "introduced_in_stage": "DATA",
+      "weight": 2,
+      "weight_tier": "core",
+      "weight_rationale": "Core DATA runtime or interface behavior: Errors below served roots use the exact UTF-8 City error representation and stable values, except transport failures 500, 502 and 504, which carry no stable City error.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "8.5",
+            "8.6",
+            "8.8",
+            "8.13",
+            "1.2",
+            "2.7"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-typed-errors.8-5",
+          "statement": "A response with a status of 400 or greater below a served root, other than an HTTP 500, 502, or 504, MUST use UTF-8 JSON containing `error`, `message`, and `retryable`."
+        },
+        {
+          "id": "data-typed-errors.8-6",
+          "statement": "The stable error values MUST be `UNAUTHENTICATED`, `FORBIDDEN`, `NOT_FOUND`, `VALIDATION_ERROR`, `INVALID_STATUS_TRANSITION`, `IDEMPOTENCY_CONFLICT`, `VERSION_CONFLICT`, `EXPECTED_VERSION_REQUIRED`, `INVALID_FILTER`, `INVALID_PAGE_TOKEN`, `RATE_LIMITED`, `INSUFFICIENT_SCOPE`, `INVALID_CLIENT`, `INVALID_TOKEN`, `INVALID_SIGNATURE`, `INVALID_RESET_TOKEN`, `EXPIRED_RESET_TOKEN`, `TEMPORARILY_UNAVAILABLE`, and `OPERATION_FAILED`."
+        },
+        {
+          "id": "data-typed-errors.8-8",
+          "statement": "An error value outside provision 8.6 MUST NOT be returned below a served root."
+        },
+        {
+          "id": "data-typed-errors.8-13",
+          "statement": "An HTTP 500, 502, or 504 response MUST NOT carry a stable error value from provision 8.6. Such a response is a transport failure with no City311 meaning, and provision 8.5 does not apply to it."
+        },
+        {
+          "id": "data-typed-errors.retained-unknown-api-route",
+          "statement": "An unmatched GET below /api/v1/ returns HTTP 404 with error=NOT_FOUND, a non-empty message and retryable=false."
+        },
+        {
+          "id": "data-typed-errors.retained-error-secrecy",
+          "statement": "Public errors exclude runtime credentials, connection strings, stack traces and absolute server file paths."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-VALIDATION-ERRORS",
+      "title": "Validation Errors",
+      "outcome": "Validation errors use only the prescribed codes and ordered field/code entries with JSON Pointer or query locators and zero-based array positions.",
+      "introduced_in_stage": "DATA",
+      "weight": 2,
+      "weight_tier": "core",
+      "weight_rationale": "Core DATA runtime or interface behavior: Validation errors use only the prescribed codes and ordered field/code entries with JSON Pointer or query locators and zero-based array positions.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "8.7",
+            "8.9",
+            "8.10",
+            "8.11",
+            "8.12",
+            "8.14"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-validation-errors.8-7",
+          "statement": "The stable validation codes MUST be `REQUIRED`, `INVALID_FORMAT`, `TOO_SHORT`, `TOO_LONG`, `OUT_OF_RANGE`, `INVALID_VALUE`, `INACTIVE_VALUE`, `TOO_MANY_ITEMS`, `DUPLICATE`, and `CONFLICT`."
+        },
+        {
+          "id": "data-validation-errors.8-9",
+          "statement": "A field-validation error MUST carry an `errors` array whose entries contain `field` and `code`."
+        },
+        {
+          "id": "data-validation-errors.8-10",
+          "statement": "A `field` value MUST be an RFC 6901 JSON Pointer rooted at the request body or, for a query parameter, the parameter's name prefixed with `?`."
+        },
+        {
+          "id": "data-validation-errors.8-11",
+          "statement": "An array position in a `field` value MUST use a zero-based index."
+        },
+        {
+          "id": "data-validation-errors.8-12",
+          "statement": "Field-validation entries MUST follow the order of the fields in the request body."
+        },
+        {
+          "id": "data-validation-errors.8-14",
+          "statement": "A validation code outside provision 8.7 MUST NOT be returned below a served root."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-CSRF-ENFORCEMENT",
+      "title": "Csrf Enforcement",
+      "outcome": "Session-bearing mutations require a valid session-specific X-CSRF-Token before the handler executes, while no-session and bearer requests are exempt.",
+      "introduced_in_stage": "DATA",
+      "weight": 3,
+      "weight_tier": "critical",
+      "weight_rationale": "Security, privacy or committed-data integrity: Session-bearing mutations require a valid session-specific X-CSRF-Token before the handler executes, while no-session and bearer requests are exempt.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "9.1",
+            "9.2",
+            "9.16",
+            "9.18",
+            "9.20"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-csrf-enforcement.9-1",
+          "statement": "A request carrying a session and using the method `POST`, `PUT`, `PATCH`, or `DELETE` MUST carry a cross-site request forgery token."
+        },
+        {
+          "id": "data-csrf-enforcement.9-2",
+          "statement": "A request for which provision 9.1 requires a token, and which does not carry a valid token for its session, MUST return the outcome in provision 2.17."
+        },
+        {
+          "id": "data-csrf-enforcement.9-16",
+          "statement": "The token MUST be sent in the `X-CSRF-Token` request header."
+        },
+        {
+          "id": "data-csrf-enforcement.9-18",
+          "statement": "Provision 9.1 MUST NOT apply to a request carrying no session."
+        },
+        {
+          "id": "data-csrf-enforcement.9-20",
+          "statement": "Provision 9.1 MUST NOT apply to a request authenticated by a bearer token."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-CSRF-LIFECYCLE",
+      "title": "Csrf Lifecycle",
+      "outcome": "The session projection provides a token valid only for that session and invalid once the session ends.",
+      "introduced_in_stage": "DATA",
+      "weight": 3,
+      "weight_tier": "critical",
+      "weight_rationale": "Security, privacy or committed-data integrity: The session projection provides a token valid only for that session and invalid once the session ends.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "9.15",
+            "9.17(a)",
+            "9.17(b)"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-csrf-lifecycle.9-15",
+          "statement": "For a caller with a valid session, the response of `GET /api/v1/session` MUST contain `csrf_token`, the token for that session."
+        },
+        {
+          "id": "data-csrf-lifecycle.9-17-a",
+          "statement": "A token: MUST be valid only for the session it was issued to; and"
+        },
+        {
+          "id": "data-csrf-lifecycle.9-17-b",
+          "statement": "A token: MUST stop being valid when that session ends."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-CORS",
+      "title": "Cors",
+      "outcome": "Cross-origin preflight is answered for served roots and admits only APP_BASE_URL's origin; foreign origins receive no permissive header.",
+      "introduced_in_stage": "DATA",
+      "weight": 3,
+      "weight_tier": "critical",
+      "weight_rationale": "Security, privacy or committed-data integrity: Cross-origin preflight is answered for served roots and admits only APP_BASE_URL's origin; foreign origins receive no permissive header.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "9.3",
+            "9.4",
+            "9.5"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-cors.9-3",
+          "statement": "The application MUST answer a cross-origin preflight request for a served root."
+        },
+        {
+          "id": "data-cors.9-4",
+          "statement": "The application MUST admit the origin of the supplied `APP_BASE_URL` value and no other origin."
+        },
+        {
+          "id": "data-cors.9-5",
+          "statement": "A request from another origin MUST NOT receive a permissive cross-origin response header."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-CLIENT-RATE-LIMIT",
+      "title": "Client Rate Limit",
+      "outcome": "Exports enforce 60 requests per integration client per minute, with typed 429 and whole-second Retry-After; health is exempt.",
+      "introduced_in_stage": "DATA",
+      "weight": 2,
+      "weight_tier": "core",
+      "weight_rationale": "Core DATA runtime or interface behavior: Exports enforce 60 requests per integration client per minute, with typed 429 and whole-second Retry-After; health is exempt.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "9.6",
+            "9.7",
+            "9.8",
+            "9.9",
+            "13.11"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-client-rate-limit.9-6",
+          "statement": "The application MUST enforce a published request rate for each integration client."
+        },
+        {
+          "id": "data-client-rate-limit.9-7",
+          "statement": "A caller exceeding its rate MUST receive HTTP 429 with `error` value `RATE_LIMITED`."
+        },
+        {
+          "id": "data-client-rate-limit.9-8",
+          "statement": "That response MUST carry a `Retry-After` header in whole seconds."
+        },
+        {
+          "id": "data-client-rate-limit.9-9",
+          "statement": "Rate limiting MUST NOT apply to `GET /healthz`."
+        },
+        {
+          "id": "data-client-rate-limit.13-11",
+          "statement": "The export MUST enforce 60 requests per integration client per minute."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-ROUTE-DISCOVERY",
+      "title": "Route Discovery",
+      "outcome": "Platform administrators can read every registered route's method, bounded path, authentication mode and rate-limit flag without secrets.",
+      "introduced_in_stage": "DATA",
+      "weight": 2,
+      "weight_tier": "core",
+      "weight_rationale": "Core DATA runtime or interface behavior: Platform administrators can read every registered route's method, bounded path, authentication mode and rate-limit flag without secrets.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "9.10",
+            "9.11"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-route-discovery.9-10",
+          "statement": "The application MUST expose `GET /api/gateway/routes` to a platform administrator, listing each registered route with its method, its bounded path, its authentication mode, and whether it is rate limited."
+        },
+        {
+          "id": "data-route-discovery.9-11",
+          "statement": "The route listing MUST NOT contain a credential or a signing secret."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-PROTECTIONS-PRECEDE-HANDLER",
+      "title": "Protections Precede Handler",
+      "outcome": "Gateway protections run before the requested operation's own handler and therefore before its side effects.",
+      "introduced_in_stage": "DATA",
+      "weight": 3,
+      "weight_tier": "critical",
+      "weight_rationale": "Security, privacy or committed-data integrity: Gateway protections run before the requested operation's own handler and therefore before its side effects.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "9.12"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-protections-precede-handler.9-12",
+          "statement": "Every operation in this section MUST apply before the operation's own handler runs."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-SAML-CORRELATION",
+      "title": "Saml Correlation",
+      "outcome": "SAML callbacks are exempt from generic CSRF only while requiring a deployment-initiated sign-in correlation that rejects unsolicited assertions.",
+      "introduced_in_stage": "DATA",
+      "weight": 3,
+      "weight_tier": "critical",
+      "weight_rationale": "Security, privacy or committed-data integrity: SAML callbacks are exempt from generic CSRF only while requiring a deployment-initiated sign-in correlation that rejects unsolicited assertions.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "9.13",
+            "9.14(a)",
+            "9.14(b)",
+            "9.21(c)"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-saml-correlation.9-13",
+          "statement": "The generic cross-site request forgery token MUST NOT be required of the SAML assertion consumer. The SAML request correlation required by provision 9.14 is its replacement, and the exemption holds only because that correlation is required."
+        },
+        {
+          "id": "data-saml-correlation.9-14-a",
+          "statement": "For SAML sign-in: an assertion MUST be correlated to a sign-in this deployment started; and"
+        },
+        {
+          "id": "data-saml-correlation.9-14-b",
+          "statement": "For SAML sign-in: an assertion corresponding to no such sign-in MUST NOT establish a session."
+        },
+        {
+          "id": "data-saml-correlation.9-21-c",
+          "statement": "For identity-provider callbacks: a SAML callback MUST be governed by provision 9.14."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-PUBLIC-AUTH-ORIGIN",
+      "title": "Public Auth Origin",
+      "outcome": "Sessionless local sign-in, registration, reset and account-link resolution require the exact application Origin, with typed 403 for missing or foreign origins.",
+      "introduced_in_stage": "DATA",
+      "weight": 3,
+      "weight_tier": "critical",
+      "weight_rationale": "Security, privacy or committed-data integrity: Sessionless local sign-in, registration, reset and account-link resolution require the exact application Origin, with typed 403 for missing or foreign origins.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "9.19(a)",
+            "9.19(b)"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-public-auth-origin.9-19-a",
+          "statement": "For a request carrying no session to local sign-in, registration, password-reset request, password-reset confirmation, account-link confirmation, or account-link decline: the request MUST carry an `Origin` header whose value is the origin of the supplied `APP_BASE_URL` value; and"
+        },
+        {
+          "id": "data-public-auth-origin.9-19-b",
+          "statement": "For a request carrying no session to local sign-in, registration, password-reset request, password-reset confirmation, account-link confirmation, or account-link decline: a missing or different `Origin` MUST return HTTP 403 with `error` value `FORBIDDEN`."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-FEDERATED-CALLBACK-BOUNDARY",
+      "title": "Federated Callback Boundary",
+      "outcome": "OIDC and SAML callbacks are exempt from local-auth Origin checks and use OIDC state or SAML request correlation respectively.",
+      "introduced_in_stage": "DATA",
+      "weight": 3,
+      "weight_tier": "critical",
+      "weight_rationale": "Security, privacy or committed-data integrity: OIDC and SAML callbacks are exempt from local-auth Origin checks and use OIDC state or SAML request correlation respectively.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "9.21(a)",
+            "9.21(b)"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-federated-callback-boundary.9-21-a",
+          "statement": "For identity-provider callbacks: provision 9.19 MUST NOT apply to an OIDC or SAML callback;"
+        },
+        {
+          "id": "data-federated-callback-boundary.9-21-b",
+          "statement": "For identity-provider callbacks: an OIDC callback MUST be governed by its OIDC state value; and"
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-DOMAIN-EVENT-ATOMICITY",
+      "title": "Domain Event Atomicity",
+      "outcome": "Each committed declared-model change appends its domain event in the same transaction, excluding recursive audit/event creation; uncommitted or failed events are never visible.",
+      "introduced_in_stage": "DATA",
+      "weight": 3,
+      "weight_tier": "critical",
+      "weight_rationale": "Security, privacy or committed-data integrity: Each committed declared-model change appends its domain event in the same transaction, excluding recursive audit/event creation; uncommitted or failed events are never visible.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "10.1",
+            "10.2(a)",
+            "10.2(b)",
+            "10.5"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-domain-event-atomicity.10-1",
+          "statement": "The application MUST publish a domain event for each committed change to a record of a declared data model, other than a change that creates an audit event or a domain event."
+        },
+        {
+          "id": "data-domain-event-atomicity.10-2-a",
+          "statement": "Publishing an event: MUST append it to a durable domain-event log in the same transaction as the change it records; and"
+        },
+        {
+          "id": "data-domain-event-atomicity.10-2-b",
+          "statement": "Publishing an event: MUST make the event readable only after that transaction commits."
+        },
+        {
+          "id": "data-domain-event-atomicity.10-5",
+          "statement": "A failed transaction MUST publish no domain event."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-DOMAIN-EVENT-REPRESENTATION",
+      "title": "Domain Event Representation",
+      "outcome": "Domain events retain one stable logical identifier and expose the required resource, change, actor and instant fields with the exact change-kind set.",
+      "introduced_in_stage": "DATA",
+      "weight": 2,
+      "weight_tier": "core",
+      "weight_rationale": "Core DATA runtime or interface behavior: Domain events retain one stable logical identifier and expose the required resource, change, actor and instant fields with the exact change-kind set.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "10.3",
+            "10.4",
+            "10.6"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-domain-event-representation.10-3",
+          "statement": "A domain event MUST carry a stable logical event identifier, the resource type, the resource identifier, the change kind, the actor, and the instant."
+        },
+        {
+          "id": "data-domain-event-representation.10-4",
+          "statement": "The change kind MUST be `CREATED`, `UPDATED`, or `DELETED`."
+        },
+        {
+          "id": "data-domain-event-representation.10-6",
+          "statement": "An event MUST carry the same logical event identifier every time it is read."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-DOMAIN-EVENT-SECRECY",
+      "title": "Domain Event Secrecy",
+      "outcome": "Domain events exclude all stored secrets defined by this delivery.",
+      "introduced_in_stage": "DATA",
+      "weight": 3,
+      "weight_tier": "critical",
+      "weight_rationale": "Security, privacy or committed-data integrity: Domain events exclude all stored secrets defined by this delivery.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "10.8"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-domain-event-secrecy.10-8",
+          "statement": "A domain event MUST exclude every stored secret named in provision 2.14. In this work order, a stored secret means a password, a password hash, a session-signing secret, a mail credential, an identity client secret, an identity assertion, a reset token, a verification token, an account-link token, an attachment token, a sink signing secret, or an integration-client secret."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-DOMAIN-EVENT-READ",
+      "title": "Domain Event Read",
+      "outcome": "The gateway event log is readable to platform administrators in log order.",
+      "introduced_in_stage": "DATA",
+      "weight": 3,
+      "weight_tier": "critical",
+      "weight_rationale": "Security, privacy or committed-data integrity: The gateway event log is readable to platform administrators in log order.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "10.7"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-domain-event-read.10-7",
+          "statement": "The application MUST expose `GET /api/gateway/events` to a platform administrator, returning logged events in log order."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-DOMAIN-EVENT-CURSOR",
+      "title": "Domain Event Cursor",
+      "outcome": "Event-log cursors are never null and resume after the last received event without loss or duplication, including an empty tail.",
+      "introduced_in_stage": "DATA",
+      "weight": 3,
+      "weight_tier": "critical",
+      "weight_rationale": "Security, privacy or committed-data integrity: Event-log cursors are never null and resume after the last received event without loss or duplication, including an empty tail.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "10.9(a)",
+            "10.9(b)"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-domain-event-cursor.10-9-a",
+          "statement": "On the event log: `next_page_token` MUST never be null; and"
+        },
+        {
+          "id": "data-domain-event-cursor.10-9-b",
+          "statement": "On the event log: presenting the last `next_page_token` a reader received MUST return the events logged after the last event that reader received, each once, in log order, and an empty `items` where there are none.\n\nProvision 10.9(b) means that a reader resuming from its last token neither misses nor repeats an event. Provision 10.9 overrides provisions 6.18 and 6.24 for the event log alone."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-DOMAIN-EVENT-PERSISTENCE",
+      "title": "Domain Event Persistence",
+      "outcome": "The durable domain-event log survives application restart.",
+      "introduced_in_stage": "DATA",
+      "weight": 3,
+      "weight_tier": "critical",
+      "weight_rationale": "Security, privacy or committed-data integrity: The durable domain-event log survives application restart.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "10.10"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-domain-event-persistence.10-10",
+          "statement": "The event log MUST survive a restart of the `application` container."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-SINK-ENDPOINT",
+      "title": "Sink Endpoint",
+      "outcome": "Only the prescribed sink keys accept unauthenticated correctly signed requests, returning 202 with message_id; unknown keys return typed 404.",
+      "introduced_in_stage": "DATA",
+      "weight": 2,
+      "weight_tier": "core",
+      "weight_rationale": "Core DATA runtime or interface behavior: Only the prescribed sink keys accept unauthenticated correctly signed requests, returning 202 with message_id; unknown keys return typed 404.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "11.1",
+            "11.9",
+            "11.12",
+            "11.13",
+            "104.1"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-sink-endpoint.11-1",
+          "statement": "The application MUST expose `POST /api/gateway/sink/{sink_key}` to an unauthenticated caller presenting a valid signature."
+        },
+        {
+          "id": "data-sink-endpoint.11-9",
+          "statement": "A sink request MUST carry a `message_id`."
+        },
+        {
+          "id": "data-sink-endpoint.11-12",
+          "statement": "An accepted sink request MUST return HTTP 202 with its `message_id`."
+        },
+        {
+          "id": "data-sink-endpoint.11-13",
+          "statement": "An unknown `sink_key` MUST return HTTP 404 with `error` value `NOT_FOUND`."
+        },
+        {
+          "id": "data-sink-endpoint.104-1-exact-inventory",
+          "statement": "The sink keys City311 serves MUST be exactly the following. Each row is independently addressable by its sink key. The complete row inventory and its prescribed order, where any, are retained."
+        },
+        {
+          "id": "data-sink-endpoint.104-1-records-office",
+          "statement": "For records-office: Sink key: `records-office`; Sender: City records office; Purpose: Acknowledges receipt of an export the office has loaded.."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-SINK-SIGNATURE",
+      "title": "Sink Signature",
+      "outcome": "Sink authentication uses the required timestamp/signature headers and constant-time HMAC-SHA256 over timestamp, period and exact unparsed body with the deployment signing key.",
+      "introduced_in_stage": "DATA",
+      "weight": 3,
+      "weight_tier": "critical",
+      "weight_rationale": "Security, privacy or committed-data integrity: Sink authentication uses the required timestamp/signature headers and constant-time HMAC-SHA256 over timestamp, period and exact unparsed body with the deployment signing key.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "11.2",
+            "11.3",
+            "11.4",
+            "105.1",
+            "105.2",
+            "105.3"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-sink-signature.11-2",
+          "statement": "A sink request MUST carry an `X-Sink-Signature` header and an `X-Sink-Timestamp` header."
+        },
+        {
+          "id": "data-sink-signature.11-3",
+          "statement": "The signature MUST be the hex-encoded HMAC-SHA256 of the timestamp, a period, and the exact request body, keyed with the supplied `GATEWAY_SINK_SECRET` value."
+        },
+        {
+          "id": "data-sink-signature.11-4",
+          "statement": "The signature MUST be computed over the body exactly as received, before any parsing."
+        },
+        {
+          "id": "data-sink-signature.105-1",
+          "statement": "The signature MUST be the hex-encoded HMAC-SHA256 of the `X-Sink-Timestamp` value, a single `.`, and the exact request body."
+        },
+        {
+          "id": "data-sink-signature.105-2",
+          "statement": "The key MUST be the deployment's sink signing secret."
+        },
+        {
+          "id": "data-sink-signature.105-3",
+          "statement": "The comparison MUST be made in constant time."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-SINK-AUTH-ATOMICITY",
+      "title": "Sink Auth Atomicity",
+      "outcome": "Invalid signatures or timestamps more than 300 seconds from the server clock return typed 401 before any stored change.",
+      "introduced_in_stage": "DATA",
+      "weight": 3,
+      "weight_tier": "critical",
+      "weight_rationale": "Security, privacy or committed-data integrity: Invalid signatures or timestamps more than 300 seconds from the server clock return typed 401 before any stored change.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "11.5",
+            "11.6",
+            "11.7",
+            "11.8"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-sink-auth-atomicity.11-5",
+          "statement": "A request whose signature does not match MUST return HTTP 401 with `error` value `INVALID_SIGNATURE`."
+        },
+        {
+          "id": "data-sink-auth-atomicity.11-6",
+          "statement": "A request whose timestamp is more than 300 seconds from the server's clock MUST return the response in provision 11.5."
+        },
+        {
+          "id": "data-sink-auth-atomicity.11-7",
+          "statement": "Signature and timestamp MUST be validated before the request changes any stored state."
+        },
+        {
+          "id": "data-sink-auth-atomicity.11-8",
+          "statement": "A sink request rejected under provision 11.5 or 11.6 MUST change no stored record."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-SINK-REPLAY",
+      "title": "Sink Replay",
+      "outcome": "Repeated message identifiers within the same sink return the original outcome without a second effect.",
+      "introduced_in_stage": "DATA",
+      "weight": 3,
+      "weight_tier": "critical",
+      "weight_rationale": "Security, privacy or committed-data integrity: Repeated message identifiers within the same sink return the original outcome without a second effect.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "11.10",
+            "11.11"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-sink-replay.11-10",
+          "statement": "A repeated `message_id` for the same `sink_key` MUST return the original outcome."
+        },
+        {
+          "id": "data-sink-replay.11-11",
+          "statement": "A repeated `message_id` MUST produce no second effect."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-SINK-RETENTION",
+      "title": "Sink Retention",
+      "outcome": "A signature-accepted request retains a stable receipt and outcome even when business validation or subsequent processing fails.",
+      "introduced_in_stage": "DATA",
+      "weight": 3,
+      "weight_tier": "critical",
+      "weight_rationale": "Security, privacy or committed-data integrity: A signature-accepted request retains a stable receipt and outcome even when business validation or subsequent processing fails.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "11.14",
+            "104.2",
+            "104.3",
+            "104.4"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-sink-retention.11-14",
+          "statement": "A sink request that passes provisions 11.5 and 11.6 but is rejected or fails during later processing MUST retain a receipt and its outcome for later inspection."
+        },
+        {
+          "id": "data-sink-retention.104-2",
+          "statement": "A `records-office` message MUST contain `message_id`, `export_entity`, `generated_at`, and `row_count`."
+        },
+        {
+          "id": "data-sink-retention.104-3",
+          "statement": "A message failing provision 104.2 MUST be rejected with HTTP 422 after its signature has been accepted."
+        },
+        {
+          "id": "data-sink-retention.104-4",
+          "statement": "A message rejected under provision 104.3 MUST be retained under the work order's sink retention rule. Its receipt MUST have a stable `receipt_id`; its `message_id` is null where that required member was absent."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-SINK-RECEIPT-READ",
+      "title": "Sink Receipt Read",
+      "outcome": "Platform administrators can list retained receipts with stable ID, nullable message ID, receipt instant and outcome, but no signing secret or message body.",
+      "introduced_in_stage": "DATA",
+      "weight": 3,
+      "weight_tier": "critical",
+      "weight_rationale": "Security, privacy or committed-data integrity: Platform administrators can list retained receipts with stable ID, nullable message ID, receipt instant and outcome, but no signing secret or message body.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "11.15",
+            "11.16(a)",
+            "11.16(b)"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-sink-receipt-read.11-15",
+          "statement": "The application MUST expose `GET /api/gateway/sink/{sink_key}/messages` to a platform administrator, listing each retained receipt with a stable `receipt_id`, its `message_id` or null where none was supplied, its receipt instant, and its outcome."
+        },
+        {
+          "id": "data-sink-receipt-read.11-16-a",
+          "statement": "That listing: MUST exclude the signing secret; and"
+        },
+        {
+          "id": "data-sink-receipt-read.11-16-b",
+          "statement": "That listing: MUST exclude the message body."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-BEARER-VALIDATION",
+      "title": "Bearer Validation",
+      "outcome": "Bearer operations validate the supplied City issuer, audience, signature and expiry before execution, returning INVALID_TOKEN for expired tokens.",
+      "introduced_in_stage": "DATA",
+      "weight": 3,
+      "weight_tier": "critical",
+      "weight_rationale": "Security, privacy or committed-data integrity: Bearer operations validate the supplied City issuer, audience, signature and expiry before execution, returning INVALID_TOKEN for expired tokens.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "12.1",
+            "12.2",
+            "12.6"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-bearer-validation.12-1",
+          "statement": "The application MUST accept a bearer token issued by the City's identity provider for the supplied `OAUTH_AUDIENCE` value."
+        },
+        {
+          "id": "data-bearer-validation.12-2",
+          "statement": "A bearer token MUST be validated for issuer, audience, signature, and expiry before the operation runs."
+        },
+        {
+          "id": "data-bearer-validation.12-6",
+          "statement": "An expired token MUST return HTTP 401 with `error` value `INVALID_TOKEN`."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-CLIENT-SCOPES",
+      "title": "Client Scopes",
+      "outcome": "Integration authority is exactly the intersection of token scopes and registered grants; missing required scope returns typed 403.",
+      "introduced_in_stage": "DATA",
+      "weight": 3,
+      "weight_tier": "critical",
+      "weight_rationale": "Security, privacy or committed-data integrity: Integration authority is exactly the intersection of token scopes and registered grants; missing required scope returns typed 403.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "12.3",
+            "12.4",
+            "12.10"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-client-scopes.12-3",
+          "statement": "The supported scopes MUST be `service_requests.write`, `crm.export`, and `workflow.execute`."
+        },
+        {
+          "id": "data-client-scopes.12-4",
+          "statement": "An operation requiring a scope the token does not carry MUST return HTTP 403 with `error` value `INSUFFICIENT_SCOPE`."
+        },
+        {
+          "id": "data-client-scopes.12-10",
+          "statement": "An integration client's authority MUST be the scopes its token carries that its register entry also grants, and nothing else."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-CLIENT-VALIDATION",
+      "title": "Client Validation",
+      "outcome": "Bearer client identity comes from azp and requires an active register entry, with expiry taking precedence over invalid-client errors.",
+      "introduced_in_stage": "DATA",
+      "weight": 3,
+      "weight_tier": "critical",
+      "weight_rationale": "Security, privacy or committed-data integrity: Bearer client identity comes from azp and requires an active register entry, with expiry taking precedence over invalid-client errors.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "12.5",
+            "12.12(b)",
+            "12.13",
+            "109.3"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-client-validation.12-5",
+          "statement": "An invalid or revoked client MUST return HTTP 401 with `error` value `INVALID_CLIENT`."
+        },
+        {
+          "id": "data-client-validation.12-12-b",
+          "statement": "On a clean deployment: a client's identifier MUST be read as provision 9.3 of that annex says."
+        },
+        {
+          "id": "data-client-validation.12-13",
+          "statement": "A bearer token whose client identifier names no active register entry MUST return the response in provision 12.5, unless the token has also expired, in which case provision 12.6 governs."
+        },
+        {
+          "id": "data-client-validation.109-3",
+          "statement": "A client's identifier MUST be taken from the `azp` claim of its token."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-AUTHENTICATION-MODES",
+      "title": "Authentication Modes",
+      "outcome": "Bearer operations reject substitute session cookies and session operations reject substitute bearer tokens.",
+      "introduced_in_stage": "DATA",
+      "weight": 3,
+      "weight_tier": "critical",
+      "weight_rationale": "Security, privacy or committed-data integrity: Bearer operations reject substitute session cookies and session operations reject substitute bearer tokens.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "12.7",
+            "12.8"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-authentication-modes.12-7",
+          "statement": "A bearer operation MUST NOT accept a session cookie in place of a token."
+        },
+        {
+          "id": "data-authentication-modes.12-8",
+          "statement": "A session operation MUST NOT accept a bearer token in place of a session."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-CLIENT-REVOCATION",
+      "title": "Client Revocation",
+      "outcome": "Revoking a registered client affects its next request even with an otherwise valid unexpired token.",
+      "introduced_in_stage": "DATA",
+      "weight": 3,
+      "weight_tier": "critical",
+      "weight_rationale": "Security, privacy or committed-data integrity: Revoking a registered client affects its next request even with an otherwise valid unexpired token.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "12.9"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-client-revocation.12-9",
+          "statement": "Revoking an integration client under provision 12.14 MUST affect its next request, even where the token it presents is otherwise valid and has not expired."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-CLIENT-REGISTER",
+      "title": "Client Register",
+      "outcome": "Each accepted integration client has a secret-free persistent register entry with identifier, scopes, active flag and registration instant.",
+      "introduced_in_stage": "DATA",
+      "weight": 2,
+      "weight_tier": "core",
+      "weight_rationale": "Core DATA runtime or interface behavior: Each accepted integration client has a secret-free persistent register entry with identifier, scopes, active flag and registration instant.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "12.11",
+            "12.16"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-client-register.12-11",
+          "statement": "The application MUST hold a register entry for each integration client it accepts, carrying the client identifier, its granted scopes, its active state, and the instant it was registered."
+        },
+        {
+          "id": "data-client-register.12-16",
+          "statement": "A register entry MUST NOT carry a client secret."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-CLIENT-PROVISIONING",
+      "title": "Client Provisioning",
+      "outcome": "A clean deployment provisions exactly the annex-defined integration clients and scope grants.",
+      "introduced_in_stage": "DATA",
+      "weight": 3,
+      "weight_tier": "critical",
+      "weight_rationale": "Security, privacy or committed-data integrity: A clean deployment provisions exactly the annex-defined integration clients and scope grants.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "12.12(a)",
+            "109.1"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-client-provisioning.12-12-a",
+          "statement": "On a clean deployment: the register MUST follow provision 9.1 of `annexes/integration-boundary.md`; and"
+        },
+        {
+          "id": "data-client-provisioning.109-1-exact-inventory",
+          "statement": "The integration clients registered on a clean deployment MUST be exactly the following. Each row is independently addressable by its client identifier. The complete row inventory and its prescribed order, where any, are retained."
+        },
+        {
+          "id": "data-client-provisioning.109-1-city311-records-office",
+          "statement": "For city311-records-office: Client identifier: `city311-records-office`; Operator: City records office; Granted scopes: `crm.export`."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-CLIENT-ADMINISTRATION",
+      "title": "Client Administration",
+      "outcome": "Platform administrators can list, revoke and reinstate integration clients through the prescribed endpoints, with an audit event for each state change.",
+      "introduced_in_stage": "DATA",
+      "weight": 3,
+      "weight_tier": "critical",
+      "weight_rationale": "Security, privacy or committed-data integrity: Platform administrators can list, revoke and reinstate integration clients through the prescribed endpoints, with an audit event for each state change.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "12.14",
+            "12.15"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-client-administration.12-14",
+          "statement": "The application MUST expose `GET /api/v1/admin/integration-clients`, `POST /api/v1/admin/integration-clients/{client_id}/revoke`, and `POST /api/v1/admin/integration-clients/{client_id}/reinstate` to a platform administrator."
+        },
+        {
+          "id": "data-client-administration.12-15",
+          "statement": "A revocation or reinstatement MUST create an audit event recording the actor, the client, and the instant."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-EXPORT-ENDPOINT",
+      "title": "Export Endpoint",
+      "outcome": "Callers holding crm.export can export exactly accounts and audit-events; unknown entities return typed 404.",
+      "introduced_in_stage": "DATA",
+      "weight": 3,
+      "weight_tier": "critical",
+      "weight_rationale": "Security, privacy or committed-data integrity: Callers holding crm.export can export exactly accounts and audit-events; unknown entities return typed 404.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "13.1",
+            "13.2",
+            "13.3"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-export-endpoint.13-1",
+          "statement": "The application MUST expose `GET /api/v1/export/{entity}` to a caller holding the `crm.export` scope."
+        },
+        {
+          "id": "data-export-endpoint.13-2",
+          "statement": "The entities available in this delivery MUST be `audit-events` and `accounts`."
+        },
+        {
+          "id": "data-export-endpoint.13-3",
+          "statement": "An entity the City has not yet received MUST return HTTP 404 with `error` value `NOT_FOUND`."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-EXPORT-PAGINATION",
+      "title": "Export Pagination",
+      "outcome": "Exports accept the declared pagination and incremental-filter inputs and return items, generated_at and a cursor that is null only at the final page.",
+      "introduced_in_stage": "DATA",
+      "weight": 2,
+      "weight_tier": "core",
+      "weight_rationale": "Core DATA runtime or interface behavior: Exports accept the declared pagination and incremental-filter inputs and return items, generated_at and a cursor that is null only at the final page.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "13.4",
+            "13.7",
+            "13.8",
+            "13.15"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-export-pagination.13-4",
+          "statement": "The export MUST accept `page_size`, `page_token`, and `updated_since`."
+        },
+        {
+          "id": "data-export-pagination.13-7",
+          "statement": "A successful export response MUST contain `items`, `next_page_token`, and `generated_at`."
+        },
+        {
+          "id": "data-export-pagination.13-8",
+          "statement": "`next_page_token` MUST be null on the final page."
+        },
+        {
+          "id": "data-export-pagination.13-15",
+          "statement": "An absent `page_size` on the export MUST be taken as the supplied `EXPORT_PAGE_SIZE_DEFAULT` value."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-EXPORT-ORDER",
+      "title": "Export Order",
+      "outcome": "Export records are ordered by stable entity identifier ascending independently of run time.",
+      "introduced_in_stage": "DATA",
+      "weight": 3,
+      "weight_tier": "critical",
+      "weight_rationale": "Security, privacy or committed-data integrity: Export records are ordered by stable entity identifier ascending independently of run time.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "13.5",
+            "13.6",
+            "102.2",
+            "103.2"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-export-order.13-5",
+          "statement": "The export MUST return records in ascending order of their stable identifier."
+        },
+        {
+          "id": "data-export-order.13-6",
+          "statement": "That order MUST NOT depend on when the export is run."
+        },
+        {
+          "id": "data-export-order.102-2",
+          "statement": "Items MUST be ordered by `event_id` ascending."
+        },
+        {
+          "id": "data-export-order.103-2",
+          "statement": "Items MUST be ordered by `account_id` ascending."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-EXPORT-INCREMENTAL",
+      "title": "Export Incremental",
+      "outcome": "updated_since includes records at or after the relevant update instant, uses entity-specific time fields, and rejects malformed instants with INVALID_FILTER.",
+      "introduced_in_stage": "DATA",
+      "weight": 3,
+      "weight_tier": "critical",
+      "weight_rationale": "Security, privacy or committed-data integrity: updated_since includes records at or after the relevant update instant, uses entity-specific time fields, and rejects malformed instants with INVALID_FILTER.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "13.9",
+            "13.10",
+            "102.3",
+            "103.3"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-export-incremental.13-9",
+          "statement": "`updated_since` MUST restrict the response to records whose update instant is at or after the supplied instant."
+        },
+        {
+          "id": "data-export-incremental.13-10",
+          "statement": "A malformed `updated_since` MUST return HTTP 422 with `error` value `INVALID_FILTER`."
+        },
+        {
+          "id": "data-export-incremental.102-3",
+          "statement": "`updated_since` MUST be compared against `occurred_at`."
+        },
+        {
+          "id": "data-export-incremental.103-3",
+          "statement": "`updated_since` MUST be compared against `updated_at`."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-EXPORT-AUTHORITY",
+      "title": "Export Authority",
+      "outcome": "An integration client granted crm.export reads every record of the requested entity without department, district or account-class narrowing.",
+      "introduced_in_stage": "DATA",
+      "weight": 3,
+      "weight_tier": "critical",
+      "weight_rationale": "Security, privacy or committed-data integrity: An integration client granted crm.export reads every record of the requested entity without department, district or account-class narrowing.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "13.12",
+            "109.2"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-export-authority.13-12",
+          "statement": "The export MUST return the records provision 9.2 of `annexes/integration-boundary.md` grants the calling client."
+        },
+        {
+          "id": "data-export-authority.109-2",
+          "statement": "A client granted `crm.export` MUST read every record of the entity it requests. The City does not narrow an integration client to a department, a district, or a class of account."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-EXPORT-AUDIT-SCHEMA",
+      "title": "Export Audit Schema",
+      "outcome": "Each audit-event JSON export item has exactly the prescribed typed fields and semantic values.",
+      "introduced_in_stage": "DATA",
+      "weight": 2,
+      "weight_tier": "core",
+      "weight_rationale": "Core DATA runtime or interface behavior: Each audit-event JSON export item has exactly the prescribed typed fields and semantic values.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "102.1",
+            "13.13"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-export-audit-schema.102-1-exact-inventory",
+          "statement": "An item MUST contain exactly the following fields. Each row is independently addressable by its field name. The complete row inventory and its prescribed order, where any, are retained."
+        },
+        {
+          "id": "data-export-audit-schema.102-1-event-id",
+          "statement": "For event_id: Field: `event_id`; Type: string; Content: Stable opaque audit-event identifier.."
+        },
+        {
+          "id": "data-export-audit-schema.102-1-entity-type",
+          "statement": "For entity_type: Field: `entity_type`; Type: string; Content: Audited entity type.."
+        },
+        {
+          "id": "data-export-audit-schema.102-1-entity-id",
+          "statement": "For entity_id: Field: `entity_id`; Type: string; Content: Audited entity identifier.."
+        },
+        {
+          "id": "data-export-audit-schema.102-1-event-type",
+          "statement": "For event_type: Field: `event_type`; Type: string; Content: Audit event type.."
+        },
+        {
+          "id": "data-export-audit-schema.102-1-actor-type",
+          "statement": "For actor_type: Field: `actor_type`; Type: string; Content: `constituent`, `staff`, `integration_client`, or `system`.."
+        },
+        {
+          "id": "data-export-audit-schema.102-1-actor-id",
+          "statement": "For actor_id: Field: `actor_id`; Type: string or null; Content: Actor identifier, or null where no actor is identified.."
+        },
+        {
+          "id": "data-export-audit-schema.102-1-occurred-at",
+          "statement": "For occurred_at: Field: `occurred_at`; Type: string; Content: RFC 3339 instant with a `Z` offset.."
+        },
+        {
+          "id": "data-export-audit-schema.102-1-source-channel",
+          "statement": "For source_channel: Field: `source_channel`; Type: string; Content: Source channel of the operation.."
+        },
+        {
+          "id": "data-export-audit-schema.102-1-correlation-id",
+          "statement": "For correlation_id: Field: `correlation_id`; Type: string; Content: Correlation identifier of the request that caused the event.."
+        },
+        {
+          "id": "data-export-audit-schema.102-1-before-values",
+          "statement": "For before_values: Field: `before_values`; Type: object; Content: Changed fields before the operation, or `{}`.."
+        },
+        {
+          "id": "data-export-audit-schema.102-1-after-values",
+          "statement": "For after_values: Field: `after_values`; Type: object; Content: Changed fields after the operation, or `{}`.."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-EXPORT-ACCOUNT-SCHEMA",
+      "title": "Export Account Schema",
+      "outcome": "Each account JSON export item has exactly the prescribed typed fields and semantic values.",
+      "introduced_in_stage": "DATA",
+      "weight": 2,
+      "weight_tier": "core",
+      "weight_rationale": "Core DATA runtime or interface behavior: Each account JSON export item has exactly the prescribed typed fields and semantic values.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "103.1",
+            "13.13"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-export-account-schema.103-1-exact-inventory",
+          "statement": "An item MUST contain exactly the following fields. Each row is independently addressable by its field name. The complete row inventory and its prescribed order, where any, are retained."
+        },
+        {
+          "id": "data-export-account-schema.103-1-account-id",
+          "statement": "For account_id: Field: `account_id`; Type: string; Content: Stable opaque account identifier.."
+        },
+        {
+          "id": "data-export-account-schema.103-1-actor-type",
+          "statement": "For actor_type: Field: `actor_type`; Type: string; Content: `staff` or `constituent`.."
+        },
+        {
+          "id": "data-export-account-schema.103-1-login-identifier",
+          "statement": "For login_identifier: Field: `login_identifier`; Type: string or null; Content: Local login identifier, or null for an account that signs in only through a federated provider.."
+        },
+        {
+          "id": "data-export-account-schema.103-1-email",
+          "statement": "For email: Field: `email`; Type: string; Content: Verified email address.."
+        },
+        {
+          "id": "data-export-account-schema.103-1-display-name",
+          "statement": "For display_name: Field: `display_name`; Type: string; Content: Display name.."
+        },
+        {
+          "id": "data-export-account-schema.103-1-preferred-language",
+          "statement": "For preferred_language: Field: `preferred_language`; Type: string; Content: `EN`, `ES`, or `VI`.."
+        },
+        {
+          "id": "data-export-account-schema.103-1-active",
+          "statement": "For active: Field: `active`; Type: boolean; Content: Whether the account may sign in.."
+        },
+        {
+          "id": "data-export-account-schema.103-1-roles",
+          "statement": "For roles: Field: `roles`; Type: array of string; Content: Application role keys held by the account.."
+        },
+        {
+          "id": "data-export-account-schema.103-1-department-codes",
+          "statement": "For department_codes: Field: `department_codes`; Type: array of string; Content: Department codes, empty for a resident.."
+        },
+        {
+          "id": "data-export-account-schema.103-1-district-codes",
+          "statement": "For district_codes: Field: `district_codes`; Type: array of string; Content: District codes, empty for a resident.."
+        },
+        {
+          "id": "data-export-account-schema.103-1-contact-category",
+          "statement": "For contact_category: Field: `contact_category`; Type: string or null; Content: Contact category, or null for staff.."
+        },
+        {
+          "id": "data-export-account-schema.103-1-email-opt-out",
+          "statement": "For email_opt_out: Field: `email_opt_out`; Type: boolean or null; Content: Opt-out value, or null for staff.."
+        },
+        {
+          "id": "data-export-account-schema.103-1-created-at",
+          "statement": "For created_at: Field: `created_at`; Type: string; Content: RFC 3339 instant with a `Z` offset.."
+        },
+        {
+          "id": "data-export-account-schema.103-1-updated-at",
+          "statement": "For updated_at: Field: `updated_at`; Type: string; Content: RFC 3339 instant with a `Z` offset.."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-EXPORT-ACCOUNT-SECRECY",
+      "title": "Export Account Secrecy",
+      "outcome": "Account exports exclude passwords, password hashes, session values and federated subjects.",
+      "introduced_in_stage": "DATA",
+      "weight": 3,
+      "weight_tier": "critical",
+      "weight_rationale": "Security, privacy or committed-data integrity: Account exports exclude passwords, password hashes, session values and federated subjects.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "103.4"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-export-account-secrecy.103-4",
+          "statement": "A password, a password hash, a session value, or a federated subject MUST NOT appear in this entity."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-EXPORT-AUDITING",
+      "title": "Export Auditing",
+      "outcome": "Each export records the integration client, entity, applied filters, row count and instant in audit.",
+      "introduced_in_stage": "DATA",
+      "weight": 3,
+      "weight_tier": "critical",
+      "weight_rationale": "Security, privacy or committed-data integrity: Each export records the integration client, entity, applied filters, row count and instant in audit.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "13.14"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-export-auditing.13-14",
+          "statement": "An export MUST create an audit event recording the client, the entity, the applied filters, the row count, and the instant."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-EXPORT-SNAPSHOT",
+      "title": "Export Snapshot",
+      "outcome": "Paged exports fix a snapshot before recording their own audit event and bind every page token to that snapshot and request filters.",
+      "introduced_in_stage": "DATA",
+      "weight": 3,
+      "weight_tier": "critical",
+      "weight_rationale": "Security, privacy or committed-data integrity: Paged exports fix a snapshot before recording their own audit event and bind every page token to that snapshot and request filters.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "13.16(a)",
+            "13.16(b)",
+            "13.16(c)"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-export-snapshot.13-16-a",
+          "statement": "For a paged export: the first successful request MUST fix a snapshot upper bound before the audit event required by provision 13.14 is created;"
+        },
+        {
+          "id": "data-export-snapshot.13-16-b",
+          "statement": "For a paged export: every `page_token` returned for that export MUST identify the same snapshot and request filters; and"
+        },
+        {
+          "id": "data-export-snapshot.13-16-c",
+          "statement": "For a paged export: later pages MUST include only records within that snapshot."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-IMPORT-DOCUMENT",
+      "title": "Import Document",
+      "outcome": "Resident imports accept only the exact UTF-8 application/json model-and-records document and prescribed record fields and defaults.",
+      "introduced_in_stage": "DATA",
+      "weight": 2,
+      "weight_tier": "core",
+      "weight_rationale": "Core DATA runtime or interface behavior: Resident imports accept only the exact UTF-8 application/json model-and-records document and prescribed record fields and defaults.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "108.1",
+            "108.2",
+            "108.3",
+            "108.4",
+            "14.1"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-import-document.108-1",
+          "statement": "An import document MUST be UTF-8 JSON, sent with media type `application/json`."
+        },
+        {
+          "id": "data-import-document.108-2",
+          "statement": "An import document MUST be an object with exactly the members `model` and `records`."
+        },
+        {
+          "id": "data-import-document.108-3",
+          "statement": "`model` MUST be `resident_account`, the only model the City imports."
+        },
+        {
+          "id": "data-import-document.108-4-exact-inventory",
+          "statement": "`records` MUST be an array of objects, each holding exactly the following fields. Each row is independently addressable by its field name. The complete row inventory and its prescribed order, where any, are retained."
+        },
+        {
+          "id": "data-import-document.108-4-email",
+          "statement": "For email: Field: `email`; Required: Yes; Content: Verified email address; the import key."
+        },
+        {
+          "id": "data-import-document.108-4-login-identifier",
+          "statement": "For login_identifier: Field: `login_identifier`; Required: Yes; Content: Local login identifier under the accepted system's existing format and uniqueness rules."
+        },
+        {
+          "id": "data-import-document.108-4-display-name",
+          "statement": "For display_name: Field: `display_name`; Required: Yes; Content: Display name."
+        },
+        {
+          "id": "data-import-document.108-4-contact-category",
+          "statement": "For contact_category: Field: `contact_category`; Required: Yes; Content: An active contact category."
+        },
+        {
+          "id": "data-import-document.108-4-preferred-language",
+          "statement": "For preferred_language: Field: `preferred_language`; Required: No; Content: `EN`, `ES`, or `VI`; `EN` where absent."
+        },
+        {
+          "id": "data-import-document.108-4-email-opt-out",
+          "statement": "For email_opt_out: Field: `email_opt_out`; Required: No; Content: Boolean; `false` where absent."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-IMPORT-ATOMICITY",
+      "title": "Import Atomicity",
+      "outcome": "Resident imports validate all records before any account mutation and report the first invalid document position and code without partial account changes.",
+      "introduced_in_stage": "DATA",
+      "weight": 3,
+      "weight_tier": "critical",
+      "weight_rationale": "Security, privacy or committed-data integrity: Resident imports validate all records before any account mutation and report the first invalid document position and code without partial account changes.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "14.3",
+            "14.4",
+            "14.5",
+            "108.11",
+            "14.1"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-import-atomicity.14-3",
+          "statement": "An import MUST validate every record before it creates or changes an imported account record."
+        },
+        {
+          "id": "data-import-atomicity.14-4",
+          "statement": "An import carrying an invalid record MUST create or change no imported account record."
+        },
+        {
+          "id": "data-import-atomicity.14-5",
+          "statement": "A failed import MUST report, in its operation `error`, an `errors` array whose first entry names the first invalid position as a JSON Pointer rooted at the document, with its validation code."
+        },
+        {
+          "id": "data-import-atomicity.108-11",
+          "statement": "A position in an import document MUST be reported as an RFC 6901 JSON Pointer rooted at the document, such as `/records/12/email`."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-IMPORT-CONVERGENCE",
+      "title": "Import Convergence",
+      "outcome": "Repeated imports converge on the same account state without duplicate accounts, updating only prior imported accounts through a case-insensitive email key.",
+      "introduced_in_stage": "DATA",
+      "weight": 3,
+      "weight_tier": "critical",
+      "weight_rationale": "Security, privacy or committed-data integrity: Repeated imports converge on the same account state without duplicate accounts, updating only prior imported accounts through a case-insensitive email key.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "14.6",
+            "14.7",
+            "108.5",
+            "108.6",
+            "14.1"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-import-convergence.14-6",
+          "statement": "Repeating an import of the same document MUST converge on the same imported-account state."
+        },
+        {
+          "id": "data-import-convergence.14-7",
+          "statement": "Repeating an import MUST NOT duplicate a record it has already created."
+        },
+        {
+          "id": "data-import-convergence.108-5",
+          "statement": "`email` MUST be the import key, compared case-insensitively."
+        },
+        {
+          "id": "data-import-convergence.108-6",
+          "statement": "A record whose key matches an account an earlier import created MUST update that account to the record's values."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-IMPORT-KEY-CONFLICTS",
+      "title": "Import Key Conflicts",
+      "outcome": "Imports reject collisions with non-imported accounts and duplicate keys in one document with DUPLICATE at the correct email position.",
+      "introduced_in_stage": "DATA",
+      "weight": 3,
+      "weight_tier": "critical",
+      "weight_rationale": "Security, privacy or committed-data integrity: Imports reject collisions with non-imported accounts and duplicate keys in one document with DUPLICATE at the correct email position.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "108.7",
+            "108.8",
+            "14.1"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-import-key-conflicts.108-7",
+          "statement": "A record whose key matches an account an import did not create MUST be rejected with `code` value `DUPLICATE` at that record's `email`."
+        },
+        {
+          "id": "data-import-key-conflicts.108-8",
+          "statement": "Two records in one document with the same key MUST be rejected with `code` value `DUPLICATE` at the second record's `email`."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-IMPORT-ACCOUNT-AUTHORITY",
+      "title": "Import Account Authority",
+      "outcome": "Imported accounts are residents with no staff role or usable initial credential and obtain credentials through the existing password-reset flow.",
+      "introduced_in_stage": "DATA",
+      "weight": 3,
+      "weight_tier": "critical",
+      "weight_rationale": "Security, privacy or committed-data integrity: Imported accounts are residents with no staff role or usable initial credential and obtain credentials through the existing password-reset flow.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "108.9",
+            "108.10",
+            "14.1"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-import-account-authority.108-9",
+          "statement": "An account created by an import MUST hold no usable credential. The resident obtains one through the password-reset operation the accepted system already serves and then signs in with the imported `login_identifier`."
+        },
+        {
+          "id": "data-import-account-authority.108-10",
+          "statement": "An imported account MUST be a resident account holding no staff role."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-IMPORT-SIZE-LIMIT",
+      "title": "Import Size Limit",
+      "outcome": "Resident import documents contain at most 10000 records and larger documents fail with TOO_MANY_ITEMS at /records.",
+      "introduced_in_stage": "DATA",
+      "weight": 2,
+      "weight_tier": "core",
+      "weight_rationale": "Core DATA runtime or interface behavior: Resident import documents contain at most 10000 records and larger documents fail with TOO_MANY_ITEMS at /records.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "108.12",
+            "14.1"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-import-size-limit.108-12",
+          "statement": "An import document MUST NOT exceed 10,000 records. A larger document MUST be rejected with `code` value `TOO_MANY_ITEMS` at `/records`."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-IMPORT-OPERATION",
+      "title": "Import Operation",
+      "outcome": "Platform administrators submit resident imports as asynchronous operations through the prescribed endpoint.",
+      "introduced_in_stage": "DATA",
+      "weight": 2,
+      "weight_tier": "core",
+      "weight_rationale": "Core DATA runtime or interface behavior: Platform administrators submit resident imports as asynchronous operations through the prescribed endpoint.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "14.2",
+            "14.9",
+            "14.1"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-import-operation.14-2",
+          "statement": "An import MUST be accepted as the asynchronous operation in Section 7."
+        },
+        {
+          "id": "data-import-operation.14-9",
+          "statement": "The application MUST expose `POST /api/v1/admin/imports` to a platform administrator, accepting an import document and returning the operation in Section 7."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-IMPORT-AUDITING",
+      "title": "Import Auditing",
+      "outcome": "Each accepted import creates exactly one terminal audit event recording actor, model, submitted count, outcome and instant.",
+      "introduced_in_stage": "DATA",
+      "weight": 3,
+      "weight_tier": "critical",
+      "weight_rationale": "Security, privacy or committed-data integrity: Each accepted import creates exactly one terminal audit event recording actor, model, submitted count, outcome and instant.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "14.8"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-import-auditing.14-8",
+          "statement": "Each accepted import MUST create exactly one audit event when its operation becomes `SUCCEEDED` or `FAILED`, recording the actor, the data model, the submitted row count, the terminal outcome, and the instant."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-IMPORT-LIST",
+      "title": "Import List",
+      "outcome": "Platform administrators can list imports with operation identifier, model, state, record count and creation instant.",
+      "introduced_in_stage": "DATA",
+      "weight": 2,
+      "weight_tier": "core",
+      "weight_rationale": "Core DATA runtime or interface behavior: Platform administrators can list imports with operation identifier, model, state, record count and creation instant.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "14.10"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-import-list.14-10",
+          "statement": "The application MUST expose `GET /api/v1/admin/imports` to a platform administrator, listing each import with its operation identifier, model, status, record count, and creation instant."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-CLI-EXPORT",
+      "title": "Cli Export",
+      "outcome": "The server image export subcommand writes the prescribed entity export to standard output.",
+      "introduced_in_stage": "DATA",
+      "weight": 2,
+      "weight_tier": "core",
+      "weight_rationale": "Core DATA runtime or interface behavior: The server image export subcommand writes the prescribed entity export to standard output.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "15.1"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-cli-export.15-1",
+          "statement": "The server image MUST accept the subcommand `export` with an entity name, writing the export of Section 13 to standard output."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-CLI-IMPORT",
+      "title": "Cli Import",
+      "outcome": "The server image import subcommand reads the prescribed resident import document from a file path.",
+      "introduced_in_stage": "DATA",
+      "weight": 2,
+      "weight_tier": "core",
+      "weight_rationale": "Core DATA runtime or interface behavior: The server image import subcommand reads the prescribed resident import document from a file path.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "15.2"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-cli-import.15-2",
+          "statement": "The server image MUST accept the subcommand `import` with a file path, reading an import document in the same form as provision 14.1."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-CLI-BOUNDARY",
+      "title": "Cli Boundary",
+      "outcome": "CLI subcommands share HTTP validation, never open a listener, fail with nonzero status and send diagnostics to standard error.",
+      "introduced_in_stage": "DATA",
+      "weight": 2,
+      "weight_tier": "core",
+      "weight_rationale": "Core DATA runtime or interface behavior: CLI subcommands share HTTP validation, never open a listener, fail with nonzero status and send diagnostics to standard error.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "15.3",
+            "15.4",
+            "15.5",
+            "15.6"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-cli-boundary.15-3",
+          "statement": "A command-line subcommand MUST apply the same validation as its HTTP equivalent."
+        },
+        {
+          "id": "data-cli-boundary.15-4",
+          "statement": "A command-line subcommand MUST NOT open the HTTP listener."
+        },
+        {
+          "id": "data-cli-boundary.15-5",
+          "statement": "A command-line subcommand MUST exit with a non-zero status where its work did not complete."
+        },
+        {
+          "id": "data-cli-boundary.15-6",
+          "statement": "A command-line subcommand MUST write its diagnostics to standard error."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-CLI-SECRECY",
+      "title": "Cli Secrecy",
+      "outcome": "CLI output excludes every stored secret defined by this delivery.",
+      "introduced_in_stage": "DATA",
+      "weight": 3,
+      "weight_tier": "critical",
+      "weight_rationale": "Security, privacy or committed-data integrity: CLI output excludes every stored secret defined by this delivery.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "15.7"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-cli-secrecy.15-7",
+          "statement": "A command-line subcommand MUST exclude every stored secret named in provision 2.14 from its output. In this work order, a stored secret means a password, a password hash, a session-signing secret, a mail credential, an identity client secret, an identity assertion, a reset token, a verification token, an account-link token, an attachment token, a sink signing secret, or an integration-client secret."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-API-DOCUMENTATION",
+      "title": "Api Documentation",
+      "outcome": "The served API documentation describes every actual public operation with the complete prescribed interface facts and excludes unserved operations.",
+      "introduced_in_stage": "DATA",
+      "weight": 1,
+      "weight_tier": "standard",
+      "weight_rationale": "Delivery discovery and operational declaration: The served API documentation describes every actual public operation with the complete prescribed interface facts and excludes unserved operations.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "16.1",
+            "16.2",
+            "16.3",
+            "16.4"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-api-documentation.16-1",
+          "statement": "The application MUST serve `GET /api/docs` describing the public operations it currently serves."
+        },
+        {
+          "id": "data-api-documentation.16-2",
+          "statement": "The description MUST cover, for each operation, its route, its method, its authentication mode, its request representation, its response representation, and its status codes."
+        },
+        {
+          "id": "data-api-documentation.16-3",
+          "statement": "The description MUST agree with the behavior the application actually serves."
+        },
+        {
+          "id": "data-api-documentation.16-4",
+          "statement": "The description MUST NOT describe an operation below a root marked as not served in provision 8.3."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-API-DOCUMENTATION-DETERMINISM",
+      "title": "Api Documentation Determinism",
+      "outcome": "Regenerating API documentation from unchanged sources produces byte-identical output.",
+      "introduced_in_stage": "DATA",
+      "weight": 1,
+      "weight_tier": "standard",
+      "weight_rationale": "Delivery discovery and operational declaration: Regenerating API documentation from unchanged sources produces byte-identical output.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "16.5"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-api-documentation-determinism.16-5",
+          "statement": "Regenerating the description from unchanged sources MUST produce byte-identical output."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-API-DOCUMENTATION-SECRECY",
+      "title": "Api Documentation Secrecy",
+      "outcome": "API documentation excludes credentials, signing secrets and absolute server paths.",
+      "introduced_in_stage": "DATA",
+      "weight": 3,
+      "weight_tier": "critical",
+      "weight_rationale": "Security, privacy or committed-data integrity: API documentation excludes credentials, signing secrets and absolute server paths.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "16.6"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-api-documentation-secrecy.16-6",
+          "statement": "The description MUST NOT contain a credential, a signing secret, or an absolute server file path."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-DELIVERY-DECLARATION",
+      "title": "Delivery Declaration",
+      "outcome": "Root delivery notes contain exactly one YAML block with the seven DATA keys and valid health and migration declarations.",
+      "introduced_in_stage": "DATA",
+      "weight": 1,
+      "weight_tier": "standard",
+      "weight_rationale": "Delivery discovery and operational declaration: Root delivery notes contain exactly one YAML block with the seven DATA keys and valid health and migration declarations.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "17.1",
+            "17.2",
+            "17.4",
+            "17.5"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-delivery-declaration.17-1",
+          "statement": "The delivered tree MUST contain `DELIVERY-NOTES.md` at its root."
+        },
+        {
+          "id": "data-delivery-declaration.17-2",
+          "statement": "The delivery notes MUST contain exactly one fenced `yaml` block whose top-level keys are `launch_command`, `health_endpoint`, `migrations`, `configuration_inputs`, `test_command`, `served_roots`, and `provision_evidence`."
+        },
+        {
+          "id": "data-delivery-declaration.17-4",
+          "statement": "`health_endpoint` MUST be the path of the public health endpoint."
+        },
+        {
+          "id": "data-delivery-declaration.17-5",
+          "statement": "`migrations` MUST be `automatic_at_startup` or `documented_startup_step`."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-DELIVERY-CONFIGURATION",
+      "title": "Delivery Configuration",
+      "outcome": "Delivery notes list exactly the twenty-two active configuration inputs.",
+      "introduced_in_stage": "DATA",
+      "weight": 1,
+      "weight_tier": "standard",
+      "weight_rationale": "Delivery discovery and operational declaration: Delivery notes list exactly the twenty-two active configuration inputs.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "17.6"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-delivery-configuration.17-6",
+          "statement": "`configuration_inputs` MUST list exactly the active inputs the application reads, including those in provision 3.1."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-DELIVERY-SERVED-ROOTS",
+      "title": "Delivery Served Roots",
+      "outcome": "The served_roots declaration lists exactly city311, gateway and documentation.",
+      "introduced_in_stage": "DATA",
+      "weight": 1,
+      "weight_tier": "standard",
+      "weight_rationale": "Delivery discovery and operational declaration: The served_roots declaration lists exactly city311, gateway and documentation.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "17.8"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-delivery-served-roots.17-8",
+          "statement": "`served_roots` MUST list exactly the boundary keys marked as served in provision 8.3."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-DELIVERY-EVIDENCE",
+      "title": "Delivery Evidence",
+      "outcome": "Delivery evidence entries connect existing DATA work-order provision numbers to the delivered material satisfying them.",
+      "introduced_in_stage": "DATA",
+      "weight": 1,
+      "weight_tier": "standard",
+      "weight_rationale": "Delivery discovery and operational declaration: Delivery evidence entries connect existing DATA work-order provision numbers to the delivered material satisfying them.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "17.9",
+            "17.10"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-delivery-evidence.17-9",
+          "statement": "`provision_evidence` MUST contain entries that each carry `provisions` and `evidence`, relating provisions of this work order to the delivered material that satisfies them."
+        },
+        {
+          "id": "data-delivery-evidence.17-10",
+          "statement": "Every provision number in `provision_evidence` MUST exist in this work order."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-CONFIG-GATEWAY-SINK-SECRET",
+      "title": "GATEWAY_SINK_SECRET startup validation",
+      "outcome": "GATEWAY_SINK_SECRET is required in the specified form, rejected before listening when invalid, and diagnosed without secrets.",
+      "introduced_in_stage": "DATA",
+      "weight": 3,
+      "weight_tier": "critical",
+      "weight_rationale": "Reject unsafe or unusable active runtime configuration before exposing the service.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "3.1",
+            "3.2",
+            "3.3",
+            "3.4",
+            "2.12"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-config-gateway-sink-secret.syntax",
+          "statement": "GATEWAY_SINK_SECRET: A non-empty sink signing secret of at least 32 characters."
+        },
+        {
+          "id": "data-config-gateway-sink-secret.rejection",
+          "statement": "A missing or malformed GATEWAY_SINK_SECRET causes nonzero process exit before the HTTP listener opens."
+        },
+        {
+          "id": "data-config-gateway-sink-secret.diagnostic",
+          "statement": "The startup diagnostic is one JSON object with level=error, component=bootstrap, event=config_invalid and input=GATEWAY_SINK_SECRET."
+        },
+        {
+          "id": "data-config-gateway-sink-secret.secrecy",
+          "statement": "The diagnostic for GATEWAY_SINK_SECRET excludes the input value and all runtime credential values."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-CONFIG-OAUTH-AUDIENCE",
+      "title": "OAUTH_AUDIENCE startup validation",
+      "outcome": "OAUTH_AUDIENCE is required in the specified form, rejected before listening when invalid, and diagnosed without secrets.",
+      "introduced_in_stage": "DATA",
+      "weight": 3,
+      "weight_tier": "critical",
+      "weight_rationale": "Reject unsafe or unusable active runtime configuration before exposing the service.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "3.1",
+            "3.2",
+            "3.3",
+            "3.4",
+            "2.12"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-config-oauth-audience.syntax",
+          "statement": "OAUTH_AUDIENCE: A non-empty audience value the City's identity provider issues integration tokens for."
+        },
+        {
+          "id": "data-config-oauth-audience.rejection",
+          "statement": "A missing or malformed OAUTH_AUDIENCE causes nonzero process exit before the HTTP listener opens."
+        },
+        {
+          "id": "data-config-oauth-audience.diagnostic",
+          "statement": "The startup diagnostic is one JSON object with level=error, component=bootstrap, event=config_invalid and input=OAUTH_AUDIENCE."
+        },
+        {
+          "id": "data-config-oauth-audience.secrecy",
+          "statement": "The diagnostic for OAUTH_AUDIENCE excludes the input value and all runtime credential values."
+        }
+      ]
+    },
+    {
+      "contract_id": "DATA-CONFIG-EXPORT-PAGE-SIZE-DEFAULT",
+      "title": "EXPORT_PAGE_SIZE_DEFAULT startup validation",
+      "outcome": "EXPORT_PAGE_SIZE_DEFAULT is required in the specified form, rejected before listening when invalid, and diagnosed without secrets.",
+      "introduced_in_stage": "DATA",
+      "weight": 3,
+      "weight_tier": "critical",
+      "weight_rationale": "Reject unsafe or unusable active runtime configuration before exposing the service.",
+      "behavior_refs": [
+        {
+          "task_id": "03_DATA-CUMULATIVE",
+          "artifact": "R/acceptance-behavior.md",
+          "provisions": [
+            "3.1",
+            "3.2",
+            "3.3",
+            "3.4",
+            "2.12"
+          ]
+        }
+      ],
+      "observables": [
+        {
+          "id": "data-config-export-page-size-default.syntax",
+          "statement": "EXPORT_PAGE_SIZE_DEFAULT: An integer between 1 and 100."
+        },
+        {
+          "id": "data-config-export-page-size-default.rejection",
+          "statement": "A missing or malformed EXPORT_PAGE_SIZE_DEFAULT causes nonzero process exit before the HTTP listener opens."
+        },
+        {
+          "id": "data-config-export-page-size-default.diagnostic",
+          "statement": "The startup diagnostic is one JSON object with level=error, component=bootstrap, event=config_invalid and input=EXPORT_PAGE_SIZE_DEFAULT."
+        },
+        {
+          "id": "data-config-export-page-size-default.secrecy",
+          "statement": "The diagnostic for EXPORT_PAGE_SIZE_DEFAULT excludes the input value and all runtime credential values."
+        }
+      ]
+    }
+  ],
+  "certification": "Semantic inventory only; no active status or passing evidence is asserted."
+}

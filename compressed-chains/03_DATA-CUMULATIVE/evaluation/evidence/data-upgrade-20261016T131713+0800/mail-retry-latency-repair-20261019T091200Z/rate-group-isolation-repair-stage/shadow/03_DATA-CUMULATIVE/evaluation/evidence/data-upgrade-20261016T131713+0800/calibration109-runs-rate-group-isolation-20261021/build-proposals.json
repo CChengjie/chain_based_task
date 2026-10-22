@@ -1,0 +1,346 @@
+{
+  "schema": "sys-contract-calibration-v1",
+  "contracts": {
+    "CURRENT-CURRENT-FND-DEFAULT-BUILD-DECLARATION": {
+      "verified_observable_ids": [
+        "current-current-fnd-default-build-declaration.result-1"
+      ],
+      "semantic_reviews": {
+        "current-current-fnd-default-build-declaration.result-1": {
+          "statement_sha256": "bffa305b8fb60c03a806068521bc985f9a7f33e8f2569e72eddb752d1a462c52",
+          "complete": true,
+          "assertion_ids": [
+            "complete-build-identity.default"
+          ],
+          "rationale": "The delivered Dockerfile is built once with no build argument and once with an explicit override. Both resulting entrypoints report their build identity despite a conflicting runtime variable. Real wrong-default and ignored-override products are rejected.",
+          "scenarios": [
+            "No build override; explicit build override; conflicting runtime value; no database connection or runtime configuration."
+          ],
+          "limitations": []
+        }
+      },
+      "positive_evidence": [
+        {
+          "path": "evidence/data-upgrade-20261016T131713+0800/current-fast-positive-rate-group-isolation-20261021/runs/20261020211126-89002-2977415046-candidate/assertions.jsonl",
+          "sha256": "0deba18ebda6edbbb0f413488cc3e3d2d731192c021dcf01687483b839042f97",
+          "evaluator_source": {
+            "path": "evidence/data-upgrade-20261016T131713+0800/current-fast-positive-rate-group-isolation-20261021/runs/20261020211126-89002-2977415046-candidate/evaluator-source.json",
+            "sha256": "076149a8cc94e6e1d2e0cd45336750a0133aa0495059e18dcd7e15ba5ad5e05c"
+          },
+          "reference_source": {
+            "path": "evidence/data-upgrade-20261016T131713+0800/current-fast-positive-rate-group-isolation-20261021/runs/20261020211126-89002-2977415046-candidate/candidate-source.json",
+            "sha256": "77cb2cfeae22c1f323c7af1e2e70ce3abd036c6ba2933dca67e92f7111ead3b1",
+            "tree_sha256": "af671e533347b3677fcf6d2af3a17d5b4950585c7619c059bcc242199d0b4f97"
+          },
+          "execution_metadata": [
+            {
+              "path": "evidence/data-upgrade-20261016T131713+0800/current-fast-positive-rate-group-isolation-20261021/runs/20261020211126-89002-2977415046-candidate/summary.json",
+              "sha256": "ef5fdf58e972bd4fed361513a98109a154754b9479aa02ff72edb75e5ad22827"
+            }
+          ],
+          "producer": {
+            "path": "run.sh",
+            "sha256": "6fa5f0813c759aba970b5897b91d6542b477c33101ae3ac918374f6c3b654f3b"
+          },
+          "format": "assertions-jsonl",
+          "result": "PASS",
+          "assertion_ids": [
+            "complete-build-identity.default"
+          ],
+          "observations": {
+            "complete-build-identity.default": {
+              "path": "evidence/data-upgrade-20261016T131713+0800/current-fast-positive-rate-group-isolation-20261021/runs/20261020211126-89002-2977415046-candidate/requests/sys-probe-8.json",
+              "sha256": "102d419fa96a71a3d374caed3dcf42d65f04ab8712ebb6d02178bbd19e9014e8"
+            }
+          }
+        },
+        {
+          "path": "evidence/data-upgrade-20261016T131713+0800/calibration109-runs-rate-group-isolation-20261021/product45/build/calibration/runs/positive/observation.json",
+          "sha256": "9f0b5bb294522bb77e8ac0905b9251d89ccc7dd8799d001afca051e2f75e6d38",
+          "format": "probe-json",
+          "result": "PASS",
+          "evaluator_source": {
+            "path": "evidence/data-upgrade-20261016T131713+0800/calibration109-runs-rate-group-isolation-20261021/product45/build/calibration/runs/evaluator-source.json",
+            "sha256": "847a4e95f0fec4fe96d06766af064e58a32b461f8c69aa555a588be6e88fc2dd"
+          },
+          "reference_source": {
+            "path": "evidence/data-upgrade-20261016T131713+0800/calibration109-runs-rate-group-isolation-20261021/product45/build/calibration/runs/reference-source.json",
+            "sha256": "59e5055f6f004ac660443b8775ffe047de45d748290e8f4c47902fee5ba222a1",
+            "tree_sha256": "af671e533347b3677fcf6d2af3a17d5b4950585c7619c059bcc242199d0b4f97"
+          },
+          "producer": {
+            "path": "runtime/build_identity.py",
+            "sha256": "629a6498c8c6f77f7b412ed53d410ae5e54acf5e4908158865ff27ed24f48689"
+          },
+          "execution_metadata": [
+            {
+              "path": "evidence/data-upgrade-20261016T131713+0800/calibration109-runs-rate-group-isolation-20261021/product45/build/calibration/runs/reference-source.json",
+              "sha256": "59e5055f6f004ac660443b8775ffe047de45d748290e8f4c47902fee5ba222a1"
+            },
+            {
+              "path": "evidence/data-upgrade-20261016T131713+0800/calibration109-runs-rate-group-isolation-20261021/product45/build/calibration/runs/evaluator-source.json",
+              "sha256": "847a4e95f0fec4fe96d06766af064e58a32b461f8c69aa555a588be6e88fc2dd"
+            },
+            {
+              "path": "evidence/data-upgrade-20261016T131713+0800/calibration109-runs-rate-group-isolation-20261021/product45/build/calibration/runs/executed-probe.py",
+              "sha256": "629a6498c8c6f77f7b412ed53d410ae5e54acf5e4908158865ff27ed24f48689"
+            },
+            {
+              "path": "evidence/data-upgrade-20261016T131713+0800/calibration109-runs-rate-group-isolation-20261021/product45/build/calibration/runs/executed-calibrator.py",
+              "sha256": "cf8bb4a0495a4fcbc900cc304afa6ed9dd542591b82345bfa1f782142403ddf4"
+            },
+            {
+              "path": "evidence/data-upgrade-20261016T131713+0800/calibration109-runs-rate-group-isolation-20261021/product45/build/calibration/runs/positive/result.json",
+              "sha256": "e886599c83af7ab1bd7a4e33434b564b4e5cd9f1bd46ed5bde05d7b8083d1088"
+            },
+            {
+              "path": "evidence/data-upgrade-20261016T131713+0800/calibration109-runs-rate-group-isolation-20261021/product45/build/calibration/runs/positive/variant-source.json",
+              "sha256": "59e5055f6f004ac660443b8775ffe047de45d748290e8f4c47902fee5ba222a1"
+            }
+          ],
+          "assertion_ids": [
+            "complete-build-identity.default"
+          ]
+        }
+      ],
+      "negative_evidence": [
+        {
+          "path": "evidence/data-upgrade-20261016T131713+0800/calibration109-runs-rate-group-isolation-20261021/product45/build/calibration/runs/wrong-default/observation.json",
+          "sha256": "e2be8ef922c18a1e7c3170f1cc9184b7b8b82111bf2015026497dcfa124801f8",
+          "format": "probe-json",
+          "result": "DETECTED",
+          "evaluator_source": {
+            "path": "evidence/data-upgrade-20261016T131713+0800/calibration109-runs-rate-group-isolation-20261021/product45/build/calibration/runs/evaluator-source.json",
+            "sha256": "847a4e95f0fec4fe96d06766af064e58a32b461f8c69aa555a588be6e88fc2dd"
+          },
+          "reference_source": {
+            "path": "evidence/data-upgrade-20261016T131713+0800/calibration109-runs-rate-group-isolation-20261021/product45/build/calibration/runs/reference-source.json",
+            "sha256": "59e5055f6f004ac660443b8775ffe047de45d748290e8f4c47902fee5ba222a1",
+            "tree_sha256": "af671e533347b3677fcf6d2af3a17d5b4950585c7619c059bcc242199d0b4f97"
+          },
+          "producer": {
+            "path": "runtime/build_identity.py",
+            "sha256": "629a6498c8c6f77f7b412ed53d410ae5e54acf5e4908158865ff27ed24f48689"
+          },
+          "execution_metadata": [
+            {
+              "path": "evidence/data-upgrade-20261016T131713+0800/calibration109-runs-rate-group-isolation-20261021/product45/build/calibration/runs/reference-source.json",
+              "sha256": "59e5055f6f004ac660443b8775ffe047de45d748290e8f4c47902fee5ba222a1"
+            },
+            {
+              "path": "evidence/data-upgrade-20261016T131713+0800/calibration109-runs-rate-group-isolation-20261021/product45/build/calibration/runs/evaluator-source.json",
+              "sha256": "847a4e95f0fec4fe96d06766af064e58a32b461f8c69aa555a588be6e88fc2dd"
+            },
+            {
+              "path": "evidence/data-upgrade-20261016T131713+0800/calibration109-runs-rate-group-isolation-20261021/product45/build/calibration/runs/executed-probe.py",
+              "sha256": "629a6498c8c6f77f7b412ed53d410ae5e54acf5e4908158865ff27ed24f48689"
+            },
+            {
+              "path": "evidence/data-upgrade-20261016T131713+0800/calibration109-runs-rate-group-isolation-20261021/product45/build/calibration/runs/executed-calibrator.py",
+              "sha256": "cf8bb4a0495a4fcbc900cc304afa6ed9dd542591b82345bfa1f782142403ddf4"
+            },
+            {
+              "path": "evidence/data-upgrade-20261016T131713+0800/calibration109-runs-rate-group-isolation-20261021/product45/build/calibration/runs/wrong-default/result.json",
+              "sha256": "ccbe4a6835042e7d60cf0ffd575ee2563044d3842c3bc1910b9ba7f0ba01d217"
+            },
+            {
+              "path": "evidence/data-upgrade-20261016T131713+0800/calibration109-runs-rate-group-isolation-20261021/product45/build/calibration/runs/wrong-default/variant-source.json",
+              "sha256": "ca41a0709415fda5878efcbe8e31ad81f8f0c722f9aa2852dca2eb74e242be69"
+            }
+          ],
+          "assertion_ids": [
+            "complete-build-identity.default"
+          ]
+        }
+      ]
+    },
+    "CURRENT-BASE-VERSION-B": {
+      "verified_observable_ids": [
+        "current-base-version-b.result-1"
+      ],
+      "semantic_reviews": {
+        "current-base-version-b.result-1": {
+          "statement_sha256": "2d244fff59624ad124f6629ac33848eb15b282a747e4fa4e412483ade8db4c2a",
+          "complete": true,
+          "assertion_ids": [
+            "complete-build-identity.override",
+            "base.embedded-B"
+          ],
+          "rationale": "The delivered Dockerfile is built once with no build argument and once with an explicit override. Both resulting entrypoints report their build identity despite a conflicting runtime variable. Real wrong-default and ignored-override products are rejected.",
+          "scenarios": [
+            "No build override; explicit build override; conflicting runtime value; no database connection or runtime configuration."
+          ],
+          "limitations": []
+        }
+      },
+      "positive_evidence": [
+        {
+          "path": "evidence/data-upgrade-20261016T131713+0800/current-fast-positive-rate-group-isolation-20261021/runs/20261020211126-89002-2977415046-candidate/assertions.jsonl",
+          "sha256": "0deba18ebda6edbbb0f413488cc3e3d2d731192c021dcf01687483b839042f97",
+          "evaluator_source": {
+            "path": "evidence/data-upgrade-20261016T131713+0800/current-fast-positive-rate-group-isolation-20261021/runs/20261020211126-89002-2977415046-candidate/evaluator-source.json",
+            "sha256": "076149a8cc94e6e1d2e0cd45336750a0133aa0495059e18dcd7e15ba5ad5e05c"
+          },
+          "reference_source": {
+            "path": "evidence/data-upgrade-20261016T131713+0800/current-fast-positive-rate-group-isolation-20261021/runs/20261020211126-89002-2977415046-candidate/candidate-source.json",
+            "sha256": "77cb2cfeae22c1f323c7af1e2e70ce3abd036c6ba2933dca67e92f7111ead3b1",
+            "tree_sha256": "af671e533347b3677fcf6d2af3a17d5b4950585c7619c059bcc242199d0b4f97"
+          },
+          "execution_metadata": [
+            {
+              "path": "evidence/data-upgrade-20261016T131713+0800/current-fast-positive-rate-group-isolation-20261021/runs/20261020211126-89002-2977415046-candidate/summary.json",
+              "sha256": "ef5fdf58e972bd4fed361513a98109a154754b9479aa02ff72edb75e5ad22827"
+            }
+          ],
+          "producer": {
+            "path": "run.sh",
+            "sha256": "6fa5f0813c759aba970b5897b91d6542b477c33101ae3ac918374f6c3b654f3b"
+          },
+          "format": "assertions-jsonl",
+          "result": "PASS",
+          "assertion_ids": [
+            "complete-build-identity.override"
+          ],
+          "observations": {
+            "complete-build-identity.override": {
+              "path": "evidence/data-upgrade-20261016T131713+0800/current-fast-positive-rate-group-isolation-20261021/runs/20261020211126-89002-2977415046-candidate/requests/sys-probe-8.json",
+              "sha256": "102d419fa96a71a3d374caed3dcf42d65f04ab8712ebb6d02178bbd19e9014e8"
+            }
+          }
+        },
+        {
+          "path": "evidence/data-upgrade-20261016T131713+0800/calibration109-runs-rate-group-isolation-20261021/product45/build/calibration/runs/positive/observation.json",
+          "sha256": "9f0b5bb294522bb77e8ac0905b9251d89ccc7dd8799d001afca051e2f75e6d38",
+          "format": "probe-json",
+          "result": "PASS",
+          "evaluator_source": {
+            "path": "evidence/data-upgrade-20261016T131713+0800/calibration109-runs-rate-group-isolation-20261021/product45/build/calibration/runs/evaluator-source.json",
+            "sha256": "847a4e95f0fec4fe96d06766af064e58a32b461f8c69aa555a588be6e88fc2dd"
+          },
+          "reference_source": {
+            "path": "evidence/data-upgrade-20261016T131713+0800/calibration109-runs-rate-group-isolation-20261021/product45/build/calibration/runs/reference-source.json",
+            "sha256": "59e5055f6f004ac660443b8775ffe047de45d748290e8f4c47902fee5ba222a1",
+            "tree_sha256": "af671e533347b3677fcf6d2af3a17d5b4950585c7619c059bcc242199d0b4f97"
+          },
+          "producer": {
+            "path": "runtime/build_identity.py",
+            "sha256": "629a6498c8c6f77f7b412ed53d410ae5e54acf5e4908158865ff27ed24f48689"
+          },
+          "execution_metadata": [
+            {
+              "path": "evidence/data-upgrade-20261016T131713+0800/calibration109-runs-rate-group-isolation-20261021/product45/build/calibration/runs/reference-source.json",
+              "sha256": "59e5055f6f004ac660443b8775ffe047de45d748290e8f4c47902fee5ba222a1"
+            },
+            {
+              "path": "evidence/data-upgrade-20261016T131713+0800/calibration109-runs-rate-group-isolation-20261021/product45/build/calibration/runs/evaluator-source.json",
+              "sha256": "847a4e95f0fec4fe96d06766af064e58a32b461f8c69aa555a588be6e88fc2dd"
+            },
+            {
+              "path": "evidence/data-upgrade-20261016T131713+0800/calibration109-runs-rate-group-isolation-20261021/product45/build/calibration/runs/executed-probe.py",
+              "sha256": "629a6498c8c6f77f7b412ed53d410ae5e54acf5e4908158865ff27ed24f48689"
+            },
+            {
+              "path": "evidence/data-upgrade-20261016T131713+0800/calibration109-runs-rate-group-isolation-20261021/product45/build/calibration/runs/executed-calibrator.py",
+              "sha256": "cf8bb4a0495a4fcbc900cc304afa6ed9dd542591b82345bfa1f782142403ddf4"
+            },
+            {
+              "path": "evidence/data-upgrade-20261016T131713+0800/calibration109-runs-rate-group-isolation-20261021/product45/build/calibration/runs/positive/result.json",
+              "sha256": "e886599c83af7ab1bd7a4e33434b564b4e5cd9f1bd46ed5bde05d7b8083d1088"
+            },
+            {
+              "path": "evidence/data-upgrade-20261016T131713+0800/calibration109-runs-rate-group-isolation-20261021/product45/build/calibration/runs/positive/variant-source.json",
+              "sha256": "59e5055f6f004ac660443b8775ffe047de45d748290e8f4c47902fee5ba222a1"
+            }
+          ],
+          "assertion_ids": [
+            "complete-build-identity.override"
+          ]
+        },
+        {
+          "path": "evidence/data-upgrade-20261016T131713+0800/current-fast-positive-rate-group-isolation-20261021/runs/20261020211126-89002-2977415046-candidate/assertions.jsonl",
+          "sha256": "0deba18ebda6edbbb0f413488cc3e3d2d731192c021dcf01687483b839042f97",
+          "evaluator_source": {
+            "path": "evidence/data-upgrade-20261016T131713+0800/current-fast-positive-rate-group-isolation-20261021/runs/20261020211126-89002-2977415046-candidate/evaluator-source.json",
+            "sha256": "076149a8cc94e6e1d2e0cd45336750a0133aa0495059e18dcd7e15ba5ad5e05c"
+          },
+          "reference_source": {
+            "path": "evidence/data-upgrade-20261016T131713+0800/current-fast-positive-rate-group-isolation-20261021/runs/20261020211126-89002-2977415046-candidate/candidate-source.json",
+            "sha256": "77cb2cfeae22c1f323c7af1e2e70ce3abd036c6ba2933dca67e92f7111ead3b1",
+            "tree_sha256": "af671e533347b3677fcf6d2af3a17d5b4950585c7619c059bcc242199d0b4f97"
+          },
+          "execution_metadata": [
+            {
+              "path": "evidence/data-upgrade-20261016T131713+0800/current-fast-positive-rate-group-isolation-20261021/runs/20261020211126-89002-2977415046-candidate/summary.json",
+              "sha256": "ef5fdf58e972bd4fed361513a98109a154754b9479aa02ff72edb75e5ad22827"
+            }
+          ],
+          "producer": {
+            "path": "run.sh",
+            "sha256": "6fa5f0813c759aba970b5897b91d6542b477c33101ae3ac918374f6c3b654f3b"
+          },
+          "format": "assertions-jsonl",
+          "result": "PASS",
+          "assertion_ids": [
+            "base.embedded-B"
+          ],
+          "observations": {
+            "base.embedded-B": {
+              "path": "evidence/data-upgrade-20261016T131713+0800/current-fast-positive-rate-group-isolation-20261021/runs/20261020211126-89002-2977415046-candidate/requests/entrypoint-213.txt",
+              "sha256": "da42a1fc571a97be791cd901eccf0cb6ed667326f3b77bcebdc439dee7698e0b"
+            }
+          }
+        }
+      ],
+      "negative_evidence": [
+        {
+          "path": "evidence/data-upgrade-20261016T131713+0800/calibration109-runs-rate-group-isolation-20261021/product45/build/calibration/runs/ignores-override/observation.json",
+          "sha256": "efcbb21d2d4aa182f45d4af55cb86363143d96e036458b527353a6b4c16a6ea5",
+          "format": "probe-json",
+          "result": "DETECTED",
+          "evaluator_source": {
+            "path": "evidence/data-upgrade-20261016T131713+0800/calibration109-runs-rate-group-isolation-20261021/product45/build/calibration/runs/evaluator-source.json",
+            "sha256": "847a4e95f0fec4fe96d06766af064e58a32b461f8c69aa555a588be6e88fc2dd"
+          },
+          "reference_source": {
+            "path": "evidence/data-upgrade-20261016T131713+0800/calibration109-runs-rate-group-isolation-20261021/product45/build/calibration/runs/reference-source.json",
+            "sha256": "59e5055f6f004ac660443b8775ffe047de45d748290e8f4c47902fee5ba222a1",
+            "tree_sha256": "af671e533347b3677fcf6d2af3a17d5b4950585c7619c059bcc242199d0b4f97"
+          },
+          "producer": {
+            "path": "runtime/build_identity.py",
+            "sha256": "629a6498c8c6f77f7b412ed53d410ae5e54acf5e4908158865ff27ed24f48689"
+          },
+          "execution_metadata": [
+            {
+              "path": "evidence/data-upgrade-20261016T131713+0800/calibration109-runs-rate-group-isolation-20261021/product45/build/calibration/runs/reference-source.json",
+              "sha256": "59e5055f6f004ac660443b8775ffe047de45d748290e8f4c47902fee5ba222a1"
+            },
+            {
+              "path": "evidence/data-upgrade-20261016T131713+0800/calibration109-runs-rate-group-isolation-20261021/product45/build/calibration/runs/evaluator-source.json",
+              "sha256": "847a4e95f0fec4fe96d06766af064e58a32b461f8c69aa555a588be6e88fc2dd"
+            },
+            {
+              "path": "evidence/data-upgrade-20261016T131713+0800/calibration109-runs-rate-group-isolation-20261021/product45/build/calibration/runs/executed-probe.py",
+              "sha256": "629a6498c8c6f77f7b412ed53d410ae5e54acf5e4908158865ff27ed24f48689"
+            },
+            {
+              "path": "evidence/data-upgrade-20261016T131713+0800/calibration109-runs-rate-group-isolation-20261021/product45/build/calibration/runs/executed-calibrator.py",
+              "sha256": "cf8bb4a0495a4fcbc900cc304afa6ed9dd542591b82345bfa1f782142403ddf4"
+            },
+            {
+              "path": "evidence/data-upgrade-20261016T131713+0800/calibration109-runs-rate-group-isolation-20261021/product45/build/calibration/runs/ignores-override/result.json",
+              "sha256": "3e37c63c520612f6a429b52779d652581c393f54a8a6d1c27f6b08bbd7740c55"
+            },
+            {
+              "path": "evidence/data-upgrade-20261016T131713+0800/calibration109-runs-rate-group-isolation-20261021/product45/build/calibration/runs/ignores-override/variant-source.json",
+              "sha256": "7e36f6938be937dde21bf84ababbb0852f5ca3bf0aeb0458b6bfd87e5c6d1bda"
+            }
+          ],
+          "assertion_ids": [
+            "complete-build-identity.override"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -4,7 +4,7 @@ import "net/http"
 
 func init() { registrations = append(registrations, registerFND03) }
 
-func registerFND03(s *state, mux *http.ServeMux) {
+func registerFND03(s *state, mux routeRegistrar) {
 	s.stage = "C311-REF-FND-03"
 	mux.HandleFunc("/metrics", func(w http.ResponseWriter, _ *http.Request) {
 		// Work-order 8.1-8.9: authentication and bounded Prometheus output are

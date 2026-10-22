@@ -1,0 +1,10 @@
+{
+  "patches": [
+    {
+      "path": "cmd/app/sys_content.go",
+      "before": "history = append(history, record.History[i])",
+      "after": "entry := record.History[i]; if i == 0 && len(record.History) >= 3 { entry.PublishedBy = \"unrelated-old-account\" }; history = append(history, entry)",
+      "expected_count": 1
+    }
+  ]
+}

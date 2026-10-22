@@ -1,0 +1,16 @@
+{
+  "patches": [
+    {
+      "path": "cmd/app/data_versions.go",
+      "before": "target, tracked := dataRequestResourceLocked(s, r, actor)",
+      "after": "target, tracked := dataRequestResourceLocked(s, r, actor)\n\t\tcalibrationPrior := s.data.Records[target.Model+\"/\"+target.Key]",
+      "expected_count": 1
+    },
+    {
+      "path": "cmd/app/data_versions.go",
+      "before": "record := s.data.Records[target.Model+\"/\"+target.Key]",
+      "after": "record := s.data.Records[target.Model+\"/\"+target.Key]\n\t\t\tif target.Model == \"publication\" && mutation && strings.HasSuffix(r.URL.Path, \"/publish\") { record.UpdatedAt = calibrationPrior.UpdatedAt; s.data.Records[target.Model+\"/\"+target.Key] = record }",
+      "expected_count": 1
+    }
+  ]
+}

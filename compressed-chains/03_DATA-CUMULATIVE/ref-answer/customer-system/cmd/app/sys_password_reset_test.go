@@ -1,13 +1,26 @@
 package main
 
 import (
-	"errors"
 	"net/http"
 	"net/http/httptest"
+	"net/url"
 	"strings"
 	"testing"
 	"time"
 )
+
+func resetTokenFromNotice(t *testing.T, text string) string {
+	t.Helper()
+	index := strings.Index(text, "?token=")
+	if index < 0 {
+		t.Fatal("reset notice missing link")
+	}
+	token, err := url.QueryUnescape(strings.TrimSpace(text[index+7:]))
+	if err != nil {
+		t.Fatal(err)
+	}
+	return token
+}
 
 func TestSYSPasswordResetLifecycle(t *testing.T) {
 	t.Setenv("TEST_MODE", "1")
@@ -46,7 +59,7 @@ func TestSYSPasswordResetLifecycle(t *testing.T) {
 	if len(sent) != 1 {
 		t.Fatalf("expected one message, got %d", len(sent))
 	}
-	token := strings.TrimPrefix(strings.SplitN(sent[0], "|", 2)[1], "Reset token: ")
+	token := resetTokenFromNotice(t, sent[0])
 	if len(token) != 64 || s.resetTokens[token].Email != "" || s.resetTokens[resetTokenDigest(token)].Email != "owner@example.test" {
 		t.Fatal("reset token is predictable, absent, or stored in plaintext")
 	}
@@ -59,7 +72,7 @@ func TestSYSPasswordResetLifecycle(t *testing.T) {
 	if w := call(confirm, `{"token":"`+token+`","new_password":"Bb2!newValidPassword"}`); w.Code != 422 || !strings.Contains(w.Body.String(), "INVALID_RESET_TOKEN") {
 		t.Fatalf("earlier token remained usable: %d %s", w.Code, w.Body.String())
 	}
-	latest := strings.TrimPrefix(strings.SplitN(sent[1], "|", 2)[1], "Reset token: ")
+	latest := resetTokenFromNotice(t, sent[1])
 	reset := s.resetTokens[resetTokenDigest(latest)]
 	reset.ExpiresAt = time.Now().Add(-time.Second)
 	s.resetTokens[resetTokenDigest(latest)] = reset
@@ -67,7 +80,7 @@ func TestSYSPasswordResetLifecycle(t *testing.T) {
 		t.Fatalf("expired token remained usable: %d %s", w.Code, w.Body.String())
 	}
 	call(request, `{"email":"owner@example.test"}`)
-	latest = strings.TrimPrefix(strings.SplitN(sent[2], "|", 2)[1], "Reset token: ")
+	latest = resetTokenFromNotice(t, sent[2])
 	if w := call("/api/v1/auth/password/reset/confirm", `{"token":"`+latest+`","new_password":"Bb2!newValidPassword"}`); w.Code != 200 {
 		t.Fatalf("valid reset failed: %d %s", w.Code, w.Body.String())
 	}
@@ -82,15 +95,15 @@ func TestSYSPasswordResetLifecycle(t *testing.T) {
 	}
 }
 
-func TestSYSFailedResetDeliveryLeavesNoUsableToken(t *testing.T) {
+func TestSYSResetQueuesWithoutSMTPAvailability(t *testing.T) {
 	s := sysTestState(t)
 	s.users["owner@example.test"] = user{Email: "owner@example.test", Active: true}
-	s.sendMail = func(_, _, _ string) error { return errors.New("unavailable") }
+	t.Setenv("MAIL_SENDER", "noreply@city.example")
 	mux := http.NewServeMux()
 	registerSYS02(s, mux)
 	w := httptest.NewRecorder()
 	mux.ServeHTTP(w, httptest.NewRequest(http.MethodPost, "/api/v1/auth/password-reset/request", strings.NewReader(`{"email":"owner@example.test"}`)))
-	if w.Code != 202 || len(s.resetTokens) != 0 || strings.Contains(w.Body.String(), "unavailable") {
+	if w.Code != 202 || len(s.resetTokens) != 1 || strings.Contains(w.Body.String(), "unavailable") {
 		t.Fatalf("failed delivery exposed state: %d %s tokens=%v", w.Code, w.Body.String(), s.resetTokens)
 	}
 }

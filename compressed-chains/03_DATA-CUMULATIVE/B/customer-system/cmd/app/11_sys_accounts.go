@@ -146,8 +146,8 @@ func registerSYSAccounts(s *state, mux *http.ServeMux) {
 			http.Error(w, "registration unavailable", http.StatusInternalServerError)
 			return
 		}
-		s.users[email] = user{ID: hex.EncodeToString(id), Email: email, PasswordHash: hash, LoginIdentifier: identifier, DisplayName: fields["display_name"], PreferredLanguage: "EN", ActorType: "constituent", ContactCategory: "RESIDENT", Active: true, CreatedAt: time.Now().UTC().Format(time.RFC3339)}
-		s.recordLocked(email, email, "account.registered", nil)
+		s.users[email] = user{ID: hex.EncodeToString(id), Email: email, PasswordHash: hash, LoginIdentifier: identifier, DisplayName: fields["display_name"], PreferredLanguage: "EN", ActorType: "constituent", Roles: []string{"constituent"}, ContactCategory: "RESIDENT", Active: true, CreatedAt: time.Now().UTC().Format(time.RFC3339)}
+		s.recordLocked(email, s.users[email].ID, "account.created", nil)
 		s.mu.Unlock()
 		jsonResponse(w, http.StatusAccepted, map[string]string{"status": "accepted"})
 	})

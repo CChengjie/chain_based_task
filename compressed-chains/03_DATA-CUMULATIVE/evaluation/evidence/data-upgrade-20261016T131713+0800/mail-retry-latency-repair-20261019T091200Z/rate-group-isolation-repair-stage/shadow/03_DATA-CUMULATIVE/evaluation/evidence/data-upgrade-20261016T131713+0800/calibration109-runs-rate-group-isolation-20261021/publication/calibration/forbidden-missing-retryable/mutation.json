@@ -1,0 +1,10 @@
+{
+  "patches": [
+    {
+      "path": "cmd/app/data_gateway.go",
+      "before": "\tout.header.Set(\"Content-Type\", \"application/json; charset=utf-8\")\n\tout.body.Reset()\n\t_ = json.NewEncoder(&out.body).Encode(body)",
+      "after": "\tif out.code == 403 { delete(body, \"retryable\") }\n\tout.header.Set(\"Content-Type\", \"application/json; charset=utf-8\")\n\tout.body.Reset()\n\t_ = json.NewEncoder(&out.body).Encode(body)",
+      "expected_count": 1
+    }
+  ]
+}

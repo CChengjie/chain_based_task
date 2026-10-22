@@ -1,0 +1,20 @@
+{
+  "calibrator_sha256": "46e8e6b72d9d212ba7b913c720bec1f74a02e6e0c68e47b90e958f82cb86178c",
+  "edits": [
+    {
+      "after": "func validateDATAConfig() string {\n if os.Getenv(\"GATEWAY_SINK_SECRET\") == \"SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS\" { return \"GATEWAY_SINK_SECRET\" }\n if os.Getenv(\"OAUTH_AUDIENCE\") == \"x\" { return \"OAUTH_AUDIENCE\" }\n if os.Getenv(\"EXPORT_PAGE_SIZE_DEFAULT\") == \"1\" { return \"EXPORT_PAGE_SIZE_DEFAULT\" }",
+      "before": "func validateDATAConfig() string {",
+      "file": "cmd/app/data_config.go",
+      "mutant_sha256": "a19f976cd495cbffc1fe316940efbbc2035a14e2d1ed82dddec11537d19a8c0f",
+      "original_sha256": "ed6ac3aace5d479eda0256f6ed10111c7c15c418d8395f46272f485f434a4f86"
+    }
+  ],
+  "reference_tree_sha256": "af671e533347b3677fcf6d2af3a17d5b4950585c7619c059bcc242199d0b4f97",
+  "selected_case_ids": [
+    "data-config-gateway-sink-secret-valid-32-ascii",
+    "data-config-oauth-audience-valid-one-character",
+    "data-config-export-page-size-default-valid-minimum"
+  ],
+  "variant": "rejects-valid-boundary",
+  "variant_tree_sha256": "07d34ed06872319e35fb7c714a953be44e59ce0d22fca3ce38c5e0108543be52"
+}

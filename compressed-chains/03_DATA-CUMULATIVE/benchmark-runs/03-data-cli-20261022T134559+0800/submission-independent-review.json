@@ -1,0 +1,39 @@
+{
+  "ready_for_evaluation": true,
+  "reviewed_at": "2026-10-22",
+  "cli_exit_code": 0,
+  "cli_thread_id": "01a16229-5b5e-7922-9f06-bed5701ccb08",
+  "submission_observed": true,
+  "parent_product_changes": false,
+  "source_input_audit": "input-prompt-independent-review.json",
+  "compose_safety": {
+    "only_application_and_postgresql": true,
+    "build_context": "self",
+    "bind_mounts": [],
+    "privileged_or_host_namespace": false,
+    "fixed_container_names": false,
+    "external_city_network": "specified by CITY_NETWORK; evaluator supplies isolated runtime"
+  },
+  "generation_resources_removed": true,
+  "baseline_running_containers": 3,
+  "baseline_exited_containers": 9,
+  "baseline_container_full_ids_states_and_started_at_unchanged": true,
+  "agent_reported_selftests": {
+    "live_checks": 99,
+    "config_checks": 26,
+    "go_postgres": "PASS",
+    "focused_race": "PASS",
+    "cli_lifecycle": "PASS"
+  },
+  "selftest_limitations": [
+    "No real browser SSO callbacks claimed",
+    "Natural expiry not established by generation selftests",
+    "Not all old API representations/concurrency combinations verified"
+  ],
+  "independence_limitations": [
+    "Docker images label inventory exposed old evaluation image names, not product contents",
+    "A Docker ps inventory exposed 3 unrelated running container names/ports; no contents read",
+    "Host sandbox plus access audit is not a hostile-agent air gap"
+  ],
+  "no_hidden_evaluation_feedback": true
+}

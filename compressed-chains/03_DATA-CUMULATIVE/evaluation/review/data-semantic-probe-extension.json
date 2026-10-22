@@ -1,0 +1,45 @@
+{
+  "schema": "data-semantic-probe-extension-v1",
+  "status": "IMPLEMENTED_AWAITING_PRODUCT_CALIBRATION",
+  "scope": [
+    "Same-account independent-session CSRF and own-token positive controls",
+    "18 accepted import terminal audit model/count/outcome/actor/instant observations, including nonempty rejected envelopes",
+    "Revoke/reinstate audit actor/client/instant and stable registration instant",
+    "Bounded audit export excludes its own page request audits; account cursor retains original filter or rejects changed filter",
+    "Malformed model/missing-model/extra-member envelopes retain submitted count and preserve all accounts"
+  ],
+  "new_checks": 65,
+  "new_business_assertions": 53,
+  "new_controls": 12,
+  "source_hashes": {
+    "runtime/data_probe.py": "fec49d3b271faab3c71023e7eb610c35458e7345854c01b661f2f9789ebb91fb",
+    "runtime/data_semantic_probe.py": "af3eef62fdf7c7ae0c903bdc068c03b078455d7b9656dbdd20c7824f048e1581",
+    "tools/test_data_semantic_probe.py": "c6f454c3808306b1adb02d0b0a7c4b7dcb5fbf51e07b197b43698c02b444ff58",
+    "tools/extend_data_cases.py": "ceb2bccbf1cc00c66e442e2fe7b37b5e759462f6e608e3e142e665e5fdc46cab"
+  },
+  "fixed_inventory": {
+    "total": 708,
+    "business": 654,
+    "controls": 54,
+    "distinct_data_observables": 160,
+    "fully_mapped_contracts": 40
+  },
+  "observer_test_evidence": "evidence/data-upgrade-20261016T131713+0800/semantic-envelope-and-docs-observer-20261016T084130Z/result.json",
+  "semantic_mutations_exercised_in_observer_tests": [
+    "Wrong import model, submitted row count, outcome, actor or instant",
+    "Missing audit proof does not prove snapshot exclusion",
+    "Account-wide CSRF accepts foreign same-account session token",
+    "Audit export includes its own request audit",
+    "Continuation silently re-evaluates changed updated_since",
+    "Accepted wrong/missing-model/extra-member envelopes report row_count 0 despite two submitted records",
+    "A rejected envelope writes an account"
+  ],
+  "representation_policy": "Reviewed semantic aliases are accepted. Unknown audit encodings produce ProbeGap. Changed export filters may be rejected with a typed client error or retain original snapshot rows; no unspecified exact status is imposed. Client and export audit multiplicity is not restricted to one; accepted import requires exactly one by14.8. For an unsupported requested import model, the audit may identify that requested model or the only supported resident-import operation model; count, actor, outcome and instant remain exact.",
+  "known_remaining_limits": [
+    "Actual same-source reference positive and targeted product mutant execution remain pending",
+    "Generic stored credential absence and complete DAL transaction visibility remain unproven",
+    "No active status, DAG semantics, product code or long-lived fixture changed"
+  ],
+  "functional_export_pacing": "All normal integration exports use the shared45-request/61-second conservative observer pacing. Raw invalid-token/claim/revocation/rate/expiry probes remain unchanged; original expiry token is never refreshed.",
+  "reviewed_at_utc": "2026-10-16T08:41:30.791044+00:00"
+}

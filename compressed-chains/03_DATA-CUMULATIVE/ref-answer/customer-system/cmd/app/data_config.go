@@ -4,11 +4,12 @@ import (
 	"os"
 	"strconv"
 	"strings"
+	"unicode/utf8"
 )
 
 // DATA work-order 3.1-3.4: validate added active inputs before listening.
 func validateDATAConfig() string {
-	if len(os.Getenv("GATEWAY_SINK_SECRET")) < 32 {
+	if utf8.RuneCountInString(os.Getenv("GATEWAY_SINK_SECRET")) < 32 {
 		return "GATEWAY_SINK_SECRET"
 	}
 	if strings.TrimSpace(os.Getenv("OAUTH_AUDIENCE")) == "" {

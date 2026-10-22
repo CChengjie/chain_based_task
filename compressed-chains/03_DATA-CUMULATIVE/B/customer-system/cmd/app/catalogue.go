@@ -9,9 +9,11 @@ import (
 var catalogueBytes []byte
 
 type translationCatalogue struct {
-	DefaultLanguage string                       `json:"default_language"`
-	Help            map[string]map[string]string `json:"help"`
-	Statuses        map[string]map[string]string `json:"service_request_status"`
+	DefaultLanguage string                                  `json:"default_language"`
+	Help            map[string]map[string]string            `json:"help"`
+	Statuses        map[string]map[string]string            `json:"service_request_status"`
+	Content         map[string]map[string]string            `json:"content"`
+	Mail            map[string]map[string]map[string]string `json:"mail"`
 }
 
 func readCatalogue() translationCatalogue {

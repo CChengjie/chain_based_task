@@ -18,7 +18,7 @@ class SinkSignatureAdapterTest < Minitest::Test
     refute verify(headers,BODY+' ')
   end
   def test_expiry_and_future_partitions_preserve_valid_hmac
-    {'expired'=>-301,'future'=>301,'near-past'=>-299,'near-future'=>299}.each do |mode,offset|
+    {'expired'=>-301,'future'=>600,'near-past'=>-299,'near-future'=>299}.each do |mode,offset|
       before=Time.now.to_i;headers=sign(mode);after=Time.now.to_i
       assert verify(headers,BODY)
       assert_includes((before+offset)..(after+offset),headers['X-Sink-Timestamp'].to_i)

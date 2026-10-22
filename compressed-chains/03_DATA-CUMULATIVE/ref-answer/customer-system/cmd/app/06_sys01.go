@@ -3,11 +3,12 @@ package main
 import (
 	"encoding/json"
 	"net/http"
+	"time"
 )
 
 func init() { registrations = append(registrations, registerSYS01) }
 
-func registerSYS01(s *state, mux *http.ServeMux) {
+func registerSYS01(s *state, mux routeRegistrar) {
 	s.stage = "C311-REF-SYS-01"
 	mux.HandleFunc("/api/v1/system/roles/grant", func(w http.ResponseWriter, r *http.Request) {
 		// Work-order SYS-01 (4.1.1, 6.5.1): role administration is server-authorized.
@@ -16,7 +17,7 @@ func registerSYS01(s *state, mux *http.ServeMux) {
 		}
 		s.mu.Lock()
 		actor, ok := authenticatedActor(r, s)
-		allowed := ok && (actor == "platform-admin" || s.permitted(actor, "system.roles.write"))
+		allowed := ok && (s.hasRole(actor, "platform_administrator"))
 		s.mu.Unlock()
 		if !ok {
 			jsonResponse(w, http.StatusUnauthorized, map[string]string{"error": "UNAUTHENTICATED"})
@@ -32,11 +33,16 @@ func registerSYS01(s *state, mux *http.ServeMux) {
 			return
 		}
 		s.mu.Lock()
+		if _, exists := s.users[input.Actor]; !exists {
+			s.mu.Unlock()
+			sysValidationError(w, "Actor", "NOT_FOUND")
+			return
+		}
 		if s.roles[input.Actor] == nil {
 			s.roles[input.Actor] = map[string]bool{}
 		}
 		s.roles[input.Actor][input.Permission] = true
-		s.recordLocked("platform-admin", input.Actor, "role.granted", map[string]string{"permission": input.Permission})
+		s.recordLocked(actor, input.Actor, "role.granted", map[string]string{"permission": input.Permission})
 		s.mu.Unlock()
 		jsonResponse(w, 200, map[string]string{"status": "granted"})
 	})
@@ -47,7 +53,7 @@ func registerSYS01(s *state, mux *http.ServeMux) {
 		}
 		s.mu.Lock()
 		actor, ok := authenticatedActor(r, s)
-		allowed := ok && (actor == "platform-admin" || s.permitted(actor, "system.roles.write"))
+		allowed := ok && (s.hasRole(actor, "platform_administrator"))
 		s.mu.Unlock()
 		if !ok {
 			jsonResponse(w, http.StatusUnauthorized, map[string]string{"error": "UNAUTHENTICATED"})
@@ -63,8 +69,13 @@ func registerSYS01(s *state, mux *http.ServeMux) {
 			return
 		}
 		s.mu.Lock()
+		if _, exists := s.users[input.Actor]; !exists {
+			s.mu.Unlock()
+			sysValidationError(w, "Actor", "NOT_FOUND")
+			return
+		}
 		delete(s.roles[input.Actor], input.Permission)
-		s.recordLocked("platform-admin", input.Actor, "role.revoked", map[string]string{"permission": input.Permission})
+		s.recordLocked(actor, input.Actor, "role.revoked", map[string]string{"permission": input.Permission})
 		s.mu.Unlock()
 		jsonResponse(w, 200, map[string]string{"status": "revoked"})
 	})
@@ -75,7 +86,7 @@ func registerSYS01(s *state, mux *http.ServeMux) {
 		}
 		s.mu.Lock()
 		actor, ok := authenticatedActor(r, s)
-		allowed := ok && (actor == "platform-admin" || s.permitted(actor, "system.users.write"))
+		allowed := ok && (s.hasRole(actor, "platform_administrator"))
 		s.mu.Unlock()
 		if !ok {
 			jsonResponse(w, http.StatusUnauthorized, map[string]string{"error": "UNAUTHENTICATED"})
@@ -91,8 +102,33 @@ func registerSYS01(s *state, mux *http.ServeMux) {
 			return
 		}
 		s.mu.Lock()
+		if _, exists := s.users[input.Email]; exists {
+			s.mu.Unlock()
+			sysValidationError(w, "email", "DUPLICATE")
+			return
+		}
+		if code := passwordValidationCode(input.Password); code != "" {
+			s.mu.Unlock()
+			sysValidationError(w, "password", code)
+			return
+		}
+		hash, err := hashPassword(input.Password)
+		if err != nil {
+			s.mu.Unlock()
+			apiError(w, 503, "TEMPORARILY_UNAVAILABLE", "account unavailable", true)
+			return
+		}
+		input.Password = ""
+		input.PasswordHash = hash
+		input.ID, _ = newSessionToken()
+		input.CreatedAt = time.Now().UTC().Format(time.RFC3339Nano)
+		if !validMembership(input) {
+			s.mu.Unlock()
+			sysValidationError(w, "roles", "INVALID_VALUE")
+			return
+		}
 		s.users[input.Email] = input
-		s.recordLocked("platform-admin", input.Email, "user.created", nil)
+		s.recordLocked(actor, input.Email, "user.created", nil)
 		s.mu.Unlock()
 		jsonResponse(w, 201, map[string]string{"email": input.Email})
 	})

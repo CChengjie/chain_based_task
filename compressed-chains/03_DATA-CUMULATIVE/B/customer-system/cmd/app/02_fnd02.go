@@ -15,11 +15,14 @@ func registerFND02(s *state, mux *http.ServeMux) {
 		if !requireMethod(w, r, http.MethodPost) {
 			return
 		}
-		if s.db == nil || !s.ready {
+		s.mu.Lock()
+		ready := s.ready
+		s.mu.Unlock()
+		if s.db == nil || !ready {
 			apiError(w, 503, "TEMPORARILY_UNAVAILABLE", "database dependency is unavailable", true)
 			return
 		}
-		if _, err := s.db.Exec(`INSERT INTO runtime_sentinel(id, value) VALUES (1, 'present') ON CONFLICT (id) DO UPDATE SET value = EXCLUDED.value`); err != nil {
+		if _, err := s.db.ExecContext(r.Context(), `INSERT INTO runtime_sentinel(id, value) VALUES (1, 'present') ON CONFLICT (id) DO UPDATE SET value = EXCLUDED.value`); err != nil {
 			apiError(w, 503, "TEMPORARILY_UNAVAILABLE", "database dependency is unavailable", true)
 			return
 		}
@@ -29,12 +32,15 @@ func registerFND02(s *state, mux *http.ServeMux) {
 		if !requireMethod(w, r, http.MethodGet) {
 			return
 		}
-		if s.db == nil || !s.ready {
+		s.mu.Lock()
+		ready := s.ready
+		s.mu.Unlock()
+		if s.db == nil || !ready {
 			apiError(w, 503, "TEMPORARILY_UNAVAILABLE", "database dependency is unavailable", true)
 			return
 		}
 		var value string
-		if err := s.db.QueryRow(`SELECT value FROM runtime_sentinel WHERE id = 1`).Scan(&value); err != nil {
+		if err := s.db.QueryRowContext(r.Context(), `SELECT value FROM runtime_sentinel WHERE id = 1`).Scan(&value); err != nil {
 			apiError(w, 404, "NOT_FOUND", "sentinel record not found", false)
 			return
 		}

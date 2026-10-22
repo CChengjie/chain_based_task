@@ -10,7 +10,7 @@ import (
 
 func TestSYS04RequiresServerHeldAuthority(t *testing.T) {
 	s := sysTestState(t)
-	s.users["agent@example.test"] = user{Email: "agent@example.test", Active: true, ActorType: "service_agent"}
+	s.users["agent@example.test"] = user{ID: "agent-id", Email: "agent@example.test", Active: true, ActorType: "staff", Roles: []string{"service_agent"}}
 	s.sessions["agent-token"] = "agent@example.test"
 	s.sessionTimes["agent-token"] = sessionLifetime{CreatedAt: time.Now(), LastUsed: time.Now()}
 	mux := http.NewServeMux()
@@ -52,7 +52,7 @@ func TestSYS04RequiresServerHeldAuthority(t *testing.T) {
 	if w := call(cases[0], "agent-token"); w.Code != http.StatusCreated {
 		t.Fatalf("authorized queue: %d %s", w.Code, w.Body.String())
 	}
-	if len(s.queues) != 1 || len(s.audit) != 1 || s.audit[0].Actor != "agent@example.test" || strings.Contains(s.audit[0].Metadata["payload"], "private-body") {
+	if len(s.queues) != 1 || len(s.audit) != 1 || s.audit[0].Actor != "agent-id" || strings.Contains(s.audit[0].Metadata["payload"], "private-body") {
 		t.Fatalf("unsafe queue audit: %+v", s.audit)
 	}
 	if w := call(cases[1], "agent-token"); w.Code != http.StatusCreated || s.reminders[0]["recipient"] != "agent@example.test" {

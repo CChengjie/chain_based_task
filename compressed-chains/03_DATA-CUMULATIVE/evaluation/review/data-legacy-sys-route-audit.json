@@ -1,0 +1,392 @@
+{
+  "schema": "data-legacy-sys-route-audit-v1",
+  "reviewed_at_utc": "2026-10-16T07:26:30.997570+00:00",
+  "status": "SOURCE_REVIEW_ONLY_REPAIR_IN_PROGRESS",
+  "scope": "Read-only audit of legacy SYS route declarations in 06_sys01.go through 10_sys05.go and called handlers. Parent owns all product edits. This records observed declaration defects; not formal runtime certification.",
+  "middleware_caveats": [
+    "Served stack is requestID -> metrics -> transactionalRequests -> dataGateway -> productRoutes -> dataVersionedRoutes -> registered handler.",
+    "Do not infer public access from handler alone: productRoutes imposes administrator on operational demos, applications, labels, expressions, sanitize and SCIM.",
+    "Mutation requests carrying valid sessions require CSRF at gateway. Sessionless local login, registration, reset and link boundaries require exact Origin.",
+    "Outer transaction errors can produce503. Error normalization changes representation, not underlying successful business response fields.",
+    "Version and timestamps are added only for paths recognized by dataRequestResourceLocked; no blanket legacy versioning."
+  ],
+  "source_context": [
+    {
+      "path": "ref-answer/customer-system/cmd/app/main.go",
+      "line": 192,
+      "symbol": "served middleware order",
+      "sha256": "14b11a238b597b0047dac117c3c6b06d5c98e9e718432ab756f1aa91a83903f4"
+    },
+    {
+      "path": "ref-answer/customer-system/cmd/app/sys_storage.go",
+      "line": 537,
+      "symbol": "productRoutes",
+      "sha256": "840d9da2db765456592b90a22f12e92e807278bd3ef524759de3b685e0f9a393"
+    },
+    {
+      "path": "ref-answer/customer-system/cmd/app/data_versions.go",
+      "line": 20,
+      "symbol": "dataRequestResourceLocked",
+      "sha256": "5678ce566ee6b905fe45bf56433470d44611e5adcb8764838bcbf67dc89f0381"
+    },
+    {
+      "path": "ref-answer/customer-system/cmd/app/data_versions.go",
+      "line": 89,
+      "symbol": "dataVersionedRoutes",
+      "sha256": "5678ce566ee6b905fe45bf56433470d44611e5adcb8764838bcbf67dc89f0381"
+    },
+    {
+      "path": "ref-answer/customer-system/cmd/app/data_gateway.go",
+      "line": 104,
+      "symbol": "productMux.ServeHTTP",
+      "sha256": "159c0f67d834a2f59c04f55be58e378e10ad0d2d2892ce02d0f2ca934364f313"
+    },
+    {
+      "path": "ref-answer/customer-system/cmd/app/identity.go",
+      "line": 124,
+      "symbol": "identityUnavailable",
+      "sha256": "3738a1b0ccd1cadfb8d842592aa0c6c482c61c1a7aa31107a047e6a2457fa10c"
+    },
+    {
+      "path": "ref-answer/customer-system/cmd/app/data_gateway_routes.go",
+      "line": 1,
+      "symbol": "dataRouteDeclarations",
+      "sha256": "1777ea9301c564eff5960029d2b5faee0e3639f953c67e59c87281e1158bbbbe"
+    }
+  ],
+  "findings": [
+    {
+      "id": "legacy-login",
+      "paths": [
+        "/api/v1/auth/login"
+      ],
+      "source": {
+        "path": "ref-answer/customer-system/cmd/app/07_sys02.go",
+        "line": 16,
+        "sha256": "b78174a3fed6e05663fcb5ef3e6ad7b3f010b10820f69ab663829c14ad8e0068"
+      },
+      "declared_at_review": "Request email/password; response actor_id/display_name/application_roles; includes422.",
+      "actual_source_behavior": "Request Identifier/Password (case-insensitive matching, identifier accepted; email not accepted). Success200 {status:authenticated}; handler401 invalid credentials and503 entropy failure. Gateway can403 for origin and401 for authenticated mutation CSRF. Malformed input does not produce handler422.",
+      "repair_status": "ROOT_REPAIR_IN_PROGRESS",
+      "formal_certification": false
+    },
+    {
+      "id": "legacy-session",
+      "paths": [
+        "/api/v1/auth/session"
+      ],
+      "source": {
+        "path": "ref-answer/customer-system/cmd/app/07_sys02.go",
+        "line": 54,
+        "sha256": "b78174a3fed6e05663fcb5ef3e6ad7b3f010b10820f69ab663829c14ad8e0068"
+      },
+      "declared_at_review": "Response actor_id/display_name/application_roles.",
+      "actual_source_behavior": "Success200 {actor}; unauthenticated401.",
+      "repair_status": "ROOT_REPAIR_IN_PROGRESS",
+      "formal_certification": false
+    },
+    {
+      "id": "legacy-password",
+      "paths": [
+        "/api/v1/auth/password/change"
+      ],
+      "source": {
+        "path": "ref-answer/customer-system/cmd/app/07_sys02.go",
+        "line": 67,
+        "sha256": "b78174a3fed6e05663fcb5ef3e6ad7b3f010b10820f69ab663829c14ad8e0068"
+      },
+      "declared_at_review": "Grouped with canonical account/password: current_password/new_password and409/428.",
+      "actual_source_behavior": "Legacy body CurrentPassword/NewPassword (case-insensitive without underscores); success200 {status:changed},401,422,500 hash error. Path not tracked by dataRequestResourceLocked: no If-Match/version gate. Canonical account/password must remain separate.",
+      "repair_status": "ROOT_REPAIR_IN_PROGRESS",
+      "formal_certification": false
+    },
+    {
+      "id": "federation-config",
+      "paths": [
+        "/api/v1/auth/federation/config"
+      ],
+      "source": {
+        "path": "ref-answer/customer-system/cmd/app/07_sys02.go",
+        "line": 133,
+        "sha256": "b78174a3fed6e05663fcb5ef3e6ad7b3f010b10820f69ab663829c14ad8e0068"
+      },
+      "declared_at_review": "Unauthenticated,200, oidc/saml objects.",
+      "actual_source_behavior": "Administrator required;200 {oidc_enabled:boolean,saml_enabled:boolean,client_id,issuer,token_endpoint};401/403 authorization; identityUnavailable returns503.",
+      "repair_status": "ROOT_REPAIR_IN_PROGRESS",
+      "formal_certification": false
+    },
+    {
+      "id": "scim-users",
+      "paths": [
+        "/api/v1/scim/v2/Users"
+      ],
+      "source": {
+        "path": "ref-answer/customer-system/cmd/app/07_sys02.go",
+        "line": 155,
+        "sha256": "b78174a3fed6e05663fcb5ef3e6ad7b3f010b10820f69ab663829c14ad8e0068"
+      },
+      "declared_at_review": "Resources array and totalResults.",
+      "actual_source_behavior": "Administrator required;200 {totalResults:integer}, no Resources field.",
+      "repair_status": "ROOT_REPAIR_IN_PROGRESS",
+      "formal_certification": false
+    },
+    {
+      "id": "legacy-settings",
+      "paths": [
+        "/api/v1/system/settings"
+      ],
+      "source": {
+        "path": "ref-answer/customer-system/cmd/app/08_sys03.go",
+        "line": 13,
+        "sha256": "4acbe705d4f92c4135fab166129b5c569981644b50974be51339a862c3faa486"
+      },
+      "declared_at_review": "GET settings object; PUT status/version; missing query key and404.",
+      "actual_source_behavior": "GET uses query key, returns key/value/version; unsafe key404. PUT uses Key/Value/optional Version, returns status/revision. For nonempty key, dataVersionedRoutes requires administrator, applies If-Match on mutation, and adds/replaces version plus created_at/updated_at on successful JSON responses.",
+      "repair_status": "ROOT_REPAIR_IN_PROGRESS",
+      "formal_certification": false
+    },
+    {
+      "id": "applications",
+      "paths": [
+        "/api/v1/system/applications"
+      ],
+      "source": {
+        "path": "ref-answer/customer-system/cmd/app/08_sys03.go",
+        "line": 70,
+        "sha256": "4acbe705d4f92c4135fab166129b5c569981644b50974be51339a862c3faa486"
+      },
+      "declared_at_review": "Session; items array.",
+      "actual_source_behavior": "productRoutes requires administrator. Response200 {applications:array}.",
+      "repair_status": "ROOT_REPAIR_IN_PROGRESS",
+      "formal_certification": false
+    },
+    {
+      "id": "labels",
+      "paths": [
+        "/api/v1/system/labels"
+      ],
+      "source": {
+        "path": "ref-answer/customer-system/cmd/app/08_sys03.go",
+        "line": 76,
+        "sha256": "4acbe705d4f92c4135fab166129b5c569981644b50974be51339a862c3faa486"
+      },
+      "declared_at_review": "Session; items array.",
+      "actual_source_behavior": "productRoutes requires administrator. Reads query locale; response200 {label,locale}.",
+      "repair_status": "ROOT_REPAIR_IN_PROGRESS",
+      "formal_certification": false
+    },
+    {
+      "id": "reports",
+      "paths": [
+        "/api/v1/system/reports"
+      ],
+      "source": {
+        "path": "ref-answer/customer-system/cmd/app/10_sys05.go",
+        "line": 230,
+        "sha256": "aa54ef493d66f17dfc7b7e01d671a925a7b33ae9ffab675f2834bc85b7dc0992"
+      },
+      "declared_at_review": "Session; items array; no format query/media alternative.",
+      "actual_source_behavior": "Session plus system.reports.read permission. JSON200 {reports:array}; format=csv produces text/csv. Authorization401/403.",
+      "repair_status": "ROOT_REPAIR_IN_PROGRESS",
+      "formal_certification": false
+    },
+    {
+      "id": "reminder-update",
+      "paths": [
+        "/api/v1/system/reminders/{reminder_id}"
+      ],
+      "source": {
+        "path": "ref-answer/customer-system/cmd/app/09_sys04.go",
+        "line": 89,
+        "sha256": "905d1183e3f8a2565743789b44ef2b9d7ee6720f96f91dc9c748a36c73449503"
+      },
+      "declared_at_review": "Response id/status/updated_at/version, includes409/428.",
+      "actual_source_behavior": "Actual stored reminder map including id/status/updated_at and original fields. Not tracked by dataRequestResourceLocked; no version/409/428 gate. Handler200/401/403/404/422. Requires administrator or system.reminders.write.",
+      "repair_status": "ROOT_REPAIR_IN_PROGRESS",
+      "formal_certification": false
+    },
+    {
+      "id": "calendar-import",
+      "paths": [
+        "/api/v1/system/calendar/import"
+      ],
+      "source": {
+        "path": "ref-answer/customer-system/cmd/app/09_sys04.go",
+        "line": 128,
+        "sha256": "905d1183e3f8a2565743789b44ef2b9d7ee6720f96f91dc9c748a36c73449503"
+      },
+      "declared_at_review": "Response status; success200/201.",
+      "actual_source_behavior": "text/calendar input. Success200 {updated:boolean,ignored:boolean};401/403/422. Requires administrator or system.calendar.write.",
+      "repair_status": "ROOT_REPAIR_IN_PROGRESS",
+      "formal_certification": false
+    },
+    {
+      "id": "smtp-check",
+      "paths": [
+        "/api/v1/system/smtp/check"
+      ],
+      "source": {
+        "path": "ref-answer/customer-system/cmd/app/09_sys04.go",
+        "line": 220,
+        "sha256": "905d1183e3f8a2565743789b44ef2b9d7ee6720f96f91dc9c748a36c73449503"
+      },
+      "declared_at_review": "Success200/status advertised.",
+      "actual_source_behavior": "After administrator or system.mail.check gate, handler always returns503. No200/status success branch; authorization401/403.",
+      "repair_status": "ROOT_REPAIR_IN_PROGRESS",
+      "formal_certification": false
+    },
+    {
+      "id": "attachment-download",
+      "paths": [
+        "/api/v1/attachments/{attachment_id}"
+      ],
+      "source": {
+        "path": "ref-answer/customer-system/cmd/app/10_sys05.go",
+        "line": 120,
+        "sha256": "aa54ef493d66f17dfc7b7e01d671a925a7b33ae9ffab675f2834bc85b7dc0992"
+      },
+      "declared_at_review": "application/octet-stream string.",
+      "actual_source_behavior": "Actual application/json200 {content_type,content_disposition,body,body_encoding}; body is base64, body_encoding=base64. Session and current ownership required;401/403/404.",
+      "repair_status": "ROOT_REPAIR_IN_PROGRESS",
+      "formal_certification": false
+    },
+    {
+      "id": "legacy-attachment-read",
+      "paths": [
+        "/api/v1/system/attachments/{attachment_id}"
+      ],
+      "source": {
+        "path": "ref-answer/customer-system/cmd/app/10_sys05.go",
+        "line": 195,
+        "sha256": "aa54ef493d66f17dfc7b7e01d671a925a7b33ae9ffab675f2834bc85b7dc0992"
+      },
+      "declared_at_review": "application/octet-stream string.",
+      "actual_source_behavior": "Actual application/json200 {attachment_id,name,sensitivity}; session and current ownership required;401/403/404.",
+      "repair_status": "ROOT_REPAIR_IN_PROGRESS",
+      "formal_certification": false
+    },
+    {
+      "id": "legacy-attachment-create",
+      "paths": [
+        "/api/v1/system/attachments"
+      ],
+      "source": {
+        "path": "ref-answer/customer-system/cmd/app/10_sys05.go",
+        "line": 144,
+        "sha256": "aa54ef493d66f17dfc7b7e01d671a925a7b33ae9ffab675f2834bc85b7dc0992"
+      },
+      "declared_at_review": "Request name/media_type/content_base64; no409.",
+      "actual_source_behavior": "Required id/name/owner; optional sensitivity/media_type/content_base64. TokenDigest and ExpiresAt cleared. Duplicate ID409. Success201 {attachment_id};401/403/422.",
+      "repair_status": "ROOT_REPAIR_IN_PROGRESS",
+      "formal_certification": false
+    },
+    {
+      "id": "attachment-resolve",
+      "paths": [
+        "/api/v1/portal/attachments/resolve"
+      ],
+      "source": {
+        "path": "ref-answer/customer-system/cmd/app/10_sys05.go",
+        "line": 75,
+        "sha256": "aa54ef493d66f17dfc7b7e01d671a925a7b33ae9ffab675f2834bc85b7dc0992"
+      },
+      "declared_at_review": "No503.",
+      "actual_source_behavior": "Corrupt stored content_base64 returns503; normal response schema is otherwise consistent.",
+      "repair_status": "ROOT_REPAIR_IN_PROGRESS",
+      "formal_certification": false
+    },
+    {
+      "id": "expression",
+      "paths": [
+        "/api/v1/system/expressions/evaluate"
+      ],
+      "source": {
+        "path": "ref-answer/customer-system/cmd/app/10_sys05.go",
+        "line": 218,
+        "sha256": "aa54ef493d66f17dfc7b7e01d671a925a7b33ae9ffab675f2834bc85b7dc0992"
+      },
+      "declared_at_review": "Session with JSON expression.",
+      "actual_source_behavior": "productRoutes requires administrator. Handler reads query expression and ignores JSON body;200 {result} or422.",
+      "repair_status": "ROOT_REPAIR_IN_PROGRESS",
+      "formal_certification": false
+    },
+    {
+      "id": "sanitize",
+      "paths": [
+        "/api/v1/system/templates/sanitize"
+      ],
+      "source": {
+        "path": "ref-answer/customer-system/cmd/app/10_sys05.go",
+        "line": 260,
+        "sha256": "aa54ef493d66f17dfc7b7e01d671a925a7b33ae9ffab675f2834bc85b7dc0992"
+      },
+      "declared_at_review": "Session authentication.",
+      "actual_source_behavior": "productRoutes requires administrator. JSON {html} input/output is accurate;200/401/403/422.",
+      "repair_status": "ROOT_REPAIR_IN_PROGRESS",
+      "formal_certification": false
+    },
+    {
+      "id": "legacy-user-create",
+      "paths": [
+        "/api/v1/system/users"
+      ],
+      "source": {
+        "path": "ref-answer/customer-system/cmd/app/06_sys01.go",
+        "line": 82,
+        "sha256": "0481799275816d96956e401e48e69d7cc7c620fd925b250221839e86fb2931f8"
+      },
+      "declared_at_review": "Only email/password/department/roles body; no503.",
+      "actual_source_behavior": "Handler decodes user struct; required Email/Password/Department, membership also uses roles/departments/districts/actorType/etc. Hash failure503. Success201 email,401/403/422. Do not document persistence-only secret/hash fields as intended client inputs.",
+      "repair_status": "ROOT_REPAIR_IN_PROGRESS",
+      "formal_certification": false
+    },
+    {
+      "id": "queue",
+      "paths": [
+        "/api/v1/system/queues/enqueue"
+      ],
+      "source": {
+        "path": "ref-answer/customer-system/cmd/app/09_sys04.go",
+        "line": 30,
+        "sha256": "905d1183e3f8a2565743789b44ef2b9d7ee6720f96f91dc9c748a36c73449503"
+      },
+      "declared_at_review": "queue/payload body as fixed fields; includes422.",
+      "actual_source_behavior": "Handler accepts arbitrary map[string]string and ignores decode error; requires administrator or system.queues.write. Success201 {status:queued}; no handler422.",
+      "repair_status": "ROOT_REPAIR_IN_PROGRESS",
+      "formal_certification": false
+    },
+    {
+      "id": "reset-request",
+      "paths": [
+        "/api/v1/auth/password-reset/request",
+        "/api/v1/auth/password/reset/request"
+      ],
+      "source": {
+        "path": "ref-answer/customer-system/cmd/app/sys_password_reset.go",
+        "line": 15,
+        "sha256": "aaeab314e84fbcea76fc5c87ad7583a28fc39c9e594b699dd6d9c8a50f37623b"
+      },
+      "declared_at_review": "Includes handler422.",
+      "actual_source_behavior": "Request always returns202/status sent, including malformed/nonexistent account; origin and authenticated-CSRF boundaries still apply. Product database infrastructure can503.",
+      "repair_status": "ROOT_REPAIR_IN_PROGRESS",
+      "formal_certification": false
+    },
+    {
+      "id": "reset-confirm",
+      "paths": [
+        "/api/v1/auth/password-reset/confirm",
+        "/api/v1/auth/password/reset/confirm"
+      ],
+      "source": {
+        "path": "ref-answer/customer-system/cmd/app/sys_password_reset.go",
+        "line": 58,
+        "sha256": "aaeab314e84fbcea76fc5c87ad7583a28fc39c9e594b699dd6d9c8a50f37623b"
+      },
+      "declared_at_review": "Missing authenticated-CSRF401 and hash503.",
+      "actual_source_behavior": "Body token/new_password; handler200/status or422; hash503. Origin403/authenticated-CSRF401 and outer database503 may apply.",
+      "repair_status": "ROOT_REPAIR_IN_PROGRESS",
+      "formal_certification": false
+    }
+  ],
+  "formal_certification": false
+}

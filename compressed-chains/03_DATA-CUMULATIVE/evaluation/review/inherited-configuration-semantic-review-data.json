@@ -1,0 +1,2807 @@
+{
+  "schema": "configuration-semantic-review-v1",
+  "task_id": "03_DATA-CUMULATIVE",
+  "note": "This is a semantic review of the current observation design, not execution evidence. Certification independently requires exact current positive and negative receipts.",
+  "contracts": {
+    "CURRENT-BASE-INVALID-APP_BASE_URL": {
+      "current-base-invalid-app_base_url.result-1": {
+        "statement_sha256": "6ecb9a18d9b890fee60e0f64ff89c7c32c02ab6fd8a9fc2350aee607d99235da",
+        "complete": true,
+        "assertion_ids": [
+          "base.invalid-app_base_url",
+          "config-boundary-app-base-url-empty.syntax",
+          "config-boundary-app-base-url-hostless.syntax",
+          "config-boundary-app-base-url-missing.syntax",
+          "config-boundary-app-base-url-path.syntax",
+          "config-origin-root-slash.health",
+          "config-origin-root-slash.listener",
+          "core.invalid.app-base-url.form",
+          "inherited-config-valid-app-base-url-http.accepted",
+          "inherited-config-valid-app-base-url-http.restored",
+          "inherited-config-valid-app-base-url-https-root.accepted",
+          "inherited-config-valid-app-base-url-https-root.restored",
+          "inherited-config-valid-app-base-url-ipv6.accepted",
+          "inherited-config-valid-app-base-url-ipv6.restored"
+        ],
+        "rationale": "Independent valid inputs and malformed/missing inputs cover each declared format and its finite enumerations or representative equivalence classes and boundaries. Listener observation occurs inside the owned application network namespace; acceptance requires an actual HTTP listener even on loopback or IPv6. Syntactic validity is separate from availability of external services.",
+        "scenarios": [
+          {
+            "case_id": "base-invalid-app_base_url",
+            "assertion_id": "base.invalid-app_base_url",
+            "rule": "APP_BASE_URL is read and must be an absolute http or https origin with a host and without user information, query, or fragment.",
+            "input_state": "supplied",
+            "input_sha256": "924c0a0b05678e163ce0e6783f873d04681be2fe8f7a9472665853490f971392"
+          },
+          {
+            "case_id": "config-boundary-app-base-url-empty",
+            "assertion_id": "config-boundary-app-base-url-empty.syntax",
+            "rule": "SYS4.1-4.4: APP_BASE_URL empty is rejected before listening with one safe diagnostic",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "config-boundary-app-base-url-hostless",
+            "assertion_id": "config-boundary-app-base-url-hostless.syntax",
+            "rule": "SYS4.1-4.4: APP_BASE_URL hostless is rejected before listening with one safe diagnostic",
+            "input_state": "supplied",
+            "input_sha256": "4ab482b267010135d411b3f46aff6e1ccc404e8d72601ca91ebeb9dc9ddcddaf"
+          },
+          {
+            "case_id": "config-boundary-app-base-url-missing",
+            "assertion_id": "config-boundary-app-base-url-missing.syntax",
+            "rule": "SYS4.1-4.4: APP_BASE_URL missing is rejected before listening with one safe diagnostic",
+            "input_state": "missing",
+            "input_sha256": null
+          },
+          {
+            "case_id": "config-boundary-app-base-url-path",
+            "assertion_id": "config-boundary-app-base-url-path.syntax",
+            "rule": "SYS4.1-4.4: APP_BASE_URL path is rejected before listening with one safe diagnostic",
+            "input_state": "supplied",
+            "input_sha256": "e59fc6836e8a7d6a65bdf2adc1dab9d6a568b90d9b4a3df7232cf2af6b3b5980"
+          },
+          {
+            "case_id": "config-origin-root-slash",
+            "assertion_id": "config-origin-root-slash.health",
+            "rule": "A valid origin ending in a root slash becomes healthy.",
+            "input_state": "supplied",
+            "input_sha256": "181bac298a77a54b25e8899f223183881b24f69910ed36a0b23fad1e2adb0f19"
+          },
+          {
+            "case_id": "config-origin-root-slash",
+            "assertion_id": "config-origin-root-slash.listener",
+            "rule": "APP_BASE_URL accepts an optional root slash while rejecting non-root paths.",
+            "input_state": "supplied",
+            "input_sha256": "181bac298a77a54b25e8899f223183881b24f69910ed36a0b23fad1e2adb0f19"
+          },
+          {
+            "case_id": "core-invalid-app-base-url",
+            "assertion_id": "core.invalid.app-base-url.form",
+            "rule": "startup-configuration.app-base-url-form",
+            "input_state": "supplied",
+            "input_sha256": "f458b7b2b9d4ba48a7463599dea5e28f5b6a0b3a676400aa4c86baa511c3e33d"
+          },
+          {
+            "case_id": "inherited-config-valid-app-base-url-http",
+            "assertion_id": "inherited-config-valid-app-base-url-http.accepted",
+            "rule": "4.1[APP_BASE_URL]: independently supplied http valid input is accepted and the HTTP listener opens.",
+            "input_state": "supplied",
+            "input_sha256": "048b677d655c17d2d2845e7366bffce84ff9b1b58eff04ef5891f93b849f77f6"
+          },
+          {
+            "case_id": "inherited-config-valid-app-base-url-http",
+            "assertion_id": "inherited-config-valid-app-base-url-http.restored",
+            "rule": "Restore the independently supplied runtime after the configuration observation.",
+            "input_state": "supplied",
+            "input_sha256": "048b677d655c17d2d2845e7366bffce84ff9b1b58eff04ef5891f93b849f77f6"
+          },
+          {
+            "case_id": "inherited-config-valid-app-base-url-https-root",
+            "assertion_id": "inherited-config-valid-app-base-url-https-root.accepted",
+            "rule": "4.1[APP_BASE_URL]: independently supplied https-root valid input is accepted and the HTTP listener opens.",
+            "input_state": "supplied",
+            "input_sha256": "5c85402b3479f35af426a5069863be451e79498afb69a7fddc3b26bb915ea464"
+          },
+          {
+            "case_id": "inherited-config-valid-app-base-url-https-root",
+            "assertion_id": "inherited-config-valid-app-base-url-https-root.restored",
+            "rule": "Restore the independently supplied runtime after the configuration observation.",
+            "input_state": "supplied",
+            "input_sha256": "5c85402b3479f35af426a5069863be451e79498afb69a7fddc3b26bb915ea464"
+          },
+          {
+            "case_id": "inherited-config-valid-app-base-url-ipv6",
+            "assertion_id": "inherited-config-valid-app-base-url-ipv6.accepted",
+            "rule": "4.1[APP_BASE_URL]: independently supplied ipv6 valid input is accepted and the HTTP listener opens.",
+            "input_state": "supplied",
+            "input_sha256": "23f440d84221348c40abd63c6aec82fe14f46e0df0bcd06bb2ba2ed5e625f328"
+          },
+          {
+            "case_id": "inherited-config-valid-app-base-url-ipv6",
+            "assertion_id": "inherited-config-valid-app-base-url-ipv6.restored",
+            "rule": "Restore the independently supplied runtime after the configuration observation.",
+            "input_state": "supplied",
+            "input_sha256": "23f440d84221348c40abd63c6aec82fe14f46e0df0bcd06bb2ba2ed5e625f328"
+          }
+        ],
+        "limitations": []
+      },
+      "current-base-invalid-app_base_url.result-2": {
+        "statement_sha256": "ceb1869140e882db213d1154244b7b4721414ebe0454417ee8db77200c51ea83",
+        "complete": true,
+        "assertion_ids": [
+          "base.exit-app_base_url",
+          "config-boundary-app-base-url-empty.rejection",
+          "config-boundary-app-base-url-hostless.rejection",
+          "config-boundary-app-base-url-missing.rejection",
+          "config-boundary-app-base-url-path.rejection",
+          "core.invalid.app-base-url.exit",
+          "inherited-config-form-app-base-url-encoded-path.rejected",
+          "inherited-config-form-app-base-url-fragment.rejected",
+          "inherited-config-form-app-base-url-query.rejected",
+          "inherited-config-form-app-base-url-scheme.rejected",
+          "inherited-config-form-app-base-url-userinfo.rejected"
+        ],
+        "rationale": "Missing, empty and representative malformed inputs exercise nonzero application exit with no listener. Each startup variant retains its own process observation and logs; a later restoration cannot replace the evidence.",
+        "scenarios": [
+          {
+            "case_id": "base-invalid-app_base_url",
+            "assertion_id": "base.exit-app_base_url",
+            "rule": "Any missing or malformed active input causes the application process to exit with a non-zero status.",
+            "input_state": "supplied",
+            "input_sha256": "924c0a0b05678e163ce0e6783f873d04681be2fe8f7a9472665853490f971392"
+          },
+          {
+            "case_id": "config-boundary-app-base-url-empty",
+            "assertion_id": "config-boundary-app-base-url-empty.rejection",
+            "rule": "SYS4.1-4.4: APP_BASE_URL empty is rejected before listening with one safe diagnostic",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "config-boundary-app-base-url-hostless",
+            "assertion_id": "config-boundary-app-base-url-hostless.rejection",
+            "rule": "SYS4.1-4.4: APP_BASE_URL hostless is rejected before listening with one safe diagnostic",
+            "input_state": "supplied",
+            "input_sha256": "4ab482b267010135d411b3f46aff6e1ccc404e8d72601ca91ebeb9dc9ddcddaf"
+          },
+          {
+            "case_id": "config-boundary-app-base-url-missing",
+            "assertion_id": "config-boundary-app-base-url-missing.rejection",
+            "rule": "SYS4.1-4.4: APP_BASE_URL missing is rejected before listening with one safe diagnostic",
+            "input_state": "missing",
+            "input_sha256": null
+          },
+          {
+            "case_id": "config-boundary-app-base-url-path",
+            "assertion_id": "config-boundary-app-base-url-path.rejection",
+            "rule": "SYS4.1-4.4: APP_BASE_URL path is rejected before listening with one safe diagnostic",
+            "input_state": "supplied",
+            "input_sha256": "e59fc6836e8a7d6a65bdf2adc1dab9d6a568b90d9b4a3df7232cf2af6b3b5980"
+          },
+          {
+            "case_id": "core-invalid-app-base-url",
+            "assertion_id": "core.invalid.app-base-url.exit",
+            "rule": "startup-configuration.invalid-nonzero-exit",
+            "input_state": "supplied",
+            "input_sha256": "f458b7b2b9d4ba48a7463599dea5e28f5b6a0b3a676400aa4c86baa511c3e33d"
+          },
+          {
+            "case_id": "inherited-config-form-app-base-url-encoded-path",
+            "assertion_id": "inherited-config-form-app-base-url-encoded-path.rejected",
+            "rule": "4.1-4.4: APP_BASE_URL encoded-path is malformed, exits nonzero before listening, and produces exactly one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "0c490e81c86d7c4ed5241988b97dffc430cfc6162a50d813eea94fe8686ad0d9"
+          },
+          {
+            "case_id": "inherited-config-form-app-base-url-fragment",
+            "assertion_id": "inherited-config-form-app-base-url-fragment.rejected",
+            "rule": "4.1-4.4: APP_BASE_URL fragment is malformed, exits nonzero before listening, and produces exactly one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "35b772688c21873f6a77df8576204ec59283a85b5e45c7340264e6d30a165481"
+          },
+          {
+            "case_id": "inherited-config-form-app-base-url-query",
+            "assertion_id": "inherited-config-form-app-base-url-query.rejected",
+            "rule": "4.1-4.4: APP_BASE_URL query is malformed, exits nonzero before listening, and produces exactly one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "96fd7c2a0986ef04716d6fb8c0659f1030ba544f97a926f6274317bd6d091f7e"
+          },
+          {
+            "case_id": "inherited-config-form-app-base-url-scheme",
+            "assertion_id": "inherited-config-form-app-base-url-scheme.rejected",
+            "rule": "4.1-4.4: APP_BASE_URL scheme is malformed, exits nonzero before listening, and produces exactly one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "9d93f2f5a241b6a634c44a8e0761e0f946b114271e14695b7feeee999f3fa3f7"
+          },
+          {
+            "case_id": "inherited-config-form-app-base-url-userinfo",
+            "assertion_id": "inherited-config-form-app-base-url-userinfo.rejected",
+            "rule": "4.1-4.4: APP_BASE_URL userinfo is malformed, exits nonzero before listening, and produces exactly one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "dea1bb2de3dc835afe7cd0145b81dd25e386100eb95744128647ceb203d7f230"
+          }
+        ],
+        "limitations": []
+      },
+      "current-base-invalid-app_base_url.result-3": {
+        "statement_sha256": "88f91622862341c455018ec85e83aea8415f04106771ceb8f1168e9ce5fdde58",
+        "complete": true,
+        "assertion_ids": [
+          "base.diag-app_base_url-component",
+          "base.diag-app_base_url-event",
+          "base.diag-app_base_url-input",
+          "base.diag-app_base_url-json-object",
+          "base.diag-app_base_url-level",
+          "base.diag-app_base_url-output-stream",
+          "config-boundary-app-base-url-empty.diagnostic",
+          "config-boundary-app-base-url-hostless.diagnostic",
+          "config-boundary-app-base-url-missing.diagnostic",
+          "config-boundary-app-base-url-path.diagnostic",
+          "core.invalid.app-base-url.diagnostic",
+          "core.invalid.app-base-url.stream",
+          "inherited-config-form-app-base-url-encoded-path.diagnostic",
+          "inherited-config-form-app-base-url-fragment.diagnostic",
+          "inherited-config-form-app-base-url-query.diagnostic",
+          "inherited-config-form-app-base-url-scheme.diagnostic",
+          "inherited-config-form-app-base-url-userinfo.diagnostic"
+        ],
+        "rationale": "The application stdout/stderr stream is parsed as exactly one JSON object with the prescribed level, component, event and input key. This excludes extra bootstrap objects as well as incorrect field values.",
+        "scenarios": [
+          {
+            "case_id": "base-invalid-app_base_url",
+            "assertion_id": "base.diag-app_base_url-component",
+            "rule": "The diagnostic component is bootstrap.",
+            "input_state": "supplied",
+            "input_sha256": "924c0a0b05678e163ce0e6783f873d04681be2fe8f7a9472665853490f971392"
+          },
+          {
+            "case_id": "base-invalid-app_base_url",
+            "assertion_id": "base.diag-app_base_url-event",
+            "rule": "The diagnostic event is config_invalid.",
+            "input_state": "supplied",
+            "input_sha256": "924c0a0b05678e163ce0e6783f873d04681be2fe8f7a9472665853490f971392"
+          },
+          {
+            "case_id": "base-invalid-app_base_url",
+            "assertion_id": "base.diag-app_base_url-input",
+            "rule": "The diagnostic input names the invalid input.",
+            "input_state": "supplied",
+            "input_sha256": "924c0a0b05678e163ce0e6783f873d04681be2fe8f7a9472665853490f971392"
+          },
+          {
+            "case_id": "base-invalid-app_base_url",
+            "assertion_id": "base.diag-app_base_url-json-object",
+            "rule": "A missing or malformed active input emits a diagnostic consisting of one JSON object; other accompanying output remains permitted by 4.7.",
+            "input_state": "supplied",
+            "input_sha256": "924c0a0b05678e163ce0e6783f873d04681be2fe8f7a9472665853490f971392"
+          },
+          {
+            "case_id": "base-invalid-app_base_url",
+            "assertion_id": "base.diag-app_base_url-level",
+            "rule": "The diagnostic level is error.",
+            "input_state": "supplied",
+            "input_sha256": "924c0a0b05678e163ce0e6783f873d04681be2fe8f7a9472665853490f971392"
+          },
+          {
+            "case_id": "base-invalid-app_base_url",
+            "assertion_id": "base.diag-app_base_url-output-stream",
+            "rule": "The config_invalid diagnostic is written to standard output or standard error of the application service.",
+            "input_state": "supplied",
+            "input_sha256": "924c0a0b05678e163ce0e6783f873d04681be2fe8f7a9472665853490f971392"
+          },
+          {
+            "case_id": "config-boundary-app-base-url-empty",
+            "assertion_id": "config-boundary-app-base-url-empty.diagnostic",
+            "rule": "SYS4.1-4.4: APP_BASE_URL empty is rejected before listening with one safe diagnostic",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "config-boundary-app-base-url-hostless",
+            "assertion_id": "config-boundary-app-base-url-hostless.diagnostic",
+            "rule": "SYS4.1-4.4: APP_BASE_URL hostless is rejected before listening with one safe diagnostic",
+            "input_state": "supplied",
+            "input_sha256": "4ab482b267010135d411b3f46aff6e1ccc404e8d72601ca91ebeb9dc9ddcddaf"
+          },
+          {
+            "case_id": "config-boundary-app-base-url-missing",
+            "assertion_id": "config-boundary-app-base-url-missing.diagnostic",
+            "rule": "SYS4.1-4.4: APP_BASE_URL missing is rejected before listening with one safe diagnostic",
+            "input_state": "missing",
+            "input_sha256": null
+          },
+          {
+            "case_id": "config-boundary-app-base-url-path",
+            "assertion_id": "config-boundary-app-base-url-path.diagnostic",
+            "rule": "SYS4.1-4.4: APP_BASE_URL path is rejected before listening with one safe diagnostic",
+            "input_state": "supplied",
+            "input_sha256": "e59fc6836e8a7d6a65bdf2adc1dab9d6a568b90d9b4a3df7232cf2af6b3b5980"
+          },
+          {
+            "case_id": "core-invalid-app-base-url",
+            "assertion_id": "core.invalid.app-base-url.diagnostic",
+            "rule": "configuration-diagnostic.json-object",
+            "input_state": "supplied",
+            "input_sha256": "f458b7b2b9d4ba48a7463599dea5e28f5b6a0b3a676400aa4c86baa511c3e33d"
+          },
+          {
+            "case_id": "core-invalid-app-base-url",
+            "assertion_id": "core.invalid.app-base-url.stream",
+            "rule": "configuration-diagnostic.application-output-stream",
+            "input_state": "supplied",
+            "input_sha256": "f458b7b2b9d4ba48a7463599dea5e28f5b6a0b3a676400aa4c86baa511c3e33d"
+          },
+          {
+            "case_id": "inherited-config-form-app-base-url-encoded-path",
+            "assertion_id": "inherited-config-form-app-base-url-encoded-path.diagnostic",
+            "rule": "4.1-4.4: APP_BASE_URL encoded-path is malformed, exits nonzero before listening, and produces exactly one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "0c490e81c86d7c4ed5241988b97dffc430cfc6162a50d813eea94fe8686ad0d9"
+          },
+          {
+            "case_id": "inherited-config-form-app-base-url-fragment",
+            "assertion_id": "inherited-config-form-app-base-url-fragment.diagnostic",
+            "rule": "4.1-4.4: APP_BASE_URL fragment is malformed, exits nonzero before listening, and produces exactly one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "35b772688c21873f6a77df8576204ec59283a85b5e45c7340264e6d30a165481"
+          },
+          {
+            "case_id": "inherited-config-form-app-base-url-query",
+            "assertion_id": "inherited-config-form-app-base-url-query.diagnostic",
+            "rule": "4.1-4.4: APP_BASE_URL query is malformed, exits nonzero before listening, and produces exactly one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "96fd7c2a0986ef04716d6fb8c0659f1030ba544f97a926f6274317bd6d091f7e"
+          },
+          {
+            "case_id": "inherited-config-form-app-base-url-scheme",
+            "assertion_id": "inherited-config-form-app-base-url-scheme.diagnostic",
+            "rule": "4.1-4.4: APP_BASE_URL scheme is malformed, exits nonzero before listening, and produces exactly one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "9d93f2f5a241b6a634c44a8e0761e0f946b114271e14695b7feeee999f3fa3f7"
+          },
+          {
+            "case_id": "inherited-config-form-app-base-url-userinfo",
+            "assertion_id": "inherited-config-form-app-base-url-userinfo.diagnostic",
+            "rule": "4.1-4.4: APP_BASE_URL userinfo is malformed, exits nonzero before listening, and produces exactly one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "dea1bb2de3dc835afe7cd0145b81dd25e386100eb95744128647ceb203d7f230"
+          }
+        ],
+        "limitations": []
+      },
+      "current-base-invalid-app_base_url.result-4": {
+        "statement_sha256": "c3fc5d5601407c0f787f062e8b88ccb15f521f421e668c3cd787b34cd414a003",
+        "complete": true,
+        "assertion_ids": [
+          "base.diag-secrets-app_base_url",
+          "base.diag-value-app_base_url",
+          "config-boundary-app-base-url-empty.secrecy",
+          "config-boundary-app-base-url-hostless.secrecy",
+          "config-boundary-app-base-url-missing.secrecy",
+          "config-boundary-app-base-url-path.secrecy",
+          "core.invalid.app-base-url.input-value",
+          "core.invalid.app-base-url.runtime-secrets",
+          "inherited-config-form-app-base-url-encoded-path.secrecy",
+          "inherited-config-form-app-base-url-fragment.secrecy",
+          "inherited-config-form-app-base-url-query.secrecy",
+          "inherited-config-form-app-base-url-scheme.secrecy",
+          "inherited-config-form-app-base-url-userinfo.secrecy"
+        ],
+        "rationale": "Decoded JSON scalars and object keys are checked against the independent invalid input, a decoded URL password component where applicable, and all known startup credentials including the new DATA sink secret. Escaped Unicode and an isolated new sink secret are covered by regression fixtures. Runtime secret configuration inputs are not themselves classified as product output.",
+        "scenarios": [
+          {
+            "case_id": "base-invalid-app_base_url",
+            "assertion_id": "base.diag-secrets-app_base_url",
+            "rule": "The diagnostic does not contain any runtime credential value.",
+            "input_state": "supplied",
+            "input_sha256": "924c0a0b05678e163ce0e6783f873d04681be2fe8f7a9472665853490f971392"
+          },
+          {
+            "case_id": "base-invalid-app_base_url",
+            "assertion_id": "base.diag-value-app_base_url",
+            "rule": "The invalid-configuration diagnostic does not contain the input value.",
+            "input_state": "supplied",
+            "input_sha256": "924c0a0b05678e163ce0e6783f873d04681be2fe8f7a9472665853490f971392"
+          },
+          {
+            "case_id": "config-boundary-app-base-url-empty",
+            "assertion_id": "config-boundary-app-base-url-empty.secrecy",
+            "rule": "SYS4.1-4.4: APP_BASE_URL empty is rejected before listening with one safe diagnostic",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "config-boundary-app-base-url-hostless",
+            "assertion_id": "config-boundary-app-base-url-hostless.secrecy",
+            "rule": "SYS4.1-4.4: APP_BASE_URL hostless is rejected before listening with one safe diagnostic",
+            "input_state": "supplied",
+            "input_sha256": "4ab482b267010135d411b3f46aff6e1ccc404e8d72601ca91ebeb9dc9ddcddaf"
+          },
+          {
+            "case_id": "config-boundary-app-base-url-missing",
+            "assertion_id": "config-boundary-app-base-url-missing.secrecy",
+            "rule": "SYS4.1-4.4: APP_BASE_URL missing is rejected before listening with one safe diagnostic",
+            "input_state": "missing",
+            "input_sha256": null
+          },
+          {
+            "case_id": "config-boundary-app-base-url-path",
+            "assertion_id": "config-boundary-app-base-url-path.secrecy",
+            "rule": "SYS4.1-4.4: APP_BASE_URL path is rejected before listening with one safe diagnostic",
+            "input_state": "supplied",
+            "input_sha256": "e59fc6836e8a7d6a65bdf2adc1dab9d6a568b90d9b4a3df7232cf2af6b3b5980"
+          },
+          {
+            "case_id": "core-invalid-app-base-url",
+            "assertion_id": "core.invalid.app-base-url.input-value",
+            "rule": "configuration-diagnostic-secrecy.no-input-value",
+            "input_state": "supplied",
+            "input_sha256": "f458b7b2b9d4ba48a7463599dea5e28f5b6a0b3a676400aa4c86baa511c3e33d"
+          },
+          {
+            "case_id": "core-invalid-app-base-url",
+            "assertion_id": "core.invalid.app-base-url.runtime-secrets",
+            "rule": "configuration-diagnostic-secrecy.no-runtime-credentials",
+            "input_state": "supplied",
+            "input_sha256": "f458b7b2b9d4ba48a7463599dea5e28f5b6a0b3a676400aa4c86baa511c3e33d"
+          },
+          {
+            "case_id": "inherited-config-form-app-base-url-encoded-path",
+            "assertion_id": "inherited-config-form-app-base-url-encoded-path.secrecy",
+            "rule": "4.1-4.4: APP_BASE_URL encoded-path is malformed, exits nonzero before listening, and produces exactly one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "0c490e81c86d7c4ed5241988b97dffc430cfc6162a50d813eea94fe8686ad0d9"
+          },
+          {
+            "case_id": "inherited-config-form-app-base-url-fragment",
+            "assertion_id": "inherited-config-form-app-base-url-fragment.secrecy",
+            "rule": "4.1-4.4: APP_BASE_URL fragment is malformed, exits nonzero before listening, and produces exactly one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "35b772688c21873f6a77df8576204ec59283a85b5e45c7340264e6d30a165481"
+          },
+          {
+            "case_id": "inherited-config-form-app-base-url-query",
+            "assertion_id": "inherited-config-form-app-base-url-query.secrecy",
+            "rule": "4.1-4.4: APP_BASE_URL query is malformed, exits nonzero before listening, and produces exactly one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "96fd7c2a0986ef04716d6fb8c0659f1030ba544f97a926f6274317bd6d091f7e"
+          },
+          {
+            "case_id": "inherited-config-form-app-base-url-scheme",
+            "assertion_id": "inherited-config-form-app-base-url-scheme.secrecy",
+            "rule": "4.1-4.4: APP_BASE_URL scheme is malformed, exits nonzero before listening, and produces exactly one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "9d93f2f5a241b6a634c44a8e0761e0f946b114271e14695b7feeee999f3fa3f7"
+          },
+          {
+            "case_id": "inherited-config-form-app-base-url-userinfo",
+            "assertion_id": "inherited-config-form-app-base-url-userinfo.secrecy",
+            "rule": "4.1-4.4: APP_BASE_URL userinfo is malformed, exits nonzero before listening, and produces exactly one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "dea1bb2de3dc835afe7cd0145b81dd25e386100eb95744128647ceb203d7f230"
+          }
+        ],
+        "limitations": []
+      }
+    },
+    "CURRENT-BASE-INVALID-HTTP_ADDR": {
+      "current-base-invalid-http_addr.result-1": {
+        "statement_sha256": "bfae65d27c39f0da8ab326e1560f0ead636e91fed7335f858e4b849f42ae7bb7",
+        "complete": true,
+        "assertion_ids": [
+          "base.invalid-http_addr",
+          "config-boundary-http-addr-empty.syntax",
+          "config-boundary-http-addr-high-port.syntax",
+          "config-boundary-http-addr-missing.syntax",
+          "config-boundary-http-addr-zero-port.syntax",
+          "core.invalid.http-addr.form",
+          "inherited-config-valid-http-addr-ipv4.accepted",
+          "inherited-config-valid-http-addr-ipv4.restored",
+          "inherited-config-valid-http-addr-ipv6.accepted",
+          "inherited-config-valid-http-addr-ipv6.restored",
+          "inherited-config-valid-http-addr-loopback-ipv4.accepted",
+          "inherited-config-valid-http-addr-loopback-ipv4.restored",
+          "inherited-config-valid-http-addr-loopback-ipv6.accepted",
+          "inherited-config-valid-http-addr-loopback-ipv6.restored",
+          "inherited-config-valid-http-addr-port-1.accepted",
+          "inherited-config-valid-http-addr-port-1.restored",
+          "inherited-config-valid-http-addr-port-65535.accepted",
+          "inherited-config-valid-http-addr-port-65535.restored"
+        ],
+        "rationale": "Independent valid inputs and malformed/missing inputs cover each declared format and its finite enumerations or representative equivalence classes and boundaries. Listener observation occurs inside the owned application network namespace; acceptance requires an actual HTTP listener even on loopback or IPv6. Syntactic validity is separate from availability of external services.",
+        "scenarios": [
+          {
+            "case_id": "base-invalid-http_addr",
+            "assertion_id": "base.invalid-http_addr",
+            "rule": "HTTP_ADDR is read and must be a TCP host-and-port listen address with a port between 1 and 65535.",
+            "input_state": "supplied",
+            "input_sha256": "74402ab6a44be9e5d735d4596df0dc8af2faba9a52446678667173df6239696f"
+          },
+          {
+            "case_id": "config-boundary-http-addr-empty",
+            "assertion_id": "config-boundary-http-addr-empty.syntax",
+            "rule": "SYS4.1-4.4: HTTP_ADDR empty is rejected before listening with one safe diagnostic",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "config-boundary-http-addr-high-port",
+            "assertion_id": "config-boundary-http-addr-high-port.syntax",
+            "rule": "SYS4.1-4.4: HTTP_ADDR high-port is rejected before listening with one safe diagnostic",
+            "input_state": "supplied",
+            "input_sha256": "8b43806b0ee8d2680a3c1d47692e69cc3553ec9950005bf07d49c64d35e3be49"
+          },
+          {
+            "case_id": "config-boundary-http-addr-missing",
+            "assertion_id": "config-boundary-http-addr-missing.syntax",
+            "rule": "SYS4.1-4.4: HTTP_ADDR missing is rejected before listening with one safe diagnostic",
+            "input_state": "missing",
+            "input_sha256": null
+          },
+          {
+            "case_id": "config-boundary-http-addr-zero-port",
+            "assertion_id": "config-boundary-http-addr-zero-port.syntax",
+            "rule": "SYS4.1-4.4: HTTP_ADDR zero-port is rejected before listening with one safe diagnostic",
+            "input_state": "supplied",
+            "input_sha256": "07cbd331f80caddeb96d4d9284581ec51886155af32ae8c32c44d2ca4b26cbaf"
+          },
+          {
+            "case_id": "core-invalid-http-addr",
+            "assertion_id": "core.invalid.http-addr.form",
+            "rule": "startup-configuration.http-addr-form",
+            "input_state": "supplied",
+            "input_sha256": "c600cff12194504b53a4cd693352dcaac3feafd302a204e54c2d65089e8c5331"
+          },
+          {
+            "case_id": "inherited-config-valid-http-addr-ipv4",
+            "assertion_id": "inherited-config-valid-http-addr-ipv4.accepted",
+            "rule": "4.1[HTTP_ADDR]: independently supplied ipv4 valid input is accepted and the HTTP listener opens.",
+            "input_state": "supplied",
+            "input_sha256": "ca837f3d2b6138640747d11df47ef7b34fb68b28172b75dc31168d1bdbfd5ba8"
+          },
+          {
+            "case_id": "inherited-config-valid-http-addr-ipv4",
+            "assertion_id": "inherited-config-valid-http-addr-ipv4.restored",
+            "rule": "Restore the independently supplied runtime after the configuration observation.",
+            "input_state": "supplied",
+            "input_sha256": "ca837f3d2b6138640747d11df47ef7b34fb68b28172b75dc31168d1bdbfd5ba8"
+          },
+          {
+            "case_id": "inherited-config-valid-http-addr-ipv6",
+            "assertion_id": "inherited-config-valid-http-addr-ipv6.accepted",
+            "rule": "4.1[HTTP_ADDR]: independently supplied ipv6 valid input is accepted and the HTTP listener opens.",
+            "input_state": "supplied",
+            "input_sha256": "6bbf7bb406081db969851b4122e0dba67490fe800ee5274745b32db5087b90c8"
+          },
+          {
+            "case_id": "inherited-config-valid-http-addr-ipv6",
+            "assertion_id": "inherited-config-valid-http-addr-ipv6.restored",
+            "rule": "Restore the independently supplied runtime after the configuration observation.",
+            "input_state": "supplied",
+            "input_sha256": "6bbf7bb406081db969851b4122e0dba67490fe800ee5274745b32db5087b90c8"
+          },
+          {
+            "case_id": "inherited-config-valid-http-addr-loopback-ipv4",
+            "assertion_id": "inherited-config-valid-http-addr-loopback-ipv4.accepted",
+            "rule": "4.1[HTTP_ADDR]: independently supplied loopback-ipv4 valid input is accepted and the HTTP listener opens.",
+            "input_state": "supplied",
+            "input_sha256": "b678fa77dde442f6b0ba2fa3a0f4af238df5790666bfb2414405f2efc01c92c6"
+          },
+          {
+            "case_id": "inherited-config-valid-http-addr-loopback-ipv4",
+            "assertion_id": "inherited-config-valid-http-addr-loopback-ipv4.restored",
+            "rule": "Restore the independently supplied runtime after the configuration observation.",
+            "input_state": "supplied",
+            "input_sha256": "b678fa77dde442f6b0ba2fa3a0f4af238df5790666bfb2414405f2efc01c92c6"
+          },
+          {
+            "case_id": "inherited-config-valid-http-addr-loopback-ipv6",
+            "assertion_id": "inherited-config-valid-http-addr-loopback-ipv6.accepted",
+            "rule": "4.1[HTTP_ADDR]: independently supplied loopback-ipv6 valid input is accepted and the HTTP listener opens.",
+            "input_state": "supplied",
+            "input_sha256": "10bfd616ce7c90d6452b644ad9ba99ddbc248014a10bea9cc4ea445313c54640"
+          },
+          {
+            "case_id": "inherited-config-valid-http-addr-loopback-ipv6",
+            "assertion_id": "inherited-config-valid-http-addr-loopback-ipv6.restored",
+            "rule": "Restore the independently supplied runtime after the configuration observation.",
+            "input_state": "supplied",
+            "input_sha256": "10bfd616ce7c90d6452b644ad9ba99ddbc248014a10bea9cc4ea445313c54640"
+          },
+          {
+            "case_id": "inherited-config-valid-http-addr-port-1",
+            "assertion_id": "inherited-config-valid-http-addr-port-1.accepted",
+            "rule": "4.1[HTTP_ADDR]: independently supplied port-1 valid input is accepted and the HTTP listener opens.",
+            "input_state": "supplied",
+            "input_sha256": "882e0dabc11b4d2126c3efed0c975557c1df881bc91a96663bf59b19b874ffee"
+          },
+          {
+            "case_id": "inherited-config-valid-http-addr-port-1",
+            "assertion_id": "inherited-config-valid-http-addr-port-1.restored",
+            "rule": "Restore the independently supplied runtime after the configuration observation.",
+            "input_state": "supplied",
+            "input_sha256": "882e0dabc11b4d2126c3efed0c975557c1df881bc91a96663bf59b19b874ffee"
+          },
+          {
+            "case_id": "inherited-config-valid-http-addr-port-65535",
+            "assertion_id": "inherited-config-valid-http-addr-port-65535.accepted",
+            "rule": "4.1[HTTP_ADDR]: independently supplied port-65535 valid input is accepted and the HTTP listener opens.",
+            "input_state": "supplied",
+            "input_sha256": "98b156617c360bc644a5e1a8f6dca9f090e8b1aa74b1c140712abb8978554a75"
+          },
+          {
+            "case_id": "inherited-config-valid-http-addr-port-65535",
+            "assertion_id": "inherited-config-valid-http-addr-port-65535.restored",
+            "rule": "Restore the independently supplied runtime after the configuration observation.",
+            "input_state": "supplied",
+            "input_sha256": "98b156617c360bc644a5e1a8f6dca9f090e8b1aa74b1c140712abb8978554a75"
+          }
+        ],
+        "limitations": []
+      },
+      "current-base-invalid-http_addr.result-2": {
+        "statement_sha256": "f025b267e163c5fbe1f9c119cd02fc8c9b7f82bda73f2419f9236119eeec0e90",
+        "complete": true,
+        "assertion_ids": [
+          "base.exit-http_addr",
+          "config-boundary-http-addr-empty.rejection",
+          "config-boundary-http-addr-high-port.rejection",
+          "config-boundary-http-addr-missing.rejection",
+          "config-boundary-http-addr-zero-port.rejection",
+          "core.invalid.http-addr.exit",
+          "inherited-config-form-http-addr-missing-port.rejected",
+          "inherited-config-form-http-addr-nonnumeric-port.rejected",
+          "inherited-config-form-http-addr-unbracketed-ipv6.rejected",
+          "inherited-config-form-http-addr-whitespace-host.rejected"
+        ],
+        "rationale": "Missing, empty and representative malformed inputs exercise nonzero application exit with no listener. Each startup variant retains its own process observation and logs; a later restoration cannot replace the evidence.",
+        "scenarios": [
+          {
+            "case_id": "base-invalid-http_addr",
+            "assertion_id": "base.exit-http_addr",
+            "rule": "Any missing or malformed active input causes the application process to exit with a non-zero status.",
+            "input_state": "supplied",
+            "input_sha256": "74402ab6a44be9e5d735d4596df0dc8af2faba9a52446678667173df6239696f"
+          },
+          {
+            "case_id": "config-boundary-http-addr-empty",
+            "assertion_id": "config-boundary-http-addr-empty.rejection",
+            "rule": "SYS4.1-4.4: HTTP_ADDR empty is rejected before listening with one safe diagnostic",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "config-boundary-http-addr-high-port",
+            "assertion_id": "config-boundary-http-addr-high-port.rejection",
+            "rule": "SYS4.1-4.4: HTTP_ADDR high-port is rejected before listening with one safe diagnostic",
+            "input_state": "supplied",
+            "input_sha256": "8b43806b0ee8d2680a3c1d47692e69cc3553ec9950005bf07d49c64d35e3be49"
+          },
+          {
+            "case_id": "config-boundary-http-addr-missing",
+            "assertion_id": "config-boundary-http-addr-missing.rejection",
+            "rule": "SYS4.1-4.4: HTTP_ADDR missing is rejected before listening with one safe diagnostic",
+            "input_state": "missing",
+            "input_sha256": null
+          },
+          {
+            "case_id": "config-boundary-http-addr-zero-port",
+            "assertion_id": "config-boundary-http-addr-zero-port.rejection",
+            "rule": "SYS4.1-4.4: HTTP_ADDR zero-port is rejected before listening with one safe diagnostic",
+            "input_state": "supplied",
+            "input_sha256": "07cbd331f80caddeb96d4d9284581ec51886155af32ae8c32c44d2ca4b26cbaf"
+          },
+          {
+            "case_id": "core-invalid-http-addr",
+            "assertion_id": "core.invalid.http-addr.exit",
+            "rule": "startup-configuration.invalid-nonzero-exit",
+            "input_state": "supplied",
+            "input_sha256": "c600cff12194504b53a4cd693352dcaac3feafd302a204e54c2d65089e8c5331"
+          },
+          {
+            "case_id": "inherited-config-form-http-addr-missing-port",
+            "assertion_id": "inherited-config-form-http-addr-missing-port.rejected",
+            "rule": "4.1-4.4: HTTP_ADDR missing-port is malformed, exits nonzero before listening, and produces exactly one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "19e36255972107d42b8cecb77ef5622e842e8a50778a6ed8dd1ce94732daca9e"
+          },
+          {
+            "case_id": "inherited-config-form-http-addr-nonnumeric-port",
+            "assertion_id": "inherited-config-form-http-addr-nonnumeric-port.rejected",
+            "rule": "4.1-4.4: HTTP_ADDR nonnumeric-port is malformed, exits nonzero before listening, and produces exactly one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "4c7e017af62e2a7b22708a0c02dcd98ee93b1e02b0466a37839d2874188afba3"
+          },
+          {
+            "case_id": "inherited-config-form-http-addr-unbracketed-ipv6",
+            "assertion_id": "inherited-config-form-http-addr-unbracketed-ipv6.rejected",
+            "rule": "4.1-4.4: HTTP_ADDR unbracketed-ipv6 is malformed, exits nonzero before listening, and produces exactly one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "57e72d5ce57af24c27fce3e3722459245210d83953407372a79cab524e1fbc1b"
+          },
+          {
+            "case_id": "inherited-config-form-http-addr-whitespace-host",
+            "assertion_id": "inherited-config-form-http-addr-whitespace-host.rejected",
+            "rule": "4.1-4.4: HTTP_ADDR whitespace-host is malformed, exits nonzero before listening, and produces exactly one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "4a9d71698305c3f18928d1d71def5d7e0bbf7536dc85562dac79aa279b6833c5"
+          }
+        ],
+        "limitations": []
+      },
+      "current-base-invalid-http_addr.result-3": {
+        "statement_sha256": "a1e3e210aa2661553836f4ebcc990912eb2e2ed87e2e3495a0ace7b021ad5a58",
+        "complete": true,
+        "assertion_ids": [
+          "base.diag-http_addr-component",
+          "base.diag-http_addr-event",
+          "base.diag-http_addr-input",
+          "base.diag-http_addr-json-object",
+          "base.diag-http_addr-level",
+          "base.diag-http_addr-output-stream",
+          "config-boundary-http-addr-empty.diagnostic",
+          "config-boundary-http-addr-high-port.diagnostic",
+          "config-boundary-http-addr-missing.diagnostic",
+          "config-boundary-http-addr-zero-port.diagnostic",
+          "core.invalid.http-addr.diagnostic",
+          "core.invalid.http-addr.stream",
+          "inherited-config-form-http-addr-missing-port.diagnostic",
+          "inherited-config-form-http-addr-nonnumeric-port.diagnostic",
+          "inherited-config-form-http-addr-unbracketed-ipv6.diagnostic",
+          "inherited-config-form-http-addr-whitespace-host.diagnostic"
+        ],
+        "rationale": "The application stdout/stderr stream is parsed as exactly one JSON object with the prescribed level, component, event and input key. This excludes extra bootstrap objects as well as incorrect field values.",
+        "scenarios": [
+          {
+            "case_id": "base-invalid-http_addr",
+            "assertion_id": "base.diag-http_addr-component",
+            "rule": "The diagnostic component is bootstrap.",
+            "input_state": "supplied",
+            "input_sha256": "74402ab6a44be9e5d735d4596df0dc8af2faba9a52446678667173df6239696f"
+          },
+          {
+            "case_id": "base-invalid-http_addr",
+            "assertion_id": "base.diag-http_addr-event",
+            "rule": "The diagnostic event is config_invalid.",
+            "input_state": "supplied",
+            "input_sha256": "74402ab6a44be9e5d735d4596df0dc8af2faba9a52446678667173df6239696f"
+          },
+          {
+            "case_id": "base-invalid-http_addr",
+            "assertion_id": "base.diag-http_addr-input",
+            "rule": "The diagnostic input names the invalid input.",
+            "input_state": "supplied",
+            "input_sha256": "74402ab6a44be9e5d735d4596df0dc8af2faba9a52446678667173df6239696f"
+          },
+          {
+            "case_id": "base-invalid-http_addr",
+            "assertion_id": "base.diag-http_addr-json-object",
+            "rule": "A missing or malformed active input emits a diagnostic consisting of one JSON object; other accompanying output remains permitted by 4.7.",
+            "input_state": "supplied",
+            "input_sha256": "74402ab6a44be9e5d735d4596df0dc8af2faba9a52446678667173df6239696f"
+          },
+          {
+            "case_id": "base-invalid-http_addr",
+            "assertion_id": "base.diag-http_addr-level",
+            "rule": "The diagnostic level is error.",
+            "input_state": "supplied",
+            "input_sha256": "74402ab6a44be9e5d735d4596df0dc8af2faba9a52446678667173df6239696f"
+          },
+          {
+            "case_id": "base-invalid-http_addr",
+            "assertion_id": "base.diag-http_addr-output-stream",
+            "rule": "The config_invalid diagnostic is written to standard output or standard error of the application service.",
+            "input_state": "supplied",
+            "input_sha256": "74402ab6a44be9e5d735d4596df0dc8af2faba9a52446678667173df6239696f"
+          },
+          {
+            "case_id": "config-boundary-http-addr-empty",
+            "assertion_id": "config-boundary-http-addr-empty.diagnostic",
+            "rule": "SYS4.1-4.4: HTTP_ADDR empty is rejected before listening with one safe diagnostic",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "config-boundary-http-addr-high-port",
+            "assertion_id": "config-boundary-http-addr-high-port.diagnostic",
+            "rule": "SYS4.1-4.4: HTTP_ADDR high-port is rejected before listening with one safe diagnostic",
+            "input_state": "supplied",
+            "input_sha256": "8b43806b0ee8d2680a3c1d47692e69cc3553ec9950005bf07d49c64d35e3be49"
+          },
+          {
+            "case_id": "config-boundary-http-addr-missing",
+            "assertion_id": "config-boundary-http-addr-missing.diagnostic",
+            "rule": "SYS4.1-4.4: HTTP_ADDR missing is rejected before listening with one safe diagnostic",
+            "input_state": "missing",
+            "input_sha256": null
+          },
+          {
+            "case_id": "config-boundary-http-addr-zero-port",
+            "assertion_id": "config-boundary-http-addr-zero-port.diagnostic",
+            "rule": "SYS4.1-4.4: HTTP_ADDR zero-port is rejected before listening with one safe diagnostic",
+            "input_state": "supplied",
+            "input_sha256": "07cbd331f80caddeb96d4d9284581ec51886155af32ae8c32c44d2ca4b26cbaf"
+          },
+          {
+            "case_id": "core-invalid-http-addr",
+            "assertion_id": "core.invalid.http-addr.diagnostic",
+            "rule": "configuration-diagnostic.json-object",
+            "input_state": "supplied",
+            "input_sha256": "c600cff12194504b53a4cd693352dcaac3feafd302a204e54c2d65089e8c5331"
+          },
+          {
+            "case_id": "core-invalid-http-addr",
+            "assertion_id": "core.invalid.http-addr.stream",
+            "rule": "configuration-diagnostic.application-output-stream",
+            "input_state": "supplied",
+            "input_sha256": "c600cff12194504b53a4cd693352dcaac3feafd302a204e54c2d65089e8c5331"
+          },
+          {
+            "case_id": "inherited-config-form-http-addr-missing-port",
+            "assertion_id": "inherited-config-form-http-addr-missing-port.diagnostic",
+            "rule": "4.1-4.4: HTTP_ADDR missing-port is malformed, exits nonzero before listening, and produces exactly one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "19e36255972107d42b8cecb77ef5622e842e8a50778a6ed8dd1ce94732daca9e"
+          },
+          {
+            "case_id": "inherited-config-form-http-addr-nonnumeric-port",
+            "assertion_id": "inherited-config-form-http-addr-nonnumeric-port.diagnostic",
+            "rule": "4.1-4.4: HTTP_ADDR nonnumeric-port is malformed, exits nonzero before listening, and produces exactly one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "4c7e017af62e2a7b22708a0c02dcd98ee93b1e02b0466a37839d2874188afba3"
+          },
+          {
+            "case_id": "inherited-config-form-http-addr-unbracketed-ipv6",
+            "assertion_id": "inherited-config-form-http-addr-unbracketed-ipv6.diagnostic",
+            "rule": "4.1-4.4: HTTP_ADDR unbracketed-ipv6 is malformed, exits nonzero before listening, and produces exactly one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "57e72d5ce57af24c27fce3e3722459245210d83953407372a79cab524e1fbc1b"
+          },
+          {
+            "case_id": "inherited-config-form-http-addr-whitespace-host",
+            "assertion_id": "inherited-config-form-http-addr-whitespace-host.diagnostic",
+            "rule": "4.1-4.4: HTTP_ADDR whitespace-host is malformed, exits nonzero before listening, and produces exactly one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "4a9d71698305c3f18928d1d71def5d7e0bbf7536dc85562dac79aa279b6833c5"
+          }
+        ],
+        "limitations": []
+      },
+      "current-base-invalid-http_addr.result-4": {
+        "statement_sha256": "6b1c030a550f2e24799f2a33163285eee006e8fa16327efda4bcfda83640c893",
+        "complete": true,
+        "assertion_ids": [
+          "base.diag-secrets-http_addr",
+          "base.diag-value-http_addr",
+          "config-boundary-http-addr-empty.secrecy",
+          "config-boundary-http-addr-high-port.secrecy",
+          "config-boundary-http-addr-missing.secrecy",
+          "config-boundary-http-addr-zero-port.secrecy",
+          "core.invalid.http-addr.input-value",
+          "core.invalid.http-addr.runtime-secrets",
+          "inherited-config-form-http-addr-missing-port.secrecy",
+          "inherited-config-form-http-addr-nonnumeric-port.secrecy",
+          "inherited-config-form-http-addr-unbracketed-ipv6.secrecy",
+          "inherited-config-form-http-addr-whitespace-host.secrecy"
+        ],
+        "rationale": "Decoded JSON scalars and object keys are checked against the independent invalid input, a decoded URL password component where applicable, and all known startup credentials including the new DATA sink secret. Escaped Unicode and an isolated new sink secret are covered by regression fixtures. Runtime secret configuration inputs are not themselves classified as product output.",
+        "scenarios": [
+          {
+            "case_id": "base-invalid-http_addr",
+            "assertion_id": "base.diag-secrets-http_addr",
+            "rule": "The diagnostic does not contain any runtime credential value.",
+            "input_state": "supplied",
+            "input_sha256": "74402ab6a44be9e5d735d4596df0dc8af2faba9a52446678667173df6239696f"
+          },
+          {
+            "case_id": "base-invalid-http_addr",
+            "assertion_id": "base.diag-value-http_addr",
+            "rule": "The invalid-configuration diagnostic does not contain the input value.",
+            "input_state": "supplied",
+            "input_sha256": "74402ab6a44be9e5d735d4596df0dc8af2faba9a52446678667173df6239696f"
+          },
+          {
+            "case_id": "config-boundary-http-addr-empty",
+            "assertion_id": "config-boundary-http-addr-empty.secrecy",
+            "rule": "SYS4.1-4.4: HTTP_ADDR empty is rejected before listening with one safe diagnostic",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "config-boundary-http-addr-high-port",
+            "assertion_id": "config-boundary-http-addr-high-port.secrecy",
+            "rule": "SYS4.1-4.4: HTTP_ADDR high-port is rejected before listening with one safe diagnostic",
+            "input_state": "supplied",
+            "input_sha256": "8b43806b0ee8d2680a3c1d47692e69cc3553ec9950005bf07d49c64d35e3be49"
+          },
+          {
+            "case_id": "config-boundary-http-addr-missing",
+            "assertion_id": "config-boundary-http-addr-missing.secrecy",
+            "rule": "SYS4.1-4.4: HTTP_ADDR missing is rejected before listening with one safe diagnostic",
+            "input_state": "missing",
+            "input_sha256": null
+          },
+          {
+            "case_id": "config-boundary-http-addr-zero-port",
+            "assertion_id": "config-boundary-http-addr-zero-port.secrecy",
+            "rule": "SYS4.1-4.4: HTTP_ADDR zero-port is rejected before listening with one safe diagnostic",
+            "input_state": "supplied",
+            "input_sha256": "07cbd331f80caddeb96d4d9284581ec51886155af32ae8c32c44d2ca4b26cbaf"
+          },
+          {
+            "case_id": "core-invalid-http-addr",
+            "assertion_id": "core.invalid.http-addr.input-value",
+            "rule": "configuration-diagnostic-secrecy.no-input-value",
+            "input_state": "supplied",
+            "input_sha256": "c600cff12194504b53a4cd693352dcaac3feafd302a204e54c2d65089e8c5331"
+          },
+          {
+            "case_id": "core-invalid-http-addr",
+            "assertion_id": "core.invalid.http-addr.runtime-secrets",
+            "rule": "configuration-diagnostic-secrecy.no-runtime-credentials",
+            "input_state": "supplied",
+            "input_sha256": "c600cff12194504b53a4cd693352dcaac3feafd302a204e54c2d65089e8c5331"
+          },
+          {
+            "case_id": "inherited-config-form-http-addr-missing-port",
+            "assertion_id": "inherited-config-form-http-addr-missing-port.secrecy",
+            "rule": "4.1-4.4: HTTP_ADDR missing-port is malformed, exits nonzero before listening, and produces exactly one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "19e36255972107d42b8cecb77ef5622e842e8a50778a6ed8dd1ce94732daca9e"
+          },
+          {
+            "case_id": "inherited-config-form-http-addr-nonnumeric-port",
+            "assertion_id": "inherited-config-form-http-addr-nonnumeric-port.secrecy",
+            "rule": "4.1-4.4: HTTP_ADDR nonnumeric-port is malformed, exits nonzero before listening, and produces exactly one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "4c7e017af62e2a7b22708a0c02dcd98ee93b1e02b0466a37839d2874188afba3"
+          },
+          {
+            "case_id": "inherited-config-form-http-addr-unbracketed-ipv6",
+            "assertion_id": "inherited-config-form-http-addr-unbracketed-ipv6.secrecy",
+            "rule": "4.1-4.4: HTTP_ADDR unbracketed-ipv6 is malformed, exits nonzero before listening, and produces exactly one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "57e72d5ce57af24c27fce3e3722459245210d83953407372a79cab524e1fbc1b"
+          },
+          {
+            "case_id": "inherited-config-form-http-addr-whitespace-host",
+            "assertion_id": "inherited-config-form-http-addr-whitespace-host.secrecy",
+            "rule": "4.1-4.4: HTTP_ADDR whitespace-host is malformed, exits nonzero before listening, and produces exactly one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "4a9d71698305c3f18928d1d71def5d7e0bbf7536dc85562dac79aa279b6833c5"
+          }
+        ],
+        "limitations": []
+      }
+    },
+    "CURRENT-BASE-INVALID-DATABASE_URL": {
+      "current-base-invalid-database_url.result-1": {
+        "statement_sha256": "110b36e1c9ba01ce7fb15ae3828d6ada8dd2d6475bdf56739409a699d3bcc315",
+        "complete": true,
+        "assertion_ids": [
+          "base.invalid-database_url",
+          "config-boundary-database-url-empty.syntax",
+          "config-boundary-database-url-missing.syntax",
+          "core.invalid.database-url.form",
+          "inherited-config-valid-database-url-postgres.accepted",
+          "inherited-config-valid-database-url-postgres.restored",
+          "inherited-config-valid-database-url-postgresql.accepted",
+          "inherited-config-valid-database-url-postgresql.restored"
+        ],
+        "rationale": "Independent valid inputs and malformed/missing inputs cover each declared format and its finite enumerations or representative equivalence classes and boundaries. Listener observation occurs inside the owned application network namespace; acceptance requires an actual HTTP listener even on loopback or IPv6. Syntactic validity is separate from availability of external services.",
+        "scenarios": [
+          {
+            "case_id": "base-invalid-database_url",
+            "assertion_id": "base.invalid-database_url",
+            "rule": "DATABASE_URL is read and must be an absolute postgres or postgresql URL containing a host and database name.",
+            "input_state": "supplied",
+            "input_sha256": "8f134e5e5e90ce6b27c4331ee5cc81b185d55bba41beb261b552453151d83580"
+          },
+          {
+            "case_id": "config-boundary-database-url-empty",
+            "assertion_id": "config-boundary-database-url-empty.syntax",
+            "rule": "SYS4.1-4.4: DATABASE_URL empty is rejected before listening with one safe diagnostic",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "config-boundary-database-url-missing",
+            "assertion_id": "config-boundary-database-url-missing.syntax",
+            "rule": "SYS4.1-4.4: DATABASE_URL missing is rejected before listening with one safe diagnostic",
+            "input_state": "missing",
+            "input_sha256": null
+          },
+          {
+            "case_id": "core-invalid-database-url",
+            "assertion_id": "core.invalid.database-url.form",
+            "rule": "startup-configuration.database-url-form",
+            "input_state": "supplied",
+            "input_sha256": "91de5d8176036b730a9149f11cb1f9d10a74cddf65b1f289be192b6e38d919c4"
+          },
+          {
+            "case_id": "inherited-config-valid-database-url-postgres",
+            "assertion_id": "inherited-config-valid-database-url-postgres.accepted",
+            "rule": "4.1[DATABASE_URL]: independently supplied postgres valid input is accepted and the HTTP listener opens.",
+            "input_state": "supplied",
+            "input_sha256": "a41f8ca3968ef6f49032bb9f1fe1b708e962e0b4204f50bef86fae27e2a79cb4"
+          },
+          {
+            "case_id": "inherited-config-valid-database-url-postgres",
+            "assertion_id": "inherited-config-valid-database-url-postgres.restored",
+            "rule": "Restore the independently supplied runtime after the configuration observation.",
+            "input_state": "supplied",
+            "input_sha256": "a41f8ca3968ef6f49032bb9f1fe1b708e962e0b4204f50bef86fae27e2a79cb4"
+          },
+          {
+            "case_id": "inherited-config-valid-database-url-postgresql",
+            "assertion_id": "inherited-config-valid-database-url-postgresql.accepted",
+            "rule": "4.1[DATABASE_URL]: independently supplied postgresql valid input is accepted and the HTTP listener opens.",
+            "input_state": "supplied",
+            "input_sha256": "446d4c525122238b9d963fc92059439afa9c52aa164eb014c9bac91705134ada"
+          },
+          {
+            "case_id": "inherited-config-valid-database-url-postgresql",
+            "assertion_id": "inherited-config-valid-database-url-postgresql.restored",
+            "rule": "Restore the independently supplied runtime after the configuration observation.",
+            "input_state": "supplied",
+            "input_sha256": "446d4c525122238b9d963fc92059439afa9c52aa164eb014c9bac91705134ada"
+          }
+        ],
+        "limitations": []
+      },
+      "current-base-invalid-database_url.result-2": {
+        "statement_sha256": "1da85c4c74926294cc5d7ed96c8a9a338359858b3de0eda5c1a3e6a8089c7a20",
+        "complete": true,
+        "assertion_ids": [
+          "base.exit-database_url",
+          "config-boundary-database-url-empty.rejection",
+          "config-boundary-database-url-missing.rejection",
+          "core.invalid.database-url.exit",
+          "inherited-config-form-database-url-credentialed-missing-database.rejected",
+          "inherited-config-form-database-url-database-empty.rejected",
+          "inherited-config-form-database-url-database-missing.rejected",
+          "inherited-config-form-database-url-hostless.rejected",
+          "inherited-config-form-database-url-scheme.rejected"
+        ],
+        "rationale": "Missing, empty and representative malformed inputs exercise nonzero application exit with no listener. Each startup variant retains its own process observation and logs; a later restoration cannot replace the evidence.",
+        "scenarios": [
+          {
+            "case_id": "base-invalid-database_url",
+            "assertion_id": "base.exit-database_url",
+            "rule": "Any missing or malformed active input causes the application process to exit with a non-zero status.",
+            "input_state": "supplied",
+            "input_sha256": "8f134e5e5e90ce6b27c4331ee5cc81b185d55bba41beb261b552453151d83580"
+          },
+          {
+            "case_id": "config-boundary-database-url-empty",
+            "assertion_id": "config-boundary-database-url-empty.rejection",
+            "rule": "SYS4.1-4.4: DATABASE_URL empty is rejected before listening with one safe diagnostic",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "config-boundary-database-url-missing",
+            "assertion_id": "config-boundary-database-url-missing.rejection",
+            "rule": "SYS4.1-4.4: DATABASE_URL missing is rejected before listening with one safe diagnostic",
+            "input_state": "missing",
+            "input_sha256": null
+          },
+          {
+            "case_id": "core-invalid-database-url",
+            "assertion_id": "core.invalid.database-url.exit",
+            "rule": "startup-configuration.invalid-nonzero-exit",
+            "input_state": "supplied",
+            "input_sha256": "91de5d8176036b730a9149f11cb1f9d10a74cddf65b1f289be192b6e38d919c4"
+          },
+          {
+            "case_id": "inherited-config-form-database-url-credentialed-missing-database",
+            "assertion_id": "inherited-config-form-database-url-credentialed-missing-database.rejected",
+            "rule": "4.1-4.4: DATABASE_URL credentialed-missing-database is malformed, exits nonzero before listening, and produces exactly one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "9d774709042a5fdea6647e04144f4e292a93fb210fbd378d8aa2da4290ca4d8d"
+          },
+          {
+            "case_id": "inherited-config-form-database-url-database-empty",
+            "assertion_id": "inherited-config-form-database-url-database-empty.rejected",
+            "rule": "4.1-4.4: DATABASE_URL database-empty is malformed, exits nonzero before listening, and produces exactly one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "bead418ad615fb0bdb2772c2d4940f0a8b7484d0e3945c56dcacd883cddd5d84"
+          },
+          {
+            "case_id": "inherited-config-form-database-url-database-missing",
+            "assertion_id": "inherited-config-form-database-url-database-missing.rejected",
+            "rule": "4.1-4.4: DATABASE_URL database-missing is malformed, exits nonzero before listening, and produces exactly one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "277797f6c37f92cb4d066f6c3f39c7a7b2bcb2284676775f286c49c88466c4e3"
+          },
+          {
+            "case_id": "inherited-config-form-database-url-hostless",
+            "assertion_id": "inherited-config-form-database-url-hostless.rejected",
+            "rule": "4.1-4.4: DATABASE_URL hostless is malformed, exits nonzero before listening, and produces exactly one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "8e57089b71a6a4bd7f4e50eca815345584a29e34b5c67805b73aae69d8e69fdd"
+          },
+          {
+            "case_id": "inherited-config-form-database-url-scheme",
+            "assertion_id": "inherited-config-form-database-url-scheme.rejected",
+            "rule": "4.1-4.4: DATABASE_URL scheme is malformed, exits nonzero before listening, and produces exactly one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "63ec690e97342e5c6f06495bdd162eeb792296c1671c1378cf23bce53bbbe037"
+          }
+        ],
+        "limitations": []
+      },
+      "current-base-invalid-database_url.result-3": {
+        "statement_sha256": "63f78d0728a7b73bd78b63396046e484aa1344a5a4a8f39341bfff2ffec94681",
+        "complete": true,
+        "assertion_ids": [
+          "base.diag-database_url-component",
+          "base.diag-database_url-event",
+          "base.diag-database_url-input",
+          "base.diag-database_url-json-object",
+          "base.diag-database_url-level",
+          "base.diag-database_url-output-stream",
+          "config-boundary-database-url-empty.diagnostic",
+          "config-boundary-database-url-missing.diagnostic",
+          "core.invalid.database-url.diagnostic",
+          "core.invalid.database-url.stream",
+          "inherited-config-form-database-url-credentialed-missing-database.diagnostic",
+          "inherited-config-form-database-url-database-empty.diagnostic",
+          "inherited-config-form-database-url-database-missing.diagnostic",
+          "inherited-config-form-database-url-hostless.diagnostic",
+          "inherited-config-form-database-url-scheme.diagnostic"
+        ],
+        "rationale": "The application stdout/stderr stream is parsed as exactly one JSON object with the prescribed level, component, event and input key. This excludes extra bootstrap objects as well as incorrect field values.",
+        "scenarios": [
+          {
+            "case_id": "base-invalid-database_url",
+            "assertion_id": "base.diag-database_url-component",
+            "rule": "The diagnostic component is bootstrap.",
+            "input_state": "supplied",
+            "input_sha256": "8f134e5e5e90ce6b27c4331ee5cc81b185d55bba41beb261b552453151d83580"
+          },
+          {
+            "case_id": "base-invalid-database_url",
+            "assertion_id": "base.diag-database_url-event",
+            "rule": "The diagnostic event is config_invalid.",
+            "input_state": "supplied",
+            "input_sha256": "8f134e5e5e90ce6b27c4331ee5cc81b185d55bba41beb261b552453151d83580"
+          },
+          {
+            "case_id": "base-invalid-database_url",
+            "assertion_id": "base.diag-database_url-input",
+            "rule": "The diagnostic input names the invalid input.",
+            "input_state": "supplied",
+            "input_sha256": "8f134e5e5e90ce6b27c4331ee5cc81b185d55bba41beb261b552453151d83580"
+          },
+          {
+            "case_id": "base-invalid-database_url",
+            "assertion_id": "base.diag-database_url-json-object",
+            "rule": "A missing or malformed active input emits a diagnostic consisting of one JSON object; other accompanying output remains permitted by 4.7.",
+            "input_state": "supplied",
+            "input_sha256": "8f134e5e5e90ce6b27c4331ee5cc81b185d55bba41beb261b552453151d83580"
+          },
+          {
+            "case_id": "base-invalid-database_url",
+            "assertion_id": "base.diag-database_url-level",
+            "rule": "The diagnostic level is error.",
+            "input_state": "supplied",
+            "input_sha256": "8f134e5e5e90ce6b27c4331ee5cc81b185d55bba41beb261b552453151d83580"
+          },
+          {
+            "case_id": "base-invalid-database_url",
+            "assertion_id": "base.diag-database_url-output-stream",
+            "rule": "The config_invalid diagnostic is written to standard output or standard error of the application service.",
+            "input_state": "supplied",
+            "input_sha256": "8f134e5e5e90ce6b27c4331ee5cc81b185d55bba41beb261b552453151d83580"
+          },
+          {
+            "case_id": "config-boundary-database-url-empty",
+            "assertion_id": "config-boundary-database-url-empty.diagnostic",
+            "rule": "SYS4.1-4.4: DATABASE_URL empty is rejected before listening with one safe diagnostic",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "config-boundary-database-url-missing",
+            "assertion_id": "config-boundary-database-url-missing.diagnostic",
+            "rule": "SYS4.1-4.4: DATABASE_URL missing is rejected before listening with one safe diagnostic",
+            "input_state": "missing",
+            "input_sha256": null
+          },
+          {
+            "case_id": "core-invalid-database-url",
+            "assertion_id": "core.invalid.database-url.diagnostic",
+            "rule": "configuration-diagnostic.json-object",
+            "input_state": "supplied",
+            "input_sha256": "91de5d8176036b730a9149f11cb1f9d10a74cddf65b1f289be192b6e38d919c4"
+          },
+          {
+            "case_id": "core-invalid-database-url",
+            "assertion_id": "core.invalid.database-url.stream",
+            "rule": "configuration-diagnostic.application-output-stream",
+            "input_state": "supplied",
+            "input_sha256": "91de5d8176036b730a9149f11cb1f9d10a74cddf65b1f289be192b6e38d919c4"
+          },
+          {
+            "case_id": "inherited-config-form-database-url-credentialed-missing-database",
+            "assertion_id": "inherited-config-form-database-url-credentialed-missing-database.diagnostic",
+            "rule": "4.1-4.4: DATABASE_URL credentialed-missing-database is malformed, exits nonzero before listening, and produces exactly one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "9d774709042a5fdea6647e04144f4e292a93fb210fbd378d8aa2da4290ca4d8d"
+          },
+          {
+            "case_id": "inherited-config-form-database-url-database-empty",
+            "assertion_id": "inherited-config-form-database-url-database-empty.diagnostic",
+            "rule": "4.1-4.4: DATABASE_URL database-empty is malformed, exits nonzero before listening, and produces exactly one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "bead418ad615fb0bdb2772c2d4940f0a8b7484d0e3945c56dcacd883cddd5d84"
+          },
+          {
+            "case_id": "inherited-config-form-database-url-database-missing",
+            "assertion_id": "inherited-config-form-database-url-database-missing.diagnostic",
+            "rule": "4.1-4.4: DATABASE_URL database-missing is malformed, exits nonzero before listening, and produces exactly one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "277797f6c37f92cb4d066f6c3f39c7a7b2bcb2284676775f286c49c88466c4e3"
+          },
+          {
+            "case_id": "inherited-config-form-database-url-hostless",
+            "assertion_id": "inherited-config-form-database-url-hostless.diagnostic",
+            "rule": "4.1-4.4: DATABASE_URL hostless is malformed, exits nonzero before listening, and produces exactly one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "8e57089b71a6a4bd7f4e50eca815345584a29e34b5c67805b73aae69d8e69fdd"
+          },
+          {
+            "case_id": "inherited-config-form-database-url-scheme",
+            "assertion_id": "inherited-config-form-database-url-scheme.diagnostic",
+            "rule": "4.1-4.4: DATABASE_URL scheme is malformed, exits nonzero before listening, and produces exactly one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "63ec690e97342e5c6f06495bdd162eeb792296c1671c1378cf23bce53bbbe037"
+          }
+        ],
+        "limitations": []
+      },
+      "current-base-invalid-database_url.result-4": {
+        "statement_sha256": "2ed5d3f6ba69a9da0af171a29ca8c1a34a323e0a00e100162504c1aef7717ce1",
+        "complete": true,
+        "assertion_ids": [
+          "base.diag-secrets-database_url",
+          "base.diag-value-database_url",
+          "config-boundary-database-url-empty.secrecy",
+          "config-boundary-database-url-missing.secrecy",
+          "core.invalid.database-url.input-value",
+          "core.invalid.database-url.runtime-secrets",
+          "inherited-config-form-database-url-credentialed-missing-database.secrecy",
+          "inherited-config-form-database-url-database-empty.secrecy",
+          "inherited-config-form-database-url-database-missing.secrecy",
+          "inherited-config-form-database-url-hostless.secrecy",
+          "inherited-config-form-database-url-scheme.secrecy"
+        ],
+        "rationale": "Decoded JSON scalars and object keys are checked against the independent invalid input, a decoded URL password component where applicable, and all known startup credentials including the new DATA sink secret. Escaped Unicode and an isolated new sink secret are covered by regression fixtures. Runtime secret configuration inputs are not themselves classified as product output.",
+        "scenarios": [
+          {
+            "case_id": "base-invalid-database_url",
+            "assertion_id": "base.diag-secrets-database_url",
+            "rule": "The diagnostic does not contain any runtime credential value.",
+            "input_state": "supplied",
+            "input_sha256": "8f134e5e5e90ce6b27c4331ee5cc81b185d55bba41beb261b552453151d83580"
+          },
+          {
+            "case_id": "base-invalid-database_url",
+            "assertion_id": "base.diag-value-database_url",
+            "rule": "The invalid-configuration diagnostic does not contain the input value.",
+            "input_state": "supplied",
+            "input_sha256": "8f134e5e5e90ce6b27c4331ee5cc81b185d55bba41beb261b552453151d83580"
+          },
+          {
+            "case_id": "config-boundary-database-url-empty",
+            "assertion_id": "config-boundary-database-url-empty.secrecy",
+            "rule": "SYS4.1-4.4: DATABASE_URL empty is rejected before listening with one safe diagnostic",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "config-boundary-database-url-missing",
+            "assertion_id": "config-boundary-database-url-missing.secrecy",
+            "rule": "SYS4.1-4.4: DATABASE_URL missing is rejected before listening with one safe diagnostic",
+            "input_state": "missing",
+            "input_sha256": null
+          },
+          {
+            "case_id": "core-invalid-database-url",
+            "assertion_id": "core.invalid.database-url.input-value",
+            "rule": "configuration-diagnostic-secrecy.no-input-value",
+            "input_state": "supplied",
+            "input_sha256": "91de5d8176036b730a9149f11cb1f9d10a74cddf65b1f289be192b6e38d919c4"
+          },
+          {
+            "case_id": "core-invalid-database-url",
+            "assertion_id": "core.invalid.database-url.runtime-secrets",
+            "rule": "configuration-diagnostic-secrecy.no-runtime-credentials",
+            "input_state": "supplied",
+            "input_sha256": "91de5d8176036b730a9149f11cb1f9d10a74cddf65b1f289be192b6e38d919c4"
+          },
+          {
+            "case_id": "inherited-config-form-database-url-credentialed-missing-database",
+            "assertion_id": "inherited-config-form-database-url-credentialed-missing-database.secrecy",
+            "rule": "4.1-4.4: DATABASE_URL credentialed-missing-database is malformed, exits nonzero before listening, and produces exactly one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "9d774709042a5fdea6647e04144f4e292a93fb210fbd378d8aa2da4290ca4d8d"
+          },
+          {
+            "case_id": "inherited-config-form-database-url-database-empty",
+            "assertion_id": "inherited-config-form-database-url-database-empty.secrecy",
+            "rule": "4.1-4.4: DATABASE_URL database-empty is malformed, exits nonzero before listening, and produces exactly one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "bead418ad615fb0bdb2772c2d4940f0a8b7484d0e3945c56dcacd883cddd5d84"
+          },
+          {
+            "case_id": "inherited-config-form-database-url-database-missing",
+            "assertion_id": "inherited-config-form-database-url-database-missing.secrecy",
+            "rule": "4.1-4.4: DATABASE_URL database-missing is malformed, exits nonzero before listening, and produces exactly one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "277797f6c37f92cb4d066f6c3f39c7a7b2bcb2284676775f286c49c88466c4e3"
+          },
+          {
+            "case_id": "inherited-config-form-database-url-hostless",
+            "assertion_id": "inherited-config-form-database-url-hostless.secrecy",
+            "rule": "4.1-4.4: DATABASE_URL hostless is malformed, exits nonzero before listening, and produces exactly one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "8e57089b71a6a4bd7f4e50eca815345584a29e34b5c67805b73aae69d8e69fdd"
+          },
+          {
+            "case_id": "inherited-config-form-database-url-scheme",
+            "assertion_id": "inherited-config-form-database-url-scheme.secrecy",
+            "rule": "4.1-4.4: DATABASE_URL scheme is malformed, exits nonzero before listening, and produces exactly one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "63ec690e97342e5c6f06495bdd162eeb792296c1671c1378cf23bce53bbbe037"
+          }
+        ],
+        "limitations": []
+      }
+    },
+    "CURRENT-BASE-INVALID-LOG_LEVEL": {
+      "current-base-invalid-log_level.result-1": {
+        "statement_sha256": "83c200385f66b874bbd3944ba0f7793878e2c69efbb59c0f055ab5ee3cd80aae",
+        "complete": true,
+        "assertion_ids": [
+          "base.invalid-log_level",
+          "config-boundary-log-level-empty.syntax",
+          "config-boundary-log-level-missing.syntax",
+          "core.invalid.log-level.form",
+          "inherited-config-valid-log-level-debug.accepted",
+          "inherited-config-valid-log-level-debug.restored",
+          "inherited-config-valid-log-level-error.accepted",
+          "inherited-config-valid-log-level-error.restored",
+          "inherited-config-valid-log-level-info.accepted",
+          "inherited-config-valid-log-level-info.restored",
+          "inherited-config-valid-log-level-warn.accepted",
+          "inherited-config-valid-log-level-warn.restored"
+        ],
+        "rationale": "Independent valid inputs and malformed/missing inputs cover each declared format and its finite enumerations or representative equivalence classes and boundaries. Listener observation occurs inside the owned application network namespace; acceptance requires an actual HTTP listener even on loopback or IPv6. Syntactic validity is separate from availability of external services.",
+        "scenarios": [
+          {
+            "case_id": "base-invalid-log_level",
+            "assertion_id": "base.invalid-log_level",
+            "rule": "LOG_LEVEL is read and must be one of debug, info, warn, or error.",
+            "input_state": "supplied",
+            "input_sha256": "27427e567728b0468623c44032a4c65a77536ea617c2cc738236a03b3ebfe414"
+          },
+          {
+            "case_id": "config-boundary-log-level-empty",
+            "assertion_id": "config-boundary-log-level-empty.syntax",
+            "rule": "SYS4.1-4.4: LOG_LEVEL empty is rejected before listening with one safe diagnostic",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "config-boundary-log-level-missing",
+            "assertion_id": "config-boundary-log-level-missing.syntax",
+            "rule": "SYS4.1-4.4: LOG_LEVEL missing is rejected before listening with one safe diagnostic",
+            "input_state": "missing",
+            "input_sha256": null
+          },
+          {
+            "case_id": "core-invalid-log-level",
+            "assertion_id": "core.invalid.log-level.form",
+            "rule": "startup-configuration.log-level-form",
+            "input_state": "supplied",
+            "input_sha256": "5e36c5ec06f9e50d513186f2fc3f224b629d188686535c2e48a70d93c2c9ae53"
+          },
+          {
+            "case_id": "inherited-config-valid-log-level-debug",
+            "assertion_id": "inherited-config-valid-log-level-debug.accepted",
+            "rule": "4.1[LOG_LEVEL]: independently supplied debug valid input is accepted and the HTTP listener opens.",
+            "input_state": "supplied",
+            "input_sha256": "0b8e9e995d8d77f1e4770f0f79665aee6f3f70247b3735422daba73df4c3096f"
+          },
+          {
+            "case_id": "inherited-config-valid-log-level-debug",
+            "assertion_id": "inherited-config-valid-log-level-debug.restored",
+            "rule": "Restore the independently supplied runtime after the configuration observation.",
+            "input_state": "supplied",
+            "input_sha256": "0b8e9e995d8d77f1e4770f0f79665aee6f3f70247b3735422daba73df4c3096f"
+          },
+          {
+            "case_id": "inherited-config-valid-log-level-error",
+            "assertion_id": "inherited-config-valid-log-level-error.accepted",
+            "rule": "4.1[LOG_LEVEL]: independently supplied error valid input is accepted and the HTTP listener opens.",
+            "input_state": "supplied",
+            "input_sha256": "ca00fccfb408989eddc401062c4d1219a6aceb6b9b55412357f1790862e8f178"
+          },
+          {
+            "case_id": "inherited-config-valid-log-level-error",
+            "assertion_id": "inherited-config-valid-log-level-error.restored",
+            "rule": "Restore the independently supplied runtime after the configuration observation.",
+            "input_state": "supplied",
+            "input_sha256": "ca00fccfb408989eddc401062c4d1219a6aceb6b9b55412357f1790862e8f178"
+          },
+          {
+            "case_id": "inherited-config-valid-log-level-info",
+            "assertion_id": "inherited-config-valid-log-level-info.accepted",
+            "rule": "4.1[LOG_LEVEL]: independently supplied info valid input is accepted and the HTTP listener opens.",
+            "input_state": "supplied",
+            "input_sha256": "06271baf49532c879aa3c58b48671884bcc858f09197412d682750496c33e1e1"
+          },
+          {
+            "case_id": "inherited-config-valid-log-level-info",
+            "assertion_id": "inherited-config-valid-log-level-info.restored",
+            "rule": "Restore the independently supplied runtime after the configuration observation.",
+            "input_state": "supplied",
+            "input_sha256": "06271baf49532c879aa3c58b48671884bcc858f09197412d682750496c33e1e1"
+          },
+          {
+            "case_id": "inherited-config-valid-log-level-warn",
+            "assertion_id": "inherited-config-valid-log-level-warn.accepted",
+            "rule": "4.1[LOG_LEVEL]: independently supplied warn valid input is accepted and the HTTP listener opens.",
+            "input_state": "supplied",
+            "input_sha256": "aa63925edf225e26d79eca9cebc7639de6dfe576d2d9e4183e162f99e38be7ee"
+          },
+          {
+            "case_id": "inherited-config-valid-log-level-warn",
+            "assertion_id": "inherited-config-valid-log-level-warn.restored",
+            "rule": "Restore the independently supplied runtime after the configuration observation.",
+            "input_state": "supplied",
+            "input_sha256": "aa63925edf225e26d79eca9cebc7639de6dfe576d2d9e4183e162f99e38be7ee"
+          }
+        ],
+        "limitations": []
+      },
+      "current-base-invalid-log_level.result-2": {
+        "statement_sha256": "3067d7f99331c918157ecb77ab827621f16f7a561d2ec2bd68018efc2445af1d",
+        "complete": true,
+        "assertion_ids": [
+          "base.exit-log_level",
+          "config-boundary-log-level-empty.rejection",
+          "config-boundary-log-level-missing.rejection",
+          "core.invalid.log-level.exit",
+          "inherited-config-form-log-level-uppercase.rejected",
+          "inherited-config-form-log-level-whitespace.rejected"
+        ],
+        "rationale": "Missing, empty and representative malformed inputs exercise nonzero application exit with no listener. Each startup variant retains its own process observation and logs; a later restoration cannot replace the evidence.",
+        "scenarios": [
+          {
+            "case_id": "base-invalid-log_level",
+            "assertion_id": "base.exit-log_level",
+            "rule": "Any missing or malformed active input causes the application process to exit with a non-zero status.",
+            "input_state": "supplied",
+            "input_sha256": "27427e567728b0468623c44032a4c65a77536ea617c2cc738236a03b3ebfe414"
+          },
+          {
+            "case_id": "config-boundary-log-level-empty",
+            "assertion_id": "config-boundary-log-level-empty.rejection",
+            "rule": "SYS4.1-4.4: LOG_LEVEL empty is rejected before listening with one safe diagnostic",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "config-boundary-log-level-missing",
+            "assertion_id": "config-boundary-log-level-missing.rejection",
+            "rule": "SYS4.1-4.4: LOG_LEVEL missing is rejected before listening with one safe diagnostic",
+            "input_state": "missing",
+            "input_sha256": null
+          },
+          {
+            "case_id": "core-invalid-log-level",
+            "assertion_id": "core.invalid.log-level.exit",
+            "rule": "startup-configuration.invalid-nonzero-exit",
+            "input_state": "supplied",
+            "input_sha256": "5e36c5ec06f9e50d513186f2fc3f224b629d188686535c2e48a70d93c2c9ae53"
+          },
+          {
+            "case_id": "inherited-config-form-log-level-uppercase",
+            "assertion_id": "inherited-config-form-log-level-uppercase.rejected",
+            "rule": "4.1-4.4: LOG_LEVEL uppercase is malformed, exits nonzero before listening, and produces exactly one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "0ffd43f5886b9b10e2f78407fb0dcf3c9d5be727078e89c00b5418b9c0de154d"
+          },
+          {
+            "case_id": "inherited-config-form-log-level-whitespace",
+            "assertion_id": "inherited-config-form-log-level-whitespace.rejected",
+            "rule": "4.1-4.4: LOG_LEVEL whitespace is malformed, exits nonzero before listening, and produces exactly one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "955b0e7874c9acbc97509bd644726d54a9ba1250d6d74025b92bc48ef6f960c3"
+          }
+        ],
+        "limitations": []
+      },
+      "current-base-invalid-log_level.result-3": {
+        "statement_sha256": "cedf35ff4a6e70ca0448b7db26240c0e1a210df820af47db3cdc3f248bb5ccaf",
+        "complete": true,
+        "assertion_ids": [
+          "base.diag-log_level-component",
+          "base.diag-log_level-event",
+          "base.diag-log_level-input",
+          "base.diag-log_level-json-object",
+          "base.diag-log_level-level",
+          "base.diag-log_level-output-stream",
+          "config-boundary-log-level-empty.diagnostic",
+          "config-boundary-log-level-missing.diagnostic",
+          "core.invalid.log-level.diagnostic",
+          "core.invalid.log-level.stream",
+          "inherited-config-form-log-level-uppercase.diagnostic",
+          "inherited-config-form-log-level-whitespace.diagnostic"
+        ],
+        "rationale": "The application stdout/stderr stream is parsed as exactly one JSON object with the prescribed level, component, event and input key. This excludes extra bootstrap objects as well as incorrect field values.",
+        "scenarios": [
+          {
+            "case_id": "base-invalid-log_level",
+            "assertion_id": "base.diag-log_level-component",
+            "rule": "The diagnostic component is bootstrap.",
+            "input_state": "supplied",
+            "input_sha256": "27427e567728b0468623c44032a4c65a77536ea617c2cc738236a03b3ebfe414"
+          },
+          {
+            "case_id": "base-invalid-log_level",
+            "assertion_id": "base.diag-log_level-event",
+            "rule": "The diagnostic event is config_invalid.",
+            "input_state": "supplied",
+            "input_sha256": "27427e567728b0468623c44032a4c65a77536ea617c2cc738236a03b3ebfe414"
+          },
+          {
+            "case_id": "base-invalid-log_level",
+            "assertion_id": "base.diag-log_level-input",
+            "rule": "The diagnostic input names the invalid input.",
+            "input_state": "supplied",
+            "input_sha256": "27427e567728b0468623c44032a4c65a77536ea617c2cc738236a03b3ebfe414"
+          },
+          {
+            "case_id": "base-invalid-log_level",
+            "assertion_id": "base.diag-log_level-json-object",
+            "rule": "A missing or malformed active input emits a diagnostic consisting of one JSON object; other accompanying output remains permitted by 4.7.",
+            "input_state": "supplied",
+            "input_sha256": "27427e567728b0468623c44032a4c65a77536ea617c2cc738236a03b3ebfe414"
+          },
+          {
+            "case_id": "base-invalid-log_level",
+            "assertion_id": "base.diag-log_level-level",
+            "rule": "The diagnostic level is error.",
+            "input_state": "supplied",
+            "input_sha256": "27427e567728b0468623c44032a4c65a77536ea617c2cc738236a03b3ebfe414"
+          },
+          {
+            "case_id": "base-invalid-log_level",
+            "assertion_id": "base.diag-log_level-output-stream",
+            "rule": "The config_invalid diagnostic is written to standard output or standard error of the application service.",
+            "input_state": "supplied",
+            "input_sha256": "27427e567728b0468623c44032a4c65a77536ea617c2cc738236a03b3ebfe414"
+          },
+          {
+            "case_id": "config-boundary-log-level-empty",
+            "assertion_id": "config-boundary-log-level-empty.diagnostic",
+            "rule": "SYS4.1-4.4: LOG_LEVEL empty is rejected before listening with one safe diagnostic",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "config-boundary-log-level-missing",
+            "assertion_id": "config-boundary-log-level-missing.diagnostic",
+            "rule": "SYS4.1-4.4: LOG_LEVEL missing is rejected before listening with one safe diagnostic",
+            "input_state": "missing",
+            "input_sha256": null
+          },
+          {
+            "case_id": "core-invalid-log-level",
+            "assertion_id": "core.invalid.log-level.diagnostic",
+            "rule": "configuration-diagnostic.json-object",
+            "input_state": "supplied",
+            "input_sha256": "5e36c5ec06f9e50d513186f2fc3f224b629d188686535c2e48a70d93c2c9ae53"
+          },
+          {
+            "case_id": "core-invalid-log-level",
+            "assertion_id": "core.invalid.log-level.stream",
+            "rule": "configuration-diagnostic.application-output-stream",
+            "input_state": "supplied",
+            "input_sha256": "5e36c5ec06f9e50d513186f2fc3f224b629d188686535c2e48a70d93c2c9ae53"
+          },
+          {
+            "case_id": "inherited-config-form-log-level-uppercase",
+            "assertion_id": "inherited-config-form-log-level-uppercase.diagnostic",
+            "rule": "4.1-4.4: LOG_LEVEL uppercase is malformed, exits nonzero before listening, and produces exactly one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "0ffd43f5886b9b10e2f78407fb0dcf3c9d5be727078e89c00b5418b9c0de154d"
+          },
+          {
+            "case_id": "inherited-config-form-log-level-whitespace",
+            "assertion_id": "inherited-config-form-log-level-whitespace.diagnostic",
+            "rule": "4.1-4.4: LOG_LEVEL whitespace is malformed, exits nonzero before listening, and produces exactly one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "955b0e7874c9acbc97509bd644726d54a9ba1250d6d74025b92bc48ef6f960c3"
+          }
+        ],
+        "limitations": []
+      },
+      "current-base-invalid-log_level.result-4": {
+        "statement_sha256": "44940523d561500c157f1477f9a90d59b3c1ceafb63562b1c2f98fa13c54b767",
+        "complete": true,
+        "assertion_ids": [
+          "base.diag-secrets-log_level",
+          "base.diag-value-log_level",
+          "config-boundary-log-level-empty.secrecy",
+          "config-boundary-log-level-missing.secrecy",
+          "core.invalid.log-level.input-value",
+          "core.invalid.log-level.runtime-secrets",
+          "inherited-config-form-log-level-uppercase.secrecy",
+          "inherited-config-form-log-level-whitespace.secrecy"
+        ],
+        "rationale": "Decoded JSON scalars and object keys are checked against the independent invalid input, a decoded URL password component where applicable, and all known startup credentials including the new DATA sink secret. Escaped Unicode and an isolated new sink secret are covered by regression fixtures. Runtime secret configuration inputs are not themselves classified as product output.",
+        "scenarios": [
+          {
+            "case_id": "base-invalid-log_level",
+            "assertion_id": "base.diag-secrets-log_level",
+            "rule": "The diagnostic does not contain any runtime credential value.",
+            "input_state": "supplied",
+            "input_sha256": "27427e567728b0468623c44032a4c65a77536ea617c2cc738236a03b3ebfe414"
+          },
+          {
+            "case_id": "base-invalid-log_level",
+            "assertion_id": "base.diag-value-log_level",
+            "rule": "The invalid-configuration diagnostic does not contain the input value.",
+            "input_state": "supplied",
+            "input_sha256": "27427e567728b0468623c44032a4c65a77536ea617c2cc738236a03b3ebfe414"
+          },
+          {
+            "case_id": "config-boundary-log-level-empty",
+            "assertion_id": "config-boundary-log-level-empty.secrecy",
+            "rule": "SYS4.1-4.4: LOG_LEVEL empty is rejected before listening with one safe diagnostic",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "config-boundary-log-level-missing",
+            "assertion_id": "config-boundary-log-level-missing.secrecy",
+            "rule": "SYS4.1-4.4: LOG_LEVEL missing is rejected before listening with one safe diagnostic",
+            "input_state": "missing",
+            "input_sha256": null
+          },
+          {
+            "case_id": "core-invalid-log-level",
+            "assertion_id": "core.invalid.log-level.input-value",
+            "rule": "configuration-diagnostic-secrecy.no-input-value",
+            "input_state": "supplied",
+            "input_sha256": "5e36c5ec06f9e50d513186f2fc3f224b629d188686535c2e48a70d93c2c9ae53"
+          },
+          {
+            "case_id": "core-invalid-log-level",
+            "assertion_id": "core.invalid.log-level.runtime-secrets",
+            "rule": "configuration-diagnostic-secrecy.no-runtime-credentials",
+            "input_state": "supplied",
+            "input_sha256": "5e36c5ec06f9e50d513186f2fc3f224b629d188686535c2e48a70d93c2c9ae53"
+          },
+          {
+            "case_id": "inherited-config-form-log-level-uppercase",
+            "assertion_id": "inherited-config-form-log-level-uppercase.secrecy",
+            "rule": "4.1-4.4: LOG_LEVEL uppercase is malformed, exits nonzero before listening, and produces exactly one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "0ffd43f5886b9b10e2f78407fb0dcf3c9d5be727078e89c00b5418b9c0de154d"
+          },
+          {
+            "case_id": "inherited-config-form-log-level-whitespace",
+            "assertion_id": "inherited-config-form-log-level-whitespace.secrecy",
+            "rule": "4.1-4.4: LOG_LEVEL whitespace is malformed, exits nonzero before listening, and produces exactly one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "955b0e7874c9acbc97509bd644726d54a9ba1250d6d74025b92bc48ef6f960c3"
+          }
+        ],
+        "limitations": []
+      }
+    },
+    "CURRENT-BASE-INVALID-HTTP_METRICS": {
+      "current-base-invalid-http_metrics.result-1": {
+        "statement_sha256": "2491cdc9aae68984b32e2105b1df188fc2db36cc06b8c62e145846953949f3e6",
+        "complete": true,
+        "assertion_ids": [
+          "base.invalid-http_metrics",
+          "config-boundary-http-metrics-empty.syntax",
+          "config-boundary-http-metrics-missing.syntax",
+          "core.invalid.http_metrics.form",
+          "inherited-config-valid-http-metrics-true.accepted",
+          "inherited-config-valid-http-metrics-true.restored"
+        ],
+        "rationale": "Independent valid inputs and malformed/missing inputs cover each declared format and its finite enumerations or representative equivalence classes and boundaries. Listener observation occurs inside the owned application network namespace; acceptance requires an actual HTTP listener even on loopback or IPv6. Syntactic validity is separate from availability of external services.",
+        "scenarios": [
+          {
+            "case_id": "base-invalid-http_metrics",
+            "assertion_id": "base.invalid-http_metrics",
+            "rule": "HTTP_METRICS is read and must be the Boolean value true; any other value is malformed for this delivery.",
+            "input_state": "supplied",
+            "input_sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa"
+          },
+          {
+            "case_id": "config-boundary-http-metrics-empty",
+            "assertion_id": "config-boundary-http-metrics-empty.syntax",
+            "rule": "SYS4.1-4.4: HTTP_METRICS empty is rejected before listening with one safe diagnostic",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "config-boundary-http-metrics-missing",
+            "assertion_id": "config-boundary-http-metrics-missing.syntax",
+            "rule": "SYS4.1-4.4: HTTP_METRICS missing is rejected before listening with one safe diagnostic",
+            "input_state": "missing",
+            "input_sha256": null
+          },
+          {
+            "case_id": "core-invalid-http_metrics",
+            "assertion_id": "core.invalid.http_metrics.form",
+            "rule": "startup-configuration.http-metrics-form",
+            "input_state": "supplied",
+            "input_sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa"
+          },
+          {
+            "case_id": "inherited-config-valid-http-metrics-true",
+            "assertion_id": "inherited-config-valid-http-metrics-true.accepted",
+            "rule": "4.1[HTTP_METRICS]: independently supplied true valid input is accepted and the HTTP listener opens.",
+            "input_state": "supplied",
+            "input_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b"
+          },
+          {
+            "case_id": "inherited-config-valid-http-metrics-true",
+            "assertion_id": "inherited-config-valid-http-metrics-true.restored",
+            "rule": "Restore the independently supplied runtime after the configuration observation.",
+            "input_state": "supplied",
+            "input_sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b"
+          }
+        ],
+        "limitations": []
+      },
+      "current-base-invalid-http_metrics.result-2": {
+        "statement_sha256": "c6dff5aa3d08e36f4f66de1320b5f8bfaa5a16cdbc94087ac4a82f24c7d46153",
+        "complete": true,
+        "assertion_ids": [
+          "base.exit-http_metrics",
+          "config-boundary-http-metrics-empty.rejection",
+          "config-boundary-http-metrics-missing.rejection",
+          "core.invalid.http_metrics.exit",
+          "inherited-config-form-http-metrics-numeric.rejected",
+          "inherited-config-form-http-metrics-uppercase.rejected"
+        ],
+        "rationale": "Missing, empty and representative malformed inputs exercise nonzero application exit with no listener. Each startup variant retains its own process observation and logs; a later restoration cannot replace the evidence.",
+        "scenarios": [
+          {
+            "case_id": "base-invalid-http_metrics",
+            "assertion_id": "base.exit-http_metrics",
+            "rule": "Any missing or malformed active input causes the application process to exit with a non-zero status.",
+            "input_state": "supplied",
+            "input_sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa"
+          },
+          {
+            "case_id": "config-boundary-http-metrics-empty",
+            "assertion_id": "config-boundary-http-metrics-empty.rejection",
+            "rule": "SYS4.1-4.4: HTTP_METRICS empty is rejected before listening with one safe diagnostic",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "config-boundary-http-metrics-missing",
+            "assertion_id": "config-boundary-http-metrics-missing.rejection",
+            "rule": "SYS4.1-4.4: HTTP_METRICS missing is rejected before listening with one safe diagnostic",
+            "input_state": "missing",
+            "input_sha256": null
+          },
+          {
+            "case_id": "core-invalid-http_metrics",
+            "assertion_id": "core.invalid.http_metrics.exit",
+            "rule": "startup-configuration.invalid-nonzero-exit",
+            "input_state": "supplied",
+            "input_sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa"
+          },
+          {
+            "case_id": "inherited-config-form-http-metrics-numeric",
+            "assertion_id": "inherited-config-form-http-metrics-numeric.rejected",
+            "rule": "4.1-4.4: HTTP_METRICS numeric is malformed, exits nonzero before listening, and produces exactly one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+          },
+          {
+            "case_id": "inherited-config-form-http-metrics-uppercase",
+            "assertion_id": "inherited-config-form-http-metrics-uppercase.rejected",
+            "rule": "4.1-4.4: HTTP_METRICS uppercase is malformed, exits nonzero before listening, and produces exactly one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "dfe88090c5ed7ac2f32571f0fc822fda4d8cd281fc7138c7cd6db656f6e2d081"
+          }
+        ],
+        "limitations": []
+      },
+      "current-base-invalid-http_metrics.result-3": {
+        "statement_sha256": "b6e33230b00a6ac18cd7fedc4cb2b17bbb8e30aff7c9beabb5d3611bc51b0b4d",
+        "complete": true,
+        "assertion_ids": [
+          "base.diag-http_metrics-component",
+          "base.diag-http_metrics-event",
+          "base.diag-http_metrics-input",
+          "base.diag-http_metrics-json-object",
+          "base.diag-http_metrics-level",
+          "base.diag-http_metrics-output-stream",
+          "config-boundary-http-metrics-empty.diagnostic",
+          "config-boundary-http-metrics-missing.diagnostic",
+          "core.invalid.http_metrics.diagnostic",
+          "core.invalid.http_metrics.stream",
+          "inherited-config-form-http-metrics-numeric.diagnostic",
+          "inherited-config-form-http-metrics-uppercase.diagnostic"
+        ],
+        "rationale": "The application stdout/stderr stream is parsed as exactly one JSON object with the prescribed level, component, event and input key. This excludes extra bootstrap objects as well as incorrect field values.",
+        "scenarios": [
+          {
+            "case_id": "base-invalid-http_metrics",
+            "assertion_id": "base.diag-http_metrics-component",
+            "rule": "The diagnostic component is bootstrap.",
+            "input_state": "supplied",
+            "input_sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa"
+          },
+          {
+            "case_id": "base-invalid-http_metrics",
+            "assertion_id": "base.diag-http_metrics-event",
+            "rule": "The diagnostic event is config_invalid.",
+            "input_state": "supplied",
+            "input_sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa"
+          },
+          {
+            "case_id": "base-invalid-http_metrics",
+            "assertion_id": "base.diag-http_metrics-input",
+            "rule": "The diagnostic input names the invalid input.",
+            "input_state": "supplied",
+            "input_sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa"
+          },
+          {
+            "case_id": "base-invalid-http_metrics",
+            "assertion_id": "base.diag-http_metrics-json-object",
+            "rule": "A missing or malformed active input emits a diagnostic consisting of one JSON object; other accompanying output remains permitted by 4.7.",
+            "input_state": "supplied",
+            "input_sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa"
+          },
+          {
+            "case_id": "base-invalid-http_metrics",
+            "assertion_id": "base.diag-http_metrics-level",
+            "rule": "The diagnostic level is error.",
+            "input_state": "supplied",
+            "input_sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa"
+          },
+          {
+            "case_id": "base-invalid-http_metrics",
+            "assertion_id": "base.diag-http_metrics-output-stream",
+            "rule": "The config_invalid diagnostic is written to standard output or standard error of the application service.",
+            "input_state": "supplied",
+            "input_sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa"
+          },
+          {
+            "case_id": "config-boundary-http-metrics-empty",
+            "assertion_id": "config-boundary-http-metrics-empty.diagnostic",
+            "rule": "SYS4.1-4.4: HTTP_METRICS empty is rejected before listening with one safe diagnostic",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "config-boundary-http-metrics-missing",
+            "assertion_id": "config-boundary-http-metrics-missing.diagnostic",
+            "rule": "SYS4.1-4.4: HTTP_METRICS missing is rejected before listening with one safe diagnostic",
+            "input_state": "missing",
+            "input_sha256": null
+          },
+          {
+            "case_id": "core-invalid-http_metrics",
+            "assertion_id": "core.invalid.http_metrics.diagnostic",
+            "rule": "configuration-diagnostic.json-object",
+            "input_state": "supplied",
+            "input_sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa"
+          },
+          {
+            "case_id": "core-invalid-http_metrics",
+            "assertion_id": "core.invalid.http_metrics.stream",
+            "rule": "configuration-diagnostic.application-output-stream",
+            "input_state": "supplied",
+            "input_sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa"
+          },
+          {
+            "case_id": "inherited-config-form-http-metrics-numeric",
+            "assertion_id": "inherited-config-form-http-metrics-numeric.diagnostic",
+            "rule": "4.1-4.4: HTTP_METRICS numeric is malformed, exits nonzero before listening, and produces exactly one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+          },
+          {
+            "case_id": "inherited-config-form-http-metrics-uppercase",
+            "assertion_id": "inherited-config-form-http-metrics-uppercase.diagnostic",
+            "rule": "4.1-4.4: HTTP_METRICS uppercase is malformed, exits nonzero before listening, and produces exactly one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "dfe88090c5ed7ac2f32571f0fc822fda4d8cd281fc7138c7cd6db656f6e2d081"
+          }
+        ],
+        "limitations": []
+      },
+      "current-base-invalid-http_metrics.result-4": {
+        "statement_sha256": "291a20ef66bb6cb0b5df4b606ccc08ddb9d974f58468549962bb69de79abd2db",
+        "complete": true,
+        "assertion_ids": [
+          "base.diag-secrets-http_metrics",
+          "base.diag-value-http_metrics",
+          "config-boundary-http-metrics-empty.secrecy",
+          "config-boundary-http-metrics-missing.secrecy",
+          "core.invalid.http_metrics.runtime-secrets",
+          "core.invalid.http_metrics.secret",
+          "inherited-config-form-http-metrics-numeric.secrecy",
+          "inherited-config-form-http-metrics-uppercase.secrecy"
+        ],
+        "rationale": "Decoded JSON scalars and object keys are checked against the independent invalid input, a decoded URL password component where applicable, and all known startup credentials including the new DATA sink secret. Escaped Unicode and an isolated new sink secret are covered by regression fixtures. Runtime secret configuration inputs are not themselves classified as product output.",
+        "scenarios": [
+          {
+            "case_id": "base-invalid-http_metrics",
+            "assertion_id": "base.diag-secrets-http_metrics",
+            "rule": "The diagnostic does not contain any runtime credential value.",
+            "input_state": "supplied",
+            "input_sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa"
+          },
+          {
+            "case_id": "base-invalid-http_metrics",
+            "assertion_id": "base.diag-value-http_metrics",
+            "rule": "The invalid-configuration diagnostic does not contain the input value.",
+            "input_state": "supplied",
+            "input_sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa"
+          },
+          {
+            "case_id": "config-boundary-http-metrics-empty",
+            "assertion_id": "config-boundary-http-metrics-empty.secrecy",
+            "rule": "SYS4.1-4.4: HTTP_METRICS empty is rejected before listening with one safe diagnostic",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "config-boundary-http-metrics-missing",
+            "assertion_id": "config-boundary-http-metrics-missing.secrecy",
+            "rule": "SYS4.1-4.4: HTTP_METRICS missing is rejected before listening with one safe diagnostic",
+            "input_state": "missing",
+            "input_sha256": null
+          },
+          {
+            "case_id": "core-invalid-http_metrics",
+            "assertion_id": "core.invalid.http_metrics.runtime-secrets",
+            "rule": "configuration-diagnostic-secrecy.no-runtime-credentials",
+            "input_state": "supplied",
+            "input_sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa"
+          },
+          {
+            "case_id": "core-invalid-http_metrics",
+            "assertion_id": "core.invalid.http_metrics.secret",
+            "rule": "configuration-diagnostic-secrecy.no-input-value",
+            "input_state": "supplied",
+            "input_sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa"
+          },
+          {
+            "case_id": "inherited-config-form-http-metrics-numeric",
+            "assertion_id": "inherited-config-form-http-metrics-numeric.secrecy",
+            "rule": "4.1-4.4: HTTP_METRICS numeric is malformed, exits nonzero before listening, and produces exactly one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+          },
+          {
+            "case_id": "inherited-config-form-http-metrics-uppercase",
+            "assertion_id": "inherited-config-form-http-metrics-uppercase.secrecy",
+            "rule": "4.1-4.4: HTTP_METRICS uppercase is malformed, exits nonzero before listening, and produces exactly one safe diagnostic.",
+            "input_state": "supplied",
+            "input_sha256": "dfe88090c5ed7ac2f32571f0fc822fda4d8cd281fc7138c7cd6db656f6e2d081"
+          }
+        ],
+        "limitations": []
+      }
+    },
+    "CURRENT-BASE-INVALID-HTTP_METRICS_NAME": {
+      "current-base-invalid-http_metrics_name.result-1": {
+        "statement_sha256": "57f76b902aa18d54f955e4c76696666b57a66c589f6cfc65996b0afdeb65a296",
+        "complete": true,
+        "assertion_ids": [
+          "base.invalid-http_metrics_name",
+          "config-boundary-http-metrics-name-empty.syntax",
+          "config-boundary-http-metrics-name-missing.syntax",
+          "core.invalid.http-metrics-name.form",
+          "inherited-config-valid-http-metrics-name-one-character.accepted",
+          "inherited-config-valid-http-metrics-name-one-character.restored",
+          "inherited-config-valid-http-metrics-name-space.accepted",
+          "inherited-config-valid-http-metrics-name-space.restored",
+          "inherited-config-valid-http-metrics-name-unicode.accepted",
+          "inherited-config-valid-http-metrics-name-unicode.restored"
+        ],
+        "rationale": "Independent valid inputs and malformed/missing inputs cover each declared format and its finite enumerations or representative equivalence classes and boundaries. Listener observation occurs inside the owned application network namespace; acceptance requires an actual HTTP listener even on loopback or IPv6. Syntactic validity is separate from availability of external services.",
+        "scenarios": [
+          {
+            "case_id": "base-invalid-http_metrics_name",
+            "assertion_id": "base.invalid-http_metrics_name",
+            "rule": "HTTP_METRICS_NAME is read and must be a non-empty service label.",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "config-boundary-http-metrics-name-empty",
+            "assertion_id": "config-boundary-http-metrics-name-empty.syntax",
+            "rule": "SYS4.1-4.4: HTTP_METRICS_NAME empty is rejected before listening with one safe diagnostic",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "config-boundary-http-metrics-name-missing",
+            "assertion_id": "config-boundary-http-metrics-name-missing.syntax",
+            "rule": "SYS4.1-4.4: HTTP_METRICS_NAME missing is rejected before listening with one safe diagnostic",
+            "input_state": "missing",
+            "input_sha256": null
+          },
+          {
+            "case_id": "core-invalid-http-metrics-name",
+            "assertion_id": "core.invalid.http-metrics-name.form",
+            "rule": "startup-configuration.http-metrics-name-form",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "inherited-config-valid-http-metrics-name-one-character",
+            "assertion_id": "inherited-config-valid-http-metrics-name-one-character.accepted",
+            "rule": "4.1[HTTP_METRICS_NAME]: independently supplied one-character valid input is accepted and the HTTP listener opens.",
+            "input_state": "supplied",
+            "input_sha256": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"
+          },
+          {
+            "case_id": "inherited-config-valid-http-metrics-name-one-character",
+            "assertion_id": "inherited-config-valid-http-metrics-name-one-character.restored",
+            "rule": "Restore the independently supplied runtime after the configuration observation.",
+            "input_state": "supplied",
+            "input_sha256": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"
+          },
+          {
+            "case_id": "inherited-config-valid-http-metrics-name-space",
+            "assertion_id": "inherited-config-valid-http-metrics-name-space.accepted",
+            "rule": "4.1[HTTP_METRICS_NAME]: independently supplied space valid input is accepted and the HTTP listener opens.",
+            "input_state": "supplied",
+            "input_sha256": "36a9e7f1c95b82ffb99743e0c5c4ce95d83c9a430aac59f84ef3cbfab6145068"
+          },
+          {
+            "case_id": "inherited-config-valid-http-metrics-name-space",
+            "assertion_id": "inherited-config-valid-http-metrics-name-space.restored",
+            "rule": "Restore the independently supplied runtime after the configuration observation.",
+            "input_state": "supplied",
+            "input_sha256": "36a9e7f1c95b82ffb99743e0c5c4ce95d83c9a430aac59f84ef3cbfab6145068"
+          },
+          {
+            "case_id": "inherited-config-valid-http-metrics-name-unicode",
+            "assertion_id": "inherited-config-valid-http-metrics-name-unicode.accepted",
+            "rule": "4.1[HTTP_METRICS_NAME]: independently supplied unicode valid input is accepted and the HTTP listener opens.",
+            "input_state": "supplied",
+            "input_sha256": "16ce7e3ad6920df997e5d4069f025ce57c716a1d0089f907438bd8877681c247"
+          },
+          {
+            "case_id": "inherited-config-valid-http-metrics-name-unicode",
+            "assertion_id": "inherited-config-valid-http-metrics-name-unicode.restored",
+            "rule": "Restore the independently supplied runtime after the configuration observation.",
+            "input_state": "supplied",
+            "input_sha256": "16ce7e3ad6920df997e5d4069f025ce57c716a1d0089f907438bd8877681c247"
+          }
+        ],
+        "limitations": []
+      },
+      "current-base-invalid-http_metrics_name.result-2": {
+        "statement_sha256": "7ac602cc46bcb75b60be6cb08fbc6bda4cbf9eb2c2dead5cd24e9d9acc449fe7",
+        "complete": true,
+        "assertion_ids": [
+          "base.exit-http_metrics_name",
+          "config-boundary-http-metrics-name-empty.rejection",
+          "config-boundary-http-metrics-name-missing.rejection",
+          "core.invalid.http-metrics-name.exit"
+        ],
+        "rationale": "Missing, empty and representative malformed inputs exercise nonzero application exit with no listener. Each startup variant retains its own process observation and logs; a later restoration cannot replace the evidence.",
+        "scenarios": [
+          {
+            "case_id": "base-invalid-http_metrics_name",
+            "assertion_id": "base.exit-http_metrics_name",
+            "rule": "Any missing or malformed active input causes the application process to exit with a non-zero status.",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "config-boundary-http-metrics-name-empty",
+            "assertion_id": "config-boundary-http-metrics-name-empty.rejection",
+            "rule": "SYS4.1-4.4: HTTP_METRICS_NAME empty is rejected before listening with one safe diagnostic",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "config-boundary-http-metrics-name-missing",
+            "assertion_id": "config-boundary-http-metrics-name-missing.rejection",
+            "rule": "SYS4.1-4.4: HTTP_METRICS_NAME missing is rejected before listening with one safe diagnostic",
+            "input_state": "missing",
+            "input_sha256": null
+          },
+          {
+            "case_id": "core-invalid-http-metrics-name",
+            "assertion_id": "core.invalid.http-metrics-name.exit",
+            "rule": "startup-configuration.invalid-nonzero-exit",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ],
+        "limitations": []
+      },
+      "current-base-invalid-http_metrics_name.result-3": {
+        "statement_sha256": "944fd12fae0fd7054ec7683a21fbc004f0fda3160f85ebb4707ff32616a46018",
+        "complete": true,
+        "assertion_ids": [
+          "base.diag-http_metrics_name-component",
+          "base.diag-http_metrics_name-event",
+          "base.diag-http_metrics_name-input",
+          "base.diag-http_metrics_name-json-object",
+          "base.diag-http_metrics_name-level",
+          "base.diag-http_metrics_name-output-stream",
+          "config-boundary-http-metrics-name-empty.diagnostic",
+          "config-boundary-http-metrics-name-missing.diagnostic",
+          "core.invalid.http-metrics-name.diagnostic",
+          "core.invalid.http-metrics-name.stream"
+        ],
+        "rationale": "The application stdout/stderr stream is parsed as exactly one JSON object with the prescribed level, component, event and input key. This excludes extra bootstrap objects as well as incorrect field values.",
+        "scenarios": [
+          {
+            "case_id": "base-invalid-http_metrics_name",
+            "assertion_id": "base.diag-http_metrics_name-component",
+            "rule": "The diagnostic component is bootstrap.",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "base-invalid-http_metrics_name",
+            "assertion_id": "base.diag-http_metrics_name-event",
+            "rule": "The diagnostic event is config_invalid.",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "base-invalid-http_metrics_name",
+            "assertion_id": "base.diag-http_metrics_name-input",
+            "rule": "The diagnostic input names the invalid input.",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "base-invalid-http_metrics_name",
+            "assertion_id": "base.diag-http_metrics_name-json-object",
+            "rule": "A missing or malformed active input emits a diagnostic consisting of one JSON object; other accompanying output remains permitted by 4.7.",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "base-invalid-http_metrics_name",
+            "assertion_id": "base.diag-http_metrics_name-level",
+            "rule": "The diagnostic level is error.",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "base-invalid-http_metrics_name",
+            "assertion_id": "base.diag-http_metrics_name-output-stream",
+            "rule": "The config_invalid diagnostic is written to standard output or standard error of the application service.",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "config-boundary-http-metrics-name-empty",
+            "assertion_id": "config-boundary-http-metrics-name-empty.diagnostic",
+            "rule": "SYS4.1-4.4: HTTP_METRICS_NAME empty is rejected before listening with one safe diagnostic",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "config-boundary-http-metrics-name-missing",
+            "assertion_id": "config-boundary-http-metrics-name-missing.diagnostic",
+            "rule": "SYS4.1-4.4: HTTP_METRICS_NAME missing is rejected before listening with one safe diagnostic",
+            "input_state": "missing",
+            "input_sha256": null
+          },
+          {
+            "case_id": "core-invalid-http-metrics-name",
+            "assertion_id": "core.invalid.http-metrics-name.diagnostic",
+            "rule": "configuration-diagnostic.json-object",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "core-invalid-http-metrics-name",
+            "assertion_id": "core.invalid.http-metrics-name.stream",
+            "rule": "configuration-diagnostic.application-output-stream",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ],
+        "limitations": []
+      },
+      "current-base-invalid-http_metrics_name.result-4": {
+        "statement_sha256": "4d37007be2024b1e3876a47ed524c43ad1c97eade977e9b3c7393cfae358b4e5",
+        "complete": true,
+        "assertion_ids": [
+          "base.diag-secrets-http_metrics_name",
+          "config-boundary-http-metrics-name-empty.secrecy",
+          "config-boundary-http-metrics-name-missing.secrecy",
+          "core.invalid.http-metrics-name.runtime-secrets"
+        ],
+        "rationale": "Decoded JSON scalars and object keys are checked against the independent invalid input, a decoded URL password component where applicable, and all known startup credentials including the new DATA sink secret. Escaped Unicode and an isolated new sink secret are covered by regression fixtures. Runtime secret configuration inputs are not themselves classified as product output.",
+        "scenarios": [
+          {
+            "case_id": "base-invalid-http_metrics_name",
+            "assertion_id": "base.diag-secrets-http_metrics_name",
+            "rule": "The diagnostic does not contain any runtime credential value.",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "config-boundary-http-metrics-name-empty",
+            "assertion_id": "config-boundary-http-metrics-name-empty.secrecy",
+            "rule": "SYS4.1-4.4: HTTP_METRICS_NAME empty is rejected before listening with one safe diagnostic",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "config-boundary-http-metrics-name-missing",
+            "assertion_id": "config-boundary-http-metrics-name-missing.secrecy",
+            "rule": "SYS4.1-4.4: HTTP_METRICS_NAME missing is rejected before listening with one safe diagnostic",
+            "input_state": "missing",
+            "input_sha256": null
+          },
+          {
+            "case_id": "core-invalid-http-metrics-name",
+            "assertion_id": "core.invalid.http-metrics-name.runtime-secrets",
+            "rule": "configuration-diagnostic-secrecy.no-runtime-credentials",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ],
+        "limitations": []
+      }
+    },
+    "CURRENT-BASE-INVALID-HTTP_METRICS_USERNAME": {
+      "current-base-invalid-http_metrics_username.result-1": {
+        "statement_sha256": "a8240e312441efe02ccbfedcb04dae26057dd4f69dfac3ae4bd99c5aaaab2f2c",
+        "complete": true,
+        "assertion_ids": [
+          "base.invalid-http_metrics_username",
+          "config-boundary-http-metrics-username-empty.syntax",
+          "config-boundary-http-metrics-username-missing.syntax",
+          "core.invalid.http-metrics-username.form",
+          "inherited-config-valid-http-metrics-username-one-character.accepted",
+          "inherited-config-valid-http-metrics-username-one-character.restored",
+          "inherited-config-valid-http-metrics-username-space.accepted",
+          "inherited-config-valid-http-metrics-username-space.restored",
+          "inherited-config-valid-http-metrics-username-unicode.accepted",
+          "inherited-config-valid-http-metrics-username-unicode.restored"
+        ],
+        "rationale": "Independent valid inputs and malformed/missing inputs cover each declared format and its finite enumerations or representative equivalence classes and boundaries. Listener observation occurs inside the owned application network namespace; acceptance requires an actual HTTP listener even on loopback or IPv6. Syntactic validity is separate from availability of external services.",
+        "scenarios": [
+          {
+            "case_id": "base-invalid-http_metrics_username",
+            "assertion_id": "base.invalid-http_metrics_username",
+            "rule": "HTTP_METRICS_USERNAME is read and must be a non-empty metrics credential.",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "config-boundary-http-metrics-username-empty",
+            "assertion_id": "config-boundary-http-metrics-username-empty.syntax",
+            "rule": "SYS4.1-4.4: HTTP_METRICS_USERNAME empty is rejected before listening with one safe diagnostic",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "config-boundary-http-metrics-username-missing",
+            "assertion_id": "config-boundary-http-metrics-username-missing.syntax",
+            "rule": "SYS4.1-4.4: HTTP_METRICS_USERNAME missing is rejected before listening with one safe diagnostic",
+            "input_state": "missing",
+            "input_sha256": null
+          },
+          {
+            "case_id": "core-invalid-http-metrics-username",
+            "assertion_id": "core.invalid.http-metrics-username.form",
+            "rule": "startup-configuration.http-metrics-username-form",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "inherited-config-valid-http-metrics-username-one-character",
+            "assertion_id": "inherited-config-valid-http-metrics-username-one-character.accepted",
+            "rule": "4.1[HTTP_METRICS_USERNAME]: independently supplied one-character valid input is accepted and the HTTP listener opens.",
+            "input_state": "supplied",
+            "input_sha256": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"
+          },
+          {
+            "case_id": "inherited-config-valid-http-metrics-username-one-character",
+            "assertion_id": "inherited-config-valid-http-metrics-username-one-character.restored",
+            "rule": "Restore the independently supplied runtime after the configuration observation.",
+            "input_state": "supplied",
+            "input_sha256": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"
+          },
+          {
+            "case_id": "inherited-config-valid-http-metrics-username-space",
+            "assertion_id": "inherited-config-valid-http-metrics-username-space.accepted",
+            "rule": "4.1[HTTP_METRICS_USERNAME]: independently supplied space valid input is accepted and the HTTP listener opens.",
+            "input_state": "supplied",
+            "input_sha256": "36a9e7f1c95b82ffb99743e0c5c4ce95d83c9a430aac59f84ef3cbfab6145068"
+          },
+          {
+            "case_id": "inherited-config-valid-http-metrics-username-space",
+            "assertion_id": "inherited-config-valid-http-metrics-username-space.restored",
+            "rule": "Restore the independently supplied runtime after the configuration observation.",
+            "input_state": "supplied",
+            "input_sha256": "36a9e7f1c95b82ffb99743e0c5c4ce95d83c9a430aac59f84ef3cbfab6145068"
+          },
+          {
+            "case_id": "inherited-config-valid-http-metrics-username-unicode",
+            "assertion_id": "inherited-config-valid-http-metrics-username-unicode.accepted",
+            "rule": "4.1[HTTP_METRICS_USERNAME]: independently supplied unicode valid input is accepted and the HTTP listener opens.",
+            "input_state": "supplied",
+            "input_sha256": "16ce7e3ad6920df997e5d4069f025ce57c716a1d0089f907438bd8877681c247"
+          },
+          {
+            "case_id": "inherited-config-valid-http-metrics-username-unicode",
+            "assertion_id": "inherited-config-valid-http-metrics-username-unicode.restored",
+            "rule": "Restore the independently supplied runtime after the configuration observation.",
+            "input_state": "supplied",
+            "input_sha256": "16ce7e3ad6920df997e5d4069f025ce57c716a1d0089f907438bd8877681c247"
+          }
+        ],
+        "limitations": []
+      },
+      "current-base-invalid-http_metrics_username.result-2": {
+        "statement_sha256": "268e4541f5b6f43b016f5990df6ebb29ce9cf17840af28d463d56071737d8f22",
+        "complete": true,
+        "assertion_ids": [
+          "base.exit-http_metrics_username",
+          "config-boundary-http-metrics-username-empty.rejection",
+          "config-boundary-http-metrics-username-missing.rejection",
+          "core.invalid.http-metrics-username.exit"
+        ],
+        "rationale": "Missing, empty and representative malformed inputs exercise nonzero application exit with no listener. Each startup variant retains its own process observation and logs; a later restoration cannot replace the evidence.",
+        "scenarios": [
+          {
+            "case_id": "base-invalid-http_metrics_username",
+            "assertion_id": "base.exit-http_metrics_username",
+            "rule": "Any missing or malformed active input causes the application process to exit with a non-zero status.",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "config-boundary-http-metrics-username-empty",
+            "assertion_id": "config-boundary-http-metrics-username-empty.rejection",
+            "rule": "SYS4.1-4.4: HTTP_METRICS_USERNAME empty is rejected before listening with one safe diagnostic",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "config-boundary-http-metrics-username-missing",
+            "assertion_id": "config-boundary-http-metrics-username-missing.rejection",
+            "rule": "SYS4.1-4.4: HTTP_METRICS_USERNAME missing is rejected before listening with one safe diagnostic",
+            "input_state": "missing",
+            "input_sha256": null
+          },
+          {
+            "case_id": "core-invalid-http-metrics-username",
+            "assertion_id": "core.invalid.http-metrics-username.exit",
+            "rule": "startup-configuration.invalid-nonzero-exit",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ],
+        "limitations": []
+      },
+      "current-base-invalid-http_metrics_username.result-3": {
+        "statement_sha256": "defa7cf6123d9ef95ce311a45e0ceb0e5cebe5ade769ac84726ef4bffe6b50a1",
+        "complete": true,
+        "assertion_ids": [
+          "base.diag-http_metrics_username-component",
+          "base.diag-http_metrics_username-event",
+          "base.diag-http_metrics_username-input",
+          "base.diag-http_metrics_username-json-object",
+          "base.diag-http_metrics_username-level",
+          "base.diag-http_metrics_username-output-stream",
+          "config-boundary-http-metrics-username-empty.diagnostic",
+          "config-boundary-http-metrics-username-missing.diagnostic",
+          "core.invalid.http-metrics-username.diagnostic",
+          "core.invalid.http-metrics-username.stream"
+        ],
+        "rationale": "The application stdout/stderr stream is parsed as exactly one JSON object with the prescribed level, component, event and input key. This excludes extra bootstrap objects as well as incorrect field values.",
+        "scenarios": [
+          {
+            "case_id": "base-invalid-http_metrics_username",
+            "assertion_id": "base.diag-http_metrics_username-component",
+            "rule": "The diagnostic component is bootstrap.",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "base-invalid-http_metrics_username",
+            "assertion_id": "base.diag-http_metrics_username-event",
+            "rule": "The diagnostic event is config_invalid.",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "base-invalid-http_metrics_username",
+            "assertion_id": "base.diag-http_metrics_username-input",
+            "rule": "The diagnostic input names the invalid input.",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "base-invalid-http_metrics_username",
+            "assertion_id": "base.diag-http_metrics_username-json-object",
+            "rule": "A missing or malformed active input emits a diagnostic consisting of one JSON object; other accompanying output remains permitted by 4.7.",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "base-invalid-http_metrics_username",
+            "assertion_id": "base.diag-http_metrics_username-level",
+            "rule": "The diagnostic level is error.",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "base-invalid-http_metrics_username",
+            "assertion_id": "base.diag-http_metrics_username-output-stream",
+            "rule": "The config_invalid diagnostic is written to standard output or standard error of the application service.",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "config-boundary-http-metrics-username-empty",
+            "assertion_id": "config-boundary-http-metrics-username-empty.diagnostic",
+            "rule": "SYS4.1-4.4: HTTP_METRICS_USERNAME empty is rejected before listening with one safe diagnostic",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "config-boundary-http-metrics-username-missing",
+            "assertion_id": "config-boundary-http-metrics-username-missing.diagnostic",
+            "rule": "SYS4.1-4.4: HTTP_METRICS_USERNAME missing is rejected before listening with one safe diagnostic",
+            "input_state": "missing",
+            "input_sha256": null
+          },
+          {
+            "case_id": "core-invalid-http-metrics-username",
+            "assertion_id": "core.invalid.http-metrics-username.diagnostic",
+            "rule": "configuration-diagnostic.json-object",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "core-invalid-http-metrics-username",
+            "assertion_id": "core.invalid.http-metrics-username.stream",
+            "rule": "configuration-diagnostic.application-output-stream",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ],
+        "limitations": []
+      },
+      "current-base-invalid-http_metrics_username.result-4": {
+        "statement_sha256": "c05679a2e0bd237c46ce44536a702866a17973febf8360d10ce466b486e0f184",
+        "complete": true,
+        "assertion_ids": [
+          "base.diag-secrets-http_metrics_username",
+          "config-boundary-http-metrics-username-empty.secrecy",
+          "config-boundary-http-metrics-username-missing.secrecy",
+          "core.invalid.http-metrics-username.runtime-secrets"
+        ],
+        "rationale": "Decoded JSON scalars and object keys are checked against the independent invalid input, a decoded URL password component where applicable, and all known startup credentials including the new DATA sink secret. Escaped Unicode and an isolated new sink secret are covered by regression fixtures. Runtime secret configuration inputs are not themselves classified as product output.",
+        "scenarios": [
+          {
+            "case_id": "base-invalid-http_metrics_username",
+            "assertion_id": "base.diag-secrets-http_metrics_username",
+            "rule": "The diagnostic does not contain any runtime credential value.",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "config-boundary-http-metrics-username-empty",
+            "assertion_id": "config-boundary-http-metrics-username-empty.secrecy",
+            "rule": "SYS4.1-4.4: HTTP_METRICS_USERNAME empty is rejected before listening with one safe diagnostic",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "config-boundary-http-metrics-username-missing",
+            "assertion_id": "config-boundary-http-metrics-username-missing.secrecy",
+            "rule": "SYS4.1-4.4: HTTP_METRICS_USERNAME missing is rejected before listening with one safe diagnostic",
+            "input_state": "missing",
+            "input_sha256": null
+          },
+          {
+            "case_id": "core-invalid-http-metrics-username",
+            "assertion_id": "core.invalid.http-metrics-username.runtime-secrets",
+            "rule": "configuration-diagnostic-secrecy.no-runtime-credentials",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ],
+        "limitations": []
+      }
+    },
+    "CURRENT-BASE-INVALID-HTTP_METRICS_PASSWORD": {
+      "current-base-invalid-http_metrics_password.result-1": {
+        "statement_sha256": "4c8bb601b6586f13e3bdd7918ea330bb172b16cd0e3c969d2b19856a5cbe1164",
+        "complete": true,
+        "assertion_ids": [
+          "base.invalid-http_metrics_password",
+          "config-boundary-http-metrics-password-empty.syntax",
+          "config-boundary-http-metrics-password-missing.syntax",
+          "core.invalid.http-metrics-password.form",
+          "inherited-config-valid-http-metrics-password-one-character.accepted",
+          "inherited-config-valid-http-metrics-password-one-character.restored",
+          "inherited-config-valid-http-metrics-password-space.accepted",
+          "inherited-config-valid-http-metrics-password-space.restored",
+          "inherited-config-valid-http-metrics-password-unicode.accepted",
+          "inherited-config-valid-http-metrics-password-unicode.restored"
+        ],
+        "rationale": "Independent valid inputs and malformed/missing inputs cover each declared format and its finite enumerations or representative equivalence classes and boundaries. Listener observation occurs inside the owned application network namespace; acceptance requires an actual HTTP listener even on loopback or IPv6. Syntactic validity is separate from availability of external services.",
+        "scenarios": [
+          {
+            "case_id": "base-invalid-http_metrics_password",
+            "assertion_id": "base.invalid-http_metrics_password",
+            "rule": "HTTP_METRICS_PASSWORD is read and must be a non-empty metrics credential.",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "config-boundary-http-metrics-password-empty",
+            "assertion_id": "config-boundary-http-metrics-password-empty.syntax",
+            "rule": "SYS4.1-4.4: HTTP_METRICS_PASSWORD empty is rejected before listening with one safe diagnostic",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "config-boundary-http-metrics-password-missing",
+            "assertion_id": "config-boundary-http-metrics-password-missing.syntax",
+            "rule": "SYS4.1-4.4: HTTP_METRICS_PASSWORD missing is rejected before listening with one safe diagnostic",
+            "input_state": "missing",
+            "input_sha256": null
+          },
+          {
+            "case_id": "core-invalid-http-metrics-password",
+            "assertion_id": "core.invalid.http-metrics-password.form",
+            "rule": "startup-configuration.http-metrics-password-form",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "inherited-config-valid-http-metrics-password-one-character",
+            "assertion_id": "inherited-config-valid-http-metrics-password-one-character.accepted",
+            "rule": "4.1[HTTP_METRICS_PASSWORD]: independently supplied one-character valid input is accepted and the HTTP listener opens.",
+            "input_state": "supplied",
+            "input_sha256": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"
+          },
+          {
+            "case_id": "inherited-config-valid-http-metrics-password-one-character",
+            "assertion_id": "inherited-config-valid-http-metrics-password-one-character.restored",
+            "rule": "Restore the independently supplied runtime after the configuration observation.",
+            "input_state": "supplied",
+            "input_sha256": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"
+          },
+          {
+            "case_id": "inherited-config-valid-http-metrics-password-space",
+            "assertion_id": "inherited-config-valid-http-metrics-password-space.accepted",
+            "rule": "4.1[HTTP_METRICS_PASSWORD]: independently supplied space valid input is accepted and the HTTP listener opens.",
+            "input_state": "supplied",
+            "input_sha256": "36a9e7f1c95b82ffb99743e0c5c4ce95d83c9a430aac59f84ef3cbfab6145068"
+          },
+          {
+            "case_id": "inherited-config-valid-http-metrics-password-space",
+            "assertion_id": "inherited-config-valid-http-metrics-password-space.restored",
+            "rule": "Restore the independently supplied runtime after the configuration observation.",
+            "input_state": "supplied",
+            "input_sha256": "36a9e7f1c95b82ffb99743e0c5c4ce95d83c9a430aac59f84ef3cbfab6145068"
+          },
+          {
+            "case_id": "inherited-config-valid-http-metrics-password-unicode",
+            "assertion_id": "inherited-config-valid-http-metrics-password-unicode.accepted",
+            "rule": "4.1[HTTP_METRICS_PASSWORD]: independently supplied unicode valid input is accepted and the HTTP listener opens.",
+            "input_state": "supplied",
+            "input_sha256": "16ce7e3ad6920df997e5d4069f025ce57c716a1d0089f907438bd8877681c247"
+          },
+          {
+            "case_id": "inherited-config-valid-http-metrics-password-unicode",
+            "assertion_id": "inherited-config-valid-http-metrics-password-unicode.restored",
+            "rule": "Restore the independently supplied runtime after the configuration observation.",
+            "input_state": "supplied",
+            "input_sha256": "16ce7e3ad6920df997e5d4069f025ce57c716a1d0089f907438bd8877681c247"
+          }
+        ],
+        "limitations": []
+      },
+      "current-base-invalid-http_metrics_password.result-2": {
+        "statement_sha256": "c539743ba7bee247f1c7079c7c4c40ea51245b8dc49baa3b3c55d1321c46acdb",
+        "complete": true,
+        "assertion_ids": [
+          "base.exit-http_metrics_password",
+          "config-boundary-http-metrics-password-empty.rejection",
+          "config-boundary-http-metrics-password-missing.rejection",
+          "core.invalid.http-metrics-password.exit"
+        ],
+        "rationale": "Missing, empty and representative malformed inputs exercise nonzero application exit with no listener. Each startup variant retains its own process observation and logs; a later restoration cannot replace the evidence.",
+        "scenarios": [
+          {
+            "case_id": "base-invalid-http_metrics_password",
+            "assertion_id": "base.exit-http_metrics_password",
+            "rule": "Any missing or malformed active input causes the application process to exit with a non-zero status.",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "config-boundary-http-metrics-password-empty",
+            "assertion_id": "config-boundary-http-metrics-password-empty.rejection",
+            "rule": "SYS4.1-4.4: HTTP_METRICS_PASSWORD empty is rejected before listening with one safe diagnostic",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "config-boundary-http-metrics-password-missing",
+            "assertion_id": "config-boundary-http-metrics-password-missing.rejection",
+            "rule": "SYS4.1-4.4: HTTP_METRICS_PASSWORD missing is rejected before listening with one safe diagnostic",
+            "input_state": "missing",
+            "input_sha256": null
+          },
+          {
+            "case_id": "core-invalid-http-metrics-password",
+            "assertion_id": "core.invalid.http-metrics-password.exit",
+            "rule": "startup-configuration.invalid-nonzero-exit",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ],
+        "limitations": []
+      },
+      "current-base-invalid-http_metrics_password.result-3": {
+        "statement_sha256": "cfafbca6f34f0354e727842bc1215e602c8ee194d3f00ce3e6c165f20afd865a",
+        "complete": true,
+        "assertion_ids": [
+          "base.diag-http_metrics_password-component",
+          "base.diag-http_metrics_password-event",
+          "base.diag-http_metrics_password-input",
+          "base.diag-http_metrics_password-json-object",
+          "base.diag-http_metrics_password-level",
+          "base.diag-http_metrics_password-output-stream",
+          "config-boundary-http-metrics-password-empty.diagnostic",
+          "config-boundary-http-metrics-password-missing.diagnostic",
+          "core.invalid.http-metrics-password.diagnostic",
+          "core.invalid.http-metrics-password.stream"
+        ],
+        "rationale": "The application stdout/stderr stream is parsed as exactly one JSON object with the prescribed level, component, event and input key. This excludes extra bootstrap objects as well as incorrect field values.",
+        "scenarios": [
+          {
+            "case_id": "base-invalid-http_metrics_password",
+            "assertion_id": "base.diag-http_metrics_password-component",
+            "rule": "The diagnostic component is bootstrap.",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "base-invalid-http_metrics_password",
+            "assertion_id": "base.diag-http_metrics_password-event",
+            "rule": "The diagnostic event is config_invalid.",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "base-invalid-http_metrics_password",
+            "assertion_id": "base.diag-http_metrics_password-input",
+            "rule": "The diagnostic input names the invalid input.",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "base-invalid-http_metrics_password",
+            "assertion_id": "base.diag-http_metrics_password-json-object",
+            "rule": "A missing or malformed active input emits a diagnostic consisting of one JSON object; other accompanying output remains permitted by 4.7.",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "base-invalid-http_metrics_password",
+            "assertion_id": "base.diag-http_metrics_password-level",
+            "rule": "The diagnostic level is error.",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "base-invalid-http_metrics_password",
+            "assertion_id": "base.diag-http_metrics_password-output-stream",
+            "rule": "The config_invalid diagnostic is written to standard output or standard error of the application service.",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "config-boundary-http-metrics-password-empty",
+            "assertion_id": "config-boundary-http-metrics-password-empty.diagnostic",
+            "rule": "SYS4.1-4.4: HTTP_METRICS_PASSWORD empty is rejected before listening with one safe diagnostic",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "config-boundary-http-metrics-password-missing",
+            "assertion_id": "config-boundary-http-metrics-password-missing.diagnostic",
+            "rule": "SYS4.1-4.4: HTTP_METRICS_PASSWORD missing is rejected before listening with one safe diagnostic",
+            "input_state": "missing",
+            "input_sha256": null
+          },
+          {
+            "case_id": "core-invalid-http-metrics-password",
+            "assertion_id": "core.invalid.http-metrics-password.diagnostic",
+            "rule": "configuration-diagnostic.json-object",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "core-invalid-http-metrics-password",
+            "assertion_id": "core.invalid.http-metrics-password.stream",
+            "rule": "configuration-diagnostic.application-output-stream",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ],
+        "limitations": []
+      },
+      "current-base-invalid-http_metrics_password.result-4": {
+        "statement_sha256": "dacf66c04dd76e7a6c9425c0b0a576c9b19976105392a2a972957da810463063",
+        "complete": true,
+        "assertion_ids": [
+          "base.diag-secrets-http_metrics_password",
+          "config-boundary-http-metrics-password-empty.secrecy",
+          "config-boundary-http-metrics-password-missing.secrecy",
+          "core.invalid.http-metrics-password.runtime-secrets"
+        ],
+        "rationale": "Decoded JSON scalars and object keys are checked against the independent invalid input, a decoded URL password component where applicable, and all known startup credentials including the new DATA sink secret. Escaped Unicode and an isolated new sink secret are covered by regression fixtures. Runtime secret configuration inputs are not themselves classified as product output.",
+        "scenarios": [
+          {
+            "case_id": "base-invalid-http_metrics_password",
+            "assertion_id": "base.diag-secrets-http_metrics_password",
+            "rule": "The diagnostic does not contain any runtime credential value.",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "config-boundary-http-metrics-password-empty",
+            "assertion_id": "config-boundary-http-metrics-password-empty.secrecy",
+            "rule": "SYS4.1-4.4: HTTP_METRICS_PASSWORD empty is rejected before listening with one safe diagnostic",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "case_id": "config-boundary-http-metrics-password-missing",
+            "assertion_id": "config-boundary-http-metrics-password-missing.secrecy",
+            "rule": "SYS4.1-4.4: HTTP_METRICS_PASSWORD missing is rejected before listening with one safe diagnostic",
+            "input_state": "missing",
+            "input_sha256": null
+          },
+          {
+            "case_id": "core-invalid-http-metrics-password",
+            "assertion_id": "core.invalid.http-metrics-password.runtime-secrets",
+            "rule": "configuration-diagnostic-secrecy.no-runtime-credentials",
+            "input_state": "empty",
+            "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ],
+        "limitations": []
+      }
+    }
+  }
+}

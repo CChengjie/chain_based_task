@@ -1,0 +1,78 @@
+ Image c311-eval-data-publication-62974-history-wrong--application Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 828B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 642B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/alpine:3.20
+#3 DONE 0.0s
+
+#4 [internal] load metadata for docker.io/library/golang:1.23-alpine
+#4 DONE 0.0s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.0s
+
+#6 [build 1/6] FROM docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f
+#6 resolve docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f done
+#6 DONE 0.0s
+
+#7 [stage-1 1/2] FROM docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+#7 resolve docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc done
+#7 DONE 0.0s
+
+#8 [internal] load build context
+#8 transferring context: 107.56kB 0.0s done
+#8 DONE 0.0s
+
+#9 [build 2/6] WORKDIR /src
+#9 CACHED
+
+#10 [build 4/6] RUN --mount=type=cache,target=/go/pkg/mod go mod download
+#10 CACHED
+
+#11 [build 5/6] COPY . .
+#11 CACHED
+
+#12 [build 6/6] RUN --mount=type=cache,target=/go/pkg/mod --mount=type=cache,target=/root/.cache/go-build CGO_ENABLED=0 go build -trimpath -ldflags="-s -w -X main.buildVersion=C311-REF-DATA" -o /out/c311-ref-stage ./cmd/app
+#12 CACHED
+
+#13 [build 3/6] COPY go.mod go.sum ./
+#13 CACHED
+
+#14 [stage-1 2/2] COPY --from=build /out/c311-ref-stage /usr/local/bin/c311-ref-stage
+#14 CACHED
+
+#15 exporting to image
+#15 exporting layers done
+#15 exporting manifest sha256:7b7f81d3b89f47703d559cc56d81403d5f34a3738d30e1bd2363dda5878ef987 done
+#15 exporting config sha256:7d8562812158ac5e482334ad5bf6e45986a1a93a88bbb87ccd37b53bef69d57d done
+#15 exporting attestation manifest sha256:b3ede1aff52076e42803228837bde683947d65f79bca35758ec8e60c417bca63 done
+#15 exporting manifest list sha256:d3d92edb3ad9742e959fc90227dae4fc87ea5edb2c6885a76c30a58d8249bb0a done
+#15 naming to docker.io/library/c311-eval-data-publication-62974-history-wrong--application:latest done
+#15 unpacking to docker.io/library/c311-eval-data-publication-62974-history-wrong--application:latest done
+#15 DONE 0.0s
+
+#16 resolving provenance for metadata file
+#16 DONE 0.0s
+ Image c311-eval-data-publication-62974-history-wrong--application Built 
+ Network c311-eval-data-publication-62974-history-wrong-_default Creating 
+ Network c311-eval-data-publication-62974-history-wrong-_default Created 
+ Volume c311-eval-data-publication-62974-history-wrong-_city311-data Creating 
+ Volume c311-eval-data-publication-62974-history-wrong-_city311-data Created 
+ Volume c311-eval-data-publication-62974-history-wrong-_city311-db Creating 
+ Volume c311-eval-data-publication-62974-history-wrong-_city311-db Created 
+ Container c311-eval-data-publication-62974-history-wrong--postgresql-1 Creating 
+ Container c311-eval-data-publication-62974-history-wrong--postgresql-1 Created 
+ Container c311-eval-data-publication-62974-history-wrong--application-1 Creating 
+ Container c311-eval-data-publication-62974-history-wrong--application-1 Created 
+ Container c311-eval-data-publication-62974-history-wrong--postgresql-1 Starting 
+ Container c311-eval-data-publication-62974-history-wrong--postgresql-1 Started 
+ Container c311-eval-data-publication-62974-history-wrong--postgresql-1 Waiting 
+ Container c311-eval-data-publication-62974-history-wrong--postgresql-1 Healthy 
+ Container c311-eval-data-publication-62974-history-wrong--application-1 Starting 
+ Container c311-eval-data-publication-62974-history-wrong--application-1 Started 
