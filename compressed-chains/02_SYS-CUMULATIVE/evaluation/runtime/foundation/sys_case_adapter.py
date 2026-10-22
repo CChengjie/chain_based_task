@@ -10,6 +10,26 @@ from pathlib import Path
 EVALUATION=Path(__file__).resolve().parent/'sys-body'
 REGISTRIES=('cases.json','identity-cases.json','service-cases.json','external-cases.json','ops-cases.json')
 SKIP={'SYS-OPS-DELIVERY-NOTES-FORMAT','SYS-OPS-DELIVERY-NOTES-SEED-ACCOUNTS','SYS-OPS-DELIVERY-NOTES-PROVISIONS','SYS-OPS-SEED-ACCOUNTS','SYS-OPS-FUTURE-CONFIG-INDEPENDENCE','SYS-OPS-FUTURE-CONFIG'}
+class FixtureError(RuntimeError):
+ pass
+
+def classify_error(error, probe_errors=()):
+ if isinstance(error, probe_errors):
+  return 'infra_error','probe_error'
+ if isinstance(error, FixtureError) or (isinstance(error, RuntimeError) and ('City' in str(error) or str(error).startswith('BLOCKED: operational case needs isolated '))):
+  return 'infra_error','fixture_error'
+ if isinstance(error, RuntimeError) and str(error).startswith('prerequisite '):
+  return 'blocked','product_precondition'
+ if isinstance(error, (KeyError, FileNotFoundError, ImportError)):
+  return 'error','configuration_error'
+ if isinstance(error, RuntimeError):
+  return 'error','evaluator_error'
+ if isinstance(error, (subprocess.CalledProcessError, subprocess.TimeoutExpired)):
+  return 'infra_error','probe_error'
+ if isinstance(error, (AssertionError,urllib.error.URLError,TimeoutError,ValueError,TypeError,AttributeError,http.client.HTTPException,ConnectionError,OSError)):
+  return 'fail','product_assertion'
+ return 'error','evaluator_error'
+
 def registry():
  return {c['id']:c for name in REGISTRIES for c in json.loads((EVALUATION/name).read_text())['cases']}
 def main():
@@ -43,11 +63,11 @@ def main():
   if password=="Sys-Local-Seed-2026!":password=context["env"]["SEED_STAFF_PASSWORD"]
   return original_identity_login(client,identifier,password)
  identity_cases._login=identity_login
- status='pass';detail='';phase='case_body'
+ status='pass';detail='';phase='case_body';category=None
  try:
   cid=args.case_id
   if cid in external_cases.EXTERNAL_CASE_IDS:
-   if not context.get('services_compose'):raise RuntimeError('BLOCKED_BY_FIXTURE: supplied City SMTP/identity services and observation endpoints not bound by runner')
+   if not context.get('services_compose'):raise FixtureError('MISSING_FIXTURE: supplied City SMTP/identity services and observation endpoints not bound by runner')
    external_cases.run_external_case(cid,context)
   elif cid in ops_cases.OPS_CASE_IDS:
    ops_cases.run_ops_case(cid,context)
@@ -59,11 +79,13 @@ def main():
    if cid in {'SYS-COOKIE-SAMESITE','SYS-PROTECTED-ACCESS','SYS-PROFILE','SYS-LANGUAGE','SYS-PROFILE-SHAPE','SYS-SIGNOUT'}:
     phase='registration_precondition';evaluate.run_case('SYS-REGISTRATION-LOGIN',context);phase='case_body'
    evaluate.run_case(cid,context)
- except RuntimeError as e:status='blocked';detail=str(e)
- except (AssertionError,urllib.error.URLError,TimeoutError,ValueError,TypeError,KeyError,AttributeError,subprocess.CalledProcessError,subprocess.TimeoutExpired,http.client.HTTPException,ConnectionError,OSError) as e:status='fail';detail=str(e)
+ except Exception as e:
+  status,category=classify_error(e,(service_cases.AuditProbeError,));detail=str(e)
+  if phase=='registration_precondition' and category=='product_assertion':
+   status='blocked';category='product_precondition';detail='prerequisite SYS-REGISTRATION-LOGIN failed: '+detail
  detail=evaluate.redact(detail,context)
  files=['evaluate.py','identity_cases.py','service_cases.py','external_cases.py','ops_cases.py','runtime_fixture.py',*REGISTRIES]
  receipt={name:hashlib.sha256((EVALUATION/name).read_bytes()).hexdigest() for name in files}
- result={'schema':'sys-python-case-bridge-v1','case_id':args.case_id,'status':status,'detail':detail,'phase':phase,'observations':observations,'source_binding':{'task_id':'02_SYS-CUMULATIVE','workorder_sha256':hashlib.sha256((EVALUATION.parent/'R/work-order.md').read_bytes()).hexdigest()},'implementation_sha256':receipt,'partial_scope':{k:v for k,v in cases[args.case_id]['provisions'].items() if v!='deferred'},'complete_semantic_coverage_certified':False}
+ result={'schema':'sys-python-case-bridge-v1','case_id':args.case_id,'status':status,'detail':detail,'failure_category':category,'phase':phase,'observations':observations,'source_binding':{'task_id':'02_SYS-CUMULATIVE','workorder_sha256':hashlib.sha256((EVALUATION.parent/'R/work-order.md').read_bytes()).hexdigest()},'implementation_sha256':receipt,'partial_scope':{k:v for k,v in cases[args.case_id]['provisions'].items() if v!='deferred'},'complete_semantic_coverage_certified':False}
  print(json.dumps(result,ensure_ascii=False));return 0
 if __name__=='__main__':sys.exit(main())

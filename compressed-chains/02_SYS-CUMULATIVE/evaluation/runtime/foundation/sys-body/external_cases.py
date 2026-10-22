@@ -1,5 +1,6 @@
 """Cases observed through the City's real mail and identity fixtures."""
 import base64
+import http.client
 import json
 import re
 import secrets
@@ -192,12 +193,43 @@ def browser_request(client, req):
         return response.status, response.read(), response.headers
 
 
+def same_origin(left, right):
+    def origin(value):
+        try:
+            parsed = urllib.parse.urlsplit(value)
+            port = parsed.port
+        except (ValueError, TypeError):
+            return None
+        if parsed.scheme not in ('http', 'https') or not parsed.hostname or parsed.username or parsed.password:
+            return None
+        return parsed.scheme, parsed.hostname.lower(), port or (443 if parsed.scheme == 'https' else 80)
+    return origin(left) is not None and origin(left) == origin(right)
+
+
+def city_location(context, value, base=None):
+    location = urllib.parse.urljoin(base or context['identity_origin'], value)
+    check(bool(value) and same_origin(location, context['identity_origin']), 'identity redirect/form action is outside the supplied City origin')
+    return location
+
+
+def callback_result(client, location):
+    check(same_origin(location, client.url) and urllib.parse.urlsplit(location).path == '/api/v1/auth/oidc/callback', 'City OIDC callback does not use the prescribed application endpoint')
+    status, raw, headers = browser_request(client, urllib.request.Request(location))
+    try:
+        body = json.loads(raw)
+    except (ValueError, UnicodeDecodeError):
+        body = None
+    # No following of a candidate-supplied callback redirect is necessary:
+    # successful authentication is visible on the canonical session endpoint.
+    return sign_in_result(client, (status, body, headers))
+
+
 def oidc_login(context, username):
     require_fixture(context)
     client = context["client"].__class__(context["client"].url)
     status, _, headers = browser_request(client, urllib.request.Request(client.url + "/api/v1/auth/oidc/start"))
-    check(status == 302, "OIDC start did not redirect to City provider")
-    auth_url = headers.get("Location", "")
+    check(status in (302, 303, 307, 308), "OIDC start did not redirect to City provider")
+    auth_url = city_location(context, headers.get("Location", ""))
     parameters = urllib.parse.parse_qs(urllib.parse.urlsplit(auth_url).query)
     check(parameters.get("response_type") == ["code"], "OIDC is not Authorization Code flow")
     check(parameters.get("code_challenge_method") == ["S256"] and parameters.get("code_challenge"), "OIDC does not use PKCE S256")
@@ -207,11 +239,28 @@ def oidc_login(context, username):
     form = LoginForm()
     form.feed(html.decode())
     check(status == 200 and form.action, "City identity login form missing")
+    action = city_location(context, form.action, auth_url)
     data = urllib.parse.urlencode({"username": username, "password": "Sys-Local-Federated-2026!", "credentialId": ""}).encode()
-    status, _, headers = browser_request(client, urllib.request.Request(form.action, data=data, headers={"Content-Type": "application/x-www-form-urlencoded"}))
-    check(status == 302 and headers.get("Location", "").startswith(client.url), "City identity sign-in did not return to application")
-    callback = client.request("GET", headers["Location"][len(client.url):])
-    return client, callback
+    status, _, headers = browser_request(client, urllib.request.Request(action, data=data, headers={"Content-Type": "application/x-www-form-urlencoded"}))
+    check(status in (302, 303, 307, 308) and headers.get("Location"), "City identity sign-in did not return to application")
+    return client, callback_result(client, headers['Location'])
+
+
+def sign_in_result(client, callback):
+    """Observe successful sign-in through the prescribed session projection.
+
+    Ordinary callbacks have no mandated response representation. Pending account
+    linkage does, and remains the original callback when no session exists.
+    """
+    status, raw, headers = browser_request(client, urllib.request.Request(client.url + '/api/v1/session'))
+    try:
+        body = json.loads(raw)
+    except (ValueError, UnicodeDecodeError):
+        body = None
+    projection = status, body, headers
+    if projection[0] == 200 and isinstance(projection[1], dict) and projection[1].get("actor_id"):
+        return projection
+    return callback
 
 
 class SAMLPostForm(HTMLParser):
@@ -233,19 +282,22 @@ def saml_assertion(context, username="saml.agent"):
     require_fixture(context)
     client = context["client"].__class__(context["client"].url)
     status, _, headers = browser_request(client, urllib.request.Request(client.url + "/api/v1/auth/saml/start"))
-    check(status == 302 and headers.get("Location"), f"SAML start did not redirect to City provider: status={status}")
-    status, html, _ = browser_request(client, urllib.request.Request(headers["Location"]))
+    check(status in (302, 303, 307, 308) and headers.get("Location"), f"SAML start did not redirect to City provider: status={status}")
+    auth_url = city_location(context, headers['Location'])
+    status, html, _ = browser_request(client, urllib.request.Request(auth_url))
     form = LoginForm()
     form.feed(html.decode())
     check(status == 200 and form.action, "City SAML login form missing")
+    action = city_location(context, form.action, auth_url)
     data = urllib.parse.urlencode({"username": username, "password": "Sys-Local-Federated-2026!", "credentialId": ""}).encode()
-    status, html, headers = browser_request(client, urllib.request.Request(form.action, data=data,
+    status, html, headers = browser_request(client, urllib.request.Request(action, data=data,
                              headers={"Content-Type": "application/x-www-form-urlencoded"}))
     for _ in range(5):
-        if status not in (302, 303):
+        if status not in (302, 303, 307, 308):
             break
         check(headers.get("Location"), "SAML redirect missing destination")
-        status, html, headers = browser_request(client, urllib.request.Request(headers["Location"]))
+        action = city_location(context, headers['Location'], action)
+        status, html, headers = browser_request(client, urllib.request.Request(action))
     post = SAMLPostForm()
     post.feed(html.decode())
     check(status == 200 and post.fields.get("SAMLResponse") and post.action, "City SAML signed response POST form missing")
@@ -260,7 +312,7 @@ def saml_submit(client, fields):
         body = json.loads(raw)
     except ValueError:
         body = None
-    return status, body, headers
+    return sign_in_result(client, (status, body, headers))
 
 
 def saml_success(context):
@@ -312,7 +364,7 @@ def oidc_success(context):
 
 def oidc_unverified(context):
     client, result = oidc_login(context, "federated.unverified")
-    check(result[0] == 401, "unverified assertion was admitted")
+    check(not (isinstance(result[1], dict) and result[1].get("actor_id")), "unverified assertion was admitted")
     check(client.request("GET", "/api/v1/account/profile")[0] == 401, "unverified assertion established session")
 
 
@@ -358,7 +410,7 @@ def identity_outage(context):
             try:
                 json_url(probe)
                 break
-            except (urllib.error.URLError, TimeoutError, ValueError):
+            except (urllib.error.URLError, http.client.RemoteDisconnected, ConnectionError, TimeoutError, ValueError):
                 if time.monotonic() >= deadline:
                     raise RuntimeError("City identity fixture did not recover within readiness budget")
                 time.sleep(1)
@@ -392,13 +444,14 @@ def oidc_constituent(context):
     profile = client.request("GET", "/api/v1/account/profile")
     check(profile[0] == 200 and profile[1].get("actor_type") == "constituent", "federated constituent was not admitted as constituent")
     check(set(result[1].get("application_roles", [])) == {"constituent"}, "constituent imported staff role")
-    check(not result[1].get("department_codes") and not result[1].get("district_codes"), "constituent imported staff scope")
+    # Sections 7.1 and 11.12 constrain authority and roles; they do not forbid
+    # department/district attributes on a constituent's session projection.
     for path in ("/api/v1/admin/branding", "/api/v1/admin/identity", "/api/v1/staff/audit-events"):
         check(client.request("GET", path)[0] == 403, "federated constituent obtained staff authority")
 
 
 def audit_event_families(context):
-    from service_cases import _audit_items
+    from service_cases import _audit_items, _audit_values
     client = context["client"].__class__(context["client"].url)
     identifier = "audit." + secrets.token_hex(5)
     password = "Audit-Case-2026!"
@@ -431,32 +484,19 @@ def audit_event_families(context):
             if entity is not None:
                 check(any(event.get("entity_id") == entity for event in matches), f"{family} audit identifies a different entity")
             check(all(isinstance(event.get("event_type"), str) and event["event_type"] for event in matches), f"{family} audit missing event type")
-            # Field-change events must carry the actual before/after projection,
-            # while never copying credentials into either projection.  This is
-            # deliberately semantic (the work order does not prescribe the
-            # concrete event_type label or JSON key order).
+            # 15.4 excludes password values/hashes even from field-change
+            # history. Only non-secret identifier changes require exact values.
             if family in ("password", "identifier"):
-                changed_field = "password" if family == "password" else "login_identifier"
+                serialized = json.dumps(matches, ensure_ascii=False)
+                check(password not in serialized and "Audit-Changed-2026!" not in serialized,
+                      f"{family} audit exposed a stored password")
+            if family == "identifier":
                 found_change = False
                 for event in matches:
-                    before = event.get("before_values")
-                    after = event.get("after_values")
-                    if isinstance(before, str):
-                        try:
-                            before = json.loads(before)
-                        except (TypeError, ValueError):
-                            before = None
-                    if isinstance(after, str):
-                        try:
-                            after = json.loads(after)
-                        except (TypeError, ValueError):
-                            after = None
-                    if isinstance(before, dict) and isinstance(after, dict) and changed_field in before and changed_field in after:
-                        found_change = True
-                        serialized = json.dumps({"before": before, "after": after}, ensure_ascii=False)
-                        check(password not in serialized and "Audit-Changed-2026!" not in serialized,
-                              f"{family} audit exposed a stored password")
-                check(found_change, f"{family} audit did not record before/after values for the changed field")
+                    before = _audit_values(event, "before")
+                    after = _audit_values(event, "after")
+                    found_change = found_change or (before.get("login_identifier") == identifier and after.get("login_identifier") == identifier + ".new")
+                check(found_change, "identifier audit did not record the actual before/after values")
             if family == "mail":
                 check(len({event["event_id"] for event in matches}) >= 2, "mail send and terminal outcome did not each record audit evidence")
     finally:

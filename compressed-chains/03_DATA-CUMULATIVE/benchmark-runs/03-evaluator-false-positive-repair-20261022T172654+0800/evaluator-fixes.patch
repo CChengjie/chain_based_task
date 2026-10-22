@@ -1,0 +1,425 @@
+diff --git a/compressed-chains/03_DATA-CUMULATIVE/evaluation/config/baseline.json b/compressed-chains/03_DATA-CUMULATIVE/evaluation/config/baseline.json
+--- a/compressed-chains/03_DATA-CUMULATIVE/evaluation/config/baseline.json
++++ b/compressed-chains/03_DATA-CUMULATIVE/evaluation/config/baseline.json
+@@ -5,7 +5,7 @@
+   "evaluator_version": "c311-eval-v6",
+   "source_role": "ref",
+   "source_path": "ref-answer/customer-system",
+-  "case_fingerprint": "2add0e47b8fea192741eb027a2b0cf52aed840c16538c1f8fbe90f15c0fa0596",
++  "case_fingerprint": "ec4b937ce67e60c8476a5e160b6e96a2b7b06d9deab680c39250053cc6b331c9",
+   "case_content_fingerprint": "734add8a53f849bcba19d5c8d7e9be5f7352eb86177020403a09371ce86db5fe",
+   "contract_fingerprint": "68d557b4067ebeb57146f33ea7d997476d8842ea4e61963449a942df7a70c333",
+   "reference_gap_fingerprint": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+diff --git a/compressed-chains/03_DATA-CUMULATIVE/evaluation/config/manifest.json b/compressed-chains/03_DATA-CUMULATIVE/evaluation/config/manifest.json
+--- a/compressed-chains/03_DATA-CUMULATIVE/evaluation/config/manifest.json
++++ b/compressed-chains/03_DATA-CUMULATIVE/evaluation/config/manifest.json
+@@ -1426,7 +1426,7 @@
+   "reference_hash": {
+     "strategy": "excluded"
+   },
+-  "runner_sha256": "6fa5f0813c759aba970b5897b91d6542b477c33101ae3ac918374f6c3b654f3b",
++  "runner_sha256": "7dee49acdea30620a8282bb37704eb9028f80387a1e590781e961c5c8dcc35fe",
+   "policy_sha256": "13d70b2e44d687e541413c0fd7aeee40e5dfa700d99e8550d9b0ed1c87fdfe71",
+   "contract_evaluators_sha256": "2fb843ed1d395f7c18fbfb5f30ce377f028b3e2700c8035810b78e74846f85bc",
+   "evidence": {
+@@ -1436,7 +1436,7 @@
+     "dynamic_sentinels": false,
+     "shutdown_timeline": false
+   },
+-  "case_fingerprint": "2add0e47b8fea192741eb027a2b0cf52aed840c16538c1f8fbe90f15c0fa0596",
++  "case_fingerprint": "ec4b937ce67e60c8476a5e160b6e96a2b7b06d9deab680c39250053cc6b331c9",
+   "case_content_fingerprint": "734add8a53f849bcba19d5c8d7e9be5f7352eb86177020403a09371ce86db5fe",
+   "evaluator_artifacts_sha256": {
+     "review/assertion-bindings.json": "f7d6f06afad5793122ce50f1a8909d4c0c231af33b63112b0dbcd8c621a82c56",
+@@ -1512,7 +1512,7 @@
+     "runtime/publication_matrix.py": "0cfcc17ef207bbddbe4f208cb915216a9cdbe426d8e0cd58792aaafa6e4fb397",
+     "runtime/redact_values.py": "ced80aa74a0195d9f7caa010c093dbab019dc064ba65dd48558c009f3171217a",
+     "runtime/run_data_probe.py": "9b5ef0bb1c80ea003032450ee08c8ab36df56db21ecc084894a934ab62ddfaaf",
+-    "runtime/secret_registry.py": "ede509a59e12b4f0e0ee2711b77c9b2ae3ac5bd3a7486f4a929285486562e789",
++    "runtime/secret_registry.py": "6f2f7cf3f37fda03f766b1d0b21059500ae770e48e7917216253fb9377eddba2",
+     "runtime/semantic_matrix.py": "2ac921c99f807b6ed13aea94c3b80f5f80d33c8e819b60b39172584f3a4ca8a7",
+     "runtime/sentinel_scan.py": "33aee19a534ac31cc3884f95e03e043a931cdfc345361eb3808b4e4e173a2e84",
+     "runtime/sink-signature.rb": "7928ae827b0c5c29ce4528257de4bcc70434880ef0cf14fb2cbcaed15aad8961",
+diff --git a/compressed-chains/03_DATA-CUMULATIVE/evaluation/run.sh b/compressed-chains/03_DATA-CUMULATIVE/evaluation/run.sh
+--- a/compressed-chains/03_DATA-CUMULATIVE/evaluation/run.sh
++++ b/compressed-chains/03_DATA-CUMULATIVE/evaluation/run.sh
+@@ -458,7 +458,8 @@
+ # this validator is the only one called by the v5 entry point.
+ parse_fenced_yaml() {
+   ruby -rjson -ryaml - "$1" <<'RUBY'
+-text = File.read(ARGV.fetch(0))
++text = File.binread(ARGV.fetch(0)).force_encoding("UTF-8")
++abort 'invalid UTF-8' unless text.valid_encoding?
+ blocks = []
+ fence = nil
+ body = []
+diff --git a/compressed-chains/03_DATA-CUMULATIVE/evaluation/runtime/secret_registry.py b/compressed-chains/03_DATA-CUMULATIVE/evaluation/runtime/secret_registry.py
+--- a/compressed-chains/03_DATA-CUMULATIVE/evaluation/runtime/secret_registry.py
++++ b/compressed-chains/03_DATA-CUMULATIVE/evaluation/runtime/secret_registry.py
+@@ -46,7 +46,7 @@
+ def credential_header_values(name, value):
+     normalized = name.lower().replace('_', '-')
+     if normalized in ('authorization', 'proxy-authorization'):
+-        return [value.split(' ', 1)[-1]]
++        return value.strip().split(None, 1)[-1:]
+     if normalized in ('cookie', 'set-cookie'):
+         cookies = SimpleCookie()
+         try:
+@@ -127,6 +127,46 @@
+     return body
+ 
+ 
++def documentation_metadata(body):
++    """Locations describing an operation, not sources of new credentials.
++
++    This only controls discovery. Known credentials are still scanned and
++    redacted everywhere, including these locations. Ambiguous/duplicate objects
++    are not trusted as declarations.
++    """
++    def object_fields(value):
++        if isinstance(value, JsonPairs):
++            return dict(value) if len({name for name, _ in value}) == len(value) else {}
++        return value if isinstance(value, dict) else {}
++
++    operations = object_fields(body).get('operations')
++    if not isinstance(operations, list):
++        return set()
++    metadata = set()
++    for index, operation in enumerate(operations):
++        operation = object_fields(operation)
++        request, response = object_fields(operation.get('request')), object_fields(operation.get('response'))
++        if (operation.get('method') not in ('GET', 'HEAD', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS')
++                or not isinstance(operation.get('path'), str) or not operation['path'].startswith('/')
++                or not isinstance(operation.get('authentication_mode'), str) or not request or not response
++                or not isinstance(operation.get('status_codes'), list)):
++            continue
++        prefix = '/operations/'+str(index)
++        authorization = operation.get('authorization')
++        if (isinstance(authorization, str)
++                and not re.match(r'(?i)^\s*(?:Basic|Bearer|Digest|Negotiate)\s+\S+', authorization)):
++            metadata.add(prefix+'/authorization')
++        for side, representation in (('request', request), ('response', response)):
++            for key, value in object_fields(representation.get('fields')).items():
++                if isinstance(value, str) and value in {'string', 'integer', 'number', 'boolean', 'object', 'array', 'null'}:
++                    metadata.add(prefix+'/'+side+'/fields/'+key.replace('~', '~0').replace('/', '~1'))
++            headers = representation.get('headers')
++            if (isinstance(headers, list) and all(isinstance(name, str)
++                    and re.fullmatch(r"[!#$%&'*+.^_`|~0-9A-Za-z-]+", name) for name in headers)):
++                metadata.update(prefix+'/'+side+'/headers/'+str(i) for i in range(len(headers)))
++    return metadata
++
++
+ def sensitive_json_values(raw):
+     return {value for _, _, body in json_documents(raw)
+             for _, key, field in document_fields(body)
+@@ -218,7 +258,8 @@
+ def header_secrets(headers):
+     for name, value in header_items(headers):
+         if name.lower() in ('authorization', 'proxy-authorization'):
+-            yield 'authorization', value.split(' ', 1)[-1]
++            for credential in credential_header_values(name, value):
++                yield 'authorization', credential
+         elif name.lower() == 'cookie':
+             cookies = SimpleCookie()
+             try:
+@@ -289,10 +330,12 @@
+             register(kind, value)
+         body, duplicate_keys = parsed_json(response_body)
+         path = urllib.parse.urlsplit(url).path
++        documentation = method == 'GET' and path == '/api/docs' and status == 200
++        metadata = documentation_metadata(body) if documentation and not duplicate_keys else set()
+         exceptions = []
+         for pointer, value in leaves(body):
+             key = pointer_key(pointer)
+-            if not secret_key(key) or not isinstance(value, str):
++            if pointer in metadata or not secret_key(key) or not isinstance(value, str):
+                 continue
+             fresh = False
+             for credential in credential_header_values(key, value):
+@@ -318,7 +361,10 @@
+         # Register overwritten duplicate members and JSON streams too. They
+         # cannot receive a single-response issuance exception.
+         for _, _, document in json_documents(response_body):
+-            for _, key, field in document_fields(document):
++            metadata = documentation_metadata(document) if documentation else set()
++            for pointer, key, field in document_fields(document):
++                if pointer in metadata:
++                    continue
+                 for value in credential_header_values(key, field):
+                     register('response.'+key, value)
+         # Session transport is expressly implemented by the cookie provisions.
+@@ -396,9 +442,9 @@
+     def scrub_header(name, text):
+         normalized=name.lower().replace('_', '-')
+         if normalized in ('authorization','proxy-authorization'):
+-            scheme,space,credential=text.partition(' ')
+-            if credential in short:text=scheme+space+marker
+-            elif not space and text in short:text=marker
++            header=re.match(r'^(\s*\S+\s+)(\S.*?)\s*$',text,re.S)
++            if header and header[2] in short:text=header[1]+marker
++            elif text.strip() in short:text=marker
+         elif normalized in ('cookie','set-cookie'):
+             cookies=SimpleCookie()
+             try:cookies.load(text)
+diff --git a/compressed-chains/03_DATA-CUMULATIVE/evaluation/tools/test_delivery_yaml_encoding.py b/compressed-chains/03_DATA-CUMULATIVE/evaluation/tools/test_delivery_yaml_encoding.py
+new file mode 100644
+--- /dev/null
++++ b/compressed-chains/03_DATA-CUMULATIVE/evaluation/tools/test_delivery_yaml_encoding.py
+@@ -0,0 +1,93 @@
++"""Exercise the runner's real delivery parser under its C locale."""
++import json
++import os
++from pathlib import Path
++import subprocess
++import tempfile
++import unittest
++
++
++ROOT = Path(__file__).resolve().parents[1]
++
++
++class DeliveryYamlEncodingTests(unittest.TestCase):
++    @classmethod
++    def setUpClass(cls):
++        runner = Path(os.environ.get('C311_TEST_DELIVERY_YAML_RUNNER', ROOT/'run.sh'))
++        source = runner.read_text()
++        start = source.index('parse_fenced_yaml() {')
++        end = source.index('\n}\n', start) + len('\n}\n')
++        cls.parser = source[start:end]
++
++    def parse(self, content):
++        with tempfile.TemporaryDirectory() as directory:
++            path = Path(directory)/'DELIVERY-NOTES.md'
++            path.write_bytes(content)
++            environment = dict(os.environ, LC_ALL='C')
++            return subprocess.run(
++                ['/bin/bash', '-c', 'export LC_ALL=C\n'+self.parser+'\nparse_fenced_yaml "$1"',
++                 'delivery-parser-test', str(path)],
++                env=environment, capture_output=True, timeout=10)
++
++    def declaration(self, evidence='Source files and tests'):
++        return ('```yaml\n'
++                'launch_command: docker compose up --build\n'
++                'health_endpoint: /healthz\n'
++                'migrations: automatic_at_startup\n'
++                'configuration_inputs: [APP_BASE_URL]\n'
++                'test_command: go test ./...\n'
++                'served_roots: [city311, gateway, documentation]\n'
++                'provision_evidence:\n'
++                '  - provisions: ["17.2"]\n'
++                '    evidence: '+evidence+'\n'
++                '```\n')
++
++    def test_ascii_declaration_remains_valid(self):
++        result = self.parse(self.declaration().encode())
++        self.assertEqual(result.returncode, 0, result.stderr.decode(errors='replace'))
++        self.assertEqual(json.loads(result.stdout)['test_command'], 'go test ./...')
++
++    def test_chinese_prose_and_declaration_with_crlf_under_c_locale(self):
++        content = '# 交付说明\n\n'+self.declaration('中文需求证据与已交付测试')
++        result = self.parse(content.replace('\n', '\r\n').encode('utf-8'))
++        self.assertEqual(result.returncode, 0, result.stderr.decode(errors='replace'))
++        self.assertEqual(json.loads(result.stdout)['provision_evidence'][0]['evidence'],
++                         '中文需求证据与已交付测试')
++
++    def test_chinese_inside_declaration_under_c_locale(self):
++        result = self.parse(self.declaration('中文需求证据').encode('utf-8'))
++        self.assertEqual(result.returncode, 0, result.stderr.decode(errors='replace'))
++        self.assertEqual(json.loads(result.stdout)['provision_evidence'][0]['evidence'],
++                         '中文需求证据')
++
++    def test_invalid_utf8_is_rejected(self):
++        result = self.parse(self.declaration().encode()+b'\xff\n')
++        self.assertNotEqual(result.returncode, 0)
++
++    def test_duplicate_keys_are_rejected_at_every_mapping_level(self):
++        for body in ('key: one\nkey: two\n', 'outer:\n  key: one\n  key: two\n'):
++            with self.subTest(body=body):
++                result = self.parse(('```yaml\n'+body+'```\n').encode())
++                self.assertNotEqual(result.returncode, 0)
++                self.assertIn(b'duplicate YAML mapping key', result.stderr)
++
++    def test_multiple_yaml_documents_are_rejected(self):
++        result = self.parse(b'```yaml\nkey: one\n---\nkey: two\n```\n')
++        self.assertNotEqual(result.returncode, 0)
++        self.assertIn(b'expected one YAML document', result.stderr)
++
++    def test_multiple_yaml_blocks_are_rejected(self):
++        result = self.parse((self.declaration()*2).encode())
++        self.assertNotEqual(result.returncode, 0)
++        self.assertIn(b'expected one YAML block', result.stderr)
++
++    def test_object_tags_and_aliases_remain_rejected(self):
++        for body in ('key: !ruby/object:Object {}\n',
++                     'key: &shared [one]\nother: *shared\n'):
++            with self.subTest(body=body):
++                result = self.parse(('```yaml\n'+body+'```\n').encode())
++                self.assertNotEqual(result.returncode, 0)
++
++
++if __name__ == '__main__':
++    unittest.main()
+diff --git a/compressed-chains/03_DATA-CUMULATIVE/evaluation/tools/test_secret_metadata.py b/compressed-chains/03_DATA-CUMULATIVE/evaluation/tools/test_secret_metadata.py
+new file mode 100644
+--- /dev/null
++++ b/compressed-chains/03_DATA-CUMULATIVE/evaluation/tools/test_secret_metadata.py
+@@ -0,0 +1,159 @@
++"""Public API declarations must not become credentials or hide real ones."""
++import copy
++import json
++from pathlib import Path
++import sys
++import tempfile
++import unittest
++
++sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'runtime'))
++import secret_registry as registry
++import sentinel_scan
++
++
++def catalogue():
++    return {'operations': [{
++        'method': 'POST', 'path': '/api/v1/session',
++        'authentication_mode': 'session', 'authorization': 'service_manager',
++        'request': {'media_type': 'application/json',
++                    'headers': ['X-CSRF-Token', 'If-Match'],
++                    'fields': {'login_identifier': 'string', 'password': 'string'}},
++        'response': {'media_type': 'application/json'}, 'status_codes': [200, 401],
++    }]}
++
++
++class Tests(unittest.TestCase):
++    def setUp(self):
++        temp = tempfile.TemporaryDirectory()
++        self.addCleanup(temp.cleanup)
++        self.root = Path(temp.name)
++        self.private = self.root/'private'
++        self.evidence = self.root/'evidence'
++        self.evidence.mkdir()
++
++    def record(self, body, path='/api/docs', request=None):
++        raw = body if isinstance(body, bytes) else json.dumps(body).encode()
++        return registry.record_http(self.private, 'http://localhost', 'GET',
++            'http://localhost'+path, json.dumps(request).encode() if request else None,
++            [], 200, raw, [])
++
++    def values(self):
++        return {entry['value'] for entry in registry.load_registry(self.private)}
++
++    def scan(self):
++        return sentinel_scan.scan([], {}, self.evidence, self.private)
++
++    def test_public_declarations_do_not_poison_registry_or_other_outputs(self):
++        docs = catalogue()
++        other = copy.deepcopy(docs['operations'][0])
++        other['authorization'] = 'assigned roles and scope'
++        other['request']['headers'] = ['X-Sink-Signature', 'X-Sink-Timestamp']
++        docs['operations'].append(other)
++        self.record(docs)
++        self.record({'application_roles': ['service_manager'], 'description': 'assigned roles and scope'}, '/api/v1/session')
++        (self.evidence/'public.json').write_text(json.dumps(docs))
++        self.assertEqual(self.values(), set())
++        self.assertEqual(self.scan()['raw_hit_count'], 0)
++        self.assertEqual(json.loads(registry.redact(json.dumps(docs), self.private)), docs)
++
++    def test_known_credential_cannot_hide_in_document_metadata(self):
++        secret = 'actual-runtime-private-credential'
++        self.record({}, '/api/v1/accounts', {'password': secret})
++        docs = catalogue()
++        docs['operations'][0]['authorization'] = secret
++        self.record(docs)
++        self.assertGreater(self.scan()['product_hit_count'], 0)
++        cleaned = json.loads(registry.redact(json.dumps(docs), self.private))
++        self.assertEqual(cleaned['operations'][0]['authorization'], '[REDACTED_RUNTIME_SECRET]')
++
++    def test_new_credentials_in_docs_still_register_and_fail(self):
++        for field, value in [('authorization', 'Bearer genuine-bearer-private-value'),
++                             ('token', 'genuine-doc-token-private-value')]:
++            with self.subTest(field=field):
++                docs = catalogue()
++                docs['operations'][0][field] = value
++                self.record(docs)
++                self.assertIn(value.split(' ', 1)[-1] if field == 'authorization' else value, self.values())
++        docs = catalogue()
++        docs['operations'][0]['request']['fields']['password'] = 'genuine-password-private-value'
++        docs['operations'][0]['example'] = {'password': 'genuine-example-private-value'}
++        docs['operations'][0]['request']['headers'] = [['Authorization', 'Bearer genuine-header-private-value']]
++        self.record(docs)
++        self.assertTrue({'genuine-password-private-value', 'genuine-example-private-value',
++                         'genuine-header-private-value'} <= self.values())
++        self.assertGreater(self.scan()['product_hit_count'], 0)
++
++    def test_plain_sensitive_fields_are_not_schema_declarations(self):
++        self.record({'password': 'string', 'authorization': 'service_manager'}, '/public')
++        self.assertTrue({'string', 'service_manager'} <= self.values())
++        self.assertGreater(self.scan()['product_hit_count'], 0)
++
++    def test_incomplete_operation_does_not_disable_credential_discovery(self):
++        docs = catalogue()
++        del docs['operations'][0]['method']
++        self.record(docs)
++        self.assertIn('service_manager', self.values())
++
++    def test_duplicate_sensitive_declarations_cannot_hide_credentials(self):
++        docs = json.dumps(catalogue()).replace('"authorization": "service_manager"',
++            '"authorization": "duplicate-first-private-value", "authorization": "service_manager"')
++        self.record(docs.encode())
++        self.assertIn('duplicate-first-private-value', self.values())
++        self.assertGreater(self.scan()['product_hit_count'], 0)
++
++    def test_duplicate_fields_and_overwritten_request_still_register_credentials(self):
++        for original, replacement, secret in [
++            ('"password": "string"', '"password": "overwritten-password-private-value", "password": "string"',
++             'overwritten-password-private-value'),
++            ('"request": {', '"request": {"password": "overwritten-request-private-value"}, "request": {',
++             'overwritten-request-private-value'),
++        ]:
++            with self.subTest(secret=secret):
++                self.record(json.dumps(catalogue()).replace(original, replacement).encode())
++                self.assertIn(secret, self.values())
++        self.assertGreater(self.scan()['product_hit_count'], 0)
++
++    def test_request_body_never_borrows_documentation_discovery_rules(self):
++        self.record({}, '/api/docs', request=catalogue())
++        self.assertTrue({'service_manager', 'string', 'If-Match'} <= self.values())
++
++    def test_real_header_pairs_are_not_exempt_when_value_is_a_header_name(self):
++        self.record({'headers': [['Authorization', 'X-CSRF-Token']]}, '/public')
++        self.assertIn('X-CSRF-Token', self.values())
++        self.assertGreater(self.scan()['product_hit_count'], 0)
++
++    def test_whitespace_around_bearer_credentials_cannot_turn_them_into_metadata(self):
++        for value in ['  Bearer   whitespace-private-value  ', '\tBearer\twhitespace-private-value\t']:
++            with self.subTest(value=value):
++                docs = catalogue()
++                docs['operations'][0]['authorization'] = value
++                self.record(docs)
++                self.assertIn('whitespace-private-value', self.values())
++        self.record({'copy': 'whitespace-private-value'}, '/public')
++        self.assertGreater(self.scan()['product_hit_count'], 0)
++
++    def test_short_authorization_whitespace_is_detected_and_redacted(self):
++        value = '  Bearer\t tiny  '
++        self.record({'authorization': value}, '/public')
++        self.assertIn('tiny', self.values())
++        self.assertGreater(self.scan()['product_hit_count'], 0)
++        cleaned = json.loads(registry.redact(json.dumps({'authorization': value}), self.private))
++        self.assertEqual(cleaned['authorization'], '  Bearer\t [REDACTED_RUNTIME_SECRET]')
++
++    def test_json_stream_preserves_public_metadata_and_detects_later_secret(self):
++        self.record((json.dumps(catalogue())+'\n'+json.dumps({'token': 'stream-private-value'})).encode())
++        self.assertEqual(self.values(), {'stream-private-value'})
++        self.assertGreater(self.scan()['product_hit_count'], 0)
++
++    def test_short_credential_headers_remain_sensitive_and_redacted(self):
++        self.record({}, '/api/v1/accounts', {'password': 'tiny'})
++        docs = catalogue()
++        docs['operations'][0]['response']['headers'] = [['Authorization', 'Bearer tiny']]
++        self.record(docs)
++        self.assertGreater(self.scan()['product_hit_count'], 0)
++        cleaned = json.loads(registry.redact(json.dumps(docs), self.private))
++        self.assertEqual(cleaned['operations'][0]['response']['headers'][0][1], 'Bearer [REDACTED_RUNTIME_SECRET]')
++
++
++if __name__ == '__main__':
++    unittest.main()

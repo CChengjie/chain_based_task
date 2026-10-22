@@ -1,0 +1,76 @@
+{
+  "cases": [
+    {
+      "variant": "positive",
+      "status": "PASS",
+      "cases": [
+        {
+          "case": "oidc_unverified",
+          "status": "PASS"
+        },
+        {
+          "case": "oidc_link",
+          "status": "PASS"
+        },
+        {
+          "case": "saml_tampered_signature",
+          "status": "PASS"
+        }
+      ],
+      "complete_unverified_claims": true,
+      "original_module_sha256": "0c32ebf2f862fc05d525790d410cc1c9639866840a0c1e05315ba91167ca8217",
+      "variant_module_sha256": "0c32ebf2f862fc05d525790d410cc1c9639866840a0c1e05315ba91167ca8217",
+      "seconds": 16.834,
+      "cleanup": "completed"
+    },
+    {
+      "variant": "accept-unverified-email",
+      "status": "DETECTED",
+      "cases": [
+        {
+          "case": "oidc_unverified",
+          "status": "FAIL",
+          "reason": "unverified assertion was admitted"
+        }
+      ],
+      "complete_unverified_claims": true,
+      "original_module_sha256": "0c32ebf2f862fc05d525790d410cc1c9639866840a0c1e05315ba91167ca8217",
+      "variant_module_sha256": "91688b8ef42dbd7e9bc020a6f528d8b85fe9eb2e1b57bf4c2428efe59c2d1069",
+      "seconds": 16.005,
+      "cleanup": "completed"
+    },
+    {
+      "variant": "retain-declined-link-token",
+      "status": "DETECTED",
+      "cases": [
+        {
+          "case": "oidc_link",
+          "status": "FAIL",
+          "reason": "declined token remained usable"
+        }
+      ],
+      "complete_unverified_claims": true,
+      "original_module_sha256": "0c32ebf2f862fc05d525790d410cc1c9639866840a0c1e05315ba91167ca8217",
+      "variant_module_sha256": "9662c2ecb639e8db5d53380821d64cb59d136e27040ad5a449ad263a35849e76",
+      "seconds": 17.599,
+      "cleanup": "completed"
+    },
+    {
+      "variant": "trust-unsigned-saml-fallback",
+      "status": "DETECTED",
+      "cases": [
+        {
+          "case": "saml_tampered_signature",
+          "status": "FAIL",
+          "reason": "tampered SAML assertion established a session"
+        }
+      ],
+      "complete_unverified_claims": true,
+      "original_module_sha256": "0c32ebf2f862fc05d525790d410cc1c9639866840a0c1e05315ba91167ca8217",
+      "variant_module_sha256": "01739edb8c59e3166c9a86b561acce5f3fdbff49f8fe68bfb55f7fe66238f5bf",
+      "seconds": 17.414,
+      "cleanup": "completed"
+    }
+  ],
+  "certifies_contracts": false
+}

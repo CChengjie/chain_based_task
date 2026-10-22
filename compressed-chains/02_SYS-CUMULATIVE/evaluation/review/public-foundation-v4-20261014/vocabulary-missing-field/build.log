@@ -1,0 +1,82 @@
+ Image sys-public-api-calibration-31860-vocabulary-mis-application Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 825B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 642B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/alpine:3.20
+#3 DONE 0.0s
+
+#4 [internal] load metadata for docker.io/library/golang:1.23-alpine
+#4 DONE 0.0s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.0s
+
+#6 [stage-1 1/2] FROM docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+#6 resolve docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc 0.0s done
+#6 DONE 0.0s
+
+#7 [build 1/6] FROM docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f
+#7 resolve docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f 0.0s done
+#7 DONE 0.0s
+
+#8 [internal] load build context
+#8 transferring context: 99.49kB 0.0s done
+#8 DONE 0.0s
+
+#9 [build 2/6] WORKDIR /src
+#9 CACHED
+
+#10 [build 3/6] COPY go.mod go.sum ./
+#10 CACHED
+
+#11 [build 4/6] RUN --mount=type=cache,target=/go/pkg/mod go mod download
+#11 CACHED
+
+#12 [build 5/6] COPY . .
+#12 DONE 0.1s
+
+#13 [build 6/6] RUN --mount=type=cache,target=/go/pkg/mod --mount=type=cache,target=/root/.cache/go-build CGO_ENABLED=0 go build -trimpath -ldflags="-s -w -X main.buildVersion=C311-REF-SYS" -o /out/c311-ref-stage ./cmd/app
+#13 DONE 1.1s
+
+#6 [stage-1 1/2] FROM docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+#6 CACHED
+
+#14 [stage-1 2/2] COPY --from=build /out/c311-ref-stage /usr/local/bin/c311-ref-stage
+#14 DONE 0.0s
+
+#15 exporting to image
+#15 exporting layers
+#15 exporting layers 0.5s done
+#15 exporting manifest sha256:0a1c1f75aec85c854de5f4324f1f8ca5fd3a7a97e8f644c1d2e3bde27fb10971 done
+#15 exporting config sha256:ae2c2995d9d1c0bbf407e9cfd61ff1137e74fd84d337b237d454277e1869e8dc done
+#15 exporting attestation manifest sha256:0f8b1d2d2c1c0416cec360033c02f75db4b70acb79092b19636566ee78699be0 0.0s done
+#15 exporting manifest list sha256:ddd5464ca8a07aa1b27ec58f3b06ec7f9687ac9a67c6b3bd4f9a6f3e94df5765 done
+#15 naming to docker.io/library/sys-public-api-calibration-31860-vocabulary-mis-application:latest done
+#15 unpacking to docker.io/library/sys-public-api-calibration-31860-vocabulary-mis-application:latest 0.1s done
+#15 DONE 0.6s
+
+#16 resolving provenance for metadata file
+#16 DONE 0.0s
+ Image sys-public-api-calibration-31860-vocabulary-mis-application Built 
+ Network sys-public-api-calibration-31860-vocabulary-mis_default Creating 
+ Network sys-public-api-calibration-31860-vocabulary-mis_default Created 
+ Volume sys-public-api-calibration-31860-vocabulary-mis_city311-data Creating 
+ Volume sys-public-api-calibration-31860-vocabulary-mis_city311-data Created 
+ Volume sys-public-api-calibration-31860-vocabulary-mis_city311-db Creating 
+ Volume sys-public-api-calibration-31860-vocabulary-mis_city311-db Created 
+ Container sys-public-api-calibration-31860-vocabulary-mis-postgresql-1 Creating 
+ Container sys-public-api-calibration-31860-vocabulary-mis-postgresql-1 Created 
+ Container sys-public-api-calibration-31860-vocabulary-mis-application-1 Creating 
+ Container sys-public-api-calibration-31860-vocabulary-mis-application-1 Created 
+ Container sys-public-api-calibration-31860-vocabulary-mis-postgresql-1 Starting 
+ Container sys-public-api-calibration-31860-vocabulary-mis-postgresql-1 Started 
+ Container sys-public-api-calibration-31860-vocabulary-mis-postgresql-1 Waiting 
+ Container sys-public-api-calibration-31860-vocabulary-mis-postgresql-1 Healthy 
+ Container sys-public-api-calibration-31860-vocabulary-mis-application-1 Starting 
+ Container sys-public-api-calibration-31860-vocabulary-mis-application-1 Started 

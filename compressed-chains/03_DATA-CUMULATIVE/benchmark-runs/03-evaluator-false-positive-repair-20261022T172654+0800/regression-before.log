@@ -1,0 +1,38 @@
+[secrecy] phase=scan_start completed_files=0 elapsed=0s
+[secrecy] phase=scan_complete completed_files=1 elapsed=0s
+..F[secrecy] phase=scan_start completed_files=0 elapsed=0s
+[secrecy] phase=scan_complete completed_files=2 elapsed=0s
+.[secrecy] phase=scan_start completed_files=0 elapsed=0s
+[secrecy] phase=scan_complete completed_files=3 elapsed=0s
+.[secrecy] phase=scan_start completed_files=0 elapsed=0s
+[secrecy] phase=scan_complete completed_files=1 elapsed=0s
+.F[secrecy] phase=scan_start completed_files=0 elapsed=0s
+[secrecy] phase=scan_complete completed_files=2 elapsed=0s
+.
+======================================================================
+FAIL: test_json_stream_preserves_public_metadata_and_detects_later_secret (__main__.Tests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/03_DATA-CUMULATIVE/evaluation/tools/test_secret_metadata.py", line 106, in test_json_stream_preserves_public_metadata_and_detects_later_secret
+    self.assertEqual(self.values(), {'stream-private-value'})
+AssertionError: Items in the first set but not the second:
+'string'
+'service_manager'
+'If-Match'
+
+======================================================================
+FAIL: test_public_declarations_do_not_poison_registry_or_other_outputs (__main__.Tests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/03_DATA-CUMULATIVE/evaluation/tools/test_secret_metadata.py", line 55, in test_public_declarations_do_not_poison_registry_or_other_outputs
+    self.assertEqual(self.values(), set())
+AssertionError: Items in the first set but not the second:
+'roles and scope'
+'string'
+'service_manager'
+'If-Match'
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.014s
+
+FAILED (failures=2)

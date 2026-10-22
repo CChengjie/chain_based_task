@@ -1,0 +1,37 @@
+{
+  "schema": "fnd-network-observer-v1",
+  "started_at": 1791628216.0965838,
+  "config": {
+    "subnet": "172.30.0.0/16",
+    "app_ips": [
+      "172.27.0.3",
+      "172.30.0.2"
+    ],
+    "database_ips": [
+      "172.30.0.3"
+    ],
+    "database_port": 5432,
+    "database_hosts": [
+      "postgresql"
+    ],
+    "dns_ips": [
+      "127.0.0.11"
+    ]
+  },
+  "observers": [
+    {
+      "container": "fnd-network-observer-d18f3b462a5d43dc",
+      "mode": "host",
+      "app_container": null
+    },
+    {
+      "container": "fnd-network-observer-1ee81be4d23a425f",
+      "mode": "namespace-dns",
+      "app_container": "2e497fe420a71260da68f770b9b691ea4e4f95f0c6dc7128a5d53c97852dcbde"
+    }
+  ],
+  "dns_namespace_coverage": true,
+  "ipv6_absence_checked": true,
+  "namespace_traffic_coverage": true,
+  "application_address_coverage": true
+}

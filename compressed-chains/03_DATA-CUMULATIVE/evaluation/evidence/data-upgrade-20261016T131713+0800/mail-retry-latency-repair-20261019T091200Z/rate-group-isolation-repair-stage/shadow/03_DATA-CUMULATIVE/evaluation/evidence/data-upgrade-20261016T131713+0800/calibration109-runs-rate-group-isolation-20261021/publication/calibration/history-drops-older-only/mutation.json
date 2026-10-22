@@ -1,0 +1,10 @@
+{
+  "patches": [
+    {
+      "path": "cmd/app/sys_content.go",
+      "before": "history = append(history, record.History[i])",
+      "after": "if i > 0 || len(record.History) < 3 { history = append(history, record.History[i]) }",
+      "expected_count": 1
+    }
+  ]
+}

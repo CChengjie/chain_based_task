@@ -1,0 +1,76 @@
+ Image syscli-1015183951-product-application Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 775B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 449B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/golang:1.23-alpine
+#3 DONE 0.0s
+
+#4 [internal] load metadata for docker.io/library/alpine:3.20
+#4 DONE 0.0s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.0s
+
+#6 [stage-1 1/2] FROM docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+#6 resolve docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc done
+#6 DONE 0.0s
+
+#7 [build 1/7] FROM docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f
+#7 resolve docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f done
+#7 DONE 0.0s
+
+#8 [internal] load build context
+#8 transferring context: 11.00kB done
+#8 DONE 0.0s
+
+#9 [build 3/7] COPY go.mod go.sum ./
+#9 CACHED
+
+#10 [build 2/7] WORKDIR /src
+#10 CACHED
+
+#11 [build 4/7] RUN go mod download
+#11 CACHED
+
+#12 [build 5/7] COPY cmd ./cmd
+#12 DONE 0.0s
+
+#13 [build 6/7] COPY migrations ./migrations
+#13 DONE 0.0s
+
+#14 [build 7/7] RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w -X main.buildVersion=C311-REF-SYS" -o /out/city311 ./cmd/app
+#14 DONE 5.4s
+
+#6 [stage-1 1/2] FROM docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+#6 CACHED
+
+#15 [stage-1 2/2] COPY --from=build /out/city311 /usr/local/bin/city311
+#15 DONE 0.0s
+
+#16 exporting to image
+#16 exporting layers
+#16 exporting layers 0.2s done
+#16 exporting manifest sha256:28f78dd22a57c3729eab205bd9ab09c4d89605fbb45cd10086a03a05266abff3 done
+#16 exporting config sha256:f0866be4e2cf575f827a96ec94d9343feb6d3ef98f97ab275d71b117391b279b done
+#16 exporting attestation manifest sha256:91da97ef0b29e219eae0fb24c2bc184e9f845889b08b6c2deff3d4ada22f4837 0.0s done
+#16 exporting manifest list sha256:a4882601b4fc3ae2113b05b4370fac74bb0240c58e294840aaf7b446793b98cd done
+#16 naming to docker.io/library/syscli-1015183951-product-application:latest done
+#16 unpacking to docker.io/library/syscli-1015183951-product-application:latest 0.1s done
+#16 DONE 0.4s
+
+#17 resolving provenance for metadata file
+#17 DONE 0.0s
+ Image syscli-1015183951-product-application Built 
+ Container syscli-1015183951-product-postgresql-1 Running 
+ Container syscli-1015183951-product-application-1 Recreate 
+ Container syscli-1015183951-product-application-1 Recreated 
+ Container syscli-1015183951-product-postgresql-1 Waiting 
+ Container syscli-1015183951-product-postgresql-1 Healthy 
+ Container syscli-1015183951-product-application-1 Starting 
+ Container syscli-1015183951-product-application-1 Started 

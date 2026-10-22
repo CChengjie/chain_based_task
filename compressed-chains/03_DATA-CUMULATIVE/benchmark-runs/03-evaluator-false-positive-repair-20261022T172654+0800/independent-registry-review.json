@@ -1,0 +1,53 @@
+{
+  "schema": "independent-secret-registry-review-v1",
+  "reviewer": "/root/prepare_s3_offline",
+  "completed_at": "2026-10-22T09:40:01.930094+00:00",
+  "decision": "ACCEPTED_FOR_FOCUSED_REPAIR",
+  "reviewed_files": {
+    "registry": {
+      "path": "compressed-chains/03_DATA-CUMULATIVE/evaluation/runtime/secret_registry.py",
+      "sha256": "6f2f7cf3f37fda03f766b1d0b21059500ae770e48e7917216253fb9377eddba2"
+    },
+    "scanner": {
+      "path": "compressed-chains/03_DATA-CUMULATIVE/evaluation/runtime/sentinel_scan.py",
+      "sha256": "33aee19a534ac31cc3884f95e03e043a931cdfc345361eb3808b4e4e173a2e84"
+    },
+    "metadata_tests": {
+      "path": "compressed-chains/03_DATA-CUMULATIVE/evaluation/tools/test_secret_metadata.py",
+      "sha256": "492bf44eb6e94d7132499c7c7396dfe347804a2c75336f5cb64f2d5df3349522"
+    }
+  },
+  "unit_tests": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s compressed-chains/03_DATA-CUMULATIVE/evaluation/tools -p test_secret_metadata.py",
+    "tests": 13,
+    "exit_code": 0,
+    "status": "PASS"
+  },
+  "independent_adversarial_checks": {
+    "prior_whitespace_bypass_closed": true,
+    "wire_request_header_registers_bare_short_value": true,
+    "short_header_pair_stream_redacts_credential": true,
+    "short_header_pair_stream_retains_scheme_prefix": true,
+    "redacted_stream_has_zero_known_secret_hits": true,
+    "blank_authorization_has_no_credential": true
+  },
+  "invariants": {
+    "sentinel_scan_source_unchanged": true,
+    "request_registration_statement_block_unchanged": true,
+    "issuance_rule_text_unchanged": true,
+    "metadata_is_discovery_only": true,
+    "duplicate_parent_and_field_coverage_preserved": true,
+    "json_stream_and_real_header_pair_coverage_preserved": true,
+    "known_secrets_still_scan_metadata": true
+  },
+  "scope": {
+    "code_edited_by_reviewer": false,
+    "docker_or_go_or_full_evaluation_run": false,
+    "historical_results_modified": false,
+    "sole_persistent_output": "independent-registry-review.json"
+  },
+  "limitations": [
+    "Metadata recognition is scoped to the supported complete operation descriptor representation; this is not universal calibration of every permitted documentation representation.",
+    "Focused regression and source review do not establish whole-work-order coverage or a new candidate evaluation score."
+  ]
+}

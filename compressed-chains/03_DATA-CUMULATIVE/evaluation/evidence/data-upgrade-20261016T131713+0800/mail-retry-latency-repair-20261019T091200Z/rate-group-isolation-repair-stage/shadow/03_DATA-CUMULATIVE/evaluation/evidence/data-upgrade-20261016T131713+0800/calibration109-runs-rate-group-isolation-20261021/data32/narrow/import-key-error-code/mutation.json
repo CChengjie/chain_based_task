@@ -1,0 +1,19 @@
+{
+  "patches": [
+    {
+      "path": "cmd/app/data_import_validation.go",
+      "before": "if state != nil && (existingEmails[text] || seenEmails[text]) {\n\t\t\t\t\treturn nil, len(rawRows), &importIssue{position, \"DUPLICATE\"}",
+      "after": "if state != nil && (existingEmails[text] || seenEmails[text]) {\n\t\t\t\t\treturn nil, len(rawRows), &importIssue{position, \"INVALID_VALUE\"}"
+    }
+  ],
+  "selected_case_ids": [
+    "complete-data-import"
+  ],
+  "targets": [
+    "import.duplicate.correct-position",
+    "import.existing.correct-position"
+  ],
+  "reference_tree_sha256": "af671e533347b3677fcf6d2af3a17d5b4950585c7619c059bcc242199d0b4f97",
+  "variant_tree_sha256": "80410a30d85fe083ec9f618fe1872977e3a2fa7ae898b7d1ff7078a579d0ddbb",
+  "producer_sha256": "69b700693a0eb1ddb18eb527a12731b3926abfaf763ba1ef0960a461b13a7830"
+}

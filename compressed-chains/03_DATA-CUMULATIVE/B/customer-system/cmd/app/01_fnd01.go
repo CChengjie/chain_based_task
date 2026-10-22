@@ -9,8 +9,13 @@ func init() { registrations = append(registrations, registerFND01) }
 
 func registerFND01(s *state, mux *http.ServeMux) {
 	s.stage = "C311-REF-FND-01"
-	mux.HandleFunc("/healthz", func(w http.ResponseWriter, _ *http.Request) {
-		if !s.ready || s.db == nil || s.db.Ping() != nil {
+	mux.HandleFunc("/healthz", func(w http.ResponseWriter, r *http.Request) {
+		s.mu.Lock()
+		ready := s.ready
+		s.mu.Unlock()
+		ctx, cancel := s.operationContext()
+		defer cancel()
+		if !ready || s.db == nil || s.db.PingContext(ctx) != nil {
 			apiError(w, 503, "TEMPORARILY_UNAVAILABLE", "database dependency is unavailable", true)
 			return
 		}
@@ -18,7 +23,10 @@ func registerFND01(s *state, mux *http.ServeMux) {
 		jsonResponse(w, http.StatusOK, map[string]string{"status": "ok", "database": "ok"})
 	})
 	mux.HandleFunc("/readyz", func(w http.ResponseWriter, _ *http.Request) {
-		if !s.ready {
+		s.mu.Lock()
+		ready := s.ready
+		s.mu.Unlock()
+		if !ready {
 			apiError(w, 503, "NOT_READY", "service is not ready", true)
 			return
 		}

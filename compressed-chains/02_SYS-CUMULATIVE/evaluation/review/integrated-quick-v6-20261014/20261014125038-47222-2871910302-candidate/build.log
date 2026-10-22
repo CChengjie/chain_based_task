@@ -1,0 +1,130 @@
+ Image c311-eval-20261014125038-47222-2871910302-candidate-application Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 874B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 642B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/golang:1.23-alpine
+#3 DONE 0.0s
+
+#4 [internal] load metadata for docker.io/library/alpine:3.20
+#4 DONE 0.0s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.0s
+
+#6 [build 1/6] FROM docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f
+#6 resolve docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f 0.0s done
+#6 DONE 0.0s
+
+#7 [stage-1 1/2] FROM docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+#7 resolve docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc 0.0s done
+#7 DONE 0.0s
+
+#8 [internal] load build context
+#8 transferring context: 109.19kB 0.0s done
+#8 DONE 0.0s
+
+#9 [build 3/6] COPY go.mod go.sum ./
+#9 CACHED
+
+#10 [build 4/6] RUN --mount=type=cache,target=/go/pkg/mod go mod download
+#10 CACHED
+
+#11 [build 5/6] COPY . .
+#11 CACHED
+
+#12 [build 2/6] WORKDIR /src
+#12 CACHED
+
+#13 [build 6/6] RUN --mount=type=cache,target=/go/pkg/mod --mount=type=cache,target=/root/.cache/go-build CGO_ENABLED=0 go build -trimpath -ldflags="-s -w -X main.buildVersion=city311-development" -o /out/c311-ref-stage ./cmd/app
+#13 CACHED
+
+#14 [stage-1 2/2] COPY --from=build /out/c311-ref-stage /usr/local/bin/c311-ref-stage
+#14 CACHED
+
+#15 exporting to image
+#15 exporting layers done
+#15 exporting manifest sha256:b319b79ccf5743c75d18a25e21d4111c87d0bc4b6e63e076ba2fd1fcd12c4af0 done
+#15 exporting config sha256:5c2a9eeccc7bc87dd6d6e66f11bc8132864d4007328873dbb8b2e27f75b254a5 done
+#15 exporting attestation manifest sha256:df60e9ce752b229babbab3b648e9214c7ba1d18a1ad8355c454972aed2f02df5 done
+#15 exporting manifest list sha256:e427da87a1a38dfa75e20edb97308ba53cf79195a874667f847977fd30fabacd done
+#15 naming to docker.io/library/c311-eval-20261014125038-47222-2871910302-candidate-application:latest done
+#15 unpacking to docker.io/library/c311-eval-20261014125038-47222-2871910302-candidate-application:latest 0.1s done
+#15 DONE 0.1s
+
+#16 resolving provenance for metadata file
+#16 DONE 0.0s
+ Image c311-eval-20261014125038-47222-2871910302-candidate-application Built 
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 243B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/alpine:3.20
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/golang:1.23-alpine
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [gate 1/4] FROM docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f
+#5 resolve docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f 0.0s done
+#5 DONE 0.0s
+
+#6 [stage-1 1/3] FROM docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+#6 resolve docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc 0.0s done
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 transferring context: 29B done
+#7 DONE 0.0s
+
+#8 [stage-1 2/3] RUN apk add --no-cache tcpdump
+#8 CACHED
+
+#9 [gate 2/4] WORKDIR /src
+#9 CACHED
+
+#10 [gate 3/4] COPY gate.go .
+#10 CACHED
+
+#11 [gate 4/4] RUN CGO_ENABLED=0 go build -o /gate gate.go
+#11 CACHED
+
+#12 [stage-1 3/3] COPY --from=gate /gate /gate
+#12 CACHED
+
+#13 exporting to image
+#13 exporting layers done
+#13 exporting manifest sha256:66518242317662a25ef5d3901346fa04412095ec095f5b65a7c54da1467870aa done
+#13 exporting config sha256:f93c59320cdc0b3b2d45924f63681e005d132b7065158ce2d383228780f44fd6 done
+#13 exporting attestation manifest sha256:5b7a2fe01a8802d408d103b7ba8e881b72a321b46a3f9d0bd5921fb4eb855e16 done
+#13 exporting manifest list sha256:86f85f8d742c8265181d5f0cdddd0c609516343e92e37fb06b834eab0dfee204 done
+#13 naming to docker.io/library/city311-sys02-network-probe:latest done
+#13 unpacking to docker.io/library/city311-sys02-network-probe:latest done
+#13 DONE 0.0s
+ Network c311-eval-20261014125038-47222-2871910302-candidate-default Creating 
+ Network c311-eval-20261014125038-47222-2871910302-candidate-default Created 
+ Volume c311-eval-20261014125038-47222-2871910302-candidate_city311-data Creating 
+ Volume c311-eval-20261014125038-47222-2871910302-candidate_city311-data Created 
+ Volume c311-eval-20261014125038-47222-2871910302-candidate_city311-db Creating 
+ Volume c311-eval-20261014125038-47222-2871910302-candidate_city311-db Created 
+ Container c311-eval-20261014125038-47222-2871910302-candidate-postgresql-1 Creating 
+ Container c311-eval-20261014125038-47222-2871910302-candidate-postgresql-1 Created 
+ Container c311-eval-20261014125038-47222-2871910302-candidate-application-1 Creating 
+ Container c311-eval-20261014125038-47222-2871910302-candidate-application-1 Created 
+ Container c311-eval-20261014125038-47222-2871910302-candidate-postgresql-1 Starting 
+ Container c311-eval-20261014125038-47222-2871910302-candidate-postgresql-1 Started 
+ Container c311-eval-20261014125038-47222-2871910302-candidate-postgresql-1 Waiting 
+ Container c311-eval-20261014125038-47222-2871910302-candidate-postgresql-1 Healthy 
+ Container c311-eval-20261014125038-47222-2871910302-candidate-application-1 Starting 
+ Container c311-eval-20261014125038-47222-2871910302-candidate-application-1 Started 

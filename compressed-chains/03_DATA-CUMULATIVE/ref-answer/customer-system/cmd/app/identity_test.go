@@ -26,9 +26,11 @@ func TestFederationConfigUsesOIDCDiscovery(t *testing.T) {
 	t.Setenv("OIDC_CLIENT_SECRET", "must-not-be-returned")
 
 	mux := http.NewServeMux()
-	registerSYS02(&state{}, mux)
+	registerSYS02(contentTestState(t), mux)
 	recorder := httptest.NewRecorder()
-	mux.ServeHTTP(recorder, httptest.NewRequest(http.MethodGet, "/api/v1/auth/federation/config", nil))
+	request := httptest.NewRequest(http.MethodGet, "/api/v1/auth/federation/config", nil)
+	request.Header.Set("X-Session", "admin-session")
+	mux.ServeHTTP(recorder, request)
 	if recorder.Code != http.StatusOK {
 		t.Fatalf("status = %d, body = %s", recorder.Code, recorder.Body.String())
 	}
@@ -94,11 +96,13 @@ func TestFederationProviderFailureIsRecoverableAndSanitized(t *testing.T) {
 	t.Setenv("OIDC_ISSUER_URL", providerURL+"/identity")
 
 	mux := http.NewServeMux()
-	registerSYS02(&state{}, mux)
+	registerSYS02(contentTestState(t), mux)
 	recorder := httptest.NewRecorder()
-	mux.ServeHTTP(recorder, httptest.NewRequest(http.MethodGet, "/api/v1/auth/federation/config", nil))
+	request := httptest.NewRequest(http.MethodGet, "/api/v1/auth/federation/config", nil)
+	request.Header.Set("X-Session", "admin-session")
+	mux.ServeHTTP(recorder, request)
 	response, _ := io.ReadAll(recorder.Result().Body)
-	if recorder.Code != http.StatusBadGateway || !strings.Contains(string(response), `"retryable":true`) || strings.Contains(string(response), providerURL) {
+	if recorder.Code != http.StatusServiceUnavailable || !strings.Contains(string(response), `"retryable":true`) || strings.Contains(string(response), providerURL) {
 		t.Fatalf("status = %d, body = %s", recorder.Code, response)
 	}
 }

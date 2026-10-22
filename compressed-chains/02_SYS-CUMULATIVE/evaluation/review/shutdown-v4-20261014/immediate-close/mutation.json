@@ -1,0 +1,4 @@
+{
+  "before": "\t_ = server.Shutdown(ctx)\n",
+  "after": "\t_ = ctx\n\t_ = server.Close() // calibration: omit graceful opportunity\n"
+}

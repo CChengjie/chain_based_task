@@ -1,0 +1,32 @@
+{
+  "status": "UNIT_REGRESSION_PASS_RUNTIME_PENDING",
+  "new_checks": [
+    "scope.owner-read",
+    "scope.supervisor-read",
+    "scope.manager-read",
+    "scope.admin-read",
+    "scope.outside-denied"
+  ],
+  "negative_scenarios": [
+    "scope-bypass",
+    "wrong-error",
+    "admin-denied",
+    "different-record"
+  ],
+  "positive_representations": [
+    "delivery_key/recipients/delivery_state/attempts",
+    "key/to/state/attempt_count"
+  ],
+  "test_log": "review/mail-scope-observation-green-20261014.log",
+  "red_log": "review/mail-scope-observation-red-20261014.log",
+  "source_sha256": {
+    "runtime/sys_mail_probe.py": "c852d6a2eae48cf019bdd0c1edea8976f464d14d8a60ea49d7084b4727f8bdcc",
+    "tools/test_sys_mail_probe.py": "24cd7cecc8ca5a7330d96eeac1c156e473f5f68cf713519af4c21a90c9521d7f",
+    "tools/extend_mail_cases.py": "61a5439e2a326aa259cfaf11124c13b863fcaf41f745807ebffb46bab0fe6284"
+  },
+  "coverage_limitations": [
+    "Seed streets and sanitation actors differ in both department and district. This cross-scope negative alone does not independently prove department-only or district-only enforcement.",
+    "Changing existing-session membership is covered by product unit/database regressions, not this public-API observation.",
+    "No active Contract promotion is implied by these additional assertions."
+  ]
+}

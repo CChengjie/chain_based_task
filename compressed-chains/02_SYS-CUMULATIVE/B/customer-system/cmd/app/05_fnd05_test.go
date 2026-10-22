@@ -29,6 +29,25 @@ func TestUnsupportedLanguageFallsBackToSession(t *testing.T) {
 	}
 }
 
+func TestLocaleQueryDoesNotOverrideDefaultLanguage(t *testing.T) {
+	s := &state{}
+	mux := http.NewServeMux()
+	registerFND05(s, mux)
+	for _, path := range []string{
+		"/api/v1/public/help/staff_triage?locale=VI",
+		"/api/v1/public/vocabularies?locale=VI",
+	} {
+		w := httptest.NewRecorder()
+		mux.ServeHTTP(w, httptest.NewRequest(http.MethodGet, path, nil))
+		var result struct {
+			Language string `json:"language"`
+		}
+		if err := json.Unmarshal(w.Body.Bytes(), &result); err != nil || w.Code != 200 || result.Language != "EN" {
+			t.Fatalf("%s: status=%d language=%q err=%v", path, w.Code, result.Language, err)
+		}
+	}
+}
+
 func TestMetricsUseRoutePatternForDynamicAndUnknownPaths(t *testing.T) {
 	s := &state{config: config{MetricsUser: "metrics", MetricsPassword: "secret", MetricsName: "city311"}, requests: map[metricKey]uint64{}}
 	mux := http.NewServeMux()

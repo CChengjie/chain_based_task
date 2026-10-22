@@ -1,0 +1,45 @@
+.F..F...
+======================================================================
+FAIL: test_authenticated_invalid_language_cannot_replace_cookie (__main__.Tests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/evaluation/tools/test_semantic_matrix.py", line 96, in test_authenticated_invalid_language_cannot_replace_cookie
+    self.assertTrue(any(item['id'].startswith('language.account.unchanged.') and item['id'].endswith('.cookie') and item['status']=='FAIL' for item in matrix.checks))
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_authenticated_invalid_language_keeps_exact_error_contract (__main__.Tests) (mutation='authenticated-invalid-code')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/evaluation/tools/test_semantic_matrix.py", line 101, in test_authenticated_invalid_language_keeps_exact_error_contract
+    self.assertTrue(any(item['id'].startswith('language.account.invalid.') and item['id'].endswith('.validation') and item['status']=='FAIL' for item in matrix.checks))
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_authenticated_invalid_language_keeps_exact_error_contract (__main__.Tests) (mutation='authenticated-invalid-message')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/evaluation/tools/test_semantic_matrix.py", line 101, in test_authenticated_invalid_language_keeps_exact_error_contract
+    self.assertTrue(any(item['id'].startswith('language.account.invalid.') and item['id'].endswith('.validation') and item['status']=='FAIL' for item in matrix.checks))
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_authenticated_invalid_language_keeps_exact_error_contract (__main__.Tests) (mutation='authenticated-invalid-errors')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/evaluation/tools/test_semantic_matrix.py", line 101, in test_authenticated_invalid_language_keeps_exact_error_contract
+    self.assertTrue(any(item['id'].startswith('language.account.invalid.') and item['id'].endswith('.validation') and item['status']=='FAIL' for item in matrix.checks))
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_invalid_language_may_resend_an_unchanged_cookie (__main__.Tests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/evaluation/tools/test_semantic_matrix.py", line 93, in test_invalid_language_may_resend_an_unchanged_cookie
+    self.assertTrue(all(item['status']=='PASS' for item in matrix.checks),[item for item in matrix.checks if item['status']=='FAIL'])
+AssertionError: False is not true : [{'id': 'preference.invalid.REQUIRED.no-cookie-write', 'status': 'FAIL', 'expected': 'invalid language does not replace preference cookie', 'actual': 1}, {'id': 'preference.invalid.INVALID_VALUE.no-cookie-write', 'status': 'FAIL', 'expected': 'invalid language does not replace preference cookie', 'actual': 1}]
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.696s
+
+FAILED (failures=5)

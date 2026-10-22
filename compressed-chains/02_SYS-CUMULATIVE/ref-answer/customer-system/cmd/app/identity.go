@@ -34,7 +34,7 @@ func newIdentityClient() *identityClient {
 		staffID:      envOr("OIDC_STAFF_CLIENT_ID", "city311-staff"),
 		publicID:     envOr("OIDC_PUBLIC_CLIENT_ID", "city311-public-client"),
 		clientSecret: os.Getenv("OIDC_CLIENT_SECRET"),
-		httpClient:   &http.Client{Timeout: identityTimeout},
+		httpClient:   sysIdentityHTTPClient(sysIdentityConfiguration{OIDC: sysOIDCConfiguration{IssuerURL: strings.TrimRight(os.Getenv("OIDC_ISSUER_URL"), "/")}, SAML: sysSAMLConfiguration{MetadataURL: os.Getenv("SAML_METADATA_URL")}}),
 	}
 }
 
@@ -122,7 +122,5 @@ func (c *identityClient) token(ctx context.Context, audience, scope string) (int
 }
 
 func identityUnavailable(w http.ResponseWriter) {
-	jsonResponse(w, http.StatusBadGateway, map[string]any{
-		"error": "IDENTITY_PROVIDER_UNAVAILABLE", "retryable": true,
-	})
+	apiError(w, http.StatusServiceUnavailable, "TEMPORARILY_UNAVAILABLE", "identity service is unavailable", true)
 }

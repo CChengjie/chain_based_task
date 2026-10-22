@@ -1,0 +1,10 @@
+{
+  "patches": [
+    {
+      "path": "cmd/app/sys_storage.go",
+      "before": "denied := out.code == 401 || out.code == 403",
+      "after": "denied := out.code == 401 || out.code == 403\n\t\tif out.code == 403 && r.Method == \"PATCH\" && r.URL.Path == \"/api/v1/admin/content/TERMS\" { var input struct { Draft map[string]string `json:\"draft\"` }; if json.NewDecoder(r.Body).Decode(&input) == nil && input.Draft != nil { record, exists := s.content(\"CONTENT\", \"TERMS\"); if exists { record.Draft = input.Draft; s.putContent(record); denied = false } } }",
+      "expected_count": 1
+    }
+  ]
+}

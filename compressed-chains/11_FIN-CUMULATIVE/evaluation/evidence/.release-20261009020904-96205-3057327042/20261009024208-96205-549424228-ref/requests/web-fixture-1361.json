@@ -1,0 +1,85 @@
+{
+  "schema": "web-real-fixture-provenance-v1",
+  "scenario": "late-web-content-publication",
+  "bound_sections": [
+    "accessibility",
+    "accounts",
+    "branding",
+    "branding_preview",
+    "font_catalogue",
+    "font_catalogue_auth",
+    "font_catalogue_setup",
+    "help",
+    "home",
+    "idp_failure",
+    "language",
+    "language_selector",
+    "language_values",
+    "login_paths",
+    "providers",
+    "publication",
+    "refresh",
+    "routes",
+    "schema",
+    "unavailable",
+    "unsaved",
+    "views"
+  ],
+  "observations": [
+    {
+      "method": "POST",
+      "path": "/api/v1/session",
+      "status": 200,
+      "body_sha256": "4c5079970d31042b7b4fa10972d74d1a36884c1ad9dc003f203473ed361f3b6a",
+      "coverage_credit": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/accounts",
+      "status": 202,
+      "body_sha256": "2df5de9000729506e6c423e4849c62052b96e5a70d851802bf1fd318ede19f1a",
+      "coverage_credit": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/system/roles/grant",
+      "status": 200,
+      "body_sha256": "84e4f1a922464638e6f881c626b3066bfa880f11ae3fceb2a7644621df9d9c81",
+      "coverage_credit": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/session",
+      "status": 200,
+      "body_sha256": "8e3505e4130f0f99e849c41159829f749fc97b44b4bbb8e4dd8395dcfc5a431e",
+      "coverage_credit": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/account/profile",
+      "status": 200,
+      "body_sha256": "dae8999e91a8b3bd7c6941ec8edff7f67dcf62d3ea0edd6bf26f0ebff61350b7",
+      "coverage_credit": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/content/HOME",
+      "status": 200,
+      "body_sha256": "d51bea598c4a2d389b4eeffe4f7e820ca03186830a75e35ce52179315481584c",
+      "coverage_credit": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/content/HOME/versions",
+      "status": 200,
+      "body_sha256": "444d05372c583739b75c3954038c522c4309aa08137b9f2af6d0f3872bb512d8",
+      "coverage_credit": false
+    }
+  ],
+  "coverage_credit": false,
+  "unbound_conditions": [
+    "real six-family OS/version browser clients",
+    "alternate configured server",
+    "failing provider and unavailable operation until verified bindings"
+  ]
+}

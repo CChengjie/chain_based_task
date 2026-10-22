@@ -1,0 +1,74 @@
+postgresql-1  | The files belonging to this database system will be owned by user "postgres".
+postgresql-1  | This user must also own the server process.
+postgresql-1  | 
+postgresql-1  | The database cluster will be initialized with locale "en_US.utf8".
+postgresql-1  | The default database encoding has accordingly been set to "UTF8".
+postgresql-1  | The default text search configuration will be set to "english".
+postgresql-1  | 
+postgresql-1  | Data page checksums are disabled.
+postgresql-1  | 
+postgresql-1  | fixing permissions on existing directory /var/lib/postgresql/data ... ok
+postgresql-1  | creating subdirectories ... ok
+postgresql-1  | selecting dynamic shared memory implementation ... posix
+postgresql-1  | selecting default max_connections ... 100
+postgresql-1  | selecting default shared_buffers ... 128MB
+postgresql-1  | selecting default time zone ... UTC
+postgresql-1  | creating configuration files ... ok
+postgresql-1  | running bootstrap script ... ok
+postgresql-1  | sh: locale: not found
+postgresql-1  | 2026-10-14 09:47:24.320 UTC [35] WARNING:  no usable system locales were found
+postgresql-1  | performing post-bootstrap initialization ... ok
+postgresql-1  | syncing data to disk ... ok
+postgresql-1  | 
+postgresql-1  | 
+postgresql-1  | Success. You can now start the database server using:
+postgresql-1  | 
+postgresql-1  |     pg_ctl -D /var/lib/postgresql/data -l logfile start
+postgresql-1  | 
+postgresql-1  | initdb: warning: enabling "trust" authentication for local connections
+postgresql-1  | initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+postgresql-1  | waiting for server to start....2026-10-14 09:47:24.737 UTC [41] LOG:  starting PostgreSQL 16.15 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+postgresql-1  | 2026-10-14 09:47:24.738 UTC [41] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+postgresql-1  | 2026-10-14 09:47:24.742 UTC [44] LOG:  database system was shut down at 2026-10-14 09:47:24 UTC
+application-1  | {"time":"2026-10-14T09:47:28.443696347Z","level":"info","msg":"request_completed","time":"2026-10-14T09:47:28Z","component":"http","event":"request_completed","request_id":"6593a34fa83dcbdea04e01f4936c87d4","method":"GET","path":"/healthz","status":200}
+application-1  | {"time":"2026-10-14T09:47:28.505195805Z","level":"info","msg":"request_completed","time":"2026-10-14T09:47:28Z","component":"http","event":"request_completed","request_id":"00ade9772e747ac73ad36ca5b91686f9","method":"GET","path":"/api/v1/auth/oidc/start","status":302}
+application-1  | {"time":"2026-10-14T09:47:29.627732375Z","level":"info","msg":"request_completed","time":"2026-10-14T09:47:29Z","component":"http","event":"request_completed","request_id":"c9f02fcd19cafe7fecedda0f7e46ffc7","method":"GET","path":"/api/v1/auth/oidc/callback","status":401}
+application-1  | {"time":"2026-10-14T09:47:29.636658791Z","level":"info","msg":"request_completed","time":"2026-10-14T09:47:29Z","component":"http","event":"request_completed","request_id":"c8619956ad3c8bb58884f0dd3e1fece6","method":"GET","path":"/api/v1/session","status":200}
+application-1  | {"time":"2026-10-14T09:47:29.701769708Z","level":"info","msg":"request_completed","time":"2026-10-14T09:47:29Z","component":"http","event":"request_completed","request_id":"082d64495fa4f168301499707daf63af","method":"GET","path":"/api/v1/auth/saml/start","status":302}
+application-1  | {"time":"2026-10-14T09:47:29.723420333Z","level":"info","msg":"request_completed","time":"2026-10-14T09:47:29Z","component":"http","event":"request_completed","request_id":"d1b83faa37fb636d1800b80145e8834c","method":"GET","path":"/api/v1/auth/saml/start","status":302}
+application-1  | {"time":"2026-10-14T09:47:30.183074708Z","level":"info","msg":"request_completed","time":"2026-10-14T09:47:30Z","component":"http","event":"request_completed","request_id":"c33f6b86589bd893cecf15319f3cf33c","method":"POST","path":"/api/v1/auth/saml/callback","status":200}
+application-1  | {"time":"2026-10-14T09:47:30.195491542Z","level":"info","msg":"request_completed","time":"2026-10-14T09:47:30Z","component":"http","event":"request_completed","request_id":"e35e99cb43a0975f96fe0a92ba0cf384","method":"GET","path":"/api/v1/session","status":200}
+application-1  | {"time":"2026-10-14T09:47:30.217651417Z","level":"info","msg":"request_completed","time":"2026-10-14T09:47:30Z","component":"http","event":"request_completed","request_id":"24bba929c5debf7e57c5fc8261f9179f","method":"GET","path":"/api/v1/auth/saml/start","status":302}
+application-1  | {"time":"2026-10-14T09:47:30.236741667Z","level":"info","msg":"request_completed","time":"2026-10-14T09:47:30Z","component":"http","event":"request_completed","request_id":"112bb1920a84cfb57df3847ed092520b","method":"GET","path":"/api/v1/auth/saml/start","status":302}
+application-1  | {"time":"2026-10-14T09:47:30.478816667Z","level":"info","msg":"request_completed","time":"2026-10-14T09:47:30Z","component":"http","event":"request_completed","request_id":"87c518a46c21b37254138105fdb0e54e","method":"POST","path":"/api/v1/auth/saml/callback","status":200}
+application-1  | {"time":"2026-10-14T09:47:30.494621Z","level":"info","msg":"request_completed","time":"2026-10-14T09:47:30Z","component":"http","event":"request_completed","request_id":"ddde03b6b5abf6a096516d2bda0c84d8","method":"GET","path":"/api/v1/session","status":200}
+application-1  | {"time":"2026-10-14T09:47:30.504644917Z","level":"info","msg":"request_completed","time":"2026-10-14T09:47:30Z","component":"http","event":"request_completed","request_id":"3b377abc9c5e2c6bceec7c66cf905b19","method":"GET","path":"/api/v1/session","status":200}
+application-1  | {"time":"2026-10-14T09:47:30.518705208Z","level":"info","msg":"request_completed","time":"2026-10-14T09:47:30Z","component":"http","event":"request_completed","request_id":"abc4d23f3eb2a27fb7e6cf2cc1b3031e","method":"DELETE","path":"/api/v1/session","status":200}
+application-1  | {"time":"2026-10-14T09:47:30.533031708Z","level":"info","msg":"request_completed","time":"2026-10-14T09:47:30Z","component":"http","event":"request_completed","request_id":"1bc6daf74ae5e838f340d8121ad5f959","method":"GET","path":"/api/v1/account/profile","status":401}
+application-1  | {"time":"2026-10-14T09:47:30.545351458Z","level":"info","msg":"request_completed","time":"2026-10-14T09:47:30Z","component":"http","event":"request_completed","request_id":"e86387bec6931d755f2346e5a9004f9b","method":"GET","path":"/api/v1/session","status":200}
+postgresql-1   | 2026-10-14 09:47:24.745 UTC [41] LOG:  database system is ready to accept connections
+postgresql-1   |  done
+postgresql-1   | server started
+postgresql-1   | CREATE DATABASE
+postgresql-1   | 
+postgresql-1   | 
+postgresql-1   | /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+postgresql-1   | 
+postgresql-1   | waiting for server to shut down....2026-10-14 09:47:24.875 UTC [41] LOG:  received fast shutdown request
+postgresql-1   | 2026-10-14 09:47:24.876 UTC [41] LOG:  aborting any active transactions
+postgresql-1   | 2026-10-14 09:47:24.877 UTC [41] LOG:  background worker "logical replication launcher" (PID 47) exited with exit code 1
+postgresql-1   | 2026-10-14 09:47:24.878 UTC [42] LOG:  shutting down
+postgresql-1   | 2026-10-14 09:47:24.880 UTC [42] LOG:  checkpoint starting: shutdown immediate
+postgresql-1   | 2026-10-14 09:47:24.919 UTC [42] LOG:  checkpoint complete: wrote 926 buffers (5.7%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.012 s, sync=0.026 s, total=0.042 s; sync files=301, longest=0.004 s, average=0.001 s; distance=4283 kB, estimate=4283 kB; lsn=0/1925D10, redo lsn=0/1925D10
+postgresql-1   | 2026-10-14 09:47:24.923 UTC [41] LOG:  database system is shut down
+postgresql-1   |  done
+postgresql-1   | server stopped
+postgresql-1   | 
+postgresql-1   | PostgreSQL init process complete; ready for start up.
+postgresql-1   | 
+postgresql-1   | 2026-10-14 09:47:24.995 UTC [1] LOG:  starting PostgreSQL 16.15 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+postgresql-1   | 2026-10-14 09:47:24.995 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+postgresql-1   | 2026-10-14 09:47:24.996 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+postgresql-1   | 2026-10-14 09:47:24.998 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+postgresql-1   | 2026-10-14 09:47:25.001 UTC [57] LOG:  database system was shut down at 2026-10-14 09:47:24 UTC
+postgresql-1   | 2026-10-14 09:47:25.004 UTC [1] LOG:  database system is ready to accept connections

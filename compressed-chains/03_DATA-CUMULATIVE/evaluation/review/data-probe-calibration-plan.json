@@ -1,0 +1,266 @@
+{
+  "schema": "data-probe-calibration-plan-v1",
+  "probe_sha256": "fec49d3b271faab3c71023e7eb610c35458e7345854c01b661f2f9789ebb91fb",
+  "status": "NOT_EXECUTED",
+  "certification": "No active Contract can be inferred from this plan or observer unit tests.",
+  "execution_protocol": "Create an isolated candidate copy per semantic mutation, retain unmodified positive reference and current evaluator hashes, run the fixed named group, keep source/binary/probe/receipt hashes and resource cleanup. A compile error, fixture error, blocked prerequisite or missing observation is not a detected defect.",
+  "mutants": [
+    {
+      "id": "gateway.csrf",
+      "group": "gateway",
+      "target_check_ids": [
+        "gateway.csrf.missing",
+        "gateway.csrf.invalid",
+        "gateway.csrf.cross-session"
+      ],
+      "mutation": "Skip the session CSRF guard only in an isolated copied candidate; send the ordinary profile PATCH requests.",
+      "expected_detection": "Every missing, invalid and cross-session token is rejected and the profile remains unchanged.",
+      "positive_evidence": null,
+      "negative_evidence": null,
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": "gateway.version",
+      "group": "gateway",
+      "target_check_ids": [
+        "gateway.version.stale",
+        "gateway.version.current-value",
+        "gateway.version.stale-unchanged"
+      ],
+      "mutation": "Accept a stale If-Match in an isolated copied candidate.",
+      "expected_detection": "A stale update is rejected with current_version and cannot change the stored profile.",
+      "positive_evidence": null,
+      "negative_evidence": null,
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": "models.metadata",
+      "group": "gateway",
+      "target_check_ids": [
+        "gateway.models.fields.account.1",
+        "gateway.models.fields.account.2"
+      ],
+      "mutation": "Omit the unique flag or emit an invalid field type in model discovery.",
+      "expected_detection": "The narrow field metadata checks fail; an unknown JSON representation remains an adapter gap.",
+      "positive_evidence": null,
+      "negative_evidence": null,
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": "lists.operators",
+      "group": "lists",
+      "target_check_ids": [
+        "lists.matrix.audit.truth.1",
+        "lists.matrix.receipts.truth.1"
+      ],
+      "mutation": "Implement ne as eq or parse an escaped comma as an in separator.",
+      "expected_detection": "Independent expected result sets disagree with returned records.",
+      "positive_evidence": null,
+      "negative_evidence": null,
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": "lists.pagination",
+      "group": "lists",
+      "target_check_ids": [
+        "lists.matrix.receipts.all-pages.1"
+      ],
+      "mutation": "Repeat or skip the last record on the next page.",
+      "expected_detection": "Complete bounded traversal differs from the immutable cohort or repeats an identity.",
+      "positive_evidence": null,
+      "negative_evidence": null,
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": "events.persistence",
+      "group": "events",
+      "target_check_ids": [
+        "events.restart-retains-log"
+      ],
+      "mutation": "Keep event rows only in memory in a temporary candidate.",
+      "expected_detection": "Restart changes the same-cursor logical event records.",
+      "positive_evidence": null,
+      "negative_evidence": null,
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": "sink.authentication",
+      "group": "sink",
+      "target_check_ids": [
+        "sink.wrong-signature",
+        "sink.body-tamper",
+        "sink.auth-failure-no-receipt"
+      ],
+      "mutation": "Bypass HMAC validation or parse/reencode before HMAC.",
+      "expected_detection": "An altered body/signature cannot be accepted or retain an unauthenticated receipt.",
+      "positive_evidence": null,
+      "negative_evidence": null,
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": "sink.replay",
+      "group": "sink",
+      "target_check_ids": [
+        "sink.replay-no-duplicate",
+        "sink.replay-after-restart"
+      ],
+      "mutation": "Do not persist the sink/message replay key.",
+      "expected_detection": "Replay creates a duplicate or loses the original outcome after restart.",
+      "positive_evidence": null,
+      "negative_evidence": null,
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": "export.order",
+      "group": "integration",
+      "target_check_ids": [
+        "integration.accounts.all-pages.1",
+        "integration.accounts.all-pages.2"
+      ],
+      "mutation": "Return IDs descending or duplicate one page boundary.",
+      "expected_detection": "Full enumeration must be strictly ID-ascending and exact-once.",
+      "positive_evidence": null,
+      "negative_evidence": null,
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": "export.snapshot",
+      "group": "integration",
+      "target_check_ids": [
+        "integration.snapshot.excludes-new",
+        "integration.snapshot.preserves-old-values.1"
+      ],
+      "mutation": "Re-read current account records for each page instead of the captured snapshot.",
+      "expected_detection": "After an ordinary account update/create, later pages retain prior values and exclude the new record.",
+      "positive_evidence": null,
+      "negative_evidence": null,
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": "export.lifetime",
+      "group": "integration",
+      "target_check_ids": [
+        "integration.token.expired",
+        "integration.token.expired-before-revoked"
+      ],
+      "mutation": "Omit expiry validation in a temporary candidate.",
+      "expected_detection": "The original real 300-second City token becomes INVALID_TOKEN, including after client revocation.",
+      "positive_evidence": null,
+      "negative_evidence": null,
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": "export.rate",
+      "group": "integration",
+      "target_check_ids": [
+        "integration.rate.threshold",
+        "integration.rate.retry-after",
+        "integration.rate.recovers"
+      ],
+      "mutation": "Disable rate limiting or fail to clear its window.",
+      "expected_detection": "The first 60 requests succeed, request 61 is 429 with whole-second Retry-After, then real-time capacity recovers.",
+      "positive_evidence": null,
+      "negative_evidence": null,
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": "import.atomicity",
+      "group": "import",
+      "target_check_ids": [
+        "import.invalid.atomic-state.1",
+        "import.invalid.atomic-state.2",
+        "import.invalid.atomic-state.3"
+      ],
+      "mutation": "Commit an earlier record before validating the next invalid record.",
+      "expected_detection": "The complete exported account state remains byte-for-byte unchanged after failed input.",
+      "positive_evidence": null,
+      "negative_evidence": null,
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": "import.convergence",
+      "group": "import",
+      "target_check_ids": [
+        "import.repeat.state.1",
+        "import.repeat.state.2",
+        "import.update.same-key.1"
+      ],
+      "mutation": "Create a second account for a repeated or case-varied email key.",
+      "expected_detection": "The same account identity is retained without a duplicate.",
+      "positive_evidence": null,
+      "negative_evidence": null,
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": "import.account_authority",
+      "group": "import",
+      "target_check_ids": [
+        "import.first.account.2",
+        "import.credential.no-seed-password",
+        "import.credential.first-login"
+      ],
+      "mutation": "Give imported residents a staff role or a usable seed password.",
+      "expected_detection": "The imported resident lacks staff authority and obtains its first credential through actual reset mail.",
+      "positive_evidence": null,
+      "negative_evidence": null,
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": "cli.errors",
+      "group": "cli",
+      "target_check_ids": [
+        "cli.import.invalid.exit.1",
+        "cli.import.invalid.diagnostic"
+      ],
+      "mutation": "Exit zero after an invalid import or print no product diagnostic while Compose still emits progress.",
+      "expected_detection": "Product exit/stdout/stderr are observed independently from Compose control output.",
+      "positive_evidence": null,
+      "negative_evidence": null,
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": "import.envelope-submitted-count",
+      "group": "import",
+      "target_check_ids": [
+        "import.semantic.import.audit.envelope.model",
+        "import.semantic.import.audit.envelope.missing-model",
+        "import.semantic.import.audit.envelope.extra"
+      ],
+      "mutation": "Restore deriving the submitted row count from validation results that return zero before reading records in a rejected envelope.",
+      "source_mutation": {
+        "path": "cmd/app/data_imports.go",
+        "before": "rows, _, issue := decodeResidentImportState(s, op.Document)\n\t\tcount := op.RecordCount",
+        "after": "rows, count, issue := decodeResidentImportState(s, op.Document)\n\t\top.RecordCount = count"
+      },
+      "expected_detection": "All three 202-accepted invalid envelopes contain two independent submitted records; their terminal audits must report submitted count 2, FAILED outcome, the initiating actor and instant.",
+      "execution_requirement": "Run full import probe with real isolated City identity and SMTP fixtures; missing fixtures, compile failure, missing or blocked checks never count as detection.",
+      "positive_evidence": null,
+      "negative_evidence": null,
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": "docs.profile-field-type",
+      "group": "gateway",
+      "target_check_ids": [
+        "gateway.extra.docs.observed-representations"
+      ],
+      "mutation": "Change only the delivered profile response schema display_name type from string to integer while the real handler still returns text.",
+      "expected_detection": "Independent actual response/schema comparison fails at the nested profile property.",
+      "executor": "tools/calibrate_data_discovery.py",
+      "positive_evidence": null,
+      "negative_evidence": null,
+      "status": "NOT_EXECUTED"
+    }
+  ],
+  "observer_compatibility_tests": {
+    "path": "tools/test_data_probe.py",
+    "kind": "observer regression only; not candidate calibration",
+    "observed": "14 tests PASS",
+    "representations": [
+      "fields list with field_name/field_type/is_required/is_unique",
+      "attributes dictionary keyed by field name",
+      "nullable federation login_identifier and resident/staff export fields"
+    ],
+    "remaining": "Alternative actual product implementation and storage-layout runs are not yet executed."
+  }
+}

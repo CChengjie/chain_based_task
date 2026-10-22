@@ -1,0 +1,42 @@
+{
+  "results": [
+    {
+      "log": "postgresql-full-test.log",
+      "command": [
+        "go",
+        "test",
+        "./...",
+        "-count=1",
+        "-v"
+      ],
+      "exit_code": 1,
+      "seconds": 0.919,
+      "pass_count": 0,
+      "skipped": [],
+      "failed": [],
+      "sha256": "97691eca62d648b65c9f81f51937b9793b8c9dee4da807c49595d7d9f874df39"
+    }
+  ],
+  "cleanup": [
+    {
+      "kind": "container",
+      "name": "sys-authz-0b3f8d3e81-mail",
+      "exit_code": 0
+    },
+    {
+      "kind": "container",
+      "name": "sys-authz-0b3f8d3e81-postgresql",
+      "exit_code": 0
+    },
+    {
+      "kind": "volume",
+      "name": "sys-authz-0b3f8d3e81-build-cache",
+      "exit_code": 0
+    },
+    {
+      "kind": "network",
+      "name": "sys-authz-0b3f8d3e81-network",
+      "exit_code": 0
+    }
+  ]
+}

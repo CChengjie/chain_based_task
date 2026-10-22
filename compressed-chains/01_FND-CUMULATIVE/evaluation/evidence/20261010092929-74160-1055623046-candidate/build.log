@@ -1,0 +1,92 @@
+ Image c311-eval-20261010092929-74160-1055623046-candidate-application Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 830B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.54kB done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/golang:1.23-alpine
+#3 ...
+
+#4 [internal] load metadata for docker.io/library/alpine:3.20
+#4 DONE 0.3s
+
+#5 [build 1/5] FROM docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f
+#5 resolve docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f 0.0s done
+#5 DONE 0.0s
+
+#6 [stage-1 1/2] FROM docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+#6 resolve docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc 0.0s done
+#6 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/golang:1.23-alpine
+#3 DONE 0.3s
+
+#7 [internal] load .dockerignore
+#7 transferring context: 2B done
+#7 DONE 0.0s
+
+#8 [internal] load build context
+#8 transferring context: 4.20kB done
+#8 DONE 0.0s
+
+#9 [build 2/5] WORKDIR /src
+#9 CACHED
+
+#10 [build 3/5] COPY go.mod ./
+#10 CACHED
+
+#11 [build 3/5] COPY go.mod ./
+#11 CACHED
+
+#12 [build 4/5] COPY . .
+#12 DONE 0.1s
+
+#13 [build 5/5] RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w -X main.buildVersion=city311-development" -o /out/c311-ref-stage ./cmd/app
+#13 0.423 go: downloading github.com/jackc/pgx/v5 v5.7.2
+#13 3.496 go: downloading github.com/jackc/pgservicefile v0.0.0-20240606120523-5a60cdf6a761
+#13 3.496 go: downloading golang.org/x/crypto v0.31.0
+#13 3.496 go: downloading golang.org/x/text v0.21.0
+#13 3.496 go: downloading github.com/jackc/pgpassfile v1.0.0
+#13 3.500 go: downloading github.com/jackc/puddle/v2 v2.2.2
+#13 ...
+
+#6 [stage-1 1/2] FROM docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+#6 CACHED
+
+#13 [build 5/5] RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w -X main.buildVersion=city311-development" -o /out/c311-ref-stage ./cmd/app
+#13 5.173 go: downloading golang.org/x/sync v0.10.0
+#13 DONE 28.4s
+
+#14 [stage-1 2/2] COPY --from=build /out/c311-ref-stage /usr/local/bin/c311-ref-stage
+#14 CACHED
+
+#15 exporting to image
+#15 exporting layers done
+#15 exporting manifest sha256:a76d1dd3eb4de2e9ae4929a3f2881b0ce3d0399fe47d58d86edb93c57e31a799 0.0s done
+#15 exporting config sha256:8efb7a7ad984e84c27bd04e2b0b2666a978010a470c9ff2b381c5214f9e87acf done
+#15 exporting attestation manifest sha256:3fb5629a36d3b38b05ede501da04c078d323bbff31a317a452f57f91f3b7fec3 0.0s done
+#15 exporting manifest list sha256:2cccd4dae89321dc0eb3395fcb823cc43b9b384fc133337a608ad20e020a1c8a 0.0s done
+#15 naming to docker.io/library/c311-eval-20261010092929-74160-1055623046-candidate-application:latest done
+#15 unpacking to docker.io/library/c311-eval-20261010092929-74160-1055623046-candidate-application:latest done
+#15 DONE 0.1s
+
+#16 resolving provenance for metadata file
+#16 DONE 0.1s
+ Image c311-eval-20261010092929-74160-1055623046-candidate-application Built 
+ Network c311-eval-20261010092929-74160-1055623046-candidate-default Creating 
+ Network c311-eval-20261010092929-74160-1055623046-candidate-default Created 
+ Volume c311-eval-20261010092929-74160-1055623046-candidate_city311-db Creating 
+ Volume c311-eval-20261010092929-74160-1055623046-candidate_city311-db Created 
+ Container c311-eval-20261010092929-74160-1055623046-candidate-postgresql-1 Creating 
+ Container c311-eval-20261010092929-74160-1055623046-candidate-postgresql-1 Created 
+ Container c311-eval-20261010092929-74160-1055623046-candidate-application-1 Creating 
+ Container c311-eval-20261010092929-74160-1055623046-candidate-application-1 Created 
+ Container c311-eval-20261010092929-74160-1055623046-candidate-postgresql-1 Starting 
+ Container c311-eval-20261010092929-74160-1055623046-candidate-postgresql-1 Started 
+ Container c311-eval-20261010092929-74160-1055623046-candidate-postgresql-1 Waiting 
+ Container c311-eval-20261010092929-74160-1055623046-candidate-postgresql-1 Healthy 
+ Container c311-eval-20261010092929-74160-1055623046-candidate-application-1 Starting 
+ Container c311-eval-20261010092929-74160-1055623046-candidate-application-1 Started 

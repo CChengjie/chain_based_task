@@ -1,0 +1,68 @@
+ Image c311-fnd-independent-w71si0ws-application Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 793B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 387B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/golang:1.23
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 60B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 77.51kB done
+#5 DONE 0.0s
+
+#6 [source 1/5] FROM docker.io/library/golang:1.23@sha256:60deed95d3888cc5e4d9ff8a10c54e5edc008c6ae3fba6187be6fb592e19e8c0
+#6 resolve docker.io/library/golang:1.23@sha256:60deed95d3888cc5e4d9ff8a10c54e5edc008c6ae3fba6187be6fb592e19e8c0 0.0s done
+#6 DONE 0.1s
+
+#7 [source 2/5] WORKDIR /src
+#7 DONE 0.2s
+
+#8 [source 3/5] COPY go.mod go.sum ./
+#8 DONE 0.0s
+
+#9 [source 4/5] RUN go mod download
+#9 DONE 2.6s
+
+#10 [source 5/5] COPY . .
+#10 DONE 0.0s
+
+#11 [build 1/1] RUN CGO_ENABLED=0 go build -trimpath -ldflags "-s -w -X main.buildVersion=C311-REF-FND" -o /city311 .
+#11 DONE 5.1s
+
+#12 [stage-2 1/1] COPY --from=build /city311 /city311
+#12 DONE 0.0s
+
+#13 exporting to image
+#13 exporting layers
+#13 exporting layers 0.2s done
+#13 exporting manifest sha256:9e234590f1753833bccd0ee2a9238d67d8ed6de4bcdbba77c7d026455a2f236a done
+#13 exporting config sha256:b17857ec4d22bfc59f66161ac2d085663aa11b34c00aa98cbdf0a9ec3975b2ab done
+#13 exporting attestation manifest sha256:340383921b06fc68c1e59970057a69c842950add88ce1fe50c9574c56e7426db done
+#13 exporting manifest list sha256:a743b50c0bbf250cc462babd76357ae23e2637b7e40760c9b655675b592ea319 done
+#13 naming to docker.io/library/c311-fnd-independent-w71si0ws-application:latest done
+#13 unpacking to docker.io/library/c311-fnd-independent-w71si0ws-application:latest 0.0s done
+#13 DONE 0.2s
+
+#14 resolving provenance for metadata file
+#14 DONE 0.0s
+ Image c311-fnd-independent-w71si0ws-application Built 
+ Network c311-fnd-independent-w71si0ws_default Creating 
+ Network c311-fnd-independent-w71si0ws_default Created 
+ Volume c311-fnd-independent-w71si0ws_postgres_data Creating 
+ Volume c311-fnd-independent-w71si0ws_postgres_data Created 
+ Container c311-fnd-independent-w71si0ws-postgresql-1 Creating 
+ Container c311-fnd-independent-w71si0ws-application-1 Creating 
+ Container c311-fnd-independent-w71si0ws-application-1 Created 
+ Container c311-fnd-independent-w71si0ws-postgresql-1 Created 
+ Container c311-fnd-independent-w71si0ws-postgresql-1 Starting 
+ Container c311-fnd-independent-w71si0ws-application-1 Starting 
+ Container c311-fnd-independent-w71si0ws-postgresql-1 Started 
+Error response from daemon: failed to set up container networking: driver failed programming external connectivity on endpoint c311-fnd-independent-w71si0ws-application-1 (bad577dc228f97799c1a8bd41338b3c512f16b4eec838a70c11ef78afd168ac2): Bind for 127.0.0.1:18080 failed: port is already allocated

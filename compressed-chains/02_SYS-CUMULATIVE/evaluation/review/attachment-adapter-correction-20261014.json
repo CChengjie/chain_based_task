@@ -1,0 +1,38 @@
+{
+  "files": {
+    "runtime/attachment_receipts.py": "24861a98ade6a473ed21f364dfc23a25593462b6a83f6bae809fb7ecea2e3894",
+    "tools/test_attachment_receipts.py": "c48d8c31c1439c8e050b365d20b62010052a0619a3bddbc53662f5d10e41a79d",
+    "tools/calibrate_attachment_receipts.py": "16dedc5b74d4d62dbe65317fcafaf2c547adf55578c44af86f2dffdc601e8530",
+    "tools/certify_attachment_receipts.py": "f07ef1a37b41ac8a9013bc4d39d2672969461a6c2fb36591670c620d35902260",
+    "tools/test_attachment_certification.py": "87dfd2874d982afac947b7a88552f44f198b17f7b97f3f15a125441016857ae7"
+  },
+  "candidate_tree_sha256": "a97080adb3a133fefbabe4a6c001db9c3f1b1b9f31fdd2895135637f49f4a016",
+  "before": {
+    "tests": 10,
+    "failures": 14
+  },
+  "fixed": [
+    "accepted metadata aliases are compared by declared binding, not banned by key",
+    "denial metadata binds actual issued ID/random filename/declared expiry; isolated size/media_type and ordinary error messages do not prove disclosure",
+    "private token and file UTF8/base64 sentinels are checked in decoded JSON keys and values, including nested escaped strings"
+  ],
+  "private_evidence": "content sentinels remain only in issued object; outcome receipts contain no token/content",
+  "calibration_variants": [
+    "positive",
+    "positive-alternate-route",
+    "positive-alternate-metadata",
+    "wrong-owner",
+    "anonymous-requires-session",
+    "wrong-ttl-early"
+  ],
+  "docker_started": false,
+  "attachment-adapter-correction-final-20261014.log": {
+    "passed": true
+  },
+  "attachment-certifier-correction-final-20261014.log": {
+    "passed": true
+  },
+  "attachment-long-boundary-regression-20261014.log": {
+    "passed": true
+  }
+}

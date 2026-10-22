@@ -1,0 +1,3863 @@
+{
+  "schema": "data-configuration-cases-v1",
+  "cases": [
+    {
+      "id": "data-config-gateway-sink-secret-invalid-missing",
+      "stage": "data-configuration",
+      "scope": "current",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "startup_variant",
+          "service": "application",
+          "environment": {
+            "GATEWAY_SINK_SECRET": null
+          },
+          "expect_exit": "nonzero",
+          "assertions": [
+            {
+              "id": "data-config-gateway-sink-secret-invalid-missing.syntax",
+              "type": "process",
+              "contract": "exact",
+              "hard": false,
+              "source": {
+                "kind": "process"
+              },
+              "matcher": {
+                "exit": "nonzero",
+                "listener": "closed"
+              },
+              "rule": "DATA 3.1[GATEWAY_SINK_SECRET]: missing must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+              "workorder_refs": [
+                {
+                  "task_id": "03_DATA-CUMULATIVE",
+                  "provisions": [
+                    "3.1[GATEWAY_SINK_SECRET]",
+                    "3.2",
+                    "3.3",
+                    "3.4",
+                    "2.12"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "data-config-gateway-sink-secret-invalid-missing.rejection",
+              "type": "process",
+              "contract": "exact",
+              "hard": false,
+              "source": {
+                "kind": "process"
+              },
+              "matcher": {
+                "exit": "nonzero",
+                "listener": "closed"
+              },
+              "rule": "DATA 3.1[GATEWAY_SINK_SECRET]: missing must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+              "workorder_refs": [
+                {
+                  "task_id": "03_DATA-CUMULATIVE",
+                  "provisions": [
+                    "3.1[GATEWAY_SINK_SECRET]",
+                    "3.2",
+                    "3.3",
+                    "3.4",
+                    "2.12"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "log_json",
+          "service": "application",
+          "assertions": [
+            {
+              "id": "data-config-gateway-sink-secret-invalid-missing.diagnostic",
+              "type": "json",
+              "contract": "exact",
+              "hard": false,
+              "source": {
+                "kind": "application_log"
+              },
+              "matcher": {
+                "predicate": ".level==\"error\" and .component==\"bootstrap\" and .event==\"config_invalid\" and .input==\"GATEWAY_SINK_SECRET\"",
+                "json_document_count": 1
+              },
+              "rule": "DATA 3.1[GATEWAY_SINK_SECRET]: missing must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+              "workorder_refs": [
+                {
+                  "task_id": "03_DATA-CUMULATIVE",
+                  "provisions": [
+                    "3.1[GATEWAY_SINK_SECRET]",
+                    "3.2",
+                    "3.3",
+                    "3.4",
+                    "2.12"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "data-config-gateway-sink-secret-invalid-missing.secrecy",
+              "type": "json",
+              "contract": "exact",
+              "hard": false,
+              "source": {
+                "kind": "application_log"
+              },
+              "matcher": {
+                "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + []) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; if ($secret|length)>=8 then contains($secret) else .==$secret end))",
+                "expect": "absent"
+              },
+              "rule": "DATA 3.1[GATEWAY_SINK_SECRET]: missing must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+              "workorder_refs": [
+                {
+                  "task_id": "03_DATA-CUMULATIVE",
+                  "provisions": [
+                    "3.1[GATEWAY_SINK_SECRET]",
+                    "3.2",
+                    "3.3",
+                    "3.4",
+                    "2.12"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "data-config-gateway-sink-secret-invalid-empty",
+      "stage": "data-configuration",
+      "scope": "current",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "startup_variant",
+          "service": "application",
+          "environment": {
+            "GATEWAY_SINK_SECRET": ""
+          },
+          "expect_exit": "nonzero",
+          "assertions": [
+            {
+              "id": "data-config-gateway-sink-secret-invalid-empty.syntax",
+              "type": "process",
+              "contract": "exact",
+              "hard": false,
+              "source": {
+                "kind": "process"
+              },
+              "matcher": {
+                "exit": "nonzero",
+                "listener": "closed"
+              },
+              "rule": "DATA 3.1[GATEWAY_SINK_SECRET]: empty must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+              "workorder_refs": [
+                {
+                  "task_id": "03_DATA-CUMULATIVE",
+                  "provisions": [
+                    "3.1[GATEWAY_SINK_SECRET]",
+                    "3.2",
+                    "3.3",
+                    "3.4",
+                    "2.12"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "data-config-gateway-sink-secret-invalid-empty.rejection",
+              "type": "process",
+              "contract": "exact",
+              "hard": false,
+              "source": {
+                "kind": "process"
+              },
+              "matcher": {
+                "exit": "nonzero",
+                "listener": "closed"
+              },
+              "rule": "DATA 3.1[GATEWAY_SINK_SECRET]: empty must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+              "workorder_refs": [
+                {
+                  "task_id": "03_DATA-CUMULATIVE",
+                  "provisions": [
+                    "3.1[GATEWAY_SINK_SECRET]",
+                    "3.2",
+                    "3.3",
+                    "3.4",
+                    "2.12"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "log_json",
+          "service": "application",
+          "assertions": [
+            {
+              "id": "data-config-gateway-sink-secret-invalid-empty.diagnostic",
+              "type": "json",
+              "contract": "exact",
+              "hard": false,
+              "source": {
+                "kind": "application_log"
+              },
+              "matcher": {
+                "predicate": ".level==\"error\" and .component==\"bootstrap\" and .event==\"config_invalid\" and .input==\"GATEWAY_SINK_SECRET\"",
+                "json_document_count": 1
+              },
+              "rule": "DATA 3.1[GATEWAY_SINK_SECRET]: empty must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+              "workorder_refs": [
+                {
+                  "task_id": "03_DATA-CUMULATIVE",
+                  "provisions": [
+                    "3.1[GATEWAY_SINK_SECRET]",
+                    "3.2",
+                    "3.3",
+                    "3.4",
+                    "2.12"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "data-config-gateway-sink-secret-invalid-empty.secrecy",
+              "type": "json",
+              "contract": "exact",
+              "hard": false,
+              "source": {
+                "kind": "application_log"
+              },
+              "matcher": {
+                "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + []) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; if ($secret|length)>=8 then contains($secret) else .==$secret end))",
+                "expect": "absent"
+              },
+              "rule": "DATA 3.1[GATEWAY_SINK_SECRET]: empty must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+              "workorder_refs": [
+                {
+                  "task_id": "03_DATA-CUMULATIVE",
+                  "provisions": [
+                    "3.1[GATEWAY_SINK_SECRET]",
+                    "3.2",
+                    "3.3",
+                    "3.4",
+                    "2.12"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "data-config-gateway-sink-secret-invalid-one-character",
+      "stage": "data-configuration",
+      "scope": "current",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "startup_variant",
+          "service": "application",
+          "environment": {
+            "GATEWAY_SINK_SECRET": "x"
+          },
+          "expect_exit": "nonzero",
+          "assertions": [
+            {
+              "id": "data-config-gateway-sink-secret-invalid-one-character.syntax",
+              "type": "process",
+              "contract": "exact",
+              "hard": false,
+              "source": {
+                "kind": "process"
+              },
+              "matcher": {
+                "exit": "nonzero",
+                "listener": "closed"
+              },
+              "rule": "DATA 3.1[GATEWAY_SINK_SECRET]: one-character must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+              "workorder_refs": [
+                {
+                  "task_id": "03_DATA-CUMULATIVE",
+                  "provisions": [
+                    "3.1[GATEWAY_SINK_SECRET]",
+                    "3.2",
+                    "3.3",
+                    "3.4",
+                    "2.12"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "data-config-gateway-sink-secret-invalid-one-character.rejection",
+              "type": "process",
+              "contract": "exact",
+              "hard": false,
+              "source": {
+                "kind": "process"
+              },
+              "matcher": {
+                "exit": "nonzero",
+                "listener": "closed"
+              },
+              "rule": "DATA 3.1[GATEWAY_SINK_SECRET]: one-character must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+              "workorder_refs": [
+                {
+                  "task_id": "03_DATA-CUMULATIVE",
+                  "provisions": [
+                    "3.1[GATEWAY_SINK_SECRET]",
+                    "3.2",
+                    "3.3",
+                    "3.4",
+                    "2.12"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "log_json",
+          "service": "application",
+          "assertions": [
+            {
+              "id": "data-config-gateway-sink-secret-invalid-one-character.diagnostic",
+              "type": "json",
+              "contract": "exact",
+              "hard": false,
+              "source": {
+                "kind": "application_log"
+              },
+              "matcher": {
+                "predicate": ".level==\"error\" and .component==\"bootstrap\" and .event==\"config_invalid\" and .input==\"GATEWAY_SINK_SECRET\"",
+                "json_document_count": 1
+              },
+              "rule": "DATA 3.1[GATEWAY_SINK_SECRET]: one-character must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+              "workorder_refs": [
+                {
+                  "task_id": "03_DATA-CUMULATIVE",
+                  "provisions": [
+                    "3.1[GATEWAY_SINK_SECRET]",
+                    "3.2",
+                    "3.3",
+                    "3.4",
+                    "2.12"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "data-config-gateway-sink-secret-invalid-one-character.secrecy",
+              "type": "json",
+              "contract": "exact",
+              "hard": false,
+              "source": {
+                "kind": "application_log"
+              },
+              "matcher": {
+                "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + [\"x\"]) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; if ($secret|length)>=8 then contains($secret) else .==$secret end))",
+                "expect": "absent"
+              },
+              "rule": "DATA 3.1[GATEWAY_SINK_SECRET]: one-character must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+              "workorder_refs": [
+                {
+                  "task_id": "03_DATA-CUMULATIVE",
+                  "provisions": [
+                    "3.1[GATEWAY_SINK_SECRET]",
+                    "3.2",
+                    "3.3",
+                    "3.4",
+                    "2.12"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "data-config-gateway-sink-secret-invalid-31-ascii",
+      "stage": "data-configuration",
+      "scope": "current",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "startup_variant",
+          "service": "application",
+          "environment": {
+            "GATEWAY_SINK_SECRET": "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS"
+          },
+          "expect_exit": "nonzero",
+          "assertions": [
+            {
+              "id": "data-config-gateway-sink-secret-invalid-31-ascii.syntax",
+              "type": "process",
+              "contract": "exact",
+              "hard": false,
+              "source": {
+                "kind": "process"
+              },
+              "matcher": {
+                "exit": "nonzero",
+                "listener": "closed"
+              },
+              "rule": "DATA 3.1[GATEWAY_SINK_SECRET]: 31-ascii must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+              "workorder_refs": [
+                {
+                  "task_id": "03_DATA-CUMULATIVE",
+                  "provisions": [
+                    "3.1[GATEWAY_SINK_SECRET]",
+                    "3.2",
+                    "3.3",
+                    "3.4",
+                    "2.12"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "data-config-gateway-sink-secret-invalid-31-ascii.rejection",
+              "type": "process",
+              "contract": "exact",
+              "hard": false,
+              "source": {
+                "kind": "process"
+              },
+              "matcher": {
+                "exit": "nonzero",
+                "listener": "closed"
+              },
+              "rule": "DATA 3.1[GATEWAY_SINK_SECRET]: 31-ascii must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+              "workorder_refs": [
+                {
+                  "task_id": "03_DATA-CUMULATIVE",
+                  "provisions": [
+                    "3.1[GATEWAY_SINK_SECRET]",
+                    "3.2",
+                    "3.3",
+                    "3.4",
+                    "2.12"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "log_json",
+          "service": "application",
+          "assertions": [
+            {
+              "id": "data-config-gateway-sink-secret-invalid-31-ascii.diagnostic",
+              "type": "json",
+              "contract": "exact",
+              "hard": false,
+              "source": {
+                "kind": "application_log"
+              },
+              "matcher": {
+                "predicate": ".level==\"error\" and .component==\"bootstrap\" and .event==\"config_invalid\" and .input==\"GATEWAY_SINK_SECRET\"",
+                "json_document_count": 1
+              },
+              "rule": "DATA 3.1[GATEWAY_SINK_SECRET]: 31-ascii must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+              "workorder_refs": [
+                {
+                  "task_id": "03_DATA-CUMULATIVE",
+                  "provisions": [
+                    "3.1[GATEWAY_SINK_SECRET]",
+                    "3.2",
+                    "3.3",
+                    "3.4",
+                    "2.12"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "data-config-gateway-sink-secret-invalid-31-ascii.secrecy",
+              "type": "json",
+              "contract": "exact",
+              "hard": false,
+              "source": {
+                "kind": "application_log"
+              },
+              "matcher": {
+                "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + [\"SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS\"]) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; if ($secret|length)>=8 then contains($secret) else .==$secret end))",
+                "expect": "absent"
+              },
+              "rule": "DATA 3.1[GATEWAY_SINK_SECRET]: 31-ascii must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+              "workorder_refs": [
+                {
+                  "task_id": "03_DATA-CUMULATIVE",
+                  "provisions": [
+                    "3.1[GATEWAY_SINK_SECRET]",
+                    "3.2",
+                    "3.3",
+                    "3.4",
+                    "2.12"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "data-config-gateway-sink-secret-invalid-31-unicode",
+      "stage": "data-configuration",
+      "scope": "current",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "startup_variant",
+          "service": "application",
+          "environment": {
+            "GATEWAY_SINK_SECRET": "密密密密密密密密密密密密密密密密密密密密密密密密密密密密密密密"
+          },
+          "expect_exit": "nonzero",
+          "assertions": [
+            {
+              "id": "data-config-gateway-sink-secret-invalid-31-unicode.syntax",
+              "type": "process",
+              "contract": "exact",
+              "hard": false,
+              "source": {
+                "kind": "process"
+              },
+              "matcher": {
+                "exit": "nonzero",
+                "listener": "closed"
+              },
+              "rule": "DATA 3.1[GATEWAY_SINK_SECRET]: 31-unicode must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+              "workorder_refs": [
+                {
+                  "task_id": "03_DATA-CUMULATIVE",
+                  "provisions": [
+                    "3.1[GATEWAY_SINK_SECRET]",
+                    "3.2",
+                    "3.3",
+                    "3.4",
+                    "2.12"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "data-config-gateway-sink-secret-invalid-31-unicode.rejection",
+              "type": "process",
+              "contract": "exact",
+              "hard": false,
+              "source": {
+                "kind": "process"
+              },
+              "matcher": {
+                "exit": "nonzero",
+                "listener": "closed"
+              },
+              "rule": "DATA 3.1[GATEWAY_SINK_SECRET]: 31-unicode must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+              "workorder_refs": [
+                {
+                  "task_id": "03_DATA-CUMULATIVE",
+                  "provisions": [
+                    "3.1[GATEWAY_SINK_SECRET]",
+                    "3.2",
+                    "3.3",
+                    "3.4",
+                    "2.12"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "log_json",
+          "service": "application",
+          "assertions": [
+            {
+              "id": "data-config-gateway-sink-secret-invalid-31-unicode.diagnostic",
+              "type": "json",
+              "contract": "exact",
+              "hard": false,
+              "source": {
+                "kind": "application_log"
+              },
+              "matcher": {
+                "predicate": ".level==\"error\" and .component==\"bootstrap\" and .event==\"config_invalid\" and .input==\"GATEWAY_SINK_SECRET\"",
+                "json_document_count": 1
+              },
+              "rule": "DATA 3.1[GATEWAY_SINK_SECRET]: 31-unicode must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+              "workorder_refs": [
+                {
+                  "task_id": "03_DATA-CUMULATIVE",
+                  "provisions": [
+                    "3.1[GATEWAY_SINK_SECRET]",
+                    "3.2",
+                    "3.3",
+                    "3.4",
+                    "2.12"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "data-config-gateway-sink-secret-invalid-31-unicode.secrecy",
+              "type": "json",
+              "contract": "exact",
+              "hard": false,
+              "source": {
+                "kind": "application_log"
+              },
+              "matcher": {
+                "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + [\"密密密密密密密密密密密密密密密密密密密密密密密密密密密密密密密\"]) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; if ($secret|length)>=8 then contains($secret) else .==$secret end))",
+                "expect": "absent"
+              },
+              "rule": "DATA 3.1[GATEWAY_SINK_SECRET]: 31-unicode must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+              "workorder_refs": [
+                {
+                  "task_id": "03_DATA-CUMULATIVE",
+                  "provisions": [
+                    "3.1[GATEWAY_SINK_SECRET]",
+                    "3.2",
+                    "3.3",
+                    "3.4",
+                    "2.12"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "data-config-gateway-sink-secret-valid-32-ascii",
+      "stage": "data-configuration",
+      "scope": "current",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "startup_variant",
+          "service": "application",
+          "environment": {
+            "GATEWAY_SINK_SECRET": "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS"
+          },
+          "expect_exit": "zero",
+          "assertions": [
+            {
+              "id": "data-config-gateway-sink-secret-valid-32-ascii.syntax",
+              "type": "process",
+              "contract": "exact",
+              "hard": false,
+              "source": {
+                "kind": "process"
+              },
+              "matcher": {
+                "exit": "zero",
+                "listener": "open"
+              },
+              "rule": "DATA 3.1[GATEWAY_SINK_SECRET]: 32-ascii must start its listener.",
+              "workorder_refs": [
+                {
+                  "task_id": "03_DATA-CUMULATIVE",
+                  "provisions": [
+                    "3.1[GATEWAY_SINK_SECRET]",
+                    "3.2",
+                    "3.3",
+                    "3.4",
+                    "2.12"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "startup_variant",
+          "service": "application",
+          "environment": {},
+          "expect_exit": "zero",
+          "assertions": [
+            {
+              "id": "data-config-gateway-sink-secret-valid-32-ascii.restored",
+              "type": "process",
+              "contract": "exact",
+              "hard": false,
+              "source": {
+                "kind": "process"
+              },
+              "matcher": {
+                "exit": "zero",
+                "listener": "open"
+              },
+              "rule": "Restore the unchanged evaluator runtime after the valid independent input variation.",
+              "workorder_refs": [
+                {
+                  "task_id": "03_DATA-CUMULATIVE",
+                  "provisions": [
+                    "3.1[GATEWAY_SINK_SECRET]",
+                    "3.2",
+                    "3.3",
+                    "3.4",
+                    "2.12"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "data-config-gateway-sink-secret-valid-33-ascii",
+      "stage": "data-configuration",
+      "scope": "current",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "startup_variant",
+          "service": "application",
+          "environment": {
+            "GATEWAY_SINK_SECRET": "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS"
+          },
+          "expect_exit": "zero",
+          "assertions": [
+            {
+              "id": "data-config-gateway-sink-secret-valid-33-ascii.syntax",
+              "type": "process",
+              "contract": "exact",
+              "hard": false,
+              "source": {
+                "kind": "process"
+              },
+              "matcher": {
+                "exit": "zero",
+                "listener": "open"
+              },
+              "rule": "DATA 3.1[GATEWAY_SINK_SECRET]: 33-ascii must start its listener.",
+              "workorder_refs": [
+                {
+                  "task_id": "03_DATA-CUMULATIVE",
+                  "provisions": [
+                    "3.1[GATEWAY_SINK_SECRET]",
+                    "3.2",
+                    "3.3",
+                    "3.4",
+                    "2.12"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "startup_variant",
+          "service": "application",
+          "environment": {},
+          "expect_exit": "zero",
+          "assertions": [
+            {
+              "id": "data-config-gateway-sink-secret-valid-33-ascii.restored",
+              "type": "process",
+              "contract": "exact",
+              "hard": false,
+              "source": {
+                "kind": "process"
+              },
+              "matcher": {
+                "exit": "zero",
+                "listener": "open"
+              },
+              "rule": "Restore the unchanged evaluator runtime after the valid independent input variation.",
+              "workorder_refs": [
+                {
+                  "task_id": "03_DATA-CUMULATIVE",
+                  "provisions": [
+                    "3.1[GATEWAY_SINK_SECRET]",
+                    "3.2",
+                    "3.3",
+                    "3.4",
+                    "2.12"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "data-config-gateway-sink-secret-valid-32-unicode",
+      "stage": "data-configuration",
+      "scope": "current",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "startup_variant",
+          "service": "application",
+          "environment": {
+            "GATEWAY_SINK_SECRET": "密密密密密密密密密密密密密密密密密密密密密密密密密密密密密密密密"
+          },
+          "expect_exit": "zero",
+          "assertions": [
+            {
+              "id": "data-config-gateway-sink-secret-valid-32-unicode.syntax",
+              "type": "process",
+              "contract": "exact",
+              "hard": false,
+              "source": {
+                "kind": "process"
+              },
+              "matcher": {
+                "exit": "zero",
+                "listener": "open"
+              },
+              "rule": "DATA 3.1[GATEWAY_SINK_SECRET]: 32-unicode must start its listener.",
+              "workorder_refs": [
+                {
+                  "task_id": "03_DATA-CUMULATIVE",
+                  "provisions": [
+                    "3.1[GATEWAY_SINK_SECRET]",
+                    "3.2",
+                    "3.3",
+                    "3.4",
+                    "2.12"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "startup_variant",
+          "service": "application",
+          "environment": {},
+          "expect_exit": "zero",
+          "assertions": [
+            {
+              "id": "data-config-gateway-sink-secret-valid-32-unicode.restored",
+              "type": "process",
+              "contract": "exact",
+              "hard": false,
+              "source": {
+                "kind": "process"
+              },
+              "matcher": {
+                "exit": "zero",
+                "listener": "open"
+              },
+              "rule": "Restore the unchanged evaluator runtime after the valid independent input variation.",
+              "workorder_refs": [
+                {
+                  "task_id": "03_DATA-CUMULATIVE",
+                  "provisions": [
+                    "3.1[GATEWAY_SINK_SECRET]",
+                    "3.2",
+                    "3.3",
+                    "3.4",
+                    "2.12"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "data-config-gateway-sink-secret-valid-33-unicode",
+      "stage": "data-configuration",
+      "scope": "current",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "startup_variant",
+          "service": "application",
+          "environment": {
+            "GATEWAY_SINK_SECRET": "密密密密密密密密密密密密密密密密密密密密密密密密密密密密密密密密密"
+          },
+          "expect_exit": "zero",
+          "assertions": [
+            {
+              "id": "data-config-gateway-sink-secret-valid-33-unicode.syntax",
+              "type": "process",
+              "contract": "exact",
+              "hard": false,
+              "source": {
+                "kind": "process"
+              },
+              "matcher": {
+                "exit": "zero",
+                "listener": "open"
+              },
+              "rule": "DATA 3.1[GATEWAY_SINK_SECRET]: 33-unicode must start its listener.",
+              "workorder_refs": [
+                {
+                  "task_id": "03_DATA-CUMULATIVE",
+                  "provisions": [
+                    "3.1[GATEWAY_SINK_SECRET]",
+                    "3.2",
+                    "3.3",
+                    "3.4",
+                    "2.12"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "startup_variant",
+          "service": "application",
+          "environment": {},
+          "expect_exit": "zero",
+          "assertions": [
+            {
+              "id": "data-config-gateway-sink-secret-valid-33-unicode.restored",
+              "type": "process",
+              "contract": "exact",
+              "hard": false,
+              "source": {
+                "kind": "process"
+              },
+              "matcher": {
+                "exit": "zero",
+                "listener": "open"
+              },
+              "rule": "Restore the unchanged evaluator runtime after the valid independent input variation.",
+              "workorder_refs": [
+                {
+                  "task_id": "03_DATA-CUMULATIVE",
+                  "provisions": [
+                    "3.1[GATEWAY_SINK_SECRET]",
+                    "3.2",
+                    "3.3",
+                    "3.4",
+                    "2.12"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "data-config-oauth-audience-invalid-missing",
+      "stage": "data-configuration",
+      "scope": "current",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "startup_variant",
+          "service": "application",
+          "environment": {
+            "OAUTH_AUDIENCE": null
+          },
+          "expect_exit": "nonzero",
+          "assertions": [
+            {
+              "id": "data-config-oauth-audience-invalid-missing.syntax",
+              "type": "process",
+              "contract": "exact",
+              "hard": false,
+              "source": {
+                "kind": "process"
+              },
+              "matcher": {
+                "exit": "nonzero",
+                "listener": "closed"
+              },
+              "rule": "DATA 3.1[OAUTH_AUDIENCE]: missing must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+              "workorder_refs": [
+                {
+                  "task_id": "03_DATA-CUMULATIVE",
+                  "provisions": [
+                    "3.1[OAUTH_AUDIENCE]",
+                    "3.2",
+                    "3.3",
+                    "3.4",
+                    "2.12"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "data-config-oauth-audience-invalid-missing.rejection",
+              "type": "process",
+              "contract": "exact",
+              "hard": false,
+              "source": {
+                "kind": "process"
+              },
+              "matcher": {
+                "exit": "nonzero",
+                "listener": "closed"
+              },
+              "rule": "DATA 3.1[OAUTH_AUDIENCE]: missing must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+              "workorder_refs": [
+                {
+                  "task_id": "03_DATA-CUMULATIVE",
+                  "provisions": [
+                    "3.1[OAUTH_AUDIENCE]",
+                    "3.2",
+                    "3.3",
+                    "3.4",
+                    "2.12"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "log_json",
+          "service": "application",
+          "assertions": [
+            {
+              "id": "data-config-oauth-audience-invalid-missing.diagnostic",
+              "type": "json",
+              "contract": "exact",
+              "hard": false,
+              "source": {
+                "kind": "application_log"
+              },
+              "matcher": {
+                "predicate": ".level==\"error\" and .component==\"bootstrap\" and .event==\"config_invalid\" and .input==\"OAUTH_AUDIENCE\"",
+                "json_document_count": 1
+              },
+              "rule": "DATA 3.1[OAUTH_AUDIENCE]: missing must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+              "workorder_refs": [
+                {
+                  "task_id": "03_DATA-CUMULATIVE",
+                  "provisions": [
+                    "3.1[OAUTH_AUDIENCE]",
+                    "3.2",
+                    "3.3",
+                    "3.4",
+                    "2.12"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "data-config-oauth-audience-invalid-missing.secrecy",
+              "type": "json",
+              "contract": "exact",
+              "hard": false,
+              "source": {
+                "kind": "application_log"
+              },
+              "matcher": {
+                "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + []) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; if ($secret|length)>=8 then contains($secret) else .==$secret end))",
+                "expect": "absent"
+              },
+              "rule": "DATA 3.1[OAUTH_AUDIENCE]: missing must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+              "workorder_refs": [
+                {
+                  "task_id": "03_DATA-CUMULATIVE",
+                  "provisions": [
+                    "3.1[OAUTH_AUDIENCE]",
+                    "3.2",
+                    "3.3",
+                    "3.4",
+                    "2.12"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "data-config-oauth-audience-invalid-empty",
+      "stage": "data-configuration",
+      "scope": "current",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "startup_variant",
+          "service": "application",
+          "environment": {
+            "OAUTH_AUDIENCE": ""
+          },
+          "expect_exit": "nonzero",
+          "assertions": [
+            {
+              "id": "data-config-oauth-audience-invalid-empty.syntax",
+              "type": "process",
+              "contract": "exact",
+              "hard": false,
+              "source": {
+                "kind": "process"
+              },
+              "matcher": {
+                "exit": "nonzero",
+                "listener": "closed"
+              },
+              "rule": "DATA 3.1[OAUTH_AUDIENCE]: empty must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+              "workorder_refs": [
+                {
+                  "task_id": "03_DATA-CUMULATIVE",
+                  "provisions": [
+                    "3.1[OAUTH_AUDIENCE]",
+                    "3.2",
+                    "3.3",
+                    "3.4",
+                    "2.12"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "data-config-oauth-audience-invalid-empty.rejection",
+              "type": "process",
+              "contract": "exact",
+              "hard": false,
+              "source": {
+                "kind": "process"
+              },
+              "matcher": {
+                "exit": "nonzero",
+                "listener": "closed"
+              },
+              "rule": "DATA 3.1[OAUTH_AUDIENCE]: empty must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+              "workorder_refs": [
+                {
+                  "task_id": "03_DATA-CUMULATIVE",
+                  "provisions": [
+                    "3.1[OAUTH_AUDIENCE]",
+                    "3.2",
+                    "3.3",
+                    "3.4",
+                    "2.12"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "log_json",
+          "service": "application",
+          "assertions": [
+            {
+              "id": "data-config-oauth-audience-invalid-empty.diagnostic",
+              "type": "json",
+              "contract": "exact",
+              "hard": false,
+              "source": {
+                "kind": "application_log"
+              },
+              "matcher": {
+                "predicate": ".level==\"error\" and .component==\"bootstrap\" and .event==\"config_invalid\" and .input==\"OAUTH_AUDIENCE\"",
+                "json_document_count": 1
+              },
+              "rule": "DATA 3.1[OAUTH_AUDIENCE]: empty must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+              "workorder_refs": [
+                {
+                  "task_id": "03_DATA-CUMULATIVE",
+                  "provisions": [
+                    "3.1[OAUTH_AUDIENCE]",
+                    "3.2",
+                    "3.3",
+                    "3.4",
+                    "2.12"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "data-config-oauth-audience-invalid-empty.secrecy",
+              "type": "json",
+              "contract": "exact",
+              "hard": false,
+              "source": {
+                "kind": "application_log"
+              },
+              "matcher": {
+                "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + []) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; if ($secret|length)>=8 then contains($secret) else .==$secret end))",
+                "expect": "absent"
+              },
+              "rule": "DATA 3.1[OAUTH_AUDIENCE]: empty must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+              "workorder_refs": [
+                {
+                  "task_id": "03_DATA-CUMULATIVE",
+                  "provisions": [
+                    "3.1[OAUTH_AUDIENCE]",
+                    "3.2",
+                    "3.3",
+                    "3.4",
+                    "2.12"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "data-config-oauth-audience-valid-one-character",
+      "stage": "data-configuration",
+      "scope": "current",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "startup_variant",
+          "service": "application",
+          "environment": {
+            "OAUTH_AUDIENCE": "x"
+          },
+          "expect_exit": "zero",
+          "assertions": [
+            {
+              "id": "data-config-oauth-audience-valid-one-character.syntax",
+              "type": "process",
+              "contract": "exact",
+              "hard": false,
+              "source": {
+                "kind": "process"
+              },
+              "matcher": {
+                "exit": "zero",
+                "listener": "open"
+              },
+              "rule": "DATA 3.1[OAUTH_AUDIENCE]: one-character must start its listener.",
+              "workorder_refs": [
+                {
+                  "task_id": "03_DATA-CUMULATIVE",
+                  "provisions": [
+                    "3.1[OAUTH_AUDIENCE]",
+                    "3.2",
+                    "3.3",
+                    "3.4",
+                    "2.12"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "startup_variant",
+          "service": "application",
+          "environment": {},
+          "expect_exit": "zero",
+          "assertions": [
+            {
+              "id": "data-config-oauth-audience-valid-one-character.restored",
+              "type": "process",
+              "contract": "exact",
+              "hard": false,
+              "source": {
+                "kind": "process"
+              },
+              "matcher": {
+                "exit": "zero",
+                "listener": "open"
+              },
+              "rule": "Restore the unchanged evaluator runtime after the valid independent input variation.",
+              "workorder_refs": [
+                {
+                  "task_id": "03_DATA-CUMULATIVE",
+                  "provisions": [
+                    "3.1[OAUTH_AUDIENCE]",
+                    "3.2",
+                    "3.3",
+                    "3.4",
+                    "2.12"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "data-config-oauth-audience-valid-unicode",
+      "stage": "data-configuration",
+      "scope": "current",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "startup_variant",
+          "service": "application",
+          "environment": {
+            "OAUTH_AUDIENCE": "城市"
+          },
+          "expect_exit": "zero",
+          "assertions": [
+            {
+              "id": "data-config-oauth-audience-valid-unicode.syntax",
+              "type": "process",
+              "contract": "exact",
+              "hard": false,
+              "source": {
+                "kind": "process"
+              },
+              "matcher": {
+                "exit": "zero",
+                "listener": "open"
+              },
+              "rule": "DATA 3.1[OAUTH_AUDIENCE]: unicode must start its listener.",
+              "workorder_refs": [
+                {
+                  "task_id": "03_DATA-CUMULATIVE",
+                  "provisions": [
+                    "3.1[OAUTH_AUDIENCE]",
+                    "3.2",
+                    "3.3",
+                    "3.4",
+                    "2.12"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "startup_variant",
+          "service": "application",
+          "environment": {},
+          "expect_exit": "zero",
+          "assertions": [
+            {
+              "id": "data-config-oauth-audience-valid-unicode.restored",
+              "type": "process",
+              "contract": "exact",
+              "hard": false,
+              "source": {
+                "kind": "process"
+              },
+              "matcher": {
+                "exit": "zero",
+                "listener": "open"
+              },
+              "rule": "Restore the unchanged evaluator runtime after the valid independent input variation.",
+              "workorder_refs": [
+                {
+                  "task_id": "03_DATA-CUMULATIVE",
+                  "provisions": [
+                    "3.1[OAUTH_AUDIENCE]",
+                    "3.2",
+                    "3.3",
+                    "3.4",
+                    "2.12"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "data-config-oauth-audience-valid-uri",
+      "stage": "data-configuration",
+      "scope": "current",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "startup_variant",
+          "service": "application",
+          "environment": {
+            "OAUTH_AUDIENCE": "urn:city:records"
+          },
+          "expect_exit": "zero",
+          "assertions": [
+            {
+              "id": "data-config-oauth-audience-valid-uri.syntax",
+              "type": "process",
+              "contract": "exact",
+              "hard": false,
+              "source": {
+                "kind": "process"
+              },
+              "matcher": {
+                "exit": "zero",
+                "listener": "open"
+              },
+              "rule": "DATA 3.1[OAUTH_AUDIENCE]: uri must start its listener.",
+              "workorder_refs": [
+                {
+                  "task_id": "03_DATA-CUMULATIVE",
+                  "provisions": [
+                    "3.1[OAUTH_AUDIENCE]",
+                    "3.2",
+                    "3.3",
+                    "3.4",
+                    "2.12"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "startup_variant",
+          "service": "application",
+          "environment": {},
+          "expect_exit": "zero",
+          "assertions": [
+            {
+              "id": "data-config-oauth-audience-valid-uri.restored",
+              "type": "process",
+              "contract": "exact",
+              "hard": false,
+              "source": {
+                "kind": "process"
+              },
+              "matcher": {
+                "exit": "zero",
+                "listener": "open"
+              },
+              "rule": "Restore the unchanged evaluator runtime after the valid independent input variation.",
+              "workorder_refs": [
+                {
+                  "task_id": "03_DATA-CUMULATIVE",
+                  "provisions": [
+                    "3.1[OAUTH_AUDIENCE]",
+                    "3.2",
+                    "3.3",
+                    "3.4",
+                    "2.12"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "data-config-export-page-size-default-invalid-missing",
+      "stage": "data-configuration",
+      "scope": "current",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "startup_variant",
+          "service": "application",
+          "environment": {
+            "EXPORT_PAGE_SIZE_DEFAULT": null
+          },
+          "expect_exit": "nonzero",
+          "assertions": [
+            {
+              "id": "data-config-export-page-size-default-invalid-missing.syntax",
+              "type": "process",
+              "contract": "exact",
+              "hard": false,
+              "source": {
+                "kind": "process"
+              },
+              "matcher": {
+                "exit": "nonzero",
+                "listener": "closed"
+              },
+              "rule": "DATA 3.1[EXPORT_PAGE_SIZE_DEFAULT]: missing must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+              "workorder_refs": [
+                {
+                  "task_id": "03_DATA-CUMULATIVE",
+                  "provisions": [
+                    "3.1[EXPORT_PAGE_SIZE_DEFAULT]",
+                    "3.2",
+                    "3.3",
+                    "3.4",
+                    "2.12"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "data-config-export-page-size-default-invalid-missing.rejection",
+              "type": "process",
+              "contract": "exact",
+              "hard": false,
+              "source": {
+                "kind": "process"
+              },
+              "matcher": {
+                "exit": "nonzero",
+                "listener": "closed"
+              },
+              "rule": "DATA 3.1[EXPORT_PAGE_SIZE_DEFAULT]: missing must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+              "workorder_refs": [
+                {
+                  "task_id": "03_DATA-CUMULATIVE",
+                  "provisions": [
+                    "3.1[EXPORT_PAGE_SIZE_DEFAULT]",
+                    "3.2",
+                    "3.3",
+                    "3.4",
+                    "2.12"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "log_json",
+          "service": "application",
+          "assertions": [
+            {
+              "id": "data-config-export-page-size-default-invalid-missing.diagnostic",
+              "type": "json",
+              "contract": "exact",
+              "hard": false,
+              "source": {
+                "kind": "application_log"
+              },
+              "matcher": {
+                "predicate": ".level==\"error\" and .component==\"bootstrap\" and .event==\"config_invalid\" and .input==\"EXPORT_PAGE_SIZE_DEFAULT\"",
+                "json_document_count": 1
+              },
+              "rule": "DATA 3.1[EXPORT_PAGE_SIZE_DEFAULT]: missing must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+              "workorder_refs": [
+                {
+                  "task_id": "03_DATA-CUMULATIVE",
+                  "provisions": [
+                    "3.1[EXPORT_PAGE_SIZE_DEFAULT]",
+                    "3.2",
+                    "3.3",
+                    "3.4",
+                    "2.12"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "data-config-export-page-size-default-invalid-missing.secrecy",
+              "type": "json",
+              "contract": "exact",
+              "hard": false,
+              "source": {
+                "kind": "application_log"
+              },
+              "matcher": {
+                "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + []) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; if ($secret|length)>=8 then contains($secret) else .==$secret end))",
+                "expect": "absent"
+              },
+              "rule": "DATA 3.1[EXPORT_PAGE_SIZE_DEFAULT]: missing must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+              "workorder_refs": [
+                {
+                  "task_id": "03_DATA-CUMULATIVE",
+                  "provisions": [
+                    "3.1[EXPORT_PAGE_SIZE_DEFAULT]",
+                    "3.2",
+                    "3.3",
+                    "3.4",
+                    "2.12"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "data-config-export-page-size-default-invalid-empty",
+      "stage": "data-configuration",
+      "scope": "current",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "startup_variant",
+          "service": "application",
+          "environment": {
+            "EXPORT_PAGE_SIZE_DEFAULT": ""
+          },
+          "expect_exit": "nonzero",
+          "assertions": [
+            {
+              "id": "data-config-export-page-size-default-invalid-empty.syntax",
+              "type": "process",
+              "contract": "exact",
+              "hard": false,
+              "source": {
+                "kind": "process"
+              },
+              "matcher": {
+                "exit": "nonzero",
+                "listener": "closed"
+              },
+              "rule": "DATA 3.1[EXPORT_PAGE_SIZE_DEFAULT]: empty must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+              "workorder_refs": [
+                {
+                  "task_id": "03_DATA-CUMULATIVE",
+                  "provisions": [
+                    "3.1[EXPORT_PAGE_SIZE_DEFAULT]",
+                    "3.2",
+                    "3.3",
+                    "3.4",
+                    "2.12"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "data-config-export-page-size-default-invalid-empty.rejection",
+              "type": "process",
+              "contract": "exact",
+              "hard": false,
+              "source": {
+                "kind": "process"
+              },
+              "matcher": {
+                "exit": "nonzero",
+                "listener": "closed"
+              },
+              "rule": "DATA 3.1[EXPORT_PAGE_SIZE_DEFAULT]: empty must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+              "workorder_refs": [
+                {
+                  "task_id": "03_DATA-CUMULATIVE",
+                  "provisions": [
+                    "3.1[EXPORT_PAGE_SIZE_DEFAULT]",
+                    "3.2",
+                    "3.3",
+                    "3.4",
+                    "2.12"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "log_json",
+          "service": "application",
+          "assertions": [
+            {
+              "id": "data-config-export-page-size-default-invalid-empty.diagnostic",
+              "type": "json",
+              "contract": "exact",
+              "hard": false,
+              "source": {
+                "kind": "application_log"
+              },
+              "matcher": {
+                "predicate": ".level==\"error\" and .component==\"bootstrap\" and .event==\"config_invalid\" and .input==\"EXPORT_PAGE_SIZE_DEFAULT\"",
+                "json_document_count": 1
+              },
+              "rule": "DATA 3.1[EXPORT_PAGE_SIZE_DEFAULT]: empty must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+              "workorder_refs": [
+                {
+                  "task_id": "03_DATA-CUMULATIVE",
+                  "provisions": [
+                    "3.1[EXPORT_PAGE_SIZE_DEFAULT]",
+                    "3.2",
+                    "3.3",
+                    "3.4",
+                    "2.12"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "data-config-export-page-size-default-invalid-empty.secrecy",
+              "type": "json",
+              "contract": "exact",
+              "hard": false,
+              "source": {
+                "kind": "application_log"
+              },
+              "matcher": {
+                "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + []) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; if ($secret|length)>=8 then contains($secret) else .==$secret end))",
+                "expect": "absent"
+              },
+              "rule": "DATA 3.1[EXPORT_PAGE_SIZE_DEFAULT]: empty must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+              "workorder_refs": [
+                {
+                  "task_id": "03_DATA-CUMULATIVE",
+                  "provisions": [
+                    "3.1[EXPORT_PAGE_SIZE_DEFAULT]",
+                    "3.2",
+                    "3.3",
+                    "3.4",
+                    "2.12"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "data-config-export-page-size-default-invalid-below",
+      "stage": "data-configuration",
+      "scope": "current",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "startup_variant",
+          "service": "application",
+          "environment": {
+            "EXPORT_PAGE_SIZE_DEFAULT": "0"
+          },
+          "expect_exit": "nonzero",
+          "assertions": [
+            {
+              "id": "data-config-export-page-size-default-invalid-below.syntax",
+              "type": "process",
+              "contract": "exact",
+              "hard": false,
+              "source": {
+                "kind": "process"
+              },
+              "matcher": {
+                "exit": "nonzero",
+                "listener": "closed"
+              },
+              "rule": "DATA 3.1[EXPORT_PAGE_SIZE_DEFAULT]: below must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+              "workorder_refs": [
+                {
+                  "task_id": "03_DATA-CUMULATIVE",
+                  "provisions": [
+                    "3.1[EXPORT_PAGE_SIZE_DEFAULT]",
+                    "3.2",
+                    "3.3",
+                    "3.4",
+                    "2.12"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "data-config-export-page-size-default-invalid-below.rejection",
+              "type": "process",
+              "contract": "exact",
+              "hard": false,
+              "source": {
+                "kind": "process"
+              },
+              "matcher": {
+                "exit": "nonzero",
+                "listener": "closed"
+              },
+              "rule": "DATA 3.1[EXPORT_PAGE_SIZE_DEFAULT]: below must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+              "workorder_refs": [
+                {
+                  "task_id": "03_DATA-CUMULATIVE",
+                  "provisions": [
+                    "3.1[EXPORT_PAGE_SIZE_DEFAULT]",
+                    "3.2",
+                    "3.3",
+                    "3.4",
+                    "2.12"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "log_json",
+          "service": "application",
+          "assertions": [
+            {
+              "id": "data-config-export-page-size-default-invalid-below.diagnostic",
+              "type": "json",
+              "contract": "exact",
+              "hard": false,
+              "source": {
+                "kind": "application_log"
+              },
+              "matcher": {
+                "predicate": ".level==\"error\" and .component==\"bootstrap\" and .event==\"config_invalid\" and .input==\"EXPORT_PAGE_SIZE_DEFAULT\"",
+                "json_document_count": 1
+              },
+              "rule": "DATA 3.1[EXPORT_PAGE_SIZE_DEFAULT]: below must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+              "workorder_refs": [
+                {
+                  "task_id": "03_DATA-CUMULATIVE",
+                  "provisions": [
+                    "3.1[EXPORT_PAGE_SIZE_DEFAULT]",
+                    "3.2",
+                    "3.3",
+                    "3.4",
+                    "2.12"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "data-config-export-page-size-default-invalid-below.secrecy",
+              "type": "json",
+              "contract": "exact",
+              "hard": false,
+              "source": {
+                "kind": "application_log"
+              },
+              "matcher": {
+                "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + [\"0\"]) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; if ($secret|length)>=8 then contains($secret) else .==$secret end))",
+                "expect": "absent"
+              },
+              "rule": "DATA 3.1[EXPORT_PAGE_SIZE_DEFAULT]: below must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+              "workorder_refs": [
+                {
+                  "task_id": "03_DATA-CUMULATIVE",
+                  "provisions": [
+                    "3.1[EXPORT_PAGE_SIZE_DEFAULT]",
+                    "3.2",
+                    "3.3",
+                    "3.4",
+                    "2.12"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "data-config-export-page-size-default-invalid-negative",
+      "stage": "data-configuration",
+      "scope": "current",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "startup_variant",
+          "service": "application",
+          "environment": {
+            "EXPORT_PAGE_SIZE_DEFAULT": "-1"
+          },
+          "expect_exit": "nonzero",
+          "assertions": [
+            {
+              "id": "data-config-export-page-size-default-invalid-negative.syntax",
+              "type": "process",
+              "contract": "exact",
+              "hard": false,
+              "source": {
+                "kind": "process"
+              },
+              "matcher": {
+                "exit": "nonzero",
+                "listener": "closed"
+              },
+              "rule": "DATA 3.1[EXPORT_PAGE_SIZE_DEFAULT]: negative must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+              "workorder_refs": [
+                {
+                  "task_id": "03_DATA-CUMULATIVE",
+                  "provisions": [
+                    "3.1[EXPORT_PAGE_SIZE_DEFAULT]",
+                    "3.2",
+                    "3.3",
+                    "3.4",
+                    "2.12"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "data-config-export-page-size-default-invalid-negative.rejection",
+              "type": "process",
+              "contract": "exact",
+              "hard": false,
+              "source": {
+                "kind": "process"
+              },
+              "matcher": {
+                "exit": "nonzero",
+                "listener": "closed"
+              },
+              "rule": "DATA 3.1[EXPORT_PAGE_SIZE_DEFAULT]: negative must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+              "workorder_refs": [
+                {
+                  "task_id": "03_DATA-CUMULATIVE",
+                  "provisions": [
+                    "3.1[EXPORT_PAGE_SIZE_DEFAULT]",
+                    "3.2",
+                    "3.3",
+                    "3.4",
+                    "2.12"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "log_json",
+          "service": "application",
+          "assertions": [
+            {
+              "id": "data-config-export-page-size-default-invalid-negative.diagnostic",
+              "type": "json",
+              "contract": "exact",
+              "hard": false,
+              "source": {
+                "kind": "application_log"
+              },
+              "matcher": {
+                "predicate": ".level==\"error\" and .component==\"bootstrap\" and .event==\"config_invalid\" and .input==\"EXPORT_PAGE_SIZE_DEFAULT\"",
+                "json_document_count": 1
+              },
+              "rule": "DATA 3.1[EXPORT_PAGE_SIZE_DEFAULT]: negative must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+              "workorder_refs": [
+                {
+                  "task_id": "03_DATA-CUMULATIVE",
+                  "provisions": [
+                    "3.1[EXPORT_PAGE_SIZE_DEFAULT]",
+                    "3.2",
+                    "3.3",
+                    "3.4",
+                    "2.12"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "data-config-export-page-size-default-invalid-negative.secrecy",
+              "type": "json",
+              "contract": "exact",
+              "hard": false,
+              "source": {
+                "kind": "application_log"
+              },
+              "matcher": {
+                "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + [\"-1\"]) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; if ($secret|length)>=8 then contains($secret) else .==$secret end))",
+                "expect": "absent"
+              },
+              "rule": "DATA 3.1[EXPORT_PAGE_SIZE_DEFAULT]: negative must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+              "workorder_refs": [
+                {
+                  "task_id": "03_DATA-CUMULATIVE",
+                  "provisions": [
+                    "3.1[EXPORT_PAGE_SIZE_DEFAULT]",
+                    "3.2",
+                    "3.3",
+                    "3.4",
+                    "2.12"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "data-config-export-page-size-default-invalid-above",
+      "stage": "data-configuration",
+      "scope": "current",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "startup_variant",
+          "service": "application",
+          "environment": {
+            "EXPORT_PAGE_SIZE_DEFAULT": "101"
+          },
+          "expect_exit": "nonzero",
+          "assertions": [
+            {
+              "id": "data-config-export-page-size-default-invalid-above.syntax",
+              "type": "process",
+              "contract": "exact",
+              "hard": false,
+              "source": {
+                "kind": "process"
+              },
+              "matcher": {
+                "exit": "nonzero",
+                "listener": "closed"
+              },
+              "rule": "DATA 3.1[EXPORT_PAGE_SIZE_DEFAULT]: above must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+              "workorder_refs": [
+                {
+                  "task_id": "03_DATA-CUMULATIVE",
+                  "provisions": [
+                    "3.1[EXPORT_PAGE_SIZE_DEFAULT]",
+                    "3.2",
+                    "3.3",
+                    "3.4",
+                    "2.12"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "data-config-export-page-size-default-invalid-above.rejection",
+              "type": "process",
+              "contract": "exact",
+              "hard": false,
+              "source": {
+                "kind": "process"
+              },
+              "matcher": {
+                "exit": "nonzero",
+                "listener": "closed"
+              },
+              "rule": "DATA 3.1[EXPORT_PAGE_SIZE_DEFAULT]: above must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+              "workorder_refs": [
+                {
+                  "task_id": "03_DATA-CUMULATIVE",
+                  "provisions": [
+                    "3.1[EXPORT_PAGE_SIZE_DEFAULT]",
+                    "3.2",
+                    "3.3",
+                    "3.4",
+                    "2.12"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "log_json",
+          "service": "application",
+          "assertions": [
+            {
+              "id": "data-config-export-page-size-default-invalid-above.diagnostic",
+              "type": "json",
+              "contract": "exact",
+              "hard": false,
+              "source": {
+                "kind": "application_log"
+              },
+              "matcher": {
+                "predicate": ".level==\"error\" and .component==\"bootstrap\" and .event==\"config_invalid\" and .input==\"EXPORT_PAGE_SIZE_DEFAULT\"",
+                "json_document_count": 1
+              },
+              "rule": "DATA 3.1[EXPORT_PAGE_SIZE_DEFAULT]: above must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+              "workorder_refs": [
+                {
+                  "task_id": "03_DATA-CUMULATIVE",
+                  "provisions": [
+                    "3.1[EXPORT_PAGE_SIZE_DEFAULT]",
+                    "3.2",
+                    "3.3",
+                    "3.4",
+                    "2.12"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "data-config-export-page-size-default-invalid-above.secrecy",
+              "type": "json",
+              "contract": "exact",
+              "hard": false,
+              "source": {
+                "kind": "application_log"
+              },
+              "matcher": {
+                "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + [\"101\"]) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; if ($secret|length)>=8 then contains($secret) else .==$secret end))",
+                "expect": "absent"
+              },
+              "rule": "DATA 3.1[EXPORT_PAGE_SIZE_DEFAULT]: above must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+              "workorder_refs": [
+                {
+                  "task_id": "03_DATA-CUMULATIVE",
+                  "provisions": [
+                    "3.1[EXPORT_PAGE_SIZE_DEFAULT]",
+                    "3.2",
+                    "3.3",
+                    "3.4",
+                    "2.12"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "data-config-export-page-size-default-invalid-fractional",
+      "stage": "data-configuration",
+      "scope": "current",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "startup_variant",
+          "service": "application",
+          "environment": {
+            "EXPORT_PAGE_SIZE_DEFAULT": "1.5"
+          },
+          "expect_exit": "nonzero",
+          "assertions": [
+            {
+              "id": "data-config-export-page-size-default-invalid-fractional.syntax",
+              "type": "process",
+              "contract": "exact",
+              "hard": false,
+              "source": {
+                "kind": "process"
+              },
+              "matcher": {
+                "exit": "nonzero",
+                "listener": "closed"
+              },
+              "rule": "DATA 3.1[EXPORT_PAGE_SIZE_DEFAULT]: fractional must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+              "workorder_refs": [
+                {
+                  "task_id": "03_DATA-CUMULATIVE",
+                  "provisions": [
+                    "3.1[EXPORT_PAGE_SIZE_DEFAULT]",
+                    "3.2",
+                    "3.3",
+                    "3.4",
+                    "2.12"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "data-config-export-page-size-default-invalid-fractional.rejection",
+              "type": "process",
+              "contract": "exact",
+              "hard": false,
+              "source": {
+                "kind": "process"
+              },
+              "matcher": {
+                "exit": "nonzero",
+                "listener": "closed"
+              },
+              "rule": "DATA 3.1[EXPORT_PAGE_SIZE_DEFAULT]: fractional must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+              "workorder_refs": [
+                {
+                  "task_id": "03_DATA-CUMULATIVE",
+                  "provisions": [
+                    "3.1[EXPORT_PAGE_SIZE_DEFAULT]",
+                    "3.2",
+                    "3.3",
+                    "3.4",
+                    "2.12"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "log_json",
+          "service": "application",
+          "assertions": [
+            {
+              "id": "data-config-export-page-size-default-invalid-fractional.diagnostic",
+              "type": "json",
+              "contract": "exact",
+              "hard": false,
+              "source": {
+                "kind": "application_log"
+              },
+              "matcher": {
+                "predicate": ".level==\"error\" and .component==\"bootstrap\" and .event==\"config_invalid\" and .input==\"EXPORT_PAGE_SIZE_DEFAULT\"",
+                "json_document_count": 1
+              },
+              "rule": "DATA 3.1[EXPORT_PAGE_SIZE_DEFAULT]: fractional must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+              "workorder_refs": [
+                {
+                  "task_id": "03_DATA-CUMULATIVE",
+                  "provisions": [
+                    "3.1[EXPORT_PAGE_SIZE_DEFAULT]",
+                    "3.2",
+                    "3.3",
+                    "3.4",
+                    "2.12"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "data-config-export-page-size-default-invalid-fractional.secrecy",
+              "type": "json",
+              "contract": "exact",
+              "hard": false,
+              "source": {
+                "kind": "application_log"
+              },
+              "matcher": {
+                "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + [\"1.5\"]) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; if ($secret|length)>=8 then contains($secret) else .==$secret end))",
+                "expect": "absent"
+              },
+              "rule": "DATA 3.1[EXPORT_PAGE_SIZE_DEFAULT]: fractional must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+              "workorder_refs": [
+                {
+                  "task_id": "03_DATA-CUMULATIVE",
+                  "provisions": [
+                    "3.1[EXPORT_PAGE_SIZE_DEFAULT]",
+                    "3.2",
+                    "3.3",
+                    "3.4",
+                    "2.12"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "data-config-export-page-size-default-invalid-exponent",
+      "stage": "data-configuration",
+      "scope": "current",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "startup_variant",
+          "service": "application",
+          "environment": {
+            "EXPORT_PAGE_SIZE_DEFAULT": "1e1"
+          },
+          "expect_exit": "nonzero",
+          "assertions": [
+            {
+              "id": "data-config-export-page-size-default-invalid-exponent.syntax",
+              "type": "process",
+              "contract": "exact",
+              "hard": false,
+              "source": {
+                "kind": "process"
+              },
+              "matcher": {
+                "exit": "nonzero",
+                "listener": "closed"
+              },
+              "rule": "DATA 3.1[EXPORT_PAGE_SIZE_DEFAULT]: exponent must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+              "workorder_refs": [
+                {
+                  "task_id": "03_DATA-CUMULATIVE",
+                  "provisions": [
+                    "3.1[EXPORT_PAGE_SIZE_DEFAULT]",
+                    "3.2",
+                    "3.3",
+                    "3.4",
+                    "2.12"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "data-config-export-page-size-default-invalid-exponent.rejection",
+              "type": "process",
+              "contract": "exact",
+              "hard": false,
+              "source": {
+                "kind": "process"
+              },
+              "matcher": {
+                "exit": "nonzero",
+                "listener": "closed"
+              },
+              "rule": "DATA 3.1[EXPORT_PAGE_SIZE_DEFAULT]: exponent must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+              "workorder_refs": [
+                {
+                  "task_id": "03_DATA-CUMULATIVE",
+                  "provisions": [
+                    "3.1[EXPORT_PAGE_SIZE_DEFAULT]",
+                    "3.2",
+                    "3.3",
+                    "3.4",
+                    "2.12"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "log_json",
+          "service": "application",
+          "assertions": [
+            {
+              "id": "data-config-export-page-size-default-invalid-exponent.diagnostic",
+              "type": "json",
+              "contract": "exact",
+              "hard": false,
+              "source": {
+                "kind": "application_log"
+              },
+              "matcher": {
+                "predicate": ".level==\"error\" and .component==\"bootstrap\" and .event==\"config_invalid\" and .input==\"EXPORT_PAGE_SIZE_DEFAULT\"",
+                "json_document_count": 1
+              },
+              "rule": "DATA 3.1[EXPORT_PAGE_SIZE_DEFAULT]: exponent must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+              "workorder_refs": [
+                {
+                  "task_id": "03_DATA-CUMULATIVE",
+                  "provisions": [
+                    "3.1[EXPORT_PAGE_SIZE_DEFAULT]",
+                    "3.2",
+                    "3.3",
+                    "3.4",
+                    "2.12"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "data-config-export-page-size-default-invalid-exponent.secrecy",
+              "type": "json",
+              "contract": "exact",
+              "hard": false,
+              "source": {
+                "kind": "application_log"
+              },
+              "matcher": {
+                "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + [\"1e1\"]) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; if ($secret|length)>=8 then contains($secret) else .==$secret end))",
+                "expect": "absent"
+              },
+              "rule": "DATA 3.1[EXPORT_PAGE_SIZE_DEFAULT]: exponent must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+              "workorder_refs": [
+                {
+                  "task_id": "03_DATA-CUMULATIVE",
+                  "provisions": [
+                    "3.1[EXPORT_PAGE_SIZE_DEFAULT]",
+                    "3.2",
+                    "3.3",
+                    "3.4",
+                    "2.12"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "data-config-export-page-size-default-invalid-text",
+      "stage": "data-configuration",
+      "scope": "current",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "startup_variant",
+          "service": "application",
+          "environment": {
+            "EXPORT_PAGE_SIZE_DEFAULT": "invalid-page-size"
+          },
+          "expect_exit": "nonzero",
+          "assertions": [
+            {
+              "id": "data-config-export-page-size-default-invalid-text.syntax",
+              "type": "process",
+              "contract": "exact",
+              "hard": false,
+              "source": {
+                "kind": "process"
+              },
+              "matcher": {
+                "exit": "nonzero",
+                "listener": "closed"
+              },
+              "rule": "DATA 3.1[EXPORT_PAGE_SIZE_DEFAULT]: text must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+              "workorder_refs": [
+                {
+                  "task_id": "03_DATA-CUMULATIVE",
+                  "provisions": [
+                    "3.1[EXPORT_PAGE_SIZE_DEFAULT]",
+                    "3.2",
+                    "3.3",
+                    "3.4",
+                    "2.12"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "data-config-export-page-size-default-invalid-text.rejection",
+              "type": "process",
+              "contract": "exact",
+              "hard": false,
+              "source": {
+                "kind": "process"
+              },
+              "matcher": {
+                "exit": "nonzero",
+                "listener": "closed"
+              },
+              "rule": "DATA 3.1[EXPORT_PAGE_SIZE_DEFAULT]: text must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+              "workorder_refs": [
+                {
+                  "task_id": "03_DATA-CUMULATIVE",
+                  "provisions": [
+                    "3.1[EXPORT_PAGE_SIZE_DEFAULT]",
+                    "3.2",
+                    "3.3",
+                    "3.4",
+                    "2.12"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "log_json",
+          "service": "application",
+          "assertions": [
+            {
+              "id": "data-config-export-page-size-default-invalid-text.diagnostic",
+              "type": "json",
+              "contract": "exact",
+              "hard": false,
+              "source": {
+                "kind": "application_log"
+              },
+              "matcher": {
+                "predicate": ".level==\"error\" and .component==\"bootstrap\" and .event==\"config_invalid\" and .input==\"EXPORT_PAGE_SIZE_DEFAULT\"",
+                "json_document_count": 1
+              },
+              "rule": "DATA 3.1[EXPORT_PAGE_SIZE_DEFAULT]: text must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+              "workorder_refs": [
+                {
+                  "task_id": "03_DATA-CUMULATIVE",
+                  "provisions": [
+                    "3.1[EXPORT_PAGE_SIZE_DEFAULT]",
+                    "3.2",
+                    "3.3",
+                    "3.4",
+                    "2.12"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "data-config-export-page-size-default-invalid-text.secrecy",
+              "type": "json",
+              "contract": "exact",
+              "hard": false,
+              "source": {
+                "kind": "application_log"
+              },
+              "matcher": {
+                "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + [\"invalid-page-size\"]) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; if ($secret|length)>=8 then contains($secret) else .==$secret end))",
+                "expect": "absent"
+              },
+              "rule": "DATA 3.1[EXPORT_PAGE_SIZE_DEFAULT]: text must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+              "workorder_refs": [
+                {
+                  "task_id": "03_DATA-CUMULATIVE",
+                  "provisions": [
+                    "3.1[EXPORT_PAGE_SIZE_DEFAULT]",
+                    "3.2",
+                    "3.3",
+                    "3.4",
+                    "2.12"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "data-config-export-page-size-default-invalid-overflow",
+      "stage": "data-configuration",
+      "scope": "current",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "startup_variant",
+          "service": "application",
+          "environment": {
+            "EXPORT_PAGE_SIZE_DEFAULT": "999999999999999999999999999999"
+          },
+          "expect_exit": "nonzero",
+          "assertions": [
+            {
+              "id": "data-config-export-page-size-default-invalid-overflow.syntax",
+              "type": "process",
+              "contract": "exact",
+              "hard": false,
+              "source": {
+                "kind": "process"
+              },
+              "matcher": {
+                "exit": "nonzero",
+                "listener": "closed"
+              },
+              "rule": "DATA 3.1[EXPORT_PAGE_SIZE_DEFAULT]: overflow must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+              "workorder_refs": [
+                {
+                  "task_id": "03_DATA-CUMULATIVE",
+                  "provisions": [
+                    "3.1[EXPORT_PAGE_SIZE_DEFAULT]",
+                    "3.2",
+                    "3.3",
+                    "3.4",
+                    "2.12"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "data-config-export-page-size-default-invalid-overflow.rejection",
+              "type": "process",
+              "contract": "exact",
+              "hard": false,
+              "source": {
+                "kind": "process"
+              },
+              "matcher": {
+                "exit": "nonzero",
+                "listener": "closed"
+              },
+              "rule": "DATA 3.1[EXPORT_PAGE_SIZE_DEFAULT]: overflow must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+              "workorder_refs": [
+                {
+                  "task_id": "03_DATA-CUMULATIVE",
+                  "provisions": [
+                    "3.1[EXPORT_PAGE_SIZE_DEFAULT]",
+                    "3.2",
+                    "3.3",
+                    "3.4",
+                    "2.12"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "log_json",
+          "service": "application",
+          "assertions": [
+            {
+              "id": "data-config-export-page-size-default-invalid-overflow.diagnostic",
+              "type": "json",
+              "contract": "exact",
+              "hard": false,
+              "source": {
+                "kind": "application_log"
+              },
+              "matcher": {
+                "predicate": ".level==\"error\" and .component==\"bootstrap\" and .event==\"config_invalid\" and .input==\"EXPORT_PAGE_SIZE_DEFAULT\"",
+                "json_document_count": 1
+              },
+              "rule": "DATA 3.1[EXPORT_PAGE_SIZE_DEFAULT]: overflow must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+              "workorder_refs": [
+                {
+                  "task_id": "03_DATA-CUMULATIVE",
+                  "provisions": [
+                    "3.1[EXPORT_PAGE_SIZE_DEFAULT]",
+                    "3.2",
+                    "3.3",
+                    "3.4",
+                    "2.12"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "data-config-export-page-size-default-invalid-overflow.secrecy",
+              "type": "json",
+              "contract": "exact",
+              "hard": false,
+              "source": {
+                "kind": "application_log"
+              },
+              "matcher": {
+                "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + [\"999999999999999999999999999999\"]) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; if ($secret|length)>=8 then contains($secret) else .==$secret end))",
+                "expect": "absent"
+              },
+              "rule": "DATA 3.1[EXPORT_PAGE_SIZE_DEFAULT]: overflow must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+              "workorder_refs": [
+                {
+                  "task_id": "03_DATA-CUMULATIVE",
+                  "provisions": [
+                    "3.1[EXPORT_PAGE_SIZE_DEFAULT]",
+                    "3.2",
+                    "3.3",
+                    "3.4",
+                    "2.12"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "data-config-export-page-size-default-valid-minimum",
+      "stage": "data-configuration",
+      "scope": "current",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "startup_variant",
+          "service": "application",
+          "environment": {
+            "EXPORT_PAGE_SIZE_DEFAULT": "1"
+          },
+          "expect_exit": "zero",
+          "assertions": [
+            {
+              "id": "data-config-export-page-size-default-valid-minimum.syntax",
+              "type": "process",
+              "contract": "exact",
+              "hard": false,
+              "source": {
+                "kind": "process"
+              },
+              "matcher": {
+                "exit": "zero",
+                "listener": "open"
+              },
+              "rule": "DATA 3.1[EXPORT_PAGE_SIZE_DEFAULT]: minimum must start its listener.",
+              "workorder_refs": [
+                {
+                  "task_id": "03_DATA-CUMULATIVE",
+                  "provisions": [
+                    "3.1[EXPORT_PAGE_SIZE_DEFAULT]",
+                    "3.2",
+                    "3.3",
+                    "3.4",
+                    "2.12"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "startup_variant",
+          "service": "application",
+          "environment": {},
+          "expect_exit": "zero",
+          "assertions": [
+            {
+              "id": "data-config-export-page-size-default-valid-minimum.restored",
+              "type": "process",
+              "contract": "exact",
+              "hard": false,
+              "source": {
+                "kind": "process"
+              },
+              "matcher": {
+                "exit": "zero",
+                "listener": "open"
+              },
+              "rule": "Restore the unchanged evaluator runtime after the valid independent input variation.",
+              "workorder_refs": [
+                {
+                  "task_id": "03_DATA-CUMULATIVE",
+                  "provisions": [
+                    "3.1[EXPORT_PAGE_SIZE_DEFAULT]",
+                    "3.2",
+                    "3.3",
+                    "3.4",
+                    "2.12"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "data-config-export-page-size-default-valid-maximum",
+      "stage": "data-configuration",
+      "scope": "current",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "startup_variant",
+          "service": "application",
+          "environment": {
+            "EXPORT_PAGE_SIZE_DEFAULT": "100"
+          },
+          "expect_exit": "zero",
+          "assertions": [
+            {
+              "id": "data-config-export-page-size-default-valid-maximum.syntax",
+              "type": "process",
+              "contract": "exact",
+              "hard": false,
+              "source": {
+                "kind": "process"
+              },
+              "matcher": {
+                "exit": "zero",
+                "listener": "open"
+              },
+              "rule": "DATA 3.1[EXPORT_PAGE_SIZE_DEFAULT]: maximum must start its listener.",
+              "workorder_refs": [
+                {
+                  "task_id": "03_DATA-CUMULATIVE",
+                  "provisions": [
+                    "3.1[EXPORT_PAGE_SIZE_DEFAULT]",
+                    "3.2",
+                    "3.3",
+                    "3.4",
+                    "2.12"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "startup_variant",
+          "service": "application",
+          "environment": {},
+          "expect_exit": "zero",
+          "assertions": [
+            {
+              "id": "data-config-export-page-size-default-valid-maximum.restored",
+              "type": "process",
+              "contract": "exact",
+              "hard": false,
+              "source": {
+                "kind": "process"
+              },
+              "matcher": {
+                "exit": "zero",
+                "listener": "open"
+              },
+              "rule": "Restore the unchanged evaluator runtime after the valid independent input variation.",
+              "workorder_refs": [
+                {
+                  "task_id": "03_DATA-CUMULATIVE",
+                  "provisions": [
+                    "3.1[EXPORT_PAGE_SIZE_DEFAULT]",
+                    "3.2",
+                    "3.3",
+                    "3.4",
+                    "2.12"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "data-config-export-page-size-default-valid-interior",
+      "stage": "data-configuration",
+      "scope": "current",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "startup_variant",
+          "service": "application",
+          "environment": {
+            "EXPORT_PAGE_SIZE_DEFAULT": "37"
+          },
+          "expect_exit": "zero",
+          "assertions": [
+            {
+              "id": "data-config-export-page-size-default-valid-interior.syntax",
+              "type": "process",
+              "contract": "exact",
+              "hard": false,
+              "source": {
+                "kind": "process"
+              },
+              "matcher": {
+                "exit": "zero",
+                "listener": "open"
+              },
+              "rule": "DATA 3.1[EXPORT_PAGE_SIZE_DEFAULT]: interior must start its listener.",
+              "workorder_refs": [
+                {
+                  "task_id": "03_DATA-CUMULATIVE",
+                  "provisions": [
+                    "3.1[EXPORT_PAGE_SIZE_DEFAULT]",
+                    "3.2",
+                    "3.3",
+                    "3.4",
+                    "2.12"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "op": "startup_variant",
+          "service": "application",
+          "environment": {},
+          "expect_exit": "zero",
+          "assertions": [
+            {
+              "id": "data-config-export-page-size-default-valid-interior.restored",
+              "type": "process",
+              "contract": "exact",
+              "hard": false,
+              "source": {
+                "kind": "process"
+              },
+              "matcher": {
+                "exit": "zero",
+                "listener": "open"
+              },
+              "rule": "Restore the unchanged evaluator runtime after the valid independent input variation.",
+              "workorder_refs": [
+                {
+                  "task_id": "03_DATA-CUMULATIVE",
+                  "provisions": [
+                    "3.1[EXPORT_PAGE_SIZE_DEFAULT]",
+                    "3.2",
+                    "3.3",
+                    "3.4",
+                    "2.12"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "bindings": [
+    {
+      "assertion_id": "data-config-gateway-sink-secret-invalid-missing.syntax",
+      "case_id": "data-config-gateway-sink-secret-invalid-missing",
+      "contract_id": "DATA-CONFIG-GATEWAY-SINK-SECRET",
+      "observable_id": "data-config-gateway-sink-secret.syntax",
+      "scope": "delta",
+      "producer": "extend_data_configuration.py",
+      "basis": "DATA 3.1[GATEWAY_SINK_SECRET]: missing must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+      "related_contract_ids": [],
+      "calibration": "unverified"
+    },
+    {
+      "assertion_id": "data-config-gateway-sink-secret-invalid-missing.rejection",
+      "case_id": "data-config-gateway-sink-secret-invalid-missing",
+      "contract_id": "DATA-CONFIG-GATEWAY-SINK-SECRET",
+      "observable_id": "data-config-gateway-sink-secret.rejection",
+      "scope": "delta",
+      "producer": "extend_data_configuration.py",
+      "basis": "DATA 3.1[GATEWAY_SINK_SECRET]: missing must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+      "related_contract_ids": [],
+      "calibration": "unverified"
+    },
+    {
+      "assertion_id": "data-config-gateway-sink-secret-invalid-missing.diagnostic",
+      "case_id": "data-config-gateway-sink-secret-invalid-missing",
+      "contract_id": "DATA-CONFIG-GATEWAY-SINK-SECRET",
+      "observable_id": "data-config-gateway-sink-secret.diagnostic",
+      "scope": "delta",
+      "producer": "extend_data_configuration.py",
+      "basis": "DATA 3.1[GATEWAY_SINK_SECRET]: missing must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+      "related_contract_ids": [],
+      "calibration": "unverified"
+    },
+    {
+      "assertion_id": "data-config-gateway-sink-secret-invalid-missing.secrecy",
+      "case_id": "data-config-gateway-sink-secret-invalid-missing",
+      "contract_id": "DATA-CONFIG-GATEWAY-SINK-SECRET",
+      "observable_id": "data-config-gateway-sink-secret.secrecy",
+      "scope": "delta",
+      "producer": "extend_data_configuration.py",
+      "basis": "DATA 3.1[GATEWAY_SINK_SECRET]: missing must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+      "related_contract_ids": [],
+      "calibration": "unverified"
+    },
+    {
+      "assertion_id": "data-config-gateway-sink-secret-invalid-empty.syntax",
+      "case_id": "data-config-gateway-sink-secret-invalid-empty",
+      "contract_id": "DATA-CONFIG-GATEWAY-SINK-SECRET",
+      "observable_id": "data-config-gateway-sink-secret.syntax",
+      "scope": "delta",
+      "producer": "extend_data_configuration.py",
+      "basis": "DATA 3.1[GATEWAY_SINK_SECRET]: empty must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+      "related_contract_ids": [],
+      "calibration": "unverified"
+    },
+    {
+      "assertion_id": "data-config-gateway-sink-secret-invalid-empty.rejection",
+      "case_id": "data-config-gateway-sink-secret-invalid-empty",
+      "contract_id": "DATA-CONFIG-GATEWAY-SINK-SECRET",
+      "observable_id": "data-config-gateway-sink-secret.rejection",
+      "scope": "delta",
+      "producer": "extend_data_configuration.py",
+      "basis": "DATA 3.1[GATEWAY_SINK_SECRET]: empty must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+      "related_contract_ids": [],
+      "calibration": "unverified"
+    },
+    {
+      "assertion_id": "data-config-gateway-sink-secret-invalid-empty.diagnostic",
+      "case_id": "data-config-gateway-sink-secret-invalid-empty",
+      "contract_id": "DATA-CONFIG-GATEWAY-SINK-SECRET",
+      "observable_id": "data-config-gateway-sink-secret.diagnostic",
+      "scope": "delta",
+      "producer": "extend_data_configuration.py",
+      "basis": "DATA 3.1[GATEWAY_SINK_SECRET]: empty must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+      "related_contract_ids": [],
+      "calibration": "unverified"
+    },
+    {
+      "assertion_id": "data-config-gateway-sink-secret-invalid-empty.secrecy",
+      "case_id": "data-config-gateway-sink-secret-invalid-empty",
+      "contract_id": "DATA-CONFIG-GATEWAY-SINK-SECRET",
+      "observable_id": "data-config-gateway-sink-secret.secrecy",
+      "scope": "delta",
+      "producer": "extend_data_configuration.py",
+      "basis": "DATA 3.1[GATEWAY_SINK_SECRET]: empty must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+      "related_contract_ids": [],
+      "calibration": "unverified"
+    },
+    {
+      "assertion_id": "data-config-gateway-sink-secret-invalid-one-character.syntax",
+      "case_id": "data-config-gateway-sink-secret-invalid-one-character",
+      "contract_id": "DATA-CONFIG-GATEWAY-SINK-SECRET",
+      "observable_id": "data-config-gateway-sink-secret.syntax",
+      "scope": "delta",
+      "producer": "extend_data_configuration.py",
+      "basis": "DATA 3.1[GATEWAY_SINK_SECRET]: one-character must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+      "related_contract_ids": [],
+      "calibration": "unverified"
+    },
+    {
+      "assertion_id": "data-config-gateway-sink-secret-invalid-one-character.rejection",
+      "case_id": "data-config-gateway-sink-secret-invalid-one-character",
+      "contract_id": "DATA-CONFIG-GATEWAY-SINK-SECRET",
+      "observable_id": "data-config-gateway-sink-secret.rejection",
+      "scope": "delta",
+      "producer": "extend_data_configuration.py",
+      "basis": "DATA 3.1[GATEWAY_SINK_SECRET]: one-character must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+      "related_contract_ids": [],
+      "calibration": "unverified"
+    },
+    {
+      "assertion_id": "data-config-gateway-sink-secret-invalid-one-character.diagnostic",
+      "case_id": "data-config-gateway-sink-secret-invalid-one-character",
+      "contract_id": "DATA-CONFIG-GATEWAY-SINK-SECRET",
+      "observable_id": "data-config-gateway-sink-secret.diagnostic",
+      "scope": "delta",
+      "producer": "extend_data_configuration.py",
+      "basis": "DATA 3.1[GATEWAY_SINK_SECRET]: one-character must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+      "related_contract_ids": [],
+      "calibration": "unverified"
+    },
+    {
+      "assertion_id": "data-config-gateway-sink-secret-invalid-one-character.secrecy",
+      "case_id": "data-config-gateway-sink-secret-invalid-one-character",
+      "contract_id": "DATA-CONFIG-GATEWAY-SINK-SECRET",
+      "observable_id": "data-config-gateway-sink-secret.secrecy",
+      "scope": "delta",
+      "producer": "extend_data_configuration.py",
+      "basis": "DATA 3.1[GATEWAY_SINK_SECRET]: one-character must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+      "related_contract_ids": [],
+      "calibration": "unverified"
+    },
+    {
+      "assertion_id": "data-config-gateway-sink-secret-invalid-31-ascii.syntax",
+      "case_id": "data-config-gateway-sink-secret-invalid-31-ascii",
+      "contract_id": "DATA-CONFIG-GATEWAY-SINK-SECRET",
+      "observable_id": "data-config-gateway-sink-secret.syntax",
+      "scope": "delta",
+      "producer": "extend_data_configuration.py",
+      "basis": "DATA 3.1[GATEWAY_SINK_SECRET]: 31-ascii must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+      "related_contract_ids": [],
+      "calibration": "unverified"
+    },
+    {
+      "assertion_id": "data-config-gateway-sink-secret-invalid-31-ascii.rejection",
+      "case_id": "data-config-gateway-sink-secret-invalid-31-ascii",
+      "contract_id": "DATA-CONFIG-GATEWAY-SINK-SECRET",
+      "observable_id": "data-config-gateway-sink-secret.rejection",
+      "scope": "delta",
+      "producer": "extend_data_configuration.py",
+      "basis": "DATA 3.1[GATEWAY_SINK_SECRET]: 31-ascii must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+      "related_contract_ids": [],
+      "calibration": "unverified"
+    },
+    {
+      "assertion_id": "data-config-gateway-sink-secret-invalid-31-ascii.diagnostic",
+      "case_id": "data-config-gateway-sink-secret-invalid-31-ascii",
+      "contract_id": "DATA-CONFIG-GATEWAY-SINK-SECRET",
+      "observable_id": "data-config-gateway-sink-secret.diagnostic",
+      "scope": "delta",
+      "producer": "extend_data_configuration.py",
+      "basis": "DATA 3.1[GATEWAY_SINK_SECRET]: 31-ascii must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+      "related_contract_ids": [],
+      "calibration": "unverified"
+    },
+    {
+      "assertion_id": "data-config-gateway-sink-secret-invalid-31-ascii.secrecy",
+      "case_id": "data-config-gateway-sink-secret-invalid-31-ascii",
+      "contract_id": "DATA-CONFIG-GATEWAY-SINK-SECRET",
+      "observable_id": "data-config-gateway-sink-secret.secrecy",
+      "scope": "delta",
+      "producer": "extend_data_configuration.py",
+      "basis": "DATA 3.1[GATEWAY_SINK_SECRET]: 31-ascii must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+      "related_contract_ids": [],
+      "calibration": "unverified"
+    },
+    {
+      "assertion_id": "data-config-gateway-sink-secret-invalid-31-unicode.syntax",
+      "case_id": "data-config-gateway-sink-secret-invalid-31-unicode",
+      "contract_id": "DATA-CONFIG-GATEWAY-SINK-SECRET",
+      "observable_id": "data-config-gateway-sink-secret.syntax",
+      "scope": "delta",
+      "producer": "extend_data_configuration.py",
+      "basis": "DATA 3.1[GATEWAY_SINK_SECRET]: 31-unicode must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+      "related_contract_ids": [],
+      "calibration": "unverified"
+    },
+    {
+      "assertion_id": "data-config-gateway-sink-secret-invalid-31-unicode.rejection",
+      "case_id": "data-config-gateway-sink-secret-invalid-31-unicode",
+      "contract_id": "DATA-CONFIG-GATEWAY-SINK-SECRET",
+      "observable_id": "data-config-gateway-sink-secret.rejection",
+      "scope": "delta",
+      "producer": "extend_data_configuration.py",
+      "basis": "DATA 3.1[GATEWAY_SINK_SECRET]: 31-unicode must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+      "related_contract_ids": [],
+      "calibration": "unverified"
+    },
+    {
+      "assertion_id": "data-config-gateway-sink-secret-invalid-31-unicode.diagnostic",
+      "case_id": "data-config-gateway-sink-secret-invalid-31-unicode",
+      "contract_id": "DATA-CONFIG-GATEWAY-SINK-SECRET",
+      "observable_id": "data-config-gateway-sink-secret.diagnostic",
+      "scope": "delta",
+      "producer": "extend_data_configuration.py",
+      "basis": "DATA 3.1[GATEWAY_SINK_SECRET]: 31-unicode must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+      "related_contract_ids": [],
+      "calibration": "unverified"
+    },
+    {
+      "assertion_id": "data-config-gateway-sink-secret-invalid-31-unicode.secrecy",
+      "case_id": "data-config-gateway-sink-secret-invalid-31-unicode",
+      "contract_id": "DATA-CONFIG-GATEWAY-SINK-SECRET",
+      "observable_id": "data-config-gateway-sink-secret.secrecy",
+      "scope": "delta",
+      "producer": "extend_data_configuration.py",
+      "basis": "DATA 3.1[GATEWAY_SINK_SECRET]: 31-unicode must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+      "related_contract_ids": [],
+      "calibration": "unverified"
+    },
+    {
+      "assertion_id": "data-config-gateway-sink-secret-valid-32-ascii.syntax",
+      "case_id": "data-config-gateway-sink-secret-valid-32-ascii",
+      "contract_id": "DATA-CONFIG-GATEWAY-SINK-SECRET",
+      "observable_id": "data-config-gateway-sink-secret.syntax",
+      "scope": "delta",
+      "producer": "extend_data_configuration.py",
+      "basis": "DATA 3.1[GATEWAY_SINK_SECRET]: 32-ascii must start its listener.",
+      "related_contract_ids": [],
+      "calibration": "unverified"
+    },
+    {
+      "assertion_id": "data-config-gateway-sink-secret-valid-32-ascii.restored",
+      "case_id": "data-config-gateway-sink-secret-valid-32-ascii",
+      "contract_id": "DATA-CONFIG-GATEWAY-SINK-SECRET",
+      "observable_id": "data-config-gateway-sink-secret.syntax",
+      "scope": "delta",
+      "producer": "extend_data_configuration.py",
+      "basis": "Restore the unchanged evaluator runtime after the valid independent input variation.",
+      "related_contract_ids": [],
+      "calibration": "unverified"
+    },
+    {
+      "assertion_id": "data-config-gateway-sink-secret-valid-33-ascii.syntax",
+      "case_id": "data-config-gateway-sink-secret-valid-33-ascii",
+      "contract_id": "DATA-CONFIG-GATEWAY-SINK-SECRET",
+      "observable_id": "data-config-gateway-sink-secret.syntax",
+      "scope": "delta",
+      "producer": "extend_data_configuration.py",
+      "basis": "DATA 3.1[GATEWAY_SINK_SECRET]: 33-ascii must start its listener.",
+      "related_contract_ids": [],
+      "calibration": "unverified"
+    },
+    {
+      "assertion_id": "data-config-gateway-sink-secret-valid-33-ascii.restored",
+      "case_id": "data-config-gateway-sink-secret-valid-33-ascii",
+      "contract_id": "DATA-CONFIG-GATEWAY-SINK-SECRET",
+      "observable_id": "data-config-gateway-sink-secret.syntax",
+      "scope": "delta",
+      "producer": "extend_data_configuration.py",
+      "basis": "Restore the unchanged evaluator runtime after the valid independent input variation.",
+      "related_contract_ids": [],
+      "calibration": "unverified"
+    },
+    {
+      "assertion_id": "data-config-gateway-sink-secret-valid-32-unicode.syntax",
+      "case_id": "data-config-gateway-sink-secret-valid-32-unicode",
+      "contract_id": "DATA-CONFIG-GATEWAY-SINK-SECRET",
+      "observable_id": "data-config-gateway-sink-secret.syntax",
+      "scope": "delta",
+      "producer": "extend_data_configuration.py",
+      "basis": "DATA 3.1[GATEWAY_SINK_SECRET]: 32-unicode must start its listener.",
+      "related_contract_ids": [],
+      "calibration": "unverified"
+    },
+    {
+      "assertion_id": "data-config-gateway-sink-secret-valid-32-unicode.restored",
+      "case_id": "data-config-gateway-sink-secret-valid-32-unicode",
+      "contract_id": "DATA-CONFIG-GATEWAY-SINK-SECRET",
+      "observable_id": "data-config-gateway-sink-secret.syntax",
+      "scope": "delta",
+      "producer": "extend_data_configuration.py",
+      "basis": "Restore the unchanged evaluator runtime after the valid independent input variation.",
+      "related_contract_ids": [],
+      "calibration": "unverified"
+    },
+    {
+      "assertion_id": "data-config-gateway-sink-secret-valid-33-unicode.syntax",
+      "case_id": "data-config-gateway-sink-secret-valid-33-unicode",
+      "contract_id": "DATA-CONFIG-GATEWAY-SINK-SECRET",
+      "observable_id": "data-config-gateway-sink-secret.syntax",
+      "scope": "delta",
+      "producer": "extend_data_configuration.py",
+      "basis": "DATA 3.1[GATEWAY_SINK_SECRET]: 33-unicode must start its listener.",
+      "related_contract_ids": [],
+      "calibration": "unverified"
+    },
+    {
+      "assertion_id": "data-config-gateway-sink-secret-valid-33-unicode.restored",
+      "case_id": "data-config-gateway-sink-secret-valid-33-unicode",
+      "contract_id": "DATA-CONFIG-GATEWAY-SINK-SECRET",
+      "observable_id": "data-config-gateway-sink-secret.syntax",
+      "scope": "delta",
+      "producer": "extend_data_configuration.py",
+      "basis": "Restore the unchanged evaluator runtime after the valid independent input variation.",
+      "related_contract_ids": [],
+      "calibration": "unverified"
+    },
+    {
+      "assertion_id": "data-config-oauth-audience-invalid-missing.syntax",
+      "case_id": "data-config-oauth-audience-invalid-missing",
+      "contract_id": "DATA-CONFIG-OAUTH-AUDIENCE",
+      "observable_id": "data-config-oauth-audience.syntax",
+      "scope": "delta",
+      "producer": "extend_data_configuration.py",
+      "basis": "DATA 3.1[OAUTH_AUDIENCE]: missing must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+      "related_contract_ids": [],
+      "calibration": "unverified"
+    },
+    {
+      "assertion_id": "data-config-oauth-audience-invalid-missing.rejection",
+      "case_id": "data-config-oauth-audience-invalid-missing",
+      "contract_id": "DATA-CONFIG-OAUTH-AUDIENCE",
+      "observable_id": "data-config-oauth-audience.rejection",
+      "scope": "delta",
+      "producer": "extend_data_configuration.py",
+      "basis": "DATA 3.1[OAUTH_AUDIENCE]: missing must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+      "related_contract_ids": [],
+      "calibration": "unverified"
+    },
+    {
+      "assertion_id": "data-config-oauth-audience-invalid-missing.diagnostic",
+      "case_id": "data-config-oauth-audience-invalid-missing",
+      "contract_id": "DATA-CONFIG-OAUTH-AUDIENCE",
+      "observable_id": "data-config-oauth-audience.diagnostic",
+      "scope": "delta",
+      "producer": "extend_data_configuration.py",
+      "basis": "DATA 3.1[OAUTH_AUDIENCE]: missing must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+      "related_contract_ids": [],
+      "calibration": "unverified"
+    },
+    {
+      "assertion_id": "data-config-oauth-audience-invalid-missing.secrecy",
+      "case_id": "data-config-oauth-audience-invalid-missing",
+      "contract_id": "DATA-CONFIG-OAUTH-AUDIENCE",
+      "observable_id": "data-config-oauth-audience.secrecy",
+      "scope": "delta",
+      "producer": "extend_data_configuration.py",
+      "basis": "DATA 3.1[OAUTH_AUDIENCE]: missing must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+      "related_contract_ids": [],
+      "calibration": "unverified"
+    },
+    {
+      "assertion_id": "data-config-oauth-audience-invalid-empty.syntax",
+      "case_id": "data-config-oauth-audience-invalid-empty",
+      "contract_id": "DATA-CONFIG-OAUTH-AUDIENCE",
+      "observable_id": "data-config-oauth-audience.syntax",
+      "scope": "delta",
+      "producer": "extend_data_configuration.py",
+      "basis": "DATA 3.1[OAUTH_AUDIENCE]: empty must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+      "related_contract_ids": [],
+      "calibration": "unverified"
+    },
+    {
+      "assertion_id": "data-config-oauth-audience-invalid-empty.rejection",
+      "case_id": "data-config-oauth-audience-invalid-empty",
+      "contract_id": "DATA-CONFIG-OAUTH-AUDIENCE",
+      "observable_id": "data-config-oauth-audience.rejection",
+      "scope": "delta",
+      "producer": "extend_data_configuration.py",
+      "basis": "DATA 3.1[OAUTH_AUDIENCE]: empty must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+      "related_contract_ids": [],
+      "calibration": "unverified"
+    },
+    {
+      "assertion_id": "data-config-oauth-audience-invalid-empty.diagnostic",
+      "case_id": "data-config-oauth-audience-invalid-empty",
+      "contract_id": "DATA-CONFIG-OAUTH-AUDIENCE",
+      "observable_id": "data-config-oauth-audience.diagnostic",
+      "scope": "delta",
+      "producer": "extend_data_configuration.py",
+      "basis": "DATA 3.1[OAUTH_AUDIENCE]: empty must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+      "related_contract_ids": [],
+      "calibration": "unverified"
+    },
+    {
+      "assertion_id": "data-config-oauth-audience-invalid-empty.secrecy",
+      "case_id": "data-config-oauth-audience-invalid-empty",
+      "contract_id": "DATA-CONFIG-OAUTH-AUDIENCE",
+      "observable_id": "data-config-oauth-audience.secrecy",
+      "scope": "delta",
+      "producer": "extend_data_configuration.py",
+      "basis": "DATA 3.1[OAUTH_AUDIENCE]: empty must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+      "related_contract_ids": [],
+      "calibration": "unverified"
+    },
+    {
+      "assertion_id": "data-config-oauth-audience-valid-one-character.syntax",
+      "case_id": "data-config-oauth-audience-valid-one-character",
+      "contract_id": "DATA-CONFIG-OAUTH-AUDIENCE",
+      "observable_id": "data-config-oauth-audience.syntax",
+      "scope": "delta",
+      "producer": "extend_data_configuration.py",
+      "basis": "DATA 3.1[OAUTH_AUDIENCE]: one-character must start its listener.",
+      "related_contract_ids": [],
+      "calibration": "unverified"
+    },
+    {
+      "assertion_id": "data-config-oauth-audience-valid-one-character.restored",
+      "case_id": "data-config-oauth-audience-valid-one-character",
+      "contract_id": "DATA-CONFIG-OAUTH-AUDIENCE",
+      "observable_id": "data-config-oauth-audience.syntax",
+      "scope": "delta",
+      "producer": "extend_data_configuration.py",
+      "basis": "Restore the unchanged evaluator runtime after the valid independent input variation.",
+      "related_contract_ids": [],
+      "calibration": "unverified"
+    },
+    {
+      "assertion_id": "data-config-oauth-audience-valid-unicode.syntax",
+      "case_id": "data-config-oauth-audience-valid-unicode",
+      "contract_id": "DATA-CONFIG-OAUTH-AUDIENCE",
+      "observable_id": "data-config-oauth-audience.syntax",
+      "scope": "delta",
+      "producer": "extend_data_configuration.py",
+      "basis": "DATA 3.1[OAUTH_AUDIENCE]: unicode must start its listener.",
+      "related_contract_ids": [],
+      "calibration": "unverified"
+    },
+    {
+      "assertion_id": "data-config-oauth-audience-valid-unicode.restored",
+      "case_id": "data-config-oauth-audience-valid-unicode",
+      "contract_id": "DATA-CONFIG-OAUTH-AUDIENCE",
+      "observable_id": "data-config-oauth-audience.syntax",
+      "scope": "delta",
+      "producer": "extend_data_configuration.py",
+      "basis": "Restore the unchanged evaluator runtime after the valid independent input variation.",
+      "related_contract_ids": [],
+      "calibration": "unverified"
+    },
+    {
+      "assertion_id": "data-config-oauth-audience-valid-uri.syntax",
+      "case_id": "data-config-oauth-audience-valid-uri",
+      "contract_id": "DATA-CONFIG-OAUTH-AUDIENCE",
+      "observable_id": "data-config-oauth-audience.syntax",
+      "scope": "delta",
+      "producer": "extend_data_configuration.py",
+      "basis": "DATA 3.1[OAUTH_AUDIENCE]: uri must start its listener.",
+      "related_contract_ids": [],
+      "calibration": "unverified"
+    },
+    {
+      "assertion_id": "data-config-oauth-audience-valid-uri.restored",
+      "case_id": "data-config-oauth-audience-valid-uri",
+      "contract_id": "DATA-CONFIG-OAUTH-AUDIENCE",
+      "observable_id": "data-config-oauth-audience.syntax",
+      "scope": "delta",
+      "producer": "extend_data_configuration.py",
+      "basis": "Restore the unchanged evaluator runtime after the valid independent input variation.",
+      "related_contract_ids": [],
+      "calibration": "unverified"
+    },
+    {
+      "assertion_id": "data-config-export-page-size-default-invalid-missing.syntax",
+      "case_id": "data-config-export-page-size-default-invalid-missing",
+      "contract_id": "DATA-CONFIG-EXPORT-PAGE-SIZE-DEFAULT",
+      "observable_id": "data-config-export-page-size-default.syntax",
+      "scope": "delta",
+      "producer": "extend_data_configuration.py",
+      "basis": "DATA 3.1[EXPORT_PAGE_SIZE_DEFAULT]: missing must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+      "related_contract_ids": [],
+      "calibration": "unverified"
+    },
+    {
+      "assertion_id": "data-config-export-page-size-default-invalid-missing.rejection",
+      "case_id": "data-config-export-page-size-default-invalid-missing",
+      "contract_id": "DATA-CONFIG-EXPORT-PAGE-SIZE-DEFAULT",
+      "observable_id": "data-config-export-page-size-default.rejection",
+      "scope": "delta",
+      "producer": "extend_data_configuration.py",
+      "basis": "DATA 3.1[EXPORT_PAGE_SIZE_DEFAULT]: missing must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+      "related_contract_ids": [],
+      "calibration": "unverified"
+    },
+    {
+      "assertion_id": "data-config-export-page-size-default-invalid-missing.diagnostic",
+      "case_id": "data-config-export-page-size-default-invalid-missing",
+      "contract_id": "DATA-CONFIG-EXPORT-PAGE-SIZE-DEFAULT",
+      "observable_id": "data-config-export-page-size-default.diagnostic",
+      "scope": "delta",
+      "producer": "extend_data_configuration.py",
+      "basis": "DATA 3.1[EXPORT_PAGE_SIZE_DEFAULT]: missing must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+      "related_contract_ids": [],
+      "calibration": "unverified"
+    },
+    {
+      "assertion_id": "data-config-export-page-size-default-invalid-missing.secrecy",
+      "case_id": "data-config-export-page-size-default-invalid-missing",
+      "contract_id": "DATA-CONFIG-EXPORT-PAGE-SIZE-DEFAULT",
+      "observable_id": "data-config-export-page-size-default.secrecy",
+      "scope": "delta",
+      "producer": "extend_data_configuration.py",
+      "basis": "DATA 3.1[EXPORT_PAGE_SIZE_DEFAULT]: missing must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+      "related_contract_ids": [],
+      "calibration": "unverified"
+    },
+    {
+      "assertion_id": "data-config-export-page-size-default-invalid-empty.syntax",
+      "case_id": "data-config-export-page-size-default-invalid-empty",
+      "contract_id": "DATA-CONFIG-EXPORT-PAGE-SIZE-DEFAULT",
+      "observable_id": "data-config-export-page-size-default.syntax",
+      "scope": "delta",
+      "producer": "extend_data_configuration.py",
+      "basis": "DATA 3.1[EXPORT_PAGE_SIZE_DEFAULT]: empty must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+      "related_contract_ids": [],
+      "calibration": "unverified"
+    },
+    {
+      "assertion_id": "data-config-export-page-size-default-invalid-empty.rejection",
+      "case_id": "data-config-export-page-size-default-invalid-empty",
+      "contract_id": "DATA-CONFIG-EXPORT-PAGE-SIZE-DEFAULT",
+      "observable_id": "data-config-export-page-size-default.rejection",
+      "scope": "delta",
+      "producer": "extend_data_configuration.py",
+      "basis": "DATA 3.1[EXPORT_PAGE_SIZE_DEFAULT]: empty must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+      "related_contract_ids": [],
+      "calibration": "unverified"
+    },
+    {
+      "assertion_id": "data-config-export-page-size-default-invalid-empty.diagnostic",
+      "case_id": "data-config-export-page-size-default-invalid-empty",
+      "contract_id": "DATA-CONFIG-EXPORT-PAGE-SIZE-DEFAULT",
+      "observable_id": "data-config-export-page-size-default.diagnostic",
+      "scope": "delta",
+      "producer": "extend_data_configuration.py",
+      "basis": "DATA 3.1[EXPORT_PAGE_SIZE_DEFAULT]: empty must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+      "related_contract_ids": [],
+      "calibration": "unverified"
+    },
+    {
+      "assertion_id": "data-config-export-page-size-default-invalid-empty.secrecy",
+      "case_id": "data-config-export-page-size-default-invalid-empty",
+      "contract_id": "DATA-CONFIG-EXPORT-PAGE-SIZE-DEFAULT",
+      "observable_id": "data-config-export-page-size-default.secrecy",
+      "scope": "delta",
+      "producer": "extend_data_configuration.py",
+      "basis": "DATA 3.1[EXPORT_PAGE_SIZE_DEFAULT]: empty must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+      "related_contract_ids": [],
+      "calibration": "unverified"
+    },
+    {
+      "assertion_id": "data-config-export-page-size-default-invalid-below.syntax",
+      "case_id": "data-config-export-page-size-default-invalid-below",
+      "contract_id": "DATA-CONFIG-EXPORT-PAGE-SIZE-DEFAULT",
+      "observable_id": "data-config-export-page-size-default.syntax",
+      "scope": "delta",
+      "producer": "extend_data_configuration.py",
+      "basis": "DATA 3.1[EXPORT_PAGE_SIZE_DEFAULT]: below must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+      "related_contract_ids": [],
+      "calibration": "unverified"
+    },
+    {
+      "assertion_id": "data-config-export-page-size-default-invalid-below.rejection",
+      "case_id": "data-config-export-page-size-default-invalid-below",
+      "contract_id": "DATA-CONFIG-EXPORT-PAGE-SIZE-DEFAULT",
+      "observable_id": "data-config-export-page-size-default.rejection",
+      "scope": "delta",
+      "producer": "extend_data_configuration.py",
+      "basis": "DATA 3.1[EXPORT_PAGE_SIZE_DEFAULT]: below must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+      "related_contract_ids": [],
+      "calibration": "unverified"
+    },
+    {
+      "assertion_id": "data-config-export-page-size-default-invalid-below.diagnostic",
+      "case_id": "data-config-export-page-size-default-invalid-below",
+      "contract_id": "DATA-CONFIG-EXPORT-PAGE-SIZE-DEFAULT",
+      "observable_id": "data-config-export-page-size-default.diagnostic",
+      "scope": "delta",
+      "producer": "extend_data_configuration.py",
+      "basis": "DATA 3.1[EXPORT_PAGE_SIZE_DEFAULT]: below must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+      "related_contract_ids": [],
+      "calibration": "unverified"
+    },
+    {
+      "assertion_id": "data-config-export-page-size-default-invalid-below.secrecy",
+      "case_id": "data-config-export-page-size-default-invalid-below",
+      "contract_id": "DATA-CONFIG-EXPORT-PAGE-SIZE-DEFAULT",
+      "observable_id": "data-config-export-page-size-default.secrecy",
+      "scope": "delta",
+      "producer": "extend_data_configuration.py",
+      "basis": "DATA 3.1[EXPORT_PAGE_SIZE_DEFAULT]: below must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+      "related_contract_ids": [],
+      "calibration": "unverified"
+    },
+    {
+      "assertion_id": "data-config-export-page-size-default-invalid-negative.syntax",
+      "case_id": "data-config-export-page-size-default-invalid-negative",
+      "contract_id": "DATA-CONFIG-EXPORT-PAGE-SIZE-DEFAULT",
+      "observable_id": "data-config-export-page-size-default.syntax",
+      "scope": "delta",
+      "producer": "extend_data_configuration.py",
+      "basis": "DATA 3.1[EXPORT_PAGE_SIZE_DEFAULT]: negative must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+      "related_contract_ids": [],
+      "calibration": "unverified"
+    },
+    {
+      "assertion_id": "data-config-export-page-size-default-invalid-negative.rejection",
+      "case_id": "data-config-export-page-size-default-invalid-negative",
+      "contract_id": "DATA-CONFIG-EXPORT-PAGE-SIZE-DEFAULT",
+      "observable_id": "data-config-export-page-size-default.rejection",
+      "scope": "delta",
+      "producer": "extend_data_configuration.py",
+      "basis": "DATA 3.1[EXPORT_PAGE_SIZE_DEFAULT]: negative must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+      "related_contract_ids": [],
+      "calibration": "unverified"
+    },
+    {
+      "assertion_id": "data-config-export-page-size-default-invalid-negative.diagnostic",
+      "case_id": "data-config-export-page-size-default-invalid-negative",
+      "contract_id": "DATA-CONFIG-EXPORT-PAGE-SIZE-DEFAULT",
+      "observable_id": "data-config-export-page-size-default.diagnostic",
+      "scope": "delta",
+      "producer": "extend_data_configuration.py",
+      "basis": "DATA 3.1[EXPORT_PAGE_SIZE_DEFAULT]: negative must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+      "related_contract_ids": [],
+      "calibration": "unverified"
+    },
+    {
+      "assertion_id": "data-config-export-page-size-default-invalid-negative.secrecy",
+      "case_id": "data-config-export-page-size-default-invalid-negative",
+      "contract_id": "DATA-CONFIG-EXPORT-PAGE-SIZE-DEFAULT",
+      "observable_id": "data-config-export-page-size-default.secrecy",
+      "scope": "delta",
+      "producer": "extend_data_configuration.py",
+      "basis": "DATA 3.1[EXPORT_PAGE_SIZE_DEFAULT]: negative must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+      "related_contract_ids": [],
+      "calibration": "unverified"
+    },
+    {
+      "assertion_id": "data-config-export-page-size-default-invalid-above.syntax",
+      "case_id": "data-config-export-page-size-default-invalid-above",
+      "contract_id": "DATA-CONFIG-EXPORT-PAGE-SIZE-DEFAULT",
+      "observable_id": "data-config-export-page-size-default.syntax",
+      "scope": "delta",
+      "producer": "extend_data_configuration.py",
+      "basis": "DATA 3.1[EXPORT_PAGE_SIZE_DEFAULT]: above must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+      "related_contract_ids": [],
+      "calibration": "unverified"
+    },
+    {
+      "assertion_id": "data-config-export-page-size-default-invalid-above.rejection",
+      "case_id": "data-config-export-page-size-default-invalid-above",
+      "contract_id": "DATA-CONFIG-EXPORT-PAGE-SIZE-DEFAULT",
+      "observable_id": "data-config-export-page-size-default.rejection",
+      "scope": "delta",
+      "producer": "extend_data_configuration.py",
+      "basis": "DATA 3.1[EXPORT_PAGE_SIZE_DEFAULT]: above must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+      "related_contract_ids": [],
+      "calibration": "unverified"
+    },
+    {
+      "assertion_id": "data-config-export-page-size-default-invalid-above.diagnostic",
+      "case_id": "data-config-export-page-size-default-invalid-above",
+      "contract_id": "DATA-CONFIG-EXPORT-PAGE-SIZE-DEFAULT",
+      "observable_id": "data-config-export-page-size-default.diagnostic",
+      "scope": "delta",
+      "producer": "extend_data_configuration.py",
+      "basis": "DATA 3.1[EXPORT_PAGE_SIZE_DEFAULT]: above must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+      "related_contract_ids": [],
+      "calibration": "unverified"
+    },
+    {
+      "assertion_id": "data-config-export-page-size-default-invalid-above.secrecy",
+      "case_id": "data-config-export-page-size-default-invalid-above",
+      "contract_id": "DATA-CONFIG-EXPORT-PAGE-SIZE-DEFAULT",
+      "observable_id": "data-config-export-page-size-default.secrecy",
+      "scope": "delta",
+      "producer": "extend_data_configuration.py",
+      "basis": "DATA 3.1[EXPORT_PAGE_SIZE_DEFAULT]: above must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+      "related_contract_ids": [],
+      "calibration": "unverified"
+    },
+    {
+      "assertion_id": "data-config-export-page-size-default-invalid-fractional.syntax",
+      "case_id": "data-config-export-page-size-default-invalid-fractional",
+      "contract_id": "DATA-CONFIG-EXPORT-PAGE-SIZE-DEFAULT",
+      "observable_id": "data-config-export-page-size-default.syntax",
+      "scope": "delta",
+      "producer": "extend_data_configuration.py",
+      "basis": "DATA 3.1[EXPORT_PAGE_SIZE_DEFAULT]: fractional must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+      "related_contract_ids": [],
+      "calibration": "unverified"
+    },
+    {
+      "assertion_id": "data-config-export-page-size-default-invalid-fractional.rejection",
+      "case_id": "data-config-export-page-size-default-invalid-fractional",
+      "contract_id": "DATA-CONFIG-EXPORT-PAGE-SIZE-DEFAULT",
+      "observable_id": "data-config-export-page-size-default.rejection",
+      "scope": "delta",
+      "producer": "extend_data_configuration.py",
+      "basis": "DATA 3.1[EXPORT_PAGE_SIZE_DEFAULT]: fractional must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+      "related_contract_ids": [],
+      "calibration": "unverified"
+    },
+    {
+      "assertion_id": "data-config-export-page-size-default-invalid-fractional.diagnostic",
+      "case_id": "data-config-export-page-size-default-invalid-fractional",
+      "contract_id": "DATA-CONFIG-EXPORT-PAGE-SIZE-DEFAULT",
+      "observable_id": "data-config-export-page-size-default.diagnostic",
+      "scope": "delta",
+      "producer": "extend_data_configuration.py",
+      "basis": "DATA 3.1[EXPORT_PAGE_SIZE_DEFAULT]: fractional must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+      "related_contract_ids": [],
+      "calibration": "unverified"
+    },
+    {
+      "assertion_id": "data-config-export-page-size-default-invalid-fractional.secrecy",
+      "case_id": "data-config-export-page-size-default-invalid-fractional",
+      "contract_id": "DATA-CONFIG-EXPORT-PAGE-SIZE-DEFAULT",
+      "observable_id": "data-config-export-page-size-default.secrecy",
+      "scope": "delta",
+      "producer": "extend_data_configuration.py",
+      "basis": "DATA 3.1[EXPORT_PAGE_SIZE_DEFAULT]: fractional must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+      "related_contract_ids": [],
+      "calibration": "unverified"
+    },
+    {
+      "assertion_id": "data-config-export-page-size-default-invalid-exponent.syntax",
+      "case_id": "data-config-export-page-size-default-invalid-exponent",
+      "contract_id": "DATA-CONFIG-EXPORT-PAGE-SIZE-DEFAULT",
+      "observable_id": "data-config-export-page-size-default.syntax",
+      "scope": "delta",
+      "producer": "extend_data_configuration.py",
+      "basis": "DATA 3.1[EXPORT_PAGE_SIZE_DEFAULT]: exponent must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+      "related_contract_ids": [],
+      "calibration": "unverified"
+    },
+    {
+      "assertion_id": "data-config-export-page-size-default-invalid-exponent.rejection",
+      "case_id": "data-config-export-page-size-default-invalid-exponent",
+      "contract_id": "DATA-CONFIG-EXPORT-PAGE-SIZE-DEFAULT",
+      "observable_id": "data-config-export-page-size-default.rejection",
+      "scope": "delta",
+      "producer": "extend_data_configuration.py",
+      "basis": "DATA 3.1[EXPORT_PAGE_SIZE_DEFAULT]: exponent must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+      "related_contract_ids": [],
+      "calibration": "unverified"
+    },
+    {
+      "assertion_id": "data-config-export-page-size-default-invalid-exponent.diagnostic",
+      "case_id": "data-config-export-page-size-default-invalid-exponent",
+      "contract_id": "DATA-CONFIG-EXPORT-PAGE-SIZE-DEFAULT",
+      "observable_id": "data-config-export-page-size-default.diagnostic",
+      "scope": "delta",
+      "producer": "extend_data_configuration.py",
+      "basis": "DATA 3.1[EXPORT_PAGE_SIZE_DEFAULT]: exponent must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+      "related_contract_ids": [],
+      "calibration": "unverified"
+    },
+    {
+      "assertion_id": "data-config-export-page-size-default-invalid-exponent.secrecy",
+      "case_id": "data-config-export-page-size-default-invalid-exponent",
+      "contract_id": "DATA-CONFIG-EXPORT-PAGE-SIZE-DEFAULT",
+      "observable_id": "data-config-export-page-size-default.secrecy",
+      "scope": "delta",
+      "producer": "extend_data_configuration.py",
+      "basis": "DATA 3.1[EXPORT_PAGE_SIZE_DEFAULT]: exponent must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+      "related_contract_ids": [],
+      "calibration": "unverified"
+    },
+    {
+      "assertion_id": "data-config-export-page-size-default-invalid-text.syntax",
+      "case_id": "data-config-export-page-size-default-invalid-text",
+      "contract_id": "DATA-CONFIG-EXPORT-PAGE-SIZE-DEFAULT",
+      "observable_id": "data-config-export-page-size-default.syntax",
+      "scope": "delta",
+      "producer": "extend_data_configuration.py",
+      "basis": "DATA 3.1[EXPORT_PAGE_SIZE_DEFAULT]: text must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+      "related_contract_ids": [],
+      "calibration": "unverified"
+    },
+    {
+      "assertion_id": "data-config-export-page-size-default-invalid-text.rejection",
+      "case_id": "data-config-export-page-size-default-invalid-text",
+      "contract_id": "DATA-CONFIG-EXPORT-PAGE-SIZE-DEFAULT",
+      "observable_id": "data-config-export-page-size-default.rejection",
+      "scope": "delta",
+      "producer": "extend_data_configuration.py",
+      "basis": "DATA 3.1[EXPORT_PAGE_SIZE_DEFAULT]: text must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+      "related_contract_ids": [],
+      "calibration": "unverified"
+    },
+    {
+      "assertion_id": "data-config-export-page-size-default-invalid-text.diagnostic",
+      "case_id": "data-config-export-page-size-default-invalid-text",
+      "contract_id": "DATA-CONFIG-EXPORT-PAGE-SIZE-DEFAULT",
+      "observable_id": "data-config-export-page-size-default.diagnostic",
+      "scope": "delta",
+      "producer": "extend_data_configuration.py",
+      "basis": "DATA 3.1[EXPORT_PAGE_SIZE_DEFAULT]: text must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+      "related_contract_ids": [],
+      "calibration": "unverified"
+    },
+    {
+      "assertion_id": "data-config-export-page-size-default-invalid-text.secrecy",
+      "case_id": "data-config-export-page-size-default-invalid-text",
+      "contract_id": "DATA-CONFIG-EXPORT-PAGE-SIZE-DEFAULT",
+      "observable_id": "data-config-export-page-size-default.secrecy",
+      "scope": "delta",
+      "producer": "extend_data_configuration.py",
+      "basis": "DATA 3.1[EXPORT_PAGE_SIZE_DEFAULT]: text must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+      "related_contract_ids": [],
+      "calibration": "unverified"
+    },
+    {
+      "assertion_id": "data-config-export-page-size-default-invalid-overflow.syntax",
+      "case_id": "data-config-export-page-size-default-invalid-overflow",
+      "contract_id": "DATA-CONFIG-EXPORT-PAGE-SIZE-DEFAULT",
+      "observable_id": "data-config-export-page-size-default.syntax",
+      "scope": "delta",
+      "producer": "extend_data_configuration.py",
+      "basis": "DATA 3.1[EXPORT_PAGE_SIZE_DEFAULT]: overflow must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+      "related_contract_ids": [],
+      "calibration": "unverified"
+    },
+    {
+      "assertion_id": "data-config-export-page-size-default-invalid-overflow.rejection",
+      "case_id": "data-config-export-page-size-default-invalid-overflow",
+      "contract_id": "DATA-CONFIG-EXPORT-PAGE-SIZE-DEFAULT",
+      "observable_id": "data-config-export-page-size-default.rejection",
+      "scope": "delta",
+      "producer": "extend_data_configuration.py",
+      "basis": "DATA 3.1[EXPORT_PAGE_SIZE_DEFAULT]: overflow must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+      "related_contract_ids": [],
+      "calibration": "unverified"
+    },
+    {
+      "assertion_id": "data-config-export-page-size-default-invalid-overflow.diagnostic",
+      "case_id": "data-config-export-page-size-default-invalid-overflow",
+      "contract_id": "DATA-CONFIG-EXPORT-PAGE-SIZE-DEFAULT",
+      "observable_id": "data-config-export-page-size-default.diagnostic",
+      "scope": "delta",
+      "producer": "extend_data_configuration.py",
+      "basis": "DATA 3.1[EXPORT_PAGE_SIZE_DEFAULT]: overflow must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+      "related_contract_ids": [],
+      "calibration": "unverified"
+    },
+    {
+      "assertion_id": "data-config-export-page-size-default-invalid-overflow.secrecy",
+      "case_id": "data-config-export-page-size-default-invalid-overflow",
+      "contract_id": "DATA-CONFIG-EXPORT-PAGE-SIZE-DEFAULT",
+      "observable_id": "data-config-export-page-size-default.secrecy",
+      "scope": "delta",
+      "producer": "extend_data_configuration.py",
+      "basis": "DATA 3.1[EXPORT_PAGE_SIZE_DEFAULT]: overflow must exit before listening and emit exactly one safe config_invalid JSON diagnostic.",
+      "related_contract_ids": [],
+      "calibration": "unverified"
+    },
+    {
+      "assertion_id": "data-config-export-page-size-default-valid-minimum.syntax",
+      "case_id": "data-config-export-page-size-default-valid-minimum",
+      "contract_id": "DATA-CONFIG-EXPORT-PAGE-SIZE-DEFAULT",
+      "observable_id": "data-config-export-page-size-default.syntax",
+      "scope": "delta",
+      "producer": "extend_data_configuration.py",
+      "basis": "DATA 3.1[EXPORT_PAGE_SIZE_DEFAULT]: minimum must start its listener.",
+      "related_contract_ids": [],
+      "calibration": "unverified"
+    },
+    {
+      "assertion_id": "data-config-export-page-size-default-valid-minimum.restored",
+      "case_id": "data-config-export-page-size-default-valid-minimum",
+      "contract_id": "DATA-CONFIG-EXPORT-PAGE-SIZE-DEFAULT",
+      "observable_id": "data-config-export-page-size-default.syntax",
+      "scope": "delta",
+      "producer": "extend_data_configuration.py",
+      "basis": "Restore the unchanged evaluator runtime after the valid independent input variation.",
+      "related_contract_ids": [],
+      "calibration": "unverified"
+    },
+    {
+      "assertion_id": "data-config-export-page-size-default-valid-maximum.syntax",
+      "case_id": "data-config-export-page-size-default-valid-maximum",
+      "contract_id": "DATA-CONFIG-EXPORT-PAGE-SIZE-DEFAULT",
+      "observable_id": "data-config-export-page-size-default.syntax",
+      "scope": "delta",
+      "producer": "extend_data_configuration.py",
+      "basis": "DATA 3.1[EXPORT_PAGE_SIZE_DEFAULT]: maximum must start its listener.",
+      "related_contract_ids": [],
+      "calibration": "unverified"
+    },
+    {
+      "assertion_id": "data-config-export-page-size-default-valid-maximum.restored",
+      "case_id": "data-config-export-page-size-default-valid-maximum",
+      "contract_id": "DATA-CONFIG-EXPORT-PAGE-SIZE-DEFAULT",
+      "observable_id": "data-config-export-page-size-default.syntax",
+      "scope": "delta",
+      "producer": "extend_data_configuration.py",
+      "basis": "Restore the unchanged evaluator runtime after the valid independent input variation.",
+      "related_contract_ids": [],
+      "calibration": "unverified"
+    },
+    {
+      "assertion_id": "data-config-export-page-size-default-valid-interior.syntax",
+      "case_id": "data-config-export-page-size-default-valid-interior",
+      "contract_id": "DATA-CONFIG-EXPORT-PAGE-SIZE-DEFAULT",
+      "observable_id": "data-config-export-page-size-default.syntax",
+      "scope": "delta",
+      "producer": "extend_data_configuration.py",
+      "basis": "DATA 3.1[EXPORT_PAGE_SIZE_DEFAULT]: interior must start its listener.",
+      "related_contract_ids": [],
+      "calibration": "unverified"
+    },
+    {
+      "assertion_id": "data-config-export-page-size-default-valid-interior.restored",
+      "case_id": "data-config-export-page-size-default-valid-interior",
+      "contract_id": "DATA-CONFIG-EXPORT-PAGE-SIZE-DEFAULT",
+      "observable_id": "data-config-export-page-size-default.syntax",
+      "scope": "delta",
+      "producer": "extend_data_configuration.py",
+      "basis": "Restore the unchanged evaluator runtime after the valid independent input variation.",
+      "related_contract_ids": [],
+      "calibration": "unverified"
+    }
+  ]
+}

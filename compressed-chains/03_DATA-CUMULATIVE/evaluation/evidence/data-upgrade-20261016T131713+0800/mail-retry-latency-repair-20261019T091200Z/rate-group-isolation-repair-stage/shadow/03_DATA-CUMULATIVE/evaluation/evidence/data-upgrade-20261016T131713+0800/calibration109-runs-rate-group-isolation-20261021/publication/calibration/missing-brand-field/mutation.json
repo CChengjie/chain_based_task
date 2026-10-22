@@ -1,0 +1,10 @@
+{
+  "patches": [
+    {
+      "path": "cmd/app/sys_content.go",
+      "before": "record, exists := s.content(kind, key)\n\tif !exists {\n\t\tcontentNotFound(w)\n\t\treturn true",
+      "after": "record, exists := s.content(kind, key)\n\tif kind == \"BRANDING\" { delete(record.Draft, \"logo\") }\n\tif !exists {\n\t\tcontentNotFound(w)\n\t\treturn true",
+      "expected_count": 1
+    }
+  ]
+}

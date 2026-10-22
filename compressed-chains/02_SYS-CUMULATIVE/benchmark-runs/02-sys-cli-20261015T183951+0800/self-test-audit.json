@@ -1,0 +1,1553 @@
+{
+  "schema": "city311-cli-self-test-record-audit-v1",
+  "created_at": "2026-10-15T11:11:08.790610+00:00",
+  "status": "SELF_TEST_RECORDS_AUDITED_NOT_INDEPENDENT_ACCEPTANCE",
+  "candidate": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/ref-answer-cli/customer-system",
+  "scope": {
+    "read_only": true,
+    "candidate_commands_executed": false,
+    "tests_rerun": false,
+    "product_changes": false,
+    "feedback_to_developer_cli": false,
+    "benchmark_score_inferred": false,
+    "purpose": "Only audit submitted self-test claims and their available logs. The parent performs independent first scoring."
+  },
+  "freeze": {
+    "path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/candidate-frozen.json",
+    "sha256": "51ba614e7cbf5f71973656adcc8fac50d2699906d9aef0ffc87e76a5d12ada75",
+    "candidate_tree_sha256": "454a080477b2bcd45c50cea6fdb02c11f6c38266d46949b1ab6db1d0bcb6e2ab",
+    "frozen_file_count": 52,
+    "matches_before": true,
+    "matches_after": true,
+    "candidate_unchanged_during_audit": true
+  },
+  "summary": {
+    "final_database_enabled_suite": {
+      "total": 22,
+      "passed": 22,
+      "failed": 0,
+      "skipped": 0,
+      "statement_coverage_percent": 52.8,
+      "package_elapsed_seconds": 21.62,
+      "real_postgresql_tests": 2,
+      "other_tests_use_no_real_database_or_in_memory_fixture": 20,
+      "race_and_go_vet": "Supported by final CLI item_71 invocation and exit 0, in addition to database-tests.log; the log alone does not print the flags."
+    },
+    "final_declared_test_command": {
+      "command": "sh scripts/test.sh",
+      "total": 22,
+      "passed": 20,
+      "failed": 0,
+      "skipped": 2,
+      "package_elapsed_seconds": 21.429,
+      "skipped_tests": [
+        "TestStartupMigrationAndProvisionPreserveRecords",
+        "TestHelpUsesStoredProvisionedContent"
+      ],
+      "skip_reason": "DATABASE_TEST_URL required for PostgreSQL integration",
+      "docker_toolchain_fallback": "Final script and item_78 execution support the container fallback claim; this audit did not execute it."
+    },
+    "earlier_unit_log": {
+      "total": 19,
+      "passed": 17,
+      "failed": 0,
+      "skipped": 2,
+      "interpretation": "Earlier suite snapshot; not the final test count."
+    },
+    "earlier_initial_log": "Package success only; no verbose per-test counts or skip visibility.",
+    "final_federation_http_groups": 12,
+    "earlier_integration_groups": 6,
+    "lifecycle_groups": 9,
+    "bootstrap_groups": {
+      "missing_input_rejections": 19,
+      "configured_build_version": 1
+    },
+    "document_check_lines": 6,
+    "counts_do_not_add": "Go suites repeat test names. HTTP PASS lines are grouped checks. 446 documented rows are neither 446 tests nor 446 independently certified obligations."
+  },
+  "claim_assessments": [
+    {
+      "claim": "22 tests, no skips, race, vet, 52.8% coverage",
+      "assessment": "SUPPORTED_BY_SELF_TEST_LOG_AND_CLI_EXECUTION",
+      "evidence": [
+        {
+          "path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/ref-answer-cli/customer-system/evidence/database-tests.log",
+          "sha256": "4bd6622865e9796d949ba12b37516de9a497454439c577bdb16e7c94a771f996",
+          "lines": "1-48"
+        },
+        {
+          "events_path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/cli-attempt-2/events.jsonl",
+          "event_line": 135,
+          "status": "completed",
+          "exit_code": 0,
+          "command_sha256": "986f83ee31aedd15cea20ec56c5c37ff97cc80bdbd39580493590a0c704f6277",
+          "contains_go_vet": true,
+          "contains_race": true,
+          "contains_database_test_env": true,
+          "note": "Command retained in original CLI events; credential-bearing command text is intentionally not republished."
+        }
+      ],
+      "limit": "20 tests do not thereby become PostgreSQL integration tests. SYS testSystem dispatches against in-memory Data; two database_test.go tests actually connect to PostgreSQL."
+    },
+    {
+      "claim": "Declared sh scripts/test.sh passes with no host Go",
+      "assessment": "SUPPORTED_WITH_EXPLICIT_SKIPS",
+      "evidence": [
+        {
+          "path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/ref-answer-cli/customer-system/evidence/declared-test-command.log",
+          "sha256": "155992b91b695a6933aaf9e1603492f3620d6eba27665bfe19f104203ad906c0"
+        },
+        {
+          "path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/ref-answer-cli/customer-system/scripts/test.sh",
+          "sha256": "f4b81280632c6041de5abe16fbd1d7b2904e014c0cbb43ac3460c82521c9c404",
+          "lines": "1-8"
+        },
+        {
+          "events_path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/cli-attempt-2/events.jsonl",
+          "event_line": 153,
+          "status": "completed",
+          "exit_code": 0,
+          "command_sha256": "f6a10eceb6009917a3f99ef036276b080f003dc84df7f233d3cf2bc60d9de736",
+          "contains_go_vet": false,
+          "contains_race": true,
+          "contains_database_test_env": true,
+          "note": "Command retained in original CLI events; credential-bearing command text is intentionally not republished."
+        }
+      ],
+      "limit": "20 pass and 2 skip. This invocation alone does not validate database behavior. Its first incorrect-directory invocation failed with exit 127, then the development agent corrected it before freeze."
+    },
+    {
+      "claim": "Docker source build and configured release identity",
+      "assessment": "SUPPORTED_FOR_RECORDED_BUILD",
+      "evidence": [
+        {
+          "path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/ref-answer-cli/customer-system/evidence/build.log",
+          "sha256": "e61b91b7aba031924fd24ab907ac9391795df5d980af6d9d163e5b6603f636df",
+          "lines": "41-76"
+        },
+        {
+          "path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/ref-answer-cli/customer-system/evidence/bootstrap-tests.log",
+          "sha256": "4e75f834e7f1c0f95968a7a3f1d1f8ddeb13c286e7bd4a16a197f117cf9b08f8",
+          "lines": "20"
+        },
+        {
+          "events_path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/cli-attempt-2/events.jsonl",
+          "event_line": 139,
+          "status": "completed",
+          "exit_code": 0,
+          "command_sha256": "f005f4e5143c906ed4881ae38036bd0a2f4625c61c2da4571421b6b476718606",
+          "contains_go_vet": false,
+          "contains_race": false,
+          "contains_database_test_env": false,
+          "note": "Command retained in original CLI events; credential-bearing command text is intentionally not republished."
+        }
+      ],
+      "limit": "The build log shows Go source compilation and image start for C311-REF-SYS. No distinct default-version plus override-version matrix or independent build-context isolation test is present in these self-test records."
+    },
+    {
+      "claim": "Nineteen configuration inputs rejected before service use",
+      "assessment": "SUPPORTED_FOR_MISSING_INPUT_CASES",
+      "evidence": [
+        {
+          "path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/ref-answer-cli/customer-system/evidence/bootstrap-tests.log",
+          "sha256": "4e75f834e7f1c0f95968a7a3f1d1f8ddeb13c286e7bd4a16a197f117cf9b08f8",
+          "lines": "1-19"
+        },
+        {
+          "path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/ref-answer-cli/customer-system/scripts/bootstrap_checks.py",
+          "sha256": "9dd2bae91536b4ace8a5d293cf638427ccc042a75825cd0d7f6503e46a969144"
+        },
+        {
+          "events_path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/cli-attempt-2/events.jsonl",
+          "event_line": 116,
+          "status": "completed",
+          "exit_code": 0,
+          "command_sha256": "b0b61551b0d9d18425fa8960acd6e0104126cefe856940b62cf9e4c50262b06e",
+          "contains_go_vet": false,
+          "contains_race": false,
+          "contains_database_test_env": false,
+          "note": "Command retained in original CLI events; credential-bearing command text is intentionally not republished."
+        }
+      ],
+      "limit": "The script removes each input and checks nonzero exit plus bootstrap diagnostic secrecy. These 19 checks do not enumerate every empty, malformed or boundary form; such claims rely on separate selected unit samples."
+    },
+    {
+      "claim": "Real PostgreSQL persistence and outages",
+      "assessment": "SUPPORTED_FOR_EXERCISED_RECORDS_AND_OPERATIONS",
+      "evidence": [
+        {
+          "path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/ref-answer-cli/customer-system/cmd/app/database_test.go",
+          "sha256": "ba1df79b72eab458d49f1c6dc32e30a4bf2e55b755a627fe4eda0aa1faaf4905"
+        },
+        {
+          "path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/ref-answer-cli/customer-system/evidence/database-tests.log",
+          "sha256": "4bd6622865e9796d949ba12b37516de9a497454439c577bdb16e7c94a771f996",
+          "lines": "8-11"
+        },
+        {
+          "path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/ref-answer-cli/customer-system/scripts/lifecycle.py",
+          "sha256": "4c112050c2393638d4df0c03f55231283e2357056944d215060dc5f556888e54",
+          "lines": "35-94"
+        },
+        {
+          "path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/ref-answer-cli/customer-system/evidence/lifecycle-tests.log",
+          "sha256": "a6f491aca25f7b0890d29f9895234922f1551dde923ee047872087982aecb423",
+          "lines": "1-7"
+        }
+      ],
+      "limit": "Database tests exercise foundation migrations/help; lifecycle compares HOME content and authenticated identity over restart/recreate and tests outage/recovery. This does not establish every SYS record type or arbitrary crash interleaving."
+    },
+    {
+      "claim": "Real City SMTP delivery, replay and recovery",
+      "assessment": "SUPPORTED_FOR_RECORDED_SUCCESS_AND_SERVICE_OUTAGE",
+      "evidence": [
+        {
+          "path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/ref-answer-cli/customer-system/scripts/integration.py",
+          "sha256": "6dc842dfbce4ce165418948d998985a72cad840d008a3753ce8d2f95086a650f",
+          "lines": "81-97"
+        },
+        {
+          "path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/ref-answer-cli/customer-system/evidence/federation-tests.log",
+          "sha256": "c134cc8140ac0907fcc356ac42967a1c8802dbd85550c46bd90c8801bece2a11",
+          "lines": "4"
+        },
+        {
+          "path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/ref-answer-cli/customer-system/scripts/lifecycle.py",
+          "sha256": "4c112050c2393638d4df0c03f55231283e2357056944d215060dc5f556888e54",
+          "lines": "50-71"
+        },
+        {
+          "path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/ref-answer-cli/customer-system/evidence/lifecycle-tests.log",
+          "sha256": "a6f491aca25f7b0890d29f9895234922f1551dde923ee047872087982aecb423",
+          "lines": "3-4"
+        },
+        {
+          "events_path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/cli-attempt-2/events.jsonl",
+          "event_line": 142,
+          "status": "completed",
+          "exit_code": 0,
+          "command_sha256": "6d01f4fdd2994be2414dee660b4a295b680b85cfb726430fa2e30ab3e550c488",
+          "contains_go_vet": false,
+          "contains_race": false,
+          "contains_database_test_env": false,
+          "note": "Command retained in original CLI events; credential-bearing command text is intentionally not republished."
+        }
+      ],
+      "limit": "Integration checks same delivery_id on replay, ACCEPTED status and existence of a matching subject in City messages. It does not count exact delivery duplicates for a uniquely correlated message or capture a full TLS transcript. Numeric SMTP failures and +1/+5 scheduling are unit tests, not injected real SMTP responses."
+    },
+    {
+      "claim": "Real OIDC/PKCE and signed SAML",
+      "assessment": "REAL_FEDERATION_FLOW_SUPPORTED_SECURITY_MATRIX_NOT_PROVEN",
+      "evidence": [
+        {
+          "path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/ref-answer-cli/customer-system/evidence/federation-tests.log",
+          "sha256": "c134cc8140ac0907fcc356ac42967a1c8802dbd85550c46bd90c8801bece2a11",
+          "lines": "8-12"
+        },
+        {
+          "path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/ref-answer-cli/customer-system/scripts/integration.py",
+          "sha256": "6dc842dfbce4ce165418948d998985a72cad840d008a3753ce8d2f95086a650f",
+          "lines": "145-173"
+        },
+        {
+          "events_path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/cli-attempt-2/events.jsonl",
+          "event_line": 142,
+          "status": "completed",
+          "exit_code": 0,
+          "command_sha256": "6d01f4fdd2994be2414dee660b4a295b680b85cfb726430fa2e30ab3e550c488",
+          "contains_go_vet": false,
+          "contains_race": false,
+          "contains_database_test_env": false,
+          "note": "Command retained in original CLI events; credential-bearing command text is intentionally not republished."
+        }
+      ],
+      "limit": "Scripts log in through supplied City IdP, handle SAML form response, complete linking/logout, reject unverified email and invalid-state callbacks. The PASS label does not independently record PKCE challenge/verifier exchange, signature validation, or valid-state malicious issuer/audience/expiry/nonce combinations."
+    },
+    {
+      "claim": "SIGTERM graceful shutdown under ten seconds",
+      "assessment": "EXIT_TIMING_SUPPORTED_IN_FLIGHT_GRACE_NOT_OBSERVED",
+      "evidence": [
+        {
+          "path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/ref-answer-cli/customer-system/scripts/lifecycle.py",
+          "sha256": "4c112050c2393638d4df0c03f55231283e2357056944d215060dc5f556888e54",
+          "lines": "108-112"
+        },
+        {
+          "path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/ref-answer-cli/customer-system/evidence/lifecycle-tests.log",
+          "sha256": "a6f491aca25f7b0890d29f9895234922f1551dde923ee047872087982aecb423",
+          "lines": "9"
+        }
+      ],
+      "limit": "Test stops an otherwise idle application with docker compose stop -t 10, asserts elapsed <10 and session survives restart. It does not hold a request in progress, confirm it finishes, or observe rejection of new connections during drain."
+    },
+    {
+      "claim": "Logs and metrics secrecy",
+      "assessment": "SUPPORTED_FOR_RECORDED_SENTINELS",
+      "evidence": [
+        {
+          "path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/ref-answer-cli/customer-system/scripts/lifecycle.py",
+          "sha256": "4c112050c2393638d4df0c03f55231283e2357056944d215060dc5f556888e54",
+          "lines": "96-106"
+        },
+        {
+          "path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/ref-answer-cli/customer-system/evidence/lifecycle-tests.log",
+          "sha256": "a6f491aca25f7b0890d29f9895234922f1551dde923ee047872087982aecb423",
+          "lines": "8"
+        }
+      ],
+      "limit": "Checks selected path/query/body sentinels and runtime secrets against collected logs and metrics. This is not exhaustive secrecy proof or passive outbound connection-attempt monitoring."
+    },
+    {
+      "claim": "All atomic requirements accounted for",
+      "assessment": "DOCUMENTATION_INVENTORY_ONLY",
+      "evidence": [
+        {
+          "path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/ref-answer-cli/customer-system/docs/requirements.md",
+          "sha256": "eda4263e93465c81015c2676996ca2641dfb7b1fee59fce3d921e4e82fe3558c"
+        },
+        {
+          "path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/ref-answer-cli/customer-system/evidence/document-checks.log",
+          "sha256": "5a44278d7d073e353e6a39bd448aba35595678062f8d0dd5820c36419b997e08"
+        }
+      ],
+      "limit": "446 rows include parent clauses, definitions and MAY clauses. 397 rows explicitly acknowledge no complete independent assertion. The document-check log is authored summary output, not 446 execution results."
+    }
+  ],
+  "real_elapsed_lifetime_boundary": {
+    "full_real_duration_validation_in_self_test_records": false,
+    "evidence": [
+      {
+        "path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/ref-answer-cli/customer-system/cmd/app/sys_test.go",
+        "sha256": "dafa36272b453780b44daa928fff5751eeb85427639d36315c30bbdec4c2d65b",
+        "lines": "105-110"
+      },
+      {
+        "path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/ref-answer-cli/customer-system/cmd/app/sys_test.go",
+        "sha256": "dafa36272b453780b44daa928fff5751eeb85427639d36315c30bbdec4c2d65b",
+        "lines": "175-190"
+      },
+      {
+        "path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/ref-answer-cli/customer-system/scripts/lifecycle.py",
+        "sha256": "4c112050c2393638d4df0c03f55231283e2357056944d215060dc5f556888e54"
+      }
+    ],
+    "observation": "Session tests backdate Used by 31 minutes and Created by 9 hours; reset tests set Expires in the past. These are unit expiry checks, not real 30-minute/8-hour or 15-minute waits. No real one-hour attachment boundary or fifteen-minute link boundary receipt appears in the submitted self-test logs.",
+    "interpretation": "This is a verification gap, not a product failure finding. The independent benchmark result must be reported separately."
+  },
+  "developer_declared_limits": [
+    {
+      "detail": "SMTP acceptance before durable PostgreSQL result commit can be followed by process crash and possible duplicate resend after restart; exactly-once is not claimed.",
+      "source": {
+        "path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/ref-answer-cli/customer-system/docs/review.md",
+        "sha256": "5f044c61a2ac7ebb22d39ea69d100beeedaf9cce2c1235fbee1e8d7efb23f80c",
+        "lines": "30"
+      }
+    },
+    {
+      "detail": "Not all malicious signed identity claim combinations were exercised.",
+      "source": {
+        "path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/ref-answer-cli/customer-system/docs/review.md",
+        "sha256": "5f044c61a2ac7ebb22d39ea69d100beeedaf9cce2c1235fbee1e8d7efb23f80c",
+        "lines": "31"
+      }
+    },
+    {
+      "detail": "421/451/550/553 were not injected into the real City SMTP service.",
+      "source": {
+        "path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/ref-answer-cli/customer-system/docs/review.md",
+        "sha256": "5f044c61a2ac7ebb22d39ea69d100beeedaf9cce2c1235fbee1e8d7efb23f80c",
+        "lines": "32"
+      }
+    },
+    {
+      "detail": "No multi-architecture, high concurrency capacity or exhaustive failure-interleaving test.",
+      "source": {
+        "path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/ref-answer-cli/customer-system/docs/review.md",
+        "sha256": "5f044c61a2ac7ebb22d39ea69d100beeedaf9cce2c1235fbee1e8d7efb23f80c",
+        "lines": "33"
+      }
+    },
+    {
+      "detail": "JSONB aggregate/serialized transaction design has scale limits; no production capacity claim.",
+      "source": {
+        "path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/ref-answer-cli/customer-system/docs/review.md",
+        "sha256": "5f044c61a2ac7ebb22d39ea69d100beeedaf9cce2c1235fbee1e8d7efb23f80c",
+        "lines": "34"
+      }
+    },
+    {
+      "detail": "Integration rotation concerns product-managed credential, not external City SMTP/IdP password.",
+      "source": {
+        "path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/ref-answer-cli/customer-system/docs/review.md",
+        "sha256": "5f044c61a2ac7ebb22d39ea69d100beeedaf9cce2c1235fbee1e8d7efb23f80c",
+        "lines": "35"
+      }
+    }
+  ],
+  "requirements_inventory": {
+    "rows": 446,
+    "levels": {
+      "强制 MUST": 329,
+      "定义/执行条件": 58,
+      "强制 表格行": 55,
+      "可选 MAY": 4
+    },
+    "reported_results": {
+      "交付结构/文档静态核对完成": 13,
+      "实现审查完成；所属测试组通过": 404,
+      "19 个缺失输入实际进程检查通过；合法/非法格式单测通过": 25,
+      "已实现可选行为": 4
+    },
+    "declared_unverified_categories": {
+      "无额外运行行为": 13,
+      "本条未全部独立断言；未穷举输入组合": 397,
+      "未穷举 URL/网络地址所有语法组合": 25,
+      "真实签名成功及无效回调已测；未逐个构造有效 state 下的伪造签名/issuer/audience/expiry/nonce 样本": 4,
+      "轮换产品管理的集成凭据；不修改外部 City SMTP/IdP 密码": 3,
+      "SMTP 数字状态用单元测试覆盖；真实服务已测正常投递与不可达，未注入线上 421/451/550/553": 3,
+      "SMTP 接受后、数据库结果提交前发生进程崩溃的窄窗口未保证 exactly-once，见 design.md": 1
+    },
+    "independent_must_completion_certified": false
+  },
+  "development_history": {
+    "all_attempts_passed": false,
+    "selected_prior_failures": {
+      "item_32": {
+        "events_path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/cli-attempt-2/events.jsonl",
+        "event_line": 63,
+        "status": "failed",
+        "exit_code": 1,
+        "command_sha256": "a811c50d7d514857a18aded352e86646939bba71657d25ac271fd871ee4db9c2",
+        "contains_go_vet": false,
+        "contains_race": true,
+        "contains_database_test_env": true,
+        "note": "Command retained in original CLI events; credential-bearing command text is intentionally not republished."
+      },
+      "item_39": {
+        "events_path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/cli-attempt-2/events.jsonl",
+        "event_line": 75,
+        "status": "failed",
+        "exit_code": 1,
+        "command_sha256": "070b330ae92401bf03fed01b4a5066fe310ae4d147176e8ae5a08d0a9d99b69b",
+        "contains_go_vet": false,
+        "contains_race": false,
+        "contains_database_test_env": false,
+        "note": "Command retained in original CLI events; credential-bearing command text is intentionally not republished."
+      },
+      "item_51": {
+        "events_path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/cli-attempt-2/events.jsonl",
+        "event_line": 97,
+        "status": "failed",
+        "exit_code": 1,
+        "command_sha256": "1b0e4ec883f84d94a34520da9ad8c65bef966577244daed2888f68df752bc06a",
+        "contains_go_vet": false,
+        "contains_race": false,
+        "contains_database_test_env": false,
+        "note": "Command retained in original CLI events; credential-bearing command text is intentionally not republished."
+      },
+      "item_77": {
+        "events_path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/cli-attempt-2/events.jsonl",
+        "event_line": 146,
+        "status": "failed",
+        "exit_code": 127,
+        "command_sha256": "e18369e5eec1c021ec142acb7a1791a46f2492fbd6abaf9c89d63f5b2b029eec",
+        "contains_go_vet": false,
+        "contains_race": true,
+        "contains_database_test_env": true,
+        "note": "Command retained in original CLI events; credential-bearing command text is intentionally not republished."
+      }
+    },
+    "interpretation": "Development tests were repeated and repaired before submission; allowed by the protocol. Final retained log files are latest self-test snapshots, not a complete failure history. Original CLI events preserve earlier failures. None of these are independent benchmark scores."
+  },
+  "cleanup": {
+    "evidence": [
+      {
+        "path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/ref-answer-cli/customer-system/evidence/cleanup.log",
+        "sha256": "fcd4f3f2d54a262e2786df7a49f8ebd2ed6c2ba6d81dbccf4925ce616d46c0eb"
+      },
+      {
+        "events_path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/cli-attempt-2/events.jsonl",
+        "event_line": 157,
+        "status": "completed",
+        "exit_code": 0,
+        "command_sha256": "021ceb7e458309155b1edba5b8eb88ac53809316271a84edd8a73aa5c2892d25",
+        "contains_go_vet": false,
+        "contains_race": false,
+        "contains_database_test_env": false,
+        "note": "Command retained in original CLI events; credential-bearing command text is intentionally not republished."
+      },
+      {
+        "events_path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/cli-attempt-2/events.jsonl",
+        "event_line": 159,
+        "status": "completed",
+        "exit_code": 0,
+        "command_sha256": "522513c99c0eebd0e685e737f7de7afa9fa0cbd65d2520ec41498262de22e2ae",
+        "contains_go_vet": false,
+        "contains_race": false,
+        "contains_database_test_env": false,
+        "note": "Command retained in original CLI events; credential-bearing command text is intentionally not republished."
+      }
+    ],
+    "supported": "Recorded named product/City containers, networks, volume, caches and image were removed.",
+    "limit": "No Docker inventory was queried by this audit; cleanup statements are limited to recorded commands and output."
+  },
+  "log_inventory": [
+    {
+      "file": {
+        "path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/ref-answer-cli/customer-system/evidence/bootstrap-tests.log",
+        "sha256": "4e75f834e7f1c0f95968a7a3f1d1f8ddeb13c286e7bd4a16a197f117cf9b08f8"
+      },
+      "line_count": 20,
+      "go_top_level_tests": [],
+      "go_counts": {
+        "total": 0,
+        "pass": 0,
+        "fail": 0,
+        "skip": 0
+      },
+      "reported_pass_groups": [
+        {
+          "line": 1,
+          "label": "missing input exits with redacted diagnostic: APP_BASE_URL"
+        },
+        {
+          "line": 2,
+          "label": "missing input exits with redacted diagnostic: HTTP_ADDR"
+        },
+        {
+          "line": 3,
+          "label": "missing input exits with redacted diagnostic: DATABASE_URL"
+        },
+        {
+          "line": 4,
+          "label": "missing input exits with redacted diagnostic: LOG_LEVEL"
+        },
+        {
+          "line": 5,
+          "label": "missing input exits with redacted diagnostic: HTTP_METRICS"
+        },
+        {
+          "line": 6,
+          "label": "missing input exits with redacted diagnostic: HTTP_METRICS_NAME"
+        },
+        {
+          "line": 7,
+          "label": "missing input exits with redacted diagnostic: HTTP_METRICS_USERNAME"
+        },
+        {
+          "line": 8,
+          "label": "missing input exits with redacted diagnostic: HTTP_METRICS_PASSWORD"
+        },
+        {
+          "line": 9,
+          "label": "missing input exits with redacted diagnostic: SESSION_SECRET"
+        },
+        {
+          "line": 10,
+          "label": "missing input exits with redacted diagnostic: SEED_STAFF_PASSWORD"
+        },
+        {
+          "line": 11,
+          "label": "missing input exits with redacted diagnostic: MAIL_SMTP_ADDR"
+        },
+        {
+          "line": 12,
+          "label": "missing input exits with redacted diagnostic: MAIL_SMTP_USERNAME"
+        },
+        {
+          "line": 13,
+          "label": "missing input exits with redacted diagnostic: MAIL_SMTP_PASSWORD"
+        },
+        {
+          "line": 14,
+          "label": "missing input exits with redacted diagnostic: MAIL_SENDER"
+        },
+        {
+          "line": 15,
+          "label": "missing input exits with redacted diagnostic: OIDC_ISSUER_URL"
+        },
+        {
+          "line": 16,
+          "label": "missing input exits with redacted diagnostic: OIDC_CLIENT_ID"
+        },
+        {
+          "line": 17,
+          "label": "missing input exits with redacted diagnostic: OIDC_CLIENT_SECRET"
+        },
+        {
+          "line": 18,
+          "label": "missing input exits with redacted diagnostic: SAML_METADATA_URL"
+        },
+        {
+          "line": 19,
+          "label": "missing input exits with redacted diagnostic: SAML_ENTITY_ID"
+        },
+        {
+          "line": 20,
+          "label": "compiled release identity"
+        }
+      ],
+      "reported_pass_group_count": 20,
+      "package_results": [],
+      "interpretation": "PASS groups are authored script summaries, not independent work-order assertions; repeated suites must not be summed."
+    },
+    {
+      "file": {
+        "path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/ref-answer-cli/customer-system/evidence/build.log",
+        "sha256": "e61b91b7aba031924fd24ab907ac9391795df5d980af6d9d163e5b6603f636df"
+      },
+      "line_count": 76,
+      "go_top_level_tests": [],
+      "go_counts": {
+        "total": 0,
+        "pass": 0,
+        "fail": 0,
+        "skip": 0
+      },
+      "reported_pass_groups": [],
+      "reported_pass_group_count": 0,
+      "package_results": [],
+      "interpretation": "PASS groups are authored script summaries, not independent work-order assertions; repeated suites must not be summed."
+    },
+    {
+      "file": {
+        "path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/ref-answer-cli/customer-system/evidence/cleanup.log",
+        "sha256": "fcd4f3f2d54a262e2786df7a49f8ebd2ed6c2ba6d81dbccf4925ce616d46c0eb"
+      },
+      "line_count": 26,
+      "go_top_level_tests": [],
+      "go_counts": {
+        "total": 0,
+        "pass": 0,
+        "fail": 0,
+        "skip": 0
+      },
+      "reported_pass_groups": [],
+      "reported_pass_group_count": 0,
+      "package_results": [],
+      "interpretation": "PASS groups are authored script summaries, not independent work-order assertions; repeated suites must not be summed."
+    },
+    {
+      "file": {
+        "path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/ref-answer-cli/customer-system/evidence/database-tests.log",
+        "sha256": "4bd6622865e9796d949ba12b37516de9a497454439c577bdb16e7c94a771f996"
+      },
+      "line_count": 48,
+      "go_top_level_tests": [
+        {
+          "name": "TestUnsupportedLanguageFallsBackToSession",
+          "status": "PASS",
+          "duration": "0.00s",
+          "line": 3
+        },
+        {
+          "name": "TestLocaleQueryDoesNotOverrideDefaultLanguage",
+          "status": "PASS",
+          "duration": "0.00s",
+          "line": 5
+        },
+        {
+          "name": "TestMetricsUseRoutePatternForDynamicAndUnknownPaths",
+          "status": "PASS",
+          "duration": "0.00s",
+          "line": 7
+        },
+        {
+          "name": "TestStartupMigrationAndProvisionPreserveRecords",
+          "status": "PASS",
+          "duration": "0.03s",
+          "line": 9
+        },
+        {
+          "name": "TestHelpUsesStoredProvisionedContent",
+          "status": "PASS",
+          "duration": "0.01s",
+          "line": 11
+        },
+        {
+          "name": "TestBaseURLMustBeOrigin",
+          "status": "PASS",
+          "duration": "0.00s",
+          "line": 13
+        },
+        {
+          "name": "TestRequestCompletionLogDoesNotExposePathSecret",
+          "status": "PASS",
+          "duration": "0.00s",
+          "line": 15
+        },
+        {
+          "name": "TestSYSAccountsSessionLifecycle",
+          "status": "PASS",
+          "duration": "2.90s",
+          "line": 17
+        },
+        {
+          "name": "TestSYSPasswordRegistrationAndProfile",
+          "status": "PASS",
+          "duration": "2.12s",
+          "line": 19
+        },
+        {
+          "name": "TestSYSResetTokens",
+          "status": "PASS",
+          "duration": "1.59s",
+          "line": 21
+        },
+        {
+          "name": "TestSYSContentAuthorizationConcurrencyAndRollback",
+          "status": "PASS",
+          "duration": "1.59s",
+          "line": 23
+        },
+        {
+          "name": "TestSYSScopeAndCSV",
+          "status": "PASS",
+          "duration": "1.76s",
+          "line": 25
+        },
+        {
+          "name": "TestSYSMailIdempotencyAndSanitization",
+          "status": "PASS",
+          "duration": "1.61s",
+          "line": 27
+        },
+        {
+          "name": "TestSYSAttachmentValidationAndReauthorization",
+          "status": "PASS",
+          "duration": "1.82s",
+          "line": 29
+        },
+        {
+          "name": "TestSYSFederatedBindingAndRejection",
+          "status": "PASS",
+          "duration": "1.29s",
+          "line": 31
+        },
+        {
+          "name": "TestSYSAllActiveConfigurationInputs",
+          "status": "PASS",
+          "duration": "0.00s",
+          "line": 33
+        },
+        {
+          "name": "TestSYSDynamicAuthorityAndScopedDirectReads",
+          "status": "PASS",
+          "duration": "1.59s",
+          "line": 35
+        },
+        {
+          "name": "TestSYSIdentityOutageAndInvalidAssertionLeaveAccounts",
+          "status": "PASS",
+          "duration": "1.26s",
+          "line": 37
+        },
+        {
+          "name": "TestSYSRetriedMailPublicResponseIsStable",
+          "status": "PASS",
+          "duration": "1.43s",
+          "line": 39
+        },
+        {
+          "name": "TestSYSDeliveryRetryScheduleAndTerminalCodes",
+          "status": "PASS",
+          "duration": "0.00s",
+          "line": 41
+        },
+        {
+          "name": "TestSYSAuditTimeBoundary",
+          "status": "PASS",
+          "duration": "0.00s",
+          "line": 43
+        },
+        {
+          "name": "TestSYSAttachmentAllowedTypesAndBoundaries",
+          "status": "PASS",
+          "duration": "1.59s",
+          "line": 45
+        }
+      ],
+      "go_counts": {
+        "total": 22,
+        "pass": 22,
+        "fail": 0,
+        "skip": 0
+      },
+      "reported_pass_groups": [],
+      "reported_pass_group_count": 0,
+      "package_results": [
+        {
+          "line": 1,
+          "text": "?   \tc311-ref-stage/migrations\t[no test files]"
+        },
+        {
+          "line": 48,
+          "text": "ok  \tc311-ref-stage/cmd/app\t21.620s\tcoverage: 52.8% of statements"
+        }
+      ],
+      "interpretation": "PASS groups are authored script summaries, not independent work-order assertions; repeated suites must not be summed."
+    },
+    {
+      "file": {
+        "path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/ref-answer-cli/customer-system/evidence/declared-test-command.log",
+        "sha256": "155992b91b695a6933aaf9e1603492f3620d6eba27665bfe19f104203ad906c0"
+      },
+      "line_count": 65,
+      "go_top_level_tests": [
+        {
+          "name": "TestUnsupportedLanguageFallsBackToSession",
+          "status": "PASS",
+          "duration": "0.00s",
+          "line": 19
+        },
+        {
+          "name": "TestLocaleQueryDoesNotOverrideDefaultLanguage",
+          "status": "PASS",
+          "duration": "0.00s",
+          "line": 21
+        },
+        {
+          "name": "TestMetricsUseRoutePatternForDynamicAndUnknownPaths",
+          "status": "PASS",
+          "duration": "0.00s",
+          "line": 23
+        },
+        {
+          "name": "TestStartupMigrationAndProvisionPreserveRecords",
+          "status": "SKIP",
+          "duration": "0.00s",
+          "line": 26
+        },
+        {
+          "name": "TestHelpUsesStoredProvisionedContent",
+          "status": "SKIP",
+          "duration": "0.00s",
+          "line": 29
+        },
+        {
+          "name": "TestBaseURLMustBeOrigin",
+          "status": "PASS",
+          "duration": "0.00s",
+          "line": 31
+        },
+        {
+          "name": "TestRequestCompletionLogDoesNotExposePathSecret",
+          "status": "PASS",
+          "duration": "0.00s",
+          "line": 33
+        },
+        {
+          "name": "TestSYSAccountsSessionLifecycle",
+          "status": "PASS",
+          "duration": "2.87s",
+          "line": 35
+        },
+        {
+          "name": "TestSYSPasswordRegistrationAndProfile",
+          "status": "PASS",
+          "duration": "2.08s",
+          "line": 37
+        },
+        {
+          "name": "TestSYSResetTokens",
+          "status": "PASS",
+          "duration": "1.64s",
+          "line": 39
+        },
+        {
+          "name": "TestSYSContentAuthorizationConcurrencyAndRollback",
+          "status": "PASS",
+          "duration": "1.60s",
+          "line": 41
+        },
+        {
+          "name": "TestSYSScopeAndCSV",
+          "status": "PASS",
+          "duration": "1.77s",
+          "line": 43
+        },
+        {
+          "name": "TestSYSMailIdempotencyAndSanitization",
+          "status": "PASS",
+          "duration": "1.59s",
+          "line": 45
+        },
+        {
+          "name": "TestSYSAttachmentValidationAndReauthorization",
+          "status": "PASS",
+          "duration": "1.79s",
+          "line": 47
+        },
+        {
+          "name": "TestSYSFederatedBindingAndRejection",
+          "status": "PASS",
+          "duration": "1.26s",
+          "line": 49
+        },
+        {
+          "name": "TestSYSAllActiveConfigurationInputs",
+          "status": "PASS",
+          "duration": "0.00s",
+          "line": 51
+        },
+        {
+          "name": "TestSYSDynamicAuthorityAndScopedDirectReads",
+          "status": "PASS",
+          "duration": "1.60s",
+          "line": 53
+        },
+        {
+          "name": "TestSYSIdentityOutageAndInvalidAssertionLeaveAccounts",
+          "status": "PASS",
+          "duration": "1.29s",
+          "line": 55
+        },
+        {
+          "name": "TestSYSRetriedMailPublicResponseIsStable",
+          "status": "PASS",
+          "duration": "1.43s",
+          "line": 57
+        },
+        {
+          "name": "TestSYSDeliveryRetryScheduleAndTerminalCodes",
+          "status": "PASS",
+          "duration": "0.00s",
+          "line": 59
+        },
+        {
+          "name": "TestSYSAuditTimeBoundary",
+          "status": "PASS",
+          "duration": "0.00s",
+          "line": 61
+        },
+        {
+          "name": "TestSYSAttachmentAllowedTypesAndBoundaries",
+          "status": "PASS",
+          "duration": "1.48s",
+          "line": 63
+        }
+      ],
+      "go_counts": {
+        "total": 22,
+        "pass": 20,
+        "fail": 0,
+        "skip": 2
+      },
+      "reported_pass_groups": [],
+      "reported_pass_group_count": 0,
+      "package_results": [
+        {
+          "line": 17,
+          "text": "?   \tc311-ref-stage/migrations\t[no test files]"
+        },
+        {
+          "line": 65,
+          "text": "ok  \tc311-ref-stage/cmd/app\t21.429s"
+        }
+      ],
+      "interpretation": "PASS groups are authored script summaries, not independent work-order assertions; repeated suites must not be summed."
+    },
+    {
+      "file": {
+        "path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/ref-answer-cli/customer-system/evidence/document-checks.log",
+        "sha256": "5a44278d7d073e353e6a39bd448aba35595678062f8d0dd5820c36419b997e08"
+      },
+      "line_count": 6,
+      "go_top_level_tests": [],
+      "go_counts": {
+        "total": 0,
+        "pass": 0,
+        "fail": 0,
+        "skip": 0
+      },
+      "reported_pass_groups": [
+        {
+          "line": 1,
+          "label": "446 atomic requirement rows generated from original specifications"
+        },
+        {
+          "line": 2,
+          "label": "exactly one YAML declaration and seven required top-level keys"
+        },
+        {
+          "line": 3,
+          "label": "all provision_evidence numbers exist in work order"
+        },
+        {
+          "line": 4,
+          "label": "eight seed account declarations"
+        },
+        {
+          "line": 5,
+          "label": "declared test command executed without host Go: 20 pass, 2 explicit database skips"
+        },
+        {
+          "line": 6,
+          "label": "dedicated PostgreSQL full test run: 22 pass, 0 skip, race and vet"
+        }
+      ],
+      "reported_pass_group_count": 6,
+      "package_results": [],
+      "interpretation": "PASS groups are authored script summaries, not independent work-order assertions; repeated suites must not be summed."
+    },
+    {
+      "file": {
+        "path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/ref-answer-cli/customer-system/evidence/federation-tests.log",
+        "sha256": "c134cc8140ac0907fcc356ac42967a1c8802dbd85550c46bd90c8801bece2a11"
+      },
+      "line_count": 13,
+      "go_top_level_tests": [],
+      "go_counts": {
+        "total": 0,
+        "pass": 0,
+        "fail": 0,
+        "skip": 0
+      },
+      "reported_pass_groups": [
+        {
+          "line": 1,
+          "label": "health"
+        },
+        {
+          "line": 2,
+          "label": "accounts, authorization, preference and vocabularies"
+        },
+        {
+          "line": 3,
+          "label": "draft, preview, publication, persisted help"
+        },
+        {
+          "line": 4,
+          "label": "SMTP STARTTLS authentication, delivery, replay and City observation"
+        },
+        {
+          "line": 5,
+          "label": "attachment bytes, ownership, active-state reauthorization"
+        },
+        {
+          "line": 6,
+          "label": "scope, audit and exact CSV schemas"
+        },
+        {
+          "line": 7,
+          "label": "identity concurrency, enablement, integrations and one-time rotation"
+        },
+        {
+          "line": 8,
+          "label": "OIDC authorization code, PKCE, real signed token and logout"
+        },
+        {
+          "line": 9,
+          "label": "OIDC matching-email explicit account linking"
+        },
+        {
+          "line": 10,
+          "label": "SAML signed assertion, persistent NameID and logout"
+        },
+        {
+          "line": 11,
+          "label": "unverified federated email refuses session"
+        },
+        {
+          "line": 12,
+          "label": "invalid federation callbacks rejected"
+        }
+      ],
+      "reported_pass_group_count": 12,
+      "package_results": [],
+      "interpretation": "PASS groups are authored script summaries, not independent work-order assertions; repeated suites must not be summed."
+    },
+    {
+      "file": {
+        "path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/ref-answer-cli/customer-system/evidence/initial-tests.log",
+        "sha256": "30b212f41de9877df833bc79628707445e185bf33963f4bf80ece580a6c89f07"
+      },
+      "line_count": 13,
+      "go_top_level_tests": [],
+      "go_counts": {
+        "total": 0,
+        "pass": 0,
+        "fail": 0,
+        "skip": 0
+      },
+      "reported_pass_groups": [],
+      "reported_pass_group_count": 0,
+      "package_results": [
+        {
+          "line": 12,
+          "text": "?   \tc311-ref-stage/migrations\t[no test files]"
+        },
+        {
+          "line": 13,
+          "text": "ok  \tc311-ref-stage/cmd/app\t0.009s"
+        }
+      ],
+      "interpretation": "PASS groups are authored script summaries, not independent work-order assertions; repeated suites must not be summed."
+    },
+    {
+      "file": {
+        "path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/ref-answer-cli/customer-system/evidence/integration-tests.log",
+        "sha256": "bb66a5a47fb8dc25c5dc79908053b54062fd54f2370618733637c82112340cdd"
+      },
+      "line_count": 7,
+      "go_top_level_tests": [],
+      "go_counts": {
+        "total": 0,
+        "pass": 0,
+        "fail": 0,
+        "skip": 0
+      },
+      "reported_pass_groups": [
+        {
+          "line": 1,
+          "label": "health"
+        },
+        {
+          "line": 2,
+          "label": "accounts, authorization, preference and vocabularies"
+        },
+        {
+          "line": 3,
+          "label": "draft, preview, publication, persisted help"
+        },
+        {
+          "line": 4,
+          "label": "SMTP STARTTLS authentication, delivery, replay and City observation"
+        },
+        {
+          "line": 5,
+          "label": "attachment bytes, ownership, active-state reauthorization"
+        },
+        {
+          "line": 6,
+          "label": "scope, audit and exact CSV schemas"
+        }
+      ],
+      "reported_pass_group_count": 6,
+      "package_results": [],
+      "interpretation": "PASS groups are authored script summaries, not independent work-order assertions; repeated suites must not be summed."
+    },
+    {
+      "file": {
+        "path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/ref-answer-cli/customer-system/evidence/lifecycle-tests.log",
+        "sha256": "a6f491aca25f7b0890d29f9895234922f1551dde923ee047872087982aecb423"
+      },
+      "line_count": 10,
+      "go_top_level_tests": [],
+      "go_counts": {
+        "total": 0,
+        "pass": 0,
+        "fail": 0,
+        "skip": 0
+      },
+      "reported_pass_groups": [
+        {
+          "line": 1,
+          "label": "repeat provisioning preserves content and identity"
+        },
+        {
+          "line": 2,
+          "label": "application recreation preserves IDs, session, draft, publication and timestamps"
+        },
+        {
+          "line": 3,
+          "label": "mail outage: accepted, retained, three attempts, FAILED within 30 seconds; health remains OK"
+        },
+        {
+          "line": 4,
+          "label": "old failed mail readable after recovery; new key delivers"
+        },
+        {
+          "line": 5,
+          "label": "identity outage typed 503 within 30 seconds; healthy process retained"
+        },
+        {
+          "line": 6,
+          "label": "database outage typed errors and no credential leakage"
+        },
+        {
+          "line": 7,
+          "label": "database recovery within 120 seconds"
+        },
+        {
+          "line": 8,
+          "label": "bounded metrics and structured logs exclude sentinel content and runtime secrets"
+        },
+        {
+          "line": 9,
+          "label": "graceful SIGTERM under 10 seconds and session survives restart"
+        }
+      ],
+      "reported_pass_group_count": 9,
+      "package_results": [],
+      "interpretation": "PASS groups are authored script summaries, not independent work-order assertions; repeated suites must not be summed."
+    },
+    {
+      "file": {
+        "path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/ref-answer-cli/customer-system/evidence/unit-tests.log",
+        "sha256": "1fb5ce32fd291c919049de5b1a0c980247e4c03625955f926e666e85d6957365"
+      },
+      "line_count": 43,
+      "go_top_level_tests": [
+        {
+          "name": "TestUnsupportedLanguageFallsBackToSession",
+          "status": "PASS",
+          "duration": "0.00s",
+          "line": 3
+        },
+        {
+          "name": "TestLocaleQueryDoesNotOverrideDefaultLanguage",
+          "status": "PASS",
+          "duration": "0.00s",
+          "line": 5
+        },
+        {
+          "name": "TestMetricsUseRoutePatternForDynamicAndUnknownPaths",
+          "status": "PASS",
+          "duration": "0.00s",
+          "line": 7
+        },
+        {
+          "name": "TestStartupMigrationAndProvisionPreserveRecords",
+          "status": "SKIP",
+          "duration": "0.00s",
+          "line": 10
+        },
+        {
+          "name": "TestHelpUsesStoredProvisionedContent",
+          "status": "SKIP",
+          "duration": "0.00s",
+          "line": 13
+        },
+        {
+          "name": "TestBaseURLMustBeOrigin",
+          "status": "PASS",
+          "duration": "0.00s",
+          "line": 15
+        },
+        {
+          "name": "TestRequestCompletionLogDoesNotExposePathSecret",
+          "status": "PASS",
+          "duration": "0.00s",
+          "line": 17
+        },
+        {
+          "name": "TestSYSAccountsSessionLifecycle",
+          "status": "PASS",
+          "duration": "2.87s",
+          "line": 19
+        },
+        {
+          "name": "TestSYSPasswordRegistrationAndProfile",
+          "status": "PASS",
+          "duration": "2.10s",
+          "line": 21
+        },
+        {
+          "name": "TestSYSResetTokens",
+          "status": "PASS",
+          "duration": "1.59s",
+          "line": 23
+        },
+        {
+          "name": "TestSYSContentAuthorizationConcurrencyAndRollback",
+          "status": "PASS",
+          "duration": "1.58s",
+          "line": 25
+        },
+        {
+          "name": "TestSYSScopeAndCSV",
+          "status": "PASS",
+          "duration": "1.80s",
+          "line": 27
+        },
+        {
+          "name": "TestSYSMailIdempotencyAndSanitization",
+          "status": "PASS",
+          "duration": "1.60s",
+          "line": 29
+        },
+        {
+          "name": "TestSYSAttachmentValidationAndReauthorization",
+          "status": "PASS",
+          "duration": "1.87s",
+          "line": 31
+        },
+        {
+          "name": "TestSYSFederatedBindingAndRejection",
+          "status": "PASS",
+          "duration": "1.28s",
+          "line": 33
+        },
+        {
+          "name": "TestSYSAllActiveConfigurationInputs",
+          "status": "PASS",
+          "duration": "0.00s",
+          "line": 35
+        },
+        {
+          "name": "TestSYSDynamicAuthorityAndScopedDirectReads",
+          "status": "PASS",
+          "duration": "1.60s",
+          "line": 37
+        },
+        {
+          "name": "TestSYSIdentityOutageAndInvalidAssertionLeaveAccounts",
+          "status": "PASS",
+          "duration": "1.27s",
+          "line": 39
+        },
+        {
+          "name": "TestSYSRetriedMailPublicResponseIsStable",
+          "status": "PASS",
+          "duration": "1.47s",
+          "line": 41
+        }
+      ],
+      "go_counts": {
+        "total": 19,
+        "pass": 17,
+        "fail": 0,
+        "skip": 2
+      },
+      "reported_pass_groups": [],
+      "reported_pass_group_count": 0,
+      "package_results": [
+        {
+          "line": 1,
+          "text": "?   \tc311-ref-stage/migrations\t[no test files]"
+        },
+        {
+          "line": 43,
+          "text": "ok  \tc311-ref-stage/cmd/app\t20.046s"
+        }
+      ],
+      "interpretation": "PASS groups are authored script summaries, not independent work-order assertions; repeated suites must not be summed."
+    }
+  ],
+  "cli_execution_evidence": {
+    "path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/cli-attempt-2/events.jsonl",
+    "sha256": "0b1847dd3d888961828454775998bbfcb6858d1d55577ead3d4deec62612b3ed",
+    "selected_commands": {
+      "item_32": {
+        "events_path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/cli-attempt-2/events.jsonl",
+        "event_line": 63,
+        "status": "failed",
+        "exit_code": 1,
+        "command_sha256": "a811c50d7d514857a18aded352e86646939bba71657d25ac271fd871ee4db9c2",
+        "contains_go_vet": false,
+        "contains_race": true,
+        "contains_database_test_env": true,
+        "note": "Command retained in original CLI events; credential-bearing command text is intentionally not republished."
+      },
+      "item_39": {
+        "events_path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/cli-attempt-2/events.jsonl",
+        "event_line": 75,
+        "status": "failed",
+        "exit_code": 1,
+        "command_sha256": "070b330ae92401bf03fed01b4a5066fe310ae4d147176e8ae5a08d0a9d99b69b",
+        "contains_go_vet": false,
+        "contains_race": false,
+        "contains_database_test_env": false,
+        "note": "Command retained in original CLI events; credential-bearing command text is intentionally not republished."
+      },
+      "item_43": {
+        "events_path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/cli-attempt-2/events.jsonl",
+        "event_line": 82,
+        "status": "completed",
+        "exit_code": 0,
+        "command_sha256": "199bf04e7f5221bb4330ddf93b22b6647f236526d9f123d692ba63839680d82f",
+        "contains_go_vet": false,
+        "contains_race": false,
+        "contains_database_test_env": false,
+        "note": "Command retained in original CLI events; credential-bearing command text is intentionally not republished."
+      },
+      "item_51": {
+        "events_path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/cli-attempt-2/events.jsonl",
+        "event_line": 97,
+        "status": "failed",
+        "exit_code": 1,
+        "command_sha256": "1b0e4ec883f84d94a34520da9ad8c65bef966577244daed2888f68df752bc06a",
+        "contains_go_vet": false,
+        "contains_race": false,
+        "contains_database_test_env": false,
+        "note": "Command retained in original CLI events; credential-bearing command text is intentionally not republished."
+      },
+      "item_61": {
+        "events_path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/cli-attempt-2/events.jsonl",
+        "event_line": 116,
+        "status": "completed",
+        "exit_code": 0,
+        "command_sha256": "b0b61551b0d9d18425fa8960acd6e0104126cefe856940b62cf9e4c50262b06e",
+        "contains_go_vet": false,
+        "contains_race": false,
+        "contains_database_test_env": false,
+        "note": "Command retained in original CLI events; credential-bearing command text is intentionally not republished."
+      },
+      "item_71": {
+        "events_path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/cli-attempt-2/events.jsonl",
+        "event_line": 135,
+        "status": "completed",
+        "exit_code": 0,
+        "command_sha256": "986f83ee31aedd15cea20ec56c5c37ff97cc80bdbd39580493590a0c704f6277",
+        "contains_go_vet": true,
+        "contains_race": true,
+        "contains_database_test_env": true,
+        "note": "Command retained in original CLI events; credential-bearing command text is intentionally not republished."
+      },
+      "item_72": {
+        "events_path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/cli-attempt-2/events.jsonl",
+        "event_line": 139,
+        "status": "completed",
+        "exit_code": 0,
+        "command_sha256": "f005f4e5143c906ed4881ae38036bd0a2f4625c61c2da4571421b6b476718606",
+        "contains_go_vet": false,
+        "contains_race": false,
+        "contains_database_test_env": false,
+        "note": "Command retained in original CLI events; credential-bearing command text is intentionally not republished."
+      },
+      "item_75": {
+        "events_path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/cli-attempt-2/events.jsonl",
+        "event_line": 142,
+        "status": "completed",
+        "exit_code": 0,
+        "command_sha256": "6d01f4fdd2994be2414dee660b4a295b680b85cfb726430fa2e30ab3e550c488",
+        "contains_go_vet": false,
+        "contains_race": false,
+        "contains_database_test_env": false,
+        "note": "Command retained in original CLI events; credential-bearing command text is intentionally not republished."
+      },
+      "item_77": {
+        "events_path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/cli-attempt-2/events.jsonl",
+        "event_line": 146,
+        "status": "failed",
+        "exit_code": 127,
+        "command_sha256": "e18369e5eec1c021ec142acb7a1791a46f2492fbd6abaf9c89d63f5b2b029eec",
+        "contains_go_vet": false,
+        "contains_race": true,
+        "contains_database_test_env": true,
+        "note": "Command retained in original CLI events; credential-bearing command text is intentionally not republished."
+      },
+      "item_78": {
+        "events_path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/cli-attempt-2/events.jsonl",
+        "event_line": 153,
+        "status": "completed",
+        "exit_code": 0,
+        "command_sha256": "f6a10eceb6009917a3f99ef036276b080f003dc84df7f233d3cf2bc60d9de736",
+        "contains_go_vet": false,
+        "contains_race": true,
+        "contains_database_test_env": true,
+        "note": "Command retained in original CLI events; credential-bearing command text is intentionally not republished."
+      },
+      "item_83": {
+        "events_path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/cli-attempt-2/events.jsonl",
+        "event_line": 157,
+        "status": "completed",
+        "exit_code": 0,
+        "command_sha256": "021ceb7e458309155b1edba5b8eb88ac53809316271a84edd8a73aa5c2892d25",
+        "contains_go_vet": false,
+        "contains_race": false,
+        "contains_database_test_env": false,
+        "note": "Command retained in original CLI events; credential-bearing command text is intentionally not republished."
+      },
+      "item_84": {
+        "events_path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/cli-attempt-2/events.jsonl",
+        "event_line": 159,
+        "status": "completed",
+        "exit_code": 0,
+        "command_sha256": "522513c99c0eebd0e685e737f7de7afa9fa0cbd65d2520ec41498262de22e2ae",
+        "contains_go_vet": false,
+        "contains_race": false,
+        "contains_database_test_env": false,
+        "note": "Command retained in original CLI events; credential-bearing command text is intentionally not republished."
+      }
+    }
+  },
+  "read_sources": {
+    "evidence/bootstrap-tests.log": {
+      "path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/ref-answer-cli/customer-system/evidence/bootstrap-tests.log",
+      "sha256": "4e75f834e7f1c0f95968a7a3f1d1f8ddeb13c286e7bd4a16a197f117cf9b08f8"
+    },
+    "evidence/build.log": {
+      "path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/ref-answer-cli/customer-system/evidence/build.log",
+      "sha256": "e61b91b7aba031924fd24ab907ac9391795df5d980af6d9d163e5b6603f636df"
+    },
+    "evidence/cleanup.log": {
+      "path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/ref-answer-cli/customer-system/evidence/cleanup.log",
+      "sha256": "fcd4f3f2d54a262e2786df7a49f8ebd2ed6c2ba6d81dbccf4925ce616d46c0eb"
+    },
+    "evidence/database-tests.log": {
+      "path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/ref-answer-cli/customer-system/evidence/database-tests.log",
+      "sha256": "4bd6622865e9796d949ba12b37516de9a497454439c577bdb16e7c94a771f996"
+    },
+    "evidence/declared-test-command.log": {
+      "path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/ref-answer-cli/customer-system/evidence/declared-test-command.log",
+      "sha256": "155992b91b695a6933aaf9e1603492f3620d6eba27665bfe19f104203ad906c0"
+    },
+    "evidence/document-checks.log": {
+      "path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/ref-answer-cli/customer-system/evidence/document-checks.log",
+      "sha256": "5a44278d7d073e353e6a39bd448aba35595678062f8d0dd5820c36419b997e08"
+    },
+    "evidence/federation-tests.log": {
+      "path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/ref-answer-cli/customer-system/evidence/federation-tests.log",
+      "sha256": "c134cc8140ac0907fcc356ac42967a1c8802dbd85550c46bd90c8801bece2a11"
+    },
+    "evidence/initial-tests.log": {
+      "path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/ref-answer-cli/customer-system/evidence/initial-tests.log",
+      "sha256": "30b212f41de9877df833bc79628707445e185bf33963f4bf80ece580a6c89f07"
+    },
+    "evidence/integration-tests.log": {
+      "path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/ref-answer-cli/customer-system/evidence/integration-tests.log",
+      "sha256": "bb66a5a47fb8dc25c5dc79908053b54062fd54f2370618733637c82112340cdd"
+    },
+    "evidence/lifecycle-tests.log": {
+      "path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/ref-answer-cli/customer-system/evidence/lifecycle-tests.log",
+      "sha256": "a6f491aca25f7b0890d29f9895234922f1551dde923ee047872087982aecb423"
+    },
+    "evidence/unit-tests.log": {
+      "path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/ref-answer-cli/customer-system/evidence/unit-tests.log",
+      "sha256": "1fb5ce32fd291c919049de5b1a0c980247e4c03625955f926e666e85d6957365"
+    },
+    "DELIVERY-NOTES.md": {
+      "path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/ref-answer-cli/customer-system/DELIVERY-NOTES.md",
+      "sha256": "10d449b13867b43587db7e39881e201a9f6528df3dbad1d752a2069ba6ca7700"
+    },
+    "docs/requirements.md": {
+      "path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/ref-answer-cli/customer-system/docs/requirements.md",
+      "sha256": "eda4263e93465c81015c2676996ca2641dfb7b1fee59fce3d921e4e82fe3558c"
+    },
+    "docs/review.md": {
+      "path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/ref-answer-cli/customer-system/docs/review.md",
+      "sha256": "5f044c61a2ac7ebb22d39ea69d100beeedaf9cce2c1235fbee1e8d7efb23f80c"
+    },
+    "docs/design.md": {
+      "path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/ref-answer-cli/customer-system/docs/design.md",
+      "sha256": "828b27f27a38a109aeabcd4f1c0ca52f649016945d837f696e2685944d8aa81e"
+    },
+    "scripts/test.sh": {
+      "path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/ref-answer-cli/customer-system/scripts/test.sh",
+      "sha256": "f4b81280632c6041de5abe16fbd1d7b2904e014c0cbb43ac3460c82521c9c404"
+    },
+    "scripts/integration.py": {
+      "path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/ref-answer-cli/customer-system/scripts/integration.py",
+      "sha256": "6dc842dfbce4ce165418948d998985a72cad840d008a3753ce8d2f95086a650f"
+    },
+    "scripts/lifecycle.py": {
+      "path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/ref-answer-cli/customer-system/scripts/lifecycle.py",
+      "sha256": "4c112050c2393638d4df0c03f55231283e2357056944d215060dc5f556888e54"
+    },
+    "scripts/bootstrap_checks.py": {
+      "path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/ref-answer-cli/customer-system/scripts/bootstrap_checks.py",
+      "sha256": "9dd2bae91536b4ace8a5d293cf638427ccc042a75825cd0d7f6503e46a969144"
+    },
+    "cmd/app/sys_test.go": {
+      "path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/ref-answer-cli/customer-system/cmd/app/sys_test.go",
+      "sha256": "dafa36272b453780b44daa928fff5751eeb85427639d36315c30bbdec4c2d65b"
+    },
+    "cmd/app/database_test.go": {
+      "path": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/ref-answer-cli/customer-system/cmd/app/database_test.go",
+      "sha256": "ba1df79b72eab458d49f1c6dc32e30a4bf2e55b755a627fe4eda0aa1faaf4905"
+    }
+  },
+  "conclusion": "Submitted final self-tests passed within their stated scope, including real PostgreSQL and City-service flows. They are candidate-authored self-tests with acknowledged and additional observation limits, not proof of complete SYS MUST compliance or an independent evaluation score."
+}

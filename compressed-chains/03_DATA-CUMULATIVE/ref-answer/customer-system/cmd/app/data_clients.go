@@ -5,60 +5,65 @@ import (
 	"strings"
 )
 
-func init() { registrations = append(registrations, registerDATAClients) }
-
-func registerDATAClients(s *state, mux *http.ServeMux) {
-	// DATA work-order 12.11-12.16: grants and revocation live on the server.
-	admin := func(w http.ResponseWriter, r *http.Request) (string, bool) {
-		actor := actorFrom(r, s)
-		if actor == "" {
-			apiError(w, http.StatusUnauthorized, "UNAUTHENTICATED", "authentication required", false)
-			return "", false
-		}
-		if s.users[actor].ActorType != "platform_administrator" {
-			apiError(w, http.StatusForbidden, "FORBIDDEN", "insufficient authority", false)
-			return "", false
-		}
-		return actor, true
-	}
+func (s *state) lookupIntegrationClient(id string) (bool, []string) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	s.ensureDATAStateLocked()
+	v, ok := s.data.Clients[id]
+	return ok && v.Active, append([]string{}, v.Scopes...)
+}
+func registerDATAClients(s *state, mux routeRegistrar) {
 	mux.HandleFunc("/api/v1/admin/integration-clients", func(w http.ResponseWriter, r *http.Request) {
-		if !requireMethod(w, r, http.MethodGet) {
+		if !requireMethod(w, r, "GET") {
 			return
 		}
 		s.mu.Lock()
 		defer s.mu.Unlock()
-		if _, ok := admin(w, r); !ok {
-			return
-		}
-		items := make([]integrationClient, 0, len(s.integrationClients))
-		for _, entry := range s.integrationClients {
-			items = append(items, entry)
-		}
-		jsonResponse(w, http.StatusOK, map[string]any{"items": items})
-	})
-	mux.HandleFunc("/api/v1/admin/integration-clients/", func(w http.ResponseWriter, r *http.Request) {
-		if !requireMethod(w, r, http.MethodPost) {
-			return
-		}
-		parts := strings.Split(strings.TrimPrefix(r.URL.Path, "/api/v1/admin/integration-clients/"), "/")
-		s.mu.Lock()
-		defer s.mu.Unlock()
-		actor, ok := admin(w, r)
+		actor, ok := dataAdminLocked(w, r, s)
 		if !ok {
 			return
 		}
+		s.ensureDATAStateLocked()
+		rows := []map[string]any{}
+		for key, v := range s.data.Clients {
+			row := dataObject(v)
+			row["id"] = s.data.Records["integration_client/"+key].ID
+			rows = append(rows, row)
+		}
+		serveDATAListLocked(w, r, s, "clients", actor, rows)
+	})
+	mux.HandleFunc("/api/v1/admin/integration-clients/", func(w http.ResponseWriter, r *http.Request) {
+		if !requireMethod(w, r, "POST") {
+			return
+		}
+		s.mu.Lock()
+		defer s.mu.Unlock()
+		actor, ok := dataAdminLocked(w, r, s)
+		if !ok {
+			return
+		}
+		s.ensureDATAStateLocked()
+		parts := strings.Split(strings.TrimPrefix(r.URL.Path, "/api/v1/admin/integration-clients/"), "/")
 		if len(parts) != 2 || (parts[1] != "revoke" && parts[1] != "reinstate") {
-			apiError(w, http.StatusNotFound, "NOT_FOUND", "client operation not found", false)
+			apiError(w, 404, "NOT_FOUND", "client operation not found", false)
 			return
 		}
-		entry, exists := s.integrationClients[parts[0]]
-		if !exists {
-			apiError(w, http.StatusNotFound, "NOT_FOUND", "client not found", false)
+		v, ok := s.data.Clients[parts[0]]
+		if !ok {
+			apiError(w, 404, "NOT_FOUND", "client not found", false)
 			return
 		}
-		entry.Active = parts[1] == "reinstate"
-		s.integrationClients[parts[0]] = entry
-		s.recordLocked(actor, parts[0], "integration_client."+parts[1], nil)
-		jsonResponse(w, http.StatusOK, entry)
+		if !dataExpectedVersion(w, r, v.Version) {
+			return
+		}
+		active := parts[1] == "reinstate"
+		if v.Active != active {
+			v.Active = active
+			v.Version++
+			s.data.Clients[v.ID] = v
+		}
+		s.recordLocked(actor, v.ID, "integration_client."+parts[1], nil)
+		jsonResponse(w, 200, v)
 	})
 }
+func init() { registrations = append(registrations, registerDATAClients) }

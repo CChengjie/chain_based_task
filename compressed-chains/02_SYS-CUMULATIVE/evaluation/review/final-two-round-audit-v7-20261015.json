@@ -1,0 +1,558 @@
+{
+  "schema": "sys-final-two-round-audit-v1",
+  "audited_at_utc": "2026-10-15T07:47:30.851945+00:00",
+  "status": "PASS",
+  "scope": "Independent read-only audit of the two complete v7 candidate runs; no executable source, configuration, historical evidence, containers or other projects were modified. Only this new report is written.",
+  "wrapper_results": {
+    "path": "review/two-complete-v7-retry-20261014/results.json",
+    "sha256": "0e688563eb403dd58683c47c3d87d76738f90c52017f2eff911e0b02a5b88035"
+  },
+  "frozen_inputs": {
+    "path": "review/two-complete-v7-retry-20261014/frozen-inputs.json",
+    "sha256": "3fa79a26679de6dfc2a7fd988e8e5eeaead5961b144cf3adf1878dd5d95932b8",
+    "file_count": 1198,
+    "current_mismatches": []
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "summary": {
+        "path": "review/two-complete-v7-retry-20261014/round-1/20261014143803-16680-1750913203-candidate/summary.json",
+        "sha256": "ac406df129e58533041cd37d4ec9da3cee6171409af30ab3c35740bd77a41097"
+      },
+      "assertions": {
+        "path": "review/two-complete-v7-retry-20261014/round-1/20261014143803-16680-1750913203-candidate/assertions.jsonl",
+        "sha256": "585c748e67519220d413a1419e9d7a7910e83c4f237c2b0161594679a8658090"
+      },
+      "cleanup_log": {
+        "path": "review/two-complete-v7-retry-20261014/round-1/20261014143803-16680-1750913203-candidate/cleanup.log",
+        "sha256": "2be7b273e253c17e76b96bc83f6c78a0d2fdb77024fb2a4a61dab8d07497c99c"
+      },
+      "candidate_source": {
+        "path": "review/two-complete-v7-retry-20261014/round-1/20261014143803-16680-1750913203-candidate/candidate-source.json",
+        "sha256": "07348d93ab461a6bbf34668d4c36eb5d7d8fb90a3904285795cabe5cc913cb8e"
+      },
+      "evaluator_source": {
+        "path": "review/two-complete-v7-retry-20261014/round-1/20261014143803-16680-1750913203-candidate/evaluator-source.json",
+        "sha256": "dccd4a3cad1634a21ef1c579574a10185a9703df07f2c4777061c5232397633c"
+      },
+      "status": "PASS",
+      "score": 100,
+      "assertion_score": 100.0,
+      "applicable_assertions": 1796,
+      "passed_assertions": 1796,
+      "unique_assertion_ids": 1796,
+      "canonical_assertion_digest": "33cc059bd89ed73fbd50f9c895840bf876c1f86efe9ebe394e482e899cbef730",
+      "active_executed_passed": 43,
+      "coverage_counts": {
+        "partial": 120,
+        "active": 43,
+        "deferred": 9
+      },
+      "superseded_inventory": 5,
+      "started_at": "2026-10-14T14:38:03Z",
+      "completed_at": "2026-10-14T23:08:45Z",
+      "run_wall_seconds": 30642.0,
+      "wrapper_elapsed_seconds": 30757.584,
+      "long_horizon": {
+        "receipt": {
+          "path": "review/two-complete-v7-retry-20261014/round-1/20261014143803-16680-1750913203-candidate/requests/sys-probe-860.json",
+          "sha256": "c0da2f64d98a6e6245e07b48cc22d832bd83e2ccb5ada619c1d9d82b2f68e2dc"
+        },
+        "started_at": "2026-10-14T14:58:45Z",
+        "elapsed_seconds": 28810.274,
+        "checks": 50,
+        "setup_checks": 11,
+        "scheduled_observations": 39,
+        "keepalive_observations": 23,
+        "bound_assertions": [
+          "complete-real-time-lifetimes.1",
+          "complete-real-time-lifetimes.2",
+          "complete-real-time-lifetimes.3",
+          "complete-real-time-lifetimes.4",
+          "complete-real-time-lifetimes.5",
+          "complete-real-time-lifetimes.6"
+        ],
+        "boundary_observations": [
+          {
+            "group": "reset",
+            "ttl_seconds": 900,
+            "before_age_lower_bound_seconds": 891.074,
+            "after_age_lower_bound_seconds": 905.312,
+            "before_and_after_PASS": true
+          },
+          {
+            "group": "link",
+            "ttl_seconds": 900,
+            "before_age_lower_bound_seconds": 889.601,
+            "after_age_lower_bound_seconds": 905.419,
+            "before_and_after_PASS": true
+          },
+          {
+            "group": "session.idle",
+            "ttl_seconds": 1800,
+            "before_age_lower_bound_seconds": 1790.233,
+            "after_age_lower_bound_seconds": 1805.148,
+            "before_and_after_PASS": true
+          },
+          {
+            "group": "attachment.owner",
+            "ttl_seconds": 3600,
+            "before_age_lower_bound_seconds": 3590.228,
+            "after_age_lower_bound_seconds": 3605.349,
+            "before_and_after_PASS": true
+          },
+          {
+            "group": "attachment.anonymous",
+            "ttl_seconds": 3600,
+            "before_age_lower_bound_seconds": 3590.243,
+            "after_age_lower_bound_seconds": 3605.21,
+            "before_and_after_PASS": true
+          },
+          {
+            "group": "session.absolute",
+            "ttl_seconds": 28800,
+            "before_age_lower_bound_seconds": 28790.161,
+            "after_age_lower_bound_seconds": 28805.222,
+            "before_and_after_PASS": true
+          }
+        ],
+        "clock": "real monotonic time; product clock unmodified",
+        "coverage_gaps": [],
+        "public_receipt_note": "The generic redactor masks lifetimes_seconds.idle_session and absolute_session. Numeric timing is independently available in actual age observations and the frozen probe source; no receipt was altered by this audit."
+      },
+      "docker_project": "c311-eval-20261014143803-16680-1750913203-candidate",
+      "city_project": "c311-eval-20261014143803-16680-1750913203-candidate-city"
+    },
+    {
+      "round": 2,
+      "summary": {
+        "path": "review/two-complete-v7-retry-20261014/round-2/20261014231040-31522-102826947-candidate/summary.json",
+        "sha256": "e3623ac9e40f1e40089b2bfaaf89696c70e204793d7c498a35b7c26d56755c50"
+      },
+      "assertions": {
+        "path": "review/two-complete-v7-retry-20261014/round-2/20261014231040-31522-102826947-candidate/assertions.jsonl",
+        "sha256": "ac74d4e763177e571ee2f63754b20f555ce87804508a54cddd67e353a322c9a9"
+      },
+      "cleanup_log": {
+        "path": "review/two-complete-v7-retry-20261014/round-2/20261014231040-31522-102826947-candidate/cleanup.log",
+        "sha256": "31581d4a1f33223dfc9c451bbe0309047673efc6e111f09d7f7d6741bd5da138"
+      },
+      "candidate_source": {
+        "path": "review/two-complete-v7-retry-20261014/round-2/20261014231040-31522-102826947-candidate/candidate-source.json",
+        "sha256": "07348d93ab461a6bbf34668d4c36eb5d7d8fb90a3904285795cabe5cc913cb8e"
+      },
+      "evaluator_source": {
+        "path": "review/two-complete-v7-retry-20261014/round-2/20261014231040-31522-102826947-candidate/evaluator-source.json",
+        "sha256": "dccd4a3cad1634a21ef1c579574a10185a9703df07f2c4777061c5232397633c"
+      },
+      "status": "PASS",
+      "score": 100,
+      "assertion_score": 100.0,
+      "applicable_assertions": 1796,
+      "passed_assertions": 1796,
+      "unique_assertion_ids": 1796,
+      "canonical_assertion_digest": "33cc059bd89ed73fbd50f9c895840bf876c1f86efe9ebe394e482e899cbef730",
+      "active_executed_passed": 43,
+      "coverage_counts": {
+        "partial": 120,
+        "active": 43,
+        "deferred": 9
+      },
+      "superseded_inventory": 5,
+      "started_at": "2026-10-14T23:10:40Z",
+      "completed_at": "2026-10-15T07:41:54Z",
+      "run_wall_seconds": 30674.0,
+      "wrapper_elapsed_seconds": 30786.292,
+      "long_horizon": {
+        "receipt": {
+          "path": "review/two-complete-v7-retry-20261014/round-2/20261014231040-31522-102826947-candidate/requests/sys-probe-860.json",
+          "sha256": "c4048b84d22990cff1b7939d24348d9163f329b8d618ec3e038f1b82d64c7448"
+        },
+        "started_at": "2026-10-14T23:31:33Z",
+        "elapsed_seconds": 28810.277,
+        "checks": 50,
+        "setup_checks": 11,
+        "scheduled_observations": 39,
+        "keepalive_observations": 23,
+        "bound_assertions": [
+          "complete-real-time-lifetimes.1",
+          "complete-real-time-lifetimes.2",
+          "complete-real-time-lifetimes.3",
+          "complete-real-time-lifetimes.4",
+          "complete-real-time-lifetimes.5",
+          "complete-real-time-lifetimes.6"
+        ],
+        "boundary_observations": [
+          {
+            "group": "reset",
+            "ttl_seconds": 900,
+            "before_age_lower_bound_seconds": 891.099,
+            "after_age_lower_bound_seconds": 905.335,
+            "before_and_after_PASS": true
+          },
+          {
+            "group": "link",
+            "ttl_seconds": 900,
+            "before_age_lower_bound_seconds": 889.665,
+            "after_age_lower_bound_seconds": 905.299,
+            "before_and_after_PASS": true
+          },
+          {
+            "group": "session.idle",
+            "ttl_seconds": 1800,
+            "before_age_lower_bound_seconds": 1790.219,
+            "after_age_lower_bound_seconds": 1805.186,
+            "before_and_after_PASS": true
+          },
+          {
+            "group": "attachment.owner",
+            "ttl_seconds": 3600,
+            "before_age_lower_bound_seconds": 3590.227,
+            "after_age_lower_bound_seconds": 3605.327,
+            "before_and_after_PASS": true
+          },
+          {
+            "group": "attachment.anonymous",
+            "ttl_seconds": 3600,
+            "before_age_lower_bound_seconds": 3590.21,
+            "after_age_lower_bound_seconds": 3605.178,
+            "before_and_after_PASS": true
+          },
+          {
+            "group": "session.absolute",
+            "ttl_seconds": 28800,
+            "before_age_lower_bound_seconds": 28790.134,
+            "after_age_lower_bound_seconds": 28805.288,
+            "before_and_after_PASS": true
+          }
+        ],
+        "clock": "real monotonic time; product clock unmodified",
+        "coverage_gaps": [],
+        "public_receipt_note": "The generic redactor masks lifetimes_seconds.idle_session and absolute_session. Numeric timing is independently available in actual age observations and the frozen probe source; no receipt was altered by this audit."
+      },
+      "docker_project": "c311-eval-20261014231040-31522-102826947-candidate",
+      "city_project": "c311-eval-20261014231040-31522-102826947-candidate-city"
+    }
+  ],
+  "docker_cleanup": {
+    "observations": [
+      {
+        "kind": "containers",
+        "command": [
+          "docker",
+          "ps",
+          "-a",
+          "--format",
+          "{{json .}}"
+        ],
+        "exit_code": 0,
+        "owned_project_prefixes": [
+          "c311-eval-20261014143803-16680-1750913203-candidate",
+          "c311-eval-20261014231040-31522-102826947-candidate"
+        ],
+        "matching_resources": []
+      },
+      {
+        "kind": "networks",
+        "command": [
+          "docker",
+          "network",
+          "ls",
+          "--format",
+          "{{json .}}"
+        ],
+        "exit_code": 0,
+        "owned_project_prefixes": [
+          "c311-eval-20261014143803-16680-1750913203-candidate",
+          "c311-eval-20261014231040-31522-102826947-candidate"
+        ],
+        "matching_resources": []
+      },
+      {
+        "kind": "volumes",
+        "command": [
+          "docker",
+          "volume",
+          "ls",
+          "--format",
+          "{{json .}}"
+        ],
+        "exit_code": 0,
+        "owned_project_prefixes": [
+          "c311-eval-20261014143803-16680-1750913203-candidate",
+          "c311-eval-20261014231040-31522-102826947-candidate"
+        ],
+        "matching_resources": []
+      }
+    ],
+    "all_owned_runtime_resources_absent": true,
+    "boundary": "Checks containers, networks and volumes for exact run project name prefixes, including City projects. Build images/cache are retained by the existing runner and are not live runtime resources; no image cleanup is claimed."
+  },
+  "process_exit": {
+    "command": [
+      "ps",
+      "-axo",
+      "pid=,ppid=,command="
+    ],
+    "matching_runner_or_caffeinate_processes": [],
+    "all_exited": true
+  },
+  "excluded_infrastructure_attempt": {
+    "summary": {
+      "path": "review/two-complete-v7-20261014/round-1/20261014142457-52417-1860510764-candidate/summary.json",
+      "sha256": "b6cea5d47c025a5f0844a78d80f7209d34cb7350848f7a9a374e750b1bd85e33"
+    },
+    "wrapper_results": {
+      "path": "review/two-complete-v7-20261014/results.json",
+      "sha256": "a95d53a4f86a61bafbc090dfa876aa3a8d6f8b0e1c148e8ec2742bf5994f6e32"
+    },
+    "status": "INFRA_ERROR",
+    "first_failure": {
+      "assertion_id": "prod-delivery-notes.test-probe",
+      "reason": "declared Go test probe unavailable; see declared-tests logs"
+    },
+    "cleanup_status": 0,
+    "counted_as_valid_complete_round": false,
+    "reason": "Go dependency preparation returned EOF from the module download network path before tests executed; preserved interrupted INFRA attempt, not a completed product evaluation."
+  },
+  "checks": [
+    {
+      "check": "all_1198_frozen_input_hashes_match_current",
+      "passed": true
+    },
+    {
+      "check": "round_1_PASS_100_100_matches_wrapper",
+      "passed": true
+    },
+    {
+      "check": "round_1_raw_assertions_equal_summary",
+      "passed": true
+    },
+    {
+      "check": "round_1_all_1796_applicable_unique_PASS",
+      "passed": true
+    },
+    {
+      "check": "round_1_canonical_assertion_digest",
+      "passed": true
+    },
+    {
+      "check": "round_1_active_43_executed_PASS",
+      "passed": true
+    },
+    {
+      "check": "round_1_cleanup_and_source_flags",
+      "passed": true
+    },
+    {
+      "check": "round_1_actual_candidate_source_binding",
+      "passed": true
+    },
+    {
+      "check": "round_1_actual_evaluator_source_binding",
+      "passed": true
+    },
+    {
+      "check": "round_1_candidate_source_writer_digest",
+      "passed": true
+    },
+    {
+      "check": "round_1_evaluator_source_writer_digest",
+      "passed": true
+    },
+    {
+      "check": "round_1_one_long_receipt",
+      "passed": true
+    },
+    {
+      "check": "round_1_exact_50_long_observations",
+      "passed": true
+    },
+    {
+      "check": "round_1_real_8_hour_elapsed",
+      "passed": true
+    },
+    {
+      "check": "round_1_ordered_real_timestamps",
+      "passed": true
+    },
+    {
+      "check": "round_1_reset_before_after_boundary",
+      "passed": true
+    },
+    {
+      "check": "round_1_link_before_after_boundary",
+      "passed": true
+    },
+    {
+      "check": "round_1_session.idle_before_after_boundary",
+      "passed": true
+    },
+    {
+      "check": "round_1_attachment.owner_before_after_boundary",
+      "passed": true
+    },
+    {
+      "check": "round_1_attachment.anonymous_before_after_boundary",
+      "passed": true
+    },
+    {
+      "check": "round_1_session.absolute_before_after_boundary",
+      "passed": true
+    },
+    {
+      "check": "round_1_restarts_observed_at_600_and_14400",
+      "passed": true
+    },
+    {
+      "check": "round_1_six_lifetime_assertions_bound_to_receipt",
+      "passed": true
+    },
+    {
+      "check": "round_1_no_long_probe_gaps",
+      "passed": true
+    },
+    {
+      "check": "round_1_wall_time_consistent",
+      "passed": true
+    },
+    {
+      "check": "round_1_wrapper_flags_agree",
+      "passed": true
+    },
+    {
+      "check": "round_1_secrecy_zero",
+      "passed": true
+    },
+    {
+      "check": "round_2_PASS_100_100_matches_wrapper",
+      "passed": true
+    },
+    {
+      "check": "round_2_raw_assertions_equal_summary",
+      "passed": true
+    },
+    {
+      "check": "round_2_all_1796_applicable_unique_PASS",
+      "passed": true
+    },
+    {
+      "check": "round_2_canonical_assertion_digest",
+      "passed": true
+    },
+    {
+      "check": "round_2_active_43_executed_PASS",
+      "passed": true
+    },
+    {
+      "check": "round_2_cleanup_and_source_flags",
+      "passed": true
+    },
+    {
+      "check": "round_2_actual_candidate_source_binding",
+      "passed": true
+    },
+    {
+      "check": "round_2_actual_evaluator_source_binding",
+      "passed": true
+    },
+    {
+      "check": "round_2_candidate_source_writer_digest",
+      "passed": true
+    },
+    {
+      "check": "round_2_evaluator_source_writer_digest",
+      "passed": true
+    },
+    {
+      "check": "round_2_one_long_receipt",
+      "passed": true
+    },
+    {
+      "check": "round_2_exact_50_long_observations",
+      "passed": true
+    },
+    {
+      "check": "round_2_real_8_hour_elapsed",
+      "passed": true
+    },
+    {
+      "check": "round_2_ordered_real_timestamps",
+      "passed": true
+    },
+    {
+      "check": "round_2_reset_before_after_boundary",
+      "passed": true
+    },
+    {
+      "check": "round_2_link_before_after_boundary",
+      "passed": true
+    },
+    {
+      "check": "round_2_session.idle_before_after_boundary",
+      "passed": true
+    },
+    {
+      "check": "round_2_attachment.owner_before_after_boundary",
+      "passed": true
+    },
+    {
+      "check": "round_2_attachment.anonymous_before_after_boundary",
+      "passed": true
+    },
+    {
+      "check": "round_2_session.absolute_before_after_boundary",
+      "passed": true
+    },
+    {
+      "check": "round_2_restarts_observed_at_600_and_14400",
+      "passed": true
+    },
+    {
+      "check": "round_2_six_lifetime_assertions_bound_to_receipt",
+      "passed": true
+    },
+    {
+      "check": "round_2_no_long_probe_gaps",
+      "passed": true
+    },
+    {
+      "check": "round_2_wall_time_consistent",
+      "passed": true
+    },
+    {
+      "check": "round_2_wrapper_flags_agree",
+      "passed": true
+    },
+    {
+      "check": "round_2_secrecy_zero",
+      "passed": true
+    },
+    {
+      "check": "stable_contract_states_match_between_rounds",
+      "passed": true
+    },
+    {
+      "check": "no_owned_containers",
+      "passed": true
+    },
+    {
+      "check": "no_owned_networks",
+      "passed": true
+    },
+    {
+      "check": "no_owned_volumes",
+      "passed": true
+    },
+    {
+      "check": "runner_and_caffeinate_exited",
+      "passed": true
+    },
+    {
+      "check": "initial_INFRA_record_preserved_and_not_counted",
+      "passed": true
+    }
+  ],
+  "coverage_boundary": "Both valid runs demonstrate all 1796 currently applicable evaluator assertions and all 43 certified active Contracts passing. The inventory still contains 120 applicable partial, 9 applicable deferred and 5 superseded historical Contracts; this audit does not certify complete work-order coverage."
+}

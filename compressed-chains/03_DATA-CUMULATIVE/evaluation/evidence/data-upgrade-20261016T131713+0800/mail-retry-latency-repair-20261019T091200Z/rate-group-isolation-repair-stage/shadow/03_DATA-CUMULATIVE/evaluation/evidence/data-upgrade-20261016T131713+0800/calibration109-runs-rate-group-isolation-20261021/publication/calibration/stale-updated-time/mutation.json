@@ -1,0 +1,16 @@
+{
+  "patches": [
+    {
+      "path": "cmd/app/data_versions.go",
+      "before": "target, tracked := dataRequestResourceLocked(s, r, actor)",
+      "after": "target, tracked := dataRequestResourceLocked(s, r, actor)\n\t\tcalibrationPrior := s.data.Records[target.Model+\"/\"+target.Key]",
+      "expected_count": 1
+    },
+    {
+      "path": "cmd/app/data_versions.go",
+      "before": "record := s.data.Records[target.Model+\"/\"+target.Key]",
+      "after": "record := s.data.Records[target.Model+\"/\"+target.Key]\n\t\t\tif target.Model == \"publication\" && mutation { record.UpdatedAt = \"2000-01-01T00:00:00Z\"; s.data.Records[target.Model+\"/\"+target.Key] = record }\n\t\t\t_ = calibrationPrior",
+      "expected_count": 1
+    }
+  ]
+}

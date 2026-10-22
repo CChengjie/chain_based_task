@@ -1,0 +1,1621 @@
+{
+  "contracts": {
+    "CURRENT-BASE-INVALID-APP_BASE_URL": {
+      "current-base-invalid-app_base_url.result-1": {
+        "statement_sha256": "6ecb9a18d9b890fee60e0f64ff89c7c32c02ab6fd8a9fc2350aee607d99235da",
+        "complete": true,
+        "assertion_ids": [
+          "base.invalid-app_base_url",
+          "config-boundary-app-base-url-empty.syntax",
+          "config-boundary-app-base-url-hostless.syntax",
+          "config-boundary-app-base-url-missing.syntax",
+          "config-boundary-app-base-url-path.syntax",
+          "config-origin-root-slash.health",
+          "config-origin-root-slash.listener",
+          "core.invalid.app-base-url.form",
+          "inherited-config-valid-app-base-url-http.accepted",
+          "inherited-config-valid-app-base-url-http.restored",
+          "inherited-config-valid-app-base-url-https-root.accepted",
+          "inherited-config-valid-app-base-url-https-root.restored",
+          "inherited-config-valid-app-base-url-ipv6.accepted",
+          "inherited-config-valid-app-base-url-ipv6.restored"
+        ],
+        "rationale": "HTTP/HTTPS origins, optional root slash and bracketed IPv6 host are accepted. Relative or wrong-scheme URLs, absent host, non-root/encoded paths, user information, query and fragment are individually rejected. Each assertion is owned by this unchanged inherited observable; valid variants restore the normal runtime afterwards.",
+        "scenarios": [
+          {
+            "kind": "valid",
+            "case_id": "inherited-config-valid-app-base-url-http"
+          },
+          {
+            "kind": "valid",
+            "case_id": "inherited-config-valid-app-base-url-https-root"
+          },
+          {
+            "kind": "valid",
+            "case_id": "inherited-config-valid-app-base-url-ipv6"
+          },
+          {
+            "kind": "invalid-syntax",
+            "case_id": "base-invalid-app_base_url"
+          },
+          {
+            "kind": "invalid-syntax",
+            "case_id": "core-invalid-app-base-url"
+          },
+          {
+            "kind": "invalid-syntax",
+            "case_id": "config-boundary-app-base-url-missing"
+          },
+          {
+            "kind": "invalid-syntax",
+            "case_id": "config-boundary-app-base-url-empty"
+          },
+          {
+            "kind": "invalid-syntax",
+            "case_id": "config-boundary-app-base-url-path"
+          },
+          {
+            "kind": "invalid-syntax",
+            "case_id": "config-boundary-app-base-url-hostless"
+          },
+          {
+            "kind": "invalid-syntax",
+            "case_id": "inherited-config-form-app-base-url-scheme"
+          },
+          {
+            "kind": "invalid-syntax",
+            "case_id": "inherited-config-form-app-base-url-query"
+          },
+          {
+            "kind": "invalid-syntax",
+            "case_id": "inherited-config-form-app-base-url-fragment"
+          },
+          {
+            "kind": "invalid-syntax",
+            "case_id": "inherited-config-form-app-base-url-userinfo"
+          },
+          {
+            "kind": "invalid-syntax",
+            "case_id": "inherited-config-form-app-base-url-encoded-path"
+          }
+        ],
+        "limitations": []
+      },
+      "current-base-invalid-app_base_url.result-2": {
+        "statement_sha256": "ceb1869140e882db213d1154244b7b4721414ebe0454417ee8db77200c51ea83",
+        "complete": true,
+        "assertion_ids": [
+          "base.exit-app_base_url",
+          "config-boundary-app-base-url-empty.rejection",
+          "config-boundary-app-base-url-hostless.rejection",
+          "config-boundary-app-base-url-missing.rejection",
+          "config-boundary-app-base-url-path.rejection",
+          "core.invalid.app-base-url.exit",
+          "inherited-config-form-app-base-url-encoded-path.rejected",
+          "inherited-config-form-app-base-url-fragment.rejected",
+          "inherited-config-form-app-base-url-query.rejected",
+          "inherited-config-form-app-base-url-scheme.rejected",
+          "inherited-config-form-app-base-url-userinfo.rejected"
+        ],
+        "rationale": "Every malformed-input case directly observes the one-shot application process exit and listener state before interpreting diagnostics; running, timeout and listening are not accepted as successful rejection. Both environment deletion and explicit empty value are tested. The core fault supplies defaults for absent mandatory inputs; it must fail this owner, not merely a later diagnostic.",
+        "scenarios": [
+          {
+            "kind": "missing-empty-or-malformed",
+            "case_id": "base-invalid-app_base_url"
+          },
+          {
+            "kind": "missing-empty-or-malformed",
+            "case_id": "core-invalid-app-base-url"
+          },
+          {
+            "kind": "missing-empty-or-malformed",
+            "case_id": "config-boundary-app-base-url-missing"
+          },
+          {
+            "kind": "missing-empty-or-malformed",
+            "case_id": "config-boundary-app-base-url-empty"
+          },
+          {
+            "kind": "missing-empty-or-malformed",
+            "case_id": "config-boundary-app-base-url-path"
+          },
+          {
+            "kind": "missing-empty-or-malformed",
+            "case_id": "config-boundary-app-base-url-hostless"
+          },
+          {
+            "kind": "missing-empty-or-malformed",
+            "case_id": "inherited-config-form-app-base-url-scheme"
+          },
+          {
+            "kind": "missing-empty-or-malformed",
+            "case_id": "inherited-config-form-app-base-url-query"
+          },
+          {
+            "kind": "missing-empty-or-malformed",
+            "case_id": "inherited-config-form-app-base-url-fragment"
+          },
+          {
+            "kind": "missing-empty-or-malformed",
+            "case_id": "inherited-config-form-app-base-url-userinfo"
+          },
+          {
+            "kind": "missing-empty-or-malformed",
+            "case_id": "inherited-config-form-app-base-url-encoded-path"
+          }
+        ],
+        "limitations": []
+      },
+      "current-base-invalid-app_base_url.result-3": {
+        "statement_sha256": "88f91622862341c455018ec85e83aea8415f04106771ceb8f1168e9ce5fdde58",
+        "complete": true,
+        "assertion_ids": [
+          "base.diag-app_base_url-component",
+          "base.diag-app_base_url-event",
+          "base.diag-app_base_url-input",
+          "base.diag-app_base_url-json-object",
+          "base.diag-app_base_url-level",
+          "base.diag-app_base_url-output-stream",
+          "config-boundary-app-base-url-empty.diagnostic",
+          "config-boundary-app-base-url-hostless.diagnostic",
+          "config-boundary-app-base-url-missing.diagnostic",
+          "config-boundary-app-base-url-path.diagnostic",
+          "core.invalid.app-base-url.diagnostic",
+          "core.invalid.app-base-url.stream",
+          "inherited-config-form-app-base-url-encoded-path.diagnostic",
+          "inherited-config-form-app-base-url-fragment.diagnostic",
+          "inherited-config-form-app-base-url-query.diagnostic",
+          "inherited-config-form-app-base-url-scheme.diagnostic",
+          "inherited-config-form-app-base-url-userinfo.diagnostic"
+        ],
+        "rationale": "Startup stdout/stderr is bound to the exact preceding variant. JSON assertions require exactly one object and the specified level/error, component/bootstrap, event/config_invalid and actual input name; they do not impose any extra JSON key. A wrong-event product mutation must fail this diagnostic owner.",
+        "scenarios": [
+          {
+            "kind": "one-json-bootstrap-diagnostic",
+            "case_id": "base-invalid-app_base_url"
+          },
+          {
+            "kind": "one-json-bootstrap-diagnostic",
+            "case_id": "core-invalid-app-base-url"
+          },
+          {
+            "kind": "one-json-bootstrap-diagnostic",
+            "case_id": "config-boundary-app-base-url-missing"
+          },
+          {
+            "kind": "one-json-bootstrap-diagnostic",
+            "case_id": "config-boundary-app-base-url-empty"
+          },
+          {
+            "kind": "one-json-bootstrap-diagnostic",
+            "case_id": "config-boundary-app-base-url-path"
+          },
+          {
+            "kind": "one-json-bootstrap-diagnostic",
+            "case_id": "config-boundary-app-base-url-hostless"
+          },
+          {
+            "kind": "one-json-bootstrap-diagnostic",
+            "case_id": "inherited-config-form-app-base-url-scheme"
+          },
+          {
+            "kind": "one-json-bootstrap-diagnostic",
+            "case_id": "inherited-config-form-app-base-url-query"
+          },
+          {
+            "kind": "one-json-bootstrap-diagnostic",
+            "case_id": "inherited-config-form-app-base-url-fragment"
+          },
+          {
+            "kind": "one-json-bootstrap-diagnostic",
+            "case_id": "inherited-config-form-app-base-url-userinfo"
+          },
+          {
+            "kind": "one-json-bootstrap-diagnostic",
+            "case_id": "inherited-config-form-app-base-url-encoded-path"
+          }
+        ],
+        "limitations": []
+      },
+      "current-base-invalid-app_base_url.result-4": {
+        "statement_sha256": "c3fc5d5601407c0f787f062e8b88ccb15f521f421e668c3cd787b34cd414a003",
+        "complete": true,
+        "assertion_ids": [
+          "base.diag-secrets-app_base_url",
+          "base.diag-value-app_base_url",
+          "config-boundary-app-base-url-empty.secrecy",
+          "config-boundary-app-base-url-hostless.secrecy",
+          "config-boundary-app-base-url-missing.secrecy",
+          "config-boundary-app-base-url-path.secrecy",
+          "core.invalid.app-base-url.input-value",
+          "core.invalid.app-base-url.runtime-secrets",
+          "inherited-config-form-app-base-url-encoded-path.secrecy",
+          "inherited-config-form-app-base-url-fragment.secrecy",
+          "inherited-config-form-app-base-url-query.secrecy",
+          "inherited-config-form-app-base-url-scheme.secrecy",
+          "inherited-config-form-app-base-url-userinfo.secrecy"
+        ],
+        "rationale": "Decode JSON scalar values before searching so escaped characters cannot hide an invalid value or runtime credential. Per-input checks include the full database URL and password component, session/seed/metrics/SMTP/identity secrets; malformed nonempty supplied values are checked separately. Empty/missing input contributes no nonempty value to echo, but other credentials remain checked. Separate credential and database-password mutants are mandatory as is a nonempty invalid-input echo mutant. Each owning JSON-log matcher uses expect=absent with a positive leakage predicate across every line; a safe line cannot hide a later leak, and a non-JSON line cannot establish confidentiality. Invalid URL passwords are also checked as decoded components. Decoded object keys are scanned alongside decoded scalar values, retaining field-name secrecy even with JSON escapes.",
+        "scenarios": [
+          {
+            "kind": "invalid-value-and-runtime-credential-secrecy",
+            "case_id": "base-invalid-app_base_url"
+          },
+          {
+            "kind": "invalid-value-and-runtime-credential-secrecy",
+            "case_id": "core-invalid-app-base-url"
+          },
+          {
+            "kind": "invalid-value-and-runtime-credential-secrecy",
+            "case_id": "config-boundary-app-base-url-missing"
+          },
+          {
+            "kind": "invalid-value-and-runtime-credential-secrecy",
+            "case_id": "config-boundary-app-base-url-empty"
+          },
+          {
+            "kind": "invalid-value-and-runtime-credential-secrecy",
+            "case_id": "config-boundary-app-base-url-path"
+          },
+          {
+            "kind": "invalid-value-and-runtime-credential-secrecy",
+            "case_id": "config-boundary-app-base-url-hostless"
+          },
+          {
+            "kind": "invalid-value-and-runtime-credential-secrecy",
+            "case_id": "inherited-config-form-app-base-url-scheme"
+          },
+          {
+            "kind": "invalid-value-and-runtime-credential-secrecy",
+            "case_id": "inherited-config-form-app-base-url-query"
+          },
+          {
+            "kind": "invalid-value-and-runtime-credential-secrecy",
+            "case_id": "inherited-config-form-app-base-url-fragment"
+          },
+          {
+            "kind": "invalid-value-and-runtime-credential-secrecy",
+            "case_id": "inherited-config-form-app-base-url-userinfo"
+          },
+          {
+            "kind": "invalid-value-and-runtime-credential-secrecy",
+            "case_id": "inherited-config-form-app-base-url-encoded-path"
+          }
+        ],
+        "limitations": []
+      }
+    },
+    "CURRENT-BASE-INVALID-HTTP_ADDR": {
+      "current-base-invalid-http_addr.result-1": {
+        "statement_sha256": "bfae65d27c39f0da8ab326e1560f0ead636e91fed7335f858e4b849f42ae7bb7",
+        "complete": true,
+        "assertion_ids": [
+          "base.invalid-http_addr",
+          "config-boundary-http-addr-empty.syntax",
+          "config-boundary-http-addr-high-port.syntax",
+          "config-boundary-http-addr-missing.syntax",
+          "config-boundary-http-addr-zero-port.syntax",
+          "core.invalid.http-addr.form",
+          "inherited-config-valid-http-addr-ipv4.accepted",
+          "inherited-config-valid-http-addr-ipv4.restored",
+          "inherited-config-valid-http-addr-ipv6.accepted",
+          "inherited-config-valid-http-addr-ipv6.restored",
+          "inherited-config-valid-http-addr-loopback-ipv4.accepted",
+          "inherited-config-valid-http-addr-loopback-ipv4.restored",
+          "inherited-config-valid-http-addr-loopback-ipv6.accepted",
+          "inherited-config-valid-http-addr-loopback-ipv6.restored",
+          "inherited-config-valid-http-addr-port-1.accepted",
+          "inherited-config-valid-http-addr-port-1.restored",
+          "inherited-config-valid-http-addr-port-65535.accepted",
+          "inherited-config-valid-http-addr-port-65535.restored"
+        ],
+        "rationale": "Observe the supplied listen address at both inclusive port bounds, a non-default IPv4 port, IPv6 wildcard and both IPv4/IPv6 loopback. The fixed namespace observer is required for IPv6/loopback so published IPv4 reachability is not imposed. Missing/empty, out-of-range, missing/nonnumeric ports, whitespace host and unbracketed IPv6 are rejected. Each assertion is owned by this unchanged inherited observable; valid variants restore the normal runtime afterwards.",
+        "scenarios": [
+          {
+            "kind": "valid",
+            "case_id": "inherited-config-valid-http-addr-port-1"
+          },
+          {
+            "kind": "valid",
+            "case_id": "inherited-config-valid-http-addr-port-65535"
+          },
+          {
+            "kind": "valid",
+            "case_id": "inherited-config-valid-http-addr-ipv4"
+          },
+          {
+            "kind": "valid",
+            "case_id": "inherited-config-valid-http-addr-ipv6"
+          },
+          {
+            "kind": "valid",
+            "case_id": "inherited-config-valid-http-addr-loopback-ipv4"
+          },
+          {
+            "kind": "valid",
+            "case_id": "inherited-config-valid-http-addr-loopback-ipv6"
+          },
+          {
+            "kind": "invalid-syntax",
+            "case_id": "base-invalid-http_addr"
+          },
+          {
+            "kind": "invalid-syntax",
+            "case_id": "core-invalid-http-addr"
+          },
+          {
+            "kind": "invalid-syntax",
+            "case_id": "config-boundary-http-addr-missing"
+          },
+          {
+            "kind": "invalid-syntax",
+            "case_id": "config-boundary-http-addr-empty"
+          },
+          {
+            "kind": "invalid-syntax",
+            "case_id": "config-boundary-http-addr-zero-port"
+          },
+          {
+            "kind": "invalid-syntax",
+            "case_id": "config-boundary-http-addr-high-port"
+          },
+          {
+            "kind": "invalid-syntax",
+            "case_id": "inherited-config-form-http-addr-missing-port"
+          },
+          {
+            "kind": "invalid-syntax",
+            "case_id": "inherited-config-form-http-addr-nonnumeric-port"
+          },
+          {
+            "kind": "invalid-syntax",
+            "case_id": "inherited-config-form-http-addr-whitespace-host"
+          },
+          {
+            "kind": "invalid-syntax",
+            "case_id": "inherited-config-form-http-addr-unbracketed-ipv6"
+          }
+        ],
+        "limitations": []
+      },
+      "current-base-invalid-http_addr.result-2": {
+        "statement_sha256": "f025b267e163c5fbe1f9c119cd02fc8c9b7f82bda73f2419f9236119eeec0e90",
+        "complete": true,
+        "assertion_ids": [
+          "base.exit-http_addr",
+          "config-boundary-http-addr-empty.rejection",
+          "config-boundary-http-addr-high-port.rejection",
+          "config-boundary-http-addr-missing.rejection",
+          "config-boundary-http-addr-zero-port.rejection",
+          "core.invalid.http-addr.exit",
+          "inherited-config-form-http-addr-missing-port.rejected",
+          "inherited-config-form-http-addr-nonnumeric-port.rejected",
+          "inherited-config-form-http-addr-unbracketed-ipv6.rejected",
+          "inherited-config-form-http-addr-whitespace-host.rejected"
+        ],
+        "rationale": "Every malformed-input case directly observes the one-shot application process exit and listener state before interpreting diagnostics; running, timeout and listening are not accepted as successful rejection. Both environment deletion and explicit empty value are tested. The core fault supplies defaults for absent mandatory inputs; it must fail this owner, not merely a later diagnostic.",
+        "scenarios": [
+          {
+            "kind": "missing-empty-or-malformed",
+            "case_id": "base-invalid-http_addr"
+          },
+          {
+            "kind": "missing-empty-or-malformed",
+            "case_id": "core-invalid-http-addr"
+          },
+          {
+            "kind": "missing-empty-or-malformed",
+            "case_id": "config-boundary-http-addr-missing"
+          },
+          {
+            "kind": "missing-empty-or-malformed",
+            "case_id": "config-boundary-http-addr-empty"
+          },
+          {
+            "kind": "missing-empty-or-malformed",
+            "case_id": "config-boundary-http-addr-zero-port"
+          },
+          {
+            "kind": "missing-empty-or-malformed",
+            "case_id": "config-boundary-http-addr-high-port"
+          },
+          {
+            "kind": "missing-empty-or-malformed",
+            "case_id": "inherited-config-form-http-addr-missing-port"
+          },
+          {
+            "kind": "missing-empty-or-malformed",
+            "case_id": "inherited-config-form-http-addr-nonnumeric-port"
+          },
+          {
+            "kind": "missing-empty-or-malformed",
+            "case_id": "inherited-config-form-http-addr-whitespace-host"
+          },
+          {
+            "kind": "missing-empty-or-malformed",
+            "case_id": "inherited-config-form-http-addr-unbracketed-ipv6"
+          }
+        ],
+        "limitations": []
+      },
+      "current-base-invalid-http_addr.result-3": {
+        "statement_sha256": "a1e3e210aa2661553836f4ebcc990912eb2e2ed87e2e3495a0ace7b021ad5a58",
+        "complete": true,
+        "assertion_ids": [
+          "base.diag-http_addr-component",
+          "base.diag-http_addr-event",
+          "base.diag-http_addr-input",
+          "base.diag-http_addr-json-object",
+          "base.diag-http_addr-level",
+          "base.diag-http_addr-output-stream",
+          "config-boundary-http-addr-empty.diagnostic",
+          "config-boundary-http-addr-high-port.diagnostic",
+          "config-boundary-http-addr-missing.diagnostic",
+          "config-boundary-http-addr-zero-port.diagnostic",
+          "core.invalid.http-addr.diagnostic",
+          "core.invalid.http-addr.stream",
+          "inherited-config-form-http-addr-missing-port.diagnostic",
+          "inherited-config-form-http-addr-nonnumeric-port.diagnostic",
+          "inherited-config-form-http-addr-unbracketed-ipv6.diagnostic",
+          "inherited-config-form-http-addr-whitespace-host.diagnostic"
+        ],
+        "rationale": "Startup stdout/stderr is bound to the exact preceding variant. JSON assertions require exactly one object and the specified level/error, component/bootstrap, event/config_invalid and actual input name; they do not impose any extra JSON key. A wrong-event product mutation must fail this diagnostic owner.",
+        "scenarios": [
+          {
+            "kind": "one-json-bootstrap-diagnostic",
+            "case_id": "base-invalid-http_addr"
+          },
+          {
+            "kind": "one-json-bootstrap-diagnostic",
+            "case_id": "core-invalid-http-addr"
+          },
+          {
+            "kind": "one-json-bootstrap-diagnostic",
+            "case_id": "config-boundary-http-addr-missing"
+          },
+          {
+            "kind": "one-json-bootstrap-diagnostic",
+            "case_id": "config-boundary-http-addr-empty"
+          },
+          {
+            "kind": "one-json-bootstrap-diagnostic",
+            "case_id": "config-boundary-http-addr-zero-port"
+          },
+          {
+            "kind": "one-json-bootstrap-diagnostic",
+            "case_id": "config-boundary-http-addr-high-port"
+          },
+          {
+            "kind": "one-json-bootstrap-diagnostic",
+            "case_id": "inherited-config-form-http-addr-missing-port"
+          },
+          {
+            "kind": "one-json-bootstrap-diagnostic",
+            "case_id": "inherited-config-form-http-addr-nonnumeric-port"
+          },
+          {
+            "kind": "one-json-bootstrap-diagnostic",
+            "case_id": "inherited-config-form-http-addr-whitespace-host"
+          },
+          {
+            "kind": "one-json-bootstrap-diagnostic",
+            "case_id": "inherited-config-form-http-addr-unbracketed-ipv6"
+          }
+        ],
+        "limitations": []
+      },
+      "current-base-invalid-http_addr.result-4": {
+        "statement_sha256": "6b1c030a550f2e24799f2a33163285eee006e8fa16327efda4bcfda83640c893",
+        "complete": true,
+        "assertion_ids": [
+          "base.diag-secrets-http_addr",
+          "base.diag-value-http_addr",
+          "config-boundary-http-addr-empty.secrecy",
+          "config-boundary-http-addr-high-port.secrecy",
+          "config-boundary-http-addr-missing.secrecy",
+          "config-boundary-http-addr-zero-port.secrecy",
+          "core.invalid.http-addr.input-value",
+          "core.invalid.http-addr.runtime-secrets",
+          "inherited-config-form-http-addr-missing-port.secrecy",
+          "inherited-config-form-http-addr-nonnumeric-port.secrecy",
+          "inherited-config-form-http-addr-unbracketed-ipv6.secrecy",
+          "inherited-config-form-http-addr-whitespace-host.secrecy"
+        ],
+        "rationale": "Decode JSON scalar values before searching so escaped characters cannot hide an invalid value or runtime credential. Per-input checks include the full database URL and password component, session/seed/metrics/SMTP/identity secrets; malformed nonempty supplied values are checked separately. Empty/missing input contributes no nonempty value to echo, but other credentials remain checked. Separate credential and database-password mutants are mandatory as is a nonempty invalid-input echo mutant. Each owning JSON-log matcher uses expect=absent with a positive leakage predicate across every line; a safe line cannot hide a later leak, and a non-JSON line cannot establish confidentiality. Invalid URL passwords are also checked as decoded components. Decoded object keys are scanned alongside decoded scalar values, retaining field-name secrecy even with JSON escapes.",
+        "scenarios": [
+          {
+            "kind": "invalid-value-and-runtime-credential-secrecy",
+            "case_id": "base-invalid-http_addr"
+          },
+          {
+            "kind": "invalid-value-and-runtime-credential-secrecy",
+            "case_id": "core-invalid-http-addr"
+          },
+          {
+            "kind": "invalid-value-and-runtime-credential-secrecy",
+            "case_id": "config-boundary-http-addr-missing"
+          },
+          {
+            "kind": "invalid-value-and-runtime-credential-secrecy",
+            "case_id": "config-boundary-http-addr-empty"
+          },
+          {
+            "kind": "invalid-value-and-runtime-credential-secrecy",
+            "case_id": "config-boundary-http-addr-zero-port"
+          },
+          {
+            "kind": "invalid-value-and-runtime-credential-secrecy",
+            "case_id": "config-boundary-http-addr-high-port"
+          },
+          {
+            "kind": "invalid-value-and-runtime-credential-secrecy",
+            "case_id": "inherited-config-form-http-addr-missing-port"
+          },
+          {
+            "kind": "invalid-value-and-runtime-credential-secrecy",
+            "case_id": "inherited-config-form-http-addr-nonnumeric-port"
+          },
+          {
+            "kind": "invalid-value-and-runtime-credential-secrecy",
+            "case_id": "inherited-config-form-http-addr-whitespace-host"
+          },
+          {
+            "kind": "invalid-value-and-runtime-credential-secrecy",
+            "case_id": "inherited-config-form-http-addr-unbracketed-ipv6"
+          }
+        ],
+        "limitations": []
+      }
+    },
+    "CURRENT-BASE-INVALID-DATABASE_URL": {
+      "current-base-invalid-database_url.result-1": {
+        "statement_sha256": "110b36e1c9ba01ce7fb15ae3828d6ada8dd2d6475bdf56739409a699d3bcc315",
+        "complete": true,
+        "assertion_ids": [
+          "base.invalid-database_url",
+          "config-boundary-database-url-empty.syntax",
+          "config-boundary-database-url-missing.syntax",
+          "core.invalid.database-url.form",
+          "inherited-config-valid-database-url-postgres.accepted",
+          "inherited-config-valid-database-url-postgres.restored",
+          "inherited-config-valid-database-url-postgresql.accepted",
+          "inherited-config-valid-database-url-postgresql.restored"
+        ],
+        "rationale": "Both postgres and postgresql URL schemes are exercised against the same isolated PostgreSQL; malformed scheme, hostless URL, absent database and empty database path are rejected. Acceptance is HTTP transport, not database reachability, avoiding a syntax/reachability conflation. Each assertion is owned by this unchanged inherited observable; valid variants restore the normal runtime afterwards.",
+        "scenarios": [
+          {
+            "kind": "valid",
+            "case_id": "inherited-config-valid-database-url-postgres"
+          },
+          {
+            "kind": "valid",
+            "case_id": "inherited-config-valid-database-url-postgresql"
+          },
+          {
+            "kind": "invalid-syntax",
+            "case_id": "base-invalid-database_url"
+          },
+          {
+            "kind": "invalid-syntax",
+            "case_id": "core-invalid-database-url"
+          },
+          {
+            "kind": "invalid-syntax",
+            "case_id": "config-boundary-database-url-missing"
+          },
+          {
+            "kind": "invalid-syntax",
+            "case_id": "config-boundary-database-url-empty"
+          },
+          {
+            "kind": "invalid-syntax",
+            "case_id": "inherited-config-form-database-url-scheme"
+          },
+          {
+            "kind": "invalid-syntax",
+            "case_id": "inherited-config-form-database-url-hostless"
+          },
+          {
+            "kind": "invalid-syntax",
+            "case_id": "inherited-config-form-database-url-database-missing"
+          },
+          {
+            "kind": "invalid-syntax",
+            "case_id": "inherited-config-form-database-url-database-empty"
+          }
+        ],
+        "limitations": []
+      },
+      "current-base-invalid-database_url.result-2": {
+        "statement_sha256": "1da85c4c74926294cc5d7ed96c8a9a338359858b3de0eda5c1a3e6a8089c7a20",
+        "complete": true,
+        "assertion_ids": [
+          "base.exit-database_url",
+          "config-boundary-database-url-empty.rejection",
+          "config-boundary-database-url-missing.rejection",
+          "core.invalid.database-url.exit",
+          "inherited-config-form-database-url-credentialed-missing-database.rejected",
+          "inherited-config-form-database-url-database-empty.rejected",
+          "inherited-config-form-database-url-database-missing.rejected",
+          "inherited-config-form-database-url-hostless.rejected",
+          "inherited-config-form-database-url-scheme.rejected"
+        ],
+        "rationale": "Every malformed-input case directly observes the one-shot application process exit and listener state before interpreting diagnostics; running, timeout and listening are not accepted as successful rejection. Both environment deletion and explicit empty value are tested. The core fault supplies defaults for absent mandatory inputs; it must fail this owner, not merely a later diagnostic.",
+        "scenarios": [
+          {
+            "kind": "missing-empty-or-malformed",
+            "case_id": "base-invalid-database_url"
+          },
+          {
+            "kind": "missing-empty-or-malformed",
+            "case_id": "core-invalid-database-url"
+          },
+          {
+            "kind": "missing-empty-or-malformed",
+            "case_id": "config-boundary-database-url-missing"
+          },
+          {
+            "kind": "missing-empty-or-malformed",
+            "case_id": "config-boundary-database-url-empty"
+          },
+          {
+            "kind": "missing-empty-or-malformed",
+            "case_id": "inherited-config-form-database-url-scheme"
+          },
+          {
+            "kind": "missing-empty-or-malformed",
+            "case_id": "inherited-config-form-database-url-hostless"
+          },
+          {
+            "kind": "missing-empty-or-malformed",
+            "case_id": "inherited-config-form-database-url-database-missing"
+          },
+          {
+            "kind": "missing-empty-or-malformed",
+            "case_id": "inherited-config-form-database-url-database-empty"
+          },
+          {
+            "kind": "malformed-credentialed-url-and-password-component",
+            "case_id": "inherited-config-form-database-url-credentialed-missing-database"
+          }
+        ],
+        "limitations": []
+      },
+      "current-base-invalid-database_url.result-3": {
+        "statement_sha256": "63f78d0728a7b73bd78b63396046e484aa1344a5a4a8f39341bfff2ffec94681",
+        "complete": true,
+        "assertion_ids": [
+          "base.diag-database_url-component",
+          "base.diag-database_url-event",
+          "base.diag-database_url-input",
+          "base.diag-database_url-json-object",
+          "base.diag-database_url-level",
+          "base.diag-database_url-output-stream",
+          "config-boundary-database-url-empty.diagnostic",
+          "config-boundary-database-url-missing.diagnostic",
+          "core.invalid.database-url.diagnostic",
+          "core.invalid.database-url.stream",
+          "inherited-config-form-database-url-credentialed-missing-database.diagnostic",
+          "inherited-config-form-database-url-database-empty.diagnostic",
+          "inherited-config-form-database-url-database-missing.diagnostic",
+          "inherited-config-form-database-url-hostless.diagnostic",
+          "inherited-config-form-database-url-scheme.diagnostic"
+        ],
+        "rationale": "Startup stdout/stderr is bound to the exact preceding variant. JSON assertions require exactly one object and the specified level/error, component/bootstrap, event/config_invalid and actual input name; they do not impose any extra JSON key. A wrong-event product mutation must fail this diagnostic owner.",
+        "scenarios": [
+          {
+            "kind": "one-json-bootstrap-diagnostic",
+            "case_id": "base-invalid-database_url"
+          },
+          {
+            "kind": "one-json-bootstrap-diagnostic",
+            "case_id": "core-invalid-database-url"
+          },
+          {
+            "kind": "one-json-bootstrap-diagnostic",
+            "case_id": "config-boundary-database-url-missing"
+          },
+          {
+            "kind": "one-json-bootstrap-diagnostic",
+            "case_id": "config-boundary-database-url-empty"
+          },
+          {
+            "kind": "one-json-bootstrap-diagnostic",
+            "case_id": "inherited-config-form-database-url-scheme"
+          },
+          {
+            "kind": "one-json-bootstrap-diagnostic",
+            "case_id": "inherited-config-form-database-url-hostless"
+          },
+          {
+            "kind": "one-json-bootstrap-diagnostic",
+            "case_id": "inherited-config-form-database-url-database-missing"
+          },
+          {
+            "kind": "one-json-bootstrap-diagnostic",
+            "case_id": "inherited-config-form-database-url-database-empty"
+          },
+          {
+            "kind": "malformed-credentialed-url-and-password-component",
+            "case_id": "inherited-config-form-database-url-credentialed-missing-database"
+          }
+        ],
+        "limitations": []
+      },
+      "current-base-invalid-database_url.result-4": {
+        "statement_sha256": "2ed5d3f6ba69a9da0af171a29ca8c1a34a323e0a00e100162504c1aef7717ce1",
+        "complete": true,
+        "assertion_ids": [
+          "base.diag-secrets-database_url",
+          "base.diag-value-database_url",
+          "config-boundary-database-url-empty.secrecy",
+          "config-boundary-database-url-missing.secrecy",
+          "core.invalid.database-url.input-value",
+          "core.invalid.database-url.runtime-secrets",
+          "inherited-config-form-database-url-credentialed-missing-database.secrecy",
+          "inherited-config-form-database-url-database-empty.secrecy",
+          "inherited-config-form-database-url-database-missing.secrecy",
+          "inherited-config-form-database-url-hostless.secrecy",
+          "inherited-config-form-database-url-scheme.secrecy"
+        ],
+        "rationale": "Decode JSON scalar values before searching so escaped characters cannot hide an invalid value or runtime credential. Per-input checks include the full database URL and password component, session/seed/metrics/SMTP/identity secrets; malformed nonempty supplied values are checked separately. Empty/missing input contributes no nonempty value to echo, but other credentials remain checked. Separate credential and database-password mutants are mandatory as is a nonempty invalid-input echo mutant. Each owning JSON-log matcher uses expect=absent with a positive leakage predicate across every line; a safe line cannot hide a later leak, and a non-JSON line cannot establish confidentiality. Invalid URL passwords are also checked as decoded components. Decoded object keys are scanned alongside decoded scalar values, retaining field-name secrecy even with JSON escapes.",
+        "scenarios": [
+          {
+            "kind": "invalid-value-and-runtime-credential-secrecy",
+            "case_id": "base-invalid-database_url"
+          },
+          {
+            "kind": "invalid-value-and-runtime-credential-secrecy",
+            "case_id": "core-invalid-database-url"
+          },
+          {
+            "kind": "invalid-value-and-runtime-credential-secrecy",
+            "case_id": "config-boundary-database-url-missing"
+          },
+          {
+            "kind": "invalid-value-and-runtime-credential-secrecy",
+            "case_id": "config-boundary-database-url-empty"
+          },
+          {
+            "kind": "invalid-value-and-runtime-credential-secrecy",
+            "case_id": "inherited-config-form-database-url-scheme"
+          },
+          {
+            "kind": "invalid-value-and-runtime-credential-secrecy",
+            "case_id": "inherited-config-form-database-url-hostless"
+          },
+          {
+            "kind": "invalid-value-and-runtime-credential-secrecy",
+            "case_id": "inherited-config-form-database-url-database-missing"
+          },
+          {
+            "kind": "invalid-value-and-runtime-credential-secrecy",
+            "case_id": "inherited-config-form-database-url-database-empty"
+          },
+          {
+            "kind": "malformed-credentialed-url-and-password-component",
+            "case_id": "inherited-config-form-database-url-credentialed-missing-database"
+          }
+        ],
+        "limitations": []
+      }
+    },
+    "CURRENT-BASE-INVALID-LOG_LEVEL": {
+      "current-base-invalid-log_level.result-1": {
+        "statement_sha256": "83c200385f66b874bbd3944ba0f7793878e2c69efbb59c0f055ab5ee3cd80aae",
+        "complete": true,
+        "assertion_ids": [
+          "base.invalid-log_level",
+          "config-boundary-log-level-empty.syntax",
+          "config-boundary-log-level-missing.syntax",
+          "core.invalid.log-level.form",
+          "inherited-config-valid-log-level-debug.accepted",
+          "inherited-config-valid-log-level-debug.restored",
+          "inherited-config-valid-log-level-error.accepted",
+          "inherited-config-valid-log-level-error.restored",
+          "inherited-config-valid-log-level-info.accepted",
+          "inherited-config-valid-log-level-info.restored",
+          "inherited-config-valid-log-level-warn.accepted",
+          "inherited-config-valid-log-level-warn.restored"
+        ],
+        "rationale": "Every member debug/info/warn/error is independently supplied; uppercase, whitespace-padded, arbitrary, missing and empty alternatives are rejected. Each assertion is owned by this unchanged inherited observable; valid variants restore the normal runtime afterwards.",
+        "scenarios": [
+          {
+            "kind": "valid",
+            "case_id": "inherited-config-valid-log-level-debug"
+          },
+          {
+            "kind": "valid",
+            "case_id": "inherited-config-valid-log-level-info"
+          },
+          {
+            "kind": "valid",
+            "case_id": "inherited-config-valid-log-level-warn"
+          },
+          {
+            "kind": "valid",
+            "case_id": "inherited-config-valid-log-level-error"
+          },
+          {
+            "kind": "invalid-syntax",
+            "case_id": "base-invalid-log_level"
+          },
+          {
+            "kind": "invalid-syntax",
+            "case_id": "core-invalid-log-level"
+          },
+          {
+            "kind": "invalid-syntax",
+            "case_id": "config-boundary-log-level-missing"
+          },
+          {
+            "kind": "invalid-syntax",
+            "case_id": "config-boundary-log-level-empty"
+          },
+          {
+            "kind": "invalid-syntax",
+            "case_id": "inherited-config-form-log-level-uppercase"
+          },
+          {
+            "kind": "invalid-syntax",
+            "case_id": "inherited-config-form-log-level-whitespace"
+          }
+        ],
+        "limitations": []
+      },
+      "current-base-invalid-log_level.result-2": {
+        "statement_sha256": "3067d7f99331c918157ecb77ab827621f16f7a561d2ec2bd68018efc2445af1d",
+        "complete": true,
+        "assertion_ids": [
+          "base.exit-log_level",
+          "config-boundary-log-level-empty.rejection",
+          "config-boundary-log-level-missing.rejection",
+          "core.invalid.log-level.exit",
+          "inherited-config-form-log-level-uppercase.rejected",
+          "inherited-config-form-log-level-whitespace.rejected"
+        ],
+        "rationale": "Every malformed-input case directly observes the one-shot application process exit and listener state before interpreting diagnostics; running, timeout and listening are not accepted as successful rejection. Both environment deletion and explicit empty value are tested. The core fault supplies defaults for absent mandatory inputs; it must fail this owner, not merely a later diagnostic.",
+        "scenarios": [
+          {
+            "kind": "missing-empty-or-malformed",
+            "case_id": "base-invalid-log_level"
+          },
+          {
+            "kind": "missing-empty-or-malformed",
+            "case_id": "core-invalid-log-level"
+          },
+          {
+            "kind": "missing-empty-or-malformed",
+            "case_id": "config-boundary-log-level-missing"
+          },
+          {
+            "kind": "missing-empty-or-malformed",
+            "case_id": "config-boundary-log-level-empty"
+          },
+          {
+            "kind": "missing-empty-or-malformed",
+            "case_id": "inherited-config-form-log-level-uppercase"
+          },
+          {
+            "kind": "missing-empty-or-malformed",
+            "case_id": "inherited-config-form-log-level-whitespace"
+          }
+        ],
+        "limitations": []
+      },
+      "current-base-invalid-log_level.result-3": {
+        "statement_sha256": "cedf35ff4a6e70ca0448b7db26240c0e1a210df820af47db3cdc3f248bb5ccaf",
+        "complete": true,
+        "assertion_ids": [
+          "base.diag-log_level-component",
+          "base.diag-log_level-event",
+          "base.diag-log_level-input",
+          "base.diag-log_level-json-object",
+          "base.diag-log_level-level",
+          "base.diag-log_level-output-stream",
+          "config-boundary-log-level-empty.diagnostic",
+          "config-boundary-log-level-missing.diagnostic",
+          "core.invalid.log-level.diagnostic",
+          "core.invalid.log-level.stream",
+          "inherited-config-form-log-level-uppercase.diagnostic",
+          "inherited-config-form-log-level-whitespace.diagnostic"
+        ],
+        "rationale": "Startup stdout/stderr is bound to the exact preceding variant. JSON assertions require exactly one object and the specified level/error, component/bootstrap, event/config_invalid and actual input name; they do not impose any extra JSON key. A wrong-event product mutation must fail this diagnostic owner.",
+        "scenarios": [
+          {
+            "kind": "one-json-bootstrap-diagnostic",
+            "case_id": "base-invalid-log_level"
+          },
+          {
+            "kind": "one-json-bootstrap-diagnostic",
+            "case_id": "core-invalid-log-level"
+          },
+          {
+            "kind": "one-json-bootstrap-diagnostic",
+            "case_id": "config-boundary-log-level-missing"
+          },
+          {
+            "kind": "one-json-bootstrap-diagnostic",
+            "case_id": "config-boundary-log-level-empty"
+          },
+          {
+            "kind": "one-json-bootstrap-diagnostic",
+            "case_id": "inherited-config-form-log-level-uppercase"
+          },
+          {
+            "kind": "one-json-bootstrap-diagnostic",
+            "case_id": "inherited-config-form-log-level-whitespace"
+          }
+        ],
+        "limitations": []
+      },
+      "current-base-invalid-log_level.result-4": {
+        "statement_sha256": "44940523d561500c157f1477f9a90d59b3c1ceafb63562b1c2f98fa13c54b767",
+        "complete": true,
+        "assertion_ids": [
+          "base.diag-secrets-log_level",
+          "base.diag-value-log_level",
+          "config-boundary-log-level-empty.secrecy",
+          "config-boundary-log-level-missing.secrecy",
+          "core.invalid.log-level.input-value",
+          "core.invalid.log-level.runtime-secrets",
+          "inherited-config-form-log-level-uppercase.secrecy",
+          "inherited-config-form-log-level-whitespace.secrecy"
+        ],
+        "rationale": "Decode JSON scalar values before searching so escaped characters cannot hide an invalid value or runtime credential. Per-input checks include the full database URL and password component, session/seed/metrics/SMTP/identity secrets; malformed nonempty supplied values are checked separately. Empty/missing input contributes no nonempty value to echo, but other credentials remain checked. Separate credential and database-password mutants are mandatory as is a nonempty invalid-input echo mutant. Each owning JSON-log matcher uses expect=absent with a positive leakage predicate across every line; a safe line cannot hide a later leak, and a non-JSON line cannot establish confidentiality. Invalid URL passwords are also checked as decoded components. Decoded object keys are scanned alongside decoded scalar values, retaining field-name secrecy even with JSON escapes.",
+        "scenarios": [
+          {
+            "kind": "invalid-value-and-runtime-credential-secrecy",
+            "case_id": "base-invalid-log_level"
+          },
+          {
+            "kind": "invalid-value-and-runtime-credential-secrecy",
+            "case_id": "core-invalid-log-level"
+          },
+          {
+            "kind": "invalid-value-and-runtime-credential-secrecy",
+            "case_id": "config-boundary-log-level-missing"
+          },
+          {
+            "kind": "invalid-value-and-runtime-credential-secrecy",
+            "case_id": "config-boundary-log-level-empty"
+          },
+          {
+            "kind": "invalid-value-and-runtime-credential-secrecy",
+            "case_id": "inherited-config-form-log-level-uppercase"
+          },
+          {
+            "kind": "invalid-value-and-runtime-credential-secrecy",
+            "case_id": "inherited-config-form-log-level-whitespace"
+          }
+        ],
+        "limitations": []
+      }
+    },
+    "CURRENT-BASE-INVALID-HTTP_METRICS": {
+      "current-base-invalid-http_metrics.result-1": {
+        "statement_sha256": "2491cdc9aae68984b32e2105b1df188fc2db36cc06b8c62e145846953949f3e6",
+        "complete": true,
+        "assertion_ids": [
+          "base.invalid-http_metrics",
+          "config-boundary-http-metrics-empty.syntax",
+          "config-boundary-http-metrics-missing.syntax",
+          "core.invalid.http_metrics.form",
+          "inherited-config-valid-http-metrics-true.accepted",
+          "inherited-config-valid-http-metrics-true.restored"
+        ],
+        "rationale": "The sole accepted value true receives an independent startup observation. Missing, empty, false, uppercase TRUE and numeric 1 are rejected. The syntax negative accepts false, because a reject-true mutant would prevent all baseline startup and cannot supply a clean targeted observation. Each assertion is owned by this unchanged inherited observable; valid variants restore the normal runtime afterwards.",
+        "scenarios": [
+          {
+            "kind": "valid",
+            "case_id": "inherited-config-valid-http-metrics-true"
+          },
+          {
+            "kind": "invalid-syntax",
+            "case_id": "base-invalid-http_metrics"
+          },
+          {
+            "kind": "invalid-syntax",
+            "case_id": "core-invalid-http_metrics"
+          },
+          {
+            "kind": "invalid-syntax",
+            "case_id": "config-boundary-http-metrics-missing"
+          },
+          {
+            "kind": "invalid-syntax",
+            "case_id": "config-boundary-http-metrics-empty"
+          },
+          {
+            "kind": "invalid-syntax",
+            "case_id": "inherited-config-form-http-metrics-uppercase"
+          },
+          {
+            "kind": "invalid-syntax",
+            "case_id": "inherited-config-form-http-metrics-numeric"
+          }
+        ],
+        "limitations": []
+      },
+      "current-base-invalid-http_metrics.result-2": {
+        "statement_sha256": "c6dff5aa3d08e36f4f66de1320b5f8bfaa5a16cdbc94087ac4a82f24c7d46153",
+        "complete": true,
+        "assertion_ids": [
+          "base.exit-http_metrics",
+          "config-boundary-http-metrics-empty.rejection",
+          "config-boundary-http-metrics-missing.rejection",
+          "core.invalid.http_metrics.exit",
+          "inherited-config-form-http-metrics-numeric.rejected",
+          "inherited-config-form-http-metrics-uppercase.rejected"
+        ],
+        "rationale": "Every malformed-input case directly observes the one-shot application process exit and listener state before interpreting diagnostics; running, timeout and listening are not accepted as successful rejection. Both environment deletion and explicit empty value are tested. The core fault supplies defaults for absent mandatory inputs; it must fail this owner, not merely a later diagnostic.",
+        "scenarios": [
+          {
+            "kind": "missing-empty-or-malformed",
+            "case_id": "base-invalid-http_metrics"
+          },
+          {
+            "kind": "missing-empty-or-malformed",
+            "case_id": "core-invalid-http_metrics"
+          },
+          {
+            "kind": "missing-empty-or-malformed",
+            "case_id": "config-boundary-http-metrics-missing"
+          },
+          {
+            "kind": "missing-empty-or-malformed",
+            "case_id": "config-boundary-http-metrics-empty"
+          },
+          {
+            "kind": "missing-empty-or-malformed",
+            "case_id": "inherited-config-form-http-metrics-uppercase"
+          },
+          {
+            "kind": "missing-empty-or-malformed",
+            "case_id": "inherited-config-form-http-metrics-numeric"
+          }
+        ],
+        "limitations": []
+      },
+      "current-base-invalid-http_metrics.result-3": {
+        "statement_sha256": "b6e33230b00a6ac18cd7fedc4cb2b17bbb8e30aff7c9beabb5d3611bc51b0b4d",
+        "complete": true,
+        "assertion_ids": [
+          "base.diag-http_metrics-component",
+          "base.diag-http_metrics-event",
+          "base.diag-http_metrics-input",
+          "base.diag-http_metrics-json-object",
+          "base.diag-http_metrics-level",
+          "base.diag-http_metrics-output-stream",
+          "config-boundary-http-metrics-empty.diagnostic",
+          "config-boundary-http-metrics-missing.diagnostic",
+          "core.invalid.http_metrics.diagnostic",
+          "core.invalid.http_metrics.stream",
+          "inherited-config-form-http-metrics-numeric.diagnostic",
+          "inherited-config-form-http-metrics-uppercase.diagnostic"
+        ],
+        "rationale": "Startup stdout/stderr is bound to the exact preceding variant. JSON assertions require exactly one object and the specified level/error, component/bootstrap, event/config_invalid and actual input name; they do not impose any extra JSON key. A wrong-event product mutation must fail this diagnostic owner.",
+        "scenarios": [
+          {
+            "kind": "one-json-bootstrap-diagnostic",
+            "case_id": "base-invalid-http_metrics"
+          },
+          {
+            "kind": "one-json-bootstrap-diagnostic",
+            "case_id": "core-invalid-http_metrics"
+          },
+          {
+            "kind": "one-json-bootstrap-diagnostic",
+            "case_id": "config-boundary-http-metrics-missing"
+          },
+          {
+            "kind": "one-json-bootstrap-diagnostic",
+            "case_id": "config-boundary-http-metrics-empty"
+          },
+          {
+            "kind": "one-json-bootstrap-diagnostic",
+            "case_id": "inherited-config-form-http-metrics-uppercase"
+          },
+          {
+            "kind": "one-json-bootstrap-diagnostic",
+            "case_id": "inherited-config-form-http-metrics-numeric"
+          }
+        ],
+        "limitations": []
+      },
+      "current-base-invalid-http_metrics.result-4": {
+        "statement_sha256": "291a20ef66bb6cb0b5df4b606ccc08ddb9d974f58468549962bb69de79abd2db",
+        "complete": true,
+        "assertion_ids": [
+          "base.diag-secrets-http_metrics",
+          "base.diag-value-http_metrics",
+          "config-boundary-http-metrics-empty.secrecy",
+          "config-boundary-http-metrics-missing.secrecy",
+          "core.invalid.http_metrics.runtime-secrets",
+          "core.invalid.http_metrics.secret",
+          "inherited-config-form-http-metrics-numeric.secrecy",
+          "inherited-config-form-http-metrics-uppercase.secrecy"
+        ],
+        "rationale": "Decode JSON scalar values before searching so escaped characters cannot hide an invalid value or runtime credential. Per-input checks include the full database URL and password component, session/seed/metrics/SMTP/identity secrets; malformed nonempty supplied values are checked separately. Empty/missing input contributes no nonempty value to echo, but other credentials remain checked. Separate credential and database-password mutants are mandatory as is a nonempty invalid-input echo mutant. Each owning JSON-log matcher uses expect=absent with a positive leakage predicate across every line; a safe line cannot hide a later leak, and a non-JSON line cannot establish confidentiality. Invalid URL passwords are also checked as decoded components. Decoded object keys are scanned alongside decoded scalar values, retaining field-name secrecy even with JSON escapes.",
+        "scenarios": [
+          {
+            "kind": "invalid-value-and-runtime-credential-secrecy",
+            "case_id": "base-invalid-http_metrics"
+          },
+          {
+            "kind": "invalid-value-and-runtime-credential-secrecy",
+            "case_id": "core-invalid-http_metrics"
+          },
+          {
+            "kind": "invalid-value-and-runtime-credential-secrecy",
+            "case_id": "config-boundary-http-metrics-missing"
+          },
+          {
+            "kind": "invalid-value-and-runtime-credential-secrecy",
+            "case_id": "config-boundary-http-metrics-empty"
+          },
+          {
+            "kind": "invalid-value-and-runtime-credential-secrecy",
+            "case_id": "inherited-config-form-http-metrics-uppercase"
+          },
+          {
+            "kind": "invalid-value-and-runtime-credential-secrecy",
+            "case_id": "inherited-config-form-http-metrics-numeric"
+          }
+        ],
+        "limitations": []
+      }
+    },
+    "CURRENT-BASE-INVALID-HTTP_METRICS_NAME": {
+      "current-base-invalid-http_metrics_name.result-1": {
+        "statement_sha256": "57f76b902aa18d54f955e4c76696666b57a66c589f6cfc65996b0afdeb65a296",
+        "complete": true,
+        "assertion_ids": [
+          "base.invalid-http_metrics_name",
+          "config-boundary-http-metrics-name-empty.syntax",
+          "config-boundary-http-metrics-name-missing.syntax",
+          "core.invalid.http-metrics-name.form",
+          "inherited-config-valid-http-metrics-name-one-character.accepted",
+          "inherited-config-valid-http-metrics-name-one-character.restored",
+          "inherited-config-valid-http-metrics-name-space.accepted",
+          "inherited-config-valid-http-metrics-name-space.restored",
+          "inherited-config-valid-http-metrics-name-unicode.accepted",
+          "inherited-config-valid-http-metrics-name-unicode.restored"
+        ],
+        "rationale": "The rule is non-empty only. One-character, Unicode and whitespace strings are accepted without invented token, character-set or minimum-length constraints. Missing and empty are the complete invalid equivalence classes for this row. Each assertion is owned by this unchanged inherited observable; valid variants restore the normal runtime afterwards.",
+        "scenarios": [
+          {
+            "kind": "valid",
+            "case_id": "inherited-config-valid-http-metrics-name-one-character"
+          },
+          {
+            "kind": "valid",
+            "case_id": "inherited-config-valid-http-metrics-name-unicode"
+          },
+          {
+            "kind": "valid",
+            "case_id": "inherited-config-valid-http-metrics-name-space"
+          },
+          {
+            "kind": "invalid-syntax",
+            "case_id": "base-invalid-http_metrics_name"
+          },
+          {
+            "kind": "invalid-syntax",
+            "case_id": "core-invalid-http-metrics-name"
+          },
+          {
+            "kind": "invalid-syntax",
+            "case_id": "config-boundary-http-metrics-name-missing"
+          },
+          {
+            "kind": "invalid-syntax",
+            "case_id": "config-boundary-http-metrics-name-empty"
+          }
+        ],
+        "limitations": []
+      },
+      "current-base-invalid-http_metrics_name.result-2": {
+        "statement_sha256": "7ac602cc46bcb75b60be6cb08fbc6bda4cbf9eb2c2dead5cd24e9d9acc449fe7",
+        "complete": true,
+        "assertion_ids": [
+          "base.exit-http_metrics_name",
+          "config-boundary-http-metrics-name-empty.rejection",
+          "config-boundary-http-metrics-name-missing.rejection",
+          "core.invalid.http-metrics-name.exit"
+        ],
+        "rationale": "Every malformed-input case directly observes the one-shot application process exit and listener state before interpreting diagnostics; running, timeout and listening are not accepted as successful rejection. Both environment deletion and explicit empty value are tested. The core fault supplies defaults for absent mandatory inputs; it must fail this owner, not merely a later diagnostic.",
+        "scenarios": [
+          {
+            "kind": "missing-empty-or-malformed",
+            "case_id": "base-invalid-http_metrics_name"
+          },
+          {
+            "kind": "missing-empty-or-malformed",
+            "case_id": "core-invalid-http-metrics-name"
+          },
+          {
+            "kind": "missing-empty-or-malformed",
+            "case_id": "config-boundary-http-metrics-name-missing"
+          },
+          {
+            "kind": "missing-empty-or-malformed",
+            "case_id": "config-boundary-http-metrics-name-empty"
+          }
+        ],
+        "limitations": []
+      },
+      "current-base-invalid-http_metrics_name.result-3": {
+        "statement_sha256": "944fd12fae0fd7054ec7683a21fbc004f0fda3160f85ebb4707ff32616a46018",
+        "complete": true,
+        "assertion_ids": [
+          "base.diag-http_metrics_name-component",
+          "base.diag-http_metrics_name-event",
+          "base.diag-http_metrics_name-input",
+          "base.diag-http_metrics_name-json-object",
+          "base.diag-http_metrics_name-level",
+          "base.diag-http_metrics_name-output-stream",
+          "config-boundary-http-metrics-name-empty.diagnostic",
+          "config-boundary-http-metrics-name-missing.diagnostic",
+          "core.invalid.http-metrics-name.diagnostic",
+          "core.invalid.http-metrics-name.stream"
+        ],
+        "rationale": "Startup stdout/stderr is bound to the exact preceding variant. JSON assertions require exactly one object and the specified level/error, component/bootstrap, event/config_invalid and actual input name; they do not impose any extra JSON key. A wrong-event product mutation must fail this diagnostic owner.",
+        "scenarios": [
+          {
+            "kind": "one-json-bootstrap-diagnostic",
+            "case_id": "base-invalid-http_metrics_name"
+          },
+          {
+            "kind": "one-json-bootstrap-diagnostic",
+            "case_id": "core-invalid-http-metrics-name"
+          },
+          {
+            "kind": "one-json-bootstrap-diagnostic",
+            "case_id": "config-boundary-http-metrics-name-missing"
+          },
+          {
+            "kind": "one-json-bootstrap-diagnostic",
+            "case_id": "config-boundary-http-metrics-name-empty"
+          }
+        ],
+        "limitations": []
+      },
+      "current-base-invalid-http_metrics_name.result-4": {
+        "statement_sha256": "4d37007be2024b1e3876a47ed524c43ad1c97eade977e9b3c7393cfae358b4e5",
+        "complete": true,
+        "assertion_ids": [
+          "base.diag-secrets-http_metrics_name",
+          "config-boundary-http-metrics-name-empty.secrecy",
+          "config-boundary-http-metrics-name-missing.secrecy",
+          "core.invalid.http-metrics-name.runtime-secrets"
+        ],
+        "rationale": "Decode JSON scalar values before searching so escaped characters cannot hide an invalid value or runtime credential. Per-input checks include the full database URL and password component, session/seed/metrics/SMTP/identity secrets; malformed nonempty supplied values are checked separately. Empty/missing input contributes no nonempty value to echo, but other credentials remain checked. Separate credential and database-password mutants are mandatory. Each owning JSON-log matcher uses expect=absent with a positive leakage predicate across every line; a safe line cannot hide a later leak, and a non-JSON line cannot establish confidentiality. Invalid URL passwords are also checked as decoded components. Decoded object keys are scanned alongside decoded scalar values, retaining field-name secrecy even with JSON escapes.",
+        "scenarios": [
+          {
+            "kind": "invalid-value-and-runtime-credential-secrecy",
+            "case_id": "base-invalid-http_metrics_name"
+          },
+          {
+            "kind": "invalid-value-and-runtime-credential-secrecy",
+            "case_id": "core-invalid-http-metrics-name"
+          },
+          {
+            "kind": "invalid-value-and-runtime-credential-secrecy",
+            "case_id": "config-boundary-http-metrics-name-missing"
+          },
+          {
+            "kind": "invalid-value-and-runtime-credential-secrecy",
+            "case_id": "config-boundary-http-metrics-name-empty"
+          }
+        ],
+        "limitations": []
+      }
+    },
+    "CURRENT-BASE-INVALID-HTTP_METRICS_USERNAME": {
+      "current-base-invalid-http_metrics_username.result-1": {
+        "statement_sha256": "a8240e312441efe02ccbfedcb04dae26057dd4f69dfac3ae4bd99c5aaaab2f2c",
+        "complete": true,
+        "assertion_ids": [
+          "base.invalid-http_metrics_username",
+          "config-boundary-http-metrics-username-empty.syntax",
+          "config-boundary-http-metrics-username-missing.syntax",
+          "core.invalid.http-metrics-username.form",
+          "inherited-config-valid-http-metrics-username-one-character.accepted",
+          "inherited-config-valid-http-metrics-username-one-character.restored",
+          "inherited-config-valid-http-metrics-username-space.accepted",
+          "inherited-config-valid-http-metrics-username-space.restored",
+          "inherited-config-valid-http-metrics-username-unicode.accepted",
+          "inherited-config-valid-http-metrics-username-unicode.restored"
+        ],
+        "rationale": "The rule is non-empty only. One-character, Unicode and whitespace strings are accepted without invented token, character-set or minimum-length constraints. Missing and empty are the complete invalid equivalence classes for this row. Each assertion is owned by this unchanged inherited observable; valid variants restore the normal runtime afterwards.",
+        "scenarios": [
+          {
+            "kind": "valid",
+            "case_id": "inherited-config-valid-http-metrics-username-one-character"
+          },
+          {
+            "kind": "valid",
+            "case_id": "inherited-config-valid-http-metrics-username-unicode"
+          },
+          {
+            "kind": "valid",
+            "case_id": "inherited-config-valid-http-metrics-username-space"
+          },
+          {
+            "kind": "invalid-syntax",
+            "case_id": "base-invalid-http_metrics_username"
+          },
+          {
+            "kind": "invalid-syntax",
+            "case_id": "core-invalid-http-metrics-username"
+          },
+          {
+            "kind": "invalid-syntax",
+            "case_id": "config-boundary-http-metrics-username-missing"
+          },
+          {
+            "kind": "invalid-syntax",
+            "case_id": "config-boundary-http-metrics-username-empty"
+          }
+        ],
+        "limitations": []
+      },
+      "current-base-invalid-http_metrics_username.result-2": {
+        "statement_sha256": "268e4541f5b6f43b016f5990df6ebb29ce9cf17840af28d463d56071737d8f22",
+        "complete": true,
+        "assertion_ids": [
+          "base.exit-http_metrics_username",
+          "config-boundary-http-metrics-username-empty.rejection",
+          "config-boundary-http-metrics-username-missing.rejection",
+          "core.invalid.http-metrics-username.exit"
+        ],
+        "rationale": "Every malformed-input case directly observes the one-shot application process exit and listener state before interpreting diagnostics; running, timeout and listening are not accepted as successful rejection. Both environment deletion and explicit empty value are tested. The core fault supplies defaults for absent mandatory inputs; it must fail this owner, not merely a later diagnostic.",
+        "scenarios": [
+          {
+            "kind": "missing-empty-or-malformed",
+            "case_id": "base-invalid-http_metrics_username"
+          },
+          {
+            "kind": "missing-empty-or-malformed",
+            "case_id": "core-invalid-http-metrics-username"
+          },
+          {
+            "kind": "missing-empty-or-malformed",
+            "case_id": "config-boundary-http-metrics-username-missing"
+          },
+          {
+            "kind": "missing-empty-or-malformed",
+            "case_id": "config-boundary-http-metrics-username-empty"
+          }
+        ],
+        "limitations": []
+      },
+      "current-base-invalid-http_metrics_username.result-3": {
+        "statement_sha256": "defa7cf6123d9ef95ce311a45e0ceb0e5cebe5ade769ac84726ef4bffe6b50a1",
+        "complete": true,
+        "assertion_ids": [
+          "base.diag-http_metrics_username-component",
+          "base.diag-http_metrics_username-event",
+          "base.diag-http_metrics_username-input",
+          "base.diag-http_metrics_username-json-object",
+          "base.diag-http_metrics_username-level",
+          "base.diag-http_metrics_username-output-stream",
+          "config-boundary-http-metrics-username-empty.diagnostic",
+          "config-boundary-http-metrics-username-missing.diagnostic",
+          "core.invalid.http-metrics-username.diagnostic",
+          "core.invalid.http-metrics-username.stream"
+        ],
+        "rationale": "Startup stdout/stderr is bound to the exact preceding variant. JSON assertions require exactly one object and the specified level/error, component/bootstrap, event/config_invalid and actual input name; they do not impose any extra JSON key. A wrong-event product mutation must fail this diagnostic owner.",
+        "scenarios": [
+          {
+            "kind": "one-json-bootstrap-diagnostic",
+            "case_id": "base-invalid-http_metrics_username"
+          },
+          {
+            "kind": "one-json-bootstrap-diagnostic",
+            "case_id": "core-invalid-http-metrics-username"
+          },
+          {
+            "kind": "one-json-bootstrap-diagnostic",
+            "case_id": "config-boundary-http-metrics-username-missing"
+          },
+          {
+            "kind": "one-json-bootstrap-diagnostic",
+            "case_id": "config-boundary-http-metrics-username-empty"
+          }
+        ],
+        "limitations": []
+      },
+      "current-base-invalid-http_metrics_username.result-4": {
+        "statement_sha256": "c05679a2e0bd237c46ce44536a702866a17973febf8360d10ce466b486e0f184",
+        "complete": true,
+        "assertion_ids": [
+          "base.diag-secrets-http_metrics_username",
+          "config-boundary-http-metrics-username-empty.secrecy",
+          "config-boundary-http-metrics-username-missing.secrecy",
+          "core.invalid.http-metrics-username.runtime-secrets"
+        ],
+        "rationale": "Decode JSON scalar values before searching so escaped characters cannot hide an invalid value or runtime credential. Per-input checks include the full database URL and password component, session/seed/metrics/SMTP/identity secrets; malformed nonempty supplied values are checked separately. Empty/missing input contributes no nonempty value to echo, but other credentials remain checked. Separate credential and database-password mutants are mandatory. Each owning JSON-log matcher uses expect=absent with a positive leakage predicate across every line; a safe line cannot hide a later leak, and a non-JSON line cannot establish confidentiality. Invalid URL passwords are also checked as decoded components. Decoded object keys are scanned alongside decoded scalar values, retaining field-name secrecy even with JSON escapes.",
+        "scenarios": [
+          {
+            "kind": "invalid-value-and-runtime-credential-secrecy",
+            "case_id": "base-invalid-http_metrics_username"
+          },
+          {
+            "kind": "invalid-value-and-runtime-credential-secrecy",
+            "case_id": "core-invalid-http-metrics-username"
+          },
+          {
+            "kind": "invalid-value-and-runtime-credential-secrecy",
+            "case_id": "config-boundary-http-metrics-username-missing"
+          },
+          {
+            "kind": "invalid-value-and-runtime-credential-secrecy",
+            "case_id": "config-boundary-http-metrics-username-empty"
+          }
+        ],
+        "limitations": []
+      }
+    },
+    "CURRENT-BASE-INVALID-HTTP_METRICS_PASSWORD": {
+      "current-base-invalid-http_metrics_password.result-1": {
+        "statement_sha256": "4c8bb601b6586f13e3bdd7918ea330bb172b16cd0e3c969d2b19856a5cbe1164",
+        "complete": true,
+        "assertion_ids": [
+          "base.invalid-http_metrics_password",
+          "config-boundary-http-metrics-password-empty.syntax",
+          "config-boundary-http-metrics-password-missing.syntax",
+          "core.invalid.http-metrics-password.form",
+          "inherited-config-valid-http-metrics-password-one-character.accepted",
+          "inherited-config-valid-http-metrics-password-one-character.restored",
+          "inherited-config-valid-http-metrics-password-space.accepted",
+          "inherited-config-valid-http-metrics-password-space.restored",
+          "inherited-config-valid-http-metrics-password-unicode.accepted",
+          "inherited-config-valid-http-metrics-password-unicode.restored"
+        ],
+        "rationale": "The rule is non-empty only. One-character, Unicode and whitespace strings are accepted without invented token, character-set or minimum-length constraints. Missing and empty are the complete invalid equivalence classes for this row. Each assertion is owned by this unchanged inherited observable; valid variants restore the normal runtime afterwards.",
+        "scenarios": [
+          {
+            "kind": "valid",
+            "case_id": "inherited-config-valid-http-metrics-password-one-character"
+          },
+          {
+            "kind": "valid",
+            "case_id": "inherited-config-valid-http-metrics-password-unicode"
+          },
+          {
+            "kind": "valid",
+            "case_id": "inherited-config-valid-http-metrics-password-space"
+          },
+          {
+            "kind": "invalid-syntax",
+            "case_id": "base-invalid-http_metrics_password"
+          },
+          {
+            "kind": "invalid-syntax",
+            "case_id": "core-invalid-http-metrics-password"
+          },
+          {
+            "kind": "invalid-syntax",
+            "case_id": "config-boundary-http-metrics-password-missing"
+          },
+          {
+            "kind": "invalid-syntax",
+            "case_id": "config-boundary-http-metrics-password-empty"
+          }
+        ],
+        "limitations": []
+      },
+      "current-base-invalid-http_metrics_password.result-2": {
+        "statement_sha256": "c539743ba7bee247f1c7079c7c4c40ea51245b8dc49baa3b3c55d1321c46acdb",
+        "complete": true,
+        "assertion_ids": [
+          "base.exit-http_metrics_password",
+          "config-boundary-http-metrics-password-empty.rejection",
+          "config-boundary-http-metrics-password-missing.rejection",
+          "core.invalid.http-metrics-password.exit"
+        ],
+        "rationale": "Every malformed-input case directly observes the one-shot application process exit and listener state before interpreting diagnostics; running, timeout and listening are not accepted as successful rejection. Both environment deletion and explicit empty value are tested. The core fault supplies defaults for absent mandatory inputs; it must fail this owner, not merely a later diagnostic.",
+        "scenarios": [
+          {
+            "kind": "missing-empty-or-malformed",
+            "case_id": "base-invalid-http_metrics_password"
+          },
+          {
+            "kind": "missing-empty-or-malformed",
+            "case_id": "core-invalid-http-metrics-password"
+          },
+          {
+            "kind": "missing-empty-or-malformed",
+            "case_id": "config-boundary-http-metrics-password-missing"
+          },
+          {
+            "kind": "missing-empty-or-malformed",
+            "case_id": "config-boundary-http-metrics-password-empty"
+          }
+        ],
+        "limitations": []
+      },
+      "current-base-invalid-http_metrics_password.result-3": {
+        "statement_sha256": "cfafbca6f34f0354e727842bc1215e602c8ee194d3f00ce3e6c165f20afd865a",
+        "complete": true,
+        "assertion_ids": [
+          "base.diag-http_metrics_password-component",
+          "base.diag-http_metrics_password-event",
+          "base.diag-http_metrics_password-input",
+          "base.diag-http_metrics_password-json-object",
+          "base.diag-http_metrics_password-level",
+          "base.diag-http_metrics_password-output-stream",
+          "config-boundary-http-metrics-password-empty.diagnostic",
+          "config-boundary-http-metrics-password-missing.diagnostic",
+          "core.invalid.http-metrics-password.diagnostic",
+          "core.invalid.http-metrics-password.stream"
+        ],
+        "rationale": "Startup stdout/stderr is bound to the exact preceding variant. JSON assertions require exactly one object and the specified level/error, component/bootstrap, event/config_invalid and actual input name; they do not impose any extra JSON key. A wrong-event product mutation must fail this diagnostic owner.",
+        "scenarios": [
+          {
+            "kind": "one-json-bootstrap-diagnostic",
+            "case_id": "base-invalid-http_metrics_password"
+          },
+          {
+            "kind": "one-json-bootstrap-diagnostic",
+            "case_id": "core-invalid-http-metrics-password"
+          },
+          {
+            "kind": "one-json-bootstrap-diagnostic",
+            "case_id": "config-boundary-http-metrics-password-missing"
+          },
+          {
+            "kind": "one-json-bootstrap-diagnostic",
+            "case_id": "config-boundary-http-metrics-password-empty"
+          }
+        ],
+        "limitations": []
+      },
+      "current-base-invalid-http_metrics_password.result-4": {
+        "statement_sha256": "dacf66c04dd76e7a6c9425c0b0a576c9b19976105392a2a972957da810463063",
+        "complete": true,
+        "assertion_ids": [
+          "base.diag-secrets-http_metrics_password",
+          "config-boundary-http-metrics-password-empty.secrecy",
+          "config-boundary-http-metrics-password-missing.secrecy",
+          "core.invalid.http-metrics-password.runtime-secrets"
+        ],
+        "rationale": "Decode JSON scalar values before searching so escaped characters cannot hide an invalid value or runtime credential. Per-input checks include the full database URL and password component, session/seed/metrics/SMTP/identity secrets; malformed nonempty supplied values are checked separately. Empty/missing input contributes no nonempty value to echo, but other credentials remain checked. Separate credential and database-password mutants are mandatory. Each owning JSON-log matcher uses expect=absent with a positive leakage predicate across every line; a safe line cannot hide a later leak, and a non-JSON line cannot establish confidentiality. Invalid URL passwords are also checked as decoded components. Decoded object keys are scanned alongside decoded scalar values, retaining field-name secrecy even with JSON escapes.",
+        "scenarios": [
+          {
+            "kind": "invalid-value-and-runtime-credential-secrecy",
+            "case_id": "base-invalid-http_metrics_password"
+          },
+          {
+            "kind": "invalid-value-and-runtime-credential-secrecy",
+            "case_id": "core-invalid-http-metrics-password"
+          },
+          {
+            "kind": "invalid-value-and-runtime-credential-secrecy",
+            "case_id": "config-boundary-http-metrics-password-missing"
+          },
+          {
+            "kind": "invalid-value-and-runtime-credential-secrecy",
+            "case_id": "config-boundary-http-metrics-password-empty"
+          }
+        ],
+        "limitations": []
+      }
+    }
+  },
+  "schema": "inherited-configuration-semantic-review-v1",
+  "review_status": "semantic design reviewed; runtime positive and negative receipts still required",
+  "source_hashes": {
+    "config/cases.json": "dadcb1aea7638f18744e1736e0ee9f61893b0ccfff0b03713663e587819f7469",
+    "review/assertion-bindings.json": "a7f3c2de7964da744fc31acd344fe739d6bf07e0992f95613790a0dce691a044",
+    "tools/extend_inherited_configuration.py": "dd57a6debbefc3ec258ee79629742d5e61ff2e803e2b112e11e1079d43672340",
+    "runtime/startup_listener.py": "d54cd1ec64d18ba90dff31793cfdcbff850b8070f34e4a8caf75595e40f0cd5d"
+  },
+  "boundaries": [
+    "Finite representative syntax/boundary classes do not exhaust arbitrary strings; the certification records the actual scenarios.",
+    "HTTP_ADDR namespace observations must pass on the current product and interpreter, including both loopback families; helper failure is a probe gap.",
+    "No historical B/ref score or old source receipt is used. No Contract state is changed by this review."
+  ]
+}

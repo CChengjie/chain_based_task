@@ -1,0 +1,100 @@
+{
+  "schema": "sys-python-case-bridge-v1",
+  "case_id": "SYS-IDENTITY-INTEGRATIONS-POSITIVE",
+  "status": "pass",
+  "detail": "",
+  "phase": "case_body",
+  "observations": [
+    {
+      "method": "POST",
+      "path": "/api/v1/session",
+      "status": 200,
+      "body_sha256": "8c8f16660bd019ac42054b3b3571d714b735cae2014c2ce44c923316d8bcf30b"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/identity",
+      "status": 200,
+      "body_sha256": "26a30642ff0692c9f79293b2cd205adb289fd0eb6299cf25f1fa5bbc14f7c293"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/integrations",
+      "status": 200,
+      "body_sha256": "d892659411e07a05bc1435bde48d3d43311783fd22a8830f00bf0bf938f1d96c"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/integrations/MAIL",
+      "status": 200,
+      "body_sha256": "524eaf3df7a9975110ea9c5de263140419f3e6ba4322ec8166b0857ffc1971cb"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/admin/integrations/MAIL/rotate",
+      "status": 200,
+      "body_sha256": "1912b6bdfa7292b45d00ff75f7e5431525cbb3bfa1ac18f5c13f1d01a9eb2636"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/integrations/MAIL",
+      "status": 200,
+      "body_sha256": "cbff4af9df4a5873a4fbe4002dc460433b68bf4da9894a0c8e80bea9b4a513f1"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/integrations/IDENTITY",
+      "status": 200,
+      "body_sha256": "b29d89b917634a89e4d250fa3204c0b96877fbb858bfd33ae0e98269a739b42f"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/admin/integrations/IDENTITY/rotate",
+      "status": 200,
+      "body_sha256": "7e682b0c4354ac290d74e6fcf45e16efe7c197c388f9e67565f9b875f7869659"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/integrations/IDENTITY",
+      "status": 200,
+      "body_sha256": "268a5ebeeeca3d7a2c8f1fe8856c438fc3d899d02290e3f0bb938831e651d80f"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/integrations/nonexistent-9a7fa0a9ff",
+      "status": 404,
+      "body_sha256": "3fc1e86ee8e04db1ed45f8d031ff945bbf8d078607bbf65c0602fbedd5887dbc"
+    }
+  ],
+  "source_binding": {
+    "task_id": "02_SYS-CUMULATIVE",
+    "workorder_sha256": "cb8bd909a025ff50d5c146b3512d93939dfce76456d8ba390fd31568266213ce"
+  },
+  "implementation_sha256": {
+    "evaluate.py": "3b05cd32f865582cc0d88e114710f0d83cb5e706dab42044eede8f13529727f9",
+    "identity_cases.py": "28c1983bd40def1ee3b9f3ce26f7ed5a7ca4f3efcdcedabf55d7365b0726305e",
+    "service_cases.py": "f9253901155882986b2d3e157bef0c1e1b53a701d4a02678e5bb730549fc5855",
+    "external_cases.py": "2202a8fa01b8786e70a61d25c4d1297d15ba7eb4f2e3340ce3c09c4a1bdb5ea3",
+    "ops_cases.py": "61a8dda2dfe70c3a4f7614361eca8cd0b77b9c25c2185472089bde2ffb7630a6",
+    "runtime_fixture.py": "39061bb29912ee92a4692dd8814ce2d5f432fcd62503b25dbaf8fcae34f75fc6",
+    "cases.json": "67fb9f0bec6fa63fb05402f49615c547438fc87821f1be478a9e7582560e16d8",
+    "identity-cases.json": "df12ee69f6aa86c4d204b67d41b89914b8a0417a30370a58c7cf8105129c5e99",
+    "service-cases.json": "7d5b0ede6fc0b30ebd6dac734ed7e280c3610f46d58147d4a4b9c9baccd02ced",
+    "external-cases.json": "f3dfdb8f4a41f37f0eb6728a2b3fa54745364e97166e94fc61a5d7c44c81494b",
+    "ops-cases.json": "c546ced94cbf2838cf3c82a150fec6c2faebdfc5d070d69378ba12a6d0c31958"
+  },
+  "partial_scope": {
+    "12.1": "tested",
+    "12.2": "partial",
+    "12.3": "partial",
+    "12.6": "tested",
+    "12.7": "tested",
+    "12.8": "tested",
+    "12.9": "partial",
+    "12.10": "tested",
+    "12.11": "tested",
+    "12.12": "tested",
+    "8.5": "partial"
+  },
+  "complete_semantic_coverage_certified": false
+}

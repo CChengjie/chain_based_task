@@ -1,0 +1,83 @@
+ Image sys-publication-calibration-56337-publication-al-application Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 829B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 642B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/golang:1.23-alpine
+#3 DONE 0.0s
+
+#4 [internal] load metadata for docker.io/library/alpine:3.20
+#4 DONE 0.0s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.0s
+
+#6 [stage-1 1/2] FROM docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+#6 resolve docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc 0.0s done
+#6 DONE 0.0s
+
+#7 [build 1/6] FROM docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f
+#7 resolve docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f 0.0s done
+#7 DONE 0.0s
+
+#8 [internal] load build context
+#8 transferring context: 105.43kB 0.0s done
+#8 DONE 0.0s
+
+#9 [build 2/6] WORKDIR /src
+#9 CACHED
+
+#10 [build 3/6] COPY go.mod go.sum ./
+#10 CACHED
+
+#11 [build 4/6] RUN --mount=type=cache,target=/go/pkg/mod go mod download
+#11 CACHED
+
+#12 [build 5/6] COPY . .
+#12 DONE 0.2s
+
+#13 [build 6/6] RUN --mount=type=cache,target=/go/pkg/mod --mount=type=cache,target=/root/.cache/go-build CGO_ENABLED=0 go build -trimpath -ldflags="-s -w -X main.buildVersion=C311-REF-SYS" -o /out/c311-ref-stage ./cmd/app
+#13 DONE 0.9s
+
+#6 [stage-1 1/2] FROM docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+#6 CACHED
+
+#14 [stage-1 2/2] COPY --from=build /out/c311-ref-stage /usr/local/bin/c311-ref-stage
+#14 DONE 0.1s
+
+#15 exporting to image
+#15 exporting layers
+#15 exporting layers 0.7s done
+#15 exporting manifest sha256:a12a393301d95fd533a8dd8b4b4607b0f9f0edf22660a0698547646e6ce8017d 0.0s done
+#15 exporting config sha256:e7d38ee637bbe8ef9216f5ba926951f808caac8395cb11319019357e1e1bc0b3 0.0s done
+#15 exporting attestation manifest sha256:c67b5eff881e442de735b45a226e6c75859926b898e6376c3c88151ee12b7199 0.1s done
+#15 exporting manifest list sha256:8230d189da49b5c2b3c9566c49c35444da10dad23d078db8697776bde9f37e79
+#15 exporting manifest list sha256:8230d189da49b5c2b3c9566c49c35444da10dad23d078db8697776bde9f37e79 0.0s done
+#15 naming to docker.io/library/sys-publication-calibration-56337-publication-al-application:latest done
+#15 unpacking to docker.io/library/sys-publication-calibration-56337-publication-al-application:latest 0.1s done
+#15 DONE 1.0s
+
+#16 resolving provenance for metadata file
+#16 DONE 0.0s
+ Image sys-publication-calibration-56337-publication-al-application Built 
+ Network sys-publication-calibration-56337-publication-al_default Creating 
+ Network sys-publication-calibration-56337-publication-al_default Created 
+ Volume sys-publication-calibration-56337-publication-al_city311-data Creating 
+ Volume sys-publication-calibration-56337-publication-al_city311-data Created 
+ Volume sys-publication-calibration-56337-publication-al_city311-db Creating 
+ Volume sys-publication-calibration-56337-publication-al_city311-db Created 
+ Container sys-publication-calibration-56337-publication-al-postgresql-1 Creating 
+ Container sys-publication-calibration-56337-publication-al-postgresql-1 Created 
+ Container sys-publication-calibration-56337-publication-al-application-1 Creating 
+ Container sys-publication-calibration-56337-publication-al-application-1 Created 
+ Container sys-publication-calibration-56337-publication-al-postgresql-1 Starting 
+ Container sys-publication-calibration-56337-publication-al-postgresql-1 Started 
+ Container sys-publication-calibration-56337-publication-al-postgresql-1 Waiting 
+ Container sys-publication-calibration-56337-publication-al-postgresql-1 Healthy 
+ Container sys-publication-calibration-56337-publication-al-application-1 Starting 
+ Container sys-publication-calibration-56337-publication-al-application-1 Started 

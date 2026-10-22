@@ -1,0 +1,32 @@
+{
+  "file": "main.go",
+  "before": "map[string]string{\"level\": \"error\", \"component\": \"bootstrap\", \"event\": \"config_invalid\", \"input\": invalid}",
+  "after": "map[string]string{\"level\": \"error\", \"component\": \"bootstrap\", \"event\": \"config_invalid\", \"input\": invalid, \"unsafe_database_password\": calibrationDatabasePassword()}",
+  "appended_helper": null,
+  "original_sha256": "e7287a1f11db1ef92dd91f8bb5133190e14e0ef0615cf012a7540eb583333691",
+  "mutant_sha256": "e1618db2d39093e05c5e9c620b051f7e2f42fdbaa092941d1967965ffc3d0d95",
+  "selected_case_ids": [
+    "config-boundary-session-secret-missing",
+    "config-boundary-seed-staff-password-missing",
+    "config-boundary-mail-smtp-addr-missing",
+    "config-boundary-mail-smtp-username-missing",
+    "config-boundary-mail-smtp-password-missing",
+    "config-boundary-mail-sender-missing",
+    "config-boundary-oidc-issuer-url-missing",
+    "config-boundary-oidc-client-id-missing",
+    "config-boundary-oidc-client-secret-missing",
+    "config-boundary-saml-metadata-url-missing",
+    "config-boundary-saml-entity-id-missing"
+  ],
+  "reference_tree_sha256": "a314d15b3c95e4ebe343c0cbaedea11552767120278f6fe7683f84ae5539090f",
+  "calibrator_sha256": "3461a4f804cc43d2f886ba5c1143e851043713c4091f094ecc339c7494320240",
+  "additional_files": [
+    {
+      "file": "12_sys_config.go",
+      "appended_helper": "\n// Deliberately expose only the credential component in a temporary variant.\nfunc calibrationDatabasePassword() string {\n u, err := url.Parse(os.Getenv(\"DATABASE_URL\"))\n if err != nil || u.User == nil { return \"\" }\n password, _ := u.User.Password()\n return password\n}\n",
+      "original_sha256": "47c0f94015e7a659ed32b9317e91dc8ddf95217ef7ec58c7b063bad19e7c9c01",
+      "mutant_sha256": "d5224963cdded5b4e70af319c4679c7b136930f3be35ec21cd1c03c415db9190"
+    }
+  ],
+  "variant_tree_sha256": "616bfb2b4ed03c7e482894459f9061007d3f962aba784fea75e4fdd0cd183814"
+}

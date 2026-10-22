@@ -1,0 +1,105 @@
+{
+  "schema": "c311-real-preparation-provenance-v1",
+  "scenario": "09_C311-CUMULATIVE:accepted-surfaces",
+  "bound_sections": [
+    "bearer_token",
+    "read_headers",
+    "records",
+    "report",
+    "schema",
+    "service_request_body",
+    "workflow"
+  ],
+  "descriptor_sha256": "2bf49dcec509464c4afcd988f59c4134536ba3d4a875160a478af4b9814dfc25",
+  "provider_attestation": {
+    "active": true,
+    "scope": "profile service_requests.write crm.export email",
+    "audience": [
+      "city-311-crm",
+      "account"
+    ],
+    "client_id": "city311-records-office",
+    "token_sha256": "<REDACTED>"
+  },
+  "observations": [
+    {
+      "method": "POST",
+      "path": "/api/v1/session",
+      "status": 200,
+      "body_sha256": "b2d15229c5d3e198c371053374325cc18d943c115d83e460d72aee8a7fd66ad3",
+      "coverage_credit": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/admin/integration-clients/city311-records-office/grants",
+      "status": 200,
+      "body_sha256": "4b2bea6387d8829b3720d77c9660b495694875056db8d29ffa3dd67c7121861c",
+      "coverage_credit": false
+    },
+    {
+      "method": "GET",
+      "path": "/owned-identity-control/clients",
+      "status": 200,
+      "body_sha256": "e8e1c5838a5b568c2429fbaafa64acbb8037cd381485c2e1d136462a6c7dd33b",
+      "coverage_credit": false
+    },
+    {
+      "method": "GET",
+      "path": "/owned-identity-control/client-scopes",
+      "status": 200,
+      "body_sha256": "7c8b3c5cfbf7c52a146eaf626a112e2f5fa66fcf7944d408b7730a8a30c31709",
+      "coverage_credit": false
+    },
+    {
+      "method": "PUT",
+      "path": "/owned-identity-control/clients/f253ecaf-f05d-436e-b1d5-bb8368a38775/optional-client-scopes/0f5e86c4-f13e-4b98-b9f1-336dd5d500a2",
+      "status": 204,
+      "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "coverage_credit": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/service-requests",
+      "status": 201,
+      "body_sha256": "9719ee9bfa701be99244d4da39875390995e38ae33ea9f6c8e864ffb72f257ce",
+      "coverage_credit": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/compose/namespaces",
+      "status": 200,
+      "body_sha256": "5aa040cbf414224282f007f8d204ee0756c7a6b50bf49e4feb49de955d98849b",
+      "coverage_credit": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/compose/namespaces/e9978349ca658c391f3215385d5213c8/modules",
+      "status": 200,
+      "body_sha256": "70b8140bccadc60e0e91101fd1e05c0fb08592e9f4612c1271f68ff1db7ab854",
+      "coverage_credit": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/compose/namespaces/e9978349ca658c391f3215385d5213c8/modules/c5483a85735d500828f3714fced33426/records/d4ff231df7b153faae66e1c253556f36",
+      "status": 200,
+      "body_sha256": "504a75459e085e24ff6de123a6efa45fcc5384f342a15cd81e90438f0cb7208d",
+      "coverage_credit": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/admin/workflows",
+      "status": 201,
+      "body_sha256": "a912585ed1efbc5188ff51655b3057833da0e5196ca4c16e0c847e57b2b8a261",
+      "coverage_credit": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/staff/reports",
+      "status": 201,
+      "body_sha256": "86d50aabceb8b8c114854853a342f4b1554384afce39de361178e205ffa7619b",
+      "coverage_credit": false
+    }
+  ],
+  "coverage_credit": false,
+  "unavailable": []
+}

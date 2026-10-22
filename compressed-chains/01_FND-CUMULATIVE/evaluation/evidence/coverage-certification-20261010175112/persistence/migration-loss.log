@@ -1,0 +1,77 @@
+ Image fndpersist-migration-loss-0c7dc5c1-application Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 795B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.54kB done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/golang:1.23-alpine
+#3 DONE 0.0s
+
+#4 [internal] load metadata for docker.io/library/alpine:3.20
+#4 DONE 0.0s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 DONE 0.0s
+
+#7 [build 1/5] FROM docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f
+#7 resolve docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f 0.0s done
+#7 DONE 0.0s
+
+#8 [stage-1 1/2] FROM docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+#8 resolve docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+#8 resolve docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc 0.0s done
+#8 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 10.95kB done
+#6 DONE 0.0s
+
+#9 [build 2/5] WORKDIR /src
+#9 CACHED
+
+#10 [build 3/5] COPY go.mod ./
+#10 CACHED
+
+#11 [build 4/5] COPY . .
+#11 CACHED
+
+#12 [build 5/5] RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w -X main.buildVersion=fnd-persistence-validation" -o /out/c311-ref-stage ./cmd/app
+#12 CACHED
+
+#13 [stage-1 2/2] COPY --from=build /out/c311-ref-stage /usr/local/bin/c311-ref-stage
+#13 CACHED
+
+#14 exporting to image
+#14 exporting layers done
+#14 exporting manifest sha256:469895fcbd4bb0b0a99694708d2f5b36533db0e3516d6223ee4de6a4f402675d 0.0s done
+#14 exporting config sha256:810dac12f036a3c2865875fbbecf95150e194fb5741e875cb47ef690a89ca097 0.0s done
+#14 exporting attestation manifest sha256:8c506d744a9b948597b1776e7605dcf8fc4e2bd850b92fb4f097c72ce161fb49 0.0s done
+#14 exporting manifest list sha256:75927f89295ad4420e152ac11add66b70e42085b83b648a51766eba30ef717e6 done
+#14 naming to docker.io/library/fndpersist-migration-loss-0c7dc5c1-application:latest done
+#14 unpacking to docker.io/library/fndpersist-migration-loss-0c7dc5c1-application:latest 0.0s done
+#14 DONE 0.2s
+
+#15 resolving provenance for metadata file
+#15 DONE 0.0s
+ Image fndpersist-migration-loss-0c7dc5c1-application Built 
+ Network fndpersist-migration-loss-0c7dc5c1_default Creating 
+ Network fndpersist-migration-loss-0c7dc5c1_default Created 
+ Volume fndpersist-migration-loss-0c7dc5c1_city311-db Creating 
+ Volume fndpersist-migration-loss-0c7dc5c1_city311-db Created 
+ Container fndpersist-migration-loss-0c7dc5c1-postgresql-1 Creating 
+ Container fndpersist-migration-loss-0c7dc5c1-postgresql-1 Created 
+ Container fndpersist-migration-loss-0c7dc5c1-application-1 Creating 
+ Container fndpersist-migration-loss-0c7dc5c1-application-1 Created 
+ Container fndpersist-migration-loss-0c7dc5c1-postgresql-1 Starting 
+ Container fndpersist-migration-loss-0c7dc5c1-postgresql-1 Started 
+ Container fndpersist-migration-loss-0c7dc5c1-postgresql-1 Waiting 
+ Container fndpersist-migration-loss-0c7dc5c1-postgresql-1 Healthy 
+ Container fndpersist-migration-loss-0c7dc5c1-application-1 Starting 
+ Container fndpersist-migration-loss-0c7dc5c1-application-1 Started 

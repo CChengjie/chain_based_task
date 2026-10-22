@@ -1,0 +1,103 @@
+{
+  "schema": "sys-python-case-bridge-v1",
+  "case_id": "SYS-ATTACHMENT-ROUNDTRIP",
+  "status": "pass",
+  "detail": "",
+  "phase": "case_body",
+  "observations": [
+    {
+      "method": "POST",
+      "path": "/api/v1/session",
+      "status": 200,
+      "body_sha256": "daedbccc3dde6d89617f238994cdb972accba7a14dfefea9076573ae02a0c361"
+    },
+    {
+      "kind": "fixture_control",
+      "method": "GET",
+      "path": "/api/v1/session",
+      "status": 200,
+      "session_csrf_observed": "<REDACTED>",
+      "coverage_credit": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/attachments/ef37d9d339b13a11ed1de6715cb881e30977b7d3d051732c045c4679bba03b71",
+      "status": 200,
+      "body_sha256": "a50a6b481a68f5df392ac604d760991f98ff7e31c54b92c52fb2a45294424709"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/attachments/047a93ed8ceed35f0c1369a139164ba7102afa36bf9caec2fb5aa638935f7680",
+      "status": 404,
+      "body_sha256": "a9be8ef35be5fcee1d89a30c7a6db0a176b34988eca802ac28a57fe0a28a03cb"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/attachments/ef37d9d339b13a11ed1de6715cb881e30977b7d3d051732c045c4679bba03b71",
+      "status": 401,
+      "body_sha256": "657ca0ecfe8f1ea352fc2f4fa9ef2e9e751a11c9879f1c770fc44e9cf7e9421a"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/session",
+      "status": 200,
+      "body_sha256": "14383823aec0a887f9723d78435f7da99ebf2f410c168c18dbacbe17adac7d0a"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/attachments/ef37d9d339b13a11ed1de6715cb881e30977b7d3d051732c045c4679bba03b71",
+      "status": 403,
+      "body_sha256": "512cd9cab9e87fd045b28be2db2541b8e41531878a1075a85db0e9143da246a1"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/session",
+      "status": 200,
+      "body_sha256": "acb952239a45d6740d72d1951363ae204da89044624864513ccbf2f4d2579755"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/attachments/ef37d9d339b13a11ed1de6715cb881e30977b7d3d051732c045c4679bba03b71",
+      "status": 403,
+      "body_sha256": "512cd9cab9e87fd045b28be2db2541b8e41531878a1075a85db0e9143da246a1"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/attachments/c8c4aeaeebfe87931d0d66b3d53d0ee4068ffd50cb157959c5575ee8bece0817",
+      "status": 401,
+      "body_sha256": "657ca0ecfe8f1ea352fc2f4fa9ef2e9e751a11c9879f1c770fc44e9cf7e9421a"
+    }
+  ],
+  "source_binding": {
+    "task_id": "02_SYS-CUMULATIVE",
+    "workorder_sha256": "cb8bd909a025ff50d5c146b3512d93939dfce76456d8ba390fd31568266213ce"
+  },
+  "implementation_sha256": {
+    "evaluate.py": "3b05cd32f865582cc0d88e114710f0d83cb5e706dab42044eede8f13529727f9",
+    "identity_cases.py": "28c1983bd40def1ee3b9f3ce26f7ed5a7ca4f3efcdcedabf55d7365b0726305e",
+    "service_cases.py": "f9253901155882986b2d3e157bef0c1e1b53a701d4a02678e5bb730549fc5855",
+    "external_cases.py": "2202a8fa01b8786e70a61d25c4d1297d15ba7eb4f2e3340ce3c09c4a1bdb5ea3",
+    "ops_cases.py": "61a8dda2dfe70c3a4f7614361eca8cd0b77b9c25c2185472089bde2ffb7630a6",
+    "runtime_fixture.py": "39061bb29912ee92a4692dd8814ce2d5f432fcd62503b25dbaf8fcae34f75fc6",
+    "cases.json": "67fb9f0bec6fa63fb05402f49615c547438fc87821f1be478a9e7582560e16d8",
+    "identity-cases.json": "df12ee69f6aa86c4d204b67d41b89914b8a0417a30370a58c7cf8105129c5e99",
+    "service-cases.json": "7d5b0ede6fc0b30ebd6dac734ed7e280c3610f46d58147d4a4b9c9baccd02ced",
+    "external-cases.json": "f3dfdb8f4a41f37f0eb6728a2b3fa54745364e97166e94fc61a5d7c44c81494b",
+    "ops-cases.json": "c546ced94cbf2838cf3c82a150fec6c2faebdfc5d070d69378ba12a6d0c31958"
+  },
+  "partial_scope": {
+    "17.12": "tested",
+    "17.13": "tested",
+    "17.14": "tested",
+    "17.15": "tested",
+    "17.17": "tested",
+    "17.1": "partial",
+    "17.9": "partial",
+    "17.10": "partial",
+    "17.11": "partial",
+    "17.16": "partial",
+    "17.18": "partial",
+    "17.19": "partial"
+  },
+  "complete_semantic_coverage_certified": false
+}

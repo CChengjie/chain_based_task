@@ -1,0 +1,46 @@
+{
+  "results": [
+    {
+      "log": "before.log",
+      "command": [
+        "go",
+        "test",
+        "./cmd/app",
+        "-run",
+        "^TestMailAcceptanceIsNotRetriedAfterTerminalCommitFailure$",
+        "-count=1",
+        "-v"
+      ],
+      "exit_code": 1,
+      "seconds": 11.432,
+      "pass_count": 0,
+      "skipped": [],
+      "failed": [
+        "--- FAIL: TestMailAcceptanceIsNotRetriedAfterTerminalCommitFailure (0.49s)"
+      ],
+      "sha256": "0e68be479fe9e65bcd733e022dac7044339efd264ee2254e5792447363d3c0b1"
+    }
+  ],
+  "cleanup": [
+    {
+      "kind": "container",
+      "name": "sys-mail-commit-f482e5b75e-mail",
+      "exit_code": 0
+    },
+    {
+      "kind": "container",
+      "name": "sys-mail-commit-f482e5b75e-postgresql",
+      "exit_code": 0
+    },
+    {
+      "kind": "volume",
+      "name": "sys-mail-commit-f482e5b75e-build-cache",
+      "exit_code": 0
+    },
+    {
+      "kind": "network",
+      "name": "sys-mail-commit-f482e5b75e-network",
+      "exit_code": 0
+    }
+  ]
+}

@@ -26,6 +26,7 @@ type user struct {
 	LoginIdentifier, DisplayName, PreferredLanguage string
 	ActorType, ContactCategory, CreatedAt           string
 	Active, EmailOptOut                             bool
+	Roles, Departments, Districts                   []string
 }
 type resetToken struct {
 	Email     string    `json:"email"`
@@ -37,41 +38,63 @@ type sessionLifetime struct {
 	LastUsed  time.Time `json:"last_used"`
 }
 type attachment struct {
-	ID            string `json:"id"`
-	Name          string `json:"name"`
-	Owner         string `json:"owner"`
-	Sensitivity   string `json:"sensitivity"`
-	MediaType     string `json:"media_type,omitempty"`
-	ContentBase64 string `json:"content_base64,omitempty"`
+	ID            string    `json:"id"`
+	Name          string    `json:"name"`
+	Owner         string    `json:"owner"`
+	Sensitivity   string    `json:"sensitivity"`
+	MediaType     string    `json:"media_type,omitempty"`
+	ContentBase64 string    `json:"content_base64,omitempty"`
+	TokenDigest   string    `json:"token_digest,omitempty"`
+	ExpiresAt     time.Time `json:"expires_at,omitempty"`
 }
 type auditEvent struct {
-	Actor, Object, Action, Time string
-	Metadata                    map[string]string
+	ID          string            `json:"event_id"`
+	Actor       string            `json:"actor_id"`
+	Object      string            `json:"entity_id"`
+	Action      string            `json:"event_type"`
+	Time        string            `json:"occurred_at"`
+	EntityType  string            `json:"entity_type"`
+	ActorType   string            `json:"actor_type"`
+	Source      string            `json:"source_channel"`
+	Correlation string            `json:"correlation_id"`
+	Before      map[string]any    `json:"before"`
+	After       map[string]any    `json:"after"`
+	Departments []string          `json:"department_codes"`
+	Districts   []string          `json:"district_codes"`
+	Metadata    map[string]string `json:"-"`
 }
 
 type state struct {
-	mu           sync.Mutex
-	stage        string
-	dataPath     string
-	values       map[string]string
-	roles        map[string]map[string]bool
-	sessions     map[string]string
-	sessionTimes map[string]sessionLifetime
-	users        map[string]user
-	resetTokens  map[string]resetToken
-	attachments  map[string]attachment
-	audit        []auditEvent
-	queues       []map[string]string
-	reminders    []map[string]string
-	revision     int
+	mu               sync.Mutex
+	txMu             sync.Mutex
+	tx               *sql.Tx
+	transactionError error
+	requestActive    bool
+	requestID        string
+	ctx              context.Context
+	cancel           context.CancelFunc
+	stage            string
+	dataPath         string
+	values           map[string]string
+	roles            map[string]map[string]bool
+	sessions         map[string]string
+	sessionTimes     map[string]sessionLifetime
+	users            map[string]user
+	resetTokens      map[string]resetToken
+	attachments      map[string]attachment
+	audit            []auditEvent
+	queues           []map[string]string
+	reminders        []map[string]string
+	revision         int
 	// FND state remains active alongside the SYS product state.
-	config   config
-	ready    bool
-	requests map[metricKey]uint64
-	db       *sql.DB
-	dbErr    error
-	stop     chan struct{}
-	sendMail func(to, subject, body string) error
+	config     config
+	ready      bool
+	requests   map[metricKey]uint64
+	db         *sql.DB
+	dbErr      error
+	stop       chan struct{}
+	sendMail   func(to, subject, body string) error
+	mailResult *mailDelivery
 }
 
 type persistedState struct {
@@ -123,8 +146,22 @@ func main() {
 		dataPath = "/data"
 	}
 	s := &state{dataPath: dataPath, values: map[string]string{}, roles: map[string]map[string]bool{}, sessions: map[string]string{}, sessionTimes: map[string]sessionLifetime{}, users: map[string]user{}, attachments: map[string]attachment{}, resetTokens: map[string]resetToken{}, config: configuration, requests: map[metricKey]uint64{}, stop: make(chan struct{})}
-	s.db, _ = sql.Open("pgx", configuration.DatabaseURL)
-	go initializeDatabase(s)
+	s.ctx, s.cancel = context.WithCancel(context.Background())
+	database, err := sql.Open("pgx", configuration.DatabaseURL)
+	if err != nil {
+		_ = json.NewEncoder(os.Stderr).Encode(map[string]string{"level": "error", "component": "bootstrap", "event": "config_invalid", "input": "DATABASE_URL"})
+		os.Exit(2)
+	}
+	s.db = database
+	go func() {
+		initializeDatabase(s)
+		s.mu.Lock()
+		ready := s.ready
+		s.mu.Unlock()
+		if ready {
+			startMailWorker(s)
+		}
+	}()
 	mux := http.NewServeMux()
 	for _, register := range features() {
 		register(s, mux)
@@ -138,22 +175,29 @@ func main() {
 		w.Header().Set("Content-Type", "text/html; charset=utf-8")
 		_, _ = w.Write([]byte(`<!doctype html><html><body><main><h1>City311</h1><form><label>Language <select name="language"><option>EN</option><option>ES</option><option>VI</option></select></label><input aria-label="Request description"><button type="submit">Submit</button></form></main></body></html>`))
 	})
-	server := &http.Server{Addr: configuration.Addr, Handler: requestID(metrics(s, mux)), ReadHeaderTimeout: 5 * time.Second}
+	server := &http.Server{Addr: configuration.Addr, Handler: requestID(metrics(s, transactionalRequests(s, productRoutes(s, mux)))), ReadHeaderTimeout: 5 * time.Second}
 	go func() {
 		if err := server.ListenAndServe(); err != nil && err != http.ErrServerClosed {
-			slog.Error("server_failed", "error", err)
+			slog.Error("server_failed", "component", "http", "event", "listener_unavailable")
 			os.Exit(1)
 		}
 	}()
 	sig := make(chan os.Signal, 1)
 	signal.Notify(sig, syscall.SIGTERM, syscall.SIGINT)
 	<-sig
-	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	ctx, cancel := context.WithTimeout(context.Background(), 8*time.Second)
 	defer cancel()
 	_ = server.Shutdown(ctx)
+	_ = server.Close()
+	s.cancel()
 	close(s.stop)
 	if s.db != nil {
-		_ = s.db.Close()
+		closed := make(chan struct{})
+		go func() { _ = s.db.Close(); close(closed) }()
+		select {
+		case <-closed:
+		case <-time.After(time.Second):
+		}
 	}
 }
 
@@ -207,43 +251,37 @@ func (s *state) ensureState() {
 	if s.attachments == nil {
 		s.attachments = map[string]attachment{}
 	}
-	if _, ok := s.users["staff@example.test"]; !ok {
-		// Work-order SYS-02 (3.3.2, 10.5): seed credentials come from startup
-		// configuration and are never persisted as plaintext.
-		if password := os.Getenv("SEED_STAFF_PASSWORD"); password != "" {
-			hash, err := hashPassword(password)
-			if err == nil {
-				s.users["staff@example.test"] = user{Email: "staff@example.test", PasswordHash: hash, Department: "public-works", Active: true}
-			}
-		}
-	}
+
 }
 
 func (s *state) saveLocked() {
-	data, err := json.Marshal(persistedState{Values: s.values, Roles: s.roles, Sessions: s.sessions, SessionTimes: s.sessionTimes, Users: s.users, ResetTokens: s.resetTokens, Attachments: s.attachments, Audit: s.audit, Queues: s.queues, Reminders: s.reminders, Revision: s.revision})
-	if err != nil {
+	if s.requestActive {
 		return
 	}
-	if s.db != nil {
-		// SYS work-order 19.9-19.13: the PostgreSQL volume is the durable
-		// product state after migration, including changed passwords.
-		if _, err := s.db.Exec(`INSERT INTO sys_state(id, payload) VALUES (1, $1)
-ON CONFLICT (id) DO UPDATE SET payload = EXCLUDED.payload`, string(data)); err != nil {
-			s.dbErr = err
-		}
-		return
+	if err := s.persistLocked(); err != nil {
+		s.dbErr = err
+		s.transactionError = err
 	}
-	_ = os.MkdirAll(s.dataPath, 0o755)
-	_ = os.WriteFile(filepath.Join(s.dataPath, "state.json"), data, 0o600)
 }
-
 func (s *state) recordLocked(actor, object, action string, metadata map[string]string) {
-	s.audit = append(s.audit, auditEvent{Actor: actor, Object: object, Action: action, Time: time.Now().UTC().Format(time.RFC3339), Metadata: metadata})
+	account := s.users[actor]
+	actorType := account.ActorType
+	if actorType == "" {
+		actorType = "system"
+	}
+	id, _ := newSessionToken()
+	event := auditEvent{ID: id, Actor: account.ID, Object: object, Action: action, Time: time.Now().UTC().Format(time.RFC3339Nano), EntityType: strings.Split(action, ".")[0], ActorType: actorType, Source: "API", Correlation: s.requestID, Before: map[string]any{}, After: map[string]any{}, Departments: append([]string{}, account.Departments...), Districts: append([]string{}, account.Districts...)}
+	for key, value := range metadata {
+		if safeAuditField(key) {
+			event.After[key] = value
+		}
+	}
+	s.audit = append(s.audit, event)
 	s.saveLocked()
 }
 
 func (s *state) permitted(actor, permission string) bool {
-	return actor != "" && s.roles[actor] != nil && s.roles[actor][permission]
+	return actor != "" && s.users[actor].Active && (s.hasRole(actor, "platform_administrator") || (s.hasRole(actor, "service_agent", "supervisor", "department_manager") && s.roles[actor] != nil && s.roles[actor][permission]))
 }
 
 // Work-order SYS-01 (4.3.1-4.3.2, 6.5.1): protected operations must first
@@ -296,6 +334,26 @@ func forbidden(w http.ResponseWriter) {
 }
 
 func jsonResponse(w http.ResponseWriter, status int, body any) {
+	if status >= 400 {
+		fields := map[string]any{}
+		switch value := body.(type) {
+		case map[string]string:
+			for key, item := range value {
+				fields[key] = item
+			}
+		case map[string]any:
+			for key, item := range value {
+				fields[key] = item
+			}
+		}
+		if _, exists := fields["message"]; !exists {
+			fields["message"] = http.StatusText(status)
+		}
+		if _, exists := fields["retryable"]; !exists {
+			fields["retryable"] = status == http.StatusServiceUnavailable
+		}
+		body = fields
+	}
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(status)
 	_ = json.NewEncoder(w).Encode(body)
@@ -328,12 +386,13 @@ func requestID(next http.Handler) http.Handler {
 		}
 		rw := &statusWriter{ResponseWriter: w}
 		rw.Header().Set("X-Request-Id", id)
+		r.Header.Set("X-Request-Id", id)
 		next.ServeHTTP(rw, r)
 		if rw.status == 0 {
 			rw.status = http.StatusOK
 		}
 		// FND work-order 7.1-7.5: one correlated completion event per request.
-		slog.Info("request_completed", "time", time.Now().Format(time.RFC3339), "component", "http", "event", "request_completed", "request_id", id, "method", r.Method, "path", r.URL.Path, "status", rw.status)
+		slog.Info("request_completed", "time", time.Now().Format(time.RFC3339), "component", "http", "event", "request_completed", "request_id", id, "method", boundedMethod(r.Method), "path", boundedPath(r.Pattern), "status", rw.status)
 	})
 }
 

@@ -1,0 +1,518 @@
+--- a/evaluation/runtime/foundation/sys-body/service_cases.py
++++ b/evaluation/runtime/foundation/sys-body/service_cases.py
+@@ -134,7 +134,7 @@
+     initial = _record(client, path, kind, key)
+     # A patch is a draft-only operation, even when a published state already exists.
+     response = _request_with_headers(client, "PATCH", path, first, {"If-Match": _if_match(initial["version"])})
+-    check(response[0] == 200, str(response))
++    check(200 <= response[0] < 300, str(response))
+     patched = _record(client, path, kind, key)
+     check(patched["draft"] == first and patched["published"] == initial["published"], str(patched))
+     status, preview, _ = client.request("POST", path + "/preview")
+@@ -143,15 +143,15 @@
+     _timestamp(preview["generated_at"])
+     check(_record(client, path, kind, key) == patched, "preview changed stored record")
+     response = _request_with_headers(client, "POST", path + "/publish", None, {"If-Match": _if_match(patched["version"])})
+-    check(response[0] == 200, str(response))
++    check(200 <= response[0] < 300, str(response))
+     published = _record(client, path, kind, key)
+     check(published["published"] == first and published["version"] == patched["version"] + 1, str(published))
+     response = _request_with_headers(client, "PATCH", path, second, {"If-Match": _if_match(published["version"])})
+-    check(response[0] == 200, str(response))
++    check(200 <= response[0] < 300, str(response))
+     patched2 = _record(client, path, kind, key)
+     check(patched2["published"] == first and patched2["draft"] == second, str(patched2))
+     response = _request_with_headers(client, "POST", path + "/publish", None, {"If-Match": _if_match(patched2["version"])})
+-    check(response[0] == 200, str(response))
++    check(200 <= response[0] < 300, str(response))
+     published2 = _record(client, path, kind, key)
+     check(published2["published"] == second and published2["version"] == patched2["version"] + 1, str(published2))
+     status, history, _ = client.request("GET", path + "/versions")
+@@ -163,7 +163,7 @@
+         _timestamp(item["published_at"])
+         check(item["published_by"], str(item))
+     response = _request_with_headers(client, "POST", path + "/rollback", None, {"If-Match": _if_match(published2["version"])})
+-    check(response[0] == 200, str(response))
++    check(200 <= response[0] < 300, str(response))
+     rolled = _record(client, path, kind, key)
+     check(rolled["published"] == first and rolled["version"] == published2["version"] + 1, str(rolled))
+     public = Client(client.url)
+@@ -186,6 +186,33 @@
+     rows = list(csv.reader(io.StringIO(text, newline=""), strict=True))
+     check(rows and rows[0] == columns and all(len(row) == len(columns) for row in rows), f"CSV schema differs: {rows[:2]}")
+     return [dict(zip(columns, row)) for row in rows[1:]], raw
++
++
++class AuditProbeError(RuntimeError):
++    """The candidate uses an audit representation this controlled probe cannot read."""
++
++
++def _audit_values(event, side, aliases=()):
++    # The work-order fixes changed-value meaning, while the CSV annex alone
++    # fixes the before_values/after_values column names.
++    values = []
++    for key in (side + "_values", side, *aliases):
++        if key not in event:
++            continue
++        value = event[key]
++        if isinstance(value, str):
++            try:
++                value = json.loads(value)
++            except ValueError as error:
++                raise AuditProbeError("audit changed values are not a readable JSON object") from error
++        if not isinstance(value, dict):
++            raise AuditProbeError("audit changed values require an observation adapter for this representation")
++        values.append(value)
++    if not values:
++        raise AuditProbeError("audit changed-value fields are unknown; observation adapter required")
++    if any(value != values[0] for value in values[1:]):
++        raise AuditProbeError("audit changed-value aliases disagree; observation is ambiguous")
++    return values[0]
+ 
+ 
+ def _audit_items(client, filters=None, page_size=100):
+@@ -261,11 +288,15 @@
+         _login(context)
+         path = "/api/v1/admin/content/TERMS"
+         record = _record(client, path, "CONTENT", "TERMS")
+-        draft = {"EN": "Fallback-English-" + secrets.token_hex(4), "ES": "Espanol-" + secrets.token_hex(4)}
++        draft = {"EN": "Fallback-English-" + secrets.token_hex(4), "ES": "Espanol-" + secrets.token_hex(4), "VI": ""}
+         response = _request_with_headers(client, "PATCH", path, draft, {"If-Match": _if_match(record["version"])})
+-        check(response[0] == 200, str(response))
+-        response = _request_with_headers(client, "POST", path + "/publish", None, {"If-Match": _if_match(response[1]["version"])})
+-        check(response[0] == 200, str(response))
++        check(200 <= response[0] < 300, str(response))
++        patched = _record(client, path, "CONTENT", "TERMS")
++        check(patched["draft"] == draft and patched["published"] == record["published"], "fallback fixture draft mutation differs")
++        response = _request_with_headers(client, "POST", path + "/publish", None, {"If-Match": _if_match(patched["version"])})
++        check(200 <= response[0] < 300, str(response))
++        published = _record(client, path, "CONTENT", "TERMS")
++        check(published["published"] == draft and published["version"] == patched["version"] + 1, "fallback fixture was not published")
+         public = Client(client.url)
+         status, body, _ = public.request("PATCH", "/api/v1/preferences/language", {"language": "ES"})
+         check(status == 200 and body.get("language") == "ES", str(body))
+@@ -276,27 +307,41 @@
+         check(status == 200 and body.get("content_language") == "EN" and body.get("content") == draft["EN"], str(body))
+     elif case_id == "SYS-AUDIT-SHAPE-PAGINATION":
+         _login(context)
+-        # Generate over fifty known events: the default page-size assertion cannot
+-        # be proven by an empty or tiny seeded audit collection.
++        # Publication is a mandatory audit event; draft edits need not be audited.
++        # Use observed request IDs to separate causal evidence from system startup events.
++        publications = []
+         for index in range(52):
+             path = "/api/v1/admin/content/FOOTER"
+             record = _record(client, path, "CONTENT", "FOOTER")
+             response = _request_with_headers(client, "PATCH", path, {"EN": "audit-fixture-" + str(index)}, {"If-Match": _if_match(record["version"])})
+-            check(response[0] == 200, str(response))
++            check(200 <= response[0] < 300, str(response))
++            patched = _record(client, path, "CONTENT", "FOOTER")
++            check(patched["draft"].get("EN") == "audit-fixture-" + str(index) and patched["published"] == record["published"], "audit fixture draft mutation differs")
++            published = _request_with_headers(client, "POST", path + "/publish", None, {"If-Match": _if_match(patched["version"])})
++            check(200 <= published[0] < 300, str(published))
++            stored = _record(client, path, "CONTENT", "FOOTER")
++            check(stored["published"] == patched["draft"] and stored["version"] == patched["version"] + 1, "audit fixture publication did not change stored state")
++            correlation = published[2].get("X-Request-Id")
++            check(correlation, "publication response has no request identifier")
++            publications.append(correlation)
+         items = _audit_items(client, page_size=1)
+         check(items, "audit event fixture produced no records")
+         for item in items:
+-            check({"event_id", "entity_type", "entity_id", "event_type", "actor_type", "occurred_at", "source_channel", "correlation_id"} <= item.keys(), str(item))
+-            check(all(isinstance(item[key], str) and item[key] for key in ("event_id", "entity_type", "entity_id", "event_type", "source_channel", "correlation_id")), str(item))
++            check({"event_id", "entity_type", "entity_id", "event_type", "actor_type", "occurred_at", "source_channel"} <= item.keys(), str(item))
++            check(all(isinstance(item[key], str) and item[key] for key in ("event_id", "entity_type", "entity_id", "event_type", "source_channel")), str(item))
+             check(item["actor_type"] in ("constituent", "staff", "integration_client", "system"), str(item))
+             check(_timestamp(item["occurred_at"]).utcoffset().total_seconds() == 0, str(item))
++        for correlation in publications:
++            matching = [item for item in items if item.get("correlation_id") == correlation]
++            check(len(matching) == 1, "publication has no unique causally associated audit event")
++            check(matching[0].get("actor_id") == context["staff_actor_id"], "publication audit actor differs from caller")
+         status, default, _ = client.request("GET", "/api/v1/staff/audit-events")
+         check(status == 200 and len(default["items"]) == 50 and default["next_page_token"], str(default))
+         check(_audit_items(client, page_size=100) == items, "page boundaries changed audit events")
+-        selected = items[0]
++        selected = next(item for item in items if item.get("correlation_id") == publications[0])
+         for field in ("entity_type", "event_type", "actor_id"):
+             value = selected.get(field)
+-            check(value, f"fixture event has no {field}")
++            check(value, f"causal publication fixture event has no {field}")
+             filtered = _audit_items(client, {field: value})
+             expected = [item for item in items if item.get(field) == value]
+             check(filtered == expected, f"filter {field} omitted or included wrong events")
+@@ -551,7 +596,7 @@
+             matching = [event for event in events if event.get("correlation_id") == correlation]
+             check(len(matching) == 1, f"export has no unique causally associated audit event: {kind}")
+             event = matching[0]
+-            details = event.get("metadata", event.get("after_values", {}))
++            details = _audit_values(event, "after", aliases=("metadata",))
+             check(event.get("actor_id") == context["staff_actor_id"], "export audit actor differs from caller")
+             # 18.10 fixes the meaning of the recorded count and filters, not
+             # their JSON scalar/object representation or kind label casing.
+@@ -584,7 +629,7 @@
+                 before = _record(client, path, "BRANDING", None)
+                 draft = dict(before["draft"], font_family=font)
+                 response = _request_with_headers(client, "PATCH", path, draft, {"If-Match": _if_match(before["version"])})
+-                check(response[0] == 200, f"supported font rejected: {font} {response}")
++                check(200 <= response[0] < 300, f"supported font rejected: {font} {response}")
+                 after = _record(client, path, "BRANDING", None)
+                 check(after["draft"]["font_family"] == font and after["published"] == before["published"], str(after))
+             before = _record(client, path, "BRANDING", None)
+@@ -596,28 +641,36 @@
+         finally:
+             current = _record(client, path, "BRANDING", None)
+             response = _request_with_headers(client, "PATCH", path, original["draft"], {"If-Match": _if_match(current["version"])})
+-            check(response[0] == 200, "failed to restore branding draft")
++            check(200 <= response[0] < 300, "failed to restore branding draft")
++            check(_record(client, path, "BRANDING", None)["draft"] == original["draft"], "branding draft restoration did not persist")
+     elif case_id == "SYS-AUDIT-PUBLICATION-EVIDENCE":
+         _login(context)
+         path = "/api/v1/admin/branding"
+         before = _record(client, path, "BRANDING", None)
+         draft = dict(before["draft"], public_header="Audit-published-" + secrets.token_hex(6))
+         response = _request_with_headers(client, "PATCH", path, draft, {"If-Match": _if_match(before["version"])})
+-        check(response[0] == 200, str(response))
+-        published = _request_with_headers(client, "POST", path + "/publish", None, {"If-Match": _if_match(response[1]["version"])})
+-        check(published[0] == 200, str(published))
++        check(200 <= response[0] < 300, str(response))
++        patched = _record(client, path, "BRANDING", None)
++        check(patched["draft"] == draft and patched["published"] == before["published"], "audit publication fixture draft mutation differs")
++        published = _request_with_headers(client, "POST", path + "/publish", None, {"If-Match": _if_match(patched["version"])})
++        check(200 <= published[0] < 300, str(published))
++        stored = _record(client, path, "BRANDING", None)
++        check(stored["published"] == draft and stored["version"] == patched["version"] + 1, "audit publication fixture did not change stored state")
+         events = _audit_items(client)
+-        matching = [item for item in events if item.get("after_values", {}).get("published") == draft]
+-        check(len(matching) == 1, "publication did not produce exactly one corresponding audit event")
++        correlation = published[2].get("X-Request-Id")
++        check(correlation, "publication response has no request identifier")
++        matching = [item for item in events if item.get("correlation_id") == correlation]
++        check(len(matching) == 1, "publication did not produce exactly one causally associated audit event")
+         event = matching[0]
+-        check(event.get("before_values", {}).get("published") == before["published"] and event.get("actor_id") == context["staff_actor_id"], str(event))
+-        check(event.get("correlation_id") == published[2].get("X-Request-Id"), "audit correlation differs from causing publication request")
++        before_values, after_values = _audit_values(event, "before"), _audit_values(event, "after")
++        check(after_values.get("published") == draft, "publication audit lost the actual published values")
++        check(before_values.get("published") == before["published"] and event.get("actor_id") == context["staff_actor_id"], str(event))
+         serialized = json.dumps(event)
+         check("Sys-Local-Seed-2026!" not in serialized, "audit leaked password fixture")
+         # Validate export evidence against the event generated by this request.
+         rows, _ = _csv_export(client, "/api/v1/staff/audit-events/export", AUDIT_COLUMNS)
+         exported = [row for row in rows if row["event_id"] == event["event_id"]]
+-        check(len(exported) == 1 and json.loads(exported[0]["before_values"]) == event["before_values"] and json.loads(exported[0]["after_values"]) == event["after_values"], "audit CSV lost before/after evidence")
++        check(len(exported) == 1 and json.loads(exported[0]["before_values"]) == before_values and json.loads(exported[0]["after_values"]) == after_values, "audit CSV lost before/after evidence")
+     elif case_id == "SYS-HELP-LIFECYCLE":
+         catalogue = json.loads((EPISODE / "annexes/translation-catalogue.json").read_text())["help"]
+         fnd = (EPISODE / "source-snapshots/C311-REF-FND/R/work-order.md").read_text()
+--- a/evaluation/runtime/foundation/sys-body/external_cases.py
++++ b/evaluation/runtime/foundation/sys-body/external_cases.py
+@@ -451,7 +451,7 @@
+ 
+ 
+ def audit_event_families(context):
+-    from service_cases import _audit_items
++    from service_cases import _audit_items, _audit_values
+     client = context["client"].__class__(context["client"].url)
+     identifier = "audit." + secrets.token_hex(5)
+     password = "Audit-Case-2026!"
+@@ -493,20 +493,9 @@
+             if family == "identifier":
+                 found_change = False
+                 for event in matches:
+-                    before = event.get("before_values")
+-                    after = event.get("after_values")
+-                    if isinstance(before, str):
+-                        try:
+-                            before = json.loads(before)
+-                        except ValueError:
+-                            before = None
+-                    if isinstance(after, str):
+-                        try:
+-                            after = json.loads(after)
+-                        except ValueError:
+-                            after = None
+-                    if isinstance(before, dict) and isinstance(after, dict):
+-                        found_change = found_change or (before.get("login_identifier") == identifier and after.get("login_identifier") == identifier + ".new")
++                    before = _audit_values(event, "before")
++                    after = _audit_values(event, "after")
++                    found_change = found_change or (before.get("login_identifier") == identifier and after.get("login_identifier") == identifier + ".new")
+                 check(found_change, "identifier audit did not record the actual before/after values")
+             if family == "mail":
+                 check(len({event["event_id"] for event in matches}) >= 2, "mail send and terminal outcome did not each record audit evidence")
+--- a/evaluation/runtime/foundation/sys_case_adapter.py
++++ b/evaluation/runtime/foundation/sys_case_adapter.py
+@@ -13,7 +13,9 @@
+ class FixtureError(RuntimeError):
+  pass
+ 
+-def classify_error(error):
++def classify_error(error, probe_errors=()):
++ if isinstance(error, probe_errors):
++  return 'infra_error','probe_error'
+  if isinstance(error, FixtureError) or (isinstance(error, RuntimeError) and ('City' in str(error) or str(error).startswith('BLOCKED: operational case needs isolated '))):
+   return 'infra_error','fixture_error'
+  if isinstance(error, RuntimeError) and str(error).startswith('prerequisite '):
+@@ -78,7 +80,7 @@
+     phase='registration_precondition';evaluate.run_case('SYS-REGISTRATION-LOGIN',context);phase='case_body'
+    evaluate.run_case(cid,context)
+  except Exception as e:
+-  status,category=classify_error(e);detail=str(e)
++  status,category=classify_error(e,(service_cases.AuditProbeError,));detail=str(e)
+   if phase=='registration_precondition' and category=='product_assertion':
+    status='blocked';category='product_precondition';detail='prerequisite SYS-REGISTRATION-LOGIN failed: '+detail
+  detail=evaluate.redact(detail,context)
+--- /dev/null
++++ b/evaluation/runtime/foundation/test_service_audit.py
+@@ -0,0 +1,215 @@
++#!/usr/bin/env python3
++"""Evaluator regression models: supported API forms and intentionally broken behaviors.
++
++These tests calibrate the evaluator, and do not certify product behavior.
++"""
++import copy
++import csv
++import io
++import json
++import sys
++import unittest
++from pathlib import Path
++from unittest.mock import patch
++from urllib.parse import urlsplit, parse_qs
++
++HERE = Path(__file__).resolve().parent
++sys.path.insert(0, str(HERE / "sys-body"))
++import service_cases as cases
++import sys_case_adapter as adapter
++
++
++class Model:
++    def __init__(self, fields="short", mutation=None, write_status=200):
++        self.fields, self.mutation, self.write_status = fields, mutation, write_status
++        self.histories = {}
++        self.events, self.requests, self.patch_count = [], 0, 0
++        self.records = {}
++        for key in ("TERMS", "FOOTER"):
++            self.records["/api/v1/admin/content/" + key] = self.record("CONTENT", key, {"EN": "English", "ES": "Spanish", "VI": "Existing Vietnamese"})
++        self.records["/api/v1/admin/branding"] = self.record("BRANDING", None, {"public_header": "Original header"})
++        self.event("account.created", "", "", {}, {})
++
++    def record(self, kind, key, state):
++        return {"kind": kind, "key": key, "draft": copy.deepcopy(state), "published": copy.deepcopy(state), "version": 1, "updated_at": "2026-10-14T00:00:00Z"}
++
++    def event(self, kind, correlation, actor, before, after):
++        item = {"event_id": "event-" + str(len(self.events)), "entity_type": "publication", "entity_id": "record-1", "event_type": kind,
++                "actor_type": "staff" if actor else "system", "actor_id": actor, "occurred_at": "2026-10-14T00:00:00Z",
++                "source_channel": "HTTP" if correlation else "SYSTEM", "correlation_id": correlation}
++        if self.fields == "unknown":
++            item["opaque_changes"] = {"old": before, "new": after}
++        else:
++            suffix = "_values" if self.fields in ("long", "json") else ""
++            item["before" + suffix] = json.dumps(before) if self.fields == "json" else copy.deepcopy(before)
++            item["after" + suffix] = json.dumps(after) if self.fields == "json" else copy.deepcopy(after)
++        self.events.append(item)
++        return item
++
++    def request(self, client, method, endpoint, body=None, headers=None):
++        self.requests += 1
++        correlation = "request-" + str(self.requests)
++        response_headers = {"X-Request-Id": correlation}
++        split = urlsplit(endpoint)
++        path, query = split.path, {key: values[0] for key, values in parse_qs(split.query).items()}
++        if path == "/api/v1/session":
++            return 200, {"actor_id": "staff-1"}, response_headers
++        if path == "/api/v1/preferences/language":
++            client.language = body["language"]
++            return 200, body, response_headers
++        if path in self.records:
++            record = self.records[path]
++            if method == "PATCH":
++                self.patch_count += 1
++                record["draft"].update(body)  # A compliant merge preserves unspecified VI.
++                record["version"] += 1
++                # Draft updates intentionally produce no audit: 15.1(f) requires publish/rollback.
++            if method == "PATCH":
++                return self.write_status, None if self.write_status == 204 else copy.deepcopy(record), response_headers
++            return 200, copy.deepcopy(record), response_headers
++        if path.endswith("/preview"):
++            record = self.records[path.removesuffix("/preview")]
++            return 200, {"kind": record["kind"], "key": record["key"], "preview_version": record["version"]+1, "state": copy.deepcopy(record["draft"]), "generated_at": record["updated_at"]}, response_headers
++        if path.endswith("/versions"):
++            return 200, {"items": copy.deepcopy(self.histories[path.removesuffix("/versions")])}, response_headers
++        if path.endswith("/rollback"):
++            record = self.records[path.removesuffix("/rollback")]
++            record["published"] = copy.deepcopy(self.histories[path.removesuffix("/rollback")][1]["state"])
++            record["version"] += 1
++            return self.write_status, None, response_headers
++        if path.endswith("/publish"):
++            record = self.records[path.removesuffix("/publish")]
++            before = {"published": copy.deepcopy(record["published"])}
++            if self.mutation != "ignored_publication":
++                record["published"] = copy.deepcopy(record["draft"])
++            record["version"] += 1
++            self.histories.setdefault(path.removesuffix("/publish"), []).insert(0, {"version": record["version"], "state": copy.deepcopy(record["published"]), "published_at": record["updated_at"], "published_by": "staff-1"})
++            after = {"published": copy.deepcopy(record["published"])}
++            if self.mutation == "wrong_changed_value":
++                after["published"] = {"public_header": "wrong"}
++            if self.mutation != "missing_publication":
++                self.event("publication.published", "wrong-request" if self.mutation == "wrong_correlation" else correlation, "staff-1", before, after)
++            return self.write_status, None if self.write_status == 204 else copy.deepcopy(record), response_headers
++        if path == "/api/v1/public/branding":
++            return 200, copy.deepcopy(self.records["/api/v1/admin/branding"]["published"]), response_headers
++        if path.startswith("/api/v1/public/content/"):
++            state = self.records[path.replace("/public/", "/admin/")]["published"]
++            language = query.get("language", client.language or "EN")
++            used = language if state.get(language) or self.mutation == "broken_fallback" else "EN"
++            return 200, {"content_language": used, "content": state.get(used, "")}, response_headers
++        if path == "/api/v1/staff/audit-events" and method == "GET":
++            filtered = self.filtered(query)
++            offset, size = int(query.get("page_token", "0")), int(query.get("page_size", "50"))
++            page = filtered[offset:offset+size]
++            return 200, {"items": copy.deepcopy(page), "next_page_token": str(offset+size) if offset+size < len(filtered) else None,
++                         "total_count": len(filtered), "applied_filters": query, "sort": "occurred_at"}, response_headers
++        if path in ("/api/v1/staff/audit-events/export", "/api/v1/staff/contact-email-export"):
++            audit = path.endswith("audit-events/export")
++            columns = cases.AUDIT_COLUMNS if audit else cases.CONTACT_COLUMNS
++            stream = io.StringIO(newline="")
++            writer = csv.writer(stream, lineterminator="\r\n")
++            writer.writerow(columns)
++            emitted = self.filtered(query) if audit else []
++            for event in emitted:
++                row = dict(event)
++                for side in ("before", "after"):
++                    value = event.get(side, event.get(side+"_values", {}))
++                    row[side+"_values"] = value if isinstance(value, str) else json.dumps(value)
++                writer.writerow([row.get(column, "") for column in columns])
++            details = {"export_kind": "audit-events" if audit else "contact-emails", "row_count": str(len(emitted)), "applied_filters": json.dumps(query)}
++            if self.mutation == "wrong_count": details["row_count"] = str(len(emitted)+1)
++            if self.mutation == "wrong_filters": details["applied_filters"] = '{"ignored":true}'
++            self.event("export.completed", correlation, "staff-1", {}, details)
++            return 200, stream.getvalue().encode(), response_headers
++        raise AssertionError("regression model has no route: " + method + " " + endpoint)
++
++    def filtered(self, filters):
++        return [event for event in self.events if all(event.get(key) == value for key, value in filters.items() if key in ("entity_type", "event_type", "actor_id"))
++                and ("from" not in filters or event["occurred_at"] >= filters["from"]) and ("to" not in filters or event["occurred_at"] <= filters["to"])]
++
++
++class FakeClient:
++    model = None
++    def __init__(self, url): self.url, self.language = url, None
++    def request(self, method, path, body=None): return self.model.request(self, method, path, body)
++
++
++class Regressions(unittest.TestCase):
++    def run_case(self, case, model):
++        FakeClient.model = model
++        context = {"client": FakeClient("http://model.invalid")}
++        with patch.object(cases, "Client", FakeClient), patch.object(cases, "_request_with_headers", lambda client, method, path, body=None, headers=None: model.request(client, method, path, body, headers)):
++            cases.run_service_case(case, context)
++        return context
++
++    def test_existing_vi_is_cleared_before_fallback(self):
++        self.run_case("SYS-PUBLIC-CONTENT-LANGUAGE", Model())
++
++    def test_broken_fallback_rejected(self):
++        with self.assertRaises(AssertionError):
++            self.run_case("SYS-PUBLIC-CONTENT-LANGUAGE", Model(mutation="broken_fallback"))
++
++    def test_pagination_uses_mandatory_publish_and_accepts_bootstrap_event(self):
++        model = Model()
++        self.run_case("SYS-AUDIT-SHAPE-PAGINATION", model)
++        self.assertEqual(sum(event["event_type"] == "publication.published" for event in model.events), 52)
++        self.assertEqual(model.patch_count, 52)
++
++    def test_missing_publication_events_rejected(self):
++        with self.assertRaises(AssertionError):
++            self.run_case("SYS-AUDIT-SHAPE-PAGINATION", Model(mutation="missing_publication"))
++
++    def test_request_correlation_remains_required(self):
++        for case in ("SYS-AUDIT-SHAPE-PAGINATION", "SYS-AUDIT-PUBLICATION-EVIDENCE"):
++            with self.subTest(case=case), self.assertRaises(AssertionError):
++                self.run_case(case, Model(mutation="wrong_correlation"))
++
++    def test_publication_accepts_equivalent_api_fields(self):
++        for fields in ("short", "long", "json"):
++            with self.subTest(fields=fields):
++                self.run_case("SYS-AUDIT-PUBLICATION-EVIDENCE", Model(fields=fields))
++
++    def test_wrong_publication_value_rejected(self):
++        with self.assertRaises(AssertionError):
++            self.run_case("SYS-AUDIT-PUBLICATION-EVIDENCE", Model(mutation="wrong_changed_value"))
++
++    def test_export_accepts_equivalent_api_fields_and_string_count(self):
++        for fields in ("short", "long", "json"):
++            with self.subTest(fields=fields):
++                self.run_case("SYS-EXPORT-AUDIT-EVIDENCE", Model(fields=fields))
++
++    def test_wrong_export_values_rejected(self):
++        for mutation in ("wrong_count", "wrong_filters"):
++            with self.subTest(mutation=mutation), self.assertRaises(AssertionError):
++                self.run_case("SYS-EXPORT-AUDIT-EVIDENCE", Model(mutation=mutation))
++
++    def test_successful_writes_need_no_response_body_or_fixed_success_status(self):
++        for status in (201, 202, 204):
++            for case in ("SYS-PUBLIC-CONTENT-LANGUAGE", "SYS-AUDIT-SHAPE-PAGINATION", "SYS-AUDIT-PUBLICATION-EVIDENCE"):
++                with self.subTest(status=status, case=case):
++                    self.run_case(case, Model(write_status=status))
++
++    def test_accepted_write_without_actual_state_change_fails(self):
++        for case in ("SYS-PUBLIC-CONTENT-LANGUAGE", "SYS-AUDIT-SHAPE-PAGINATION", "SYS-AUDIT-PUBLICATION-EVIDENCE"):
++            with self.subTest(case=case), self.assertRaises(AssertionError):
++                self.run_case(case, Model(mutation="ignored_publication", write_status=202))
++
++    def test_publication_cycle_supports_empty_204_writes(self):
++        model = Model(write_status=204)
++        FakeClient.model = model
++        with patch.object(cases, "Client", FakeClient), patch.object(cases, "_request_with_headers", lambda client, method, path, body=None, headers=None: model.request(client, method, path, body, headers)):
++            cases._publication_cycle({"client": FakeClient("http://model.invalid")}, "/api/v1/admin/branding", "/api/v1/public/branding", "BRANDING", None, {"public_header": "First"}, {"public_header": "Second"})
++
++    def test_unknown_audit_shape_is_explicit_probe_error(self):
++        for case in ("SYS-AUDIT-PUBLICATION-EVIDENCE", "SYS-EXPORT-AUDIT-EVIDENCE"):
++            with self.subTest(case=case), self.assertRaises(cases.AuditProbeError) as failure:
++                self.run_case(case, Model(fields="unknown"))
++            self.assertEqual(adapter.classify_error(failure.exception, (cases.AuditProbeError,)), ("infra_error", "probe_error"))
++
++    def test_ambiguous_or_unreadable_aliases_are_probe_errors(self):
++        for event in ({"before": {}, "before_values": {"x": 1}}, {"before": []}, {"before": "not-json"}, {}):
++            with self.subTest(event=event), self.assertRaises(cases.AuditProbeError):
++                cases._audit_values(event, "before")
++
++
++if __name__ == "__main__": unittest.main()
+--- a/evaluation/tools/test_sys_audit_observations.py
++++ b/evaluation/tools/test_sys_audit_observations.py
+@@ -47,7 +47,7 @@
+             with self.assertRaises(OwnerReady):
+                 service_cases.run_service_case('SYS-CONTACT-EXPORT',context)
+ 
+-    def audit_case(self, leak=False, wrong_identifier=False):
++    def audit_case(self, leak=False, wrong_identifier=False, fields="long"):
+         class Client:
+             identifier=''
+             def __init__(self,url):self.url=url
+@@ -63,6 +63,11 @@
+             result[1]['before_values']={};result[1]['after_values']={} if not leak else {'value':'Audit-Case-2026!'}
+             result[2]['before_values']={'login_identifier':Client.identifier}
+             result[2]['after_values']={'login_identifier':'wrong' if wrong_identifier else Client.identifier+'.new'}
++            if fields == "short":
++                result[2]["before"] = result[2].pop("before_values")
++                result[2]["after"] = result[2].pop("after_values")
++            elif fields == "unknown":
++                result[2]["changes"] = {"old": result[2].pop("before_values"), "new": result[2].pop("after_values")}
+             return result
+         client=Client('http://unused')
+         with patch.object(external_cases,'staff',return_value=client), patch.object(external_cases,'request',return_value=(200,{}, {'X-Request-Id':'configuration'})), patch.object(service_cases,'_audit_items',side_effect=events):
+@@ -71,6 +76,13 @@
+     def test_password_audit_does_not_require_forbidden_secret_values(self):
+         self.audit_case()
+ 
++    def test_identifier_audit_supports_equivalent_api_changed_value_keys(self):
++        self.audit_case(fields="short")
++
++    def test_identifier_unknown_changed_values_are_probe_error(self):
++        with self.assertRaises(service_cases.AuditProbeError):
++            self.audit_case(fields="unknown")
++
+     def test_password_leak_and_wrong_identifier_history_fail(self):
+         with self.assertRaises(AssertionError): self.audit_case(leak=True)
+         with self.assertRaises(AssertionError): self.audit_case(wrong_identifier=True)

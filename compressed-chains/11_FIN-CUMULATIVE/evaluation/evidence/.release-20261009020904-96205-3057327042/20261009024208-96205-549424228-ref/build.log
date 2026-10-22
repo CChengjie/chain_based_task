@@ -1,0 +1,411 @@
+ Image c311-eval-20261009024208-96205-549424228-ref-application Building 
+ Image c311-eval-20261009024208-96205-549424228-ref-c311-customer-mock Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.51kB done
+#1 DONE 0.0s
+
+#2 [application internal] load build definition from Dockerfile
+#2 transferring dockerfile: 491B done
+#2 DONE 0.0s
+
+#3 [c311-customer-mock internal] load build definition from Dockerfile
+#3 transferring dockerfile: 313B done
+#3 DONE 0.0s
+
+#4 [application internal] load metadata for docker.io/library/alpine:3.20
+#4 DONE 0.0s
+
+#5 [application internal] load metadata for docker.io/library/golang:1.23-alpine
+#5 DONE 0.0s
+
+#6 [application internal] load .dockerignore
+#6 transferring context: 2B done
+#6 DONE 0.0s
+
+#7 [application build 1/5] FROM docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f
+#7 resolve docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f done
+#7 DONE 0.0s
+
+#8 [application stage-1 1/2] FROM docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+#8 resolve docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc done
+#8 DONE 0.0s
+
+#9 [application internal] load build context
+#9 transferring context: 17.94MB 0.2s done
+#9 DONE 0.2s
+
+#10 [application build 2/5] WORKDIR /src
+#10 CACHED
+
+#11 [application build 3/5] COPY go.mod ./
+#11 CACHED
+
+#12 [application build 4/5] COPY . .
+#12 DONE 0.1s
+
+#13 [c311-customer-mock internal] load metadata for docker.io/library/golang:1.22-alpine
+#13 DONE 4.8s
+
+#8 [c311-customer-mock stage-1 1/2] FROM docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+#8 resolve docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc done
+#8 DONE 0.0s
+
+#14 [c311-customer-mock internal] load .dockerignore
+#14 transferring context: 2B done
+#14 DONE 0.0s
+
+#15 [c311-customer-mock build 1/5] FROM docker.io/library/golang:1.22-alpine@sha256:1699c10032ca2582ec89a24a1312d986a3f094aed3d5c1147b19880afe40e052
+#15 resolve docker.io/library/golang:1.22-alpine@sha256:1699c10032ca2582ec89a24a1312d986a3f094aed3d5c1147b19880afe40e052 0.0s done
+#15 DONE 0.0s
+
+#16 [c311-customer-mock internal] load build context
+#16 transferring context: 561B done
+#16 DONE 0.0s
+
+#17 [c311-customer-mock build 4/5] COPY cmd ./cmd
+#17 CACHED
+
+#18 [c311-customer-mock build 5/5] RUN go build -o /out/customer-mock ./cmd/mock
+#18 CACHED
+
+#19 [c311-customer-mock build 2/5] WORKDIR /src
+#19 CACHED
+
+#20 [c311-customer-mock build 3/5] COPY go.mod ./
+#20 CACHED
+
+#21 [c311-customer-mock stage-1 2/2] COPY --from=build /out/customer-mock /usr/local/bin/customer-mock
+#21 CACHED
+
+#22 [c311-customer-mock] exporting to image
+#22 exporting layers done
+#22 exporting manifest sha256:4075c8d8d3b08f5363077835df84593ad1478423b73df3947edd50f025e406b2 done
+#22 exporting config sha256:942343d4a0517f35db6075e750e0b4b0eca8d62ce1e676dd3430a987b85542d8 done
+#22 exporting attestation manifest sha256:e799f0974392a0d8d93d6ef170fb701fe36912869e0a333d529283e4d30c428b done
+#22 exporting manifest list sha256:289653509138e3b1483d1936759580462efb461b70b38860337924921cd1bd75 done
+#22 naming to docker.io/library/c311-eval-20261009024208-96205-549424228-ref-c311-customer-mock:latest done
+#22 unpacking to docker.io/library/c311-eval-20261009024208-96205-549424228-ref-c311-customer-mock:latest done
+#22 DONE 0.0s
+
+#23 [c311-customer-mock] resolving provenance for metadata file
+#23 DONE 0.0s
+
+#24 [application build 5/5] RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w -X main.buildVersion=city311-development" -o /out/c311-ref-stage ./cmd/app
+#24 0.107 go: downloading github.com/beevik/etree v1.5.0
+#24 0.107 go: downloading github.com/crewjam/saml v0.5.1
+#24 0.107 go: downloading github.com/golang-jwt/jwt/v5 v5.2.2
+#24 0.108 go: downloading github.com/russellhaering/goxmldsig v1.4.0
+#24 0.108 go: downloading github.com/jackc/pgx/v5 v5.7.2
+#24 2.772 go: downloading golang.org/x/net v0.33.0
+#24 2.772 go: downloading golang.org/x/crypto v0.33.0
+#24 2.819 go: downloading github.com/jonboulle/clockwork v0.2.2
+#24 3.009 go: downloading github.com/jackc/pgpassfile v1.0.0
+#24 3.143 go: downloading github.com/jackc/pgservicefile v0.0.0-20240606120523-5a60cdf6a761
+#24 4.112 go: downloading golang.org/x/text v0.22.0
+#24 4.472 go: downloading github.com/jackc/puddle/v2 v2.2.2
+#24 4.474 go: downloading github.com/mattermost/xml-roundtrip-validator v0.1.0
+#24 4.474 go: downloading github.com/golang-jwt/jwt/v4 v4.5.2
+#24 6.262 go: downloading golang.org/x/sync v0.11.0
+#24 DONE 13.5s
+
+#8 [application stage-1 1/2] FROM docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+#8 CACHED
+
+#25 [application stage-1 2/2] COPY --from=build /out/c311-ref-stage /usr/local/bin/c311-ref-stage
+#25 DONE 0.0s
+
+#26 [application] exporting to image
+#26 exporting layers
+#26 exporting layers 0.2s done
+#26 exporting manifest sha256:42fff363991bc5bb5454d1a3f8a2ad9c49bc9506eff800167bef2f7e487f482b
+#26 exporting manifest sha256:42fff363991bc5bb5454d1a3f8a2ad9c49bc9506eff800167bef2f7e487f482b done
+#26 exporting config sha256:9552d83268f255589da687fe6a12a7f19f083029952e7b2d54c6663ee95e81d8 done
+#26 exporting attestation manifest sha256:d0b0c8ee4be742e04c689beef491e03c2e25aa59bcac0d16281d90692fbdf8f2 done
+#26 exporting manifest list sha256:8d0edd5b154abbc6f548c37bcf2272e94aba756975c9d9cda4050c2fb47dc00c done
+#26 naming to docker.io/library/c311-eval-20261009024208-96205-549424228-ref-application:latest done
+#26 unpacking to docker.io/library/c311-eval-20261009024208-96205-549424228-ref-application:latest 0.0s done
+#26 DONE 0.3s
+
+#27 [application] resolving provenance for metadata file
+#27 DONE 0.0s
+ Image c311-eval-20261009024208-96205-549424228-ref-application Built 
+ Image c311-eval-20261009024208-96205-549424228-ref-c311-customer-mock Built 
+ Network c311-eval-20261009024208-96205-549424228-ref-city Creating 
+ Network c311-eval-20261009024208-96205-549424228-ref-city Created 
+ Volume c311-eval-20261009024208-96205-549424228-ref_city311-attachments Creating 
+ Volume c311-eval-20261009024208-96205-549424228-ref_city311-attachments Created 
+ Volume c311-eval-20261009024208-96205-549424228-ref_city311-db Creating 
+ Volume c311-eval-20261009024208-96205-549424228-ref_city311-db Created 
+ Volume c311-eval-20261009024208-96205-549424228-ref_c311_mock_data Creating 
+ Volume c311-eval-20261009024208-96205-549424228-ref_c311_mock_data Created 
+ Volume c311-eval-20261009024208-96205-549424228-ref_city311-data Creating 
+ Volume c311-eval-20261009024208-96205-549424228-ref_city311-data Created 
+ Container c311-eval-20261009024208-96205-549424228-ref-postgresql-1 Creating 
+ Container c311-eval-20261009024208-96205-549424228-ref-c311-customer-mock-1 Creating 
+ Container c311-eval-20261009024208-96205-549424228-ref-cov90-workflow-target-1 Creating 
+ Container c311-eval-20261009024208-96205-549424228-ref-c311-customer-mock-1 Created 
+ Container c311-eval-20261009024208-96205-549424228-ref-cov90-workflow-target-1 Created 
+ Container c311-eval-20261009024208-96205-549424228-ref-postgresql-1 Created 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Creating 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Created 
+ Container c311-eval-20261009024208-96205-549424228-ref-c311-customer-mock-1 Starting 
+ Container c311-eval-20261009024208-96205-549424228-ref-cov90-workflow-target-1 Starting 
+ Container c311-eval-20261009024208-96205-549424228-ref-postgresql-1 Starting 
+ Container c311-eval-20261009024208-96205-549424228-ref-c311-customer-mock-1 Started 
+ Container c311-eval-20261009024208-96205-549424228-ref-cov90-workflow-target-1 Started 
+ Container c311-eval-20261009024208-96205-549424228-ref-postgresql-1 Started 
+ Container c311-eval-20261009024208-96205-549424228-ref-postgresql-1 Waiting 
+ Container c311-eval-20261009024208-96205-549424228-ref-postgresql-1 Healthy 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Starting 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Started  Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreate 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreated 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Starting 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Started 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Stopping 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Stopped 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreate 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreated 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Starting 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Started 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Stopping 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Stopped 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreate 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreated 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Starting 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Started 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreate 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreated 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Starting 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Started 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreate 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreated 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Starting 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Started 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreate 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreated 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Starting 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Started 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreate 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreated 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Starting 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Started 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreate 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreated 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Starting 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Started 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreate 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreated 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Starting 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Started 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreate 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreated 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Starting 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Started 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreate 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreated 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Starting 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Started 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreate 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreated 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Starting 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Started 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreate 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreated 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Starting 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Started 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreate 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreated 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Starting 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Started 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreate 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreated 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Starting 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Started 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreate 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreated 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Starting 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Started 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreate 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreated 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Starting 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Started 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreate 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreated 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Starting 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Started 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreate 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreated 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Starting 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Started 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreate 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreated 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Starting 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Started 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreate 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreated 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Starting 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Started 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreate 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreated 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Starting 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Started 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreate 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreated 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Starting 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Started 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreate 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreated 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Starting 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Started 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreate 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreated 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Starting 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Started 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreate 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreated 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Starting 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Started 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreate 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreated 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Starting 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Started 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreate 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreated 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Starting 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Started 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreate 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreated 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Starting 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Started 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreate 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreated 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Starting 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Started 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Stopping 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Stopped 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreate 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreated 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Starting 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Started 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Stopping 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Stopped 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreate 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreated 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Starting 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Started 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Stopping 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Stopped 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreate 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreated 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Starting 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Started 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Stopping 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Stopped 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreate 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreated 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Starting 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Started 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Stopping 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Stopped 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreate 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreated 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Starting 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Started 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Stopping 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Stopped 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreate 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreated 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Starting 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Started 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Stopping 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Stopped 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreate 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreated 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Starting 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Started 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Stopping 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Stopped 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreate 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreated 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Starting 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Started 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Stopping 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Stopped 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreate 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreated 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Starting 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Started 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Stopping 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Stopped 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreate 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreated 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Starting 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Started 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Stopping 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Stopped 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreate 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreated 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Starting 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Started 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Stopping 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Stopped 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreate 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreated 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Starting 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Started 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Stopping 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Stopped 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreate 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreated 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Starting 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Started 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Stopping 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Stopped 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreate 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreated 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Starting 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Started 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Stopping 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Stopped 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreate 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreated 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Starting 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Started 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Stopping 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Stopped 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreate 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreated 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Starting 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Started 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Stopping 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Stopped 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreate 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreated 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Starting 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Started 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Stopping 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Stopped 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreate 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreated 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Starting 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Started 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Stopping 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Stopped 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreate 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreated 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Starting 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Started 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreate 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreated 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Starting 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Started 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Stopping 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Stopped 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreate 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreated 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Starting 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Started 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreate 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Recreated 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Starting 
+ Container c311-eval-20261009024208-96205-549424228-ref-application-1 Started 

@@ -1,0 +1,16 @@
+{
+  "edits": [
+    {
+      "before": "jsonResponse(w, 200, s.sessionProjection(actor))",
+      "after": "if strings.HasSuffix(r.URL.Path, \"/callback\") { http.Redirect(w, r, \"/healthz\", http.StatusSeeOther) } else { jsonResponse(w, 200, s.sessionProjection(actor)) }"
+    },
+    {
+      "before": "issueFederatedSessionLocked(w, ",
+      "after": "issueFederatedSessionLocked(w, r, "
+    },
+    {
+      "before": "issueFederatedSessionLocked(w http.ResponseWriter, actor string)",
+      "after": "issueFederatedSessionLocked(w http.ResponseWriter, r *http.Request, actor string)"
+    }
+  ]
+}

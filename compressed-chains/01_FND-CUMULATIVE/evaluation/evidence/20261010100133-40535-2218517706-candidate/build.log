@@ -1,0 +1,84 @@
+ Image c311-eval-20261010100133-40535-2218517706-candidate-application Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 830B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.54kB done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/golang:1.23-alpine
+#3 DONE 0.0s
+
+#4 [internal] load metadata for docker.io/library/alpine:3.20
+#4 DONE 0.0s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.0s
+
+#6 [stage-1 1/2] FROM docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+#6 resolve docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc done
+#6 DONE 0.0s
+
+#7 [build 1/5] FROM docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f
+#7 resolve docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f done
+#7 DONE 0.0s
+
+#8 [internal] load build context
+#8 transferring context: 10.86kB done
+#8 DONE 0.0s
+
+#9 [build 2/5] WORKDIR /src
+#9 CACHED
+
+#10 [build 3/5] COPY go.mod ./
+#10 CACHED
+
+#11 [build 4/5] COPY . .
+#11 DONE 0.0s
+
+#12 [build 5/5] RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w -X main.buildVersion=city311-development" -o /out/c311-ref-stage ./cmd/app
+#12 0.160 go: downloading github.com/jackc/pgx/v5 v5.7.2
+#12 3.616 go: downloading github.com/jackc/puddle/v2 v2.2.2
+#12 3.616 go: downloading golang.org/x/crypto v0.31.0
+#12 3.616 go: downloading golang.org/x/text v0.21.0
+#12 3.616 go: downloading github.com/jackc/pgpassfile v1.0.0
+#12 3.616 go: downloading github.com/jackc/pgservicefile v0.0.0-20240606120523-5a60cdf6a761
+#12 5.552 go: downloading golang.org/x/sync v0.10.0
+#12 DONE 15.6s
+
+#6 [stage-1 1/2] FROM docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+#6 CACHED
+
+#13 [stage-1 2/2] COPY --from=build /out/c311-ref-stage /usr/local/bin/c311-ref-stage
+#13 DONE 0.0s
+
+#14 exporting to image
+#14 exporting layers
+#14 exporting layers 0.2s done
+#14 exporting manifest sha256:78ea5274280159f311f892b2b1603b0f1b1147f7dc9ceeea32cb9f5ffcffdf97 done
+#14 exporting config sha256:970d1102b8c6baaf9ec5aef094acca30698ff0536fafb0269dd20ae392324429 done
+#14 exporting attestation manifest sha256:89c47b5a9f6c4beec426a2e077c03b6567dd21d177f347b542eca998214238b9 done
+#14 exporting manifest list sha256:26ce1b73c5e0f5d0183f5136fea7ceec18fab54d360206b82321bd1f25ce7030 done
+#14 naming to docker.io/library/c311-eval-20261010100133-40535-2218517706-candidate-application:latest done
+#14 unpacking to docker.io/library/c311-eval-20261010100133-40535-2218517706-candidate-application:latest 0.0s done
+#14 DONE 0.3s
+
+#15 resolving provenance for metadata file
+#15 DONE 0.0s
+ Image c311-eval-20261010100133-40535-2218517706-candidate-application Built 
+ Network c311-eval-20261010100133-40535-2218517706-candidate-default Creating 
+ Network c311-eval-20261010100133-40535-2218517706-candidate-default Created 
+ Volume c311-eval-20261010100133-40535-2218517706-candidate_city311-db Creating 
+ Volume c311-eval-20261010100133-40535-2218517706-candidate_city311-db Created 
+ Container c311-eval-20261010100133-40535-2218517706-candidate-postgresql-1 Creating 
+ Container c311-eval-20261010100133-40535-2218517706-candidate-postgresql-1 Created 
+ Container c311-eval-20261010100133-40535-2218517706-candidate-application-1 Creating 
+ Container c311-eval-20261010100133-40535-2218517706-candidate-application-1 Created 
+ Container c311-eval-20261010100133-40535-2218517706-candidate-postgresql-1 Starting 
+ Container c311-eval-20261010100133-40535-2218517706-candidate-postgresql-1 Started 
+ Container c311-eval-20261010100133-40535-2218517706-candidate-postgresql-1 Waiting 
+ Container c311-eval-20261010100133-40535-2218517706-candidate-postgresql-1 Healthy 
+ Container c311-eval-20261010100133-40535-2218517706-candidate-application-1 Starting 
+ Container c311-eval-20261010100133-40535-2218517706-candidate-application-1 Started 

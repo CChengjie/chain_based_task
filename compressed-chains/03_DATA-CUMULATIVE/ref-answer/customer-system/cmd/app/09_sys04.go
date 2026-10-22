@@ -18,14 +18,14 @@ func sys04Actor(w http.ResponseWriter, r *http.Request, s *state, permission str
 		jsonResponse(w, http.StatusUnauthorized, map[string]string{"error": "UNAUTHENTICATED"})
 		return "", false
 	}
-	if actor != "platform-admin" && s.users[actor].ActorType != "platform_administrator" && !s.permitted(actor, permission) {
+	if !s.hasRole(actor, "platform_administrator") && !s.permitted(actor, permission) {
 		forbidden(w)
 		return "", false
 	}
 	return actor, true
 }
 
-func registerSYS04(s *state, mux *http.ServeMux) {
+func registerSYS04(s *state, mux routeRegistrar) {
 	s.stage = "C311-REF-SYS-04"
 	mux.HandleFunc("/api/v1/system/queues/enqueue", func(w http.ResponseWriter, r *http.Request) {
 		if !requireMethod(w, r, http.MethodPost) {
@@ -39,6 +39,10 @@ func registerSYS04(s *state, mux *http.ServeMux) {
 			s.mu.Unlock()
 			return
 		}
+		input["id"], _ = newSessionToken()
+		delete(input, "created_at")
+		delete(input, "updated_at")
+		delete(input, "version")
 		s.queues = append(s.queues, input)
 		s.recordLocked(actor, "queue", "enqueued", nil)
 		s.mu.Unlock()
@@ -68,10 +72,21 @@ func registerSYS04(s *state, mux *http.ServeMux) {
 			if input["recipient"] == "" {
 				input["recipient"] = actor
 			}
+			input["id"], _ = newSessionToken()
+			delete(input, "created_at")
+			delete(input, "updated_at")
+			delete(input, "version")
 			s.reminders = append(s.reminders, input)
 			s.recordLocked(actor, "reminder", "created", nil)
+			if err := s.prepareDATARecordsLocked(); err != nil {
+				s.transactionError = err
+				s.mu.Unlock()
+				apiError(w, 503, "TEMPORARILY_UNAVAILABLE", "reminder unavailable", true)
+				return
+			}
+			out := dataReminderProjectionLocked(s, input)
 			s.mu.Unlock()
-			jsonResponse(w, 201, map[string]string{"status": "scheduled"})
+			jsonResponse(w, 201, out)
 			return
 		}
 		if !requireMethod(w, r, http.MethodGet) {
@@ -82,7 +97,10 @@ func registerSYS04(s *state, mux *http.ServeMux) {
 			s.mu.Unlock()
 			return
 		}
-		out := append([]map[string]string{}, s.reminders...)
+		out := []map[string]any{}
+		for _, reminder := range s.reminders {
+			out = append(out, dataReminderProjectionLocked(s, reminder))
+		}
 		s.mu.Unlock()
 		jsonResponse(w, 200, map[string]any{"reminders": out})
 	})
@@ -166,7 +184,8 @@ func registerSYS04(s *state, mux *http.ServeMux) {
 			}
 		}
 		if !found && fields["STATUS"] != "CANCELLED" {
-			reminder := map[string]string{"id": uid, "uid": uid, "status": "scheduled"}
+			id, _ := newSessionToken()
+			reminder := map[string]string{"id": id, "uid": uid, "status": "scheduled"}
 			for _, key := range []string{"SUMMARY", "DTSTART", "DTEND", "DESCRIPTION", "STATUS", "RRULE", "LAST-MODIFIED"} {
 				if fields[key] != "" {
 					reminder[strings.ToLower(key)] = fields[key]
@@ -208,11 +227,12 @@ func registerSYS04(s *state, mux *http.ServeMux) {
 			return
 		}
 		s.mu.Lock()
-		if _, ok := sys04Actor(w, r, s, "system.audit.read"); !ok {
+		actor, ok := sys04Actor(w, r, s, "system.audit.read")
+		if !ok {
 			s.mu.Unlock()
 			return
 		}
-		events := append([]auditEvent{}, s.audit...)
+		events := s.auditItems(actor, r)
 		s.mu.Unlock()
 		jsonResponse(w, 200, map[string]any{"events": events})
 	})

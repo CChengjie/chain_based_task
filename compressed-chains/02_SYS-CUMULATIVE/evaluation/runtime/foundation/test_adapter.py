@@ -25,10 +25,17 @@ class Tests(unittest.TestCase):
   Handler.valid=True;r,b=self.run_case('SYS-PUBLIC-SESSION');self.assertEqual(r.returncode,0);self.assertEqual(b['status'],'pass');self.assertEqual(b['observations'][0]['status'],200);self.assertTrue(b['implementation_sha256']);self.assertNotIn('Bridge-Testing-Secret!',r.stdout)
  def test_actual_bad_projection_fail(self):
   Handler.valid=False;r,b=self.run_case('SYS-PUBLIC-SESSION');self.assertEqual(b['status'],'fail');self.assertTrue(b['observations']);Handler.valid=True
- def test_missing_city_fixture_blocked(self):
-  r,b=self.run_case('SYS-SMTP-OBSERVATION');self.assertEqual(r.returncode,0);self.assertEqual(b['status'],'blocked');self.assertEqual(b['observations'],[]);self.assertIn('FIXTURE',b['detail'])
+ def test_missing_city_fixture_is_infrastructure_error(self):
+  r,b=self.run_case('SYS-SMTP-OBSERVATION');self.assertEqual(r.returncode,0);self.assertEqual(b['status'],'infra_error');self.assertEqual(b['observations'],[]);self.assertIn('FIXTURE',b['detail'])
  def test_unknown_identifier_rejected(self):
   r,b=self.run_case('../candidate.py');self.assertEqual(r.returncode,30);self.assertEqual(b['status'],'error')
  def test_original_source_snapshot_pinned(self):
   r,b=self.run_case('SYS-PUBLIC-SESSION');self.assertEqual(b['source_binding']['workorder_sha256'],'cb8bd909a025ff50d5c146b3512d93939dfce76456d8ba390fd31568266213ce')
+ def test_unexpected_runtime_error_is_not_a_product_block(self):
+  import sys
+  sys.path.insert(0,str(HERE))
+  from sys_case_adapter import classify_error
+  self.assertEqual(classify_error(RuntimeError('unexpected bug')), ('error','evaluator_error'))
+  self.assertEqual(classify_error(RuntimeError('prerequisite SYS-REGISTRATION-LOGIN did not pass')), ('blocked','product_precondition'))
+  self.assertEqual(classify_error(KeyError('missing_setting')), ('error','configuration_error'))
 if __name__=='__main__':unittest.main()

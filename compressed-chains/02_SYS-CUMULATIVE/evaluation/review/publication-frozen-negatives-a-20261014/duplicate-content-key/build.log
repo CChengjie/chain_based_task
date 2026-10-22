@@ -1,0 +1,92 @@
+ Image sys-publication-calibration-57892-duplicate-cont-application Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 829B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 642B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/alpine:3.20
+#3 DONE 0.1s
+
+#4 [internal] load metadata for docker.io/library/golang:1.23-alpine
+#4 DONE 0.1s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 DONE 0.0s
+
+#7 [build 1/6] FROM docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f
+#7 resolve docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f 0.1s done
+#7 DONE 0.1s
+
+#8 [stage-1 1/2] FROM docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+#8 resolve docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+#8 resolve docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc 0.1s done
+#8 DONE 0.1s
+
+#6 [internal] load build context
+#6 transferring context: 118.91kB 0.1s done
+#6 DONE 0.1s
+
+#9 [build 2/6] WORKDIR /src
+#9 CACHED
+
+#10 [build 3/6] COPY go.mod go.sum ./
+#10 CACHED
+
+#11 [build 4/6] RUN --mount=type=cache,target=/go/pkg/mod go mod download
+#11 CACHED
+
+#12 [build 5/6] COPY . .
+#12 DONE 0.4s
+
+#13 [build 6/6] RUN --mount=type=cache,target=/go/pkg/mod --mount=type=cache,target=/root/.cache/go-build CGO_ENABLED=0 go build -trimpath -ldflags="-s -w -X main.buildVersion=C311-REF-SYS" -o /out/c311-ref-stage ./cmd/app
+#13 DONE 3.5s
+
+#8 [stage-1 1/2] FROM docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+#8 CACHED
+
+#14 [stage-1 2/2] COPY --from=build /out/c311-ref-stage /usr/local/bin/c311-ref-stage
+#14 DONE 0.6s
+
+#15 exporting to image
+#15 exporting layers
+#15 exporting layers 1.4s done
+#15 exporting manifest sha256:90ee9e2589f67787bba10f09c31f1417244a7cf7dc71da71f443773c30addc41
+#15 exporting manifest sha256:90ee9e2589f67787bba10f09c31f1417244a7cf7dc71da71f443773c30addc41 0.0s done
+#15 exporting config sha256:0e335dad3b66607a2ea1b6f006686b68e81d2e8e6d5e353414f5c192da36964c 0.0s done
+#15 exporting attestation manifest sha256:de719f3c34f667bd294ab1b688d8bb44a16b40b6d2fac7bc83f484064ec45f05 0.1s done
+#15 exporting manifest list sha256:9f73176b5133ae8af172b06b3a506455d131df97e1b56a07df0c99a727b263aa
+#15 exporting manifest list sha256:9f73176b5133ae8af172b06b3a506455d131df97e1b56a07df0c99a727b263aa 0.0s done
+#15 naming to docker.io/library/sys-publication-calibration-57892-duplicate-cont-application:latest done
+#15 unpacking to docker.io/library/sys-publication-calibration-57892-duplicate-cont-application:latest
+#15 unpacking to docker.io/library/sys-publication-calibration-57892-duplicate-cont-application:latest 0.2s done
+#15 DONE 2.0s
+
+#16 resolving provenance for metadata file
+#16 DONE 0.0s
+ Image sys-publication-calibration-57892-duplicate-cont-application Built 
+ Network sys-publication-calibration-57892-duplicate-cont_default Creating 
+ Network sys-publication-calibration-57892-duplicate-cont_default Created 
+ Volume sys-publication-calibration-57892-duplicate-cont_city311-data Creating 
+ Volume sys-publication-calibration-57892-duplicate-cont_city311-data Created 
+ Volume sys-publication-calibration-57892-duplicate-cont_city311-db Creating 
+ Volume sys-publication-calibration-57892-duplicate-cont_city311-db Created 
+ Container sys-publication-calibration-57892-duplicate-cont-postgresql-1 Creating 
+ Container sys-publication-calibration-57892-duplicate-cont-postgresql-1 Created 
+ Container sys-publication-calibration-57892-duplicate-cont-application-1 Creating 
+ Container sys-publication-calibration-57892-duplicate-cont-application-1 Created 
+ Container sys-publication-calibration-57892-duplicate-cont-postgresql-1 Starting 
+ Container sys-publication-calibration-57892-duplicate-cont-postgresql-1 Started 
+ Container sys-publication-calibration-57892-duplicate-cont-postgresql-1 Waiting 
+ Container sys-publication-calibration-57892-duplicate-cont-postgresql-1 Healthy 
+ Container sys-publication-calibration-57892-duplicate-cont-application-1 Starting 
+ Container sys-publication-calibration-57892-duplicate-cont-application-1 Started 

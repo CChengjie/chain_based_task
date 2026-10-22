@@ -1,0 +1,4 @@
+{
+  "before": "expected := r.Header.Get(\"If-Match\")",
+  "after": "expected := r.Header.Get(\"If-Match\")\n\tif r.Method == http.MethodPatch && kind == \"CONTENT\" && key == \"TERMS\" && expected != strconv.Quote(strconv.Itoa(record.Version)) { var input struct { Draft map[string]string `json:\"draft\"` }; if json.NewDecoder(r.Body).Decode(&input) == nil && input.Draft != nil { record.Draft = input.Draft; s.putContent(record); s.saveLocked() } }"
+}

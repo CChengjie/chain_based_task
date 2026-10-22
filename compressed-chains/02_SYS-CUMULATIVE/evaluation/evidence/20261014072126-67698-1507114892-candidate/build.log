@@ -1,0 +1,93 @@
+ Image c311-eval-20261014072126-67698-1507114892-candidate-application Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 874B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 491B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/alpine:3.20
+#3 DONE 0.0s
+
+#4 [internal] load metadata for docker.io/library/golang:1.23-alpine
+#4 DONE 0.0s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.0s
+
+#6 [build 1/5] FROM docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f
+#6 resolve docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f done
+#6 DONE 0.0s
+
+#7 [stage-1 1/2] FROM docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+#7 resolve docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc done
+#7 DONE 0.0s
+
+#8 [internal] load build context
+#8 transferring context: 223.30kB 0.0s done
+#8 DONE 0.0s
+
+#9 [build 2/5] WORKDIR /src
+#9 CACHED
+
+#10 [build 3/5] COPY go.mod ./
+#10 DONE 0.0s
+
+#11 [build 4/5] COPY . .
+#11 DONE 0.1s
+
+#12 [build 5/5] RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w -X main.buildVersion=city311-development" -o /out/c311-ref-stage ./cmd/app
+#12 0.111 go: downloading github.com/coreos/go-oidc/v3 v3.12.0
+#12 0.111 go: downloading golang.org/x/net v0.33.0
+#12 0.112 go: downloading github.com/crewjam/saml v0.4.14
+#12 0.112 go: downloading github.com/jackc/pgx/v5 v5.7.2
+#12 0.112 go: downloading golang.org/x/crypto v0.31.0
+#12 0.849 go: downloading golang.org/x/oauth2 v0.24.0
+#12 4.008 go: downloading github.com/go-jose/go-jose/v4 v4.0.2
+#12 4.559 go: downloading github.com/jackc/pgpassfile v1.0.0
+#12 4.560 go: downloading github.com/jackc/pgservicefile v0.0.0-20240606120523-5a60cdf6a761
+#12 4.563 go: downloading golang.org/x/text v0.21.0
+#12 4.563 go: downloading github.com/jackc/puddle/v2 v2.2.2
+#12 4.566 go: downloading github.com/crewjam/httperr v0.2.0
+#12 7.652 go: downloading github.com/mattermost/xml-roundtrip-validator v0.1.0
+#12 7.652 go: downloading github.com/russellhaering/goxmldsig v1.3.0
+#12 7.652 go: downloading github.com/golang-jwt/jwt/v4 v4.4.3
+#12 7.653 go: downloading github.com/beevik/etree v1.1.0
+#12 11.68 go: downloading github.com/pkg/errors v0.9.1
+#12 11.68 go: downloading golang.org/x/sync v0.10.0
+#12 11.68 go: downloading github.com/jonboulle/clockwork v0.2.2
+#12 17.42 cmd/app/sys_mail.go:27:2: golang.org/x/net@v0.33.0: Get "https://proxy.golang.org/golang.org/x/net/@v/v0.33.0.zip": EOF
+#12 17.42 cmd/app/sys_mail.go:28:2: golang.org/x/net@v0.33.0: Get "https://proxy.golang.org/golang.org/x/net/@v/v0.33.0.zip": EOF
+#12 ERROR: process "/bin/sh -c CGO_ENABLED=0 go build -trimpath -ldflags=\"-s -w -X main.buildVersion=${BUILD_VERSION}\" -o /out/c311-ref-stage ./cmd/app" did not complete successfully: exit code: 1
+------
+ > [build 5/5] RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w -X main.buildVersion=city311-development" -o /out/c311-ref-stage ./cmd/app:
+4.566 go: downloading github.com/crewjam/httperr v0.2.0
+7.652 go: downloading github.com/mattermost/xml-roundtrip-validator v0.1.0
+7.652 go: downloading github.com/russellhaering/goxmldsig v1.3.0
+7.652 go: downloading github.com/golang-jwt/jwt/v4 v4.4.3
+7.653 go: downloading github.com/beevik/etree v1.1.0
+11.68 go: downloading github.com/pkg/errors v0.9.1
+11.68 go: downloading golang.org/x/sync v0.10.0
+11.68 go: downloading github.com/jonboulle/clockwork v0.2.2
+17.42 cmd/app/sys_mail.go:27:2: golang.org/x/net@v0.33.0: Get "https://proxy.golang.org/golang.org/x/net/@v/v0.33.0.zip": EOF
+17.42 cmd/app/sys_mail.go:28:2: golang.org/x/net@v0.33.0: Get "https://proxy.golang.org/golang.org/x/net/@v/v0.33.0.zip": EOF
+------
+Dockerfile:7
+
+--------------------
+
+   5 |     COPY . .
+
+   6 |     # FND work-order 2.1-2.3: freeze the supplied build identity in the binary.
+
+   7 | >>> RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w -X main.buildVersion=${BUILD_VERSION}" -o /out/c311-ref-stage ./cmd/app
+
+   8 |     
+
+   9 |     FROM alpine:3.20
+
+--------------------
+
+failed to solve: process "/bin/sh -c CGO_ENABLED=0 go build -trimpath -ldflags=\"-s -w -X main.buildVersion=${BUILD_VERSION}\" -o /out/c311-ref-stage ./cmd/app" did not complete successfully: exit code: 1

@@ -1,0 +1,283 @@
+{
+  "schema": "data-inherited-annex-inventory-v1",
+  "csv_boundary": {
+    "artifact": "annexes/export-schemas.md",
+    "sha256": "8ef3f36290bd97130ab41fcda43aecf4a504188786898a55955752c8699cfae7",
+    "predecessor_artifact": "../02_SYS-CUMULATIVE/annexes/export-schemas.md",
+    "predecessor_sha256": "c2582c26affd6fb7a57a12d90a4f28499a2613acf6c102518233a4dba9f1a56d",
+    "numbered_provisions_byte_identical": true,
+    "obligations": [
+      {
+        "locator": "1.1",
+        "statement": "The `audit-events` export MUST emit exactly the following columns, in the order shown. Each row is independently addressable by its header name.\n\n| Position | Header | Value |\n| ---: | --- | --- |\n| 1 | `event_id` | Stable opaque audit-event identifier. |\n| 2 | `entity_type` | Audited entity type. |\n| 3 | `entity_id` | Audited entity identifier. |\n| 4 | `event_type` | Audit event type. |\n| 5 | `actor_type` | `constituent`, `staff`, `integration_client`, or `system`. |\n| 6 | `actor_id` | Actor identifier, or the empty field where no actor is identified. |\n| 7 | `occurred_at` | UTC RFC 3339 timestamp. |\n| 8 | `source_channel` | Source channel of the operation. |\n| 9 | `before_values` | Compact JSON object of changed fields before the operation, or `{}`. |\n| 10 | `after_values` | Compact JSON object of changed fields after the operation, or `{}`. |\n| 11 | `correlation_id` | Correlation identifier of the request that caused the event. |",
+        "inherited_contract_ids": [
+          "SYS-AUDIT-EXPORT"
+        ],
+        "table_rows": [
+          {
+            "row": 1,
+            "row_key": "`event_id`",
+            "columns": {
+              "Position": "1",
+              "Header": "`event_id`",
+              "Value": "Stable opaque audit-event identifier."
+            }
+          },
+          {
+            "row": 2,
+            "row_key": "`entity_type`",
+            "columns": {
+              "Position": "2",
+              "Header": "`entity_type`",
+              "Value": "Audited entity type."
+            }
+          },
+          {
+            "row": 3,
+            "row_key": "`entity_id`",
+            "columns": {
+              "Position": "3",
+              "Header": "`entity_id`",
+              "Value": "Audited entity identifier."
+            }
+          },
+          {
+            "row": 4,
+            "row_key": "`event_type`",
+            "columns": {
+              "Position": "4",
+              "Header": "`event_type`",
+              "Value": "Audit event type."
+            }
+          },
+          {
+            "row": 5,
+            "row_key": "`actor_type`",
+            "columns": {
+              "Position": "5",
+              "Header": "`actor_type`",
+              "Value": "`constituent`, `staff`, `integration_client`, or `system`."
+            }
+          },
+          {
+            "row": 6,
+            "row_key": "`actor_id`",
+            "columns": {
+              "Position": "6",
+              "Header": "`actor_id`",
+              "Value": "Actor identifier, or the empty field where no actor is identified."
+            }
+          },
+          {
+            "row": 7,
+            "row_key": "`occurred_at`",
+            "columns": {
+              "Position": "7",
+              "Header": "`occurred_at`",
+              "Value": "UTC RFC 3339 timestamp."
+            }
+          },
+          {
+            "row": 8,
+            "row_key": "`source_channel`",
+            "columns": {
+              "Position": "8",
+              "Header": "`source_channel`",
+              "Value": "Source channel of the operation."
+            }
+          },
+          {
+            "row": 9,
+            "row_key": "`before_values`",
+            "columns": {
+              "Position": "9",
+              "Header": "`before_values`",
+              "Value": "Compact JSON object of changed fields before the operation, or `{}`."
+            }
+          },
+          {
+            "row": 10,
+            "row_key": "`after_values`",
+            "columns": {
+              "Position": "10",
+              "Header": "`after_values`",
+              "Value": "Compact JSON object of changed fields after the operation, or `{}`."
+            }
+          },
+          {
+            "row": 11,
+            "row_key": "`correlation_id`",
+            "columns": {
+              "Position": "11",
+              "Header": "`correlation_id`",
+              "Value": "Correlation identifier of the request that caused the event."
+            }
+          }
+        ]
+      },
+      {
+        "locator": "1.2",
+        "statement": "The `contact-emails` export MUST emit exactly the following columns, in the order shown. Each row is independently addressable by its header name.\n\n| Position | Header | Value |\n| ---: | --- | --- |\n| 1 | `email` | Constituent verified email address. |\n| 2 | `display_name` | Constituent display name. |\n| 3 | `contact_category` | Constituent contact-category value. |\n| 4 | `preferred_language` | `EN`, `ES`, or `VI`. |",
+        "inherited_contract_ids": [
+          "SYS-CONTACT-EXPORT"
+        ],
+        "table_rows": [
+          {
+            "row": 1,
+            "row_key": "`email`",
+            "columns": {
+              "Position": "1",
+              "Header": "`email`",
+              "Value": "Constituent verified email address."
+            }
+          },
+          {
+            "row": 2,
+            "row_key": "`display_name`",
+            "columns": {
+              "Position": "2",
+              "Header": "`display_name`",
+              "Value": "Constituent display name."
+            }
+          },
+          {
+            "row": 3,
+            "row_key": "`contact_category`",
+            "columns": {
+              "Position": "3",
+              "Header": "`contact_category`",
+              "Value": "Constituent contact-category value."
+            }
+          },
+          {
+            "row": 4,
+            "row_key": "`preferred_language`",
+            "columns": {
+              "Position": "4",
+              "Header": "`preferred_language`",
+              "Value": "`EN`, `ES`, or `VI`."
+            }
+          }
+        ]
+      },
+      {
+        "locator": "1.3",
+        "statement": "A value the work order excludes from an audit record MUST NOT appear in `before_values` or `after_values`.",
+        "inherited_contract_ids": [
+          "SYS-AUDIT-SECRECY"
+        ],
+        "table_rows": []
+      },
+      {
+        "locator": "2.1",
+        "statement": "The byte stream MUST be UTF-8 without a byte-order mark.",
+        "inherited_contract_ids": [
+          "SYS-AUDIT-EXPORT",
+          "SYS-CONTACT-EXPORT"
+        ],
+        "table_rows": []
+      },
+      {
+        "locator": "2.2",
+        "statement": "The delimiter MUST be a comma.",
+        "inherited_contract_ids": [
+          "SYS-AUDIT-EXPORT",
+          "SYS-CONTACT-EXPORT"
+        ],
+        "table_rows": []
+      },
+      {
+        "locator": "2.3",
+        "statement": "The first record MUST be the applicable header row in Section 1.",
+        "inherited_contract_ids": [
+          "SYS-AUDIT-EXPORT",
+          "SYS-CONTACT-EXPORT"
+        ],
+        "table_rows": []
+      },
+      {
+        "locator": "2.4",
+        "statement": "Every record MUST end with CRLF, including the final record.",
+        "inherited_contract_ids": [
+          "SYS-AUDIT-EXPORT",
+          "SYS-CONTACT-EXPORT"
+        ],
+        "table_rows": []
+      },
+      {
+        "locator": "2.5",
+        "statement": "Fields MUST be quoted and escaped according to RFC 4180.",
+        "inherited_contract_ids": [
+          "SYS-AUDIT-EXPORT",
+          "SYS-CONTACT-EXPORT"
+        ],
+        "table_rows": []
+      },
+      {
+        "locator": "2.6",
+        "statement": "A timestamp MUST use RFC 3339 with a `Z` offset when it is in UTC.",
+        "inherited_contract_ids": [
+          "SYS-AUDIT-EXPORT",
+          "SYS-CONTACT-EXPORT"
+        ],
+        "table_rows": []
+      },
+      {
+        "locator": "2.7",
+        "statement": "A JSON-valued field MUST be compact JSON.",
+        "inherited_contract_ids": [
+          "SYS-AUDIT-EXPORT",
+          "SYS-CONTACT-EXPORT"
+        ],
+        "table_rows": []
+      },
+      {
+        "locator": "2.8",
+        "statement": "Object member names in a JSON-valued field MUST be ordered lexicographically, so that the same value has one representation.",
+        "inherited_contract_ids": [
+          "SYS-AUDIT-EXPORT",
+          "SYS-CONTACT-EXPORT"
+        ],
+        "table_rows": []
+      },
+      {
+        "locator": "2.9",
+        "statement": "An export with no rows MUST be the header row alone.",
+        "inherited_contract_ids": [
+          "SYS-AUDIT-EXPORT",
+          "SYS-CONTACT-EXPORT"
+        ],
+        "table_rows": []
+      },
+      {
+        "locator": "3.1",
+        "statement": "`audit-events` rows MUST be ordered by `occurred_at` ascending, then by `event_id` ascending.",
+        "inherited_contract_ids": [
+          "SYS-AUDIT-EXPORT"
+        ],
+        "table_rows": []
+      },
+      {
+        "locator": "3.2",
+        "statement": "`contact-emails` rows MUST be ordered by `email` ascending, compared as lower case.",
+        "inherited_contract_ids": [
+          "SYS-CONTACT-EXPORT"
+        ],
+        "table_rows": []
+      }
+    ]
+  },
+  "content_sources": [
+    {
+      "artifact": "annexes/translation-catalogue.json",
+      "sha256": "9abf78194a2c650e63403bd8f9489033697c137e598f6c3121b9afff1f51b65b",
+      "byte_identical_to_predecessor": true
+    },
+    {
+      "artifact": "annexes/city-directory.json",
+      "sha256": "00c4620ce38acfd2a1d101993499e63f52520c9b4bf643c698f6c4bae8a5d939",
+      "byte_identical_to_predecessor": true
+    }
+  ],
+  "certification": "Exact inherited content binding and source inventory only; executable row coverage remains an evaluator obligation."
+}

@@ -17,7 +17,7 @@ func TestSYSRejectsSpoofedActorAndUsesOpaqueSessions(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	s.users["resident@example.test"] = user{Email: "resident@example.test", PasswordHash: hash, Active: true}
+	s.users["resident@example.test"] = user{Email: "resident@example.test", PasswordHash: hash, Active: true, ActorType: "staff", Roles: []string{"service_agent"}}
 	s.roles["resident@example.test"] = map[string]bool{"system.read": true}
 	mux := http.NewServeMux()
 	registerSYS01(s, mux)

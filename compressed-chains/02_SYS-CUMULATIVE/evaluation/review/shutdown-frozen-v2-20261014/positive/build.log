@@ -1,0 +1,83 @@
+ Image sys-public-api-calibration-94063-positive-application Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 813B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 642B 0.0s done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/golang:1.23-alpine
+#3 DONE 0.0s
+
+#4 [internal] load metadata for docker.io/library/alpine:3.20
+#4 DONE 0.0s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 DONE 0.0s
+
+#7 [stage-1 1/2] FROM docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+#7 resolve docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc 0.0s done
+#7 DONE 0.0s
+
+#8 [build 1/6] FROM docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f
+#8 resolve docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f
+#8 resolve docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f 0.0s done
+#8 DONE 0.1s
+
+#6 [internal] load build context
+#6 transferring context: 118.84kB 0.1s done
+#6 DONE 0.1s
+
+#9 [build 2/6] WORKDIR /src
+#9 CACHED
+
+#10 [build 6/6] RUN --mount=type=cache,target=/go/pkg/mod --mount=type=cache,target=/root/.cache/go-build CGO_ENABLED=0 go build -trimpath -ldflags="-s -w -X main.buildVersion=C311-REF-SYS" -o /out/c311-ref-stage ./cmd/app
+#10 CACHED
+
+#11 [build 3/6] COPY go.mod go.sum ./
+#11 CACHED
+
+#12 [build 4/6] RUN --mount=type=cache,target=/go/pkg/mod go mod download
+#12 CACHED
+
+#13 [build 5/6] COPY . .
+#13 CACHED
+
+#14 [stage-1 2/2] COPY --from=build /out/c311-ref-stage /usr/local/bin/c311-ref-stage
+#14 CACHED
+
+#15 exporting to image
+#15 exporting layers done
+#15 exporting manifest sha256:4f8016617a5fac3381891654865f0129b083cc6dde95762ca06dbedd6a68ce01 0.0s done
+#15 exporting config sha256:6cd389b01a96987f71eb3a002ba6061b415b86f68ff094508762d93f710bc952
+#15 exporting config sha256:6cd389b01a96987f71eb3a002ba6061b415b86f68ff094508762d93f710bc952 0.0s done
+#15 exporting attestation manifest sha256:b839ddd15c2899c7873284d8972f47f0a7c0b02c8cd35858906f9b5dbe288ecf 0.0s done
+#15 exporting manifest list sha256:aff85da3c176e27f6d528446e46d4526b9f4b402342886f8e034397ce37b1a83 0.0s done
+#15 naming to docker.io/library/sys-public-api-calibration-94063-positive-application:latest done
+#15 unpacking to docker.io/library/sys-public-api-calibration-94063-positive-application:latest done
+#15 DONE 0.2s
+
+#16 resolving provenance for metadata file
+#16 DONE 0.0s
+ Image sys-public-api-calibration-94063-positive-application Built 
+ Network sys-public-api-calibration-94063-positive_default Creating 
+ Network sys-public-api-calibration-94063-positive_default Created 
+ Volume sys-public-api-calibration-94063-positive_city311-data Creating 
+ Volume sys-public-api-calibration-94063-positive_city311-data Created 
+ Volume sys-public-api-calibration-94063-positive_city311-db Creating 
+ Volume sys-public-api-calibration-94063-positive_city311-db Created 
+ Container sys-public-api-calibration-94063-positive-postgresql-1 Creating 
+ Container sys-public-api-calibration-94063-positive-postgresql-1 Created 
+ Container sys-public-api-calibration-94063-positive-application-1 Creating 
+ Container sys-public-api-calibration-94063-positive-application-1 Created 
+ Container sys-public-api-calibration-94063-positive-postgresql-1 Starting 
+ Container sys-public-api-calibration-94063-positive-postgresql-1 Started 
+ Container sys-public-api-calibration-94063-positive-postgresql-1 Waiting 
+ Container sys-public-api-calibration-94063-positive-postgresql-1 Healthy 
+ Container sys-public-api-calibration-94063-positive-application-1 Starting 
+ Container sys-public-api-calibration-94063-positive-application-1 Started 

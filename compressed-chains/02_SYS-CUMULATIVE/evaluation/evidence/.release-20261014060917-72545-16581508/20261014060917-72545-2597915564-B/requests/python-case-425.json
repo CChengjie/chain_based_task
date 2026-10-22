@@ -1,0 +1,75 @@
+{
+  "schema": "sys-python-case-bridge-v1",
+  "case_id": "SYS-LANGUAGE-FULL-PRECEDENCE",
+  "status": "fail",
+  "detail": "public preference update established a session",
+  "phase": "case_body",
+  "observations": [
+    {
+      "method": "GET",
+      "path": "/api/v1/public/vocabularies",
+      "status": 200,
+      "body_sha256": "42f869153f23c3ebba7731ecd63f9dbacd76dd02640c20d570af9c16f52ec363"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/public/vocabularies",
+      "status": 200,
+      "body_sha256": "42f869153f23c3ebba7731ecd63f9dbacd76dd02640c20d570af9c16f52ec363"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/preferences/language",
+      "status": 200,
+      "body_sha256": "cda2f189b88625a05b847def3ab8f72ebea69e7bfdcd11d7314dd3dbc60f4a1f"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/public/vocabularies",
+      "status": 200,
+      "body_sha256": "2e844ba9394528ddd0a1fdb717681c0de2e53afc93328ebf320ecd6045910dd9"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/session",
+      "status": 404,
+      "body_sha256": "e103365f3bb472a3da1b43c4d0f1cb94cc86fe7725e185e4d2a01c0732fdbd3f"
+    }
+  ],
+  "source_binding": {
+    "task_id": "02_SYS-CUMULATIVE",
+    "workorder_sha256": "cb8bd909a025ff50d5c146b3512d93939dfce76456d8ba390fd31568266213ce"
+  },
+  "implementation_sha256": {
+    "evaluate.py": "734a0f22410e551acb568ea8406e6a2715923aff116c8545ec57ea3cbd799335",
+    "identity_cases.py": "9e979df5d6c120d72c7fc06614e9c6f6d712c64e80d03491c2005d89feba505f",
+    "service_cases.py": "047a1dc29dfbfd76e33c340d7f392e92b89974788157d2c81a16f799b889e411",
+    "external_cases.py": "cfabb687954eeeb8e46b8ab385863d385b802ec0b6dbb052ed64e0f4259ebedf",
+    "ops_cases.py": "2e7ea858ff00265831139523ca4b2b6d69074c5497e96e4af59fef2bd99dcfe5",
+    "runtime_fixture.py": "f9821d713d0b8878e88e5051b93b9ae8cae9b6e4497147d21301de796046f017",
+    "cases.json": "67fb9f0bec6fa63fb05402f49615c547438fc87821f1be478a9e7582560e16d8",
+    "identity-cases.json": "df12ee69f6aa86c4d204b67d41b89914b8a0417a30370a58c7cf8105129c5e99",
+    "service-cases.json": "7d5b0ede6fc0b30ebd6dac734ed7e280c3610f46d58147d4a4b9c9baccd02ced",
+    "external-cases.json": "f3dfdb8f4a41f37f0eb6728a2b3fa54745364e97166e94fc61a5d7c44c81494b",
+    "ops-cases.json": "c546ced94cbf2838cf3c82a150fec6c2faebdfc5d070d69378ba12a6d0c31958"
+  },
+  "partial_scope": {
+    "14.1": "tested",
+    "14.2": "tested",
+    "14.3": "tested",
+    "14.4": "tested",
+    "14.5": "tested",
+    "14.5(a)": "tested",
+    "14.5(b)": "tested",
+    "14.5(c)": "tested",
+    "14.5(d)": "tested",
+    "14.6": "tested",
+    "14.6(a)": "tested",
+    "14.6(b)": "tested",
+    "14.6(c)": "tested",
+    "14.6(d)": "tested",
+    "14.7": "tested",
+    "14.8": "tested"
+  },
+  "complete_semantic_coverage_certified": false
+}

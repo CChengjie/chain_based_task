@@ -1,0 +1,94 @@
+{
+  "state": "product frozen; final controlled calibrations and evaluator receipt integration in progress",
+  "quick": "review/integrated-quick-20261014T165619",
+  "changes": [
+    {
+      "owner": "root",
+      "item": "publication runner CLI uses --context, not --context-json",
+      "file": "run.sh",
+      "integrated": true
+    },
+    {
+      "owner": "root",
+      "item": "database snapshot fixed-schema booleans must not be key-redacted before assertion",
+      "test": "tools/test_database_snapshot_observation.py (currently fails)",
+      "integrated": true
+    },
+    {
+      "owner": "root",
+      "item": "NOT_EVALUATED rows use redact_values + redact_dynamic, never sed redact",
+      "test": "tools/test_runtime_observations.py (nested predicate currently fails)",
+      "integrated": true
+    },
+    {
+      "owner": "root",
+      "item": "move cov90-sys-catalogue-fallback before every content mutation",
+      "integrated": true
+    },
+    {
+      "owner": "root",
+      "item": "integrate 24 vocabulary item-field checks; bind .fields to result-3",
+      "source": "review/public-foundation-staged-20261014/semantic_matrix.py",
+      "negative": "review/public-foundation-calibration-20261014",
+      "integrated": true
+    },
+    {
+      "owner": "root",
+      "item": "bind input-sources.json hash and validate supplied workorder/runtime/annexes; include inputs in pair supervisor freeze",
+      "source": "runtime/check_task_inputs.py; tools/test_task_inputs.py",
+      "integrated": true
+    },
+    {
+      "owner": "product",
+      "item": "OIDC trailing slash preserves literal issuer plus full protocol regression",
+      "source": "review/oidc-trailing-slash-20261014"
+    },
+    {
+      "owner": "product",
+      "item": "triage four current content/audit bridge failures, prepare semantic fixes in isolated copy"
+    },
+    {
+      "owner": "runner",
+      "item": "apply 56 configuration POSTGRES_PASSWORD secrecy checks + real mutant",
+      "source": "tools/extend_configuration_secrecy.py"
+    },
+    {
+      "owner": "runner",
+      "item": "add canonical matcher SHA binding to permit safely redacted public predicates"
+    },
+    {
+      "owner": "runner",
+      "item": "integrate long expiry success-code/adapter/deadline/sliding-time fixes and case update",
+      "source": "review/long-horizon-followup"
+    },
+    {
+      "owner": "dag",
+      "item": "integrate publication timestamps, complete403 field presence, prior history preservation after real calibrations",
+      "source": "review/publication-enhancement-staged-v2-20261014"
+    },
+    {
+      "owner": "root",
+      "item": "config-origin-root-slash.health uses exact status200 matcher, not invariant+status",
+      "integrated": true
+    },
+    {
+      "owner": "root",
+      "item": "staged semantic now covers every authenticated account EN/ES/VI preference; calibrate core account-write and separate invalid cookie/account mutation faults",
+      "negative": "review/account-language-calibration-20261014",
+      "integrated": true
+    }
+  ],
+  "required_next": [
+    "rebuild projection and hash bindings",
+    "run evaluator tests and product Go/race",
+    "validate-only",
+    "rerun integrated quick; no runtime/product mutations while it runs",
+    "assemble only supported certifiers",
+    "two full actual8h candidate evaluations"
+  ],
+  "pending_user": null,
+  "product_freeze": {
+    "sha256": "a314d15b3c95e4ebe343c0cbaedea11552767120278f6fe7683f84ae5539090f",
+    "path": "review/sys-product-combined-tests-20261014-receipt-boundary-final/frozen-tree.json"
+  }
+}

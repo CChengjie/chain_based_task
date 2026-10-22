@@ -29,9 +29,9 @@ type integrationBearerVerifier struct {
 
 func newIntegrationBearerVerifier(issuer, audience string, client *http.Client) *integrationBearerVerifier {
 	if client == nil {
-		client = &http.Client{Timeout: 5 * time.Second}
+		client = sysIdentityHTTPClient(sysIdentityConfiguration{OIDC: sysOIDCConfiguration{IssuerURL: issuer}})
 	}
-	return &integrationBearerVerifier{issuer: strings.TrimRight(issuer, "/"), audience: audience, client: client, now: time.Now}
+	return &integrationBearerVerifier{issuer: issuer, audience: audience, client: client, now: time.Now}
 }
 
 // verify returns a stable DATA error code on failure; callers own HTTP status
@@ -98,7 +98,7 @@ func (v *integrationBearerVerifier) verifyJWT(ctx context.Context, token string)
 }
 
 func (v *integrationBearerVerifier) signingKey(ctx context.Context, keyID string) (*rsa.PublicKey, error) {
-	discoveryURL := v.issuer + "/.well-known/openid-configuration"
+	discoveryURL := strings.TrimRight(v.issuer, "/") + "/.well-known/openid-configuration"
 	request, err := http.NewRequestWithContext(ctx, http.MethodGet, discoveryURL, nil)
 	if err != nil {
 		return nil, err

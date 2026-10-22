@@ -1,0 +1,62 @@
+{
+  "scope": "private credential registration, explicit product-output secrecy scanning, published-evidence redaction, request Authorization header binding",
+  "files": {
+    "runtime/secret_registry.py": "d3056faf3cf79793f3a9b0649940608c5e9db844c9663463a2a82d94c196e5fb",
+    "runtime/sentinel_scan.py": "0ae7e12ae71d42a594dd07073ab67ef4ee9203d9bbc0a9de6d9eb77843137e1c",
+    "run.sh": "5431ae1f25ace164555b0df909691edb61f484e9a48e8700d6b0acdbfaa8aa1d",
+    "tools/test_secret_registry.py": "fd601c7fbe3ec5feb08b8e64d51f7beb3afe603b713d5b0e6fa51a87595e985d",
+    "tools/test_http_secret_binding.py": "748acfac361b3436e488a6fd6b97ba3741ac62c4766eba28a0e91cc5ef07d228"
+  },
+  "regressions": {
+    "original_existing_suite": 22,
+    "expanded_scanner_before": {
+      "tests": 28,
+      "failures": 17,
+      "errors": 0
+    },
+    "http_adapter_before": {
+      "tests": 1,
+      "subcase_failures": 2
+    },
+    "multiple_rotation_issuance_before": "FAIL",
+    "focused_after": {
+      "tests": 33,
+      "status": "PASS",
+      "logs": [
+        "standard-representations-final.log",
+        "standard-http-final.log"
+      ]
+    },
+    "full_tools_after": {
+      "tests": 274,
+      "status": "FAIL",
+      "seconds": 4.764,
+      "note": "This intermediate run included root-owned mail probe red tests; root will run final integrated suite after DAG edits."
+    },
+    "json_header_normalization_before": "FAIL",
+    "standard_representations_before": {
+      "tests": 32,
+      "failures": 5
+    }
+  },
+  "cases": [
+    "escaped JSONL and pretty consecutive JSON documents",
+    "earlier duplicated nonsensitive members and discarded parent object values",
+    "decoded member names including slash and tilde",
+    "quoted Prometheus/text escapes including Unicode and Go ampersand spelling",
+    "duplicate request passwords and duplicate response credentials registered before scanning",
+    "short credentials in JSON Authorization, Cookie, proxy authorization and header arrays",
+    "ordinary short business values retain exact-field-only matching",
+    "single legal issuance pointer allowed; copies, streams, duplicates and multiple fresh rotation fields denied",
+    "public redaction handles structured streams and drops overwritten duplicates safely",
+    "actual http_request records sent Basic base64 and fixture Bearer in mode0600 request headers; local server leak detected and evidence redacted",
+    "standard form-urlencoded and RFC4180 CSV known-secret disclosure including JSON body envelopes",
+    "short form keys/CSV column names match only explicit credentials; ordinary columns preserved",
+    "standard representation public evidence is rescanned clean; original private raw evidence remains byte-identical"
+  ],
+  "limitations": [
+    "Only structured JSON, JSON/Prometheus quoted escapes, one standard form-urlencoded decoding layer and RFC4180 CSV are decoded; arbitrary encoding chains are not claimed.",
+    "No candidate or Contract certification results produced by this regression suite.",
+    "Executable source changed; earlier frozen evaluator calibrations are not reusable for the new hash."
+  ]
+}

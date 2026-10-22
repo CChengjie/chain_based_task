@@ -1,0 +1,201 @@
+{
+  "reason": "SYS 19.4 defines domain vocabularies but never adds keys to the inherited public vocabulary endpoint. That endpoint retains the exact eight FND keys. These assertions mandate an interface the work-order does not prescribe; business-value validation remains an explicit unverified observable until separately bound.",
+  "original_case": {
+    "id": "cov90-sys-vocabulary-rows",
+    "stage": "inherited-sys",
+    "applies_to": [
+      "candidate",
+      "B",
+      "ref"
+    ],
+    "steps": [
+      {
+        "op": "request",
+        "request": {
+          "method": "GET",
+          "path": "/api/v1/public/vocabularies"
+        },
+        "assertions": [
+          {
+            "id": "cov90.sys.vocab.actor_role",
+            "type": "json",
+            "contract": "invariant",
+            "hard": false,
+            "source": {
+              "kind": "json_response"
+            },
+            "matcher": {
+              "predicate": "[.vocabularies.actor_role[].value]==[\"service_agent\", \"supervisor\", \"department_manager\", \"platform_administrator\", \"workflow_designer\"]"
+            },
+            "rule": "02_SYS-CUMULATIVE 19.4,19.4[actor_role]: [.vocabularies.actor_role[].value]==[\"service_agent\", \"supervisor\", \"department_manager\", \"platform_administrator\", \"workflow_designer\"]",
+            "workorder_refs": [
+              {
+                "task_id": "02_SYS-CUMULATIVE",
+                "provisions": [
+                  "19.4",
+                  "19.4[actor_role]"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "cov90.sys.vocab.application_role",
+            "type": "json",
+            "contract": "invariant",
+            "hard": false,
+            "source": {
+              "kind": "json_response"
+            },
+            "matcher": {
+              "predicate": "[.vocabularies.application_role[].value]==[\"public_visitor\", \"constituent\", \"service_agent\", \"supervisor\", \"department_manager\", \"platform_administrator\", \"workflow_designer\", \"integration_client\"]"
+            },
+            "rule": "02_SYS-CUMULATIVE 19.4,19.4[application_role]: [.vocabularies.application_role[].value]==[\"public_visitor\", \"constituent\", \"service_agent\", \"supervisor\", \"department_manager\", \"platform_administrator\", \"workflow_designer\", \"integration_client\"]",
+            "workorder_refs": [
+              {
+                "task_id": "02_SYS-CUMULATIVE",
+                "provisions": [
+                  "19.4",
+                  "19.4[application_role]"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "cov90.sys.vocab.department_code",
+            "type": "json",
+            "contract": "invariant",
+            "hard": false,
+            "source": {
+              "kind": "json_response"
+            },
+            "matcher": {
+              "predicate": "[.vocabularies.department_code[].value]==[\"PUBLIC_WORKS\", \"STREETS\", \"SANITATION\", \"GENERAL_SERVICES\"]"
+            },
+            "rule": "02_SYS-CUMULATIVE 19.4,19.4[department_code]: [.vocabularies.department_code[].value]==[\"PUBLIC_WORKS\", \"STREETS\", \"SANITATION\", \"GENERAL_SERVICES\"]",
+            "workorder_refs": [
+              {
+                "task_id": "02_SYS-CUMULATIVE",
+                "provisions": [
+                  "19.4",
+                  "19.4[department_code]"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "cov90.sys.vocab.district_code",
+            "type": "json",
+            "contract": "invariant",
+            "hard": false,
+            "source": {
+              "kind": "json_response"
+            },
+            "matcher": {
+              "predicate": "[.vocabularies.district_code[].value]==[\"NORTH\", \"CENTRAL\", \"SOUTH\"]"
+            },
+            "rule": "02_SYS-CUMULATIVE 19.4,19.4[district_code]: [.vocabularies.district_code[].value]==[\"NORTH\", \"CENTRAL\", \"SOUTH\"]",
+            "workorder_refs": [
+              {
+                "task_id": "02_SYS-CUMULATIVE",
+                "provisions": [
+                  "19.4",
+                  "19.4[district_code]"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "cov90.sys.vocab.contact_category",
+            "type": "json",
+            "contract": "invariant",
+            "hard": false,
+            "source": {
+              "kind": "json_response"
+            },
+            "matcher": {
+              "predicate": "[.vocabularies.contact_category[].value]==[\"RESIDENT\", \"BUSINESS\", \"BUSINESS_OWNER\", \"VETERAN\", \"NEIGHBORHOOD_ASSOCIATION\", \"GOVERNMENT\", \"OTHER\"]"
+            },
+            "rule": "02_SYS-CUMULATIVE 19.4,19.4[contact_category]: [.vocabularies.contact_category[].value]==[\"RESIDENT\", \"BUSINESS\", \"BUSINESS_OWNER\", \"VETERAN\", \"NEIGHBORHOOD_ASSOCIATION\", \"GOVERNMENT\", \"OTHER\"]",
+            "workorder_refs": [
+              {
+                "task_id": "02_SYS-CUMULATIVE",
+                "provisions": [
+                  "19.4",
+                  "19.4[contact_category]"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "cov90.sys.vocab.audit_actor_type",
+            "type": "json",
+            "contract": "invariant",
+            "hard": false,
+            "source": {
+              "kind": "json_response"
+            },
+            "matcher": {
+              "predicate": "[.vocabularies.audit_actor_type[].value]==[\"constituent\", \"staff\", \"integration_client\", \"system\"]"
+            },
+            "rule": "02_SYS-CUMULATIVE 19.4,19.4[audit_actor_type]: [.vocabularies.audit_actor_type[].value]==[\"constituent\", \"staff\", \"integration_client\", \"system\"]",
+            "workorder_refs": [
+              {
+                "task_id": "02_SYS-CUMULATIVE",
+                "provisions": [
+                  "19.4",
+                  "19.4[audit_actor_type]"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "cov90.sys.vocab.integration_kind",
+            "type": "json",
+            "contract": "invariant",
+            "hard": false,
+            "source": {
+              "kind": "json_response"
+            },
+            "matcher": {
+              "predicate": "[.vocabularies.integration_kind[].value] as $actual | [\"CIVICWORKS\", \"MAPPING\", \"WORKFLOW_OAUTH\", \"MAIL\", \"IDENTITY\"] | all(.[]; . as $expected | $actual|index($expected)!=null)"
+            },
+            "rule": "02_SYS-CUMULATIVE 19.4,19.4[integration_kind]: [.vocabularies.integration_kind[].value] as $actual | [\"CIVICWORKS\", \"MAPPING\", \"WORKFLOW_OAUTH\", \"MAIL\", \"IDENTITY\"] | all(.[]; . as $expected | $actual|index($expected)!=null)",
+            "workorder_refs": [
+              {
+                "task_id": "02_SYS-CUMULATIVE",
+                "provisions": [
+                  "19.4",
+                  "19.4[integration_kind]"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "cov90.sys.vocab.identity_provider",
+            "type": "json",
+            "contract": "invariant",
+            "hard": false,
+            "source": {
+              "kind": "json_response"
+            },
+            "matcher": {
+              "predicate": "[.vocabularies.identity_provider[].value]==[\"oidc\", \"saml\"]"
+            },
+            "rule": "02_SYS-CUMULATIVE 19.4,19.4[identity_provider]: [.vocabularies.identity_provider[].value]==[\"oidc\", \"saml\"]",
+            "workorder_refs": [
+              {
+                "task_id": "02_SYS-CUMULATIVE",
+                "provisions": [
+                  "19.4",
+                  "19.4[identity_provider]"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "boundary": "specified behavior; supplemented observation matrix",
+    "supplement": "docs/evaluation-supplements/FND-SYS-EVAL-002.md"
+  }
+}

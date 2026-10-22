@@ -1,0 +1,4 @@
+{
+  "before": "if body.Language == \"\" {",
+  "after": "if body.Language == \"\" || (body.Language != \"EN\" && body.Language != \"ES\" && body.Language != \"VI\") { http.SetCookie(w, &http.Cookie{Name: \"city311_language\", Value: \"EN\", Path: \"/\"}) }; if body.Language == \"\" {"
+}

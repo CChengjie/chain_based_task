@@ -18,7 +18,7 @@ func sys04Actor(w http.ResponseWriter, r *http.Request, s *state, permission str
 		jsonResponse(w, http.StatusUnauthorized, map[string]string{"error": "UNAUTHENTICATED"})
 		return "", false
 	}
-	if actor != "platform-admin" && s.users[actor].ActorType != "platform_administrator" && !s.permitted(actor, permission) {
+	if !s.hasRole(actor, "platform_administrator") && !s.permitted(actor, permission) {
 		forbidden(w)
 		return "", false
 	}
@@ -208,11 +208,12 @@ func registerSYS04(s *state, mux *http.ServeMux) {
 			return
 		}
 		s.mu.Lock()
-		if _, ok := sys04Actor(w, r, s, "system.audit.read"); !ok {
+		actor, ok := sys04Actor(w, r, s, "system.audit.read")
+		if !ok {
 			s.mu.Unlock()
 			return
 		}
-		events := append([]auditEvent{}, s.audit...)
+		events := s.auditItems(actor, r)
 		s.mu.Unlock()
 		jsonResponse(w, 200, map[string]any{"events": events})
 	})

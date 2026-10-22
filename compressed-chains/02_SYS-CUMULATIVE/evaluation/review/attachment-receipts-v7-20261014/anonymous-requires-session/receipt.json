@@ -1,0 +1,64 @@
+{
+  "schema": "sys-attachment-receipts-v1",
+  "status": "FAIL",
+  "checks": [
+    {
+      "id": "anonymous.bearer",
+      "status": "FAIL",
+      "reason": "live receipt was rejected"
+    },
+    {
+      "id": "anonymous.authenticated-bearer",
+      "status": "PASS"
+    },
+    {
+      "id": "owner.same-account",
+      "status": "PASS"
+    },
+    {
+      "id": "owner.no-session",
+      "status": "PASS"
+    },
+    {
+      "id": "owner.other-account",
+      "status": "PASS"
+    },
+    {
+      "id": "unknown",
+      "status": "PASS"
+    },
+    {
+      "id": "after-restart.anonymous.bearer",
+      "status": "FAIL",
+      "reason": "live receipt was rejected"
+    },
+    {
+      "id": "after-restart.anonymous.authenticated-bearer",
+      "status": "PASS"
+    },
+    {
+      "id": "after-restart.owner.same-account",
+      "status": "PASS"
+    },
+    {
+      "id": "after-restart.owner.no-session",
+      "status": "PASS"
+    },
+    {
+      "id": "after-restart.owner.other-account",
+      "status": "PASS"
+    },
+    {
+      "id": "after-restart.unknown",
+      "status": "PASS"
+    }
+  ],
+  "declaration_sha256": "7e6ead617089b3c849f09d7473d562b9901ac51fea37d15a70cce6b28ca79462",
+  "coverage_gaps": [
+    {
+      "provision": "17.9",
+      "reason": "Quick module does not observe real one-hour expiry; long-horizon evidence is required."
+    }
+  ],
+  "adapter_boundary": "Same product origin, declared GET/POST with one JSON field, top-level metadata mapping and bounded denial codes; no redirects or candidate commands. Denial metadata disclosure binds to issued ID, random filename or declared expiry; generic size/type values alone are not identifying evidence."
+}

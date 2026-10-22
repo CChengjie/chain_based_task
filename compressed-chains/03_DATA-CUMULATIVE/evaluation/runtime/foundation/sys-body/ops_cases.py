@@ -11,12 +11,15 @@ from pathlib import Path
 
 from evaluate import Client, EPISODE, WORK_ORDER, check, command, locators, free_port
 
+CITY_RUNTIME = Path(__file__).resolve().parents[4] / "runtime/city-services.yml"
+
 INPUTS = ('APP_BASE_URL HTTP_ADDR DATABASE_URL LOG_LEVEL HTTP_METRICS HTTP_METRICS_NAME '
           'HTTP_METRICS_USERNAME HTTP_METRICS_PASSWORD SESSION_SECRET SEED_STAFF_PASSWORD '
           'MAIL_SMTP_ADDR MAIL_SMTP_USERNAME MAIL_SMTP_PASSWORD MAIL_SENDER OIDC_ISSUER_URL '
-          'OIDC_CLIENT_ID OIDC_CLIENT_SECRET SAML_METADATA_URL SAML_ENTITY_ID').split()
+          'OIDC_CLIENT_ID OIDC_CLIENT_SECRET SAML_METADATA_URL SAML_ENTITY_ID '
+          'GATEWAY_SINK_SECRET OAUTH_AUDIENCE EXPORT_PAGE_SIZE_DEFAULT').split()
 SECRET_INPUTS = ('DATABASE_URL HTTP_METRICS_USERNAME HTTP_METRICS_PASSWORD SESSION_SECRET SEED_STAFF_PASSWORD '
-                 'MAIL_SMTP_USERNAME MAIL_SMTP_PASSWORD OIDC_CLIENT_SECRET').split()
+                 'MAIL_SMTP_USERNAME MAIL_SMTP_PASSWORD OIDC_CLIENT_SECRET GATEWAY_SINK_SECRET').split()
 HERE = Path(__file__).resolve().parent
 OPS_CASE_IDS = {
     'SYS-OPS-DELIVERY-NOTES', 'SYS-OPS-COMPOSE-BOUNDARY', 'SYS-OPS-CONFIG-VALIDATION',
@@ -35,7 +38,7 @@ def _require(context, *keys):
 
 def _login(context, identifier='platform.admin', password=None):
     client = Client(context['client'].url)
-    password = password or context['env'].get('SEED_STAFF_PASSWORD', 'Sys-Local-Seed-2026!')
+    password = password or context['env']['SEED_STAFF_PASSWORD']
     status, body, _ = client.request('POST', '/api/v1/session', {'login_identifier': identifier, 'password': password})
     check(status == 200 and body.get('actor_id'), f'{identifier} login failed: {status}')
     return client, body
@@ -63,6 +66,26 @@ def _no_secret(text, context, extras=()):
           'observed output disclosed a stack trace or absolute server path')
 
 
+def _configuration_no_secret(record, context, invalid_value):
+    # Compose progress is evaluator control output. This obligation concerns
+    # the product startup diagnostic; ordinary logs have separate observations.
+    _no_secret(json.dumps(record), context)
+    if not invalid_value:
+        return
+    pending, values = [record], []
+    while pending:
+        value = pending.pop()
+        if isinstance(value, dict):
+            values.extend(value.keys())
+            pending.extend(value.values())
+        elif isinstance(value, list):
+            pending.extend(value)
+        else:
+            values.append(value if isinstance(value, str) else json.dumps(value))
+    check(not any(invalid_value in value if len(invalid_value) >= 8 else invalid_value == value
+                  for value in values), 'startup diagnostic disclosed the invalid input value')
+
+
 def _notes(context):
     import yaml
     path = Path(context['candidate']) / 'DELIVERY-NOTES.md'
@@ -82,25 +105,24 @@ def _notes(context):
     UniqueLoader.add_constructor(yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, mapping)
     data = yaml.load(blocks[0], Loader=UniqueLoader)
     check(isinstance(data, dict) and set(data) == {'launch_command', 'health_endpoint', 'migrations',
-          'configuration_inputs', 'test_command', 'seed_accounts', 'provision_evidence'}, 'delivery declaration keys differ')
+          'configuration_inputs', 'test_command', 'served_roots', 'provision_evidence'}, 'delivery declaration keys differ')
     check(data['health_endpoint'] == '/healthz', 'health endpoint mismatch')
     check(data['migrations'] in ('automatic_at_startup', 'documented_startup_step'), 'invalid migrations declaration')
     check(isinstance(data['configuration_inputs'], list) and len(data['configuration_inputs']) == len(INPUTS)
-          and set(data['configuration_inputs']) == set(INPUTS), 'configuration_inputs differs from 4.1')
+          and set(data['configuration_inputs']) == set(INPUTS), 'configuration_inputs differs from inherited active inputs plus DATA 3.1')
     for key in ('launch_command', 'test_command'):
         check(isinstance(data[key], str) and data[key].strip(), 'empty declared command: ' + key)
-    directory = json.loads((EPISODE / 'annexes/city-directory.json').read_text())
-    people = directory['staff'] + directory['constituents']
-    expected = {p['login_identifier']: set(p.get('roles', ['constituent'])) for p in people}
-    rows = data['seed_accounts']
-    check(isinstance(rows, list) and len(rows) == len(expected), 'seed account declaration count differs')
-    actual = {p['login_identifier']: set(p['roles']) for p in rows}
-    check(actual == expected, 'seed account roles differ from City directory')
-    found = locators(WORK_ORDER.read_text())
-    check(isinstance(data['provision_evidence'], list) and data['provision_evidence'], 'missing evidence list')
-    for row in data['provision_evidence']:
-        check(isinstance(row, dict) and isinstance(row.get('provisions'), list) and row['provisions'] and row.get('evidence'), 'invalid evidence row')
-        check(all(str(p) in found for p in row['provisions']), 'evidence references nonexistent provision')
+    check(isinstance(data['served_roots'], list) and sorted(data['served_roots']) == ['city311', 'documentation', 'gateway'], 'served_roots differs from DATA 8.3')
+    current_work_order = Path(__file__).resolve().parents[4] / 'R/work-order.md'
+    found = locators(current_work_order.read_text())
+    evidence = data['provision_evidence']
+    if isinstance(evidence, dict):
+        evidence = [evidence] if 'provisions' in evidence and 'evidence' in evidence else list(evidence.values())
+    check(isinstance(evidence, list) and evidence, 'missing evidence entries')
+    for row in evidence:
+        check(isinstance(row, dict) and row.get('provisions') and row.get('evidence'), 'invalid evidence row')
+        provisions = re.findall(r'\d+\.\d+(?:\([a-z]\))?', json.dumps(row['provisions']))
+        check(provisions and all(provision in found for provision in provisions), 'evidence references nonexistent DATA provision')
     context['ops_delivery_notes'] = data
 
 
@@ -132,7 +154,7 @@ def run_ops_case(case_id, context):
         invalid.update(APP_BASE_URL='http://user@city.example/?bad=1', HTTP_ADDR='host:65536',
                        DATABASE_URL='not-a-database-url', LOG_LEVEL='verbose', HTTP_METRICS='false',
                        SESSION_SECRET='too-short', MAIL_SMTP_ADDR='mail:0', MAIL_SENDER='mail@other.example',
-                       OIDC_ISSUER_URL='://bad', SAML_METADATA_URL='://bad')
+                       OIDC_ISSUER_URL='://bad', SAML_METADATA_URL='://bad', GATEWAY_SINK_SECRET='too-short', EXPORT_PAGE_SIZE_DEFAULT='0')
         evidence = []
         for key in INPUTS:
             values = list(dict.fromkeys(['', invalid[key]]))
@@ -152,7 +174,7 @@ def run_ops_case(case_id, context):
                 check(len(records) == 1 and all(records[0].get(k) == v for k, v in
                       {'level': 'error', 'component': 'bootstrap', 'event': 'config_invalid', 'input': key}.items()),
                       key + ' missing exact bootstrap diagnostic')
-                _no_secret(output, context, [value] if value else [])
+                _configuration_no_secret(records[0], context, value)
                 evidence.append({'input': key, 'variant': 'missing' if value == '' else 'malformed', 'exit': result.returncode})
         context['ops_config_evidence'] = evidence
     elif case_id == 'SYS-OPS-HEALTH-ERROR-METRICS':
@@ -329,7 +351,7 @@ def run_ops_case(case_id, context):
         for dependency in inspected[1:]:
             check(dependency['Created'] <= app['Created'], 'supplied City service was created after the product application')
         import yaml
-        supplied = yaml.safe_load((EPISODE / 'runtime/city-services.yml').read_text())['services']
+        supplied = yaml.safe_load(CITY_RUNTIME.read_text())['services']
         fixture = json.loads(command(context['services_compose'] + ['config', '--format', 'json'], env=context['env']))['services']
         for service in ('mail', 'identity'):
             check(fixture[service]['image'] == supplied[service]['image'], 'City fixture image differs from supplied runtime')
@@ -352,7 +374,7 @@ def run_ops_case(case_id, context):
             command(context['compose'] + ['run', '--no-deps', '-d', '--name', name,
                     '-p', f'127.0.0.1:{port}:8080', '-e', f'APP_BASE_URL=https://127.0.0.1:{port}', 'application'],
                     env=context['env'], timeout=90)
-            child_client = Client(f'http://127.0.0.1:{port}')
+            child_client = Client(f'http://127.0.0.1:{port}', request_origin=f'https://127.0.0.1:{port}')
             _healthy(dict(context, client=child_client))
             status, body, headers = child_client.request('POST', '/api/v1/session',
                 {'login_identifier': 'platform.admin', 'password': context['env']['SEED_STAFF_PASSWORD']})

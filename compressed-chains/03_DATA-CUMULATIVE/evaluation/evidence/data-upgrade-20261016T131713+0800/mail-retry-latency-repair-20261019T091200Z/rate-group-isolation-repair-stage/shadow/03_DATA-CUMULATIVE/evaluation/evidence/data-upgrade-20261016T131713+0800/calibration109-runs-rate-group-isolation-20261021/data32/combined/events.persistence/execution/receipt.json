@@ -1,0 +1,129 @@
+{
+  "schema": "data-behavior-probe-v1",
+  "group": "events",
+  "status": "FAIL",
+  "checks": [
+    {
+      "id": "events.completed",
+      "observable_id": "CONTROL",
+      "group": "events",
+      "status": "PASS",
+      "expected": "all predeclared group operations reached their completion boundary",
+      "actual": null
+    },
+    {
+      "id": "events.login.platform.admin",
+      "observable_id": "CONTROL",
+      "group": "events",
+      "status": "PASS",
+      "expected": "existing seed account establishes a session with valid Origin",
+      "actual": {
+        "status": 200
+      }
+    },
+    {
+      "id": "events.session.platform.admin",
+      "observable_id": "data-csrf-lifecycle.9-15",
+      "group": "events",
+      "status": "PASS",
+      "expected": "valid session projects a nonempty CSRF token",
+      "actual": {
+        "status": 200,
+        "csrf_present": true
+      }
+    },
+    {
+      "id": "events.committed-change",
+      "observable_id": "data-domain-event-atomicity.10-1",
+      "group": "events",
+      "status": "PASS",
+      "expected": "a committed model change appears after the previous tail",
+      "actual": null
+    },
+    {
+      "id": "events.stable-logical-ids",
+      "observable_id": "data-domain-event-representation.10-6",
+      "group": "events",
+      "status": "PASS",
+      "expected": "each returned event has a unique nonempty logical ID",
+      "actual": null
+    },
+    {
+      "id": "events.event-fields.1",
+      "observable_id": "data-domain-event-representation.10-3",
+      "group": "events",
+      "status": "PASS",
+      "expected": "event resource, kind, actor and instant are observable",
+      "actual": null
+    },
+    {
+      "id": "events.event-fields.2",
+      "observable_id": "data-domain-event-representation.10-4",
+      "group": "events",
+      "status": "PASS",
+      "expected": "event resource, kind, actor and instant are observable",
+      "actual": null
+    },
+    {
+      "id": "events.repeat-read",
+      "observable_id": "data-domain-event-representation.10-6",
+      "group": "events",
+      "status": "PASS",
+      "expected": "repeating a cursor returns the same logical events",
+      "actual": null
+    },
+    {
+      "id": "events.failed-write-no-event",
+      "observable_id": "data-domain-event-atomicity.10-5",
+      "group": "events",
+      "status": "PASS",
+      "expected": "a rejected stale write publishes no domain event",
+      "actual": null
+    },
+    {
+      "id": "events.restart-retains-log",
+      "observable_id": "data-domain-event-persistence.10-10",
+      "group": "events",
+      "status": "FAIL",
+      "expected": "all observed pre-restart events retain their identity, content and log order; old cursors resume without loss or repetition",
+      "actual": {
+        "before_records": 33,
+        "after_records": 0,
+        "before_pages": 5,
+        "after_pages": 0,
+        "resumed_records": null,
+        "before_sha256": "15f497ab4e11968353272615ab7548053cd5aea15a4a66f340f64ffe5aeeed2e",
+        "after_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "resumed_sha256": null,
+        "read_error": null
+      }
+    }
+  ],
+  "coverage_gaps": [
+    {
+      "group": "events",
+      "observable_ids": [
+        "data-domain-event-atomicity.10-2-a",
+        "data-domain-event-atomicity.10-2-b"
+      ],
+      "reason": "A database failure/crash at commit is not injected by this HTTP matrix; same-transaction append and precommit invisibility require the transaction probe/source evidence."
+    }
+  ],
+  "groups": {
+    "events": {
+      "completed": true,
+      "started_after_seconds": 0.0
+    }
+  },
+  "requests": 46,
+  "elapsed_seconds": 1.789,
+  "diagnostics": [],
+  "probe_sha256": "b338b0fa709982534be3ce34ee7c20cc908262539fce2e80d940f4db5e48f4a4",
+  "source_binding": {
+    "task_id": "03_DATA-CUMULATIVE",
+    "work_order_sha256": "2cfe4c4c81eb37b13e970ba295ae4fe7d167537135a1b4f62eb6509cd8abcdee",
+    "behavior_sha256": "19e5bacae9d9127940d90aeb8db6833a8da636d3d7935c20f3d1ee5d759fecf0",
+    "integration_boundary_sha256": "e61075ab677635071004b1db60ddbe38d3c7e318154605dc186aadd5c4bb39c1"
+  },
+  "scope": "Only listed executed checks are assessed. PARTIAL denotes explicit unobserved obligations; no Contract is certified by this receipt."
+}

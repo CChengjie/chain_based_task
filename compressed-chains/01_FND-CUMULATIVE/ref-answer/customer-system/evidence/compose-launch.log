@@ -1,0 +1,63 @@
+#1 [internal] load local bake definitions
+#1 reading from stdin 785B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 387B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/golang:1.23
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 60B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 DONE 0.0s
+
+#6 [source 1/5] FROM docker.io/library/golang:1.23@sha256:60deed95d3888cc5e4d9ff8a10c54e5edc008c6ae3fba6187be6fb592e19e8c0
+#6 resolve docker.io/library/golang:1.23@sha256:60deed95d3888cc5e4d9ff8a10c54e5edc008c6ae3fba6187be6fb592e19e8c0 0.0s done
+#6 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 681B done
+#5 DONE 0.0s
+
+#7 [build 1/1] RUN CGO_ENABLED=0 go build -trimpath -ldflags "-s -w -X main.buildVersion=C311-REF-FND" -o /city311 .
+#7 CACHED
+
+#8 [source 2/5] WORKDIR /src
+#8 CACHED
+
+#9 [source 3/5] COPY go.mod go.sum ./
+#9 CACHED
+
+#10 [source 4/5] RUN go mod download
+#10 CACHED
+
+#11 [source 5/5] COPY . .
+#11 CACHED
+
+#12 [stage-2 1/1] COPY --from=build /city311 /city311
+#12 CACHED
+
+#13 exporting to image
+#13 exporting layers done
+#13 exporting manifest sha256:35714e801c65145c18c87191a48ca69b66ca17fbb3e5ce2ab6a86bffd349f11d done
+#13 exporting config sha256:fdb30d1f43836750cace4c34980ef2246e0f11245a9741f7edebb5e4df51aff8 done
+#13 exporting attestation manifest sha256:2f45d0556169070a4f87c2018ad1815852b36ec628c64f5dbd37574cf568c3bc 0.0s done
+#13 exporting manifest list sha256:ceefc190276e62b9e0de2e509140c89cb5d3d8f7e7e24a4ab5f04df09f537e45 done
+#13 naming to docker.io/library/c311-fnd-w71si0ws-release-application:latest done
+#13 unpacking to docker.io/library/c311-fnd-w71si0ws-release-application:latest done
+#13 DONE 0.1s
+
+#14 resolving provenance for metadata file
+#14 DONE 0.0s
+ Image c311-fnd-w71si0ws-release-application Building 
+ Image c311-fnd-w71si0ws-release-application Built 
+ Container c311-fnd-w71si0ws-release-postgresql-1 Running 
+ Container c311-fnd-w71si0ws-release-application-1 Creating 
+ Container c311-fnd-w71si0ws-release-application-1 Created 
+ Container c311-fnd-w71si0ws-release-application-1 Starting 
+ Container c311-fnd-w71si0ws-release-application-1 Started 

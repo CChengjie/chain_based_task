@@ -1,0 +1,79 @@
+{
+  "schema": "full-acceptance-readonly-review-v1",
+  "recorded_at": "2026-10-14T14:08:19.760148+00:00",
+  "frozen_source_checks": {
+    "candidate_tree_sha256": "6417eacd5b8aadeeec1393e9bbc326d52320b77806ed1cd44f01f873777044f9",
+    "evaluator_tree_sha256": "e5ecba452f50cc4efc9b1248af10f1f744d67625be983912962969ba1e9a8163",
+    "candidate_matches_v7": true,
+    "evaluator_matches_v7": true,
+    "full_runner_sha256": "acbf4c79672b2113c3eef08d39ce65c51ce0e3d7ea0bf75a17900eedc0ea8e00",
+    "full_runner_matches_v7": true
+  },
+  "current_active_contracts": [],
+  "acceptance_field_compatibility": {
+    "summary_cases_are_assertion_rows": true,
+    "applicable_counts_match_quick_inventory": true,
+    "active_fields": [
+      "coverage",
+      "applicability",
+      "status",
+      "observed_status"
+    ],
+    "contract_counts_fields": [
+      "executed",
+      "passed"
+    ],
+    "lifetime_receipt": {
+      "schema": "sys-long-horizon-v1",
+      "path": "requests/sys-probe-*.json",
+      "required_status": "PASS",
+      "minimum_elapsed_seconds": 28800,
+      "producer_consumer_match": true
+    }
+  },
+  "quick_evidence": {
+    "path": "review/integrated-quick-v7-20261014/20261014130941-76974-2721826628-candidate",
+    "applicable_assertions": 1790,
+    "passed_assertions": 1790,
+    "failed_assertions": 0,
+    "status": "DIAGNOSTIC_NOT_FULL_EVIDENCE",
+    "diagnostic_original_status": "PASS",
+    "cleanup_status": 0,
+    "certifies_real_lifetimes": false
+  },
+  "launch_prerequisites": [
+    {
+      "id": "active-projection",
+      "status": "PENDING",
+      "reason": "Current 0 active cannot satisfy bool(active) in wrapper; merge only strictly validated proposals, refresh bindings and validate before starting the long pair."
+    },
+    {
+      "id": "freeze-final-projection",
+      "status": "PENDING",
+      "reason": "The two-run frozen-inputs snapshot must be created after projection/baseline refresh. No input changes during or between rounds."
+    }
+  ],
+  "determinate_runtime_schema_blockers": [],
+  "product_limitations": [
+    {
+      "provision": "16.26",
+      "kind": "known design failure window; not independently crash-injected",
+      "detail": "Process crash after SMTP acceptance but before durable result commit can lose the in-memory result and permit replay after restart. Same-process persistence failure duplicate was reproduced and repaired; do not claim distributed exactly-once from that test."
+    }
+  ],
+  "verification_gaps": [
+    {
+      "id": "real-lifetimes",
+      "detail": "v7 quick excludes six lifetime assertions. v4 setup-only receipts are historical, not current-source or elapsed-lifetime proof."
+    },
+    {
+      "id": "independent-obligations",
+      "detail": "Remaining partial/deferred observables and real City OIDC code redemption require distinct complete evidence. Passing the certified subset does not establish whole-work-order completion."
+    }
+  ],
+  "actions_performed": [
+    "Read existing source, freeze/preflight/quick/setup evidence.",
+    "Computed current hashes and compared original protected-file snapshot.",
+    "Wrote only new review files; no tests, Docker workloads, source/config edits or evidence rewrites."
+  ]
+}

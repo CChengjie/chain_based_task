@@ -14,19 +14,9 @@ import (
 	"time"
 )
 
-type sinkReceipt struct {
-	ReceiptID  string       `json:"receipt_id"`
-	SinkKey    string       `json:"sink_key"`
-	MessageID  *string      `json:"message_id"`
-	ReceivedAt string       `json:"received_at"`
-	Outcome    string       `json:"outcome"`
-	StatusCode int          `json:"status_code"`
-	Issue      *importIssue `json:"issue,omitempty"`
-}
-
 func init() { registrations = append(registrations, registerDATASink) }
 
-func registerDATASink(s *state, mux *http.ServeMux) {
+func registerDATASink(s *state, mux routeRegistrar) {
 	// DATA work-order 11.1-11.16: authenticate the exact bytes before parsing
 	// or retaining even a failed receipt.
 	mux.HandleFunc("/api/gateway/sink/", func(w http.ResponseWriter, r *http.Request) {
@@ -46,17 +36,17 @@ func registerDATASink(s *state, mux *http.ServeMux) {
 				apiError(w, http.StatusUnauthorized, "UNAUTHENTICATED", "authentication required", false)
 				return
 			}
-			if s.users[actor].ActorType != "platform_administrator" {
+			if !s.hasRole(actor, "platform_administrator") {
 				apiError(w, http.StatusForbidden, "FORBIDDEN", "administrator required", false)
 				return
 			}
-			items := make([]sinkReceipt, 0, len(s.sinkReceipts))
-			for _, receipt := range s.sinkReceipts {
+			rows := []map[string]any{}
+			for _, receipt := range s.data.Receipts {
 				if receipt.SinkKey == parts[0] {
-					items = append(items, receipt)
+					rows = append(rows, dataObject(receipt))
 				}
 			}
-			jsonResponse(w, http.StatusOK, map[string]any{"items": items})
+			serveDATAListLocked(w, r, s, "receipts", actor, rows)
 			return
 		}
 		if len(parts) != 1 {
@@ -66,8 +56,8 @@ func registerDATASink(s *state, mux *http.ServeMux) {
 		if !requireMethod(w, r, http.MethodPost) {
 			return
 		}
-		body, err := io.ReadAll(io.LimitReader(r.Body, (1<<20)+1))
-		if err != nil || len(body) > 1<<20 {
+		body, err := io.ReadAll(r.Body)
+		if err != nil {
 			apiError(w, http.StatusUnprocessableEntity, "VALIDATION_ERROR", "sink message too large", false)
 			return
 		}
@@ -96,7 +86,7 @@ func registerDATASink(s *state, mux *http.ServeMux) {
 		s.mu.Lock()
 		defer s.mu.Unlock()
 		if identity != nil {
-			for _, receipt := range s.sinkReceipts {
+			for _, receipt := range s.data.Receipts {
 				if receipt.SinkKey == parts[0] && receipt.MessageID != nil && *receipt.MessageID == messageID {
 					if receipt.Issue != nil {
 						jsonResponse(w, receipt.StatusCode, map[string]any{"error": "VALIDATION_ERROR", "errors": []importIssue{*receipt.Issue}})
@@ -117,7 +107,7 @@ func registerDATASink(s *state, mux *http.ServeMux) {
 		if issue != nil {
 			receipt.Outcome, receipt.StatusCode, receipt.Issue = "REJECTED", http.StatusUnprocessableEntity, issue
 		}
-		s.sinkReceipts = append(s.sinkReceipts, receipt)
+		s.data.Receipts = append(s.data.Receipts, receipt)
 		s.saveLocked()
 		if issue != nil {
 			jsonResponse(w, http.StatusUnprocessableEntity, map[string]any{"error": "VALIDATION_ERROR", "errors": []importIssue{*issue}})

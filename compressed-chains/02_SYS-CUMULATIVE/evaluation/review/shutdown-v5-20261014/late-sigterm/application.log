@@ -1,0 +1,73 @@
+postgresql-1  | The files belonging to this database system will be owned by user "postgres".
+postgresql-1  | This user must also own the server process.
+postgresql-1  | 
+postgresql-1  | The database cluster will be initialized with locale "en_US.utf8".
+postgresql-1  | The default database encoding has accordingly been set to "UTF8".
+postgresql-1  | The default text search configuration will be set to "english".
+postgresql-1  | 
+postgresql-1  | Data page checksums are disabled.
+postgresql-1  | 
+postgresql-1  | fixing permissions on existing directory /var/lib/postgresql/data ... ok
+postgresql-1  | creating subdirectories ... ok
+postgresql-1  | selecting dynamic shared memory implementation ... posix
+postgresql-1  | selecting default max_connections ... 100
+postgresql-1  | selecting default shared_buffers ... 128MB
+postgresql-1  | selecting default time zone ... UTC
+postgresql-1  | creating configuration files ... ok
+postgresql-1  | running bootstrap script ... ok
+postgresql-1  | sh: locale: not found
+postgresql-1  | 2026-10-14 12:32:51.511 UTC [36] WARNING:  no usable system locales were found
+postgresql-1  | performing post-bootstrap initialization ... ok
+postgresql-1  | initdb: warning: enabling "trust" authentication for local connections
+postgresql-1  | initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+postgresql-1  | syncing data to disk ... ok
+postgresql-1  | 
+postgresql-1  | 
+postgresql-1  | Success. You can now start the database server using:
+postgresql-1  | 
+postgresql-1  |     pg_ctl -D /var/lib/postgresql/data -l logfile start
+postgresql-1  | 
+postgresql-1  | waiting for server to start....2026-10-14 12:32:51.723 UTC [42] LOG:  starting PostgreSQL 16.15 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+postgresql-1  | 2026-10-14 12:32:51.724 UTC [42] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+postgresql-1  | 2026-10-14 12:32:51.726 UTC [45] LOG:  database system was shut down at 2026-10-14 12:32:51 UTC
+postgresql-1  | 2026-10-14 12:32:51.728 UTC [42] LOG:  database system is ready to accept connections
+postgresql-1  |  done
+postgresql-1  | server started
+postgresql-1  | CREATE DATABASE
+postgresql-1  | 
+postgresql-1  | 
+postgresql-1  | /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+postgresql-1  | 
+postgresql-1  | waiting for server to shut down....2026-10-14 12:32:51.843 UTC [42] LOG:  received fast shutdown request
+postgresql-1  | 2026-10-14 12:32:51.844 UTC [42] LOG:  aborting any active transactions
+postgresql-1  | 2026-10-14 12:32:51.845 UTC [42] LOG:  background worker "logical replication launcher" (PID 48) exited with exit code 1
+postgresql-1  | 2026-10-14 12:32:51.845 UTC [43] LOG:  shutting down
+postgresql-1  | 2026-10-14 12:32:51.845 UTC [43] LOG:  checkpoint starting: shutdown immediate
+postgresql-1  | 2026-10-14 12:32:51.867 UTC [43] LOG:  checkpoint complete: wrote 926 buffers (5.7%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.008 s, sync=0.012 s, total=0.023 s; sync files=301, longest=0.004 s, average=0.001 s; distance=4283 kB, estimate=4283 kB; lsn=0/1925D10, redo lsn=0/1925D10
+postgresql-1  | 2026-10-14 12:32:51.869 UTC [42] LOG:  database system is shut down
+postgresql-1  |  done
+postgresql-1  | server stopped
+postgresql-1  | 
+postgresql-1  | PostgreSQL init process complete; ready for start up.
+postgresql-1  | 
+application-1  | {"time":"2026-10-14T12:32:55.346911511Z","level":"info","msg":"request_completed","time":"2026-10-14T12:32:55Z","component":"http","event":"request_completed","request_id":"6366fa17abab68dd7408663f2b74aef6","method":"GET","path":"/healthz","status":200}
+application-1  | {"time":"2026-10-14T12:32:55.480890677Z","level":"info","msg":"request_completed","time":"2026-10-14T12:32:55Z","component":"http","event":"request_completed","request_id":"a7e9eb9409caf54cb98425eade4434cf","method":"POST","path":"/api/v1/session","status":200}
+application-1  | {"time":"2026-10-14T12:32:55.484593136Z","level":"info","msg":"request_completed","time":"2026-10-14T12:32:55Z","component":"http","event":"request_completed","request_id":"7fd0d9a28d6df0e92b07d1ed96cc3886","method":"GET","path":"/api/v1/account/profile","status":200}
+application-1  | {"time":"2026-10-14T12:32:55.487876427Z","level":"info","msg":"request_completed","time":"2026-10-14T12:32:55Z","component":"http","event":"request_completed","request_id":"5cd82821651093614eb5aec64540076a","method":"PATCH","path":"/api/v1/account/profile","status":200}
+application-1  | {"time":"2026-10-14T12:32:57.083726553Z","level":"info","msg":"request_completed","time":"2026-10-14T12:32:57Z","component":"http","event":"request_completed","request_id":"0d0fc5f156f140889296918f350a55b0","method":"GET","path":"/healthz","status":200}
+application-1  | {"time":"2026-10-14T12:32:57.483277595Z","level":"info","msg":"request_completed","time":"2026-10-14T12:32:57Z","component":"http","event":"request_completed","request_id":"9916b3891d9afe84e306c95207e5ae0b","method":"PATCH","path":"/api/v1/preferences/language","status":200}
+application-1  | {"time":"2026-10-14T12:32:57.853028303Z","level":"info","msg":"request_completed","time":"2026-10-14T12:32:57Z","component":"http","event":"request_completed","request_id":"a691cf2e60528eb36b6930d724ac6a9c","method":"GET","path":"/healthz","status":200}
+application-1  | {"time":"2026-10-14T12:33:11.078767587Z","level":"info","msg":"request_completed","time":"2026-10-14T12:33:11Z","component":"http","event":"request_completed","request_id":"bd6ddaa01bfb4ae0662b573bf3647f8c","method":"GET","path":"/healthz","status":200}
+application-1  | {"time":"2026-10-14T12:33:11.544541587Z","level":"info","msg":"request_completed","time":"2026-10-14T12:33:11Z","component":"http","event":"request_completed","request_id":"ecf06f6ce2518e3e0e978cdb4f66fa29","method":"GET","path":"/healthz","status":200}
+application-1  | {"time":"2026-10-14T12:33:14.678725797Z","level":"info","msg":"request_completed","time":"2026-10-14T12:33:14Z","component":"http","event":"request_completed","request_id":"7013d522014a8757ba3e071a670fdc59","method":"PATCH","path":"/api/v1/preferences/language","status":503}
+application-1  | {"time":"2026-10-14T12:33:14.686899672Z","level":"info","msg":"request_completed","time":"2026-10-14T12:33:14Z","component":"http","event":"request_completed","request_id":"410aa5e1b5976760d14a37021c88be55","method":"GET","path":"/healthz","status":200}
+application-1  | {"time":"2026-10-14T12:33:25.851973719Z","level":"info","msg":"request_completed","time":"2026-10-14T12:33:25Z","component":"http","event":"request_completed","request_id":"9ff66f9c70356b7a13a7e23381c7e4f7","method":"GET","path":"/healthz","status":200}
+application-1  | {"time":"2026-10-14T12:33:25.856806636Z","level":"info","msg":"request_completed","time":"2026-10-14T12:33:25Z","component":"http","event":"request_completed","request_id":"151c7544a9a03526e5ac44f4633febec","method":"PATCH","path":"/api/v1/account/profile","status":200}
+postgresql-1   | 2026-10-14 12:32:51.955 UTC [1] LOG:  starting PostgreSQL 16.15 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+postgresql-1   | 2026-10-14 12:32:51.955 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+postgresql-1   | 2026-10-14 12:32:51.955 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+postgresql-1   | 2026-10-14 12:32:51.957 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+postgresql-1   | 2026-10-14 12:32:51.960 UTC [58] LOG:  database system was shut down at 2026-10-14 12:32:51 UTC
+postgresql-1   | 2026-10-14 12:32:51.963 UTC [1] LOG:  database system is ready to accept connections
+postgresql-1   | 2026-10-14 12:33:14.681 UTC [202] ERROR:  canceling statement due to user request
+postgresql-1   | 2026-10-14 12:33:14.681 UTC [202] STATEMENT:  INSERT INTO sys_accounts (id,payload) VALUES($1,$2) ON CONFLICT(id) DO UPDATE SET payload=EXCLUDED.payload WHERE sys_accounts.payload IS DISTINCT FROM EXCLUDED.payload

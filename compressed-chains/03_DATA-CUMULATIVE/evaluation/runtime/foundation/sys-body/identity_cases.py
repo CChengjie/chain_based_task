@@ -235,8 +235,11 @@ def case_profile_editable_fields(client, context):
     readonly = client.request("PATCH", "/api/v1/account/profile", {
         "login_identifier": "profile-fields-changed",
     })
-    _error(readonly, 422, "VALIDATION_ERROR")
-    _field(readonly, "/login_identifier", "READ_ONLY")
+    _check(200 <= readonly[0] < 300 or 400 <= readonly[0] < 500,
+           "read-only update did not complete or reject as an input operation")
+    unchanged = client.request("GET", "/api/v1/account/profile")
+    _check(unchanged[0] == 200 and unchanged[1].get("login_identifier") == before[1].get("login_identifier"),
+           "profile update changed the login identifier")
 
 
 
@@ -326,7 +329,9 @@ def case_profile_retains_omitted(client, context):
     after = client.request("GET", "/api/v1/account/profile")[1]
     _check(after["display_name"] == "Only display changes", "supplied display name not stored")
     for key, value in before.items():
-        if key != "display_name":
+        # DATA mutations advance server-owned resource metadata. SYS 6.11
+        # retains omitted editable values, not the preceding commit metadata.
+        if key not in ("display_name", "version", "updated_at"):
             _check(after.get(key) == value, f"omitted profile field changed: {key}")
 
 
@@ -426,7 +431,7 @@ def case_identity_configuration_concurrency(client, context):
     original = client.request("GET", "/api/v1/admin/identity")[1]
     version = original["version"]
     body = {"oidc": {"enabled": not original["oidc"]["enabled"]}}
-    _error(client.request("PATCH", "/api/v1/admin/identity", body), 428, "EXPECTED_VERSION_REQUIRED")
+    _error(_headers_request(client, "PATCH", "/api/v1/admin/identity", body), 428, "EXPECTED_VERSION_REQUIRED")
     _check(client.request("GET", "/api/v1/admin/identity")[1] == original,
            "missing expected version changed identity configuration")
     stale = _headers_request(client, "PATCH", "/api/v1/admin/identity", body,
@@ -528,15 +533,18 @@ def case_account_observable_invariants(client, context):
         _check(client.request("GET", "/api/v1/account/profile")[1].get("preferred_language") == language,
                "supported preferred language did not persist")
     before = client.request("GET", "/api/v1/account/profile")[1]
+    prior_projection = client.request("GET", "/api/v1/session")[1]
     for field, value in (("actor_id", "attacker-selected-id"), ("actor_type", "staff"),
                          ("application_roles", ["platform_administrator"]),
                          ("verified_email", "other@resident.example"), ("email", "other@resident.example")):
         denied = client.request("PATCH", "/api/v1/account/profile", {field: value})
-        _check(denied[0] in (400, 403, 422), f"noneditable account field accepted: {field}")
+        _check(200 <= denied[0] < 300 or 400 <= denied[0] < 500, f"noneditable account field did not complete or reject: {field}")
         _check(client.request("GET", "/api/v1/account/profile")[1] == before,
                f"noneditable field {field} changed account")
-        _check(client.request("GET", "/api/v1/session")[1].get("actor_id") == actor,
-               "attempted field injection changed actor identifier")
+        projected = client.request("GET", "/api/v1/session")[1]
+        for key in ("actor_id", "application_roles", "department_codes", "district_codes", "capabilities"):
+            _check(projected.get(key) == prior_projection.get(key),
+                   "attempted field injection changed current account authority")
 
 
 def case_public_and_constituent_boundaries(client, context):
@@ -711,21 +719,38 @@ def case_identity_integrations_read(client, context):
     integrations = client.request("GET", "/api/v1/admin/integrations")
     _check(integrations[0] == 200, f"integration listing failed: {integrations}")
     items = integrations[1].get("items", [])
-    _check(len(items) == 2 and {item.get("kind") for item in items} == {"MAIL", "IDENTITY"},
-           "expected exactly MAIL and IDENTITY integration records")
+
+    def check_integration(value, identifier=None, kind=None):
+        _check(isinstance(value, dict), "integration read is not an object")
+        _check(isinstance(value.get("integration_id"), str) and value["integration_id"],
+               "missing integration identifier")
+        _check(value.get("kind") in ("MAIL", "IDENTITY"), "invalid integration kind")
+        _check("connection_status" in value and "configuration" in value, "missing integration projection")
+        if identifier is not None:
+            _check(value["integration_id"] == identifier and value["kind"] == kind,
+                   "direct integration read identifies a different record")
+        _no_secrets(value)
+
+    _check(isinstance(items, list) and len(items) == 2, "expected exactly two integration records")
     for item in items:
-        identifier = item.get("integration_id")
-        _check(isinstance(identifier, str) and identifier, "missing integration identifier")
+        check_integration(item)
+    _check({item["kind"] for item in items} == {"MAIL", "IDENTITY"}
+           and len({item["integration_id"] for item in items}) == 2,
+           "expected exactly MAIL and IDENTITY integration records")
+    _no_secrets(integrations[1])
+    for item in items:
+        identifier = item["integration_id"]
         read = client.request("GET", "/api/v1/admin/integrations/" + identifier)
-        _check(read[0] == 200 and read[1] == item, "list/direct integration read mismatch")
-        _check("connection_status" in item and "configuration" in item, "missing integration projection")
-        _no_secrets(read[1])
+        _check(read[0] == 200, "direct integration read failed")
+        # DATA may add resource revisions to a direct read; connection status
+        # is sampled live. SYS 12.8 requires each read, not object equality.
+        check_integration(read[1], identifier, item["kind"])
         rotated = client.request("POST", "/api/v1/admin/integrations/" + identifier + "/rotate", {})
         _check(200 <= rotated[0] < 300, f"rotation failed: {rotated}")
         later = client.request("GET", "/api/v1/admin/integrations/" + identifier)
         _check(later[0] == 200, "post-rotation read failed")
-        _no_secrets(later[1])
-        credential = rotated[1].get("credential")
+        check_integration(later[1], identifier, item["kind"])
+        credential = rotated[1].get("credential") if isinstance(rotated[1], dict) else None
         if credential:
             _check(credential not in json.dumps(later[1]), "later read disclosed rotated credential")
     _error(client.request("GET", "/api/v1/admin/integrations/nonexistent-" + secrets.token_hex(5)),
@@ -756,7 +781,7 @@ CASES = [
      "expect": "authenticated constituent receives FORBIDDEN for identity and integration administration"},
     {"id": "SYS-PROFILE-EDITABLE-FIELDS", "contract": "relational",
      "provisions": {"6.10": "partial", "6.11": "partial", "6.12": "tested", "6.13": "tested"},
-     "expect": "editable profile fields persist while login_identifier returns READ_ONLY"},
+     "expect": "editable profile fields persist while login_identifier remains unchanged; rejection code is not specified"},
 ]
 
 

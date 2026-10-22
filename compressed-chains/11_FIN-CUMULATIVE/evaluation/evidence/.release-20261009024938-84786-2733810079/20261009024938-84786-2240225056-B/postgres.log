@@ -1,0 +1,152 @@
+The files belonging to this database system will be owned by user "postgres".
+This user must also own the server process.
+
+The database cluster will be initialized with locale "en_US.utf8".
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+fixing permissions on existing directory /var/lib/postgresql/data ... ok
+creating subdirectories ... ok
+selecting dynamic shared memory implementation ... posix
+selecting default max_connections ... 100
+selecting default shared_buffers ... 128MB
+selecting default time zone ... UTC
+creating configuration files ... ok
+running bootstrap script ... ok
+sh: locale: not found
+2026-10-09 02:50:31.364 UTC [34] WARNING:  no usable system locales were found
+performing post-bootstrap initialization ... ok
+syncing data to disk ... ok
+
+initdb: warning: enabling "trust" authentication for local connections
+initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+
+Success. You can now start the database server using:
+
+    pg_ctl -D /var/lib/postgresql/data -l logfile start
+
+waiting for server to start....2026-10-09 02:50:31.776 UTC [40] LOG:  starting PostgreSQL 16.15 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+2026-10-09 02:50:31.778 UTC [40] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-10-09 02:50:31.782 UTC [43] LOG:  database system was shut down at 2026-10-09 02:50:31 UTC
+2026-10-09 02:50:31.786 UTC [40] LOG:  database system is ready to accept connections
+ done
+server started
+CREATE DATABASE
+
+
+/usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+
+waiting for server to shut down....2026-10-09 02:50:31.907 UTC [40] LOG:  received fast shutdown request
+2026-10-09 02:50:31.908 UTC [40] LOG:  aborting any active transactions
+2026-10-09 02:50:31.911 UTC [40] LOG:  background worker "logical replication launcher" (PID 46) exited with exit code 1
+2026-10-09 02:50:31.911 UTC [41] LOG:  shutting down
+2026-10-09 02:50:31.913 UTC [41] LOG:  checkpoint starting: shutdown immediate
+2026-10-09 02:50:31.949 UTC [41] LOG:  checkpoint complete: wrote 926 buffers (5.7%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.008 s, sync=0.022 s, total=0.038 s; sync files=301, longest=0.004 s, average=0.001 s; distance=4283 kB, estimate=4283 kB; lsn=0/1925D10, redo lsn=0/1925D10
+2026-10-09 02:50:31.952 UTC [40] LOG:  database system is shut down
+ done
+server stopped
+
+PostgreSQL init process complete; ready for start up.
+
+2026-10-09 02:50:32.025 UTC [1] LOG:  starting PostgreSQL 16.15 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+2026-10-09 02:50:32.025 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-10-09 02:50:32.025 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-10-09 02:50:32.028 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-10-09 02:50:32.031 UTC [56] LOG:  database system was shut down at 2026-10-09 02:50:31 UTC
+2026-10-09 02:50:32.034 UTC [1] LOG:  database system is ready to accept connections
+2026-10-09 02:50:34.635 UTC [68] ERROR:  relation "sys_state" does not exist at character 21
+2026-10-09 02:50:34.635 UTC [68] STATEMENT:  SELECT payload FROM sys_state WHERE id = 1
+2026-10-09 02:55:32.038 UTC [54] LOG:  checkpoint starting: time
+2026-10-09 02:55:55.921 UTC [54] LOG:  checkpoint complete: wrote 237 buffers (1.4%); 1 WAL file(s) added, 0 removed, 0 recycled; write=23.867 s, sync=0.005 s, total=23.884 s; sync files=70, longest=0.001 s, average=0.001 s; distance=4233 kB, estimate=4233 kB; lsn=0/1D97CA8, redo lsn=0/1D48330
+2026-10-09 02:56:05.208 UTC [1] LOG:  received fast shutdown request
+2026-10-09 02:56:05.210 UTC [1] LOG:  aborting any active transactions
+2026-10-09 02:56:05.210 UTC [815] FATAL:  terminating connection due to administrator command
+2026-10-09 02:56:05.214 UTC [1] LOG:  background worker "logical replication launcher" (PID 59) exited with exit code 1
+2026-10-09 02:56:05.215 UTC [54] LOG:  shutting down
+2026-10-09 02:56:05.217 UTC [54] LOG:  checkpoint starting: shutdown immediate
+2026-10-09 02:56:05.227 UTC [54] LOG:  checkpoint complete: wrote 109 buffers (0.7%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.003 s, sync=0.004 s, total=0.012 s; sync files=10, longest=0.002 s, average=0.001 s; distance=462 kB, estimate=3856 kB; lsn=0/1DBBDF8, redo lsn=0/1DBBDF8
+2026-10-09 02:56:05.230 UTC [1] LOG:  database system is shut down
+
+PostgreSQL Database directory appears to contain a database; Skipping initialization
+
+2026-10-09 02:56:10.812 UTC [1] LOG:  starting PostgreSQL 16.15 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+2026-10-09 02:56:10.813 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-10-09 02:56:10.813 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-10-09 02:56:10.815 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-10-09 02:56:10.820 UTC [29] LOG:  database system was shut down at 2026-10-09 02:56:05 UTC
+2026-10-09 02:56:10.824 UTC [1] LOG:  database system is ready to accept connections
+2026-10-09 02:56:15.863 UTC [68] FATAL:  password authentication failed for user "city311"
+2026-10-09 02:56:15.863 UTC [68] DETAIL:  Connection matched file "/var/lib/postgresql/data/pg_hba.conf" line 128: "host all all all scram-sha-256"
+2026-10-09 03:01:10.777 UTC [27] LOG:  checkpoint starting: time
+2026-10-09 03:03:19.214 UTC [1] LOG:  received fast shutdown request
+2026-10-09 03:03:19.216 UTC [1] LOG:  aborting any active transactions
+2026-10-09 03:03:19.216 UTC [1094] FATAL:  terminating connection due to administrator command
+2026-10-09 03:03:19.218 UTC [1] LOG:  background worker "logical replication launcher" (PID 32) exited with exit code 1
+2026-10-09 03:03:19.228 UTC [27] LOG:  checkpoint complete: wrote 2208 buffers (13.5%); 0 WAL file(s) added, 0 removed, 9 recycled; write=128.443 s, sync=0.002 s, total=128.451 s; sync files=13, longest=0.001 s, average=0.001 s; distance=138853 kB, estimate=138853 kB; lsn=0/141C4DB8, redo lsn=0/A5555C8
+2026-10-09 03:03:19.228 UTC [27] LOG:  shutting down
+2026-10-09 03:03:19.228 UTC [27] LOG:  checkpoint starting: shutdown immediate
+2026-10-09 03:03:19.405 UTC [27] LOG:  checkpoint complete: wrote 6666 buffers (40.7%); 0 WAL file(s) added, 0 removed, 10 recycled; write=0.157 s, sync=0.013 s, total=0.178 s; sync files=10, longest=0.012 s, average=0.002 s; distance=160190 kB, estimate=160190 kB; lsn=0/141C4E30, redo lsn=0/141C4E30
+2026-10-09 03:03:19.415 UTC [1] LOG:  database system is shut down
+
+PostgreSQL Database directory appears to contain a database; Skipping initialization
+
+2026-10-09 03:03:19.782 UTC [1] LOG:  starting PostgreSQL 16.15 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+2026-10-09 03:03:19.783 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-10-09 03:03:19.783 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-10-09 03:03:19.785 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-10-09 03:03:19.789 UTC [29] LOG:  database system was shut down at 2026-10-09 03:03:19 UTC
+2026-10-09 03:03:19.793 UTC [1] LOG:  database system is ready to accept connections
+2026-10-09 03:08:19.861 UTC [27] LOG:  checkpoint starting: time
+2026-10-09 03:12:22.011 UTC [27] LOG:  checkpoint complete: wrote 2401 buffers (14.7%); 0 WAL file(s) added, 3 removed, 7 recycled; write=242.130 s, sync=0.002 s, total=242.151 s; sync files=12, longest=0.001 s, average=0.001 s; distance=172859 kB, estimate=172859 kB; lsn=0/2EC7B000, redo lsn=0/1EA93A98
+2026-10-09 03:13:19.049 UTC [27] LOG:  checkpoint starting: time
+2026-10-09 03:17:49.130 UTC [27] LOG:  checkpoint complete: wrote 3196 buffers (19.5%); 0 WAL file(s) added, 0 removed, 20 recycled; write=270.022 s, sync=0.005 s, total=270.082 s; sync files=11, longest=0.002 s, average=0.001 s; distance=321676 kB, estimate=321676 kB; lsn=0/38E66F30, redo lsn=0/324B6D18
+2026-10-09 03:18:19.148 UTC [27] LOG:  checkpoint starting: time
+2026-10-09 03:18:27.253 UTC [1] LOG:  received fast shutdown request
+2026-10-09 03:18:27.254 UTC [1] LOG:  aborting any active transactions
+2026-10-09 03:18:27.255 UTC [2149] FATAL:  terminating connection due to administrator command
+2026-10-09 03:18:27.261 UTC [1] LOG:  background worker "logical replication launcher" (PID 32) exited with exit code 1
+2026-10-09 03:18:27.327 UTC [27] LOG:  checkpoint complete: wrote 2297 buffers (14.0%); 0 WAL file(s) added, 0 removed, 7 recycled; write=8.166 s, sync=0.003 s, total=8.180 s; sync files=11, longest=0.002 s, average=0.001 s; distance=115826 kB, estimate=301091 kB; lsn=0/398AD3C0, redo lsn=0/395D37B8
+2026-10-09 03:18:27.327 UTC [27] LOG:  shutting down
+2026-10-09 03:18:27.328 UTC [27] LOG:  checkpoint starting: shutdown immediate
+2026-10-09 03:18:27.335 UTC [27] LOG:  checkpoint complete: wrote 5 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.002 s, sync=0.002 s, total=0.008 s; sync files=3, longest=0.002 s, average=0.001 s; distance=2919 kB, estimate=271274 kB; lsn=0/398AD438, redo lsn=0/398AD438
+2026-10-09 03:18:27.350 UTC [1] LOG:  database system is shut down
+
+PostgreSQL Database directory appears to contain a database; Skipping initialization
+
+2026-10-09 03:18:28.314 UTC [1] LOG:  starting PostgreSQL 16.15 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+2026-10-09 03:18:28.314 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-10-09 03:18:28.315 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-10-09 03:18:28.320 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-10-09 03:18:28.326 UTC [28] LOG:  database system was shut down at 2026-10-09 03:18:27 UTC
+2026-10-09 03:18:28.332 UTC [1] LOG:  database system is ready to accept connections
+2026-10-09 03:23:28.366 UTC [26] LOG:  checkpoint starting: time
+2026-10-09 03:27:46.087 UTC [26] LOG:  checkpoint complete: wrote 2892 buffers (17.7%); 0 WAL file(s) added, 9 removed, 10 recycled; write=257.651 s, sync=0.005 s, total=257.722 s; sync files=12, longest=0.002 s, average=0.001 s; distance=308777 kB, estimate=308777 kB; lsn=0/6A179CB8, redo lsn=0/4C637850
+2026-10-09 03:28:12.909 UTC [26] LOG:  checkpoint starting: wal
+2026-10-09 03:31:56.598 UTC [26] LOG:  checkpoint complete: wrote 7695 buffers (47.0%); 0 WAL file(s) added, 0 removed, 33 recycled; write=223.642 s, sync=0.004 s, total=223.689 s; sync files=10, longest=0.003 s, average=0.001 s; distance=534671 kB, estimate=534671 kB; lsn=0/8ABD0798, redo lsn=0/6D05B700
+2026-10-09 03:32:23.094 UTC [26] LOG:  checkpoint starting: wal
+2026-10-09 03:34:24.602 UTC [26] LOG:  checkpoint complete: wrote 4719 buffers (28.8%); 0 WAL file(s) added, 0 removed, 33 recycled; write=121.395 s, sync=0.085 s, total=121.508 s; sync files=10, longest=0.079 s, average=0.009 s; distance=540648 kB, estimate=540648 kB; lsn=0/ABC466C0, redo lsn=0/8E055970
+2026-10-09 03:34:36.759 UTC [26] LOG:  checkpoint starting: wal
+2026-10-09 03:37:34.665 UTC [26] LOG:  checkpoint complete: wrote 3561 buffers (21.7%); 0 WAL file(s) added, 0 removed, 33 recycled; write=177.877 s, sync=0.002 s, total=177.906 s; sync files=10, longest=0.001 s, average=0.001 s; distance=540714 kB, estimate=540714 kB; lsn=0/CCC04598, redo lsn=0/AF060308
+2026-10-09 03:37:53.427 UTC [26] LOG:  checkpoint starting: wal
+2026-10-09 03:39:50.854 UTC [26] LOG:  checkpoint complete: wrote 1087 buffers (6.6%); 0 WAL file(s) added, 0 removed, 33 recycled; write=117.399 s, sync=0.002 s, total=117.428 s; sync files=18, longest=0.002 s, average=0.001 s; distance=540291 kB, estimate=540672 kB; lsn=0/DC6E7D08, redo lsn=0/D0000F98
+2026-10-09 03:39:50.854 UTC [26] LOG:  checkpoint starting: immediate force wait
+2026-10-09 03:39:51.079 UTC [26] LOG:  checkpoint complete: wrote 11639 buffers (71.0%); 0 WAL file(s) added, 0 removed, 12 recycled; write=0.200 s, sync=0.020 s, total=0.225 s; sync files=44, longest=0.018 s, average=0.001 s; distance=203675 kB, estimate=506972 kB; lsn=0/DC6E7DB8, redo lsn=0/DC6E7D80
+2026-10-09 03:40:41.320 UTC [1] LOG:  received fast shutdown request
+2026-10-09 03:40:41.321 UTC [1] LOG:  aborting any active transactions
+2026-10-09 03:40:41.321 UTC [3518] FATAL:  terminating connection due to administrator command
+2026-10-09 03:40:41.323 UTC [1] LOG:  background worker "logical replication launcher" (PID 31) exited with exit code 1
+2026-10-09 03:40:41.325 UTC [26] LOG:  shutting down
+2026-10-09 03:40:41.325 UTC [26] LOG:  checkpoint starting: shutdown immediate
+2026-10-09 03:40:41.523 UTC [26] LOG:  checkpoint complete: wrote 14318 buffers (87.4%); 0 WAL file(s) added, 1 removed, 4 recycled; write=0.172 s, sync=0.021 s, total=0.199 s; sync files=15, longest=0.020 s, average=0.002 s; distance=87333 kB, estimate=465008 kB; lsn=0/E1C311A8, redo lsn=0/E1C311A8
+2026-10-09 03:40:41.532 UTC [1] LOG:  database system is shut down
+
+PostgreSQL Database directory appears to contain a database; Skipping initialization
+
+2026-10-09 03:40:41.821 UTC [1] LOG:  starting PostgreSQL 16.15 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+2026-10-09 03:40:41.821 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-10-09 03:40:41.821 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-10-09 03:40:41.822 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-10-09 03:40:41.824 UTC [29] LOG:  database system was shut down at 2026-10-09 03:40:41 UTC
+2026-10-09 03:40:41.826 UTC [1] LOG:  database system is ready to accept connections

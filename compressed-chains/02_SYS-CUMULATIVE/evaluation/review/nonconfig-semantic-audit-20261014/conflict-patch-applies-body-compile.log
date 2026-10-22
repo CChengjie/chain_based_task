@@ -1,0 +1,46 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 642B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/golang:1.23-alpine
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [build 1/6] FROM docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f
+#4 resolve docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 105.85kB 0.0s done
+#5 DONE 0.0s
+
+#6 [build 2/6] WORKDIR /src
+#6 CACHED
+
+#7 [build 3/6] COPY go.mod go.sum ./
+#7 CACHED
+
+#8 [build 4/6] RUN --mount=type=cache,target=/go/pkg/mod go mod download
+#8 CACHED
+
+#9 [build 5/6] COPY . .
+#9 DONE 0.1s
+
+#10 [build 6/6] RUN --mount=type=cache,target=/go/pkg/mod --mount=type=cache,target=/root/.cache/go-build CGO_ENABLED=0 go build -trimpath -ldflags="-s -w -X main.buildVersion=city311-development" -o /out/c311-ref-stage ./cmd/app
+#10 DONE 0.7s
+
+#11 exporting to image
+#11 exporting layers
+#11 exporting layers 0.2s done
+#11 exporting manifest sha256:26ea177b718748376500d5b724039720ecfb46aa4de63ed7d774144c33c7fbae done
+#11 exporting config sha256:86093d1d4d97178fb5fbaeec86a6122f63124545867abb8be732c37373d1400c done
+#11 exporting attestation manifest sha256:c1cb6585b0cd78554897fbc17dc216c9803b901275d7a9f8910b910e48b2ca33 done
+#11 exporting manifest list sha256:86339b1f14eb62f863d2d6be21b7bfc7891052f96205905efdeee447fc4db213 done
+#11 naming to docker.io/library/sys-owned-mutation-compile:93830 done
+#11 unpacking to docker.io/library/sys-owned-mutation-compile:93830 0.1s done
+#11 DONE 0.5s

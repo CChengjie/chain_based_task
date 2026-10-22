@@ -1,0 +1,3687 @@
+{
+  "operations": [
+    {
+      "authentication_mode": "public",
+      "method": "GET",
+      "path": "/",
+      "rate_limited": false,
+      "request": {
+        "headers": [],
+        "media_type": null,
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "public",
+      "method": "GET",
+      "path": "/api/docs",
+      "rate_limited": false,
+      "request": {
+        "headers": [],
+        "media_type": null,
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "session",
+      "authorization": "platform_administrator",
+      "method": "GET",
+      "path": "/api/gateway/events",
+      "rate_limited": false,
+      "request": {
+        "headers": [],
+        "media_type": null,
+        "query": [
+          "page_size",
+          "page_token",
+          "filter",
+          "sort"
+        ]
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "fields": [
+          "items",
+          "next_page_token",
+          "total_count",
+          "applied_filters",
+          "sort"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "session",
+      "authorization": "platform_administrator",
+      "method": "GET",
+      "path": "/api/gateway/models",
+      "rate_limited": false,
+      "request": {
+        "headers": [],
+        "media_type": null,
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "fields": [
+          "items"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "session",
+      "authorization": "platform_administrator",
+      "method": "GET",
+      "path": "/api/gateway/routes",
+      "rate_limited": false,
+      "request": {
+        "headers": [],
+        "media_type": null,
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "fields": [
+          "items"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "signature",
+      "method": "POST",
+      "path": "/api/gateway/sink/{sink_key}",
+      "rate_limited": false,
+      "request": {
+        "fields": {
+          "export_entity": "string",
+          "generated_at": "RFC3339 instant",
+          "message_id": "string",
+          "row_count": "nonnegative integer"
+        },
+        "headers": [
+          "X-Sink-Signature",
+          "X-Sink-Timestamp"
+        ],
+        "media_type": "application/json",
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "fields": [
+          "message_id"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503,
+        202
+      ]
+    },
+    {
+      "authentication_mode": "session",
+      "authorization": "platform_administrator",
+      "method": "GET",
+      "path": "/api/gateway/sink/{sink_key}/messages",
+      "rate_limited": false,
+      "request": {
+        "headers": [],
+        "media_type": null,
+        "query": [
+          "page_size",
+          "page_token",
+          "filter",
+          "sort"
+        ]
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "fields": [
+          "items",
+          "next_page_token",
+          "total_count",
+          "applied_filters",
+          "sort"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "session",
+      "authorization": "effective account roles and scope",
+      "method": "POST",
+      "path": "/api/v1/account/login-identifier",
+      "rate_limited": false,
+      "request": {
+        "headers": [
+          "X-CSRF-Token",
+          "If-Match"
+        ],
+        "media_type": "application/json",
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503,
+        409,
+        428
+      ]
+    },
+    {
+      "authentication_mode": "session",
+      "authorization": "effective account roles and scope",
+      "method": "POST",
+      "path": "/api/v1/account/password",
+      "rate_limited": false,
+      "request": {
+        "headers": [
+          "X-CSRF-Token"
+        ],
+        "media_type": "application/json",
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "session",
+      "authorization": "effective account roles and scope",
+      "method": "GET",
+      "path": "/api/v1/account/profile",
+      "rate_limited": false,
+      "request": {
+        "headers": [],
+        "media_type": null,
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "session",
+      "authorization": "effective account roles and scope",
+      "method": "PATCH",
+      "path": "/api/v1/account/profile",
+      "rate_limited": false,
+      "request": {
+        "headers": [
+          "X-CSRF-Token",
+          "If-Match"
+        ],
+        "media_type": "application/json",
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503,
+        409,
+        428
+      ]
+    },
+    {
+      "authentication_mode": "public",
+      "method": "POST",
+      "path": "/api/v1/accounts",
+      "rate_limited": false,
+      "request": {
+        "headers": [],
+        "media_type": "application/json",
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503,
+        202
+      ]
+    },
+    {
+      "authentication_mode": "session",
+      "authorization": "platform_administrator",
+      "method": "GET",
+      "path": "/api/v1/admin/accounts",
+      "rate_limited": false,
+      "request": {
+        "headers": [],
+        "media_type": null,
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "session",
+      "authorization": "platform_administrator",
+      "method": "GET",
+      "path": "/api/v1/admin/accounts/{id}",
+      "rate_limited": false,
+      "request": {
+        "headers": [],
+        "media_type": null,
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "session",
+      "authorization": "platform_administrator",
+      "method": "PATCH",
+      "path": "/api/v1/admin/accounts/{id}",
+      "rate_limited": false,
+      "request": {
+        "headers": [
+          "X-CSRF-Token",
+          "If-Match"
+        ],
+        "media_type": "application/json",
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503,
+        409,
+        428
+      ]
+    },
+    {
+      "authentication_mode": "session",
+      "authorization": "platform_administrator",
+      "method": "GET",
+      "path": "/api/v1/admin/branding",
+      "rate_limited": false,
+      "request": {
+        "headers": [],
+        "media_type": null,
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "session",
+      "authorization": "platform_administrator",
+      "method": "PATCH",
+      "path": "/api/v1/admin/branding",
+      "rate_limited": false,
+      "request": {
+        "headers": [
+          "X-CSRF-Token",
+          "If-Match"
+        ],
+        "media_type": "application/json",
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503,
+        409,
+        428
+      ]
+    },
+    {
+      "authentication_mode": "session",
+      "authorization": "platform_administrator",
+      "method": "GET",
+      "path": "/api/v1/admin/branding/preview",
+      "rate_limited": false,
+      "request": {
+        "headers": [],
+        "media_type": null,
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "session",
+      "authorization": "platform_administrator",
+      "method": "POST",
+      "path": "/api/v1/admin/branding/publish",
+      "rate_limited": false,
+      "request": {
+        "headers": [
+          "X-CSRF-Token",
+          "If-Match"
+        ],
+        "media_type": "application/json",
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503,
+        409,
+        428
+      ]
+    },
+    {
+      "authentication_mode": "session",
+      "authorization": "platform_administrator",
+      "method": "POST",
+      "path": "/api/v1/admin/branding/rollback",
+      "rate_limited": false,
+      "request": {
+        "headers": [
+          "X-CSRF-Token",
+          "If-Match"
+        ],
+        "media_type": "application/json",
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503,
+        409,
+        428
+      ]
+    },
+    {
+      "authentication_mode": "session",
+      "authorization": "platform_administrator",
+      "method": "GET",
+      "path": "/api/v1/admin/branding/versions",
+      "rate_limited": false,
+      "request": {
+        "headers": [],
+        "media_type": null,
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "session",
+      "authorization": "platform_administrator",
+      "method": "GET",
+      "path": "/api/v1/admin/content",
+      "rate_limited": false,
+      "request": {
+        "headers": [],
+        "media_type": null,
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "session",
+      "authorization": "platform_administrator",
+      "method": "GET",
+      "path": "/api/v1/admin/content/{key}",
+      "rate_limited": false,
+      "request": {
+        "headers": [],
+        "media_type": null,
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "session",
+      "authorization": "platform_administrator",
+      "method": "PATCH",
+      "path": "/api/v1/admin/content/{key}",
+      "rate_limited": false,
+      "request": {
+        "headers": [
+          "X-CSRF-Token",
+          "If-Match"
+        ],
+        "media_type": "application/json",
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503,
+        409,
+        428
+      ]
+    },
+    {
+      "authentication_mode": "session",
+      "authorization": "platform_administrator",
+      "method": "GET",
+      "path": "/api/v1/admin/content/{key}/preview",
+      "rate_limited": false,
+      "request": {
+        "headers": [],
+        "media_type": null,
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "session",
+      "authorization": "platform_administrator",
+      "method": "POST",
+      "path": "/api/v1/admin/content/{key}/publish",
+      "rate_limited": false,
+      "request": {
+        "headers": [
+          "X-CSRF-Token",
+          "If-Match"
+        ],
+        "media_type": "application/json",
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503,
+        409,
+        428
+      ]
+    },
+    {
+      "authentication_mode": "session",
+      "authorization": "platform_administrator",
+      "method": "POST",
+      "path": "/api/v1/admin/content/{key}/rollback",
+      "rate_limited": false,
+      "request": {
+        "headers": [
+          "X-CSRF-Token",
+          "If-Match"
+        ],
+        "media_type": "application/json",
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503,
+        409,
+        428
+      ]
+    },
+    {
+      "authentication_mode": "session",
+      "authorization": "platform_administrator",
+      "method": "GET",
+      "path": "/api/v1/admin/content/{key}/versions",
+      "rate_limited": false,
+      "request": {
+        "headers": [],
+        "media_type": null,
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "session",
+      "authorization": "platform_administrator",
+      "method": "GET",
+      "path": "/api/v1/admin/help/{key}",
+      "rate_limited": false,
+      "request": {
+        "headers": [],
+        "media_type": null,
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "session",
+      "authorization": "platform_administrator",
+      "method": "PATCH",
+      "path": "/api/v1/admin/help/{key}",
+      "rate_limited": false,
+      "request": {
+        "headers": [
+          "X-CSRF-Token",
+          "If-Match"
+        ],
+        "media_type": "application/json",
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503,
+        409,
+        428
+      ]
+    },
+    {
+      "authentication_mode": "session",
+      "authorization": "platform_administrator",
+      "method": "GET",
+      "path": "/api/v1/admin/help/{key}/preview",
+      "rate_limited": false,
+      "request": {
+        "headers": [],
+        "media_type": null,
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "session",
+      "authorization": "platform_administrator",
+      "method": "POST",
+      "path": "/api/v1/admin/help/{key}/publish",
+      "rate_limited": false,
+      "request": {
+        "headers": [
+          "X-CSRF-Token",
+          "If-Match"
+        ],
+        "media_type": "application/json",
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503,
+        409,
+        428
+      ]
+    },
+    {
+      "authentication_mode": "session",
+      "authorization": "platform_administrator",
+      "method": "POST",
+      "path": "/api/v1/admin/help/{key}/rollback",
+      "rate_limited": false,
+      "request": {
+        "headers": [
+          "X-CSRF-Token",
+          "If-Match"
+        ],
+        "media_type": "application/json",
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503,
+        409,
+        428
+      ]
+    },
+    {
+      "authentication_mode": "session",
+      "authorization": "platform_administrator",
+      "method": "GET",
+      "path": "/api/v1/admin/help/{key}/versions",
+      "rate_limited": false,
+      "request": {
+        "headers": [],
+        "media_type": null,
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "session",
+      "authorization": "platform_administrator",
+      "method": "GET",
+      "path": "/api/v1/admin/identity",
+      "rate_limited": false,
+      "request": {
+        "headers": [],
+        "media_type": null,
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "session",
+      "authorization": "platform_administrator",
+      "method": "PATCH",
+      "path": "/api/v1/admin/identity",
+      "rate_limited": false,
+      "request": {
+        "headers": [
+          "X-CSRF-Token",
+          "If-Match"
+        ],
+        "media_type": "application/json",
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503,
+        409,
+        428
+      ]
+    },
+    {
+      "authentication_mode": "session",
+      "authorization": "platform_administrator",
+      "method": "GET",
+      "path": "/api/v1/admin/imports",
+      "rate_limited": false,
+      "request": {
+        "headers": [],
+        "media_type": null,
+        "query": [
+          "page_size",
+          "page_token",
+          "filter",
+          "sort"
+        ]
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "fields": [
+          "items",
+          "next_page_token",
+          "total_count",
+          "applied_filters",
+          "sort"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "session",
+      "authorization": "platform_administrator",
+      "method": "POST",
+      "path": "/api/v1/admin/imports",
+      "rate_limited": false,
+      "request": {
+        "fields": {
+          "model": "resident_account",
+          "records": "array of resident records; maximum 10000"
+        },
+        "headers": [
+          "X-CSRF-Token",
+          "If-Match"
+        ],
+        "media_type": "application/json",
+        "query": [
+          "page_size",
+          "page_token",
+          "filter",
+          "sort"
+        ]
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "fields": [
+          "items",
+          "next_page_token",
+          "total_count",
+          "applied_filters",
+          "sort"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503,
+        202,
+        409,
+        428
+      ]
+    },
+    {
+      "authentication_mode": "session",
+      "authorization": "platform_administrator",
+      "method": "GET",
+      "path": "/api/v1/admin/integration-clients",
+      "rate_limited": false,
+      "request": {
+        "headers": [],
+        "media_type": null,
+        "query": [
+          "page_size",
+          "page_token",
+          "filter",
+          "sort"
+        ]
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "fields": [
+          "items",
+          "next_page_token",
+          "total_count",
+          "applied_filters",
+          "sort"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "session",
+      "authorization": "platform_administrator",
+      "method": "POST",
+      "path": "/api/v1/admin/integration-clients/{client_id}/reinstate",
+      "rate_limited": false,
+      "request": {
+        "headers": [
+          "X-CSRF-Token",
+          "If-Match"
+        ],
+        "media_type": "application/json",
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503,
+        409,
+        428
+      ]
+    },
+    {
+      "authentication_mode": "session",
+      "authorization": "platform_administrator",
+      "method": "POST",
+      "path": "/api/v1/admin/integration-clients/{client_id}/revoke",
+      "rate_limited": false,
+      "request": {
+        "headers": [
+          "X-CSRF-Token",
+          "If-Match"
+        ],
+        "media_type": "application/json",
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503,
+        409,
+        428
+      ]
+    },
+    {
+      "authentication_mode": "session",
+      "authorization": "platform_administrator",
+      "method": "GET",
+      "path": "/api/v1/admin/integrations",
+      "rate_limited": false,
+      "request": {
+        "headers": [],
+        "media_type": null,
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "session",
+      "authorization": "platform_administrator",
+      "method": "GET",
+      "path": "/api/v1/admin/integrations/{id}",
+      "rate_limited": false,
+      "request": {
+        "headers": [],
+        "media_type": null,
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "session",
+      "authorization": "platform_administrator",
+      "method": "POST",
+      "path": "/api/v1/admin/integrations/{integration_id}/rotate",
+      "rate_limited": false,
+      "request": {
+        "headers": [
+          "X-CSRF-Token",
+          "If-Match"
+        ],
+        "media_type": "application/json",
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503,
+        409,
+        428
+      ]
+    },
+    {
+      "authentication_mode": "session",
+      "authorization": "effective account roles and scope",
+      "method": "GET",
+      "path": "/api/v1/attachments/{id}",
+      "rate_limited": false,
+      "request": {
+        "headers": [],
+        "media_type": null,
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "public",
+      "method": "POST",
+      "path": "/api/v1/auth/account-link/confirm",
+      "rate_limited": false,
+      "request": {
+        "headers": [],
+        "media_type": "application/json",
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "public",
+      "method": "POST",
+      "path": "/api/v1/auth/account-link/decline",
+      "rate_limited": false,
+      "request": {
+        "headers": [],
+        "media_type": "application/json",
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "session",
+      "authorization": "effective account roles and scope",
+      "method": "GET",
+      "path": "/api/v1/auth/federation/config",
+      "rate_limited": false,
+      "request": {
+        "headers": [],
+        "media_type": null,
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "public",
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "rate_limited": false,
+      "request": {
+        "headers": [],
+        "media_type": "application/json",
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "session",
+      "authorization": "effective account roles and scope",
+      "method": "POST",
+      "path": "/api/v1/auth/logout",
+      "rate_limited": false,
+      "request": {
+        "headers": [
+          "X-CSRF-Token"
+        ],
+        "media_type": "application/json",
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "public",
+      "method": "GET",
+      "path": "/api/v1/auth/oidc/callback",
+      "rate_limited": false,
+      "request": {
+        "headers": [],
+        "media_type": null,
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503,
+        302,
+        303
+      ]
+    },
+    {
+      "authentication_mode": "public",
+      "method": "GET",
+      "path": "/api/v1/auth/oidc/start",
+      "rate_limited": false,
+      "request": {
+        "headers": [],
+        "media_type": null,
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503,
+        302,
+        303
+      ]
+    },
+    {
+      "authentication_mode": "public",
+      "method": "POST",
+      "path": "/api/v1/auth/password-reset/confirm",
+      "rate_limited": false,
+      "request": {
+        "headers": [],
+        "media_type": "application/json",
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "public",
+      "method": "POST",
+      "path": "/api/v1/auth/password-reset/request",
+      "rate_limited": false,
+      "request": {
+        "headers": [],
+        "media_type": "application/json",
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "session",
+      "authorization": "effective account roles and scope",
+      "method": "POST",
+      "path": "/api/v1/auth/password/change",
+      "rate_limited": false,
+      "request": {
+        "headers": [
+          "X-CSRF-Token"
+        ],
+        "media_type": "application/json",
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "public",
+      "method": "POST",
+      "path": "/api/v1/auth/password/reset/confirm",
+      "rate_limited": false,
+      "request": {
+        "headers": [],
+        "media_type": "application/json",
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "public",
+      "method": "POST",
+      "path": "/api/v1/auth/password/reset/request",
+      "rate_limited": false,
+      "request": {
+        "headers": [],
+        "media_type": "application/json",
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "public",
+      "method": "GET",
+      "path": "/api/v1/auth/saml/callback",
+      "rate_limited": false,
+      "request": {
+        "headers": [],
+        "media_type": null,
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503,
+        302,
+        303
+      ]
+    },
+    {
+      "authentication_mode": "public",
+      "method": "GET",
+      "path": "/api/v1/auth/saml/start",
+      "rate_limited": false,
+      "request": {
+        "headers": [],
+        "media_type": null,
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503,
+        302,
+        303
+      ]
+    },
+    {
+      "authentication_mode": "session",
+      "authorization": "effective account roles and scope",
+      "method": "GET",
+      "path": "/api/v1/auth/session",
+      "rate_limited": false,
+      "request": {
+        "headers": [],
+        "media_type": null,
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "session",
+      "authorization": "effective account roles and scope",
+      "method": "POST",
+      "path": "/api/v1/build/codegen",
+      "rate_limited": false,
+      "request": {
+        "headers": [
+          "X-CSRF-Token"
+        ],
+        "media_type": "application/json",
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "bearer",
+      "method": "GET",
+      "path": "/api/v1/export/{entity}",
+      "rate_limited": true,
+      "request": {
+        "headers": [],
+        "media_type": null,
+        "query": [
+          "page_size",
+          "page_token",
+          "updated_since"
+        ]
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "fields": [
+          "items",
+          "next_page_token",
+          "generated_at"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503,
+        429
+      ]
+    },
+    {
+      "authentication_mode": "public",
+      "method": "GET",
+      "path": "/api/v1/locale/catalogue",
+      "rate_limited": false,
+      "request": {
+        "headers": [],
+        "media_type": null,
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "public",
+      "method": "GET",
+      "path": "/api/v1/locale/message",
+      "rate_limited": false,
+      "request": {
+        "headers": [],
+        "media_type": null,
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "session",
+      "authorization": "effective account roles and scope",
+      "method": "GET",
+      "path": "/api/v1/operations/{operation_id}",
+      "rate_limited": false,
+      "request": {
+        "headers": [],
+        "media_type": null,
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "fields": [
+          "operation_id",
+          "kind",
+          "status",
+          "progress",
+          "result",
+          "error",
+          "created_at",
+          "updated_at"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "public",
+      "method": "POST",
+      "path": "/api/v1/portal/attachments",
+      "rate_limited": false,
+      "request": {
+        "headers": [],
+        "media_type": "application/json",
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "public",
+      "method": "POST",
+      "path": "/api/v1/portal/attachments/resolve",
+      "rate_limited": false,
+      "request": {
+        "headers": [],
+        "media_type": "application/json",
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "public",
+      "method": "PATCH",
+      "path": "/api/v1/preferences/language",
+      "rate_limited": false,
+      "request": {
+        "headers": [],
+        "media_type": "application/json",
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "public",
+      "method": "GET",
+      "path": "/api/v1/public/branding",
+      "rate_limited": false,
+      "request": {
+        "headers": [],
+        "media_type": null,
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "public",
+      "method": "GET",
+      "path": "/api/v1/public/content/{key}",
+      "rate_limited": false,
+      "request": {
+        "headers": [],
+        "media_type": null,
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "public",
+      "method": "GET",
+      "path": "/api/v1/public/help/{id}",
+      "rate_limited": false,
+      "request": {
+        "headers": [],
+        "media_type": null,
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "public",
+      "method": "GET",
+      "path": "/api/v1/public/help/{key}",
+      "rate_limited": false,
+      "request": {
+        "headers": [],
+        "media_type": null,
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "public",
+      "method": "GET",
+      "path": "/api/v1/public/vocabularies",
+      "rate_limited": false,
+      "request": {
+        "headers": [],
+        "media_type": null,
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "public",
+      "method": "GET",
+      "path": "/api/v1/runtime/config/check",
+      "rate_limited": false,
+      "request": {
+        "headers": [],
+        "media_type": null,
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "public",
+      "method": "GET",
+      "path": "/api/v1/runtime/error",
+      "rate_limited": false,
+      "request": {
+        "headers": [],
+        "media_type": null,
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "session",
+      "authorization": "effective account roles and scope",
+      "method": "POST",
+      "path": "/api/v1/runtime/sentinel",
+      "rate_limited": false,
+      "request": {
+        "headers": [
+          "X-CSRF-Token"
+        ],
+        "media_type": "application/json",
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "session",
+      "authorization": "effective account roles and scope",
+      "method": "GET",
+      "path": "/api/v1/runtime/sentinel/status",
+      "rate_limited": false,
+      "request": {
+        "headers": [],
+        "media_type": null,
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "session",
+      "authorization": "effective account roles and scope",
+      "method": "GET",
+      "path": "/api/v1/scim/v2/Users",
+      "rate_limited": false,
+      "request": {
+        "headers": [],
+        "media_type": null,
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "session",
+      "authorization": "effective account roles and scope",
+      "method": "GET",
+      "path": "/api/v1/session",
+      "rate_limited": false,
+      "request": {
+        "fields": {},
+        "headers": [],
+        "media_type": null,
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "fields": [
+          "actor_id",
+          "display_name",
+          "application_roles",
+          "department_codes",
+          "district_codes",
+          "capabilities",
+          "csrf_token"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "public",
+      "method": "POST",
+      "path": "/api/v1/session",
+      "rate_limited": false,
+      "request": {
+        "fields": {
+          "login_identifier": "string",
+          "password": "string"
+        },
+        "headers": [],
+        "media_type": "application/json",
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "fields": [
+          "actor_id",
+          "display_name",
+          "application_roles",
+          "department_codes",
+          "district_codes",
+          "capabilities"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "session",
+      "authorization": "effective account roles and scope",
+      "method": "DELETE",
+      "path": "/api/v1/session",
+      "rate_limited": false,
+      "request": {
+        "fields": {},
+        "headers": [
+          "X-CSRF-Token"
+        ],
+        "media_type": null,
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "fields": [
+          "actor_id",
+          "display_name",
+          "application_roles",
+          "department_codes",
+          "district_codes",
+          "capabilities"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "session",
+      "authorization": "effective account roles and scope",
+      "method": "GET",
+      "path": "/api/v1/staff/audit-events",
+      "rate_limited": false,
+      "request": {
+        "headers": [],
+        "media_type": null,
+        "query": [
+          "page_size",
+          "page_token",
+          "filter",
+          "sort"
+        ]
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "fields": [
+          "items",
+          "next_page_token",
+          "total_count",
+          "applied_filters",
+          "sort"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "session",
+      "authorization": "effective account roles and scope",
+      "method": "GET",
+      "path": "/api/v1/staff/audit-events/{id}",
+      "rate_limited": false,
+      "request": {
+        "headers": [],
+        "media_type": null,
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "session",
+      "authorization": "effective account roles and scope",
+      "method": "POST",
+      "path": "/api/v1/staff/audit-events/export",
+      "rate_limited": false,
+      "request": {
+        "headers": [
+          "X-CSRF-Token"
+        ],
+        "media_type": "application/json",
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "text/csv; charset=utf-8"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "session",
+      "authorization": "effective account roles and scope",
+      "method": "POST",
+      "path": "/api/v1/staff/contact-email-export",
+      "rate_limited": false,
+      "request": {
+        "headers": [
+          "X-CSRF-Token"
+        ],
+        "media_type": "application/json",
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "text/csv; charset=utf-8"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "session",
+      "authorization": "effective account roles and scope",
+      "method": "POST",
+      "path": "/api/v1/staff/mail",
+      "rate_limited": false,
+      "request": {
+        "headers": [
+          "X-CSRF-Token"
+        ],
+        "media_type": "application/json",
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503,
+        202
+      ]
+    },
+    {
+      "authentication_mode": "session",
+      "authorization": "effective account roles and scope",
+      "method": "GET",
+      "path": "/api/v1/staff/mail/{id}",
+      "rate_limited": false,
+      "request": {
+        "headers": [],
+        "media_type": null,
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "session",
+      "authorization": "effective account roles and scope",
+      "method": "POST",
+      "path": "/api/v1/staff/mail/preview",
+      "rate_limited": false,
+      "request": {
+        "headers": [
+          "X-CSRF-Token"
+        ],
+        "media_type": "application/json",
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "session",
+      "authorization": "effective account roles and scope",
+      "method": "POST",
+      "path": "/api/v1/store/migrations",
+      "rate_limited": false,
+      "request": {
+        "headers": [
+          "X-CSRF-Token"
+        ],
+        "media_type": "application/json",
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "session",
+      "authorization": "effective account roles and scope",
+      "method": "POST",
+      "path": "/api/v1/store/transaction",
+      "rate_limited": false,
+      "request": {
+        "headers": [
+          "X-CSRF-Token"
+        ],
+        "media_type": "application/json",
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "session",
+      "authorization": "effective account roles and scope",
+      "method": "POST",
+      "path": "/api/v1/store/transaction/fail",
+      "rate_limited": false,
+      "request": {
+        "headers": [
+          "X-CSRF-Token"
+        ],
+        "media_type": "application/json",
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "session",
+      "authorization": "effective account roles and scope",
+      "method": "GET",
+      "path": "/api/v1/system/actionlog",
+      "rate_limited": false,
+      "request": {
+        "headers": [],
+        "media_type": null,
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "session",
+      "authorization": "effective account roles and scope",
+      "method": "GET",
+      "path": "/api/v1/system/applications",
+      "rate_limited": false,
+      "request": {
+        "headers": [],
+        "media_type": null,
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "session",
+      "authorization": "effective account roles and scope",
+      "method": "POST",
+      "path": "/api/v1/system/attachments",
+      "rate_limited": false,
+      "request": {
+        "headers": [
+          "X-CSRF-Token"
+        ],
+        "media_type": "application/json",
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "session",
+      "authorization": "effective account roles and scope",
+      "method": "GET",
+      "path": "/api/v1/system/attachments/{id}",
+      "rate_limited": false,
+      "request": {
+        "headers": [],
+        "media_type": null,
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "session",
+      "authorization": "effective account roles and scope",
+      "method": "GET",
+      "path": "/api/v1/system/calendar/export",
+      "rate_limited": false,
+      "request": {
+        "headers": [],
+        "media_type": null,
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "session",
+      "authorization": "effective account roles and scope",
+      "method": "POST",
+      "path": "/api/v1/system/calendar/import",
+      "rate_limited": false,
+      "request": {
+        "headers": [
+          "X-CSRF-Token"
+        ],
+        "media_type": "application/json",
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "session",
+      "authorization": "effective account roles and scope",
+      "method": "POST",
+      "path": "/api/v1/system/expressions/evaluate",
+      "rate_limited": false,
+      "request": {
+        "headers": [
+          "X-CSRF-Token"
+        ],
+        "media_type": "application/json",
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "public",
+      "method": "GET",
+      "path": "/api/v1/system/info",
+      "rate_limited": false,
+      "request": {
+        "headers": [],
+        "media_type": null,
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "session",
+      "authorization": "effective account roles and scope",
+      "method": "GET",
+      "path": "/api/v1/system/labels",
+      "rate_limited": false,
+      "request": {
+        "headers": [],
+        "media_type": null,
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "session",
+      "authorization": "effective account roles and scope",
+      "method": "GET",
+      "path": "/api/v1/system/protected",
+      "rate_limited": false,
+      "request": {
+        "headers": [],
+        "media_type": null,
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "session",
+      "authorization": "effective account roles and scope",
+      "method": "POST",
+      "path": "/api/v1/system/queues/enqueue",
+      "rate_limited": false,
+      "request": {
+        "headers": [
+          "X-CSRF-Token"
+        ],
+        "media_type": "application/json",
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "session",
+      "authorization": "effective account roles and scope",
+      "method": "GET",
+      "path": "/api/v1/system/reminders",
+      "rate_limited": false,
+      "request": {
+        "headers": [],
+        "media_type": null,
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "session",
+      "authorization": "effective account roles and scope",
+      "method": "POST",
+      "path": "/api/v1/system/reminders",
+      "rate_limited": false,
+      "request": {
+        "headers": [
+          "X-CSRF-Token"
+        ],
+        "media_type": "application/json",
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "session",
+      "authorization": "effective account roles and scope",
+      "method": "PATCH",
+      "path": "/api/v1/system/reminders/{id}",
+      "rate_limited": false,
+      "request": {
+        "headers": [
+          "X-CSRF-Token"
+        ],
+        "media_type": "application/json",
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "session",
+      "authorization": "effective account roles and scope",
+      "method": "POST",
+      "path": "/api/v1/system/reminders/{id}",
+      "rate_limited": false,
+      "request": {
+        "headers": [
+          "X-CSRF-Token"
+        ],
+        "media_type": "application/json",
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "session",
+      "authorization": "effective account roles and scope",
+      "method": "GET",
+      "path": "/api/v1/system/reports",
+      "rate_limited": false,
+      "request": {
+        "headers": [],
+        "media_type": null,
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "session",
+      "authorization": "effective account roles and scope",
+      "method": "POST",
+      "path": "/api/v1/system/roles/grant",
+      "rate_limited": false,
+      "request": {
+        "headers": [
+          "X-CSRF-Token"
+        ],
+        "media_type": "application/json",
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "session",
+      "authorization": "effective account roles and scope",
+      "method": "POST",
+      "path": "/api/v1/system/roles/revoke",
+      "rate_limited": false,
+      "request": {
+        "headers": [
+          "X-CSRF-Token"
+        ],
+        "media_type": "application/json",
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "session",
+      "authorization": "effective account roles and scope",
+      "method": "GET",
+      "path": "/api/v1/system/settings",
+      "rate_limited": false,
+      "request": {
+        "headers": [],
+        "media_type": null,
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "session",
+      "authorization": "effective account roles and scope",
+      "method": "PUT",
+      "path": "/api/v1/system/settings",
+      "rate_limited": false,
+      "request": {
+        "headers": [
+          "X-CSRF-Token"
+        ],
+        "media_type": "application/json",
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "session",
+      "authorization": "effective account roles and scope",
+      "method": "POST",
+      "path": "/api/v1/system/smtp/check",
+      "rate_limited": false,
+      "request": {
+        "headers": [
+          "X-CSRF-Token"
+        ],
+        "media_type": "application/json",
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "session",
+      "authorization": "effective account roles and scope",
+      "method": "POST",
+      "path": "/api/v1/system/templates/sanitize",
+      "rate_limited": false,
+      "request": {
+        "headers": [
+          "X-CSRF-Token"
+        ],
+        "media_type": "application/json",
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "session",
+      "authorization": "effective account roles and scope",
+      "method": "POST",
+      "path": "/api/v1/system/users",
+      "rate_limited": false,
+      "request": {
+        "headers": [
+          "X-CSRF-Token"
+        ],
+        "media_type": "application/json",
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "public",
+      "method": "GET",
+      "path": "/assets/app.js",
+      "rate_limited": false,
+      "request": {
+        "headers": [],
+        "media_type": null,
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "public",
+      "method": "GET",
+      "path": "/healthz",
+      "rate_limited": false,
+      "request": {
+        "headers": [],
+        "media_type": null,
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "basic",
+      "method": "GET",
+      "path": "/metrics",
+      "rate_limited": false,
+      "request": {
+        "headers": [],
+        "media_type": null,
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    },
+    {
+      "authentication_mode": "public",
+      "method": "GET",
+      "path": "/readyz",
+      "rate_limited": false,
+      "request": {
+        "headers": [],
+        "media_type": null,
+        "query": []
+      },
+      "response": {
+        "error_fields": [
+          "error",
+          "message",
+          "retryable"
+        ],
+        "media_type": "application/json"
+      },
+      "status_codes": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        422,
+        503
+      ]
+    }
+  ],
+  "title": "City311 public operations"
+}

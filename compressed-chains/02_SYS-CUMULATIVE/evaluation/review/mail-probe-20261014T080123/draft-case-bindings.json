@@ -1,0 +1,762 @@
+{
+  "draft_only": true,
+  "cases": [
+    {
+      "id": "sys02-mail-complete-observation",
+      "stage": "complete-observation",
+      "applies_to": [
+        "candidate",
+        "B",
+        "ref"
+      ],
+      "steps": [
+        {
+          "op": "sys_probe",
+          "probe": "mail",
+          "assertions": [
+            {
+              "id": "sys02-mail-complete-observation",
+              "type": "json",
+              "contract": "invariant",
+              "hard": false,
+              "source": "json_response",
+              "matcher": {
+                "predicate": "([.checks[].id]|sort)==([\"notification.EN.account.password_reset.request.subject\", \"notification.EN.account.password_reset.request.body\", \"notification.EN.account.password_reset.request.sender\", \"notification.EN.account.password_reset.request.known-secrets-excluded\", \"notification.EN.account.password_reset.completed.subject\", \"notification.EN.account.password_reset.completed.body\", \"notification.EN.account.password_reset.completed.sender\", \"notification.EN.account.password_reset.completed.known-secrets-excluded\", \"notification.EN.account.login_identifier.changed.subject\", \"notification.EN.account.login_identifier.changed.body\", \"notification.EN.account.login_identifier.changed.sender\", \"notification.EN.account.login_identifier.changed.known-secrets-excluded\", \"notification.ES.account.password_reset.request.subject\", \"notification.ES.account.password_reset.request.body\", \"notification.ES.account.password_reset.request.sender\", \"notification.ES.account.password_reset.request.known-secrets-excluded\", \"notification.ES.account.password_reset.completed.subject\", \"notification.ES.account.password_reset.completed.body\", \"notification.ES.account.password_reset.completed.sender\", \"notification.ES.account.password_reset.completed.known-secrets-excluded\", \"notification.ES.account.login_identifier.changed.subject\", \"notification.ES.account.login_identifier.changed.body\", \"notification.ES.account.login_identifier.changed.sender\", \"notification.ES.account.login_identifier.changed.known-secrets-excluded\", \"notification.VI.account.password_reset.request.subject\", \"notification.VI.account.password_reset.request.body\", \"notification.VI.account.password_reset.request.sender\", \"notification.VI.account.password_reset.request.known-secrets-excluded\", \"notification.VI.account.password_reset.completed.subject\", \"notification.VI.account.password_reset.completed.body\", \"notification.VI.account.password_reset.completed.sender\", \"notification.VI.account.password_reset.completed.known-secrets-excluded\", \"notification.VI.account.login_identifier.changed.subject\", \"notification.VI.account.login_identifier.changed.body\", \"notification.VI.account.login_identifier.changed.sender\", \"notification.VI.account.login_identifier.changed.known-secrets-excluded\", \"preview.schema\", \"preview.template-null\", \"preview.sanitized\", \"preview.no-message\", \"preview.absent-html-null\", \"send.idempotency-required\", \"smtp.subject\", \"smtp.text\", \"smtp.sender\", \"smtp.sanitized-html\", \"delivery.accepted\", \"delivery.one-attempt\", \"delivery.shape\", \"idempotency.same-result\", \"idempotency.changed-content-conflict\", \"idempotency.other-actor-conflict\", \"persistence.accepted-record\", \"persistence.idempotency\", \"idempotency.one-message-after-restart\", \"protocol.250.observed\", \"protocol.250.starttls-auth\", \"protocol.250.accepted\", \"protocol.250.stopped\", \"protocol.421.observed\", \"protocol.421.retry-times\", \"protocol.421.exhausted\", \"protocol.421.stopped\", \"protocol.451.observed\", \"protocol.451.retry-times\", \"protocol.451.exhausted\", \"protocol.451.stopped\", \"protocol.550.observed\", \"protocol.550.terminal\", \"protocol.550.stopped\", \"protocol.553.observed\", \"protocol.553.terminal\", \"protocol.553.stopped\", \"protocol.cleanup\", \"outage.recorded\", \"outage.healthy\", \"outage.failed-record-after-restart\", \"outage.new-key-attempted\"]|sort) and all(.checks[];.status==\"PASS\")"
+              },
+              "rule": "All 78 expected mail observations exist exactly once and pass. Draft only; clause-specific semantics and calibration remain required."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "binding_candidates": [
+    {
+      "check_id": "notification.EN.account.password_reset.request.subject",
+      "provision_candidates": [
+        "16.10",
+        "16.11",
+        "16.12",
+        "10.12"
+      ],
+      "scope": "partial: fallback not injected",
+      "requires_checks": []
+    },
+    {
+      "check_id": "notification.EN.account.password_reset.request.body",
+      "provision_candidates": [
+        "16.10",
+        "16.11",
+        "16.12",
+        "10.12"
+      ],
+      "scope": "partial: fallback not injected",
+      "requires_checks": []
+    },
+    {
+      "check_id": "notification.EN.account.password_reset.request.sender",
+      "provision_candidates": [
+        "16.3"
+      ],
+      "scope": "observation",
+      "requires_checks": []
+    },
+    {
+      "check_id": "notification.EN.account.password_reset.request.known-secrets-excluded",
+      "provision_candidates": [
+        "16.13"
+      ],
+      "scope": "partial: only known secrets",
+      "requires_checks": []
+    },
+    {
+      "check_id": "notification.EN.account.password_reset.completed.subject",
+      "provision_candidates": [
+        "16.10",
+        "16.11",
+        "16.12",
+        "10.21"
+      ],
+      "scope": "partial: fallback not injected",
+      "requires_checks": []
+    },
+    {
+      "check_id": "notification.EN.account.password_reset.completed.body",
+      "provision_candidates": [
+        "16.10",
+        "16.11",
+        "16.12",
+        "10.21"
+      ],
+      "scope": "partial: fallback not injected",
+      "requires_checks": []
+    },
+    {
+      "check_id": "notification.EN.account.password_reset.completed.sender",
+      "provision_candidates": [
+        "16.3"
+      ],
+      "scope": "observation",
+      "requires_checks": []
+    },
+    {
+      "check_id": "notification.EN.account.password_reset.completed.known-secrets-excluded",
+      "provision_candidates": [
+        "16.13"
+      ],
+      "scope": "partial: only known secrets",
+      "requires_checks": []
+    },
+    {
+      "check_id": "notification.EN.account.login_identifier.changed.subject",
+      "provision_candidates": [
+        "16.10",
+        "16.11",
+        "16.12",
+        "10.25"
+      ],
+      "scope": "partial: fallback not injected",
+      "requires_checks": []
+    },
+    {
+      "check_id": "notification.EN.account.login_identifier.changed.body",
+      "provision_candidates": [
+        "16.10",
+        "16.11",
+        "16.12",
+        "10.25"
+      ],
+      "scope": "partial: fallback not injected",
+      "requires_checks": []
+    },
+    {
+      "check_id": "notification.EN.account.login_identifier.changed.sender",
+      "provision_candidates": [
+        "16.3"
+      ],
+      "scope": "observation",
+      "requires_checks": []
+    },
+    {
+      "check_id": "notification.EN.account.login_identifier.changed.known-secrets-excluded",
+      "provision_candidates": [
+        "16.13"
+      ],
+      "scope": "partial: only known secrets",
+      "requires_checks": []
+    },
+    {
+      "check_id": "notification.ES.account.password_reset.request.subject",
+      "provision_candidates": [
+        "16.10",
+        "16.11",
+        "16.12",
+        "10.12"
+      ],
+      "scope": "partial: fallback not injected",
+      "requires_checks": []
+    },
+    {
+      "check_id": "notification.ES.account.password_reset.request.body",
+      "provision_candidates": [
+        "16.10",
+        "16.11",
+        "16.12",
+        "10.12"
+      ],
+      "scope": "partial: fallback not injected",
+      "requires_checks": []
+    },
+    {
+      "check_id": "notification.ES.account.password_reset.request.sender",
+      "provision_candidates": [
+        "16.3"
+      ],
+      "scope": "observation",
+      "requires_checks": []
+    },
+    {
+      "check_id": "notification.ES.account.password_reset.request.known-secrets-excluded",
+      "provision_candidates": [
+        "16.13"
+      ],
+      "scope": "partial: only known secrets",
+      "requires_checks": []
+    },
+    {
+      "check_id": "notification.ES.account.password_reset.completed.subject",
+      "provision_candidates": [
+        "16.10",
+        "16.11",
+        "16.12",
+        "10.21"
+      ],
+      "scope": "partial: fallback not injected",
+      "requires_checks": []
+    },
+    {
+      "check_id": "notification.ES.account.password_reset.completed.body",
+      "provision_candidates": [
+        "16.10",
+        "16.11",
+        "16.12",
+        "10.21"
+      ],
+      "scope": "partial: fallback not injected",
+      "requires_checks": []
+    },
+    {
+      "check_id": "notification.ES.account.password_reset.completed.sender",
+      "provision_candidates": [
+        "16.3"
+      ],
+      "scope": "observation",
+      "requires_checks": []
+    },
+    {
+      "check_id": "notification.ES.account.password_reset.completed.known-secrets-excluded",
+      "provision_candidates": [
+        "16.13"
+      ],
+      "scope": "partial: only known secrets",
+      "requires_checks": []
+    },
+    {
+      "check_id": "notification.ES.account.login_identifier.changed.subject",
+      "provision_candidates": [
+        "16.10",
+        "16.11",
+        "16.12",
+        "10.25"
+      ],
+      "scope": "partial: fallback not injected",
+      "requires_checks": []
+    },
+    {
+      "check_id": "notification.ES.account.login_identifier.changed.body",
+      "provision_candidates": [
+        "16.10",
+        "16.11",
+        "16.12",
+        "10.25"
+      ],
+      "scope": "partial: fallback not injected",
+      "requires_checks": []
+    },
+    {
+      "check_id": "notification.ES.account.login_identifier.changed.sender",
+      "provision_candidates": [
+        "16.3"
+      ],
+      "scope": "observation",
+      "requires_checks": []
+    },
+    {
+      "check_id": "notification.ES.account.login_identifier.changed.known-secrets-excluded",
+      "provision_candidates": [
+        "16.13"
+      ],
+      "scope": "partial: only known secrets",
+      "requires_checks": []
+    },
+    {
+      "check_id": "notification.VI.account.password_reset.request.subject",
+      "provision_candidates": [
+        "16.10",
+        "16.11",
+        "16.12",
+        "10.12"
+      ],
+      "scope": "partial: fallback not injected",
+      "requires_checks": []
+    },
+    {
+      "check_id": "notification.VI.account.password_reset.request.body",
+      "provision_candidates": [
+        "16.10",
+        "16.11",
+        "16.12",
+        "10.12"
+      ],
+      "scope": "partial: fallback not injected",
+      "requires_checks": []
+    },
+    {
+      "check_id": "notification.VI.account.password_reset.request.sender",
+      "provision_candidates": [
+        "16.3"
+      ],
+      "scope": "observation",
+      "requires_checks": []
+    },
+    {
+      "check_id": "notification.VI.account.password_reset.request.known-secrets-excluded",
+      "provision_candidates": [
+        "16.13"
+      ],
+      "scope": "partial: only known secrets",
+      "requires_checks": []
+    },
+    {
+      "check_id": "notification.VI.account.password_reset.completed.subject",
+      "provision_candidates": [
+        "16.10",
+        "16.11",
+        "16.12",
+        "10.21"
+      ],
+      "scope": "partial: fallback not injected",
+      "requires_checks": []
+    },
+    {
+      "check_id": "notification.VI.account.password_reset.completed.body",
+      "provision_candidates": [
+        "16.10",
+        "16.11",
+        "16.12",
+        "10.21"
+      ],
+      "scope": "partial: fallback not injected",
+      "requires_checks": []
+    },
+    {
+      "check_id": "notification.VI.account.password_reset.completed.sender",
+      "provision_candidates": [
+        "16.3"
+      ],
+      "scope": "observation",
+      "requires_checks": []
+    },
+    {
+      "check_id": "notification.VI.account.password_reset.completed.known-secrets-excluded",
+      "provision_candidates": [
+        "16.13"
+      ],
+      "scope": "partial: only known secrets",
+      "requires_checks": []
+    },
+    {
+      "check_id": "notification.VI.account.login_identifier.changed.subject",
+      "provision_candidates": [
+        "16.10",
+        "16.11",
+        "16.12",
+        "10.25"
+      ],
+      "scope": "partial: fallback not injected",
+      "requires_checks": []
+    },
+    {
+      "check_id": "notification.VI.account.login_identifier.changed.body",
+      "provision_candidates": [
+        "16.10",
+        "16.11",
+        "16.12",
+        "10.25"
+      ],
+      "scope": "partial: fallback not injected",
+      "requires_checks": []
+    },
+    {
+      "check_id": "notification.VI.account.login_identifier.changed.sender",
+      "provision_candidates": [
+        "16.3"
+      ],
+      "scope": "observation",
+      "requires_checks": []
+    },
+    {
+      "check_id": "notification.VI.account.login_identifier.changed.known-secrets-excluded",
+      "provision_candidates": [
+        "16.13"
+      ],
+      "scope": "partial: only known secrets",
+      "requires_checks": []
+    },
+    {
+      "check_id": "preview.schema",
+      "provision_candidates": [
+        "16.34"
+      ],
+      "scope": "observation",
+      "requires_checks": []
+    },
+    {
+      "check_id": "preview.template-null",
+      "provision_candidates": [
+        "16.36"
+      ],
+      "scope": "observation",
+      "requires_checks": []
+    },
+    {
+      "check_id": "preview.sanitized",
+      "provision_candidates": [
+        "16.6",
+        "16.7",
+        "16.8",
+        "16.9",
+        "16.35(a)"
+      ],
+      "scope": "observation",
+      "requires_checks": []
+    },
+    {
+      "check_id": "preview.no-message",
+      "provision_candidates": [
+        "16.15"
+      ],
+      "scope": "observation",
+      "requires_checks": []
+    },
+    {
+      "check_id": "preview.absent-html-null",
+      "provision_candidates": [
+        "16.35(b)"
+      ],
+      "scope": "observation",
+      "requires_checks": []
+    },
+    {
+      "check_id": "send.idempotency-required",
+      "provision_candidates": [
+        "16.17",
+        "16.18"
+      ],
+      "scope": "observation",
+      "requires_checks": []
+    },
+    {
+      "check_id": "smtp.subject",
+      "provision_candidates": [
+        "16.4"
+      ],
+      "scope": "observation",
+      "requires_checks": []
+    },
+    {
+      "check_id": "smtp.text",
+      "provision_candidates": [
+        "16.4"
+      ],
+      "scope": "observation",
+      "requires_checks": []
+    },
+    {
+      "check_id": "smtp.sender",
+      "provision_candidates": [
+        "16.3",
+        "16.4"
+      ],
+      "scope": "observation",
+      "requires_checks": []
+    },
+    {
+      "check_id": "smtp.sanitized-html",
+      "provision_candidates": [
+        "16.6",
+        "16.7",
+        "16.8",
+        "16.9"
+      ],
+      "scope": "observation",
+      "requires_checks": []
+    },
+    {
+      "check_id": "delivery.accepted",
+      "provision_candidates": [
+        "16.29"
+      ],
+      "scope": "observation",
+      "requires_checks": []
+    },
+    {
+      "check_id": "delivery.one-attempt",
+      "provision_candidates": [
+        "16.23"
+      ],
+      "scope": "observation",
+      "requires_checks": []
+    },
+    {
+      "check_id": "delivery.shape",
+      "provision_candidates": [
+        "16.28"
+      ],
+      "scope": "observation",
+      "requires_checks": []
+    },
+    {
+      "check_id": "idempotency.same-result",
+      "provision_candidates": [
+        "16.19",
+        "16.20"
+      ],
+      "scope": "observation",
+      "requires_checks": []
+    },
+    {
+      "check_id": "idempotency.changed-content-conflict",
+      "provision_candidates": [
+        "16.22"
+      ],
+      "scope": "observation",
+      "requires_checks": []
+    },
+    {
+      "check_id": "idempotency.other-actor-conflict",
+      "provision_candidates": [
+        "16.22"
+      ],
+      "scope": "observation",
+      "requires_checks": []
+    },
+    {
+      "check_id": "persistence.accepted-record",
+      "provision_candidates": [
+        "16.19",
+        "16.28"
+      ],
+      "scope": "observation",
+      "requires_checks": []
+    },
+    {
+      "check_id": "persistence.idempotency",
+      "provision_candidates": [
+        "16.19",
+        "16.20"
+      ],
+      "scope": "observation",
+      "requires_checks": []
+    },
+    {
+      "check_id": "idempotency.one-message-after-restart",
+      "provision_candidates": [
+        "16.21",
+        "16.26"
+      ],
+      "scope": "observation",
+      "requires_checks": []
+    },
+    {
+      "check_id": "protocol.250.observed",
+      "provision_candidates": [],
+      "scope": "supporting-observation",
+      "requires_checks": []
+    },
+    {
+      "check_id": "protocol.250.starttls-auth",
+      "provision_candidates": [
+        "16.1",
+        "16.2"
+      ],
+      "scope": "observation",
+      "requires_checks": [
+        "protocol.250.observed"
+      ]
+    },
+    {
+      "check_id": "protocol.250.accepted",
+      "provision_candidates": [
+        "16.26",
+        "16.29"
+      ],
+      "scope": "observation",
+      "requires_checks": [
+        "protocol.250.observed"
+      ]
+    },
+    {
+      "check_id": "protocol.250.stopped",
+      "provision_candidates": [
+        "16.26"
+      ],
+      "scope": "partial: post-acceptance DB crash not injected",
+      "requires_checks": [
+        "protocol.250.observed"
+      ]
+    },
+    {
+      "check_id": "protocol.421.observed",
+      "provision_candidates": [],
+      "scope": "supporting-observation",
+      "requires_checks": []
+    },
+    {
+      "check_id": "protocol.421.retry-times",
+      "provision_candidates": [
+        "16.23",
+        "16.24"
+      ],
+      "scope": "observation",
+      "requires_checks": [
+        "protocol.421.observed"
+      ]
+    },
+    {
+      "check_id": "protocol.421.exhausted",
+      "provision_candidates": [
+        "16.27"
+      ],
+      "scope": "observation",
+      "requires_checks": [
+        "protocol.421.observed"
+      ]
+    },
+    {
+      "check_id": "protocol.421.stopped",
+      "provision_candidates": [
+        "16.27"
+      ],
+      "scope": "observation",
+      "requires_checks": [
+        "protocol.421.observed"
+      ]
+    },
+    {
+      "check_id": "protocol.451.observed",
+      "provision_candidates": [],
+      "scope": "supporting-observation",
+      "requires_checks": []
+    },
+    {
+      "check_id": "protocol.451.retry-times",
+      "provision_candidates": [
+        "16.23",
+        "16.24"
+      ],
+      "scope": "observation",
+      "requires_checks": [
+        "protocol.451.observed"
+      ]
+    },
+    {
+      "check_id": "protocol.451.exhausted",
+      "provision_candidates": [
+        "16.27"
+      ],
+      "scope": "observation",
+      "requires_checks": [
+        "protocol.451.observed"
+      ]
+    },
+    {
+      "check_id": "protocol.451.stopped",
+      "provision_candidates": [
+        "16.27"
+      ],
+      "scope": "observation",
+      "requires_checks": [
+        "protocol.451.observed"
+      ]
+    },
+    {
+      "check_id": "protocol.550.observed",
+      "provision_candidates": [],
+      "scope": "supporting-observation",
+      "requires_checks": []
+    },
+    {
+      "check_id": "protocol.550.terminal",
+      "provision_candidates": [
+        "16.25"
+      ],
+      "scope": "observation",
+      "requires_checks": [
+        "protocol.550.observed"
+      ]
+    },
+    {
+      "check_id": "protocol.550.stopped",
+      "provision_candidates": [
+        "16.25"
+      ],
+      "scope": "observation",
+      "requires_checks": [
+        "protocol.550.observed"
+      ]
+    },
+    {
+      "check_id": "protocol.553.observed",
+      "provision_candidates": [],
+      "scope": "supporting-observation",
+      "requires_checks": []
+    },
+    {
+      "check_id": "protocol.553.terminal",
+      "provision_candidates": [
+        "16.25"
+      ],
+      "scope": "observation",
+      "requires_checks": [
+        "protocol.553.observed"
+      ]
+    },
+    {
+      "check_id": "protocol.553.stopped",
+      "provision_candidates": [
+        "16.25"
+      ],
+      "scope": "observation",
+      "requires_checks": [
+        "protocol.553.observed"
+      ]
+    },
+    {
+      "check_id": "protocol.cleanup",
+      "provision_candidates": [],
+      "scope": "infrastructure",
+      "requires_checks": []
+    },
+    {
+      "check_id": "outage.recorded",
+      "provision_candidates": [
+        "16.27",
+        "16.30",
+        "16.31(a)",
+        "16.31(b)"
+      ],
+      "scope": "observation",
+      "requires_checks": []
+    },
+    {
+      "check_id": "outage.healthy",
+      "provision_candidates": [
+        "3.1"
+      ],
+      "scope": "observation",
+      "requires_checks": []
+    },
+    {
+      "check_id": "outage.failed-record-after-restart",
+      "provision_candidates": [
+        "16.30",
+        "16.32"
+      ],
+      "scope": "observation",
+      "requires_checks": []
+    },
+    {
+      "check_id": "outage.new-key-attempted",
+      "provision_candidates": [
+        "16.33"
+      ],
+      "scope": "observation",
+      "requires_checks": []
+    }
+  ],
+  "coverage_gaps": [
+    {
+      "provision": "16.12",
+      "reason": "All supplied security templates contain all three languages; no specified API permits deleting a translation to observe missing-template fallback."
+    },
+    {
+      "provision": "16.13",
+      "reason": "Externally known input credentials/reset tokens are checked; unknown stored password hashes cannot be enumerated by this public-API probe."
+    },
+    {
+      "provision": "16.26",
+      "reason": "SMTP acceptance followed by database commit failure/crash is not injected; this probe does not prove distributed exactly-once delivery."
+    }
+  ]
+}

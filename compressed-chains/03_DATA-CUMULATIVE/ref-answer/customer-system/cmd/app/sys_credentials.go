@@ -9,7 +9,7 @@ import (
 
 func init() { registrations = append(registrations, registerSYSCredentials) }
 
-func registerSYSCredentials(s *state, mux *http.ServeMux) {
+func registerSYSCredentials(s *state, mux routeRegistrar) {
 	// SYS work-order 10.5-10.9: password changes preserve only the caller's session.
 	mux.HandleFunc("/api/v1/account/password", func(w http.ResponseWriter, r *http.Request) {
 		if !requireMethod(w, r, http.MethodPost) {
@@ -51,7 +51,7 @@ func registerSYSCredentials(s *state, mux *http.ServeMux) {
 		account.Password, account.PasswordHash = "", hash
 		s.users[actor] = account
 		revokeOtherSessions(s, actor, sessionToken(r))
-		s.recordLocked(actor, actor, "password.changed", nil)
+		s.recordLocked(actor, account.ID, "password.changed", nil)
 		s.mu.Unlock()
 		jsonResponse(w, http.StatusOK, map[string]string{"status": "changed"})
 	})
@@ -96,13 +96,18 @@ func registerSYSCredentials(s *state, mux *http.ServeMux) {
 				return
 			}
 		}
+		previousIdentifier := account.LoginIdentifier
 		account.LoginIdentifier = identifier
 		s.users[actor] = account
 		revokeOtherSessions(s, actor, sessionToken(r))
-		s.recordLocked(actor, actor, "login_identifier.changed", nil)
+		s.recordLocked(actor, account.ID, "login_identifier.changed", nil)
+		event := &s.audit[len(s.audit)-1]
+		event.Before = map[string]any{"login_identifier": previousIdentifier}
+		event.After = map[string]any{"login_identifier": identifier}
+		s.saveLocked()
 		s.mu.Unlock()
 		// SYS work-order 10.25: send no password or session secret in the notice.
-		_ = s.deliverMail(account.Email, "City311 login identifier changed", "Your City311 login identifier was changed.")
+		_ = s.notifySecurity(account, "LOGIN_IDENTIFIER_CHANGED", "")
 		jsonResponse(w, http.StatusOK, map[string]string{"login_identifier": identifier})
 	})
 }

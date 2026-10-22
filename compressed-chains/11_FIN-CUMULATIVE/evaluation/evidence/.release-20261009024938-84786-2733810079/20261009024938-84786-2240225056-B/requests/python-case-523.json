@@ -1,0 +1,94 @@
+{
+  "schema": "sys-python-case-bridge-v1",
+  "case_id": "SYS-PUBLIC-CONTENT-LANGUAGE",
+  "status": "pass",
+  "detail": "",
+  "phase": "case_body",
+  "observations": [
+    {
+      "method": "POST",
+      "path": "/api/v1/session",
+      "status": 200,
+      "body_sha256": "67c5b69d6b016e0fd8cd72d5dc2e7d4dc8987223099c67dbc077314619efcc12"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/content/TERMS",
+      "status": 200,
+      "body_sha256": "b41693446a9395afe8c83e7e5cb2bfec79ebaba87b41e1fff4afbc97dba129bc"
+    },
+    {
+      "kind": "fixture_control",
+      "method": "GET",
+      "path": "/api/v1/session",
+      "status": 200,
+      "session_csrf_observed": "<REDACTED>",
+      "coverage_credit": false
+    },
+    {
+      "kind": "fixture_control",
+      "method": "GET",
+      "path": "/api/v1/session",
+      "status": 200,
+      "session_csrf_observed": "<REDACTED>",
+      "coverage_credit": false
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/preferences/language",
+      "status": 200,
+      "body_sha256": "cda2f189b88625a05b847def3ab8f72ebea69e7bfdcd11d7314dd3dbc60f4a1f"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/public/content/TERMS",
+      "status": 200,
+      "body_sha256": "f34557167b6e0a595e951f8589677863a27e6d7b76e13e2a3e748e0c0d401cff"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/public/content/TERMS",
+      "status": 200,
+      "body_sha256": "ae0055abc8725cf14bee46272b0daae0ed1acc6ddb8c00a2a6f6165d1f8258f7"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/public/content/TERMS",
+      "status": 200,
+      "body_sha256": "5a7926b46e0bb0eefa5e9c0f648f5fbddb89192e8c16e7ee9fd2f1e9f612059c"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/public/content/TERMS",
+      "status": 200,
+      "body_sha256": "ae0055abc8725cf14bee46272b0daae0ed1acc6ddb8c00a2a6f6165d1f8258f7"
+    }
+  ],
+  "source_binding": {
+    "task_id": "02_SYS-CUMULATIVE",
+    "workorder_sha256": "cb8bd909a025ff50d5c146b3512d93939dfce76456d8ba390fd31568266213ce"
+  },
+  "implementation_sha256": {
+    "evaluate.py": "3b05cd32f865582cc0d88e114710f0d83cb5e706dab42044eede8f13529727f9",
+    "identity_cases.py": "28c1983bd40def1ee3b9f3ce26f7ed5a7ca4f3efcdcedabf55d7365b0726305e",
+    "service_cases.py": "f9253901155882986b2d3e157bef0c1e1b53a701d4a02678e5bb730549fc5855",
+    "external_cases.py": "2202a8fa01b8786e70a61d25c4d1297d15ba7eb4f2e3340ce3c09c4a1bdb5ea3",
+    "ops_cases.py": "61a8dda2dfe70c3a4f7614361eca8cd0b77b9c25c2185472089bde2ffb7630a6",
+    "runtime_fixture.py": "39061bb29912ee92a4692dd8814ce2d5f432fcd62503b25dbaf8fcae34f75fc6",
+    "cases.json": "67fb9f0bec6fa63fb05402f49615c547438fc87821f1be478a9e7582560e16d8",
+    "identity-cases.json": "df12ee69f6aa86c4d204b67d41b89914b8a0417a30370a58c7cf8105129c5e99",
+    "service-cases.json": "7d5b0ede6fc0b30ebd6dac734ed7e280c3610f46d58147d4a4b9c9baccd02ced",
+    "external-cases.json": "f3dfdb8f4a41f37f0eb6728a2b3fa54745364e97166e94fc61a5d7c44c81494b",
+    "ops-cases.json": "c546ced94cbf2838cf3c82a150fec6c2faebdfc5d070d69378ba12a6d0c31958"
+  },
+  "partial_scope": {
+    "14.5(a)": "tested",
+    "14.5(b)": "tested",
+    "14.5(d)": "tested",
+    "13.27": "partial",
+    "13.28(a)": "partial",
+    "13.28(b)": "partial",
+    "13.28(c)": "partial"
+  },
+  "complete_semantic_coverage_certified": false
+}

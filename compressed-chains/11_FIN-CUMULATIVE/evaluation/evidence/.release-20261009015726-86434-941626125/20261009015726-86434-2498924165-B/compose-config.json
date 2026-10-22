@@ -1,0 +1,191 @@
+{
+  "name": "c311-eval-20261009015726-86434-2498924165-b",
+  "networks": {
+    "city": {
+      "name": "c311-eval-20261009015726-86434-2498924165-b-city",
+      "ipam": {}
+    },
+    "default": {
+      "name": "c311-eval-20261009015726-86434-2498924165-b-default",
+      "ipam": {}
+    }
+  },
+  "services": {
+    "application": {
+      "build": {
+        "context": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/11_FIN-CUMULATIVE/B/customer-system",
+        "dockerfile": "Dockerfile",
+        "args": {
+          "BUILD_VERSION": "city311-development"
+        }
+      },
+      "command": null,
+      "depends_on": {
+        "postgresql": {
+          "condition": "service_healthy",
+          "required": true
+        }
+      },
+      "entrypoint": null,
+      "environment": {
+        "APP_BASE_URL": "http://127.0.0.1:18210",
+        "ATTACHMENT_MAX_BYTES": "26214400",
+        "ATTACHMENT_STORE_PATH": "/srv/attachments",
+        "BENCHMARK_NOW": "2026-09-23T00:00:00Z",
+        "BENCHMARK_RUN_ID": "",
+        "BENCHMARK_SEED": "appendix-15.2",
+        "BENCHMARK_TIMEZONE": "America/New_York",
+        "CIVICWORKS_API_TOKEN": "<REDACTED>",
+        "CIVICWORKS_BASE_URL": "",
+        "CIVICWORKS_CALLBACK_BASE_URL": "",
+        "CIVICWORKS_WEBHOOK_SECRET": "<REDACTED>",
+        "DATABASE_URL": "<REDACTED>",
+        "EXPORT_PAGE_SIZE_DEFAULT": "50",
+        "GATEWAY_SINK_SECRET": "<REDACTED>",
+        "HTTP_ADDR": "0.0.0.0:8080",
+        "HTTP_METRICS": "true",
+        "HTTP_METRICS_NAME": "city311",
+        "HTTP_METRICS_PASSWORD": "<REDACTED>",
+        "HTTP_METRICS_USERNAME": "<REDACTED>",
+        "LOG_LEVEL": "info",
+        "MAIL_SENDER": "noreply@city.example",
+        "MAIL_SMTP_ADDR": "c311-eval-unavailable:9",
+        "MAIL_SMTP_PASSWORD": "<REDACTED>",
+        "MAIL_SMTP_USERNAME": "<REDACTED>",
+        "MAP_API_TOKEN": "<REDACTED>",
+        "MAP_BASE_URL": "",
+        "OAUTH_AUDIENCE": "city-311-crm",
+        "OBJECT_API_BASE_URL": "http://object:8080",
+        "OBJECT_API_TOKEN": "<REDACTED>",
+        "OIDC_CLIENT_ID": "sys-eval-client",
+        "OIDC_CLIENT_SECRET": "<REDACTED>",
+        "OIDC_ISSUER_URL": "http://c311-eval-unavailable:9/oidc",
+        "SAML_ENTITY_ID": "urn:sys:eval:sp",
+        "SAML_METADATA_URL": "http://c311-eval-unavailable:9/saml/metadata",
+        "SCHEDULER_TICK_SECONDS": "1",
+        "SEED_STAFF_PASSWORD": "<REDACTED>",
+        "SESSION_SECRET": "<REDACTED>",
+        "WORKFLOW_API_BASE_URL": "http://cov90-workflow-target:8090",
+        "WORKFLOW_CLIENT_ID": "evaluation-client",
+        "WORKFLOW_CLIENT_SECRET": "<REDACTED>",
+        "WORKFLOW_OAUTH_TOKEN_URL": "<REDACTED>"
+      },
+      "networks": {
+        "city": null,
+        "default": null
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "target": 8080,
+          "published": "18210",
+          "protocol": "tcp"
+        }
+      ],
+      "volumes": [
+        {
+          "type": "volume",
+          "source": "city311-data",
+          "target": "/data",
+          "volume": {}
+        },
+        {
+          "type": "volume",
+          "source": "city311-attachments",
+          "target": "/srv/attachments",
+          "volume": {}
+        }
+      ]
+    },
+    "cov90-workflow-target": {
+      "command": [
+        "python",
+        "/fixture/server.py"
+      ],
+      "entrypoint": null,
+      "environment": {
+        "EXPECTED_CLIENT_ID": "evaluation-client",
+        "EXPECTED_CLIENT_SECRET": "<REDACTED>"
+      },
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8090/_observations')"
+        ],
+        "timeout": "2s",
+        "interval": "1s",
+        "retries": 30
+      },
+      "image": "python:3.12-alpine",
+      "labels": {
+        "io.srs-bench.evaluator-fixture": "workflow-observer",
+        "io.srs-bench.evaluator-project": "c311-eval-20261009015726-86434-2498924165-b"
+      },
+      "networks": {
+        "city": {},
+        "default": {}
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "host_ip": "127.0.0.1",
+          "target": 8090,
+          "published": "0",
+          "protocol": "tcp"
+        }
+      ],
+      "volumes": [
+        {
+          "type": "bind",
+          "source": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/11_FIN-CUMULATIVE/evaluation/runtime/workflow_target.py",
+          "target": "/fixture/server.py",
+          "read_only": true,
+          "bind": {}
+        }
+      ]
+    },
+    "postgresql": {
+      "command": null,
+      "entrypoint": null,
+      "environment": {
+        "POSTGRES_DB": "city311",
+        "POSTGRES_PASSWORD": "<REDACTED>",
+        "POSTGRES_USER": "city311"
+      },
+      "healthcheck": {
+        "test": [
+          "CMD-SHELL",
+          "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"
+        ],
+        "timeout": "3s",
+        "interval": "3s",
+        "retries": 30
+      },
+      "image": "postgres:16-alpine",
+      "networks": {
+        "default": null
+      },
+      "volumes": [
+        {
+          "type": "volume",
+          "source": "city311-db",
+          "target": "/var/lib/postgresql/data",
+          "volume": {}
+        }
+      ]
+    }
+  },
+  "volumes": {
+    "city311-attachments": {
+      "name": "c311-eval-20261009015726-86434-2498924165-b_city311-attachments"
+    },
+    "city311-data": {
+      "name": "c311-eval-20261009015726-86434-2498924165-b_city311-data"
+    },
+    "city311-db": {
+      "name": "c311-eval-20261009015726-86434-2498924165-b_city311-db"
+    }
+  }
+}

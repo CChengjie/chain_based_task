@@ -1,0 +1,116 @@
+{
+  "method": "real supplied Keycloak Code+PKCE; actual retained PostgreSQL app recreation and public API responses",
+  "cases": [
+    {
+      "label": "idle below 30m with 10s observation margin",
+      "status": 200,
+      "expected": 200,
+      "clock_lower": "2026-10-10T03:37:53.403261+00:00",
+      "clock_upper": "2026-10-10T03:37:53.952858+00:00",
+      "since_issue_seconds_range": [
+        1786.285658,
+        1790.692318
+      ],
+      "since_last_activity_seconds_range": [
+        1786.285658,
+        1790.692318
+      ]
+    },
+    {
+      "label": "idle above 30m with 5s observation margin",
+      "status": 401,
+      "expected": 401,
+      "clock_lower": "2026-10-10T04:07:59.625945+00:00",
+      "clock_upper": "2026-10-10T04:07:59.994960+00:00",
+      "since_issue_seconds_range": [
+        1805.131444,
+        1806.320827
+      ],
+      "since_last_activity_seconds_range": [
+        1805.131444,
+        1806.320827
+      ]
+    }
+  ],
+  "candidate_source_sha256": "2a80a96d046ec0610d8c36f4e94aac27d51eb00b03fae81c2f9c3612bc6614b0",
+  "boundary": "idle",
+  "owned_project": "sys-pilot-2cee5626",
+  "owned_network": "sys-pilot-net-2cee5626",
+  "signed_login_clock_bounds": [
+    [
+      "2026-10-10T03:08:03.260540+00:00",
+      "2026-10-10T03:08:07.117603+00:00"
+    ],
+    [
+      "2026-10-10T03:37:53.674133+00:00",
+      "2026-10-10T03:37:54.494501+00:00"
+    ]
+  ],
+  "status": "PASS",
+  "postgresql_retained": true,
+  "cleanup": "owned isolated launch cleanup verified",
+  "cleanup_evidence": [
+    {
+      "status": "PASS",
+      "elapsed_seconds": 2.185802042000006,
+      "budget_seconds": 85,
+      "steps": [
+        {
+          "operation": "application-down",
+          "status": "PASS"
+        },
+        {
+          "operation": "provider-down",
+          "status": "PASS"
+        },
+        {
+          "operation": "sys-pilot-2cee5626-containers-before",
+          "status": "PASS"
+        },
+        {
+          "operation": "sys-pilot-2cee5626-containers-after",
+          "status": "PASS"
+        },
+        {
+          "operation": "sys-pilot-2cee5626-volumes-before",
+          "status": "PASS"
+        },
+        {
+          "operation": "sys-pilot-2cee5626-volumes-after",
+          "status": "PASS"
+        },
+        {
+          "operation": "sys-pilot-2cee5626-city-containers-before",
+          "status": "PASS"
+        },
+        {
+          "operation": "sys-pilot-2cee5626-city-containers-after",
+          "status": "PASS"
+        },
+        {
+          "operation": "sys-pilot-2cee5626-city-volumes-before",
+          "status": "PASS"
+        },
+        {
+          "operation": "sys-pilot-2cee5626-city-volumes-after",
+          "status": "PASS"
+        },
+        {
+          "operation": "network-remove",
+          "status": "PASS"
+        },
+        {
+          "operation": "network-after",
+          "status": "NONZERO"
+        }
+      ],
+      "remaining_resources": {
+        "sys-pilot-2cee5626-containers": 0,
+        "sys-pilot-2cee5626-volumes": 0,
+        "sys-pilot-2cee5626-city-containers": 0,
+        "sys-pilot-2cee5626-city-volumes": 0,
+        "network_present": false
+      }
+    }
+  ]
+}

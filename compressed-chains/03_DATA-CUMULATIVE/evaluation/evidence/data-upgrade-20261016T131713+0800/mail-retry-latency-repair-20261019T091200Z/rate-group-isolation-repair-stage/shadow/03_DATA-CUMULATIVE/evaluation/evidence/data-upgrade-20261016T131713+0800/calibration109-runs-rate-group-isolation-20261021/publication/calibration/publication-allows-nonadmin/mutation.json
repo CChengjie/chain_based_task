@@ -1,0 +1,10 @@
+{
+  "patches": [
+    {
+      "path": "cmd/app/sys_content.go",
+      "before": "actor, ok := requireRoleLocked(w, r, s, \"platform_administrator\")",
+      "after": "actor := actorFrom(r, s); ok := actor != \"\"",
+      "expected_count": 1
+    }
+  ]
+}

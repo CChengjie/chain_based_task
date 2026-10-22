@@ -1,0 +1,122 @@
+ Image c311-eval-20261010095537-21901-281172864-candidate-application Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 828B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.54kB 0.0s done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/golang:1.23-alpine
+#3 DONE 0.1s
+
+#4 [internal] load metadata for docker.io/library/alpine:3.20
+#4 DONE 0.1s
+
+#5 [build 1/5] FROM docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f
+#5 resolve docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f 0.1s done
+#5 DONE 0.1s
+
+#6 [stage-1 1/2] FROM docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+#6 resolve docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc 0.1s done
+#6 DONE 0.1s
+
+#7 [internal] load .dockerignore
+#7 transferring context: 2B done
+#7 DONE 0.0s
+
+#8 [internal] load build context
+#8 transferring context: 10.87kB 0.0s done
+#8 DONE 0.1s
+
+#9 [build 2/5] WORKDIR /src
+#9 CACHED
+
+#10 [build 3/5] COPY go.mod ./
+#10 CACHED
+
+#11 [build 3/5] COPY go.mod ./
+#11 CACHED
+
+#12 [build 4/5] COPY . .
+#12 DONE 0.1s
+
+#13 [build 5/5] RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w -X main.buildVersion=city311-development" -o /out/c311-ref-stage ./cmd/app
+#13 0.399 go: downloading github.com/jackc/pgx/v5 v5.7.2
+#13 2.695 go: downloading github.com/jackc/puddle/v2 v2.2.2
+#13 2.695 go: downloading golang.org/x/crypto v0.31.0
+#13 2.697 go: downloading github.com/jackc/pgpassfile v1.0.0
+#13 2.698 go: downloading github.com/jackc/pgservicefile v0.0.0-20240606120523-5a60cdf6a761
+#13 2.699 go: downloading golang.org/x/text v0.21.0
+#13 4.653 go: downloading golang.org/x/sync v0.10.0
+#13 ...
+
+#6 [stage-1 1/2] FROM docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+#6 CACHED
+
+#13 [build 5/5] RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w -X main.buildVersion=city311-development" -o /out/c311-ref-stage ./cmd/app
+#13 DONE 52.5s
+
+#14 [stage-1 2/2] COPY --from=build /out/c311-ref-stage /usr/local/bin/c311-ref-stage
+#14 DONE 0.1s
+
+#15 exporting to image
+#15 exporting layers
+#15 exporting layers 1.1s done
+#15 exporting manifest sha256:2ed0ffcd1915ad6f1719ad767012ef161ba65518be8bc0a6e58b3960718a5302
+#15 exporting manifest sha256:2ed0ffcd1915ad6f1719ad767012ef161ba65518be8bc0a6e58b3960718a5302 0.0s done
+#15 exporting config sha256:7d6ef4e7a92fa9c343c7d5558d1a26713a9dd94124b31c1d36d894bd2a5ec07f 0.0s done
+#15 exporting attestation manifest sha256:5155fecf6b1d21990e0cd97d8343a890c96e34bd0faf37e9b38f017bc78d1cf3 0.0s done
+#15 exporting manifest list sha256:fc10439e3aab1681cba691c3b2e13840101bd09f4ce36cc27ee353e12fb89b16 0.0s done
+#15 naming to docker.io/library/c311-eval-20261010095537-21901-281172864-candidate-application:latest done
+#15 unpacking to docker.io/library/c311-eval-20261010095537-21901-281172864-candidate-application:latest 0.1s done
+#15 DONE 1.4s
+
+#16 resolving provenance for metadata file
+#16 DONE 0.0s
+ Image c311-eval-20261010095537-21901-281172864-candidate-application Built 
+ Network c311-eval-20261010095537-21901-281172864-candidate-default Creating 
+ Network c311-eval-20261010095537-21901-281172864-candidate-default Created 
+ Volume c311-eval-20261010095537-21901-281172864-candidate_city311-db Creating 
+ Volume c311-eval-20261010095537-21901-281172864-candidate_city311-db Created 
+ Container c311-eval-20261010095537-21901-281172864-candidate-postgresql-1 Creating 
+ Container c311-eval-20261010095537-21901-281172864-candidate-postgresql-1 Created 
+ Container c311-eval-20261010095537-21901-281172864-candidate-application-1 Creating 
+ Container c311-eval-20261010095537-21901-281172864-candidate-application-1 Created 
+ Container c311-eval-20261010095537-21901-281172864-candidate-postgresql-1 Starting 
+ Container c311-eval-20261010095537-21901-281172864-candidate-postgresql-1 Started 
+ Container c311-eval-20261010095537-21901-281172864-candidate-postgresql-1 Waiting 
+ Container c311-eval-20261010095537-21901-281172864-candidate-postgresql-1 Healthy 
+ Container c311-eval-20261010095537-21901-281172864-candidate-application-1 Starting 
+ Container c311-eval-20261010095537-21901-281172864-candidate-application-1 Started  Container c311-eval-20261010095537-21901-281172864-candidate-application-1 Recreate 
+ Container c311-eval-20261010095537-21901-281172864-candidate-application-1 Recreated 
+ Container c311-eval-20261010095537-21901-281172864-candidate-application-1 Starting 
+ Container c311-eval-20261010095537-21901-281172864-candidate-application-1 Started 
+ Container c311-eval-20261010095537-21901-281172864-candidate-application-1 Recreate 
+ Container c311-eval-20261010095537-21901-281172864-candidate-application-1 Recreated 
+ Container c311-eval-20261010095537-21901-281172864-candidate-application-1 Starting 
+ Container c311-eval-20261010095537-21901-281172864-candidate-application-1 Started 
+ Container c311-eval-20261010095537-21901-281172864-candidate-application-1 Recreate 
+ Container c311-eval-20261010095537-21901-281172864-candidate-application-1 Recreated 
+ Container c311-eval-20261010095537-21901-281172864-candidate-application-1 Starting 
+ Container c311-eval-20261010095537-21901-281172864-candidate-application-1 Started 
+ Container c311-eval-20261010095537-21901-281172864-candidate-application-1 Recreate 
+ Container c311-eval-20261010095537-21901-281172864-candidate-application-1 Recreated 
+ Container c311-eval-20261010095537-21901-281172864-candidate-application-1 Starting 
+ Container c311-eval-20261010095537-21901-281172864-candidate-application-1 Started 
+ Container c311-eval-20261010095537-21901-281172864-candidate-application-1 Recreate 
+ Container c311-eval-20261010095537-21901-281172864-candidate-application-1 Recreated 
+ Container c311-eval-20261010095537-21901-281172864-candidate-application-1 Starting 
+ Container c311-eval-20261010095537-21901-281172864-candidate-application-1 Started 
+ Container c311-eval-20261010095537-21901-281172864-candidate-application-1 Recreate 
+ Container c311-eval-20261010095537-21901-281172864-candidate-application-1 Recreated 
+ Container c311-eval-20261010095537-21901-281172864-candidate-application-1 Starting 
+ Container c311-eval-20261010095537-21901-281172864-candidate-application-1 Started 
+ Container c311-eval-20261010095537-21901-281172864-candidate-application-1 Recreate 
+ Container c311-eval-20261010095537-21901-281172864-candidate-application-1 Recreated 
+ Container c311-eval-20261010095537-21901-281172864-candidate-application-1 Starting 
+ Container c311-eval-20261010095537-21901-281172864-candidate-application-1 Started 
+ Container c311-eval-20261010095537-21901-281172864-candidate-application-1 Recreate 
+ Container c311-eval-20261010095537-21901-281172864-candidate-application-1 Recreated 
+ Container c311-eval-20261010095537-21901-281172864-candidate-application-1 Starting 
+ Container c311-eval-20261010095537-21901-281172864-candidate-application-1 Started 

@@ -1,0 +1,89 @@
+ Image c311-eval-receipts-52422-wrong-owner-application Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 797B done
+#1 DONE 0.0s
+
+#2 [build 1/6] FROM docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f
+#2 resolve docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f 0.1s done
+#2 DONE 0.1s
+
+#3 [stage-1 1/2] FROM docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+#3 resolve docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc 0.1s done
+#3 DONE 0.1s
+
+#4 [internal] load build definition from Dockerfile
+#4 transferring dockerfile: 642B done
+#4 DONE 0.0s
+
+#5 [internal] load metadata for docker.io/library/alpine:3.20
+#5 DONE 0.0s
+
+#6 [internal] load metadata for docker.io/library/golang:1.23-alpine
+#6 DONE 0.0s
+
+#7 [internal] load .dockerignore
+#7 transferring context: 2B done
+#7 DONE 0.0s
+
+#8 [internal] load build context
+#8 transferring context: 134.93kB 0.0s done
+#8 DONE 0.0s
+
+#9 [build 4/6] RUN --mount=type=cache,target=/go/pkg/mod go mod download
+#9 CACHED
+
+#10 [build 2/6] WORKDIR /src
+#10 CACHED
+
+#11 [build 3/6] COPY go.mod go.sum ./
+#11 CACHED
+
+#12 [build 4/6] RUN --mount=type=cache,target=/go/pkg/mod go mod download
+#12 CACHED
+
+#13 [build 5/6] COPY . .
+#13 DONE 0.4s
+
+#14 [build 6/6] RUN --mount=type=cache,target=/go/pkg/mod --mount=type=cache,target=/root/.cache/go-build CGO_ENABLED=0 go build -trimpath -ldflags="-s -w -X main.buildVersion=C311-REF-SYS" -o /out/c311-ref-stage ./cmd/app
+#14 ...
+
+#3 [stage-1 1/2] FROM docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+#3 CACHED
+
+#14 [build 6/6] RUN --mount=type=cache,target=/go/pkg/mod --mount=type=cache,target=/root/.cache/go-build CGO_ENABLED=0 go build -trimpath -ldflags="-s -w -X main.buildVersion=C311-REF-SYS" -o /out/c311-ref-stage ./cmd/app
+#14 DONE 1.2s
+
+#15 [stage-1 2/2] COPY --from=build /out/c311-ref-stage /usr/local/bin/c311-ref-stage
+#15 DONE 0.0s
+
+#16 exporting to image
+#16 exporting layers
+#16 exporting layers 0.5s done
+#16 exporting manifest sha256:3c60f49f7aa4c5e5459ee56ea4932d3d7e78f32ae159788c7bfc1f7e2b749ad3
+#16 exporting manifest sha256:3c60f49f7aa4c5e5459ee56ea4932d3d7e78f32ae159788c7bfc1f7e2b749ad3 0.0s done
+#16 exporting config sha256:f335eaec772e5ed4d46465f4eb8b08162b28d0ed4fce0f145c928610b98dbeec 0.0s done
+#16 exporting attestation manifest sha256:99e3bdf1c8e6153a295906304401b0fa918d7aee8d3471af9f901d5ccd53a835 0.0s done
+#16 exporting manifest list sha256:27ec4efe1ac5cbdc706014b295523a67c3440dd813db9a59dd0ffa95883b0c06 done
+#16 naming to docker.io/library/c311-eval-receipts-52422-wrong-owner-application:latest done
+#16 unpacking to docker.io/library/c311-eval-receipts-52422-wrong-owner-application:latest 0.1s done
+#16 DONE 0.8s
+
+#17 resolving provenance for metadata file
+#17 DONE 0.0s
+ Image c311-eval-receipts-52422-wrong-owner-application Built 
+ Network c311-eval-receipts-52422-wrong-owner_default Creating 
+ Network c311-eval-receipts-52422-wrong-owner_default Created 
+ Volume c311-eval-receipts-52422-wrong-owner_city311-db Creating 
+ Volume c311-eval-receipts-52422-wrong-owner_city311-db Created 
+ Volume c311-eval-receipts-52422-wrong-owner_city311-data Creating 
+ Volume c311-eval-receipts-52422-wrong-owner_city311-data Created 
+ Container c311-eval-receipts-52422-wrong-owner-postgresql-1 Creating 
+ Container c311-eval-receipts-52422-wrong-owner-postgresql-1 Created 
+ Container c311-eval-receipts-52422-wrong-owner-application-1 Creating 
+ Container c311-eval-receipts-52422-wrong-owner-application-1 Created 
+ Container c311-eval-receipts-52422-wrong-owner-postgresql-1 Starting 
+ Container c311-eval-receipts-52422-wrong-owner-postgresql-1 Started 
+ Container c311-eval-receipts-52422-wrong-owner-postgresql-1 Waiting 
+ Container c311-eval-receipts-52422-wrong-owner-postgresql-1 Healthy 
+ Container c311-eval-receipts-52422-wrong-owner-application-1 Starting 
+ Container c311-eval-receipts-52422-wrong-owner-application-1 Started 

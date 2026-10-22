@@ -1,0 +1,21 @@
+
+======================================================================
+FAIL: test_actual_basic_and_bearer_headers_enter_private_registry (__main__.Tests) (name='basic')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/evaluation/review/secret-stream-fix-20261014/test_http_secret_binding.py", line 68, in test_actual_basic_and_bearer_headers_enter_private_registry
+    self.assertIn('Authorization: '+('Basic ' if name=='basic' else 'Bearer ')+credential,header_file.read_text())
+AssertionError: 'Authorization: Basic cHJvYmUtdXNlcjpwcm9iZS1wYXNzLTEyMw==' not found in ''
+
+======================================================================
+FAIL: test_actual_basic_and_bearer_headers_enter_private_registry (__main__.Tests) (name='bearer')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/evaluation/review/secret-stream-fix-20261014/test_http_secret_binding.py", line 68, in test_actual_basic_and_bearer_headers_enter_private_registry
+    self.assertIn('Authorization: '+('Basic ' if name=='basic' else 'Bearer ')+credential,header_file.read_text())
+AssertionError: 'Authorization: Bearer probe-real-fixture-bearer-token' not found in ''
+
+----------------------------------------------------------------------
+Ran 1 test in 0.808s
+
+FAILED (failures=2)

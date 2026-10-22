@@ -1,0 +1,47 @@
+[
+  {
+    "schema": "sys-build-calibration-v1",
+    "variant": "positive",
+    "mutation": {
+      "before": "",
+      "after": ""
+    },
+    "status": "PASS",
+    "cleanup": true,
+    "observation_sha256": "d27383b2e1ae075c25745ecdfa276af18cbafc1452555627f1216cdc9d3e1382",
+    "reference_tree_sha256": "a314d15b3c95e4ebe343c0cbaedea11552767120278f6fe7683f84ae5539090f",
+    "variant_tree_sha256": "a314d15b3c95e4ebe343c0cbaedea11552767120278f6fe7683f84ae5539090f",
+    "reference_unchanged": true,
+    "evaluator_unchanged": true
+  },
+  {
+    "schema": "sys-build-calibration-v1",
+    "variant": "wrong-default",
+    "mutation": {
+      "before": "ARG BUILD_VERSION=city311-development",
+      "after": "ARG BUILD_VERSION=incorrect-default"
+    },
+    "status": "DETECTED",
+    "cleanup": true,
+    "observation_sha256": "d9f524a048fb4e8c903ffe64878e608f0ba35bc4cd49d3998813d435a2885469",
+    "reference_tree_sha256": "a314d15b3c95e4ebe343c0cbaedea11552767120278f6fe7683f84ae5539090f",
+    "variant_tree_sha256": "05620d53f08a2a4dcfcdf1c9f6add93f0198c04aaa050f3b03da85fe1a210349",
+    "reference_unchanged": true,
+    "evaluator_unchanged": true
+  },
+  {
+    "schema": "sys-build-calibration-v1",
+    "variant": "ignores-override",
+    "mutation": {
+      "before": "-X main.buildVersion=${BUILD_VERSION}",
+      "after": "-X main.buildVersion=city311-development"
+    },
+    "status": "DETECTED",
+    "cleanup": true,
+    "observation_sha256": "fef0f0753d8d2579caac6f6a3dc010df8261ddc278fb70fe64cf07743ba0722f",
+    "reference_tree_sha256": "a314d15b3c95e4ebe343c0cbaedea11552767120278f6fe7683f84ae5539090f",
+    "variant_tree_sha256": "9e99c3b32d5001149f58754011d8fe6797f73022f6d8c10568307ee789b18b8f",
+    "reference_unchanged": true,
+    "evaluator_unchanged": true
+  }
+]

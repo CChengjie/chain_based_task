@@ -1,0 +1,4 @@
+{
+  "before": "if body.Language == \"\" {",
+  "after": "if body.Language == \"\" { if _, cookieErr := r.Cookie(\"city311_session\"); cookieErr == nil { http.SetCookie(w, &http.Cookie{Name: \"city311_language\", Value: \"EN\", Path: \"/\"}) } }; if body.Language == \"\" {"
+}

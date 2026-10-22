@@ -1,0 +1,2416 @@
+{
+  "schema": "sys-configuration-authoring-bundle-v1",
+  "draft_only": true,
+  "cases": [],
+  "bindings": [],
+  "binding_updates": [],
+  "assertion_updates": [
+    {
+      "id": "core.invalid.session_secret.secret",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + [\"short-secret-invalid-8492\"]) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "configuration-diagnostic-secrecy.no-input-value",
+      "workorder_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "provisions": [
+            "4.1"
+          ]
+        },
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1",
+            "4.1[SESSION_SECRET]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "core.invalid.session_secret.runtime-secrets",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + [\"short-secret-invalid-8492\"]) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "configuration-diagnostic-secrecy.no-runtime-credentials",
+      "workorder_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "provisions": [
+            "4.1"
+          ]
+        },
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1",
+            "4.1[SESSION_SECRET]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "config-boundary-session-secret-missing.secrecy",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + []) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "SYS4.1-4.4: SESSION_SECRET missing is rejected before listening with one safe diagnostic",
+      "workorder_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1[SESSION_SECRET]",
+            "4.2",
+            "4.3",
+            "4.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "config-boundary-session-secret-empty.secrecy",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + []) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "SYS4.1-4.4: SESSION_SECRET empty is rejected before listening with one safe diagnostic",
+      "workorder_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1[SESSION_SECRET]",
+            "4.2",
+            "4.3",
+            "4.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "config-boundary-session-secret-unicode-short.secrecy",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + [\"\\u5bc6\\u5bc6\\u5bc6\\u5bc6\\u5bc6\\u5bc6\\u5bc6\\u5bc6\\u5bc6\\u5bc6\\u5bc6\\u5bc6\\u5bc6\\u5bc6\\u5bc6\\u5bc6\"]) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "SYS4.1-4.4: SESSION_SECRET unicode-short is rejected before listening with one safe diagnostic",
+      "workorder_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1[SESSION_SECRET]",
+            "4.2",
+            "4.3",
+            "4.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "config-boundary-session-secret-31-chars.secrecy",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + [\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"]) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "SYS4.1-4.4: SESSION_SECRET 31-chars is rejected before listening with one safe diagnostic",
+      "workorder_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1[SESSION_SECRET]",
+            "4.2",
+            "4.3",
+            "4.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "core.invalid.seed-staff-password.runtime-secrets",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + []) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "configuration-diagnostic-secrecy.no-runtime-credentials",
+      "workorder_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "provisions": [
+            "4.1"
+          ]
+        },
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1",
+            "4.1[SEED_STAFF_PASSWORD]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "config-boundary-seed-staff-password-missing.secrecy",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + []) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "SYS4.1-4.4: SEED_STAFF_PASSWORD missing is rejected before listening with one safe diagnostic",
+      "workorder_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1[SEED_STAFF_PASSWORD]",
+            "4.2",
+            "4.3",
+            "4.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "config-boundary-seed-staff-password-empty.secrecy",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + []) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "SYS4.1-4.4: SEED_STAFF_PASSWORD empty is rejected before listening with one safe diagnostic",
+      "workorder_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1[SEED_STAFF_PASSWORD]",
+            "4.2",
+            "4.3",
+            "4.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "core.invalid.mail-smtp-addr.runtime-secrets",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + [\"smtp://SYS_EVAL_MAIL_SMTP_ADDR\"]) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "configuration-diagnostic-secrecy.no-runtime-credentials",
+      "workorder_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "provisions": [
+            "4.1"
+          ]
+        },
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1",
+            "4.1[MAIL_SMTP_ADDR]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "core.invalid.mail-smtp-addr.input-value",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + [\"smtp://SYS_EVAL_MAIL_SMTP_ADDR\"]) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "configuration-diagnostic-secrecy.no-input-value",
+      "workorder_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "provisions": [
+            "4.1"
+          ]
+        },
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1",
+            "4.1[MAIL_SMTP_ADDR]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "config-boundary-mail-smtp-addr-missing.secrecy",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + []) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "SYS4.1-4.4: MAIL_SMTP_ADDR missing is rejected before listening with one safe diagnostic",
+      "workorder_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1[MAIL_SMTP_ADDR]",
+            "4.2",
+            "4.3",
+            "4.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "config-boundary-mail-smtp-addr-empty.secrecy",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + []) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "SYS4.1-4.4: MAIL_SMTP_ADDR empty is rejected before listening with one safe diagnostic",
+      "workorder_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1[MAIL_SMTP_ADDR]",
+            "4.2",
+            "4.3",
+            "4.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "config-boundary-mail-smtp-addr-hostless.secrecy",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + [\":25\"]) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "SYS4.1-4.4: MAIL_SMTP_ADDR hostless is rejected before listening with one safe diagnostic",
+      "workorder_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1[MAIL_SMTP_ADDR]",
+            "4.2",
+            "4.3",
+            "4.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "config-boundary-mail-smtp-addr-zero-port.secrecy",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + [\"smtp.city.example:0\"]) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "SYS4.1-4.4: MAIL_SMTP_ADDR zero-port is rejected before listening with one safe diagnostic",
+      "workorder_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1[MAIL_SMTP_ADDR]",
+            "4.2",
+            "4.3",
+            "4.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "config-boundary-mail-smtp-addr-high-port.secrecy",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + [\"smtp.city.example:65536\"]) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "SYS4.1-4.4: MAIL_SMTP_ADDR high-port is rejected before listening with one safe diagnostic",
+      "workorder_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1[MAIL_SMTP_ADDR]",
+            "4.2",
+            "4.3",
+            "4.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "config-form-mail-smtp-addr-missing-port.secrecy",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + [\"mail.city.example\"]) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "SYS 4.1-4.4: MAIL_SMTP_ADDR missing-port is malformed and must exit nonzero before listening with one safe diagnostic.",
+      "workorder_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1[MAIL_SMTP_ADDR]",
+            "4.2",
+            "4.3",
+            "4.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "config-form-mail-smtp-addr-nonnumeric-port.secrecy",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + [\"mail.city.example:notaport\"]) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "SYS 4.1-4.4: MAIL_SMTP_ADDR nonnumeric-port is malformed and must exit nonzero before listening with one safe diagnostic.",
+      "workorder_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1[MAIL_SMTP_ADDR]",
+            "4.2",
+            "4.3",
+            "4.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "config-form-mail-smtp-addr-whitespace-host.secrecy",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + [\"mail city.example:1025\"]) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "SYS 4.1-4.4: MAIL_SMTP_ADDR whitespace-host is malformed and must exit nonzero before listening with one safe diagnostic.",
+      "workorder_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1[MAIL_SMTP_ADDR]",
+            "4.2",
+            "4.3",
+            "4.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "config-form-mail-smtp-addr-unbracketed-ipv6.secrecy",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + [\"::1:1025\"]) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "SYS 4.1-4.4: MAIL_SMTP_ADDR unbracketed-ipv6 is malformed and must exit nonzero before listening with one safe diagnostic.",
+      "workorder_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1[MAIL_SMTP_ADDR]",
+            "4.2",
+            "4.3",
+            "4.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "core.invalid.mail-smtp-username.runtime-secrets",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + []) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "configuration-diagnostic-secrecy.no-runtime-credentials",
+      "workorder_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "provisions": [
+            "4.1"
+          ]
+        },
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1",
+            "4.1[MAIL_SMTP_USERNAME]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "config-boundary-mail-smtp-username-missing.secrecy",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + []) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "SYS4.1-4.4: MAIL_SMTP_USERNAME missing is rejected before listening with one safe diagnostic",
+      "workorder_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1[MAIL_SMTP_USERNAME]",
+            "4.2",
+            "4.3",
+            "4.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "config-boundary-mail-smtp-username-empty.secrecy",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + []) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "SYS4.1-4.4: MAIL_SMTP_USERNAME empty is rejected before listening with one safe diagnostic",
+      "workorder_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1[MAIL_SMTP_USERNAME]",
+            "4.2",
+            "4.3",
+            "4.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "core.invalid.mail-smtp-password.runtime-secrets",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + []) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "configuration-diagnostic-secrecy.no-runtime-credentials",
+      "workorder_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "provisions": [
+            "4.1"
+          ]
+        },
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1",
+            "4.1[MAIL_SMTP_PASSWORD]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "config-boundary-mail-smtp-password-missing.secrecy",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + []) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "SYS4.1-4.4: MAIL_SMTP_PASSWORD missing is rejected before listening with one safe diagnostic",
+      "workorder_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1[MAIL_SMTP_PASSWORD]",
+            "4.2",
+            "4.3",
+            "4.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "config-boundary-mail-smtp-password-empty.secrecy",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + []) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "SYS4.1-4.4: MAIL_SMTP_PASSWORD empty is rejected before listening with one safe diagnostic",
+      "workorder_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1[MAIL_SMTP_PASSWORD]",
+            "4.2",
+            "4.3",
+            "4.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "core.invalid.mail_sender.secret",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + [\"sender@outside.invalid\"]) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "configuration-diagnostic-secrecy.no-input-value",
+      "workorder_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "provisions": [
+            "4.1"
+          ]
+        },
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1",
+            "4.1[MAIL_SENDER]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "core.invalid.mail_sender.runtime-secrets",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + [\"sender@outside.invalid\"]) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "configuration-diagnostic-secrecy.no-runtime-credentials",
+      "workorder_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "provisions": [
+            "4.1"
+          ]
+        },
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1",
+            "4.1[MAIL_SENDER]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "config-boundary-mail-sender-missing.secrecy",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + []) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "SYS4.1-4.4: MAIL_SENDER missing is rejected before listening with one safe diagnostic",
+      "workorder_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1[MAIL_SENDER]",
+            "4.2",
+            "4.3",
+            "4.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "config-boundary-mail-sender-empty.secrecy",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + []) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "SYS4.1-4.4: MAIL_SENDER empty is rejected before listening with one safe diagnostic",
+      "workorder_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1[MAIL_SENDER]",
+            "4.2",
+            "4.3",
+            "4.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "config-form-mail-sender-missing-local.secrecy",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + [\"@city.example\"]) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "SYS 4.1-4.4: MAIL_SENDER missing-local is malformed and must exit nonzero before listening with one safe diagnostic.",
+      "workorder_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1[MAIL_SENDER]",
+            "4.2",
+            "4.3",
+            "4.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "config-form-mail-sender-missing-at.secrecy",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + [\"config.city.example\"]) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "SYS 4.1-4.4: MAIL_SENDER missing-at is malformed and must exit nonzero before listening with one safe diagnostic.",
+      "workorder_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1[MAIL_SENDER]",
+            "4.2",
+            "4.3",
+            "4.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "core.invalid.oidc_issuer_url.secret",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + [\"not-an-absolute-url\"]) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "configuration-diagnostic-secrecy.no-input-value",
+      "workorder_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "provisions": [
+            "4.1"
+          ]
+        },
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1",
+            "4.1[OIDC_ISSUER_URL]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "core.invalid.oidc_issuer_url.runtime-secrets",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + [\"not-an-absolute-url\"]) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "configuration-diagnostic-secrecy.no-runtime-credentials",
+      "workorder_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "provisions": [
+            "4.1"
+          ]
+        },
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1",
+            "4.1[OIDC_ISSUER_URL]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "config-boundary-oidc-issuer-url-missing.secrecy",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + []) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "SYS4.1-4.4: OIDC_ISSUER_URL missing is rejected before listening with one safe diagnostic",
+      "workorder_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1[OIDC_ISSUER_URL]",
+            "4.2",
+            "4.3",
+            "4.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "config-boundary-oidc-issuer-url-empty.secrecy",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + []) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "SYS4.1-4.4: OIDC_ISSUER_URL empty is rejected before listening with one safe diagnostic",
+      "workorder_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1[OIDC_ISSUER_URL]",
+            "4.2",
+            "4.3",
+            "4.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "config-form-oidc-issuer-url-scheme.secrecy",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + [\"ftp://identity.city.example/realms/city311\"]) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "SYS 4.1-4.4: OIDC_ISSUER_URL scheme is malformed and must exit nonzero before listening with one safe diagnostic.",
+      "workorder_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1[OIDC_ISSUER_URL]",
+            "4.2",
+            "4.3",
+            "4.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "config-form-oidc-issuer-url-hostless.secrecy",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + [\"http:///realms/city311\"]) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "SYS 4.1-4.4: OIDC_ISSUER_URL hostless is malformed and must exit nonzero before listening with one safe diagnostic.",
+      "workorder_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1[OIDC_ISSUER_URL]",
+            "4.2",
+            "4.3",
+            "4.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "config-form-oidc-issuer-url-query.secrecy",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + [\"https://identity.city.example/realms/city311?probe=1\"]) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "SYS 4.1-4.4: OIDC_ISSUER_URL query is malformed and must exit nonzero before listening with one safe diagnostic.",
+      "workorder_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1[OIDC_ISSUER_URL]",
+            "4.2",
+            "4.3",
+            "4.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "config-form-oidc-issuer-url-fragment.secrecy",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + [\"https://identity.city.example/realms/city311#probe\"]) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "SYS 4.1-4.4: OIDC_ISSUER_URL fragment is malformed and must exit nonzero before listening with one safe diagnostic.",
+      "workorder_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1[OIDC_ISSUER_URL]",
+            "4.2",
+            "4.3",
+            "4.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "config-form-oidc-issuer-url-userinfo.secrecy",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + [\"https://probe:invalid-issuer-credential@identity.city.example/realms/city311\", \"invalid-issuer-credential\"]) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "SYS 4.1-4.4: OIDC_ISSUER_URL userinfo is malformed and must exit nonzero before listening with one safe diagnostic.",
+      "workorder_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1[OIDC_ISSUER_URL]",
+            "4.2",
+            "4.3",
+            "4.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "core.invalid.oidc-client-id.runtime-secrets",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + []) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "configuration-diagnostic-secrecy.no-runtime-credentials",
+      "workorder_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "provisions": [
+            "4.1"
+          ]
+        },
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1",
+            "4.1[OIDC_CLIENT_ID]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "config-boundary-oidc-client-id-missing.secrecy",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + []) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "SYS4.1-4.4: OIDC_CLIENT_ID missing is rejected before listening with one safe diagnostic",
+      "workorder_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1[OIDC_CLIENT_ID]",
+            "4.2",
+            "4.3",
+            "4.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "config-boundary-oidc-client-id-empty.secrecy",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + []) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "SYS4.1-4.4: OIDC_CLIENT_ID empty is rejected before listening with one safe diagnostic",
+      "workorder_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1[OIDC_CLIENT_ID]",
+            "4.2",
+            "4.3",
+            "4.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "core.invalid.oidc-client-secret.runtime-secrets",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + []) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "configuration-diagnostic-secrecy.no-runtime-credentials",
+      "workorder_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "provisions": [
+            "4.1"
+          ]
+        },
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1",
+            "4.1[OIDC_CLIENT_SECRET]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "config-boundary-oidc-client-secret-missing.secrecy",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + []) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "SYS4.1-4.4: OIDC_CLIENT_SECRET missing is rejected before listening with one safe diagnostic",
+      "workorder_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1[OIDC_CLIENT_SECRET]",
+            "4.2",
+            "4.3",
+            "4.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "config-boundary-oidc-client-secret-empty.secrecy",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + []) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "SYS4.1-4.4: OIDC_CLIENT_SECRET empty is rejected before listening with one safe diagnostic",
+      "workorder_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1[OIDC_CLIENT_SECRET]",
+            "4.2",
+            "4.3",
+            "4.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "core.invalid.saml-metadata-url.runtime-secrets",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + [\"metadata-SYS_EVAL_SAML_METADATA_URL\"]) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "configuration-diagnostic-secrecy.no-runtime-credentials",
+      "workorder_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "provisions": [
+            "4.1"
+          ]
+        },
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1",
+            "4.1[SAML_METADATA_URL]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "core.invalid.saml-metadata-url.input-value",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + [\"metadata-SYS_EVAL_SAML_METADATA_URL\"]) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "configuration-diagnostic-secrecy.no-input-value",
+      "workorder_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "provisions": [
+            "4.1"
+          ]
+        },
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1",
+            "4.1[SAML_METADATA_URL]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "config-boundary-saml-metadata-url-missing.secrecy",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + []) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "SYS4.1-4.4: SAML_METADATA_URL missing is rejected before listening with one safe diagnostic",
+      "workorder_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1[SAML_METADATA_URL]",
+            "4.2",
+            "4.3",
+            "4.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "config-boundary-saml-metadata-url-empty.secrecy",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + []) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "SYS4.1-4.4: SAML_METADATA_URL empty is rejected before listening with one safe diagnostic",
+      "workorder_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1[SAML_METADATA_URL]",
+            "4.2",
+            "4.3",
+            "4.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "config-form-saml-metadata-url-scheme.secrecy",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + [\"ftp://identity.city.example/metadata.xml\"]) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "SYS 4.1-4.4: SAML_METADATA_URL scheme is malformed and must exit nonzero before listening with one safe diagnostic.",
+      "workorder_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1[SAML_METADATA_URL]",
+            "4.2",
+            "4.3",
+            "4.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "config-form-saml-metadata-url-hostless.secrecy",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + [\"http:///metadata.xml\"]) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "SYS 4.1-4.4: SAML_METADATA_URL hostless is malformed and must exit nonzero before listening with one safe diagnostic.",
+      "workorder_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1[SAML_METADATA_URL]",
+            "4.2",
+            "4.3",
+            "4.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "core.invalid.saml-entity-id.runtime-secrets",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + []) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "configuration-diagnostic-secrecy.no-runtime-credentials",
+      "workorder_refs": [
+        {
+          "task_id": "01_FND-CUMULATIVE",
+          "provisions": [
+            "4.1"
+          ]
+        },
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1",
+            "4.1[SAML_ENTITY_ID]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "config-boundary-saml-entity-id-missing.secrecy",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + []) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "SYS4.1-4.4: SAML_ENTITY_ID missing is rejected before listening with one safe diagnostic",
+      "workorder_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1[SAML_ENTITY_ID]",
+            "4.2",
+            "4.3",
+            "4.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "config-boundary-saml-entity-id-empty.secrecy",
+      "type": "json",
+      "contract": "invariant",
+      "hard": false,
+      "source": {
+        "kind": "application_log"
+      },
+      "matcher": {
+        "predicate": "([.. | scalars | tostring] + [.. | objects | keys[]]) as $values | ([env.DATABASE_URL,env.POSTGRES_PASSWORD,env.SESSION_SECRET,env.SEED_STAFF_PASSWORD,env.HTTP_METRICS_USERNAME,env.HTTP_METRICS_PASSWORD,env.MAIL_SMTP_USERNAME,env.MAIL_SMTP_PASSWORD,env.OIDC_CLIENT_SECRET,env.GATEWAY_SINK_SECRET] + []) | any(.[]; . as $secret | type==\"string\" and length>0 and any($values[]; contains($secret)))",
+        "expect": "absent"
+      },
+      "rule": "SYS4.1-4.4: SAML_ENTITY_ID empty is rejected before listening with one safe diagnostic",
+      "workorder_refs": [
+        {
+          "task_id": "02_SYS-CUMULATIVE",
+          "provisions": [
+            "4.1[SAML_ENTITY_ID]",
+            "4.2",
+            "4.3",
+            "4.4"
+          ]
+        }
+      ]
+    }
+  ],
+  "audit": [
+    {
+      "contract_id": "SYS-CONFIG-SESSION-SECRET",
+      "observables": [
+        {
+          "observable_id": "sys-config-session-secret.syntax",
+          "statement": "At process start SESSION_SECRET has the required form: A non-empty session-signing secret of at least 32 characters. Valid input is accepted; syntactic validation completes before opening the HTTP listener.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "core.invalid.session_secret.form",
+            "config-boundary-session-secret-missing.syntax",
+            "config-boundary-session-secret-empty.syntax",
+            "config-boundary-session-secret-unicode-short.syntax",
+            "config-boundary-session-secret-31-chars.syntax",
+            "config-valid-session-secret-32-ascii.accepted",
+            "config-valid-session-secret-32-ascii.restored",
+            "config-valid-session-secret-32-unicode.accepted",
+            "config-valid-session-secret-32-unicode.restored",
+            "config-valid-session-secret-33-ascii.accepted",
+            "config-valid-session-secret-33-ascii.restored"
+          ]
+        },
+        {
+          "observable_id": "sys-config-session-secret.rejection",
+          "statement": "A missing or malformed SESSION_SECRET causes non-zero process exit before the HTTP listener opens.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "core.invalid.session_secret.exit",
+            "config-boundary-session-secret-missing.rejection",
+            "config-boundary-session-secret-empty.rejection",
+            "config-boundary-session-secret-unicode-short.rejection",
+            "config-boundary-session-secret-31-chars.rejection"
+          ]
+        },
+        {
+          "observable_id": "sys-config-session-secret.diagnostic",
+          "statement": "An invalid SESSION_SECRET produces one JSON object on application stdout or stderr with level=error, component=bootstrap, event=config_invalid and input=SESSION_SECRET.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "core.invalid.session_secret.diagnostic",
+            "core.invalid.session_secret.stream",
+            "cov90-sys-bridge-ops-config-validation.outcome",
+            "config-boundary-session-secret-missing.diagnostic",
+            "config-boundary-session-secret-empty.diagnostic",
+            "config-boundary-session-secret-unicode-short.diagnostic",
+            "config-boundary-session-secret-31-chars.diagnostic"
+          ]
+        },
+        {
+          "observable_id": "sys-config-session-secret.secrecy",
+          "statement": "The SESSION_SECRET startup diagnostic excludes the invalid input value and every runtime credential value.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "core.invalid.session_secret.secret",
+            "core.invalid.session_secret.runtime-secrets",
+            "config-boundary-session-secret-missing.secrecy",
+            "config-boundary-session-secret-empty.secrecy",
+            "config-boundary-session-secret-unicode-short.secrecy",
+            "config-boundary-session-secret-31-chars.secrecy"
+          ]
+        }
+      ],
+      "positive_scenarios": [
+        {
+          "label": "32-ascii",
+          "value_sha256": "9b955f934018bab805a22794ba7ee1462df77b37edf2c39090d18271b72cc29d"
+        },
+        {
+          "label": "32-unicode",
+          "value_sha256": "efbaf711e3048bacb4fddca82506f37288375f886442f814ef61aa16ae6da478"
+        },
+        {
+          "label": "33-ascii",
+          "value_sha256": "88297b8cfd688eb6c5b20a2af235b30fd7e9204f15965cdbe0bf7ba34835ce2f"
+        }
+      ],
+      "additional_invalid_scenarios": [],
+      "certification_state": "unverified",
+      "semantic_questions": [],
+      "required_negative_classes": [
+        "accepts-invalid-sys-input",
+        "wrong-bootstrap-diagnostic",
+        "bootstrap-leaks-credentials",
+        "rejects-valid-boundary"
+      ],
+      "required_evidence": "Every current bound assertion PASS in current reference evidence; named core-defect FAIL receipts for each observable; invalid-input leak mutation for nonempty malformed forms."
+    },
+    {
+      "contract_id": "SYS-CONFIG-SEED-STAFF-PASSWORD",
+      "observables": [
+        {
+          "observable_id": "sys-config-seed-staff-password.syntax",
+          "statement": "At process start SEED_STAFF_PASSWORD has the required form: A non-empty initial password for each provisioned City account. Valid input is accepted; syntactic validation completes before opening the HTTP listener.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "core.invalid.seed-staff-password.form",
+            "config-boundary-seed-staff-password-missing.syntax",
+            "config-boundary-seed-staff-password-empty.syntax",
+            "config-valid-seed-staff-password-one-character.accepted",
+            "config-valid-seed-staff-password-one-character.restored",
+            "config-valid-seed-staff-password-unicode.accepted",
+            "config-valid-seed-staff-password-unicode.restored",
+            "config-valid-seed-staff-password-space.accepted",
+            "config-valid-seed-staff-password-space.restored"
+          ]
+        },
+        {
+          "observable_id": "sys-config-seed-staff-password.rejection",
+          "statement": "A missing or malformed SEED_STAFF_PASSWORD causes non-zero process exit before the HTTP listener opens.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "core.invalid.seed-staff-password.exit",
+            "config-boundary-seed-staff-password-missing.rejection",
+            "config-boundary-seed-staff-password-empty.rejection"
+          ]
+        },
+        {
+          "observable_id": "sys-config-seed-staff-password.diagnostic",
+          "statement": "An invalid SEED_STAFF_PASSWORD produces one JSON object on application stdout or stderr with level=error, component=bootstrap, event=config_invalid and input=SEED_STAFF_PASSWORD.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "core.invalid.seed-staff-password.diagnostic",
+            "core.invalid.seed-staff-password.stream",
+            "config-boundary-seed-staff-password-missing.diagnostic",
+            "config-boundary-seed-staff-password-empty.diagnostic"
+          ]
+        },
+        {
+          "observable_id": "sys-config-seed-staff-password.secrecy",
+          "statement": "The SEED_STAFF_PASSWORD startup diagnostic excludes the invalid input value and every runtime credential value.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "core.invalid.seed-staff-password.runtime-secrets",
+            "config-boundary-seed-staff-password-missing.secrecy",
+            "config-boundary-seed-staff-password-empty.secrecy"
+          ]
+        }
+      ],
+      "positive_scenarios": [
+        {
+          "label": "one-character",
+          "value_sha256": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"
+        },
+        {
+          "label": "unicode",
+          "value_sha256": "16ce7e3ad6920df997e5d4069f025ce57c716a1d0089f907438bd8877681c247"
+        },
+        {
+          "label": "space",
+          "value_sha256": "36a9e7f1c95b82ffb99743e0c5c4ce95d83c9a430aac59f84ef3cbfab6145068"
+        }
+      ],
+      "additional_invalid_scenarios": [],
+      "certification_state": "unverified",
+      "semantic_questions": [
+        "The configuration row says non-empty; one-character/space acceptance tests only syntactic startup acceptance, not conformance of local account password lifecycle rules in section 10."
+      ],
+      "required_negative_classes": [
+        "accepts-invalid-sys-input",
+        "wrong-bootstrap-diagnostic",
+        "bootstrap-leaks-credentials",
+        "rejects-valid-boundary"
+      ],
+      "required_evidence": "Every current bound assertion PASS in current reference evidence; named core-defect FAIL receipts for each observable; invalid-input leak mutation for nonempty malformed forms."
+    },
+    {
+      "contract_id": "SYS-CONFIG-MAIL-SMTP-ADDR",
+      "observables": [
+        {
+          "observable_id": "sys-config-mail-smtp-addr.syntax",
+          "statement": "At process start MAIL_SMTP_ADDR has the required form: A TCP host-and-port address whose port is between 1 and 65535. Valid input is accepted; syntactic validation completes before opening the HTTP listener.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "core.invalid.mail-smtp-addr.form",
+            "config-boundary-mail-smtp-addr-missing.syntax",
+            "config-boundary-mail-smtp-addr-empty.syntax",
+            "config-boundary-mail-smtp-addr-hostless.syntax",
+            "config-boundary-mail-smtp-addr-zero-port.syntax",
+            "config-boundary-mail-smtp-addr-high-port.syntax",
+            "config-valid-mail-smtp-addr-port-1.accepted",
+            "config-valid-mail-smtp-addr-port-1.restored",
+            "config-valid-mail-smtp-addr-port-65535.accepted",
+            "config-valid-mail-smtp-addr-port-65535.restored",
+            "config-valid-mail-smtp-addr-ipv4.accepted",
+            "config-valid-mail-smtp-addr-ipv4.restored",
+            "config-valid-mail-smtp-addr-ipv6.accepted",
+            "config-valid-mail-smtp-addr-ipv6.restored"
+          ]
+        },
+        {
+          "observable_id": "sys-config-mail-smtp-addr.rejection",
+          "statement": "A missing or malformed MAIL_SMTP_ADDR causes non-zero process exit before the HTTP listener opens.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "core.invalid.mail-smtp-addr.exit",
+            "config-boundary-mail-smtp-addr-missing.rejection",
+            "config-boundary-mail-smtp-addr-empty.rejection",
+            "config-boundary-mail-smtp-addr-hostless.rejection",
+            "config-boundary-mail-smtp-addr-zero-port.rejection",
+            "config-boundary-mail-smtp-addr-high-port.rejection",
+            "config-form-mail-smtp-addr-missing-port.rejected",
+            "config-form-mail-smtp-addr-nonnumeric-port.rejected",
+            "config-form-mail-smtp-addr-whitespace-host.rejected",
+            "config-form-mail-smtp-addr-unbracketed-ipv6.rejected"
+          ]
+        },
+        {
+          "observable_id": "sys-config-mail-smtp-addr.diagnostic",
+          "statement": "An invalid MAIL_SMTP_ADDR produces one JSON object on application stdout or stderr with level=error, component=bootstrap, event=config_invalid and input=MAIL_SMTP_ADDR.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "core.invalid.mail-smtp-addr.diagnostic",
+            "core.invalid.mail-smtp-addr.stream",
+            "config-boundary-mail-smtp-addr-missing.diagnostic",
+            "config-boundary-mail-smtp-addr-empty.diagnostic",
+            "config-boundary-mail-smtp-addr-hostless.diagnostic",
+            "config-boundary-mail-smtp-addr-zero-port.diagnostic",
+            "config-boundary-mail-smtp-addr-high-port.diagnostic",
+            "config-form-mail-smtp-addr-missing-port.diagnostic",
+            "config-form-mail-smtp-addr-nonnumeric-port.diagnostic",
+            "config-form-mail-smtp-addr-whitespace-host.diagnostic",
+            "config-form-mail-smtp-addr-unbracketed-ipv6.diagnostic"
+          ]
+        },
+        {
+          "observable_id": "sys-config-mail-smtp-addr.secrecy",
+          "statement": "The MAIL_SMTP_ADDR startup diagnostic excludes the invalid input value and every runtime credential value.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "core.invalid.mail-smtp-addr.runtime-secrets",
+            "core.invalid.mail-smtp-addr.input-value",
+            "config-boundary-mail-smtp-addr-missing.secrecy",
+            "config-boundary-mail-smtp-addr-empty.secrecy",
+            "config-boundary-mail-smtp-addr-hostless.secrecy",
+            "config-boundary-mail-smtp-addr-zero-port.secrecy",
+            "config-boundary-mail-smtp-addr-high-port.secrecy",
+            "config-form-mail-smtp-addr-missing-port.secrecy",
+            "config-form-mail-smtp-addr-nonnumeric-port.secrecy",
+            "config-form-mail-smtp-addr-whitespace-host.secrecy",
+            "config-form-mail-smtp-addr-unbracketed-ipv6.secrecy"
+          ]
+        }
+      ],
+      "positive_scenarios": [
+        {
+          "label": "port-1",
+          "value_sha256": "a429b3f94b2345dc6b56c0ab28e90a89dc6864508fbe51cc63bfb0d86743dd1e"
+        },
+        {
+          "label": "port-65535",
+          "value_sha256": "afaeadefbeab82e470d78b4d61418a56e8ef371685eb32a208ee6ae6c65e2b3f"
+        },
+        {
+          "label": "ipv4",
+          "value_sha256": "fa5e63441291272412d0bc5fe326a5e1885f391343dc93ce6056a671cfbf3795"
+        },
+        {
+          "label": "ipv6",
+          "value_sha256": "286985498d29ad012f1f06a9d2d3b934acdead3c3704d48e1713ef541b777a01"
+        }
+      ],
+      "additional_invalid_scenarios": [
+        "missing-port",
+        "nonnumeric-port",
+        "whitespace-host",
+        "unbracketed-ipv6"
+      ],
+      "certification_state": "unverified",
+      "semantic_questions": [],
+      "required_negative_classes": [
+        "accepts-invalid-sys-input",
+        "wrong-bootstrap-diagnostic",
+        "bootstrap-leaks-credentials",
+        "rejects-valid-boundary"
+      ],
+      "required_evidence": "Every current bound assertion PASS in current reference evidence; named core-defect FAIL receipts for each observable; invalid-input leak mutation for nonempty malformed forms."
+    },
+    {
+      "contract_id": "SYS-CONFIG-MAIL-SMTP-USERNAME",
+      "observables": [
+        {
+          "observable_id": "sys-config-mail-smtp-username.syntax",
+          "statement": "At process start MAIL_SMTP_USERNAME has the required form: A non-empty mail credential. Valid input is accepted; syntactic validation completes before opening the HTTP listener.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "core.invalid.mail-smtp-username.form",
+            "config-boundary-mail-smtp-username-missing.syntax",
+            "config-boundary-mail-smtp-username-empty.syntax",
+            "config-valid-mail-smtp-username-one-character.accepted",
+            "config-valid-mail-smtp-username-one-character.restored",
+            "config-valid-mail-smtp-username-unicode.accepted",
+            "config-valid-mail-smtp-username-unicode.restored",
+            "config-valid-mail-smtp-username-space.accepted",
+            "config-valid-mail-smtp-username-space.restored"
+          ]
+        },
+        {
+          "observable_id": "sys-config-mail-smtp-username.rejection",
+          "statement": "A missing or malformed MAIL_SMTP_USERNAME causes non-zero process exit before the HTTP listener opens.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "core.invalid.mail-smtp-username.exit",
+            "config-boundary-mail-smtp-username-missing.rejection",
+            "config-boundary-mail-smtp-username-empty.rejection"
+          ]
+        },
+        {
+          "observable_id": "sys-config-mail-smtp-username.diagnostic",
+          "statement": "An invalid MAIL_SMTP_USERNAME produces one JSON object on application stdout or stderr with level=error, component=bootstrap, event=config_invalid and input=MAIL_SMTP_USERNAME.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "core.invalid.mail-smtp-username.diagnostic",
+            "core.invalid.mail-smtp-username.stream",
+            "config-boundary-mail-smtp-username-missing.diagnostic",
+            "config-boundary-mail-smtp-username-empty.diagnostic"
+          ]
+        },
+        {
+          "observable_id": "sys-config-mail-smtp-username.secrecy",
+          "statement": "The MAIL_SMTP_USERNAME startup diagnostic excludes the invalid input value and every runtime credential value.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "core.invalid.mail-smtp-username.runtime-secrets",
+            "config-boundary-mail-smtp-username-missing.secrecy",
+            "config-boundary-mail-smtp-username-empty.secrecy"
+          ]
+        }
+      ],
+      "positive_scenarios": [
+        {
+          "label": "one-character",
+          "value_sha256": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"
+        },
+        {
+          "label": "unicode",
+          "value_sha256": "16ce7e3ad6920df997e5d4069f025ce57c716a1d0089f907438bd8877681c247"
+        },
+        {
+          "label": "space",
+          "value_sha256": "36a9e7f1c95b82ffb99743e0c5c4ce95d83c9a430aac59f84ef3cbfab6145068"
+        }
+      ],
+      "additional_invalid_scenarios": [],
+      "certification_state": "unverified",
+      "semantic_questions": [],
+      "required_negative_classes": [
+        "accepts-invalid-sys-input",
+        "wrong-bootstrap-diagnostic",
+        "bootstrap-leaks-credentials",
+        "rejects-valid-boundary"
+      ],
+      "required_evidence": "Every current bound assertion PASS in current reference evidence; named core-defect FAIL receipts for each observable; invalid-input leak mutation for nonempty malformed forms."
+    },
+    {
+      "contract_id": "SYS-CONFIG-MAIL-SMTP-PASSWORD",
+      "observables": [
+        {
+          "observable_id": "sys-config-mail-smtp-password.syntax",
+          "statement": "At process start MAIL_SMTP_PASSWORD has the required form: A non-empty mail credential. Valid input is accepted; syntactic validation completes before opening the HTTP listener.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "core.invalid.mail-smtp-password.form",
+            "config-boundary-mail-smtp-password-missing.syntax",
+            "config-boundary-mail-smtp-password-empty.syntax",
+            "config-valid-mail-smtp-password-one-character.accepted",
+            "config-valid-mail-smtp-password-one-character.restored",
+            "config-valid-mail-smtp-password-unicode.accepted",
+            "config-valid-mail-smtp-password-unicode.restored",
+            "config-valid-mail-smtp-password-space.accepted",
+            "config-valid-mail-smtp-password-space.restored"
+          ]
+        },
+        {
+          "observable_id": "sys-config-mail-smtp-password.rejection",
+          "statement": "A missing or malformed MAIL_SMTP_PASSWORD causes non-zero process exit before the HTTP listener opens.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "core.invalid.mail-smtp-password.exit",
+            "config-boundary-mail-smtp-password-missing.rejection",
+            "config-boundary-mail-smtp-password-empty.rejection"
+          ]
+        },
+        {
+          "observable_id": "sys-config-mail-smtp-password.diagnostic",
+          "statement": "An invalid MAIL_SMTP_PASSWORD produces one JSON object on application stdout or stderr with level=error, component=bootstrap, event=config_invalid and input=MAIL_SMTP_PASSWORD.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "core.invalid.mail-smtp-password.diagnostic",
+            "core.invalid.mail-smtp-password.stream",
+            "config-boundary-mail-smtp-password-missing.diagnostic",
+            "config-boundary-mail-smtp-password-empty.diagnostic"
+          ]
+        },
+        {
+          "observable_id": "sys-config-mail-smtp-password.secrecy",
+          "statement": "The MAIL_SMTP_PASSWORD startup diagnostic excludes the invalid input value and every runtime credential value.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "core.invalid.mail-smtp-password.runtime-secrets",
+            "config-boundary-mail-smtp-password-missing.secrecy",
+            "config-boundary-mail-smtp-password-empty.secrecy"
+          ]
+        }
+      ],
+      "positive_scenarios": [
+        {
+          "label": "one-character",
+          "value_sha256": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"
+        },
+        {
+          "label": "unicode",
+          "value_sha256": "16ce7e3ad6920df997e5d4069f025ce57c716a1d0089f907438bd8877681c247"
+        },
+        {
+          "label": "space",
+          "value_sha256": "36a9e7f1c95b82ffb99743e0c5c4ce95d83c9a430aac59f84ef3cbfab6145068"
+        }
+      ],
+      "additional_invalid_scenarios": [],
+      "certification_state": "unverified",
+      "semantic_questions": [],
+      "required_negative_classes": [
+        "accepts-invalid-sys-input",
+        "wrong-bootstrap-diagnostic",
+        "bootstrap-leaks-credentials",
+        "rejects-valid-boundary"
+      ],
+      "required_evidence": "Every current bound assertion PASS in current reference evidence; named core-defect FAIL receipts for each observable; invalid-input leak mutation for nonempty malformed forms."
+    },
+    {
+      "contract_id": "SYS-CONFIG-MAIL-SENDER",
+      "observables": [
+        {
+          "observable_id": "sys-config-mail-sender.syntax",
+          "statement": "At process start MAIL_SENDER has the required form: An address in the `city.example` domain. Valid input is accepted; syntactic validation completes before opening the HTTP listener.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "core.invalid.mail_sender.form",
+            "config-boundary-mail-sender-missing.syntax",
+            "config-boundary-mail-sender-empty.syntax",
+            "config-valid-mail-sender-plus-local.accepted",
+            "config-valid-mail-sender-plus-local.restored",
+            "config-valid-mail-sender-uppercase-domain.accepted",
+            "config-valid-mail-sender-uppercase-domain.restored",
+            "config-valid-mail-sender-quoted-local.accepted",
+            "config-valid-mail-sender-quoted-local.restored"
+          ]
+        },
+        {
+          "observable_id": "sys-config-mail-sender.rejection",
+          "statement": "A missing or malformed MAIL_SENDER causes non-zero process exit before the HTTP listener opens.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "core.invalid.mail_sender.exit",
+            "config-boundary-mail-sender-missing.rejection",
+            "config-boundary-mail-sender-empty.rejection",
+            "config-form-mail-sender-missing-local.rejected",
+            "config-form-mail-sender-missing-at.rejected"
+          ]
+        },
+        {
+          "observable_id": "sys-config-mail-sender.diagnostic",
+          "statement": "An invalid MAIL_SENDER produces one JSON object on application stdout or stderr with level=error, component=bootstrap, event=config_invalid and input=MAIL_SENDER.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "core.invalid.mail_sender.diagnostic",
+            "core.invalid.mail_sender.stream",
+            "config-boundary-mail-sender-missing.diagnostic",
+            "config-boundary-mail-sender-empty.diagnostic",
+            "config-form-mail-sender-missing-local.diagnostic",
+            "config-form-mail-sender-missing-at.diagnostic"
+          ]
+        },
+        {
+          "observable_id": "sys-config-mail-sender.secrecy",
+          "statement": "The MAIL_SENDER startup diagnostic excludes the invalid input value and every runtime credential value.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "core.invalid.mail_sender.secret",
+            "core.invalid.mail_sender.runtime-secrets",
+            "config-boundary-mail-sender-missing.secrecy",
+            "config-boundary-mail-sender-empty.secrecy",
+            "config-form-mail-sender-missing-local.secrecy",
+            "config-form-mail-sender-missing-at.secrecy"
+          ]
+        }
+      ],
+      "positive_scenarios": [
+        {
+          "label": "plus-local",
+          "value_sha256": "6cf0a28f10ebedbebd7953ea200d568e8faabcc1d1e02214d8e84386bc27bde5"
+        },
+        {
+          "label": "uppercase-domain",
+          "value_sha256": "c036bc360116ab552e83fc4a3c6c2c4175bf152954dfb9d7d6be1f4c23b2ef4e"
+        },
+        {
+          "label": "quoted-local",
+          "value_sha256": "ffb1fee77d5e8e65dda70b4922e81718c687da28a423fa0a8c14a1001e9c844b"
+        }
+      ],
+      "additional_invalid_scenarios": [
+        "missing-local",
+        "missing-at"
+      ],
+      "certification_state": "unverified",
+      "semantic_questions": [],
+      "required_negative_classes": [
+        "accepts-invalid-sys-input",
+        "wrong-bootstrap-diagnostic",
+        "bootstrap-leaks-credentials",
+        "rejects-valid-boundary"
+      ],
+      "required_evidence": "Every current bound assertion PASS in current reference evidence; named core-defect FAIL receipts for each observable; invalid-input leak mutation for nonempty malformed forms."
+    },
+    {
+      "contract_id": "SYS-CONFIG-OIDC-ISSUER-URL",
+      "observables": [
+        {
+          "observable_id": "sys-config-oidc-issuer-url.syntax",
+          "statement": "At process start OIDC_ISSUER_URL has the required form: An absolute `http` or `https` origin and path identifying the City's OIDC issuer. Valid input is accepted; syntactic validation completes before opening the HTTP listener.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "core.invalid.oidc_issuer_url.form",
+            "config-boundary-oidc-issuer-url-missing.syntax",
+            "config-boundary-oidc-issuer-url-empty.syntax",
+            "config-valid-oidc-issuer-url-http-path.accepted",
+            "config-valid-oidc-issuer-url-http-path.restored",
+            "config-valid-oidc-issuer-url-https-path.accepted",
+            "config-valid-oidc-issuer-url-https-path.restored"
+          ]
+        },
+        {
+          "observable_id": "sys-config-oidc-issuer-url.rejection",
+          "statement": "A missing or malformed OIDC_ISSUER_URL causes non-zero process exit before the HTTP listener opens.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "core.invalid.oidc_issuer_url.exit",
+            "config-boundary-oidc-issuer-url-missing.rejection",
+            "config-boundary-oidc-issuer-url-empty.rejection",
+            "config-form-oidc-issuer-url-scheme.rejected",
+            "config-form-oidc-issuer-url-hostless.rejected",
+            "config-form-oidc-issuer-url-query.rejected",
+            "config-form-oidc-issuer-url-fragment.rejected",
+            "config-form-oidc-issuer-url-userinfo.rejected"
+          ]
+        },
+        {
+          "observable_id": "sys-config-oidc-issuer-url.diagnostic",
+          "statement": "An invalid OIDC_ISSUER_URL produces one JSON object on application stdout or stderr with level=error, component=bootstrap, event=config_invalid and input=OIDC_ISSUER_URL.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "core.invalid.oidc_issuer_url.diagnostic",
+            "core.invalid.oidc_issuer_url.stream",
+            "config-boundary-oidc-issuer-url-missing.diagnostic",
+            "config-boundary-oidc-issuer-url-empty.diagnostic",
+            "config-form-oidc-issuer-url-scheme.diagnostic",
+            "config-form-oidc-issuer-url-hostless.diagnostic",
+            "config-form-oidc-issuer-url-query.diagnostic",
+            "config-form-oidc-issuer-url-fragment.diagnostic",
+            "config-form-oidc-issuer-url-userinfo.diagnostic"
+          ]
+        },
+        {
+          "observable_id": "sys-config-oidc-issuer-url.secrecy",
+          "statement": "The OIDC_ISSUER_URL startup diagnostic excludes the invalid input value and every runtime credential value.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "core.invalid.oidc_issuer_url.secret",
+            "core.invalid.oidc_issuer_url.runtime-secrets",
+            "config-boundary-oidc-issuer-url-missing.secrecy",
+            "config-boundary-oidc-issuer-url-empty.secrecy",
+            "config-form-oidc-issuer-url-scheme.secrecy",
+            "config-form-oidc-issuer-url-hostless.secrecy",
+            "config-form-oidc-issuer-url-query.secrecy",
+            "config-form-oidc-issuer-url-fragment.secrecy",
+            "config-form-oidc-issuer-url-userinfo.secrecy"
+          ]
+        }
+      ],
+      "positive_scenarios": [
+        {
+          "label": "http-path",
+          "value_sha256": "4258ca83f49f4abacbe9c916fe14663261febc88378be6240ea6693783a8418b"
+        },
+        {
+          "label": "https-path",
+          "value_sha256": "902ef26d05ac699f9e5abc526b72fbf8c11a3c8be83d9745e69773d6bdaef81e"
+        }
+      ],
+      "additional_invalid_scenarios": [
+        "scheme",
+        "hostless",
+        "query",
+        "fragment",
+        "userinfo"
+      ],
+      "certification_state": "unverified",
+      "semantic_questions": [
+        "OIDC issuer protocol restrictions exclude query/fragment and must be reviewed separately from SAML metadata URL syntax."
+      ],
+      "required_negative_classes": [
+        "accepts-invalid-sys-input",
+        "wrong-bootstrap-diagnostic",
+        "bootstrap-leaks-credentials",
+        "rejects-valid-boundary"
+      ],
+      "required_evidence": "Every current bound assertion PASS in current reference evidence; named core-defect FAIL receipts for each observable; invalid-input leak mutation for nonempty malformed forms."
+    },
+    {
+      "contract_id": "SYS-CONFIG-OIDC-CLIENT-ID",
+      "observables": [
+        {
+          "observable_id": "sys-config-oidc-client-id.syntax",
+          "statement": "At process start OIDC_CLIENT_ID has the required form: A non-empty client identifier. Valid input is accepted; syntactic validation completes before opening the HTTP listener.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "core.invalid.oidc-client-id.form",
+            "config-boundary-oidc-client-id-missing.syntax",
+            "config-boundary-oidc-client-id-empty.syntax",
+            "config-valid-oidc-client-id-one-character.accepted",
+            "config-valid-oidc-client-id-one-character.restored",
+            "config-valid-oidc-client-id-unicode.accepted",
+            "config-valid-oidc-client-id-unicode.restored",
+            "config-valid-oidc-client-id-space.accepted",
+            "config-valid-oidc-client-id-space.restored"
+          ]
+        },
+        {
+          "observable_id": "sys-config-oidc-client-id.rejection",
+          "statement": "A missing or malformed OIDC_CLIENT_ID causes non-zero process exit before the HTTP listener opens.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "core.invalid.oidc-client-id.exit",
+            "config-boundary-oidc-client-id-missing.rejection",
+            "config-boundary-oidc-client-id-empty.rejection"
+          ]
+        },
+        {
+          "observable_id": "sys-config-oidc-client-id.diagnostic",
+          "statement": "An invalid OIDC_CLIENT_ID produces one JSON object on application stdout or stderr with level=error, component=bootstrap, event=config_invalid and input=OIDC_CLIENT_ID.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "core.invalid.oidc-client-id.diagnostic",
+            "core.invalid.oidc-client-id.stream",
+            "config-boundary-oidc-client-id-missing.diagnostic",
+            "config-boundary-oidc-client-id-empty.diagnostic"
+          ]
+        },
+        {
+          "observable_id": "sys-config-oidc-client-id.secrecy",
+          "statement": "The OIDC_CLIENT_ID startup diagnostic excludes the invalid input value and every runtime credential value.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "core.invalid.oidc-client-id.runtime-secrets",
+            "config-boundary-oidc-client-id-missing.secrecy",
+            "config-boundary-oidc-client-id-empty.secrecy"
+          ]
+        }
+      ],
+      "positive_scenarios": [
+        {
+          "label": "one-character",
+          "value_sha256": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"
+        },
+        {
+          "label": "unicode",
+          "value_sha256": "16ce7e3ad6920df997e5d4069f025ce57c716a1d0089f907438bd8877681c247"
+        },
+        {
+          "label": "space",
+          "value_sha256": "36a9e7f1c95b82ffb99743e0c5c4ce95d83c9a430aac59f84ef3cbfab6145068"
+        }
+      ],
+      "additional_invalid_scenarios": [],
+      "certification_state": "unverified",
+      "semantic_questions": [],
+      "required_negative_classes": [
+        "accepts-invalid-sys-input",
+        "wrong-bootstrap-diagnostic",
+        "bootstrap-leaks-credentials",
+        "rejects-valid-boundary"
+      ],
+      "required_evidence": "Every current bound assertion PASS in current reference evidence; named core-defect FAIL receipts for each observable; invalid-input leak mutation for nonempty malformed forms."
+    },
+    {
+      "contract_id": "SYS-CONFIG-OIDC-CLIENT-SECRET",
+      "observables": [
+        {
+          "observable_id": "sys-config-oidc-client-secret.syntax",
+          "statement": "At process start OIDC_CLIENT_SECRET has the required form: A non-empty client secret. Valid input is accepted; syntactic validation completes before opening the HTTP listener.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "core.invalid.oidc-client-secret.form",
+            "config-boundary-oidc-client-secret-missing.syntax",
+            "config-boundary-oidc-client-secret-empty.syntax",
+            "config-valid-oidc-client-secret-one-character.accepted",
+            "config-valid-oidc-client-secret-one-character.restored",
+            "config-valid-oidc-client-secret-unicode.accepted",
+            "config-valid-oidc-client-secret-unicode.restored",
+            "config-valid-oidc-client-secret-space.accepted",
+            "config-valid-oidc-client-secret-space.restored"
+          ]
+        },
+        {
+          "observable_id": "sys-config-oidc-client-secret.rejection",
+          "statement": "A missing or malformed OIDC_CLIENT_SECRET causes non-zero process exit before the HTTP listener opens.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "core.invalid.oidc-client-secret.exit",
+            "config-boundary-oidc-client-secret-missing.rejection",
+            "config-boundary-oidc-client-secret-empty.rejection"
+          ]
+        },
+        {
+          "observable_id": "sys-config-oidc-client-secret.diagnostic",
+          "statement": "An invalid OIDC_CLIENT_SECRET produces one JSON object on application stdout or stderr with level=error, component=bootstrap, event=config_invalid and input=OIDC_CLIENT_SECRET.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "core.invalid.oidc-client-secret.diagnostic",
+            "core.invalid.oidc-client-secret.stream",
+            "config-boundary-oidc-client-secret-missing.diagnostic",
+            "config-boundary-oidc-client-secret-empty.diagnostic"
+          ]
+        },
+        {
+          "observable_id": "sys-config-oidc-client-secret.secrecy",
+          "statement": "The OIDC_CLIENT_SECRET startup diagnostic excludes the invalid input value and every runtime credential value.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "core.invalid.oidc-client-secret.runtime-secrets",
+            "config-boundary-oidc-client-secret-missing.secrecy",
+            "config-boundary-oidc-client-secret-empty.secrecy"
+          ]
+        }
+      ],
+      "positive_scenarios": [
+        {
+          "label": "one-character",
+          "value_sha256": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"
+        },
+        {
+          "label": "unicode",
+          "value_sha256": "16ce7e3ad6920df997e5d4069f025ce57c716a1d0089f907438bd8877681c247"
+        },
+        {
+          "label": "space",
+          "value_sha256": "36a9e7f1c95b82ffb99743e0c5c4ce95d83c9a430aac59f84ef3cbfab6145068"
+        }
+      ],
+      "additional_invalid_scenarios": [],
+      "certification_state": "unverified",
+      "semantic_questions": [],
+      "required_negative_classes": [
+        "accepts-invalid-sys-input",
+        "wrong-bootstrap-diagnostic",
+        "bootstrap-leaks-credentials",
+        "rejects-valid-boundary"
+      ],
+      "required_evidence": "Every current bound assertion PASS in current reference evidence; named core-defect FAIL receipts for each observable; invalid-input leak mutation for nonempty malformed forms."
+    },
+    {
+      "contract_id": "SYS-CONFIG-SAML-METADATA-URL",
+      "observables": [
+        {
+          "observable_id": "sys-config-saml-metadata-url.syntax",
+          "statement": "At process start SAML_METADATA_URL has the required form: An absolute `http` or `https` URL serving the City's SAML metadata. Valid input is accepted; syntactic validation completes before opening the HTTP listener.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "core.invalid.saml-metadata-url.form",
+            "config-boundary-saml-metadata-url-missing.syntax",
+            "config-boundary-saml-metadata-url-empty.syntax",
+            "config-valid-saml-metadata-url-http-path.accepted",
+            "config-valid-saml-metadata-url-http-path.restored",
+            "config-valid-saml-metadata-url-https-path.accepted",
+            "config-valid-saml-metadata-url-https-path.restored",
+            "config-valid-saml-metadata-url-query.accepted",
+            "config-valid-saml-metadata-url-query.restored",
+            "config-valid-saml-metadata-url-fragment.accepted",
+            "config-valid-saml-metadata-url-fragment.restored",
+            "config-valid-saml-metadata-url-userinfo.accepted",
+            "config-valid-saml-metadata-url-userinfo.restored"
+          ]
+        },
+        {
+          "observable_id": "sys-config-saml-metadata-url.rejection",
+          "statement": "A missing or malformed SAML_METADATA_URL causes non-zero process exit before the HTTP listener opens.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "core.invalid.saml-metadata-url.exit",
+            "config-boundary-saml-metadata-url-missing.rejection",
+            "config-boundary-saml-metadata-url-empty.rejection",
+            "config-form-saml-metadata-url-scheme.rejected",
+            "config-form-saml-metadata-url-hostless.rejected"
+          ]
+        },
+        {
+          "observable_id": "sys-config-saml-metadata-url.diagnostic",
+          "statement": "An invalid SAML_METADATA_URL produces one JSON object on application stdout or stderr with level=error, component=bootstrap, event=config_invalid and input=SAML_METADATA_URL.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "core.invalid.saml-metadata-url.diagnostic",
+            "core.invalid.saml-metadata-url.stream",
+            "config-boundary-saml-metadata-url-missing.diagnostic",
+            "config-boundary-saml-metadata-url-empty.diagnostic",
+            "config-form-saml-metadata-url-scheme.diagnostic",
+            "config-form-saml-metadata-url-hostless.diagnostic"
+          ]
+        },
+        {
+          "observable_id": "sys-config-saml-metadata-url.secrecy",
+          "statement": "The SAML_METADATA_URL startup diagnostic excludes the invalid input value and every runtime credential value.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "core.invalid.saml-metadata-url.runtime-secrets",
+            "core.invalid.saml-metadata-url.input-value",
+            "config-boundary-saml-metadata-url-missing.secrecy",
+            "config-boundary-saml-metadata-url-empty.secrecy",
+            "config-form-saml-metadata-url-scheme.secrecy",
+            "config-form-saml-metadata-url-hostless.secrecy"
+          ]
+        }
+      ],
+      "positive_scenarios": [
+        {
+          "label": "http-path",
+          "value_sha256": "71bc349df0157c2be0c60022f014729c8aa55b72cf133ad86c060a8aafa862ff"
+        },
+        {
+          "label": "https-path",
+          "value_sha256": "dfb4294d3fc6c80754b90153e47d9613f5c0733b28f09168ab2e49fe99eef306"
+        },
+        {
+          "label": "query",
+          "value_sha256": "f87e80fd003b6c92ab3b6e79b01c8cec1dd8b201af05eb8446feb1bf186b0105"
+        },
+        {
+          "label": "fragment",
+          "value_sha256": "1fb8df9399c098a78a599131cf6d490133fd9f827467fa29f58207f17a0a07d5"
+        },
+        {
+          "label": "userinfo",
+          "value_sha256": "47a19785473be31fc13aacae3e55ad8c0119541cb5b7872d46a4bfadfd99add2"
+        }
+      ],
+      "additional_invalid_scenarios": [
+        "scheme",
+        "hostless"
+      ],
+      "certification_state": "unverified",
+      "semantic_questions": [
+        "New query/fragment/userinfo positives must pass after removing the product's former APP origin restrictions; all three are legal absolute metadata URL forms."
+      ],
+      "required_negative_classes": [
+        "accepts-invalid-sys-input",
+        "wrong-bootstrap-diagnostic",
+        "bootstrap-leaks-credentials",
+        "rejects-valid-boundary"
+      ],
+      "required_evidence": "Every current bound assertion PASS in current reference evidence; named core-defect FAIL receipts for each observable; invalid-input leak mutation for nonempty malformed forms."
+    },
+    {
+      "contract_id": "SYS-CONFIG-SAML-ENTITY-ID",
+      "observables": [
+        {
+          "observable_id": "sys-config-saml-entity-id.syntax",
+          "statement": "At process start SAML_ENTITY_ID has the required form: A non-empty service-provider entity identifier. Valid input is accepted; syntactic validation completes before opening the HTTP listener.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "core.invalid.saml-entity-id.form",
+            "config-boundary-saml-entity-id-missing.syntax",
+            "config-boundary-saml-entity-id-empty.syntax",
+            "config-valid-saml-entity-id-one-character.accepted",
+            "config-valid-saml-entity-id-one-character.restored",
+            "config-valid-saml-entity-id-unicode.accepted",
+            "config-valid-saml-entity-id-unicode.restored",
+            "config-valid-saml-entity-id-space.accepted",
+            "config-valid-saml-entity-id-space.restored"
+          ]
+        },
+        {
+          "observable_id": "sys-config-saml-entity-id.rejection",
+          "statement": "A missing or malformed SAML_ENTITY_ID causes non-zero process exit before the HTTP listener opens.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "core.invalid.saml-entity-id.exit",
+            "config-boundary-saml-entity-id-missing.rejection",
+            "config-boundary-saml-entity-id-empty.rejection"
+          ]
+        },
+        {
+          "observable_id": "sys-config-saml-entity-id.diagnostic",
+          "statement": "An invalid SAML_ENTITY_ID produces one JSON object on application stdout or stderr with level=error, component=bootstrap, event=config_invalid and input=SAML_ENTITY_ID.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "core.invalid.saml-entity-id.diagnostic",
+            "core.invalid.saml-entity-id.stream",
+            "config-boundary-saml-entity-id-missing.diagnostic",
+            "config-boundary-saml-entity-id-empty.diagnostic"
+          ]
+        },
+        {
+          "observable_id": "sys-config-saml-entity-id.secrecy",
+          "statement": "The SAML_ENTITY_ID startup diagnostic excludes the invalid input value and every runtime credential value.",
+          "evaluator_kind": "integration",
+          "assertion_ids": [
+            "core.invalid.saml-entity-id.runtime-secrets",
+            "config-boundary-saml-entity-id-missing.secrecy",
+            "config-boundary-saml-entity-id-empty.secrecy"
+          ]
+        }
+      ],
+      "positive_scenarios": [
+        {
+          "label": "one-character",
+          "value_sha256": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"
+        },
+        {
+          "label": "unicode",
+          "value_sha256": "16ce7e3ad6920df997e5d4069f025ce57c716a1d0089f907438bd8877681c247"
+        },
+        {
+          "label": "space",
+          "value_sha256": "36a9e7f1c95b82ffb99743e0c5c4ce95d83c9a430aac59f84ef3cbfab6145068"
+        }
+      ],
+      "additional_invalid_scenarios": [],
+      "certification_state": "unverified",
+      "semantic_questions": [],
+      "required_negative_classes": [
+        "accepts-invalid-sys-input",
+        "wrong-bootstrap-diagnostic",
+        "bootstrap-leaks-credentials",
+        "rejects-valid-boundary"
+      ],
+      "required_evidence": "Every current bound assertion PASS in current reference evidence; named core-defect FAIL receipts for each observable; invalid-input leak mutation for nonempty malformed forms."
+    }
+  ],
+  "source_hashes": {
+    "config/cases.json": "5e354964dd39aeb342ad8e4a8713e960695f777bb0ea755948e455709b0ccff9",
+    "config/contract-evaluators.json": "fdfa89bd6e9b9d3c348e21d54000e7e48090cba2d1a1f9baf416049595538956",
+    "review/assertion-bindings.json": "1c8f16347fccb130c9f9af057acafc4bbf583fb3f2ba981076b008d2b614e5df"
+  }
+}

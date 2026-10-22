@@ -1,0 +1,83 @@
+ Image sys-public-api-calibration-29569-correlation-in-application Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 825B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 642B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/golang:1.23-alpine
+#3 DONE 0.0s
+
+#4 [internal] load metadata for docker.io/library/alpine:3.20
+#4 DONE 0.0s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.0s
+
+#6 [stage-1 1/2] FROM docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+#6 resolve docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc 0.0s done
+#6 DONE 0.0s
+
+#7 [build 1/6] FROM docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f
+#7 resolve docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f 0.0s done
+#7 DONE 0.0s
+
+#8 [internal] load build context
+#8 transferring context: 108.96kB 0.1s done
+#8 DONE 0.1s
+
+#9 [build 2/6] WORKDIR /src
+#9 CACHED
+
+#10 [build 3/6] COPY go.mod go.sum ./
+#10 CACHED
+
+#11 [build 4/6] RUN --mount=type=cache,target=/go/pkg/mod go mod download
+#11 CACHED
+
+#12 [build 5/6] COPY . .
+#12 DONE 0.5s
+
+#13 [build 6/6] RUN --mount=type=cache,target=/go/pkg/mod --mount=type=cache,target=/root/.cache/go-build CGO_ENABLED=0 go build -trimpath -ldflags="-s -w -X main.buildVersion=C311-REF-SYS" -o /out/c311-ref-stage ./cmd/app
+#13 DONE 1.4s
+
+#6 [stage-1 1/2] FROM docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+#6 CACHED
+
+#14 [stage-1 2/2] COPY --from=build /out/c311-ref-stage /usr/local/bin/c311-ref-stage
+#14 DONE 0.0s
+
+#15 exporting to image
+#15 exporting layers
+#15 exporting layers 0.7s done
+#15 exporting manifest sha256:883fa67a4151539ab9d44d10f095df4a452252d8b534d9a6dda478d50f28e206
+#15 exporting manifest sha256:883fa67a4151539ab9d44d10f095df4a452252d8b534d9a6dda478d50f28e206 done
+#15 exporting config sha256:41993d74b4b62e46642bcf9c09ed087f92266aaf506e111e2f713182fa8ccdbc done
+#15 exporting attestation manifest sha256:2edc25b6126687d5e0b890445515ba2342843a8433a14a006823fb8d87c95a59 0.0s done
+#15 exporting manifest list sha256:b95a8fe4f74db4979380244f8f65fd4eaac4ec8b7514d52ede756e4f94985f50 done
+#15 naming to docker.io/library/sys-public-api-calibration-29569-correlation-in-application:latest done
+#15 unpacking to docker.io/library/sys-public-api-calibration-29569-correlation-in-application:latest 0.1s done
+#15 DONE 0.9s
+
+#16 resolving provenance for metadata file
+#16 DONE 0.0s
+ Image sys-public-api-calibration-29569-correlation-in-application Built 
+ Network sys-public-api-calibration-29569-correlation-in_default Creating 
+ Network sys-public-api-calibration-29569-correlation-in_default Created 
+ Volume sys-public-api-calibration-29569-correlation-in_city311-data Creating 
+ Volume sys-public-api-calibration-29569-correlation-in_city311-data Created 
+ Volume sys-public-api-calibration-29569-correlation-in_city311-db Creating 
+ Volume sys-public-api-calibration-29569-correlation-in_city311-db Created 
+ Container sys-public-api-calibration-29569-correlation-in-postgresql-1 Creating 
+ Container sys-public-api-calibration-29569-correlation-in-postgresql-1 Created 
+ Container sys-public-api-calibration-29569-correlation-in-application-1 Creating 
+ Container sys-public-api-calibration-29569-correlation-in-application-1 Created 
+ Container sys-public-api-calibration-29569-correlation-in-postgresql-1 Starting 
+ Container sys-public-api-calibration-29569-correlation-in-postgresql-1 Started 
+ Container sys-public-api-calibration-29569-correlation-in-postgresql-1 Waiting 
+ Container sys-public-api-calibration-29569-correlation-in-postgresql-1 Healthy 
+ Container sys-public-api-calibration-29569-correlation-in-application-1 Starting 
+ Container sys-public-api-calibration-29569-correlation-in-application-1 Started 

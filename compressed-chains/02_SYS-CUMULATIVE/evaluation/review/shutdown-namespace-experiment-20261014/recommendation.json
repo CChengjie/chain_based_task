@@ -1,0 +1,49 @@
+{
+  "scope": "Only an independent fixture experiment and /tmp draft; frozen product/runtime/config unchanged.",
+  "observed_receipt": "evaluation/review/shutdown-frozen-v2-20261014/positive/shutdown.json",
+  "diagnosis": "历史正例SIGTERM到进程die为0.23927375秒、inflight完成，但host published port观察read_timeout。现有证据不能区分产品listener与Docker Desktop转发代理/交接阶段，不能把timeout改成refused，也不足以单凭此判产品未关闭listener。",
+  "controlled_experiment": {
+    "path": "evaluation/review/shutdown-namespace-experiment-20261014/results.json",
+    "predefined_scenarios": [
+      "normal",
+      "ignores-term"
+    ],
+    "retries_for_acceptance": 0,
+    "normal": "helper与app相同netns；app退出后helper仍持有该netns并得到ECONNREFUSED。",
+    "negative": "忽略SIGTERM的app保持HTTP200；helper返回refused=false。",
+    "host_proxy_timeout": "本次host也ECONNREFUSED，未再次复现read_timeout；没有为复现或获得PASS重跑。",
+    "cleanup": "所有四个owned containers及owned network清理成功。"
+  },
+  "proposed_method": [
+    "在取得owned application container ID之后、数据库锁和SIGTERM之前，启动固定evaluator Python helper，--network container:<id>，无candidate mounts/commands，read-only/cap-drop/no-new-privileges/限资源。",
+    "按受控HTTP_ADDR选择同namespace直接地址：空/0.0.0.0→127.0.0.1，::→::1；先从helper检查正式/healthz为200。",
+    "helper活着持有原netns，主进程退出后仍能检查原listener。SIGTERM后在helper中执行原listener_refusal逻辑；不经host published port。",
+    "任意HTTP/部分响应/read timeout/connect timeout都不算拒绝；连接拒绝/EOF/reset才算。helper丢失、namespace变化、preflight失败或错误地址为probe error。",
+    "保留daemon kill→die精确计时、inflight guard、restart policy禁用/恢复；helper先清理，再恢复应用。",
+    "记录实际helper采样时刻与namespace，避免把Docker exec排队延迟误称SIGTERM后的即时采样；若需要精确最早post-signal窗口，应使用SIGTERM前预启动的连续采样器并关联daemon事件时间，不能靠重试直到拒绝。"
+  ],
+  "draft": {
+    "source": "/tmp/sys_foundation_probe_namespace_draft.py",
+    "patch": "/tmp/sys_foundation_namespace_draft.patch",
+    "tests": "/tmp/test_sys_shutdown_namespace_draft.py",
+    "validation": "py_compile PASS；6个helper边界回归PASS；完整reference/negative重新校准未执行，草案未应用。",
+    "image_boundary": "固定python:3.12-slim，--pull=never；正式runner需在探针前准备并记录该evaluator-owned image，不在关闭时间窗口下载。",
+    "files_sha256": {
+      "sys_foundation_namespace_draft.patch": "dcc30ead1ead21115eeecacab86fc29e6e3eec958de7e1fc53dbf79b7917bd6a",
+      "results.json": "b85c93cb0461dfd22ecc3bd0ad48a9ee86b673e9e83500f2693e233e282fa068",
+      "executed-experiment.py": "38a16ddfde18f6d96c76a416d9d0c1ac02cf3e8cd3211f4edaf3fc524b3f34ad",
+      "test_sys_shutdown_namespace_draft.py": "383bbf3b5790ad01b8602712efed0dde8eebc8d3cb46a3452f6887090eaa46fa",
+      "draft-unit-tests.log": "d8788fb668ab485288228ba408880db88f6bc1e91fecb5466716ec0bebc051a5",
+      "sys_foundation_probe_namespace_draft.py": "dde67197c556ae4ff7936c09a4a3375cd7b6e6fdf90fccadb760773d81272f14"
+    }
+  },
+  "minimal_regression_design": [
+    "正常200、503、部分HTTP、stall/read timeout均非refused；EOF/reset/ECONNREFUSED才refused。",
+    "主进程exit前创建helper，相同netns且exit后namespace持续；正常退出refused，忽略SIGTERM仍200失败。",
+    "namespace变更/helper退出/健康preflight失败/错误端口/删除失败均probe error，不能PASS。",
+    "真实候选正常graceful/blocked、immediate-close、ignores-sigterm、late-sigterm均重跑一次并核对current hash，保留所有结果。",
+    "host代理有timeout而direct listener已refused时，以direct证据判断；不得把host timeout本身转PASS。",
+    "保持root已有测试中的完成请求不应被当inflight、十秒inclusive边界和restart policy保存。"
+  ],
+  "current_foundation_probe_sha256": "f57bdc20aefc12974cbc3409b96ae06de5fe32e7b8c8c1170a4288bbb58fc394"
+}

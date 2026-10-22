@@ -8,7 +8,7 @@ import (
 
 func init() { registrations = append(registrations, registerSYSProfile) }
 
-func registerSYSProfile(s *state, mux *http.ServeMux) {
+func registerSYSProfile(s *state, mux routeRegistrar) {
 	// SYS work-order 6.10-6.13: account identity is read-only in profile edits.
 	mux.HandleFunc("/api/v1/account/profile", func(w http.ResponseWriter, r *http.Request) {
 		if r.Method != http.MethodGet && r.Method != http.MethodPatch {
@@ -86,6 +86,7 @@ func validContactCategory(value string) bool {
 
 func profileProjection(account user) map[string]any {
 	profile := map[string]any{
+		"version": max(1, account.Version), "created_at": account.CreatedAt, "updated_at": account.UpdatedAt,
 		"display_name": account.DisplayName, "email": account.Email,
 		"preferred_language": account.PreferredLanguage, "actor_type": account.ActorType,
 		"login_identifier": account.LoginIdentifier,

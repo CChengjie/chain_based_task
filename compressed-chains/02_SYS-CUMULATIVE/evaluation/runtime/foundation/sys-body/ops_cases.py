@@ -11,6 +11,8 @@ from pathlib import Path
 
 from evaluate import Client, EPISODE, WORK_ORDER, check, command, locators, free_port
 
+CITY_RUNTIME = Path(__file__).resolve().parents[4] / "runtime/city-services.yml"
+
 INPUTS = ('APP_BASE_URL HTTP_ADDR DATABASE_URL LOG_LEVEL HTTP_METRICS HTTP_METRICS_NAME '
           'HTTP_METRICS_USERNAME HTTP_METRICS_PASSWORD SESSION_SECRET SEED_STAFF_PASSWORD '
           'MAIL_SMTP_ADDR MAIL_SMTP_USERNAME MAIL_SMTP_PASSWORD MAIL_SENDER OIDC_ISSUER_URL '
@@ -329,7 +331,7 @@ def run_ops_case(case_id, context):
         for dependency in inspected[1:]:
             check(dependency['Created'] <= app['Created'], 'supplied City service was created after the product application')
         import yaml
-        supplied = yaml.safe_load((EPISODE / 'runtime/city-services.yml').read_text())['services']
+        supplied = yaml.safe_load(CITY_RUNTIME.read_text())['services']
         fixture = json.loads(command(context['services_compose'] + ['config', '--format', 'json'], env=context['env']))['services']
         for service in ('mail', 'identity'):
             check(fixture[service]['image'] == supplied[service]['image'], 'City fixture image differs from supplied runtime')

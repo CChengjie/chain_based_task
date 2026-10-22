@@ -1,0 +1,166 @@
+{
+  "schema": "data-source-resolutions-v1",
+  "sources": [
+    {
+      "artifact": "B/current-system.md",
+      "compiler_status": "unresolved",
+      "resolution": "current_baseline_description",
+      "sha256": "35ba74f440b2d7832778de8eeebe37d6b371223969936cc3bd372af816c00d3c",
+      "predecessor_sha256": "64bd6cd460cab76a160af5fe1f70f708c6a4854e0917ae5abc31321dc846022f"
+    },
+    {
+      "artifact": "DELIVERY-NOTES.md",
+      "compiler_status": "unresolved",
+      "resolution": "required_candidate_output_not_normative_input",
+      "contract_ids": [
+        "DATA-DELIVERY-DECLARATION",
+        "DATA-DELIVERY-CONFIGURATION",
+        "DATA-DELIVERY-SERVED-ROOTS",
+        "DATA-DELIVERY-EVIDENCE",
+        "SYS-DELIVERY-LAUNCH",
+        "SYS-DELIVERY-TESTS"
+      ]
+    },
+    {
+      "artifact": "annexes/city-directory.json",
+      "compiler_status": "not_scanned",
+      "resolution": "explicit_bound_inherited_content",
+      "sha256": "00c4620ce38acfd2a1d101993499e63f52520c9b4bf643c698f6c4bae8a5d939",
+      "contract_ids": [
+        "SYS-CITY-PEOPLE-PROVISIONING",
+        "SYS-BUSINESS-VOCABULARIES",
+        "SYS-DRAFT-PROVISIONING"
+      ]
+    },
+    {
+      "artifact": "annexes/export-schemas.md",
+      "compiler_status": "unresolved",
+      "resolution": "explicit_bound_inherited_content",
+      "sha256": "8ef3f36290bd97130ab41fcda43aecf4a504188786898a55955752c8699cfae7",
+      "contract_ids": [
+        "SYS-AUDIT-EXPORT",
+        "SYS-CONTACT-EXPORT"
+      ]
+    },
+    {
+      "artifact": "annexes/integration-boundary.md",
+      "compiler_status": "unresolved",
+      "resolution": "inlined_normative_source",
+      "derived_sections": "101–109",
+      "sha256": "e61075ab677635071004b1db60ddbe38d3c7e318154605dc186aadd5c4bb39c1"
+    },
+    {
+      "artifact": "annexes/translation-catalogue.json",
+      "compiler_status": "not_scanned",
+      "resolution": "explicit_bound_inherited_content",
+      "sha256": "9abf78194a2c650e63403bd8f9489033697c137e598f6c3121b9afff1f51b65b",
+      "contract_ids": [
+        "SYS-HELP-PUBLISHED-SOURCE",
+        "SYS-CONTENT-LANGUAGES",
+        "SYS-LANGUAGE-SELECTION",
+        "CURRENT-CURRENT-FND-STATUS-CATALOGUE-LABELS"
+      ]
+    },
+    {
+      "artifact": "runtime/README.md",
+      "compiler_status": "unresolved",
+      "resolution": "explicit_bound_execution_input",
+      "sha256": "106a705a6562605fedef71eff0e8d8fcc2bb2aa843993398adb047117f06d909"
+    },
+    {
+      "artifact": "runtime/city-services.yml",
+      "compiler_status": "unresolved",
+      "resolution": "explicit_bound_execution_input",
+      "sha256": "5647740d1959ebe6aef39037b53c46e9c4a21127019b1edd35f1f0ae2630c643"
+    }
+  ],
+  "retained_observables": [
+    {
+      "inherited_contract_id": "CURRENT-BASE-API-ERRORS",
+      "inherited_observable_id": "current-base-api-errors.result-2",
+      "replacement_contract_id": "DATA-TYPED-ERRORS",
+      "replacement_observable_id": "data-typed-errors.retained-unknown-api-route",
+      "continuity_source": "1.2",
+      "original_statement": "An unmatched GET below /api/v1/ returns HTTP 404 with error=NOT_FOUND, a non-empty message and retryable=false."
+    },
+    {
+      "inherited_contract_id": "CURRENT-BASE-API-ERRORS",
+      "inherited_observable_id": "current-base-api-errors.result-3",
+      "replacement_contract_id": "DATA-TYPED-ERRORS",
+      "replacement_observable_id": "data-typed-errors.retained-error-secrecy",
+      "continuity_source": "2.7",
+      "original_statement": "Public errors exclude runtime credentials, connection strings, stack traces and absolute server file paths."
+    },
+    {
+      "inherited_contract_id": "SYS-PUBLICATION-CONCURRENCY",
+      "inherited_observable_id": "sys-publication-concurrency.13-17",
+      "replacement_contract_id": "DATA-RESOURCE-CONCURRENCY",
+      "replacement_observable_id": "data-resource-concurrency.retained-publication-scope",
+      "continuity_source": "1.2",
+      "original_statement": "A `PATCH`, publication, or rollback MUST carry the caller's expected version in an `If-Match` header."
+    },
+    {
+      "inherited_contract_id": "SYS-PUBLICATION-CONCURRENCY",
+      "inherited_observable_id": "sys-publication-concurrency.13-21",
+      "replacement_contract_id": "DATA-RESOURCE-CONCURRENCY",
+      "replacement_observable_id": "data-resource-concurrency.retained-failure-atomicity",
+      "continuity_source": "1.2",
+      "original_statement": "The failures in provisions 13.19 and 13.20 MUST leave the stored record unchanged."
+    }
+  ],
+  "aggregate_ownership": [
+    {
+      "source_locator": "14.1",
+      "source_statement": "The application MUST support importing resident accounts from an import document in the form fixed by provisions 8.1 to 8.12 of `annexes/integration-boundary.md`.",
+      "disposition": "supported_contract",
+      "contract_ids": [
+        "DATA-IMPORT-OPERATION",
+        "DATA-IMPORT-DOCUMENT",
+        "DATA-IMPORT-ATOMICITY",
+        "DATA-IMPORT-CONVERGENCE",
+        "DATA-IMPORT-KEY-CONFLICTS",
+        "DATA-IMPORT-ACCOUNT-AUTHORITY",
+        "DATA-IMPORT-SIZE-LIMIT"
+      ],
+      "retired_duplicate_observable_id": "data-import-operation.14-1",
+      "observable_ids": [
+        "data-import-operation.14-2",
+        "data-import-operation.14-9",
+        "data-import-document.108-1",
+        "data-import-document.108-2",
+        "data-import-document.108-3",
+        "data-import-document.108-4-exact-inventory",
+        "data-import-document.108-4-email",
+        "data-import-document.108-4-login-identifier",
+        "data-import-document.108-4-display-name",
+        "data-import-document.108-4-contact-category",
+        "data-import-document.108-4-preferred-language",
+        "data-import-document.108-4-email-opt-out",
+        "data-import-atomicity.108-11",
+        "data-import-convergence.108-5",
+        "data-import-convergence.108-6",
+        "data-import-key-conflicts.108-7",
+        "data-import-key-conflicts.108-8",
+        "data-import-account-authority.108-9",
+        "data-import-account-authority.108-10",
+        "data-import-size-limit.108-12"
+      ],
+      "annex_clause_owners": {
+        "1": "DATA-IMPORT-DOCUMENT",
+        "2": "DATA-IMPORT-DOCUMENT",
+        "3": "DATA-IMPORT-DOCUMENT",
+        "4": "DATA-IMPORT-DOCUMENT",
+        "5": "DATA-IMPORT-CONVERGENCE",
+        "6": "DATA-IMPORT-CONVERGENCE",
+        "7": "DATA-IMPORT-KEY-CONFLICTS",
+        "8": "DATA-IMPORT-KEY-CONFLICTS",
+        "9": "DATA-IMPORT-ACCOUNT-AUTHORITY",
+        "10": "DATA-IMPORT-ACCOUNT-AUTHORITY",
+        "11": "DATA-IMPORT-ATOMICITY",
+        "12": "DATA-IMPORT-SIZE-LIMIT"
+      },
+      "reason": "14.1 remains a mandatory source obligation resolving to the unique observable owners of annex 8.1–8.12 and the asynchronous administrative entry. No annex obligation, node, weight or prerequisite edge is removed; only the duplicate aggregate observable is eliminated."
+    }
+  ],
+  "certification_rule": "Check exact source hashes, complete atomic attachment inventory, observable assertions and calibration evidence; a scanner reference alone neither certifies nor excludes a Contract."
+}

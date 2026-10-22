@@ -1,0 +1,10 @@
+{
+  "patches": [
+    {
+      "path": "cmd/app/sys_content.go",
+      "before": "\t\trecord.Draft = draft",
+      "after": "\t\trecord.Draft = draft\n\t\trecord.Published = copyContent(draft)",
+      "expected_count": 1
+    }
+  ]
+}

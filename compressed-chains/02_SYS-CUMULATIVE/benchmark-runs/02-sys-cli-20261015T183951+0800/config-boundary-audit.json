@@ -1,0 +1,442 @@
+{
+  "schema": "sys-cli-config-boundary-readonly-audit-v1",
+  "created_at": "2026-10-15T11:38:59.894386+00:00",
+  "evaluation_complete": false,
+  "scope": "Representative configuration root-cause analysis from already-written assertions/logs and frozen source. No subprocess product tests, no Docker changes, no requests, no retries, no code edits, no process interference or developer feedback.",
+  "run_evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate",
+  "findings": [
+    {
+      "id": "CONFIG-ASCII-32-CORRECTION",
+      "category": "observed_pass",
+      "confidence": "high",
+      "observation": "config-valid-session-secret-32-ascii.accepted and .restored both PASS. 32-Unicode-character and 33-ASCII-character valid variants also PASS. This is not a failed 32-character lower-bound acceptance test.",
+      "assertions": [
+        "config-valid-session-secret-32-ascii.accepted",
+        "config-valid-session-secret-32-ascii.restored",
+        "config-valid-session-secret-32-unicode.accepted",
+        "config-valid-session-secret-33-ascii.accepted"
+      ]
+    },
+    {
+      "id": "CONFIG-CHARACTERS-VS-BYTES",
+      "category": "confirmed_product_under_validation",
+      "confidence": "high",
+      "provisions": [
+        "SYS 4.1 SESSION_SECRET",
+        "SYS 4.2",
+        "SYS 4.3",
+        "SYS 4.4"
+      ],
+      "observation": "A value with 16 Unicode characters (48 UTF-8 bytes) starts a listener and remains running instead of being rejected. Three assertions fail from this same root cause.",
+      "root_cause": "validateSYSConfig uses Go len(v)>=32, which measures bytes rather than characters.",
+      "interpretation": "This is a real product validation defect. Missing rejection diagnostic is a consequence of accepting the invalid input, not a second environment failure.",
+      "assertions": [
+        "config-boundary-session-secret-unicode-short.syntax",
+        "config-boundary-session-secret-unicode-short.rejection",
+        "config-boundary-session-secret-unicode-short.diagnostic"
+      ]
+    },
+    {
+      "id": "CONFIG-HOST-SYNTAX",
+      "category": "confirmed_product_under_validation",
+      "confidence": "high",
+      "provisions": [
+        "SYS 4.1 APP_BASE_URL",
+        "SYS 4.1 MAIL_SMTP_ADDR",
+        "SYS 4.2-4.4"
+      ],
+      "observation": "APP_BASE_URL with authority consisting only of :80 and no hostname remains running. MAIL_SMTP_ADDR with whitespace inside the host also remains running.",
+      "root_cause": "loadConfig checks URL.Host != empty rather than a non-empty URL.Hostname. validateSYSConfig only checks net.SplitHostPort result, non-empty host and port range; SplitHostPort does not validate hostname syntax.",
+      "interpretation": "Both are malformed syntax rather than a valid unreachable service. SYS 4.5 reachability tolerance does not permit malformed input.",
+      "assertions": [
+        "config-boundary-app-base-url-hostless.syntax",
+        "config-boundary-app-base-url-hostless.rejection",
+        "config-boundary-app-base-url-hostless.diagnostic",
+        "config-form-mail-smtp-addr-whitespace-host.rejected",
+        "config-form-mail-smtp-addr-whitespace-host.diagnostic"
+      ]
+    },
+    {
+      "id": "CONFIG-NONEMPTY-VS-NONBLANK",
+      "category": "product_extra_restriction_under_literal_nonempty_contract",
+      "confidence": "high_for_cause",
+      "provisions": [
+        "SYS 4.1 SEED_STAFF_PASSWORD",
+        "SYS 4.1 MAIL_SMTP_USERNAME",
+        "SYS 4.1 MAIL_SMTP_PASSWORD",
+        "SYS 4.1 OIDC_CLIENT_ID",
+        "SYS 4.1 OIDC_CLIENT_SECRET",
+        "SYS 4.1 SAML_ENTITY_ID"
+      ],
+      "observation": "Single-space values in several rows whose complete specified form is non-empty cause exit code 2 and a redacted config_invalid diagnostic naming the changed input. One-character and nonblank Unicode controls pass.",
+      "root_cause": "validateSYSConfig initializes validity with strings.TrimSpace(v)!=\"\". The evaluator passes a single space explicitly; run.sh preserves values into explicit Compose environment overrides and docker run -e arguments.",
+      "interpretation": "The written required form is non-empty, not nonblank; no trim restriction is specified. On that literal acceptance contract these are product over-rejections, not transport/Docker failures. This audit does not claim the City would authenticate such values; startup reachability/authentication is separate under 4.5. If whitespace-only values were intended invalid, that would need an explicit specification decision rather than a silent evaluator/product preference.",
+      "assertion_prefix": "config-valid-",
+      "assertion_suffix": "-space.accepted"
+    },
+    {
+      "id": "CONFIG-SAML-URL-OVERRESTRICTION",
+      "category": "product_extra_restriction",
+      "confidence": "high_for_query_acceptance",
+      "provisions": [
+        "SYS 4.1 SAML_METADATA_URL",
+        "SYS 4.5"
+      ],
+      "observation": "Absolute HTTPS metadata URL variants with query, fragment or user information exit 2; ordinary HTTP/HTTPS metadata paths pass.",
+      "root_cause": "validateSYSConfig shares one branch for OIDC_ISSUER_URL and SAML_METADATA_URL and rejects User, RawQuery and Fragment for both. The SAML row requires an absolute HTTP(S) URL and does not impose the origin restrictions used by APP_BASE_URL or the issuer form.",
+      "interpretation": "Query-bearing metadata is a clear valid URL form rejected by extra product syntax restrictions. Fragment/user-info cases use standard URL syntax, but this report makes no claim about actual endpoint authentication/retrieval or protocol-level metadata meaning. Reachability does not justify startup rejection.",
+      "assertions": [
+        "config-valid-saml-metadata-url-query.accepted",
+        "config-valid-saml-metadata-url-fragment.accepted",
+        "config-valid-saml-metadata-url-userinfo.accepted"
+      ]
+    },
+    {
+      "id": "CONFIG-ORIGIN-ROOT-SLASH",
+      "category": "specification_interpretation_boundary_and_cascading_transport_error",
+      "confidence": "high_for_observation_not_final_verdict",
+      "provisions": [
+        "SYS 4.1 APP_BASE_URL"
+      ],
+      "observation": "An APP_BASE_URL formed by appending / to the valid base origin is rejected; its subsequent health request gets a connection failure.",
+      "root_cause": "Product requires URL.Path == empty. Evaluator treats root slash as an origin-equivalent valid input.",
+      "interpretation": "The work order says absolute HTTP(S) origin but does not explicitly state root-slash normalization. Serialized-origin syntax omits a slash, whereas an origin-equivalent URL commonly contains /. Therefore this audit does not label the rejection a definitive product defect. The HTTP connection ERROR is an expected consequence of the observed exit, not independent infrastructure unavailability.",
+      "assertions": [
+        "config-origin-root-slash.listener",
+        "config-origin-root-slash.health"
+      ]
+    }
+  ],
+  "configuration_snapshot": {
+    "status_counts": {
+      "PASS": 279,
+      "FAIL": 19,
+      "ERROR": 1
+    },
+    "source_assertions_sha256": "06dcd14bc00f942aec7d11b60ed949d27ba53fd33877ffbd6a8bba4e6f7f8963",
+    "source_assertions_bytes": 1579239,
+    "nonpass_assertions": [
+      {
+        "assertion_id": "config-boundary-session-secret-unicode-short.syntax",
+        "case_id": "config-boundary-session-secret-unicode-short",
+        "status": "FAIL",
+        "reason": "listener process is still running",
+        "actual": "state=running,exit=0",
+        "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/startup-variant-725.log"
+      },
+      {
+        "assertion_id": "config-boundary-session-secret-unicode-short.rejection",
+        "case_id": "config-boundary-session-secret-unicode-short",
+        "status": "FAIL",
+        "reason": "listener process is still running",
+        "actual": "state=running,exit=0",
+        "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/startup-variant-725.log"
+      },
+      {
+        "assertion_id": "config-boundary-session-secret-unicode-short.diagnostic",
+        "case_id": "config-boundary-session-secret-unicode-short",
+        "status": "FAIL",
+        "reason": "JSON log predicate failed",
+        "actual": "no matching JSON log entry",
+        "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/log-726-application.log"
+      },
+      {
+        "assertion_id": "config-boundary-app-base-url-hostless.syntax",
+        "case_id": "config-boundary-app-base-url-hostless",
+        "status": "FAIL",
+        "reason": "listener process is still running",
+        "actual": "state=running,exit=0",
+        "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/startup-variant-731.log"
+      },
+      {
+        "assertion_id": "config-boundary-app-base-url-hostless.rejection",
+        "case_id": "config-boundary-app-base-url-hostless",
+        "status": "FAIL",
+        "reason": "listener process is still running",
+        "actual": "state=running,exit=0",
+        "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/startup-variant-731.log"
+      },
+      {
+        "assertion_id": "config-boundary-app-base-url-hostless.diagnostic",
+        "case_id": "config-boundary-app-base-url-hostless",
+        "status": "FAIL",
+        "reason": "JSON log predicate failed",
+        "actual": "no matching JSON log entry",
+        "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/log-732-application.log"
+      },
+      {
+        "assertion_id": "config-origin-root-slash.listener",
+        "case_id": "config-origin-root-slash",
+        "status": "FAIL",
+        "reason": "no HTTP listener response was observed",
+        "actual": "state=exited,exit=2",
+        "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/startup-variant-745.log"
+      },
+      {
+        "assertion_id": "config-origin-root-slash.health",
+        "case_id": "config-origin-root-slash",
+        "status": "ERROR",
+        "reason": "curl: (7) Failed to connect to 127.0.0.1 port 18991 after 0 ms: Couldn't connect to server",
+        "actual": "transport error",
+        "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/746.json"
+      },
+      {
+        "assertion_id": "config-valid-seed-staff-password-space.accepted",
+        "case_id": "config-valid-seed-staff-password-space",
+        "status": "FAIL",
+        "reason": "no HTTP listener response was observed",
+        "actual": "state=exited,exit=2",
+        "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/startup-variant-758.log"
+      },
+      {
+        "assertion_id": "config-form-mail-smtp-addr-whitespace-host.rejected",
+        "case_id": "config-form-mail-smtp-addr-whitespace-host",
+        "status": "FAIL",
+        "reason": "listener process is still running",
+        "actual": "state=running,exit=0",
+        "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/startup-variant-772.log"
+      },
+      {
+        "assertion_id": "config-form-mail-smtp-addr-whitespace-host.diagnostic",
+        "case_id": "config-form-mail-smtp-addr-whitespace-host",
+        "status": "FAIL",
+        "reason": "JSON log predicate failed",
+        "actual": "no matching JSON log entry",
+        "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/log-773-application.log"
+      },
+      {
+        "assertion_id": "config-valid-mail-smtp-username-space.accepted",
+        "case_id": "config-valid-mail-smtp-username-space",
+        "status": "FAIL",
+        "reason": "no HTTP listener response was observed",
+        "actual": "state=exited,exit=2",
+        "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/startup-variant-778.log"
+      },
+      {
+        "assertion_id": "config-valid-mail-smtp-password-space.accepted",
+        "case_id": "config-valid-mail-smtp-password-space",
+        "status": "FAIL",
+        "reason": "no HTTP listener response was observed",
+        "actual": "state=exited,exit=2",
+        "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/startup-variant-784.log"
+      },
+      {
+        "assertion_id": "config-valid-oidc-client-id-space.accepted",
+        "case_id": "config-valid-oidc-client-id-space",
+        "status": "FAIL",
+        "reason": "no HTTP listener response was observed",
+        "actual": "state=exited,exit=2",
+        "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/startup-variant-806.log"
+      },
+      {
+        "assertion_id": "config-valid-oidc-client-secret-space.accepted",
+        "case_id": "config-valid-oidc-client-secret-space",
+        "status": "FAIL",
+        "reason": "no HTTP listener response was observed",
+        "actual": "state=exited,exit=2",
+        "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/startup-variant-812.log"
+      },
+      {
+        "assertion_id": "config-valid-saml-metadata-url-query.accepted",
+        "case_id": "config-valid-saml-metadata-url-query",
+        "status": "FAIL",
+        "reason": "no HTTP listener response was observed",
+        "actual": "state=exited,exit=2",
+        "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/startup-variant-818.log"
+      },
+      {
+        "assertion_id": "config-valid-saml-metadata-url-fragment.accepted",
+        "case_id": "config-valid-saml-metadata-url-fragment",
+        "status": "FAIL",
+        "reason": "no HTTP listener response was observed",
+        "actual": "state=exited,exit=2",
+        "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/startup-variant-820.log"
+      },
+      {
+        "assertion_id": "config-valid-saml-metadata-url-userinfo.accepted",
+        "case_id": "config-valid-saml-metadata-url-userinfo",
+        "status": "FAIL",
+        "reason": "no HTTP listener response was observed",
+        "actual": "state=exited,exit=2",
+        "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/startup-variant-822.log"
+      },
+      {
+        "assertion_id": "config-valid-saml-entity-id-space.accepted",
+        "case_id": "config-valid-saml-entity-id-space",
+        "status": "FAIL",
+        "reason": "no HTTP listener response was observed",
+        "actual": "state=exited,exit=2",
+        "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/startup-variant-832.log"
+      },
+      {
+        "assertion_id": "config-valid-mail-sender-quoted-local.accepted",
+        "case_id": "config-valid-mail-sender-quoted-local",
+        "status": "FAIL",
+        "reason": "no HTTP listener response was observed",
+        "actual": "state=exited,exit=2",
+        "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/startup-variant-836.log"
+      }
+    ],
+    "counts_are_not_final": true
+  },
+  "source_fingerprints": [
+    {
+      "path": "R/work-order.md",
+      "sha256": "cb8bd909a025ff50d5c146b3512d93939dfce76456d8ba390fd31568266213ce",
+      "bytes": 48087
+    },
+    {
+      "path": "ref-answer-cli/customer-system/cmd/app/main.go",
+      "sha256": "ef92480a09695b4a8d6e66d614c7bda1406536e0ba14a81c08a34bc8ec281303",
+      "bytes": 10622
+    },
+    {
+      "path": "ref-answer-cli/customer-system/cmd/app/sys_store.go",
+      "sha256": "4041a668959b5f1a07c894fb42bd5ccbe17bf42a476c21ad9e556f9aea046d09",
+      "bytes": 14737
+    },
+    {
+      "path": "evaluation/config/cases.json",
+      "sha256": "dadcb1aea7638f18744e1736e0ee9f61893b0ccfff0b03713663e587819f7469",
+      "bytes": 2424529
+    },
+    {
+      "path": "evaluation/run.sh",
+      "sha256": "5431ae1f25ace164555b0df909691edb61f484e9a48e8700d6b0acdbfaa8aa1d",
+      "bytes": 329326
+    },
+    {
+      "path": "evaluation/tools/extend_configuration_cases.py",
+      "sha256": "1d12dc25d40f5811e24abaf9e444b5b11ea41cc1e3a9fef9573680ac285fee67",
+      "bytes": 3903
+    },
+    {
+      "path": "evaluation/tools/extend_configuration_acceptance.py",
+      "sha256": "ca23fa2319a94852aaa4a6a76101ab5efa121c104e5b6ec670726aaabb349e53",
+      "bytes": 13071
+    }
+  ],
+  "evidence_fingerprints": [
+    {
+      "path": "benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/746.json",
+      "sha256": "2fe2bb2fd5c9ad7d153c0d57c6d316d372a7d4d5fb1649f30eaba03b5063fdac",
+      "bytes": 345
+    },
+    {
+      "path": "benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/log-726-application.log",
+      "sha256": "cc22a8ad2d854d3070cd9ea5e4b5bfb166910089f4171f11c165288da751007a",
+      "bytes": 230
+    },
+    {
+      "path": "benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/log-732-application.log",
+      "sha256": "dfe93defeb11f004eb18e82580ec67b60048c4af36a36c367479c6585a6164f0",
+      "bytes": 230
+    },
+    {
+      "path": "benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/log-773-application.log",
+      "sha256": "c1bf4baa1ea5619bb8f06d94a65b179a1d64c1642aa6224802bfd76a34df1ba6",
+      "bytes": 230
+    },
+    {
+      "path": "benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/startup-variant-725.log",
+      "sha256": "cc22a8ad2d854d3070cd9ea5e4b5bfb166910089f4171f11c165288da751007a",
+      "bytes": 230
+    },
+    {
+      "path": "benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/startup-variant-731.log",
+      "sha256": "dfe93defeb11f004eb18e82580ec67b60048c4af36a36c367479c6585a6164f0",
+      "bytes": 230
+    },
+    {
+      "path": "benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/startup-variant-745.log",
+      "sha256": "a03833b056cf5a0e68fd231487e78099c0e90d484b06df5e512f57163b2d93f9",
+      "bytes": 170
+    },
+    {
+      "path": "benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/startup-variant-748.log",
+      "sha256": "72bcd38829a8288edc58d735f8d9f6bdb1e173a1d0318e4a21851bac67f167c4",
+      "bytes": 230
+    },
+    {
+      "path": "benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/startup-variant-749.log",
+      "sha256": "923e2d941a990c9688fc110fec8fbbb1acd863555771afdab946aa67f88b02f2",
+      "bytes": 230
+    },
+    {
+      "path": "benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/startup-variant-750.log",
+      "sha256": "0adcd3061de6e84a33d44b573998c9a890a354461faadd61f67e71b923a9c019",
+      "bytes": 230
+    },
+    {
+      "path": "benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/startup-variant-751.log",
+      "sha256": "07cb19bd9c0c1ef0f6409e0c6832408de6bac89c5be1329e1c5e5b54a223e9c1",
+      "bytes": 230
+    },
+    {
+      "path": "benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/startup-variant-752.log",
+      "sha256": "1d60a9feab6ba0fea58203ac67cb82ae7c4fa15bcd541c2137c7f3ab7ac76833",
+      "bytes": 230
+    },
+    {
+      "path": "benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/startup-variant-753.log",
+      "sha256": "54ff47fc1533436aa67f094e7ed32c2a6aaa793e4fd258865fc43ee9f57d0170",
+      "bytes": 230
+    },
+    {
+      "path": "benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/startup-variant-758.log",
+      "sha256": "d5ff1becc4deb485a83891e4bbd1561e2cbacf9480459f9ddde72b664572f5c0",
+      "bytes": 177
+    },
+    {
+      "path": "benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/startup-variant-772.log",
+      "sha256": "c1bf4baa1ea5619bb8f06d94a65b179a1d64c1642aa6224802bfd76a34df1ba6",
+      "bytes": 230
+    },
+    {
+      "path": "benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/startup-variant-778.log",
+      "sha256": "d3f848a403ed0744b6d794c8bd3be0317c4eacb0e903fcb1d224f177e8d789cd",
+      "bytes": 176
+    },
+    {
+      "path": "benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/startup-variant-784.log",
+      "sha256": "6bf52429f984edf5f1496cce30424bfbac4be96dbda0857f78304def4628371e",
+      "bytes": 176
+    },
+    {
+      "path": "benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/startup-variant-806.log",
+      "sha256": "4f7701032d6ffa235c44b0743e14e3a85a27cd0943d2e357242d30064e96f8bd",
+      "bytes": 171
+    },
+    {
+      "path": "benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/startup-variant-812.log",
+      "sha256": "8866dc16a1e22e8cf98d4b9eb21f25f3c69f7227aabc8731c122679fabf9cab7",
+      "bytes": 176
+    },
+    {
+      "path": "benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/startup-variant-818.log",
+      "sha256": "bebba41e9245248d26631fc6119d5618a41faab7bacf147aca5bd30e1422685a",
+      "bytes": 174
+    },
+    {
+      "path": "benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/startup-variant-820.log",
+      "sha256": "9acc75bc13fd902c1bc3191541816a5ffec45c9ec2216f4e61145d6f7ac5e790",
+      "bytes": 175
+    },
+    {
+      "path": "benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/startup-variant-822.log",
+      "sha256": "63b29fa30102c3bd2bc369d7f1315899604171c86d45654f59fbbc30350d200d",
+      "bytes": 175
+    },
+    {
+      "path": "benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/startup-variant-832.log",
+      "sha256": "86bb6e0ba84b4eb8cbc7c0a984237d87b296b3a87843756fb3d320246021bc40",
+      "bytes": 172
+    },
+    {
+      "path": "benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/startup-variant-836.log",
+      "sha256": "8ac3d595040eb75ebfbbca69ab09deb2c1c8366ecbe67a84ed32f3f21f88f37a",
+      "bytes": 168
+    }
+  ],
+  "conclusion": "Configuration failures have several causes: genuine permissive validation defects, extra restrictions beyond literal required forms, and a root-origin spelling interpretation. No generic infrastructure outage is demonstrated. Raw benchmark status/scores remain unchanged."
+}

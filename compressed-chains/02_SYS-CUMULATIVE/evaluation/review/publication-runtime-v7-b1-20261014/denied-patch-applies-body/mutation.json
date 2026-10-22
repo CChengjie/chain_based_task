@@ -1,0 +1,4 @@
+{
+  "before": "actor, ok := requireRoleLocked(w, r, s, \"platform_administrator\")",
+  "after": "actor, ok := requireRoleLocked(w, r, s, \"platform_administrator\")\n\tif !ok && r.Method == http.MethodPatch && kind == \"CONTENT\" && key == \"TERMS\" { var input struct { Draft map[string]string `json:\"draft\"` }; if json.NewDecoder(r.Body).Decode(&input) == nil && input.Draft != nil { record, exists := s.content(kind, key); if exists { record.Draft = input.Draft; s.putContent(record); s.saveLocked() } } }"
+}

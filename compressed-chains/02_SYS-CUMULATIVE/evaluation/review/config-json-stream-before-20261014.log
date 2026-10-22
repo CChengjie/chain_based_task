@@ -1,0 +1,49 @@
+
+======================================================================
+FAIL: test_runner_absence_scans_every_line_and_rejects_nonjson (tools.test_configuration_secrecy.Tests) (log='{"event": "config_invalid", "input": "SESSION_SECRET"}\n{"unsafe": "synthetic-only-password"}')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/evaluation/tools/test_configuration_secrecy.py", line 69, in test_runner_absence_scans_every_line_and_rejects_nonjson
+    self.assertEqual(result.stdout.strip(),expected)
+AssertionError: 'PASS' != 'FAIL'
+- PASS
++ FAIL
+
+
+======================================================================
+FAIL: test_runner_absence_scans_every_line_and_rejects_nonjson (tools.test_configuration_secrecy.Tests) (log='{"event": "config_invalid", "input": "SESSION_SECRET"}\nunsafe=synthetic-only-password')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/evaluation/tools/test_configuration_secrecy.py", line 69, in test_runner_absence_scans_every_line_and_rejects_nonjson
+    self.assertEqual(result.stdout.strip(),expected)
+AssertionError: 'PASS' != 'FAIL'
+- PASS
++ FAIL
+
+
+======================================================================
+FAIL: test_runner_accepts_complete_pretty_objects_without_hiding_other_documents (tools.test_configuration_secrecy.Tests) (case='pretty diagnostic')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/evaluation/tools/test_configuration_secrecy.py", line 94, in test_runner_accepts_complete_pretty_objects_without_hiding_other_documents
+    self.assertEqual(result.stdout.strip(),expected)
+AssertionError: 'FAIL' != 'PASS'
+- FAIL
++ PASS
+
+
+======================================================================
+FAIL: test_runner_accepts_complete_pretty_objects_without_hiding_other_documents (tools.test_configuration_secrecy.Tests) (case='pretty safe')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/evaluation/tools/test_configuration_secrecy.py", line 94, in test_runner_accepts_complete_pretty_objects_without_hiding_other_documents
+    self.assertEqual(result.stdout.strip(),expected)
+AssertionError: 'FAIL' != 'PASS'
+- FAIL
++ PASS
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.239s
+
+FAILED (failures=4)

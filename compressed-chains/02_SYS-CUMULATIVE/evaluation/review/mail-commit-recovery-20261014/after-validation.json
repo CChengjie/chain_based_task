@@ -1,0 +1,59 @@
+{
+  "results": [
+    {
+      "log": "postgresql-full-test.log",
+      "command": [
+        "go",
+        "test",
+        "./...",
+        "-count=1",
+        "-v"
+      ],
+      "exit_code": 0,
+      "seconds": 23.048,
+      "pass_count": 73,
+      "skipped": [],
+      "failed": [],
+      "sha256": "3f13600d4bee63731ddba875e88ee3c8ac36e1fe860e83786cdd8ea56c7f500e"
+    },
+    {
+      "log": "postgresql-race-test.log",
+      "command": [
+        "go",
+        "test",
+        "-race",
+        "./...",
+        "-count=1",
+        "-v"
+      ],
+      "exit_code": 0,
+      "seconds": 82.053,
+      "pass_count": 73,
+      "skipped": [],
+      "failed": [],
+      "sha256": "bb43feea65a2118d00d2e904b8e1c2b37a998a5f5068a859b2fade2155128fd2"
+    }
+  ],
+  "cleanup": [
+    {
+      "kind": "container",
+      "name": "sys-mail-commit-e8068d8d6e-mail",
+      "exit_code": 0
+    },
+    {
+      "kind": "container",
+      "name": "sys-mail-commit-e8068d8d6e-postgresql",
+      "exit_code": 0
+    },
+    {
+      "kind": "volume",
+      "name": "sys-mail-commit-e8068d8d6e-build-cache",
+      "exit_code": 0
+    },
+    {
+      "kind": "network",
+      "name": "sys-mail-commit-e8068d8d6e-network",
+      "exit_code": 0
+    }
+  ]
+}

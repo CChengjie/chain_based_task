@@ -1,0 +1,4 @@
+{
+  "before": "jsonResponse(w, 200, s.sessionProjection(actor))",
+  "after": "if strings.HasSuffix(r.URL.Path, \"/callback\") { http.Redirect(w, r, \"/healthz\", http.StatusSeeOther) } else { jsonResponse(w, 200, s.sessionProjection(actor)) }"
+}

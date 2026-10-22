@@ -1,0 +1,10 @@
+{
+  "patches": [
+    {
+      "path": "cmd/app/sys_content.go",
+      "before": "items = append(items, record)",
+      "after": "if len(items) == 4 { items = append(items, items[0]) } else { items = append(items, record) }",
+      "expected_count": 1
+    }
+  ]
+}

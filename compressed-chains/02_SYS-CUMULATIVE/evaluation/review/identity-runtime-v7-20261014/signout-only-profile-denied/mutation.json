@@ -1,0 +1,8 @@
+{
+  "edits": [
+    {
+      "before": "actor := s.sessions[token]\n\tlifetime, exists := s.sessionTimes[token]",
+      "after": "actor := s.sessions[token]\n\tif actor != \"\" { s.values[\"calibration-session-\"+token] = actor } else if token != \"\" && r.URL.Path != \"/api/v1/account/profile\" { return s.values[\"calibration-session-\"+token] }\n\tlifetime, exists := s.sessionTimes[token]"
+    }
+  ]
+}

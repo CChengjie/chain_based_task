@@ -1,0 +1,93 @@
+{
+  "schema": "shutdown-network-namespace-experiment-v1",
+  "image": "sha256:c3d81d25b3154142b0b42eb1e61300024426268edeb5b5a26dd7ddf64d9daf28",
+  "controlled_fixture_only": true,
+  "source_product_and_evaluator_unchanged": true,
+  "scenarios": [
+    {
+      "mode": "normal",
+      "application": "sys-ns-exp-267dfd45b4d7-normal",
+      "helper": "sys-ns-exp-267dfd45b4d7-normal-observer",
+      "app_namespace_before": "net:[4026533514]",
+      "helper_namespace_before": "net:[4026533514]",
+      "namespace_identical": true,
+      "before_helper": {
+        "refused": false,
+        "reason": "response_received",
+        "received_bytes": 59,
+        "status_line": "HTTP/1.1 200 OK",
+        "seconds": 0.011125
+      },
+      "before_host": {
+        "refused": false,
+        "reason": "response_received",
+        "received_bytes": 59,
+        "status_line": "HTTP/1.1 200 OK",
+        "seconds": 0.005175
+      },
+      "application_running_after_signal": false,
+      "after_host": {
+        "refused": true,
+        "reason": "connection_refused",
+        "seconds": 0.004972
+      },
+      "after_helper": {
+        "refused": true,
+        "reason": "connection_refused",
+        "seconds": 0.127373
+      },
+      "helper_namespace_after": "net:[4026533514]",
+      "namespace_retained_after_app_exit": true,
+      "expected_pass": true
+    },
+    {
+      "mode": "ignores-term",
+      "application": "sys-ns-exp-267dfd45b4d7-ignores-term",
+      "helper": "sys-ns-exp-267dfd45b4d7-ignores-term-observer",
+      "app_namespace_before": "net:[4026533384]",
+      "helper_namespace_before": "net:[4026533384]",
+      "namespace_identical": true,
+      "before_helper": {
+        "refused": false,
+        "reason": "response_received",
+        "received_bytes": 59,
+        "status_line": "HTTP/1.1 200 OK",
+        "seconds": 0.051428
+      },
+      "before_host": {
+        "refused": false,
+        "reason": "response_received",
+        "received_bytes": 59,
+        "status_line": "HTTP/1.1 200 OK",
+        "seconds": 0.009472
+      },
+      "application_running_after_signal": true,
+      "after_host": {
+        "refused": false,
+        "reason": "response_received",
+        "received_bytes": 59,
+        "status_line": "HTTP/1.1 200 OK",
+        "seconds": 0.00794
+      },
+      "after_helper": {
+        "refused": false,
+        "reason": "response_received",
+        "received_bytes": 59,
+        "status_line": "HTTP/1.1 200 OK",
+        "seconds": 0.014134
+      },
+      "helper_namespace_after": "net:[4026533384]",
+      "namespace_retained_after_app_exit": true,
+      "expected_pass": true
+    }
+  ],
+  "cleanup": {
+    "sys-ns-exp-267dfd45b4d7-normal-observer": true,
+    "sys-ns-exp-267dfd45b4d7-normal": true,
+    "sys-ns-exp-267dfd45b4d7-ignores-term-observer": true,
+    "sys-ns-exp-267dfd45b4d7-ignores-term": true,
+    "sys-ns-exp-267dfd45b4d7-network": true
+  },
+  "status": "PASS",
+  "cleanup_success": true
+}

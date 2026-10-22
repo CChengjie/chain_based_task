@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
 """Create owned evaluator networks and an optional workflow observer service."""
-import argparse, json
+import argparse, json, os
 from pathlib import Path
 
 def prepare(config, project, fixture=None):
     # The original config remains an observation input. Only the isolated
     # deployment copy is changed; no user's shared external network is removed.
+    city_network = os.environ.get('CITY_NETWORK')
     for key, network in config.get('networks', {}).items():
+        # Keep the supplied City network outside Compose's lifecycle.
+        if city_network and network.get('external') is True and network.get('name') == city_network:
+            continue
         network.pop('external', None)
         network['name'] = project+'-'+key
     config.pop('name', None)

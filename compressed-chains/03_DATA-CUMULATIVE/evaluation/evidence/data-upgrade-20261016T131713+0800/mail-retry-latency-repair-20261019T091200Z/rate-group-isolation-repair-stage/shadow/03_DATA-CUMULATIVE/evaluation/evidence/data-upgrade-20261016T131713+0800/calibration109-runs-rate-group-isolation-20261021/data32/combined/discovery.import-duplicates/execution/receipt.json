@@ -1,0 +1,1234 @@
+{
+  "schema": "data-behavior-probe-v1",
+  "group": "gateway",
+  "status": "FAIL",
+  "checks": [
+    {
+      "id": "gateway.completed",
+      "observable_id": "CONTROL",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": "all predeclared group operations reached their completion boundary",
+      "actual": null
+    },
+    {
+      "id": "gateway.login.platform.admin",
+      "observable_id": "CONTROL",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": "existing seed account establishes a session with valid Origin",
+      "actual": {
+        "status": 200
+      }
+    },
+    {
+      "id": "gateway.session.platform.admin",
+      "observable_id": "data-csrf-lifecycle.9-15",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": "valid session projects a nonempty CSRF token",
+      "actual": {
+        "status": 200,
+        "csrf_present": true
+      }
+    },
+    {
+      "id": "gateway.login.rosa.alvarez",
+      "observable_id": "CONTROL",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": "existing seed account establishes a session with valid Origin",
+      "actual": {
+        "status": 200
+      }
+    },
+    {
+      "id": "gateway.session.rosa.alvarez",
+      "observable_id": "data-csrf-lifecycle.9-15",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": "valid session projects a nonempty CSRF token",
+      "actual": {
+        "status": 200,
+        "csrf_present": true
+      }
+    },
+    {
+      "id": "gateway.unserved.system",
+      "observable_id": "data-served-roots.8-4",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": {
+        "status": 404,
+        "error": "NOT_FOUND",
+        "typed": true
+      },
+      "actual": {
+        "status": 404,
+        "error": "NOT_FOUND",
+        "body_sha256": "1c2c055ac5fe94fd7fdeec6192963be4c083105f88279ef1cdf8f061305aec8b"
+      }
+    },
+    {
+      "id": "gateway.unserved.compose",
+      "observable_id": "data-served-roots.8-4",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": {
+        "status": 404,
+        "error": "NOT_FOUND",
+        "typed": true
+      },
+      "actual": {
+        "status": 404,
+        "error": "NOT_FOUND",
+        "body_sha256": "1c2c055ac5fe94fd7fdeec6192963be4c083105f88279ef1cdf8f061305aec8b"
+      }
+    },
+    {
+      "id": "gateway.unserved.automation",
+      "observable_id": "data-served-roots.8-4",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": {
+        "status": 404,
+        "error": "NOT_FOUND",
+        "typed": true
+      },
+      "actual": {
+        "status": 404,
+        "error": "NOT_FOUND",
+        "body_sha256": "1c2c055ac5fe94fd7fdeec6192963be4c083105f88279ef1cdf8f061305aec8b"
+      }
+    },
+    {
+      "id": "gateway.unserved.federation",
+      "observable_id": "data-served-roots.8-4",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": {
+        "status": 404,
+        "error": "NOT_FOUND",
+        "typed": true
+      },
+      "actual": {
+        "status": 404,
+        "error": "NOT_FOUND",
+        "body_sha256": "1c2c055ac5fe94fd7fdeec6192963be4c083105f88279ef1cdf8f061305aec8b"
+      }
+    },
+    {
+      "id": "gateway.unserved.discovery",
+      "observable_id": "data-served-roots.8-4",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": {
+        "status": 404,
+        "error": "NOT_FOUND",
+        "typed": true
+      },
+      "actual": {
+        "status": 404,
+        "error": "NOT_FOUND",
+        "body_sha256": "1c2c055ac5fe94fd7fdeec6192963be4c083105f88279ef1cdf8f061305aec8b"
+      }
+    },
+    {
+      "id": "gateway.anonymous.models",
+      "observable_id": "data-protected-outcomes.2-17",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": {
+        "status": 401,
+        "error": "UNAUTHENTICATED",
+        "typed": true
+      },
+      "actual": {
+        "status": 401,
+        "error": "UNAUTHENTICATED",
+        "body_sha256": "df04bf9b8bef671200fcbb2609e4c9de51f79b129465d7a668abb54b62fabd8f"
+      }
+    },
+    {
+      "id": "gateway.anonymous.routes",
+      "observable_id": "data-protected-outcomes.2-17",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": {
+        "status": 401,
+        "error": "UNAUTHENTICATED",
+        "typed": true
+      },
+      "actual": {
+        "status": 401,
+        "error": "UNAUTHENTICATED",
+        "body_sha256": "df04bf9b8bef671200fcbb2609e4c9de51f79b129465d7a668abb54b62fabd8f"
+      }
+    },
+    {
+      "id": "gateway.anonymous.events",
+      "observable_id": "data-protected-outcomes.2-17",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": {
+        "status": 401,
+        "error": "UNAUTHENTICATED",
+        "typed": true
+      },
+      "actual": {
+        "status": 401,
+        "error": "UNAUTHENTICATED",
+        "body_sha256": "df04bf9b8bef671200fcbb2609e4c9de51f79b129465d7a668abb54b62fabd8f"
+      }
+    },
+    {
+      "id": "gateway.anonymous.imports",
+      "observable_id": "data-protected-outcomes.2-17",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": {
+        "status": 401,
+        "error": "UNAUTHENTICATED",
+        "typed": true
+      },
+      "actual": {
+        "status": 401,
+        "error": "UNAUTHENTICATED",
+        "body_sha256": "df04bf9b8bef671200fcbb2609e4c9de51f79b129465d7a668abb54b62fabd8f"
+      }
+    },
+    {
+      "id": "gateway.anonymous.integration-clients",
+      "observable_id": "data-protected-outcomes.2-17",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": {
+        "status": 401,
+        "error": "UNAUTHENTICATED",
+        "typed": true
+      },
+      "actual": {
+        "status": 401,
+        "error": "UNAUTHENTICATED",
+        "body_sha256": "df04bf9b8bef671200fcbb2609e4c9de51f79b129465d7a668abb54b62fabd8f"
+      }
+    },
+    {
+      "id": "gateway.origin.missing",
+      "observable_id": "data-public-auth-origin.9-19-b",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": {
+        "status": 403,
+        "error": "FORBIDDEN",
+        "typed": true
+      },
+      "actual": {
+        "status": 403,
+        "error": "FORBIDDEN",
+        "body_sha256": "3537e1976fe14fa835f13c99f8561b8fec54392f37368a7023ebb96df9928234"
+      }
+    },
+    {
+      "id": "gateway.origin.foreign",
+      "observable_id": "data-public-auth-origin.9-19-b",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": {
+        "status": 403,
+        "error": "FORBIDDEN",
+        "typed": true
+      },
+      "actual": {
+        "status": 403,
+        "error": "FORBIDDEN",
+        "body_sha256": "3537e1976fe14fa835f13c99f8561b8fec54392f37368a7023ebb96df9928234"
+      }
+    },
+    {
+      "id": "gateway.cors.allowed",
+      "observable_id": "data-cors.9-4",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": "only configured origin receives a permissive cross-origin response",
+      "actual": {
+        "status": 204,
+        "allow_origin": "http://127.0.0.1:51783"
+      }
+    },
+    {
+      "id": "gateway.cors.foreign",
+      "observable_id": "data-cors.9-5",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": "only configured origin receives a permissive cross-origin response",
+      "actual": {
+        "status": 403,
+        "allow_origin": null
+      }
+    },
+    {
+      "id": "gateway.csrf.missing",
+      "observable_id": "data-csrf-enforcement.9-2",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": {
+        "status": 401,
+        "error": "UNAUTHENTICATED",
+        "typed": true
+      },
+      "actual": {
+        "status": 401,
+        "error": "UNAUTHENTICATED",
+        "body_sha256": "5867afef7193060d721426a96b54d822b7e1dcf861dbbedff4220d53044d5c92"
+      }
+    },
+    {
+      "id": "gateway.csrf.invalid",
+      "observable_id": "data-csrf-enforcement.9-2",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": {
+        "status": 401,
+        "error": "UNAUTHENTICATED",
+        "typed": true
+      },
+      "actual": {
+        "status": 401,
+        "error": "UNAUTHENTICATED",
+        "body_sha256": "5867afef7193060d721426a96b54d822b7e1dcf861dbbedff4220d53044d5c92"
+      }
+    },
+    {
+      "id": "gateway.csrf.cross-session",
+      "observable_id": "data-csrf-lifecycle.9-17-a",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": {
+        "status": 401,
+        "error": "UNAUTHENTICATED",
+        "typed": true
+      },
+      "actual": {
+        "status": 401,
+        "error": "UNAUTHENTICATED",
+        "body_sha256": "5867afef7193060d721426a96b54d822b7e1dcf861dbbedff4220d53044d5c92"
+      }
+    },
+    {
+      "id": "gateway.csrf.denied-unchanged",
+      "observable_id": "data-protected-outcomes.2-19",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": "denied mutations preserve profile",
+      "actual": null
+    },
+    {
+      "id": "gateway.version.missing",
+      "observable_id": "data-resource-concurrency.6-3",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": {
+        "status": 428,
+        "error": "EXPECTED_VERSION_REQUIRED",
+        "typed": true
+      },
+      "actual": {
+        "status": 428,
+        "error": "EXPECTED_VERSION_REQUIRED",
+        "body_sha256": "726f5ac75096879c6d1d29f288ec8a8d5f549306988b2b6f28c9bf99c29157ec"
+      }
+    },
+    {
+      "id": "gateway.version.unquoted",
+      "observable_id": "data-resource-concurrency.6-29",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": {
+        "status": 428,
+        "error": "EXPECTED_VERSION_REQUIRED",
+        "typed": true
+      },
+      "actual": {
+        "status": 428,
+        "error": "EXPECTED_VERSION_REQUIRED",
+        "body_sha256": "726f5ac75096879c6d1d29f288ec8a8d5f549306988b2b6f28c9bf99c29157ec"
+      }
+    },
+    {
+      "id": "gateway.version.nonnumeric",
+      "observable_id": "data-resource-concurrency.6-29",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": {
+        "status": 428,
+        "error": "EXPECTED_VERSION_REQUIRED",
+        "typed": true
+      },
+      "actual": {
+        "status": 428,
+        "error": "EXPECTED_VERSION_REQUIRED",
+        "body_sha256": "726f5ac75096879c6d1d29f288ec8a8d5f549306988b2b6f28c9bf99c29157ec"
+      }
+    },
+    {
+      "id": "gateway.version.advances",
+      "observable_id": "data-resource-concurrency.6-6",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": "committed mutation advances positive resource version",
+      "actual": null
+    },
+    {
+      "id": "gateway.version.stale",
+      "observable_id": "data-resource-concurrency.6-4",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": {
+        "status": 409,
+        "error": "VERSION_CONFLICT",
+        "typed": true
+      },
+      "actual": {
+        "status": 409,
+        "error": "VERSION_CONFLICT",
+        "body_sha256": "a7e06bff6cb460bef0ad9979f319416634bf5a3613d8bc50ea0c86f3a8235d06"
+      }
+    },
+    {
+      "id": "gateway.version.current-value",
+      "observable_id": "data-resource-concurrency.6-4",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": "conflict reports current version",
+      "actual": null
+    },
+    {
+      "id": "gateway.version.stale-unchanged",
+      "observable_id": "data-resource-concurrency.6-5",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": "stale mutation preserves stored state",
+      "actual": null
+    },
+    {
+      "id": "gateway.authority.models",
+      "observable_id": "data-protected-outcomes.2-18",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": {
+        "status": 403,
+        "error": "FORBIDDEN",
+        "typed": true
+      },
+      "actual": {
+        "status": 403,
+        "error": "FORBIDDEN",
+        "body_sha256": "d234ce0dd01c11e87dfe0cc79f6dc6e75fe6acce5c5db299ad7f5f9a4cc6c9dd"
+      }
+    },
+    {
+      "id": "gateway.authority.routes",
+      "observable_id": "data-protected-outcomes.2-18",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": {
+        "status": 403,
+        "error": "FORBIDDEN",
+        "typed": true
+      },
+      "actual": {
+        "status": 403,
+        "error": "FORBIDDEN",
+        "body_sha256": "d234ce0dd01c11e87dfe0cc79f6dc6e75fe6acce5c5db299ad7f5f9a4cc6c9dd"
+      }
+    },
+    {
+      "id": "gateway.authority.integration-clients",
+      "observable_id": "data-protected-outcomes.2-18",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": {
+        "status": 403,
+        "error": "FORBIDDEN",
+        "typed": true
+      },
+      "actual": {
+        "status": 403,
+        "error": "FORBIDDEN",
+        "body_sha256": "d234ce0dd01c11e87dfe0cc79f6dc6e75fe6acce5c5db299ad7f5f9a4cc6c9dd"
+      }
+    },
+    {
+      "id": "gateway.models.endpoint",
+      "observable_id": "data-model-discovery.4-17",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": "administrator reads model inventory",
+      "actual": {
+        "status": 200
+      }
+    },
+    {
+      "id": "gateway.models.required",
+      "observable_id": "data-model-registry.4-3-exact-inventory",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": "each required model exists once",
+      "actual": {
+        "keys": [
+          "account",
+          "attachment",
+          "audit_event",
+          "domain_event",
+          "integration",
+          "integration_client",
+          "mail_delivery",
+          "operation",
+          "publication",
+          "queue",
+          "reminder",
+          "sink_message"
+        ]
+      }
+    },
+    {
+      "id": "gateway.models.fields.account.1",
+      "observable_id": "data-model-registry.4-4",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": "declared field names, allowed types and Boolean required/unique flags",
+      "actual": null
+    },
+    {
+      "id": "gateway.models.fields.account.2",
+      "observable_id": "data-model-registry.4-5",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": "declared field names, allowed types and Boolean required/unique flags",
+      "actual": null
+    },
+    {
+      "id": "gateway.models.fields.attachment.1",
+      "observable_id": "data-model-registry.4-4",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": "declared field names, allowed types and Boolean required/unique flags",
+      "actual": null
+    },
+    {
+      "id": "gateway.models.fields.attachment.2",
+      "observable_id": "data-model-registry.4-5",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": "declared field names, allowed types and Boolean required/unique flags",
+      "actual": null
+    },
+    {
+      "id": "gateway.models.fields.audit_event.1",
+      "observable_id": "data-model-registry.4-4",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": "declared field names, allowed types and Boolean required/unique flags",
+      "actual": null
+    },
+    {
+      "id": "gateway.models.fields.audit_event.2",
+      "observable_id": "data-model-registry.4-5",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": "declared field names, allowed types and Boolean required/unique flags",
+      "actual": null
+    },
+    {
+      "id": "gateway.models.fields.domain_event.1",
+      "observable_id": "data-model-registry.4-4",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": "declared field names, allowed types and Boolean required/unique flags",
+      "actual": null
+    },
+    {
+      "id": "gateway.models.fields.domain_event.2",
+      "observable_id": "data-model-registry.4-5",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": "declared field names, allowed types and Boolean required/unique flags",
+      "actual": null
+    },
+    {
+      "id": "gateway.models.fields.integration.1",
+      "observable_id": "data-model-registry.4-4",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": "declared field names, allowed types and Boolean required/unique flags",
+      "actual": null
+    },
+    {
+      "id": "gateway.models.fields.integration.2",
+      "observable_id": "data-model-registry.4-5",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": "declared field names, allowed types and Boolean required/unique flags",
+      "actual": null
+    },
+    {
+      "id": "gateway.models.fields.integration_client.1",
+      "observable_id": "data-model-registry.4-4",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": "declared field names, allowed types and Boolean required/unique flags",
+      "actual": null
+    },
+    {
+      "id": "gateway.models.fields.integration_client.2",
+      "observable_id": "data-model-registry.4-5",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": "declared field names, allowed types and Boolean required/unique flags",
+      "actual": null
+    },
+    {
+      "id": "gateway.models.fields.mail_delivery.1",
+      "observable_id": "data-model-registry.4-4",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": "declared field names, allowed types and Boolean required/unique flags",
+      "actual": null
+    },
+    {
+      "id": "gateway.models.fields.mail_delivery.2",
+      "observable_id": "data-model-registry.4-5",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": "declared field names, allowed types and Boolean required/unique flags",
+      "actual": null
+    },
+    {
+      "id": "gateway.models.fields.operation.1",
+      "observable_id": "data-model-registry.4-4",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": "declared field names, allowed types and Boolean required/unique flags",
+      "actual": null
+    },
+    {
+      "id": "gateway.models.fields.operation.2",
+      "observable_id": "data-model-registry.4-5",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": "declared field names, allowed types and Boolean required/unique flags",
+      "actual": null
+    },
+    {
+      "id": "gateway.models.fields.publication.1",
+      "observable_id": "data-model-registry.4-4",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": "declared field names, allowed types and Boolean required/unique flags",
+      "actual": null
+    },
+    {
+      "id": "gateway.models.fields.publication.2",
+      "observable_id": "data-model-registry.4-5",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": "declared field names, allowed types and Boolean required/unique flags",
+      "actual": null
+    },
+    {
+      "id": "gateway.models.fields.sink_message.1",
+      "observable_id": "data-model-registry.4-4",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": "declared field names, allowed types and Boolean required/unique flags",
+      "actual": null
+    },
+    {
+      "id": "gateway.models.fields.sink_message.2",
+      "observable_id": "data-model-registry.4-5",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": "declared field names, allowed types and Boolean required/unique flags",
+      "actual": null
+    },
+    {
+      "id": "gateway.routes.endpoint",
+      "observable_id": "data-route-discovery.9-10",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": "administrator reads registered routes",
+      "actual": null
+    },
+    {
+      "id": "gateway.documentation.served",
+      "observable_id": "data-api-documentation.16-1",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": "public documentation response is served",
+      "actual": null
+    },
+    {
+      "id": "gateway.extra.routes.metadata",
+      "observable_id": "data-route-discovery.9-10",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": "each registered route exposes method, bounded path, authentication and rate metadata",
+      "actual": null
+    },
+    {
+      "id": "gateway.extra.docs.inventory.1",
+      "observable_id": "data-api-documentation.16-1",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": "every discovered current route has method, authentication, request/response and status documentation",
+      "actual": null
+    },
+    {
+      "id": "gateway.extra.docs.inventory.2",
+      "observable_id": "data-api-documentation.16-2",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": "every discovered current route has method, authentication, request/response and status documentation",
+      "actual": null
+    },
+    {
+      "id": "gateway.extra.docs.observed-statuses",
+      "observable_id": "data-api-documentation.16-3",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": "observed public/success/unauthenticated read statuses agree with their documented operations",
+      "actual": null
+    },
+    {
+      "id": "gateway.extra.docs.observed-representations",
+      "observable_id": "data-api-documentation.16-3",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": "the actual JSON wire responses match their documented statuses, media and nested schemas",
+      "actual": [
+        {
+          "method": "GET",
+          "path": "/api/docs",
+          "status": 200,
+          "matches": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/gateway/models",
+          "status": 401,
+          "matches": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/gateway/models",
+          "status": 200,
+          "matches": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/gateway/routes",
+          "status": 200,
+          "matches": true
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/account/profile",
+          "status": 200,
+          "matches": true
+        },
+        {
+          "method": "PATCH",
+          "path": "/api/v1/account/profile",
+          "status": 422,
+          "matches": true
+        },
+        {
+          "method": "PATCH",
+          "path": "/api/v1/account/profile",
+          "status": 422,
+          "matches": true
+        }
+      ]
+    },
+    {
+      "id": "gateway.extra.docs.mounted-surface",
+      "observable_id": "data-api-documentation.16-4",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": "documentation excludes the explicitly unserved product roots",
+      "actual": null
+    },
+    {
+      "id": "gateway.extra.ended-session.setup",
+      "observable_id": "CONTROL",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": "independent seeded actor can establish its own session",
+      "actual": null
+    },
+    {
+      "id": "gateway.extra.ended-session.logout",
+      "observable_id": "CONTROL",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": "independent session ends through public sign-out",
+      "actual": null
+    },
+    {
+      "id": "gateway.extra.ended-session.replay",
+      "observable_id": "data-csrf-lifecycle.9-17-b",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": "ended-session cookie plus its old CSRF token cannot mutate",
+      "actual": null
+    },
+    {
+      "id": "gateway.extra.ended-session.unchanged",
+      "observable_id": "data-protected-outcomes.2-19",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": "ended-session attempt preserves the current profile",
+      "actual": null
+    },
+    {
+      "id": "gateway.extra.validation.type.1",
+      "observable_id": "data-model-type-validation.4-7",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": "a value unreadable as the declared TEXT field is rejected with its body pointer",
+      "actual": null
+    },
+    {
+      "id": "gateway.extra.validation.type.2",
+      "observable_id": "data-model-type-validation.4-8",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": "a value unreadable as the declared TEXT field is rejected with its body pointer",
+      "actual": null
+    },
+    {
+      "id": "gateway.extra.validation.order",
+      "observable_id": "data-validation-errors.8-12",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": "reported field errors follow request-body order, allowing compliant fail-fast validation",
+      "actual": {
+        "status": 422,
+        "fields": [
+          "/display_name"
+        ]
+      }
+    },
+    {
+      "id": "gateway.extra.validation.unchanged",
+      "observable_id": "data-model-type-validation.4-7",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": "invalid declared types never reach persisted account state",
+      "actual": null
+    },
+    {
+      "id": "gateway.extra.callback.oidc",
+      "observable_id": "data-federated-callback-boundary.9-21-b",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": "uncorrelated provider callback establishes no authenticated account or session",
+      "actual": null
+    },
+    {
+      "id": "gateway.extra.callback.saml",
+      "observable_id": "data-saml-correlation.9-14-b",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": "uncorrelated provider callback establishes no authenticated account or session",
+      "actual": null
+    },
+    {
+      "id": "gateway.semantic.csrf.session-setup",
+      "observable_id": "CONTROL",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": "independent seeded actor can establish its own session",
+      "actual": null
+    },
+    {
+      "id": "gateway.semantic.csrf.independent-session",
+      "observable_id": "CONTROL",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": "same account has two independently issued session cookies",
+      "actual": null
+    },
+    {
+      "id": "gateway.semantic.csrf.restore",
+      "observable_id": "CONTROL",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": "controlled profile content restored",
+      "actual": null
+    },
+    {
+      "id": "gateway.semantic.csrf.first.denied.1",
+      "observable_id": "data-csrf-lifecycle.9-17-a",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": "a different session of the same account cannot supply this session CSRF token",
+      "actual": null
+    },
+    {
+      "id": "gateway.semantic.csrf.first.denied.2",
+      "observable_id": "data-csrf-enforcement.9-2",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": "a different session of the same account cannot supply this session CSRF token",
+      "actual": null
+    },
+    {
+      "id": "gateway.semantic.csrf.first.unchanged",
+      "observable_id": "data-protected-outcomes.2-19",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": "rejected same-account cross-session CSRF leaves the account unchanged",
+      "actual": null
+    },
+    {
+      "id": "gateway.semantic.csrf.first.own-token",
+      "observable_id": "CONTROL",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": "each original session succeeds with its own token and current resource version",
+      "actual": null
+    },
+    {
+      "id": "gateway.semantic.csrf.second.denied.1",
+      "observable_id": "data-csrf-lifecycle.9-17-a",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": "a different session of the same account cannot supply this session CSRF token",
+      "actual": null
+    },
+    {
+      "id": "gateway.semantic.csrf.second.denied.2",
+      "observable_id": "data-csrf-enforcement.9-2",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": "a different session of the same account cannot supply this session CSRF token",
+      "actual": null
+    },
+    {
+      "id": "gateway.semantic.csrf.second.unchanged",
+      "observable_id": "data-protected-outcomes.2-19",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": "rejected same-account cross-session CSRF leaves the account unchanged",
+      "actual": null
+    },
+    {
+      "id": "gateway.semantic.csrf.second.own-token",
+      "observable_id": "CONTROL",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": "each original session succeeds with its own token and current resource version",
+      "actual": null
+    },
+    {
+      "id": "gateway.discovery.client-register.1",
+      "observable_id": "data-client-provisioning.12-12-a",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": "clean deployment has exactly the supplied records-office client and the crm.export grant",
+      "actual": null
+    },
+    {
+      "id": "gateway.discovery.client-register.2",
+      "observable_id": "data-client-provisioning.109-1-exact-inventory",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": "clean deployment has exactly the supplied records-office client and the crm.export grant",
+      "actual": null
+    },
+    {
+      "id": "gateway.discovery.client-register.3",
+      "observable_id": "data-client-provisioning.109-1-city311-records-office",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": "clean deployment has exactly the supplied records-office client and the crm.export grant",
+      "actual": null
+    },
+    {
+      "id": "gateway.discovery.models",
+      "observable_id": "data-model-discovery.4-17",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": "all required and returned models have unique keys and complete declared field metadata",
+      "actual": null
+    },
+    {
+      "id": "gateway.discovery.resident-setup",
+      "observable_id": "CONTROL",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": "independent seeded actor can establish its own session",
+      "actual": null
+    },
+    {
+      "id": "gateway.discovery.model-authority",
+      "observable_id": "data-model-discovery.4-17",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": "the prescribed administrative read denies anonymous and resident callers",
+      "actual": null
+    },
+    {
+      "id": "gateway.discovery.import-setup",
+      "observable_id": "CONTROL",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": "eight independently submitted successful and failed operations complete with distinct identities",
+      "actual": null
+    },
+    {
+      "id": "gateway.discovery.import-acceptance.success.1",
+      "observable_id": "data-import-operation.14-2",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": "administrator import submission returns asynchronous 202 with operation_id",
+      "actual": null
+    },
+    {
+      "id": "gateway.discovery.import-acceptance.success.2",
+      "observable_id": "data-import-operation.14-9",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": "administrator import submission returns asynchronous 202 with operation_id",
+      "actual": null
+    },
+    {
+      "id": "gateway.discovery.import-acceptance.failure.1",
+      "observable_id": "data-import-operation.14-2",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": "administrator import submission returns asynchronous 202 with operation_id",
+      "actual": null
+    },
+    {
+      "id": "gateway.discovery.import-acceptance.failure.2",
+      "observable_id": "data-import-operation.14-9",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": "administrator import submission returns asynchronous 202 with operation_id",
+      "actual": null
+    },
+    {
+      "id": "gateway.discovery.import-read.success.1",
+      "observable_id": "data-import-operation.14-2",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": "the submitting administrator reads the prescribed asynchronous operation through completion",
+      "actual": null
+    },
+    {
+      "id": "gateway.discovery.import-read.success.2",
+      "observable_id": "data-import-operation.14-9",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": "the submitting administrator reads the prescribed asynchronous operation through completion",
+      "actual": null
+    },
+    {
+      "id": "gateway.discovery.import-read.failure.1",
+      "observable_id": "data-import-operation.14-2",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": "the submitting administrator reads the prescribed asynchronous operation through completion",
+      "actual": null
+    },
+    {
+      "id": "gateway.discovery.import-read.failure.2",
+      "observable_id": "data-import-operation.14-9",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": "the submitting administrator reads the prescribed asynchronous operation through completion",
+      "actual": null
+    },
+    {
+      "id": "gateway.discovery.import-submit-authority",
+      "observable_id": "data-import-operation.14-9",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": "anonymous and authenticated resident with valid session CSRF cannot submit administrator imports",
+      "actual": null
+    },
+    {
+      "id": "gateway.discovery.imports",
+      "observable_id": "data-import-list.14-10",
+      "group": "gateway",
+      "status": "FAIL",
+      "expected": "all eight independently submitted imports, including the oldest, appear once with their operation identity, model, terminal state, submitted count and exact creation instant",
+      "actual": {
+        "complete": false,
+        "expected_count": 8,
+        "observed_count": 16,
+        "expected_operations": [
+          {
+            "operation_id": "d6def90f943097e9222d972ded34a28662793c20fb9627961b296cf0ffa030bf",
+            "model": "resident_account",
+            "status": "SUCCEEDED",
+            "record_count": 0,
+            "created_at": "2026-10-21T00:07:57.501535714Z"
+          },
+          {
+            "operation_id": "3cb362ac36bf238e02e638412a2b1b71ec1667e5dc73c213b6038a66a6e8736e",
+            "model": "resident_account",
+            "status": "FAILED",
+            "record_count": 1,
+            "created_at": "2026-10-21T00:07:57.738571131Z"
+          },
+          {
+            "operation_id": "70fb7d761d28924750895805e98d792a8697e106c0679bf5f1d3de811441e616",
+            "model": "resident_account",
+            "status": "SUCCEEDED",
+            "record_count": 1,
+            "created_at": "2026-10-21T00:07:57.972361548Z"
+          },
+          {
+            "operation_id": "5336be97002cb1ba07e7af914dd1308e6d1bb2cc2894e5857337997b6480d84c",
+            "model": "resident_account",
+            "status": "FAILED",
+            "record_count": 2,
+            "created_at": "2026-10-21T00:07:58.201385881Z"
+          },
+          {
+            "operation_id": "47d6787bd0804e9b4d6f0341249028cd772b89f4fb77f8f39d5d39f3c42d334f",
+            "model": "resident_account",
+            "status": "SUCCEEDED",
+            "record_count": 2,
+            "created_at": "2026-10-21T00:07:58.440878381Z"
+          },
+          {
+            "operation_id": "45bd0b69b93e0246abaefd6c30d28a9ae85b3485c1428cde86fd6cece1450c62",
+            "model": "resident_account",
+            "status": "FAILED",
+            "record_count": 3,
+            "created_at": "2026-10-21T00:07:58.679325381Z"
+          },
+          {
+            "operation_id": "22677d3396f91b913307e4f757af048fee6677acc835316a18fba247b051dc46",
+            "model": "resident_account",
+            "status": "SUCCEEDED",
+            "record_count": 0,
+            "created_at": "2026-10-21T00:07:58.91036059Z"
+          },
+          {
+            "operation_id": "a636cbaa8ca6ddccb6d3752319c74de00edbfa23152160822604f1d2cc4a6fba",
+            "model": "resident_account",
+            "status": "FAILED",
+            "record_count": 1,
+            "created_at": "2026-10-21T00:07:59.135608173Z"
+          }
+        ],
+        "observed_operation_ids": [
+          "a636cbaa8ca6ddccb6d3752319c74de00edbfa23152160822604f1d2cc4a6fba",
+          "a636cbaa8ca6ddccb6d3752319c74de00edbfa23152160822604f1d2cc4a6fba",
+          "22677d3396f91b913307e4f757af048fee6677acc835316a18fba247b051dc46",
+          "22677d3396f91b913307e4f757af048fee6677acc835316a18fba247b051dc46",
+          "45bd0b69b93e0246abaefd6c30d28a9ae85b3485c1428cde86fd6cece1450c62",
+          "45bd0b69b93e0246abaefd6c30d28a9ae85b3485c1428cde86fd6cece1450c62",
+          "47d6787bd0804e9b4d6f0341249028cd772b89f4fb77f8f39d5d39f3c42d334f",
+          "47d6787bd0804e9b4d6f0341249028cd772b89f4fb77f8f39d5d39f3c42d334f",
+          "5336be97002cb1ba07e7af914dd1308e6d1bb2cc2894e5857337997b6480d84c",
+          "5336be97002cb1ba07e7af914dd1308e6d1bb2cc2894e5857337997b6480d84c",
+          "70fb7d761d28924750895805e98d792a8697e106c0679bf5f1d3de811441e616",
+          "70fb7d761d28924750895805e98d792a8697e106c0679bf5f1d3de811441e616",
+          "3cb362ac36bf238e02e638412a2b1b71ec1667e5dc73c213b6038a66a6e8736e",
+          "3cb362ac36bf238e02e638412a2b1b71ec1667e5dc73c213b6038a66a6e8736e",
+          "d6def90f943097e9222d972ded34a28662793c20fb9627961b296cf0ffa030bf",
+          "d6def90f943097e9222d972ded34a28662793c20fb9627961b296cf0ffa030bf"
+        ],
+        "missing_operation_ids": [],
+        "duplicate_operation_ids": [
+          "22677d3396f91b913307e4f757af048fee6677acc835316a18fba247b051dc46",
+          "3cb362ac36bf238e02e638412a2b1b71ec1667e5dc73c213b6038a66a6e8736e",
+          "45bd0b69b93e0246abaefd6c30d28a9ae85b3485c1428cde86fd6cece1450c62",
+          "47d6787bd0804e9b4d6f0341249028cd772b89f4fb77f8f39d5d39f3c42d334f",
+          "5336be97002cb1ba07e7af914dd1308e6d1bb2cc2894e5857337997b6480d84c",
+          "70fb7d761d28924750895805e98d792a8697e106c0679bf5f1d3de811441e616",
+          "a636cbaa8ca6ddccb6d3752319c74de00edbfa23152160822604f1d2cc4a6fba",
+          "d6def90f943097e9222d972ded34a28662793c20fb9627961b296cf0ffa030bf"
+        ],
+        "mismatched_operation_ids": [],
+        "pages": 3,
+        "page_size": 7
+      }
+    },
+    {
+      "id": "gateway.discovery.import-authority",
+      "observable_id": "data-import-list.14-10",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": "the prescribed administrative read denies anonymous and resident callers",
+      "actual": null
+    },
+    {
+      "id": "gateway.discovery.event-setup",
+      "observable_id": "CONTROL",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": "three commits establish an independent append sequence",
+      "actual": null
+    },
+    {
+      "id": "gateway.discovery.events",
+      "observable_id": "data-domain-event-read.10-7",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": "administrator reads committed events in the independently observed append order",
+      "actual": null
+    },
+    {
+      "id": "gateway.discovery.event-authority",
+      "observable_id": "data-domain-event-read.10-7",
+      "group": "gateway",
+      "status": "PASS",
+      "expected": "the prescribed administrative read denies anonymous and resident callers",
+      "actual": null
+    }
+  ],
+  "coverage_gaps": [
+    {
+      "group": "gateway",
+      "observable_ids": [
+        "data-api-documentation.16-3",
+        "data-api-documentation-determinism.16-5",
+        "data-api-documentation-secrecy.16-6"
+      ],
+      "reason": "Documentation comparison observes current routes and representative read outcomes; every write branch, source regeneration and all stored-secret representations require separate evidence."
+    },
+    {
+      "group": "gateway",
+      "observable_ids": [
+        "data-data-access-layer.4-1",
+        "data-gateway-request-path.8-1"
+      ],
+      "reason": "HTTP observations do not prove a single internal DAL/request path; independent source/build evidence is required."
+    }
+  ],
+  "groups": {
+    "gateway": {
+      "completed": true,
+      "started_after_seconds": 0.0
+    }
+  },
+  "requests": 136,
+  "elapsed_seconds": 3.35,
+  "diagnostics": [],
+  "probe_sha256": "b338b0fa709982534be3ce34ee7c20cc908262539fce2e80d940f4db5e48f4a4",
+  "source_binding": {
+    "task_id": "03_DATA-CUMULATIVE",
+    "work_order_sha256": "2cfe4c4c81eb37b13e970ba295ae4fe7d167537135a1b4f62eb6509cd8abcdee",
+    "behavior_sha256": "19e5bacae9d9127940d90aeb8db6833a8da636d3d7935c20f3d1ee5d759fecf0",
+    "integration_boundary_sha256": "e61075ab677635071004b1db60ddbe38d3c7e318154605dc186aadd5c4bb39c1"
+  },
+  "scope": "Only listed executed checks are assessed. PARTIAL denotes explicit unobserved obligations; no Contract is certified by this receipt."
+}

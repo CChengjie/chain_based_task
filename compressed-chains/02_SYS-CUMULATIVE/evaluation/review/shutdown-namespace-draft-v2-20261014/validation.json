@@ -1,0 +1,34 @@
+{
+  "schema": "shutdown-namespace-draft-v2",
+  "runtime_modified": false,
+  "image": "python:3.12-alpine",
+  "sampling": {
+    "count": 1,
+    "clock": "Helper time.time_ns and Docker daemon SIGTERM timeNano, same Docker VM wall clock",
+    "acceptance": "Complete socket sample must start at or after daemon SIGTERM and finish no later than 2,000,000,000 ns after it",
+    "late_classification": "ProbeError: evaluator scheduling window exceeded; neither product PASS nor product FAIL",
+    "product_exit_deadline_seconds": 10,
+    "retry_until_pass": false
+  },
+  "validation": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=\"$PWD/evaluation/runtime\" python3 /tmp/test_sys_foundation_probe_namespace_draft.py",
+    "passed_tests": 23,
+    "seconds": 3.031,
+    "exit_code": 0,
+    "notes": "14 existing foundation regressions adapted for retained namespace helper + 9 helper/timing regressions; no Docker or product code executed by this test suite."
+  },
+  "drafts": [
+    "/tmp/sys_foundation_probe_namespace_draft.py",
+    "/tmp/sys_foundation_namespace_draft.patch",
+    "/tmp/test_sys_foundation_probe_namespace_draft.py",
+    "/tmp/test_sys_foundation_namespace_draft.patch"
+  ],
+  "remaining": "Wait for parent to finish quick run and explicitly unfreeze runtime before applying; then rerun real normal, immediate-close, ignores-sigterm and late-sigterm calibration against new source hashes.",
+  "files_sha256": {
+    "sys_foundation_namespace_draft.patch": "1427ed0f172b725c1bbe25236ea86aab87deb32f90e0ebae02b83bf51648e101",
+    "test_sys_foundation_probe_namespace_draft.py": "12b699d9fd90f3628f48a637b34bc80d5779e5e4cdcaee6b9fbc9dee1ed4e5cc",
+    "test_sys_foundation_namespace_draft.patch": "6af35f8456ea2223c43f8fb4e1e335a572abf41b166dbb6a1754de68e544993f",
+    "sys_foundation_probe_namespace_draft.py": "7e2a8c4f23e9387dd4ef6c7a04b23c6b57f25d130c722b3f42dd1a72bcab67b4"
+  },
+  "frozen_runtime_sha256": "f57bdc20aefc12974cbc3409b96ae06de5fe32e7b8c8c1170a4288bbb58fc394"
+}

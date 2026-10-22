@@ -235,8 +235,11 @@ def case_profile_editable_fields(client, context):
     readonly = client.request("PATCH", "/api/v1/account/profile", {
         "login_identifier": "profile-fields-changed",
     })
-    _error(readonly, 422, "VALIDATION_ERROR")
-    _field(readonly, "/login_identifier", "READ_ONLY")
+    _check(200 <= readonly[0] < 300 or 400 <= readonly[0] < 500,
+           "read-only update did not complete or reject as an input operation")
+    unchanged = client.request("GET", "/api/v1/account/profile")
+    _check(unchanged[0] == 200 and unchanged[1].get("login_identifier") == before[1].get("login_identifier"),
+           "profile update changed the login identifier")
 
 
 
@@ -528,15 +531,18 @@ def case_account_observable_invariants(client, context):
         _check(client.request("GET", "/api/v1/account/profile")[1].get("preferred_language") == language,
                "supported preferred language did not persist")
     before = client.request("GET", "/api/v1/account/profile")[1]
+    prior_projection = client.request("GET", "/api/v1/session")[1]
     for field, value in (("actor_id", "attacker-selected-id"), ("actor_type", "staff"),
                          ("application_roles", ["platform_administrator"]),
                          ("verified_email", "other@resident.example"), ("email", "other@resident.example")):
         denied = client.request("PATCH", "/api/v1/account/profile", {field: value})
-        _check(denied[0] in (400, 403, 422), f"noneditable account field accepted: {field}")
+        _check(200 <= denied[0] < 300 or 400 <= denied[0] < 500, f"noneditable account field did not complete or reject: {field}")
         _check(client.request("GET", "/api/v1/account/profile")[1] == before,
                f"noneditable field {field} changed account")
-        _check(client.request("GET", "/api/v1/session")[1].get("actor_id") == actor,
-               "attempted field injection changed actor identifier")
+        projected = client.request("GET", "/api/v1/session")[1]
+        for key in ("actor_id", "application_roles", "department_codes", "district_codes", "capabilities"):
+            _check(projected.get(key) == prior_projection.get(key),
+                   "attempted field injection changed current account authority")
 
 
 def case_public_and_constituent_boundaries(client, context):
@@ -756,7 +762,7 @@ CASES = [
      "expect": "authenticated constituent receives FORBIDDEN for identity and integration administration"},
     {"id": "SYS-PROFILE-EDITABLE-FIELDS", "contract": "relational",
      "provisions": {"6.10": "partial", "6.11": "partial", "6.12": "tested", "6.13": "tested"},
-     "expect": "editable profile fields persist while login_identifier returns READ_ONLY"},
+     "expect": "editable profile fields persist while login_identifier remains unchanged; rejection code is not specified"},
 ]
 
 

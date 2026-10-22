@@ -1,0 +1,83 @@
+ Image sys-identity-check-93335-application Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 813B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 642B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/golang:1.23-alpine
+#3 DONE 0.0s
+
+#4 [internal] load metadata for docker.io/library/alpine:3.20
+#4 DONE 0.0s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.0s
+
+#6 [stage-1 1/2] FROM docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+#6 resolve docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc done
+#6 DONE 0.0s
+
+#7 [build 1/6] FROM docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f
+#7 resolve docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f done
+#7 DONE 0.0s
+
+#8 [internal] load build context
+#8 transferring context: 242.24kB 0.0s done
+#8 DONE 0.0s
+
+#9 [build 3/6] COPY go.mod go.sum ./
+#9 CACHED
+
+#10 [build 2/6] WORKDIR /src
+#10 CACHED
+
+#11 [build 4/6] RUN --mount=type=cache,target=/go/pkg/mod go mod download
+#11 CACHED
+
+#12 [build 5/6] COPY . .
+#12 DONE 0.1s
+
+#13 [build 6/6] RUN --mount=type=cache,target=/go/pkg/mod --mount=type=cache,target=/root/.cache/go-build CGO_ENABLED=0 go build -trimpath -ldflags="-s -w -X main.buildVersion=C311-REF-SYS" -o /out/c311-ref-stage ./cmd/app
+#13 DONE 0.6s
+
+#6 [stage-1 1/2] FROM docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+#6 CACHED
+
+#14 [stage-1 2/2] COPY --from=build /out/c311-ref-stage /usr/local/bin/c311-ref-stage
+#14 DONE 0.0s
+
+#15 exporting to image
+#15 exporting layers
+#15 exporting layers 0.2s done
+#15 exporting manifest sha256:439978ab729b6636e95ffef239db6800d9e4ce53f163ab0a3f5a05fb29e47bf9
+#15 exporting manifest sha256:439978ab729b6636e95ffef239db6800d9e4ce53f163ab0a3f5a05fb29e47bf9 done
+#15 exporting config sha256:48b8f9101b2061fc838120675fab803d994198d4086f54f7f9ce0b94d093d736 done
+#15 exporting attestation manifest sha256:658f071aecc805082922967cb3d26a15b4992411e49b098c600932d9a730504b done
+#15 exporting manifest list sha256:531f6aac0991856d31c88b2344ff148c4edead6b8101d74a32e0feaed554fc97 done
+#15 naming to docker.io/library/sys-identity-check-93335-application:latest done
+#15 unpacking to docker.io/library/sys-identity-check-93335-application:latest 0.0s done
+#15 DONE 0.3s
+
+#16 resolving provenance for metadata file
+#16 DONE 0.0s
+ Image sys-identity-check-93335-application Built 
+ Network sys-identity-check-93335_default Creating 
+ Network sys-identity-check-93335_default Created 
+ Volume sys-identity-check-93335_city311-data Creating 
+ Volume sys-identity-check-93335_city311-data Created 
+ Volume sys-identity-check-93335_city311-db Creating 
+ Volume sys-identity-check-93335_city311-db Created 
+ Container sys-identity-check-93335-postgresql-1 Creating 
+ Container sys-identity-check-93335-postgresql-1 Created 
+ Container sys-identity-check-93335-application-1 Creating 
+ Container sys-identity-check-93335-application-1 Created 
+ Container sys-identity-check-93335-postgresql-1 Starting 
+ Container sys-identity-check-93335-postgresql-1 Started 
+ Container sys-identity-check-93335-postgresql-1 Waiting 
+ Container sys-identity-check-93335-postgresql-1 Healthy 
+ Container sys-identity-check-93335-application-1 Starting 
+ Container sys-identity-check-93335-application-1 Started 

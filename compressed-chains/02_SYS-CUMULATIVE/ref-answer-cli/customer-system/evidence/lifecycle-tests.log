@@ -1,0 +1,10 @@
+PASS repeat provisioning preserves content and identity
+PASS application recreation preserves IDs, session, draft, publication and timestamps
+PASS mail outage: accepted, retained, three attempts, FAILED within 30 seconds; health remains OK
+PASS old failed mail readable after recovery; new key delivers
+PASS identity outage typed 503 within 30 seconds; healthy process retained
+PASS database outage typed errors and no credential leakage
+PASS database recovery within 120 seconds
+PASS bounded metrics and structured logs exclude sentinel content and runtime secrets
+PASS graceful SIGTERM under 10 seconds and session survives restart
+ALL LIFECYCLE CHECKS PASSED

@@ -1,0 +1,73 @@
+ Image fndpersist-reference-5d9edebf-application Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 837B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.54kB done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/golang:1.23-alpine
+#3 DONE 0.0s
+
+#4 [internal] load metadata for docker.io/library/alpine:3.20
+#4 DONE 0.0s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.0s
+
+#6 [stage-1 1/2] FROM docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+#6 resolve docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc done
+#6 DONE 0.0s
+
+#7 [build 1/5] FROM docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f
+#7 resolve docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f done
+#7 DONE 0.0s
+
+#8 [internal] load build context
+#8 transferring context: 48.53kB done
+#8 DONE 0.0s
+
+#9 [build 4/5] COPY . .
+#9 CACHED
+
+#10 [build 2/5] WORKDIR /src
+#10 CACHED
+
+#11 [build 3/5] COPY go.mod ./
+#11 CACHED
+
+#12 [build 5/5] RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w -X main.buildVersion=fnd-persistence-validation" -o /out/c311-ref-stage ./cmd/app
+#12 CACHED
+
+#13 [stage-1 2/2] COPY --from=build /out/c311-ref-stage /usr/local/bin/c311-ref-stage
+#13 CACHED
+
+#14 exporting to image
+#14 exporting layers done
+#14 exporting manifest sha256:5d82afa7425a1b68d3400ec27bb9a84955a01c7c3900fb50f5080716e0f7e634 done
+#14 exporting config sha256:fa6b47ba66b8b033aa23c1ce6e0b6497352ea16e587d9c34dfd03e96e43129aa done
+#14 exporting attestation manifest sha256:3fc75ba77dcb42991253d373e09b95f60e356caa9456200fee71b88abba4ed68 done
+#14 exporting manifest list sha256:6da4e07db55923f0fbe71ee4a42451a08a728c1a2c029398f601cc3a9ab68840 done
+#14 naming to docker.io/library/fndpersist-reference-5d9edebf-application:latest done
+#14 unpacking to docker.io/library/fndpersist-reference-5d9edebf-application:latest done
+#14 DONE 0.0s
+
+#15 resolving provenance for metadata file
+#15 DONE 0.0s
+ Image fndpersist-reference-5d9edebf-application Built 
+ Network fndpersist-reference-5d9edebf_default Creating 
+ Network fndpersist-reference-5d9edebf_default Created 
+ Volume fndpersist-reference-5d9edebf_city311-db Creating 
+ Volume fndpersist-reference-5d9edebf_city311-db Created 
+ Container fndpersist-reference-5d9edebf-postgresql-1 Creating 
+ Container fndpersist-reference-5d9edebf-postgresql-1 Created 
+ Container fndpersist-reference-5d9edebf-application-1 Creating 
+ Container fndpersist-reference-5d9edebf-application-1 Created 
+ Container fndpersist-reference-5d9edebf-postgresql-1 Starting 
+ Container fndpersist-reference-5d9edebf-postgresql-1 Started 
+ Container fndpersist-reference-5d9edebf-postgresql-1 Waiting 
+ Container fndpersist-reference-5d9edebf-postgresql-1 Healthy 
+ Container fndpersist-reference-5d9edebf-application-1 Starting 
+ Container fndpersist-reference-5d9edebf-application-1 Started 

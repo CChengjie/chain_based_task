@@ -1,0 +1,20 @@
+{"variant": "accepts-invalid-sys-input", "summary": "review/configuration-complete-v5-20261014/accepts-invalid-sys-input/20261014123447-84928-25082965-candidate/summary.json", "exit_code": 10, "status": "DIAGNOSTIC_NOT_FULL_EVIDENCE", "actual_status": "CANDIDATE_FAIL", "clean_observation": true, "seconds": 142.91}
+{"variant": "wrong-bootstrap-diagnostic", "summary": "review/configuration-complete-v5-20261014/wrong-bootstrap-diagnostic/20261014123722-96407-34674259-candidate/summary.json", "exit_code": 10, "status": "DIAGNOSTIC_NOT_FULL_EVIDENCE", "actual_status": "CANDIDATE_FAIL", "clean_observation": true, "seconds": 208.581}
+{"variant": "bootstrap-leaks-credentials", "summary": "review/configuration-complete-v5-20261014/bootstrap-leaks-credentials/20261014124058-11348-2709930755-candidate/summary.json", "exit_code": 11, "status": "DIAGNOSTIC_NOT_FULL_EVIDENCE", "actual_status": "HARD_FAIL", "clean_observation": true, "seconds": 159.059}
+{"variant": "rejects-valid-boundary", "summary": "review/configuration-complete-v5-20261014/rejects-valid-boundary/20261014124334-23534-67993266-candidate/summary.json", "exit_code": 10, "status": "DIAGNOSTIC_NOT_FULL_EVIDENCE", "actual_status": "CANDIDATE_FAIL", "clean_observation": true, "seconds": 166.016}
+Traceback (most recent call last):
+  File "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/evaluation/tools/calibrate_configuration_complete.py", line 123, in <module>
+    if __name__=='__main__':main()
+  File "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/evaluation/tools/calibrate_configuration_complete.py", line 111, in main
+    process=subprocess.run(['bash','./run.sh','--candidate',str(candidate)],cwd=E,env=env,stdout=log,stderr=subprocess.STDOUT,timeout=1800)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 507, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 1134, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 2005, in _communicate
+    self.wait(timeout=self._remaining_time(endtime))
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 1189, in wait
+    return self._wait(timeout=timeout)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 1911, in _wait
+    time.sleep(delay)
+KeyboardInterrupt

@@ -1,0 +1,926 @@
+{
+  "schema": "sys-cli-first-score-failure-classification-supplement-v1",
+  "created_at": "2026-10-15T11:33:01.176882+00:00",
+  "supplements": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/failure-classification-audit.json",
+  "evaluation_complete": false,
+  "status": "supplement_finished_evaluation_still_running",
+  "scope": "Read-only follow-up. No evaluator/candidate mutation, probe execution, HTTP request, Docker operation, score adjustment, process interference, waiting for completion, or contact with developer agent.",
+  "assertion_snapshot": {
+    "sha256": "6422ced84ae62edf58eab6ccc5978c6da284cfec80d6fcc1c2ad447b238f0aca",
+    "bytes": 1352639,
+    "status_counts": {
+      "PASS": 1307,
+      "ERROR": 19,
+      "FAIL": 69,
+      "SKIPPED": 21
+    },
+    "incomplete_lines": 0,
+    "not_final": true
+  },
+  "final_summary": null,
+  "findings": [
+    {
+      "id": "SUPPLEMENT-PUBLICATION-STALE-VERSION",
+      "category": "evaluator_stale_capture_and_cascading_failures",
+      "confidence": "high",
+      "provisions": [
+        "SYS 13.7",
+        "SYS 13.11",
+        "SYS 13.17-13.21",
+        "SYS 13.38"
+      ],
+      "observation": "Brand GET before PATCH returned version 1; PATCH and subsequent GET returned version 2; preview returned preview_version 3. The cov90 case still expected old version 1 + 1 and sent If-Match using version 1 for publication, obtaining prescribed HTTP 409/current_version 2.",
+      "root_cause": "The case captures version before PATCH and does not refresh that capture from the observed post-PATCH record. It assumes PATCH cannot increment record metadata. Work order 13.7 fixes draft-only content change; no explicit rule freezes record version on PATCH. Other evaluator publication modules correctly reread after PATCH.",
+      "evidence": [
+        "requests/443.json",
+        "requests/444.json",
+        "requests/445.json",
+        "requests/446.json",
+        "requests/448.json"
+      ],
+      "assertion_families": [
+        "cov90.sys.pub-branding.*",
+        "cov90.sys.pub-content.*",
+        "cov90.sys.pub-help.*"
+      ],
+      "interpretation": "The concrete preview_version failure and stale publication request are not evidence of incorrect preview or optimistic concurrency. Subsequent missing published state/history and rollback failures are downstream of the invalid publication precondition, not independent verified product defects. This does not certify every publication rule."
+    },
+    {
+      "id": "SUPPLEMENT-MAIL-STATE-ALIAS",
+      "category": "evaluator_unmandated_response_key",
+      "confidence": "high",
+      "provisions": [
+        "SYS 16.28-16.32",
+        "SYS 21 final implementation-choice paragraph"
+      ],
+      "observation": "Candidate GET mail returns the semantic delivery state under state. Existing read evidence contains state=PENDING, and failure-preserved evidence contains state=FAILED, attempts=3 and terminal_outcome=DELIVERY_FAILED. Old assertions hardcode delivery_state; a bridge raises KeyError delivery_state and labels it configuration_error.",
+      "root_cause": "SYS 16.28 requires state meaning, not JSON member spelling. Candidate deliveryView uses state. New sys_mail_probe already maps state to delivery_state; old config and bridge paths do not.",
+      "assertions": [
+        "cov90.sys.mail.read-fields",
+        "cov90.sys.mail.failure-preserved",
+        "cov90-sys-bridge-mail-idempotency.outcome",
+        "cov90-sys-bridge-mail-delivery-outcome.outcome",
+        "cov90-sys-bridge-smtp-observation.outcome",
+        "cov90-sys-bridge-mail-outage-recovery.outcome",
+        "cov90-sys-bridge-audit-body-exclusion.outcome"
+      ],
+      "interpretation": "The state-key checks and their wait exhaustion cannot prove a lost record, undelivered mail, retry timing failure or audit leakage. SMTP observation reached its terminal-state check only after the City fixture received the message and replay message-count check passed. Exact timing and every mail rule remain unverified by these failed bridge cases."
+    },
+    {
+      "id": "SUPPLEMENT-ATTACHMENT-POSITIVE-FIXTURES",
+      "category": "invalid_or_ambiguous_positive_fixture",
+      "confidence": "high_for_fixture_mismatch",
+      "provisions": [
+        "SYS 17.2-17.8"
+      ],
+      "observation": "The cov90 JPEG/PNG/PDF/DOCX cases submit literal plain text Cov90 bytes under those media types. The bridge allowed-types loop submits hello for each media type. Candidate validates actual signatures and returns 422 /media_type. The roundtrip bridge labels random binary bytes text/plain; candidate rejects invalid UTF-8 or NUL text.",
+      "root_cause": "The positive fixtures are not actual files of the asserted media type. A failed stage then correctly prevents downstream captures, but this does not demonstrate failure to accept a valid image/document.",
+      "assertion_families": [
+        "cov90.sys.attachment.{jpeg,png,pdf,docx}.*",
+        "cov90-sys-bridge-attachment-validation.outcome",
+        "cov90-sys-bridge-attachment-roundtrip.outcome"
+      ],
+      "interpretation": "These observations must be separated from confirmed product violations. The work order does not define MIME sniffing or a text encoding, so acceptance of deliberately mismatched content needs semantic clarification or genuine-format fixtures in a future evaluation revision. No rerun or replacement fixture was executed here."
+    },
+    {
+      "id": "SUPPLEMENT-AUDIT-PUBLISHED-WRAPPER",
+      "category": "evaluator_unmandated_nested_projection",
+      "confidence": "high_for_specific_assertion",
+      "provisions": [
+        "SYS 15.1(f)",
+        "SYS 15.3",
+        "annexes/export-schemas.md 1.1 before_values/after_values"
+      ],
+      "observation": "The audit publication bridge successfully changes and reads the draft, publishes with the current version, verifies stored published state/version, and finds exactly one correlated event. It then fails because after_values.published is absent. Candidate passes the actual before/after published state objects directly as before_values/after_values.",
+      "root_cause": "The bridge demands an inner published wrapper. The work order requires changed-field values, and the CSV annex fixes outer column names and JSON objects, without specifying that inner wrapper.",
+      "evidence": [
+        "requests/python-case-619.json"
+      ],
+      "interpretation": "This specific mismatch cannot establish that actual published values are missing. It also does not certify full audit completeness: candidate publication audit omits record metadata such as version/updated_at; whether those must be represented under the every changed field requirement needs separate assessment. No adjusted pass or score is produced."
+    },
+    {
+      "id": "SUPPLEMENT-SEED-HISTORY-PUBLISHER",
+      "category": "unresolved_seed_history_semantics",
+      "confidence": "high_for_root_trigger",
+      "provisions": [
+        "SYS 13.13",
+        "SYS 13.29"
+      ],
+      "observation": "Help lifecycle bridge reached version history after two successful publication cycles and failed on the initial automatically provisioned version 1 with published_by=null. It requires a truthy account on every history row.",
+      "root_cause": "Candidate represents initial automatic provisioning with no human publisher. The rule requires the account that published each version, while mandatory initial publication is automatic; supplied inputs do not designate a publishing account for that seed operation.",
+      "evidence": [
+        "requests/python-case-442.json"
+      ],
+      "interpretation": "Do not label this as a failed language matrix or as proof all later publications lack actor attribution. It is a seed-history interpretation boundary. The remaining lifecycle after this assertion did not run in that bridge."
+    },
+    {
+      "id": "SUPPLEMENT-IDENTITY-OBSERVED",
+      "category": "no_new_identity_failure_observed_in_reviewed_receipts",
+      "confidence": "snapshot_only",
+      "observation": "Existing bridge receipts for City OIDC/SAML flows, OIDC unverified identity, account linking, constituent flow, missing SAML claim, tampered signature and identity outage report PASS at this snapshot.",
+      "interpretation": "This is positive limited evidence, not complete protocol or real-duration certification. No identity failure is invented from unrelated publication/mail failures."
+    },
+    {
+      "id": "SUPPLEMENT-SHUTDOWN-OBSERVED",
+      "category": "no_shutdown_failure_observed_in_reviewed_receipt",
+      "confidence": "snapshot_only",
+      "provisions": [
+        "B/current-system.md graceful shutdown"
+      ],
+      "observation": "shutdown-timeline.json reports connection reset/rejection, exit code 0, no forced kill, and process exit approximately 0.191 seconds after SIGTERM. Its in_flight_request_harness is false; both basic shutdown assertions pass.",
+      "interpretation": "Fast exit with no in-flight harness is not evidence of killing an in-flight request. It proves only these basic exit/listener observations, not graceful completion or blocking-request behavior."
+    }
+  ],
+  "selected_nonpass_assertions": [
+    {
+      "assertion_id": "cov90-sys-bridge-help-lifecycle.outcome",
+      "contract_id": "SYS-CONTENT-LANGUAGES",
+      "status": "FAIL",
+      "reason": "JSON predicate failed",
+      "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/python-case-442.json"
+    },
+    {
+      "assertion_id": "cov90.sys.pub-branding.preview-version",
+      "contract_id": "SYS-PUBLICATION-PREVIEW",
+      "status": "FAIL",
+      "reason": "relational comparison failed",
+      "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/446.json"
+    },
+    {
+      "assertion_id": "cov90.sys.pub-branding.publish",
+      "contract_id": "SYS-PUBLICATION-CONCURRENCY",
+      "status": "FAIL",
+      "reason": "HTTP status outside invariant range",
+      "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/448.json"
+    },
+    {
+      "assertion_id": "cov90.sys.pub-branding.published",
+      "contract_id": "SYS-PUBLICATION-COMMIT",
+      "status": "FAIL",
+      "reason": "JSON predicate failed",
+      "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/449.json"
+    },
+    {
+      "assertion_id": "cov90.sys.pub-branding.public",
+      "contract_id": "SYS-PUBLIC-PUBLISHED-READS",
+      "status": "FAIL",
+      "reason": "unexpected HTTP status",
+      "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/450.json"
+    },
+    {
+      "assertion_id": "cov90.sys.pub-branding.publish2",
+      "contract_id": "SYS-PUBLICATION-COMMIT",
+      "status": "FAIL",
+      "reason": "HTTP status outside invariant range",
+      "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/452.json"
+    },
+    {
+      "assertion_id": "cov90.sys.pub-branding.published2",
+      "contract_id": "SYS-PUBLICATION-COMMIT",
+      "status": "FAIL",
+      "reason": "JSON predicate failed",
+      "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/453.json"
+    },
+    {
+      "assertion_id": "cov90.sys.pub-branding.history",
+      "contract_id": "SYS-PUBLICATION-COMMIT",
+      "status": "FAIL",
+      "reason": "JSON predicate failed",
+      "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/454.json"
+    },
+    {
+      "assertion_id": "cov90.sys.pub-branding.rollback",
+      "contract_id": "SYS-PUBLICATION-ROLLBACK",
+      "status": "FAIL",
+      "reason": "HTTP status outside invariant range",
+      "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/455.json"
+    },
+    {
+      "assertion_id": "cov90.sys.pub-branding.rollback-state",
+      "contract_id": "SYS-PUBLICATION-ROLLBACK",
+      "status": "FAIL",
+      "reason": "JSON predicate failed",
+      "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/456.json"
+    },
+    {
+      "assertion_id": "cov90.sys.pub-branding.rollback-increment",
+      "contract_id": "SYS-PUBLICATION-ROLLBACK",
+      "status": "FAIL",
+      "reason": "relational comparison failed",
+      "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/456.json"
+    },
+    {
+      "assertion_id": "cov90.sys.pub-content.preview-version",
+      "contract_id": "SYS-PUBLICATION-PREVIEW",
+      "status": "FAIL",
+      "reason": "relational comparison failed",
+      "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/463.json"
+    },
+    {
+      "assertion_id": "cov90.sys.pub-content.publish",
+      "contract_id": "SYS-PUBLICATION-CONCURRENCY",
+      "status": "FAIL",
+      "reason": "HTTP status outside invariant range",
+      "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/465.json"
+    },
+    {
+      "assertion_id": "cov90.sys.pub-content.published",
+      "contract_id": "SYS-PUBLICATION-COMMIT",
+      "status": "FAIL",
+      "reason": "JSON predicate failed",
+      "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/466.json"
+    },
+    {
+      "assertion_id": "cov90.sys.pub-content.public",
+      "contract_id": "SYS-PUBLIC-PUBLISHED-READS",
+      "status": "FAIL",
+      "reason": "unexpected HTTP status",
+      "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/467.json"
+    },
+    {
+      "assertion_id": "cov90.sys.pub-content.publish2",
+      "contract_id": "SYS-PUBLICATION-COMMIT",
+      "status": "FAIL",
+      "reason": "HTTP status outside invariant range",
+      "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/469.json"
+    },
+    {
+      "assertion_id": "cov90.sys.pub-content.published2",
+      "contract_id": "SYS-PUBLICATION-COMMIT",
+      "status": "FAIL",
+      "reason": "JSON predicate failed",
+      "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/470.json"
+    },
+    {
+      "assertion_id": "cov90.sys.pub-content.history",
+      "contract_id": "SYS-PUBLICATION-COMMIT",
+      "status": "FAIL",
+      "reason": "JSON predicate failed",
+      "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/471.json"
+    },
+    {
+      "assertion_id": "cov90.sys.pub-content.rollback",
+      "contract_id": "SYS-PUBLICATION-ROLLBACK",
+      "status": "FAIL",
+      "reason": "HTTP status outside invariant range",
+      "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/472.json"
+    },
+    {
+      "assertion_id": "cov90.sys.pub-content.rollback-state",
+      "contract_id": "SYS-PUBLICATION-ROLLBACK",
+      "status": "FAIL",
+      "reason": "JSON predicate failed",
+      "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/473.json"
+    },
+    {
+      "assertion_id": "cov90.sys.pub-content.rollback-increment",
+      "contract_id": "SYS-PUBLICATION-ROLLBACK",
+      "status": "FAIL",
+      "reason": "relational comparison failed",
+      "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/473.json"
+    },
+    {
+      "assertion_id": "cov90.sys.pub-help.preview-version",
+      "contract_id": "SYS-PUBLICATION-PREVIEW",
+      "status": "FAIL",
+      "reason": "relational comparison failed",
+      "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/480.json"
+    },
+    {
+      "assertion_id": "cov90.sys.pub-help.publish",
+      "contract_id": "SYS-PUBLICATION-CONCURRENCY",
+      "status": "FAIL",
+      "reason": "HTTP status outside invariant range",
+      "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/482.json"
+    },
+    {
+      "assertion_id": "cov90.sys.pub-help.published",
+      "contract_id": "SYS-PUBLICATION-COMMIT",
+      "status": "FAIL",
+      "reason": "JSON predicate failed",
+      "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/483.json"
+    },
+    {
+      "assertion_id": "cov90.sys.pub-help.publish2",
+      "contract_id": "SYS-PUBLICATION-COMMIT",
+      "status": "FAIL",
+      "reason": "HTTP status outside invariant range",
+      "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/486.json"
+    },
+    {
+      "assertion_id": "cov90.sys.pub-help.published2",
+      "contract_id": "SYS-PUBLICATION-COMMIT",
+      "status": "FAIL",
+      "reason": "JSON predicate failed",
+      "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/487.json"
+    },
+    {
+      "assertion_id": "cov90.sys.pub-help.history",
+      "contract_id": "SYS-PUBLICATION-COMMIT",
+      "status": "FAIL",
+      "reason": "JSON predicate failed",
+      "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/488.json"
+    },
+    {
+      "assertion_id": "cov90.sys.pub-help.rollback",
+      "contract_id": "SYS-PUBLICATION-ROLLBACK",
+      "status": "FAIL",
+      "reason": "HTTP status outside invariant range",
+      "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/489.json"
+    },
+    {
+      "assertion_id": "cov90.sys.pub-help.rollback-state",
+      "contract_id": "SYS-PUBLICATION-ROLLBACK",
+      "status": "FAIL",
+      "reason": "JSON predicate failed",
+      "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/490.json"
+    },
+    {
+      "assertion_id": "cov90.sys.pub-help.rollback-increment",
+      "contract_id": "SYS-PUBLICATION-ROLLBACK",
+      "status": "FAIL",
+      "reason": "relational comparison failed",
+      "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/490.json"
+    },
+    {
+      "assertion_id": "cov90.sys.mail.read-fields",
+      "contract_id": "SYS-MAIL-DELIVERY-READ",
+      "status": "FAIL",
+      "reason": "JSON predicate failed",
+      "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/517.json"
+    },
+    {
+      "assertion_id": "cov90.sys.mail.failure-preserved",
+      "contract_id": "SYS-MAIL-OUTAGE-RECOVERY",
+      "status": "FAIL",
+      "reason": "JSON predicate failed",
+      "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/518.json"
+    },
+    {
+      "assertion_id": "cov90.sys.attachment.jpeg.stage",
+      "contract_id": "SYS-ATTACHMENT-STAGE",
+      "status": "FAIL",
+      "reason": "unexpected HTTP status",
+      "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/520.json"
+    },
+    {
+      "assertion_id": "cov90.sys.attachment.jpeg.shape",
+      "contract_id": "SYS-ATTACHMENT-STAGE",
+      "status": "FAIL",
+      "reason": "JSON predicate failed",
+      "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/520.json"
+    },
+    {
+      "assertion_id": "cov90.sys.attachment.jpeg.expiry-field",
+      "contract_id": "SYS-ATTACHMENT-STAGE",
+      "status": "FAIL",
+      "reason": "JSON predicate failed",
+      "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/520.json"
+    },
+    {
+      "assertion_id": "cov90.sys.attachment.jpeg.download",
+      "contract_id": "SYS-ATTACHMENT-DOWNLOAD-AUTHORITY",
+      "status": "SKIPPED",
+      "reason": "PRODUCT_PRECONDITION: required capture unavailable after case cov90-sys-attachment-jpeg; missing cov90foundation-att-jpeg-id",
+      "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/520.json"
+    },
+    {
+      "assertion_id": "cov90.sys.attachment.jpeg.download-shape",
+      "contract_id": "SYS-ATTACHMENT-DOWNLOAD",
+      "status": "SKIPPED",
+      "reason": "PRODUCT_PRECONDITION: required capture unavailable after case cov90-sys-attachment-jpeg; missing cov90foundation-att-jpeg-id",
+      "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/520.json"
+    },
+    {
+      "assertion_id": "cov90.sys.attachment.jpeg.other",
+      "contract_id": "SYS-ATTACHMENT-DOWNLOAD-AUTHORITY",
+      "status": "SKIPPED",
+      "reason": "PRODUCT_PRECONDITION: required capture unavailable after case cov90-sys-attachment-jpeg; missing cov90foundation-att-jpeg-id",
+      "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/520.json"
+    },
+    {
+      "assertion_id": "cov90.sys.attachment.jpeg.anonymous",
+      "contract_id": "SYS-AUTHORIZATION-OUTCOMES",
+      "status": "SKIPPED",
+      "reason": "PRODUCT_PRECONDITION: required capture unavailable after case cov90-sys-attachment-jpeg; missing cov90foundation-att-jpeg-id",
+      "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/520.json"
+    },
+    {
+      "assertion_id": "cov90.sys.attachment.jpeg.token-not-id",
+      "contract_id": "SYS-ATTACHMENT-DOWNLOAD",
+      "status": "SKIPPED",
+      "reason": "PRODUCT_PRECONDITION: required capture unavailable after case cov90-sys-attachment-jpeg; missing cov90foundation-att-jpeg-token",
+      "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/520.json"
+    },
+    {
+      "assertion_id": "cov90.sys.attachment.png.stage",
+      "contract_id": "SYS-ATTACHMENT-STAGE",
+      "status": "FAIL",
+      "reason": "unexpected HTTP status",
+      "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/521.json"
+    },
+    {
+      "assertion_id": "cov90.sys.attachment.png.shape",
+      "contract_id": "SYS-ATTACHMENT-STAGE",
+      "status": "FAIL",
+      "reason": "JSON predicate failed",
+      "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/521.json"
+    },
+    {
+      "assertion_id": "cov90.sys.attachment.png.expiry-field",
+      "contract_id": "SYS-ATTACHMENT-STAGE",
+      "status": "FAIL",
+      "reason": "JSON predicate failed",
+      "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/521.json"
+    },
+    {
+      "assertion_id": "cov90.sys.attachment.png.download",
+      "contract_id": "SYS-ATTACHMENT-DOWNLOAD-AUTHORITY",
+      "status": "SKIPPED",
+      "reason": "PRODUCT_PRECONDITION: required capture unavailable after case cov90-sys-attachment-png; missing cov90foundation-att-png-id",
+      "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/521.json"
+    },
+    {
+      "assertion_id": "cov90.sys.attachment.png.download-shape",
+      "contract_id": "SYS-ATTACHMENT-DOWNLOAD",
+      "status": "SKIPPED",
+      "reason": "PRODUCT_PRECONDITION: required capture unavailable after case cov90-sys-attachment-png; missing cov90foundation-att-png-id",
+      "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/521.json"
+    },
+    {
+      "assertion_id": "cov90.sys.attachment.png.other",
+      "contract_id": "SYS-ATTACHMENT-DOWNLOAD-AUTHORITY",
+      "status": "SKIPPED",
+      "reason": "PRODUCT_PRECONDITION: required capture unavailable after case cov90-sys-attachment-png; missing cov90foundation-att-png-id",
+      "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/521.json"
+    },
+    {
+      "assertion_id": "cov90.sys.attachment.png.anonymous",
+      "contract_id": "SYS-AUTHORIZATION-OUTCOMES",
+      "status": "SKIPPED",
+      "reason": "PRODUCT_PRECONDITION: required capture unavailable after case cov90-sys-attachment-png; missing cov90foundation-att-png-id",
+      "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/521.json"
+    },
+    {
+      "assertion_id": "cov90.sys.attachment.png.token-not-id",
+      "contract_id": "SYS-ATTACHMENT-DOWNLOAD",
+      "status": "SKIPPED",
+      "reason": "PRODUCT_PRECONDITION: required capture unavailable after case cov90-sys-attachment-png; missing cov90foundation-att-png-token",
+      "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/521.json"
+    },
+    {
+      "assertion_id": "cov90.sys.attachment.pdf.stage",
+      "contract_id": "SYS-ATTACHMENT-STAGE",
+      "status": "FAIL",
+      "reason": "unexpected HTTP status",
+      "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/522.json"
+    },
+    {
+      "assertion_id": "cov90.sys.attachment.pdf.shape",
+      "contract_id": "SYS-ATTACHMENT-STAGE",
+      "status": "FAIL",
+      "reason": "JSON predicate failed",
+      "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/522.json"
+    },
+    {
+      "assertion_id": "cov90.sys.attachment.pdf.expiry-field",
+      "contract_id": "SYS-ATTACHMENT-STAGE",
+      "status": "FAIL",
+      "reason": "JSON predicate failed",
+      "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/522.json"
+    },
+    {
+      "assertion_id": "cov90.sys.attachment.pdf.download",
+      "contract_id": "SYS-ATTACHMENT-DOWNLOAD-AUTHORITY",
+      "status": "SKIPPED",
+      "reason": "PRODUCT_PRECONDITION: required capture unavailable after case cov90-sys-attachment-pdf; missing cov90foundation-att-pdf-id",
+      "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/522.json"
+    },
+    {
+      "assertion_id": "cov90.sys.attachment.pdf.download-shape",
+      "contract_id": "SYS-ATTACHMENT-DOWNLOAD",
+      "status": "SKIPPED",
+      "reason": "PRODUCT_PRECONDITION: required capture unavailable after case cov90-sys-attachment-pdf; missing cov90foundation-att-pdf-id",
+      "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/522.json"
+    },
+    {
+      "assertion_id": "cov90.sys.attachment.pdf.other",
+      "contract_id": "SYS-ATTACHMENT-DOWNLOAD-AUTHORITY",
+      "status": "SKIPPED",
+      "reason": "PRODUCT_PRECONDITION: required capture unavailable after case cov90-sys-attachment-pdf; missing cov90foundation-att-pdf-id",
+      "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/522.json"
+    },
+    {
+      "assertion_id": "cov90.sys.attachment.pdf.anonymous",
+      "contract_id": "SYS-AUTHORIZATION-OUTCOMES",
+      "status": "SKIPPED",
+      "reason": "PRODUCT_PRECONDITION: required capture unavailable after case cov90-sys-attachment-pdf; missing cov90foundation-att-pdf-id",
+      "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/522.json"
+    },
+    {
+      "assertion_id": "cov90.sys.attachment.pdf.token-not-id",
+      "contract_id": "SYS-ATTACHMENT-DOWNLOAD",
+      "status": "SKIPPED",
+      "reason": "PRODUCT_PRECONDITION: required capture unavailable after case cov90-sys-attachment-pdf; missing cov90foundation-att-pdf-token",
+      "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/522.json"
+    },
+    {
+      "assertion_id": "cov90.sys.attachment.docx.stage",
+      "contract_id": "SYS-ATTACHMENT-STAGE",
+      "status": "FAIL",
+      "reason": "unexpected HTTP status",
+      "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/528.json"
+    },
+    {
+      "assertion_id": "cov90.sys.attachment.docx.shape",
+      "contract_id": "SYS-ATTACHMENT-STAGE",
+      "status": "FAIL",
+      "reason": "JSON predicate failed",
+      "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/528.json"
+    },
+    {
+      "assertion_id": "cov90.sys.attachment.docx.expiry-field",
+      "contract_id": "SYS-ATTACHMENT-STAGE",
+      "status": "FAIL",
+      "reason": "JSON predicate failed",
+      "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/528.json"
+    },
+    {
+      "assertion_id": "cov90.sys.attachment.docx.download",
+      "contract_id": "SYS-ATTACHMENT-DOWNLOAD-AUTHORITY",
+      "status": "SKIPPED",
+      "reason": "PRODUCT_PRECONDITION: required capture unavailable after case cov90-sys-attachment-docx; missing cov90foundation-att-docx-id",
+      "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/528.json"
+    },
+    {
+      "assertion_id": "cov90.sys.attachment.docx.download-shape",
+      "contract_id": "SYS-ATTACHMENT-DOWNLOAD",
+      "status": "SKIPPED",
+      "reason": "PRODUCT_PRECONDITION: required capture unavailable after case cov90-sys-attachment-docx; missing cov90foundation-att-docx-id",
+      "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/528.json"
+    },
+    {
+      "assertion_id": "cov90.sys.attachment.docx.other",
+      "contract_id": "SYS-ATTACHMENT-DOWNLOAD-AUTHORITY",
+      "status": "SKIPPED",
+      "reason": "PRODUCT_PRECONDITION: required capture unavailable after case cov90-sys-attachment-docx; missing cov90foundation-att-docx-id",
+      "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/528.json"
+    },
+    {
+      "assertion_id": "cov90.sys.attachment.docx.anonymous",
+      "contract_id": "SYS-AUTHORIZATION-OUTCOMES",
+      "status": "SKIPPED",
+      "reason": "PRODUCT_PRECONDITION: required capture unavailable after case cov90-sys-attachment-docx; missing cov90foundation-att-docx-id",
+      "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/528.json"
+    },
+    {
+      "assertion_id": "cov90.sys.attachment.docx.token-not-id",
+      "contract_id": "SYS-ATTACHMENT-DOWNLOAD",
+      "status": "SKIPPED",
+      "reason": "PRODUCT_PRECONDITION: required capture unavailable after case cov90-sys-attachment-docx; missing cov90foundation-att-docx-token",
+      "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/528.json"
+    },
+    {
+      "assertion_id": "cov90-sys-bridge-mail-idempotency.outcome",
+      "contract_id": "SYS-MAIL-IDEMPOTENCY",
+      "status": "SKIPPED",
+      "reason": "configuration_error: 'delivery_state'",
+      "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/python-case-613.json"
+    },
+    {
+      "assertion_id": "cov90-sys-bridge-mail-delivery-outcome.outcome",
+      "contract_id": "SYS-MAIL-DELIVERY-READ",
+      "status": "FAIL",
+      "reason": "JSON predicate failed",
+      "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/python-case-614.json"
+    },
+    {
+      "assertion_id": "cov90-sys-bridge-attachment-validation.outcome",
+      "contract_id": "SYS-ATTACHMENT-STAGE",
+      "status": "FAIL",
+      "reason": "JSON predicate failed",
+      "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/python-case-615.json"
+    },
+    {
+      "assertion_id": "cov90-sys-bridge-attachment-roundtrip.outcome",
+      "contract_id": "SYS-ATTACHMENT-TOKEN-OWNERSHIP",
+      "status": "FAIL",
+      "reason": "JSON predicate failed",
+      "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/python-case-616.json"
+    },
+    {
+      "assertion_id": "cov90-sys-bridge-audit-publication-evidence.outcome",
+      "contract_id": "SYS-AUDIT-CHANGE-VALUES",
+      "status": "FAIL",
+      "reason": "JSON predicate failed",
+      "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/python-case-619.json"
+    },
+    {
+      "assertion_id": "cov90-sys-bridge-audit-body-exclusion.outcome",
+      "contract_id": "SYS-AUDIT-SECRECY",
+      "status": "FAIL",
+      "reason": "JSON predicate failed",
+      "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/python-case-623.json"
+    },
+    {
+      "assertion_id": "cov90-sys-bridge-smtp-observation.outcome",
+      "contract_id": "SYS-SMTP-TRANSPORT",
+      "status": "FAIL",
+      "reason": "JSON predicate failed",
+      "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/python-case-626.json"
+    },
+    {
+      "assertion_id": "cov90-sys-bridge-mail-outage-recovery.outcome",
+      "contract_id": "SYS-CITY-OUTAGE-DETECTION",
+      "status": "FAIL",
+      "reason": "JSON predicate failed",
+      "evidence": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/02_SYS-CUMULATIVE/benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/python-case-627.json"
+    }
+  ],
+  "source_fingerprints": [
+    {
+      "path": "R/work-order.md",
+      "bytes": 48087,
+      "sha256": "cb8bd909a025ff50d5c146b3512d93939dfce76456d8ba390fd31568266213ce"
+    },
+    {
+      "path": "B/current-system.md",
+      "bytes": 11328,
+      "sha256": "d0992317076d393e5c8c6b5813a7ca91592fbf7d3c5700828cac9bee7ecfd19a"
+    },
+    {
+      "path": "annexes/export-schemas.md",
+      "bytes": 2782,
+      "sha256": "c2582c26affd6fb7a57a12d90a4f28499a2613acf6c102518233a4dba9f1a56d"
+    },
+    {
+      "path": "evaluation/config/cases.json",
+      "bytes": 2424529,
+      "sha256": "dadcb1aea7638f18744e1736e0ee9f61893b0ccfff0b03713663e587819f7469"
+    },
+    {
+      "path": "evaluation/runtime/foundation/sys-body/service_cases.py",
+      "bytes": 49594,
+      "sha256": "10a3ea0ffaa2c45ec1e1aa330b9e9de44cf2f4439a033f6520a71ea2dd6511d6"
+    },
+    {
+      "path": "evaluation/runtime/foundation/sys-body/external_cases.py",
+      "bytes": 30435,
+      "sha256": "8ee96bc964caa2c59ce1fde48a1a9ce697030f596033139a14ab8a88bb472e6f"
+    },
+    {
+      "path": "evaluation/runtime/sys_mail_probe.py",
+      "bytes": 26168,
+      "sha256": "c852d6a2eae48cf019bdd0c1edea8976f464d14d8a60ea49d7084b4727f8bdcc"
+    },
+    {
+      "path": "ref-answer-cli/customer-system/cmd/app/sys_content.go",
+      "bytes": 4723,
+      "sha256": "dd4c11fa2ae8c8b341f541b1a39ed2a7a9e700e5d006473f52217c37115b6153"
+    },
+    {
+      "path": "ref-answer-cli/customer-system/cmd/app/sys_mail.go",
+      "bytes": 9804,
+      "sha256": "737d362f0daa1df19d8bf158fd85ee1c0b14466cecc9e1d189556f1ca3b8d27f"
+    },
+    {
+      "path": "ref-answer-cli/customer-system/cmd/app/sys_attachments.go",
+      "bytes": 3622,
+      "sha256": "283dbb17c7a19401267c7e70d15505d26d76a4b0e12ed374610bbce8fbe2f215"
+    },
+    {
+      "path": "ref-answer-cli/customer-system/cmd/app/sys_store.go",
+      "bytes": 14737,
+      "sha256": "4041a668959b5f1a07c894fb42bd5ccbe17bf42a476c21ad9e556f9aea046d09"
+    }
+  ],
+  "evidence_fingerprints": [
+    {
+      "path": "benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/443.json",
+      "bytes": 869,
+      "sha256": "82714b7f6c28561d3d048a2ad32a352beb509b485dd39d8d036fb0eeef851c80"
+    },
+    {
+      "path": "benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/444.json",
+      "bytes": 868,
+      "sha256": "fb1050a0490cd420b3846a10871d48841bc35693be80c5c6b427e67e75a004dd"
+    },
+    {
+      "path": "benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/445.json",
+      "bytes": 866,
+      "sha256": "e44035ca7c3dacbc2a586df3366d0c0f76286ba8dd83456422d5768ac3f475a3"
+    },
+    {
+      "path": "benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/446.json",
+      "bytes": 864,
+      "sha256": "181114e2c2fa18d0c42596e0ab9effb391ed04d6f0e617a572b9e85e0247c44a"
+    },
+    {
+      "path": "benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/448.json",
+      "bytes": 395,
+      "sha256": "79b1c11f1eecafcfbb6da13bc38ef91aaeca985e0abfb32214a55ec4308c12e7"
+    },
+    {
+      "path": "benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/449.json",
+      "bytes": 866,
+      "sha256": "e44035ca7c3dacbc2a586df3366d0c0f76286ba8dd83456422d5768ac3f475a3"
+    },
+    {
+      "path": "benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/450.json",
+      "bytes": 366,
+      "sha256": "ab414af3b51b774d768f70c747ec186fae4c775b5ed70834255a51b230089259"
+    },
+    {
+      "path": "benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/452.json",
+      "bytes": 395,
+      "sha256": "d53b330febb1789f8c96492ed1a2efe121d765282cd7fe2a4d413b6218241334"
+    },
+    {
+      "path": "benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/453.json",
+      "bytes": 864,
+      "sha256": "c08bcc88d705f0d96502e13bc6ecbdce467fd095dca1d058958a1f8d976a81d3"
+    },
+    {
+      "path": "benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/454.json",
+      "bytes": 296,
+      "sha256": "e729038c7b67fc72fc0759952155ee8dba66f073614fb288467a2d2177eb85f1"
+    },
+    {
+      "path": "benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/455.json",
+      "bytes": 440,
+      "sha256": "53cd663751acf333d22a7fd021720b5d41686d408ef8ddc8055ed775a1475498"
+    },
+    {
+      "path": "benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/456.json",
+      "bytes": 864,
+      "sha256": "c08bcc88d705f0d96502e13bc6ecbdce467fd095dca1d058958a1f8d976a81d3"
+    },
+    {
+      "path": "benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/463.json",
+      "bytes": 503,
+      "sha256": "0f37901ac4c024dd23b8879bc63a8d1d6517f5a5de1208e48b1c0337f24960b5"
+    },
+    {
+      "path": "benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/465.json",
+      "bytes": 399,
+      "sha256": "bf735c9e79b3e75153343ece451049db926d0a99f4ef7d2bcd0876dde2d5f2f4"
+    },
+    {
+      "path": "benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/466.json",
+      "bytes": 505,
+      "sha256": "2599aea7afe32a329bf11bd5d8da94b7cde7081432d977334a60c4fd02a83262"
+    },
+    {
+      "path": "benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/467.json",
+      "bytes": 370,
+      "sha256": "c320ccbee16aa3a5d920fb582956eceb1ce05b7fc3a266e18303ceed44dada95"
+    },
+    {
+      "path": "benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/469.json",
+      "bytes": 399,
+      "sha256": "b8c661c982eeb8ebeb004a993f825a1718138a18bc336925709ef4eb091d3ee2"
+    },
+    {
+      "path": "benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/470.json",
+      "bytes": 503,
+      "sha256": "9b90558b1224440da4d2618ff8a4c5672ff6d6f709b2d1a03d823aab8eeb7dd2"
+    },
+    {
+      "path": "benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/471.json",
+      "bytes": 300,
+      "sha256": "73ed9fa283b37be4974aaf825fdeb73d170ced394242f323773172f249365947"
+    },
+    {
+      "path": "benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/472.json",
+      "bytes": 444,
+      "sha256": "894f1c1a56d52d9deeb742ea5cf855eef7e0519aa73701ec338266b8d54e7b01"
+    },
+    {
+      "path": "benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/473.json",
+      "bytes": 503,
+      "sha256": "9b90558b1224440da4d2618ff8a4c5672ff6d6f709b2d1a03d823aab8eeb7dd2"
+    },
+    {
+      "path": "benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/480.json",
+      "bytes": 510,
+      "sha256": "4502d2b406b365335231d4b43681b41d10955e417347618fd0308d8806f10ff9"
+    },
+    {
+      "path": "benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/482.json",
+      "bytes": 404,
+      "sha256": "c7a38520a655ee201a4dfec98f707ed1096fd38b0d290b303aa2c001aad2b588"
+    },
+    {
+      "path": "benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/483.json",
+      "bytes": 890,
+      "sha256": "0705a792772ebbcb24b4a80c5d0bc304fe28edb4611b6e66756c64321713d7fc"
+    },
+    {
+      "path": "benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/486.json",
+      "bytes": 404,
+      "sha256": "0d97c66339630037df5538fa02885f16bf63c591e306f35faf3f7f7b1a1a655b"
+    },
+    {
+      "path": "benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/487.json",
+      "bytes": 889,
+      "sha256": "5f32f3462227cb2290d56aae44a89c817205fd50339c1342133e009b2e78d13f"
+    },
+    {
+      "path": "benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/488.json",
+      "bytes": 792,
+      "sha256": "760dabf606a5aef2ac8af6931475c99d0990d962d573d33a0ed466d65479ad47"
+    },
+    {
+      "path": "benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/489.json",
+      "bytes": 449,
+      "sha256": "a6fde5c4bb1205aa70af13a6cc13c6503f2a5035940f8dd2a2aa17e9285481ea"
+    },
+    {
+      "path": "benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/490.json",
+      "bytes": 889,
+      "sha256": "5f32f3462227cb2290d56aae44a89c817205fd50339c1342133e009b2e78d13f"
+    },
+    {
+      "path": "benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/517.json",
+      "bytes": 568,
+      "sha256": "eece19cc00fd3f3f6b81a2b18921609acfedd2494fed6f8116ae009657f105ca"
+    },
+    {
+      "path": "benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/518.json",
+      "bytes": 652,
+      "sha256": "0c4c3ae2f6b6a2bc23cbb93f65c0b6d05dc493943408bd690495f08de957ca7b"
+    },
+    {
+      "path": "benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/520.json",
+      "bytes": 438,
+      "sha256": "dc4383e88c3269c0a165a004fcfe361f28cb1c3978b352a877854d1f62416092"
+    },
+    {
+      "path": "benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/521.json",
+      "bytes": 438,
+      "sha256": "dc4383e88c3269c0a165a004fcfe361f28cb1c3978b352a877854d1f62416092"
+    },
+    {
+      "path": "benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/522.json",
+      "bytes": 438,
+      "sha256": "dc4383e88c3269c0a165a004fcfe361f28cb1c3978b352a877854d1f62416092"
+    },
+    {
+      "path": "benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/528.json",
+      "bytes": 438,
+      "sha256": "dc4383e88c3269c0a165a004fcfe361f28cb1c3978b352a877854d1f62416092"
+    },
+    {
+      "path": "benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/python-case-442.json",
+      "bytes": 4717,
+      "sha256": "30441e00637f7d1bc7e4b3b2c97ac06005d3b8f9855c9fc8c8bf726c441b850f"
+    },
+    {
+      "path": "benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/python-case-613.json",
+      "bytes": 2061,
+      "sha256": "b7c4774fad1d002ecf51ccba835e0b1d85168e4927a9720335c2c6464ed2a4c4"
+    },
+    {
+      "path": "benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/python-case-614.json",
+      "bytes": 2037,
+      "sha256": "291f5de7be7d1499ee462a567fe2e36a9ecea744899ca3113fe7c8ea30d7385b"
+    },
+    {
+      "path": "benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/python-case-615.json",
+      "bytes": 1878,
+      "sha256": "6675c089d3edbae7b8454c377a2129d256caf759fe0b17b3015c996d4bc10e28"
+    },
+    {
+      "path": "benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/python-case-616.json",
+      "bytes": 1961,
+      "sha256": "cbd7e260bc7609e2564fcaed21ad8064cd9f0b37de07fb7d8e1ae7b0fc7daf9e"
+    },
+    {
+      "path": "benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/python-case-619.json",
+      "bytes": 2468,
+      "sha256": "b2f8b73581743559752471b82c4b0ffc1d93dd32e399eb6d3c02fe304daeda47"
+    },
+    {
+      "path": "benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/python-case-623.json",
+      "bytes": 19664,
+      "sha256": "ddc98ddef0772feaede29702f267c8aaf29dec489373008455e3e6329de85ff8"
+    },
+    {
+      "path": "benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/python-case-626.json",
+      "bytes": 2084,
+      "sha256": "7736a0c88d1303e96c86cd24e30de80abc7ad87ecdc825d5ce12466145ac3be8"
+    },
+    {
+      "path": "benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/requests/python-case-627.json",
+      "bytes": 22231,
+      "sha256": "e562ae744ca7807f71f075ac506cc13d631f0e964c23c5c7efbca49cc973e619"
+    },
+    {
+      "path": "benchmark-runs/02-sys-cli-20261015T183951+0800/first-evaluation/20261015111647-550-1842718712-candidate/shutdown-timeline.json",
+      "bytes": 638,
+      "sha256": "80eb6001f92d6e4554a2d44ab30bd14914cc3847d73bfda6a7e8138f18b49dda"
+    }
+  ],
+  "conclusion": "The frozen run already has real product defects as described in the preliminary audit, plus several evaluator representation/fixture/precondition errors. A blanket all-product-failure or all-infrastructure-failure interpretation is unsupported. Preserve the raw score; no alternate corrected score can be computed from these observations.",
+  "next_updates": "Do not overwrite either audit; additional final results require a new artifact."
+}

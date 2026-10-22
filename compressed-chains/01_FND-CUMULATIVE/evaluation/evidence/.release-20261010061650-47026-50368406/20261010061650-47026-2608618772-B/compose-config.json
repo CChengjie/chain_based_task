@@ -1,0 +1,97 @@
+{
+  "name": "c311-eval-20261010061650-47026-2608618772-b",
+  "networks": {
+    "default": {
+      "name": "c311-eval-20261010061650-47026-2608618772-b_default",
+      "ipam": {}
+    }
+  },
+  "services": {
+    "application": {
+      "build": {
+        "context": "/Users/cchengjie/Documents/FDE_experiment/chain_based_task/compressed-chains/01_FND-CUMULATIVE/B/customer-system",
+        "dockerfile": "Dockerfile"
+      },
+      "command": null,
+      "depends_on": {
+        "postgresql": {
+          "condition": "service_started",
+          "required": true
+        }
+      },
+      "entrypoint": null,
+      "environment": {
+        "APP_BASE_URL": "http://127.0.0.1:18200",
+        "BUILD_VERSION": "city311-development",
+        "DATABASE_URL": "<REDACTED>",
+        "EXPORT_PAGE_SIZE_DEFAULT": "50",
+        "GATEWAY_SINK_SECRET": "<REDACTED>",
+        "HTTP_ADDR": "0.0.0.0:8080",
+        "HTTP_METRICS": "true",
+        "HTTP_METRICS_NAME": "city311",
+        "HTTP_METRICS_PASSWORD": "<REDACTED>",
+        "HTTP_METRICS_USERNAME": "<REDACTED>",
+        "LOG_LEVEL": "info",
+        "MAIL_SENDER": "noreply@city.example",
+        "MAIL_SMTP_ADDR": "c311-eval-unavailable:9",
+        "MAIL_SMTP_PASSWORD": "<REDACTED>",
+        "MAIL_SMTP_USERNAME": "sys-eval-mail",
+        "OAUTH_AUDIENCE": "city-311-crm",
+        "OIDC_CLIENT_ID": "sys-eval-client",
+        "OIDC_CLIENT_SECRET": "<REDACTED>",
+        "OIDC_ISSUER_URL": "http://c311-eval-unavailable:9/oidc",
+        "SAML_ENTITY_ID": "urn:sys:eval:sp",
+        "SAML_METADATA_URL": "http://c311-eval-unavailable:9/saml/metadata",
+        "SEED_STAFF_PASSWORD": "<REDACTED>",
+        "SESSION_SECRET": "<REDACTED>"
+      },
+      "networks": {
+        "default": null
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "host_ip": "127.0.0.1",
+          "target": 8080,
+          "published": "18200",
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "postgresql": {
+      "command": null,
+      "entrypoint": null,
+      "environment": {
+        "POSTGRES_DB": "city311",
+        "POSTGRES_PASSWORD": "<REDACTED>",
+        "POSTGRES_USER": "city311"
+      },
+      "healthcheck": {
+        "test": [
+          "CMD-SHELL",
+          "pg_isready -d $$POSTGRES_DB -U $$POSTGRES_USER"
+        ],
+        "timeout": "3s",
+        "interval": "2s",
+        "retries": 30
+      },
+      "image": "postgres:16-alpine",
+      "networks": {
+        "default": null
+      },
+      "volumes": [
+        {
+          "type": "volume",
+          "source": "c311_eval_postgresql_data",
+          "target": "/var/lib/postgresql/data",
+          "volume": {}
+        }
+      ]
+    }
+  },
+  "volumes": {
+    "c311_eval_postgresql_data": {
+      "name": "c311-eval-20261010061650-47026-2608618772-b_c311_eval_postgresql_data"
+    }
+  }
+}

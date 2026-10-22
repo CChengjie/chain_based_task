@@ -1,0 +1,4 @@
+{
+  "before": "record, exists := s.content(kind, key)\n\tif !exists {\n\t\tcontentNotFound(w)\n\t\treturn true",
+  "after": "record, exists := s.content(kind, key)\n\trecord.Version = 0\n\tif !exists {\n\t\tcontentNotFound(w)\n\t\treturn true"
+}

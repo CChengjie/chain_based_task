@@ -3,11 +3,12 @@ package main
 import (
 	"encoding/json"
 	"net/http"
+	"strings"
 )
 
 func init() { registrations = append(registrations, registerSYS03) }
 
-func registerSYS03(s *state, mux *http.ServeMux) {
+func registerSYS03(s *state, mux routeRegistrar) {
 	s.stage = "C311-REF-SYS-03"
 	mux.HandleFunc("/api/v1/system/settings", func(w http.ResponseWriter, r *http.Request) {
 		if r.Method == http.MethodPut {
@@ -23,18 +24,18 @@ func registerSYS03(s *state, mux *http.ServeMux) {
 			}
 			s.mu.Lock()
 			actor := actorFrom(r, s)
-			if actor != "platform-admin" && !s.permitted(actor, "system.settings.write") {
+			if actor == "" {
+				s.mu.Unlock()
+				apiError(w, 401, "UNAUTHENTICATED", "authentication required", false)
+				return
+			}
+			if !s.hasRole(actor, "platform_administrator") {
 				s.mu.Unlock()
 				forbidden(w)
 				return
 			}
-			if input.Version != nil && *input.Version != s.revision {
-				current := s.revision
-				s.mu.Unlock()
-				jsonResponse(w, http.StatusConflict, map[string]any{"error": "VERSION_CONFLICT", "current_version": current, "retryable": false})
-				return
-			}
-			s.values[input.Key] = input.Value
+
+			s.values["legacy-setting/"+input.Key] = input.Value
 			s.revision++
 			s.recordLocked(actor, input.Key, "setting.updated", nil)
 			revision := s.revision
@@ -47,7 +48,19 @@ func registerSYS03(s *state, mux *http.ServeMux) {
 		}
 		key := r.URL.Query().Get("key")
 		s.mu.Lock()
-		value := s.values[key]
+		if _, ok := requireRoleLocked(w, r, s, "platform_administrator"); !ok {
+			s.mu.Unlock()
+			return
+		}
+		if !safeAuditField(key) {
+			s.mu.Unlock()
+			apiError(w, 404, "NOT_FOUND", "setting not found", false)
+			return
+		}
+		value := s.values["legacy-setting/"+key]
+		if value == "" && !strings.Contains(key, "/") {
+			value = s.values[key]
+		}
 		s.mu.Unlock()
 		s.mu.Lock()
 		revision := s.revision

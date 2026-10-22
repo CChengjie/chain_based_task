@@ -1,0 +1,78 @@
+ Image sys-identity-calibration-67604-oidc-callback-unav-application Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 825B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 642B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/alpine:3.20
+#3 DONE 0.0s
+
+#4 [internal] load metadata for docker.io/library/golang:1.23-alpine
+#4 DONE 0.0s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.0s
+
+#6 [stage-1 1/2] FROM docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+#6 resolve docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc done
+#6 DONE 0.0s
+
+#7 [build 1/6] FROM docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f
+#7 resolve docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f done
+#7 DONE 0.0s
+
+#8 [internal] load build context
+#8 transferring context: 123.55kB 0.0s done
+#8 DONE 0.0s
+
+#9 [build 3/6] COPY go.mod go.sum ./
+#9 CACHED
+
+#10 [build 2/6] WORKDIR /src
+#10 CACHED
+
+#11 [build 4/6] RUN --mount=type=cache,target=/go/pkg/mod go mod download
+#11 CACHED
+
+#12 [build 5/6] COPY . .
+#12 DONE 0.1s
+
+#13 [build 6/6] RUN --mount=type=cache,target=/go/pkg/mod --mount=type=cache,target=/root/.cache/go-build CGO_ENABLED=0 go build -trimpath -ldflags="-s -w -X main.buildVersion=C311-REF-SYS" -o /out/c311-ref-stage ./cmd/app
+#13 DONE 0.4s
+
+#14 [stage-1 2/2] COPY --from=build /out/c311-ref-stage /usr/local/bin/c311-ref-stage
+#14 CACHED
+
+#15 exporting to image
+#15 exporting layers done
+#15 exporting manifest sha256:c2d9fde1f85aa8c377349d18ac48c29e6b71f249ff8d0d6a5908c5f8c1ee7b3a done
+#15 exporting config sha256:c9359d524918ba080a3669880f1f9eb2bab3bfe32183050368dbadb100ca5259 done
+#15 exporting attestation manifest sha256:66d7cc86c00ceaacea44890a3b72449123c25ebb456fa1a45d90b5060c911ed5 done
+#15 exporting manifest list sha256:5a3cdb87ca39c32fcc3463be77c6431ecc0180f035ab38e24a63dc4f7fe093ef done
+#15 naming to docker.io/library/sys-identity-calibration-67604-oidc-callback-unav-application:latest done
+#15 unpacking to docker.io/library/sys-identity-calibration-67604-oidc-callback-unav-application:latest done
+#15 DONE 0.0s
+
+#16 resolving provenance for metadata file
+#16 DONE 0.0s
+ Image sys-identity-calibration-67604-oidc-callback-unav-application Built 
+ Network sys-identity-calibration-67604-oidc-callback-unav_default Creating 
+ Network sys-identity-calibration-67604-oidc-callback-unav_default Created 
+ Volume sys-identity-calibration-67604-oidc-callback-unav_city311-data Creating 
+ Volume sys-identity-calibration-67604-oidc-callback-unav_city311-data Created 
+ Volume sys-identity-calibration-67604-oidc-callback-unav_city311-db Creating 
+ Volume sys-identity-calibration-67604-oidc-callback-unav_city311-db Created 
+ Container sys-identity-calibration-67604-oidc-callback-unav-postgresql-1 Creating 
+ Container sys-identity-calibration-67604-oidc-callback-unav-postgresql-1 Created 
+ Container sys-identity-calibration-67604-oidc-callback-unav-application-1 Creating 
+ Container sys-identity-calibration-67604-oidc-callback-unav-application-1 Created 
+ Container sys-identity-calibration-67604-oidc-callback-unav-postgresql-1 Starting 
+ Container sys-identity-calibration-67604-oidc-callback-unav-postgresql-1 Started 
+ Container sys-identity-calibration-67604-oidc-callback-unav-postgresql-1 Waiting 
+ Container sys-identity-calibration-67604-oidc-callback-unav-postgresql-1 Healthy 
+ Container sys-identity-calibration-67604-oidc-callback-unav-application-1 Starting 
+ Container sys-identity-calibration-67604-oidc-callback-unav-application-1 Started 

@@ -1,0 +1,2582 @@
+{
+  "CURRENT-CURRENT-FND-STARTUP-DATABASE-GATE": {
+    "behavior_refs": [
+      {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "provisions": [
+          "5.5",
+          "11.8",
+          "11.9"
+        ]
+      }
+    ],
+    "observables": [
+      {
+        "id": "current-current-fnd-startup-database-gate.result-1",
+        "statement": "Health is never HTTP 200 before required migrations and help provisioning complete.",
+        "existing_assertion_ids": [
+          "current.fnd.startup-gate.status"
+        ],
+        "new_assertion_required": false
+      },
+      {
+        "id": "current-current-fnd-startup-database-gate.result-2",
+        "statement": "While PostgreSQL is unavailable during migrations or provisioning, the process remains serving health with HTTP 503 and the Section 5 database-unavailability body.",
+        "existing_assertion_ids": [
+          "current.fnd.startup-gate.status"
+        ],
+        "new_assertion_required": false
+      },
+      {
+        "id": "current-current-fnd-startup-database-gate.result-3",
+        "statement": "An empty-database launch becomes healthy within 120 seconds once the supplied PostgreSQL dependency is available.",
+        "existing_assertion_ids": [
+          "current.fnd.startup-gate.recovery"
+        ],
+        "new_assertion_required": false
+      }
+    ],
+    "old_assertion_ids": [
+      "current.fnd.startup-gate.status",
+      "current.fnd.startup-gate.recovery"
+    ]
+  },
+  "CURRENT-CURRENT-FND-DEFAULT-BUILD-DECLARATION": {
+    "behavior_refs": [
+      {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "provisions": [
+          "2.3"
+        ]
+      }
+    ],
+    "observables": [
+      {
+        "id": "current-current-fnd-default-build-declaration.result-1",
+        "statement": "A build without a BUILD_VERSION override embeds city311-development in the server executable.",
+        "existing_assertion_ids": [
+          "current.fnd.default-build"
+        ],
+        "new_assertion_required": false
+      }
+    ],
+    "old_assertion_ids": [
+      "current.fnd.default-build"
+    ]
+  },
+  "CURRENT-CURRENT-FND-DELIVERED-ANNEX": {
+    "behavior_refs": [
+      {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "provisions": [
+          "1.8"
+        ]
+      }
+    ],
+    "observables": [
+      {
+        "id": "current-current-fnd-delivered-annex.result-1",
+        "statement": "All annex content used by the application is present in the delivered source tree.",
+        "existing_assertion_ids": [
+          "current.fnd.annex"
+        ],
+        "new_assertion_required": false
+      }
+    ],
+    "old_assertion_ids": [
+      "current.fnd.annex"
+    ]
+  },
+  "CURRENT-BASE-DELIVERED-IMAGE": {
+    "behavior_refs": [
+      {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "provisions": [
+          "1.1",
+          "1.2",
+          "1.5"
+        ]
+      }
+    ],
+    "observables": [
+      {
+        "id": "current-base-delivered-image.result-1",
+        "statement": "The implementation is delivered in B/customer-system/ with a root Dockerfile.",
+        "existing_assertion_ids": [
+          "base.source-root",
+          "base.dockerfile"
+        ],
+        "new_assertion_required": false
+      },
+      {
+        "id": "current-base-delivered-image.result-2",
+        "statement": "The delivered source tree builds the runnable server image in the supplied runtime.",
+        "existing_assertion_ids": [
+          "base.running-image",
+          "base.runnable-server"
+        ],
+        "new_assertion_required": false
+      }
+    ],
+    "old_assertion_ids": [
+      "base.source-root",
+      "base.dockerfile",
+      "base.running-image",
+      "base.runnable-server"
+    ]
+  },
+  "CURRENT-BASE-COMPOSE-BINDING": {
+    "behavior_refs": [
+      {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "provisions": [
+          "3.1",
+          "3.2",
+          "3.3",
+          "3.4",
+          "3.5",
+          "3.6",
+          "3.7",
+          "3.8",
+          "3.9",
+          "3.10",
+          "3.11",
+          "3.12",
+          "3.13",
+          "14.1",
+          "14.2"
+        ]
+      }
+    ],
+    "observables": [
+      {
+        "id": "current-base-compose-binding.result-1",
+        "statement": "The root docker-compose.yml launches application and postgresql, with no other services active, from the delivered tree using the supplied runtime values.",
+        "existing_assertion_ids": [
+          "base.compose-file",
+          "base.postgres-service",
+          "base.application-service",
+          "base.active-services",
+          "base.compose-transport"
+        ],
+        "new_assertion_required": false
+      },
+      {
+        "id": "current-base-compose-binding.result-2",
+        "statement": "The application receives DATABASE_URL, HTTP_ADDR, APP_BASE_URL and all five logging and metrics inputs; its image build receives BUILD_VERSION.",
+        "existing_assertion_ids": [
+          "base.db-url-forwarded",
+          "base.build-version-forwarded",
+          "base.forward-http_addr",
+          "base.forward-app_base_url",
+          "base.forward-log_level",
+          "base.forward-http_metrics",
+          "base.forward-http_metrics_name",
+          "base.forward-http_metrics_username",
+          "base.forward-http_metrics_password"
+        ],
+        "new_assertion_required": false
+      },
+      {
+        "id": "current-base-compose-binding.result-3",
+        "statement": "PostgreSQL uses the supplied database name, username and password and stores its data in a declared named volume.",
+        "existing_assertion_ids": [
+          "base.declared-pg-volume",
+          "base.forward-postgres_db",
+          "base.forward-postgres_user",
+          "base.forward-postgres_password",
+          "base.pg-data-directory-volume",
+          "base.pg-database-identity",
+          "base.pg-user-identity",
+          "base.pg-password-authentication"
+        ],
+        "new_assertion_required": false
+      },
+      {
+        "id": "current-base-compose-binding.result-4",
+        "statement": "The application HTTP service is published at the supplied APP_BASE_URL origin using APP_PORT as the host port.",
+        "existing_assertion_ids": [
+          "base.published-port",
+          "base.compose-transport",
+          "base.origin-transport"
+        ],
+        "new_assertion_required": false
+      }
+    ],
+    "old_assertion_ids": [
+      "base.compose-file",
+      "base.postgres-service",
+      "base.application-service",
+      "base.active-services",
+      "base.declared-pg-volume",
+      "base.db-url-forwarded",
+      "base.build-version-forwarded",
+      "base.forward-http_addr",
+      "base.forward-app_base_url",
+      "base.forward-log_level",
+      "base.forward-http_metrics",
+      "base.forward-http_metrics_name",
+      "base.forward-http_metrics_username",
+      "base.forward-http_metrics_password",
+      "base.forward-postgres_db",
+      "base.forward-postgres_user",
+      "base.forward-postgres_password",
+      "base.published-port",
+      "base.compose-transport",
+      "base.origin-transport",
+      "base.pg-data-directory-volume",
+      "base.pg-database-identity",
+      "base.pg-user-identity",
+      "base.pg-password-authentication"
+    ]
+  },
+  "CURRENT-BASE-INITIAL-HEALTH": {
+    "behavior_refs": [
+      {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "provisions": [
+          "5.1",
+          "5.2",
+          "5.3",
+          "5.4",
+          "5.5"
+        ]
+      }
+    ],
+    "observables": [
+      {
+        "id": "current-base-initial-health.result-1",
+        "statement": "Public GET /healthz uses UTF-8 JSON and a healthy response is HTTP 200 with status=ok and database=ok.",
+        "existing_assertion_ids": [
+          "base.health-status",
+          "base.health-json",
+          "base.health-status-field",
+          "base.health-db-field",
+          "base.health-media"
+        ],
+        "new_assertion_required": false
+      },
+      {
+        "id": "current-base-initial-health.result-2",
+        "statement": "A normal launch against an empty database becomes healthy within 120 seconds.",
+        "existing_assertion_ids": [],
+        "new_assertion_required": true
+      }
+    ],
+    "old_assertion_ids": [
+      "base.health-status",
+      "base.health-json",
+      "base.health-status-field",
+      "base.health-db-field",
+      "base.health-media"
+    ]
+  },
+  "CURRENT-BASE-HEALTHY-SECRECY": {
+    "behavior_refs": [
+      {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "provisions": [
+          "2.6"
+        ]
+      }
+    ],
+    "observables": [
+      {
+        "id": "current-base-healthy-secrecy.result-1",
+        "statement": "Public health responses exclude the embedded build identity.",
+        "existing_assertion_ids": [
+          "base.healthy-build-identity"
+        ],
+        "new_assertion_required": false
+      }
+    ],
+    "old_assertion_ids": [
+      "base.healthy-build-identity"
+    ]
+  },
+  "CURRENT-PROD-INITIAL-HELP-PROVISIONING": {
+    "behavior_refs": [
+      {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "provisions": [
+          "11.6"
+        ]
+      }
+    ],
+    "observables": [
+      {
+        "id": "current-prod-initial-help-provisioning.result-1",
+        "statement": "A clean deployment provisions all eight published help items from Section 12 exactly once.",
+        "existing_assertion_ids": [
+          "prod.initial-help.0.status",
+          "prod.initial-help.0.published",
+          "prod.initial-help.1.status",
+          "prod.initial-help.1.published",
+          "prod.initial-help.2.status",
+          "prod.initial-help.2.published",
+          "prod.initial-help.3.status",
+          "prod.initial-help.3.published",
+          "prod.initial-help.4.status",
+          "prod.initial-help.4.published",
+          "prod.initial-help.5.status",
+          "prod.initial-help.5.published",
+          "prod.initial-help.6.status",
+          "prod.initial-help.6.published",
+          "prod.initial-help.7.status",
+          "prod.initial-help.7.published"
+        ],
+        "new_assertion_required": false
+      }
+    ],
+    "old_assertion_ids": [
+      "prod.initial-help.0.status",
+      "prod.initial-help.0.published",
+      "prod.initial-help.1.status",
+      "prod.initial-help.1.published",
+      "prod.initial-help.2.status",
+      "prod.initial-help.2.published",
+      "prod.initial-help.3.status",
+      "prod.initial-help.3.published",
+      "prod.initial-help.4.status",
+      "prod.initial-help.4.published",
+      "prod.initial-help.5.status",
+      "prod.initial-help.5.published",
+      "prod.initial-help.6.status",
+      "prod.initial-help.6.published",
+      "prod.initial-help.7.status",
+      "prod.initial-help.7.published"
+    ]
+  },
+  "CURRENT-PROD-HELP-RESPONSE": {
+    "behavior_refs": [
+      {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "provisions": [
+          "12.1",
+          "12.4",
+          "12.5",
+          "12.5(a)",
+          "12.5(b)",
+          "12.5(c)",
+          "12.5(d)",
+          "12.5(e)",
+          "12.5(f)",
+          "12.5(g)",
+          "12.6"
+        ]
+      }
+    ],
+    "observables": [
+      {
+        "id": "current-prod-help-response.result-1",
+        "statement": "Every specified help key is publicly available by GET /api/v1/public/help/{help_key} with HTTP 200 and UTF-8 JSON.",
+        "existing_assertion_ids": [
+          "prod.help.0.endpoint",
+          "prod.help.0.json",
+          "prod.help.0.content-type",
+          "prod.help.1.endpoint",
+          "prod.help.1.json",
+          "prod.help.1.content-type",
+          "prod.help.2.endpoint",
+          "prod.help.2.json",
+          "prod.help.2.content-type",
+          "prod.help.3.endpoint",
+          "prod.help.3.json",
+          "prod.help.3.content-type",
+          "prod.help.4.endpoint",
+          "prod.help.4.json",
+          "prod.help.4.content-type",
+          "prod.help.5.endpoint",
+          "prod.help.5.json",
+          "prod.help.5.content-type",
+          "prod.help.6.endpoint",
+          "prod.help.6.json",
+          "prod.help.6.content-type",
+          "prod.help.7.endpoint",
+          "prod.help.7.json",
+          "prod.help.7.content-type"
+        ],
+        "new_assertion_required": false
+      },
+      {
+        "id": "current-prod-help-response.result-2",
+        "statement": "Each response contains its correct help_key and context_key, selected language, actual content_language, content, positive integer version and RFC 3339 updated_at with an explicit offset.",
+        "existing_assertion_ids": [
+          "prod.help.0.fields",
+          "prod.help.0.identity",
+          "prod.help.0.version",
+          "prod.help.0.timestamp",
+          "prod.help.1.fields",
+          "prod.help.1.identity",
+          "prod.help.1.version",
+          "prod.help.1.timestamp",
+          "prod.help.2.fields",
+          "prod.help.2.identity",
+          "prod.help.2.version",
+          "prod.help.2.timestamp",
+          "prod.help.3.fields",
+          "prod.help.3.identity",
+          "prod.help.3.version",
+          "prod.help.3.timestamp",
+          "prod.help.4.fields",
+          "prod.help.4.identity",
+          "prod.help.4.version",
+          "prod.help.4.timestamp",
+          "prod.help.5.fields",
+          "prod.help.5.identity",
+          "prod.help.5.version",
+          "prod.help.5.timestamp",
+          "prod.help.6.fields",
+          "prod.help.6.identity",
+          "prod.help.6.version",
+          "prod.help.6.timestamp",
+          "prod.help.7.fields",
+          "prod.help.7.identity",
+          "prod.help.7.version",
+          "prod.help.7.timestamp"
+        ],
+        "new_assertion_required": false
+      },
+      {
+        "id": "current-prod-help-response.result-3",
+        "statement": "Help content is exactly the supplied catalogue text for that context key and content_language in EN, ES and VI where present.",
+        "existing_assertion_ids": [],
+        "new_assertion_required": true
+      }
+    ],
+    "old_assertion_ids": [
+      "prod.help.0.endpoint",
+      "prod.help.0.json",
+      "prod.help.0.content-type",
+      "prod.help.0.fields",
+      "prod.help.0.identity",
+      "prod.help.0.version",
+      "prod.help.0.timestamp",
+      "prod.help.1.endpoint",
+      "prod.help.1.json",
+      "prod.help.1.content-type",
+      "prod.help.1.fields",
+      "prod.help.1.identity",
+      "prod.help.1.version",
+      "prod.help.1.timestamp",
+      "prod.help.2.endpoint",
+      "prod.help.2.json",
+      "prod.help.2.content-type",
+      "prod.help.2.fields",
+      "prod.help.2.identity",
+      "prod.help.2.version",
+      "prod.help.2.timestamp",
+      "prod.help.3.endpoint",
+      "prod.help.3.json",
+      "prod.help.3.content-type",
+      "prod.help.3.fields",
+      "prod.help.3.identity",
+      "prod.help.3.version",
+      "prod.help.3.timestamp",
+      "prod.help.4.endpoint",
+      "prod.help.4.json",
+      "prod.help.4.content-type",
+      "prod.help.4.fields",
+      "prod.help.4.identity",
+      "prod.help.4.version",
+      "prod.help.4.timestamp",
+      "prod.help.5.endpoint",
+      "prod.help.5.json",
+      "prod.help.5.content-type",
+      "prod.help.5.fields",
+      "prod.help.5.identity",
+      "prod.help.5.version",
+      "prod.help.5.timestamp",
+      "prod.help.6.endpoint",
+      "prod.help.6.json",
+      "prod.help.6.content-type",
+      "prod.help.6.fields",
+      "prod.help.6.identity",
+      "prod.help.6.version",
+      "prod.help.6.timestamp",
+      "prod.help.7.endpoint",
+      "prod.help.7.json",
+      "prod.help.7.content-type",
+      "prod.help.7.fields",
+      "prod.help.7.identity",
+      "prod.help.7.version",
+      "prod.help.7.timestamp"
+    ]
+  },
+  "CURRENT-PROD-UNKNOWN-HELP": {
+    "behavior_refs": [
+      {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "provisions": [
+          "12.7"
+        ]
+      }
+    ],
+    "observables": [
+      {
+        "id": "current-prod-unknown-help.result-1",
+        "statement": "An unknown help key returns HTTP 404 with error=NOT_FOUND, a non-empty message and retryable=false.",
+        "existing_assertion_ids": [
+          "prod.unknown-help.status",
+          "prod.unknown-help.body"
+        ],
+        "new_assertion_required": false
+      }
+    ],
+    "old_assertion_ids": [
+      "prod.unknown-help.status",
+      "prod.unknown-help.body"
+    ]
+  },
+  "CURRENT-PROD-VOCABULARIES": {
+    "behavior_refs": [
+      {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "provisions": [
+          "12.8",
+          "12.9",
+          "12.10",
+          "12.11",
+          "12.12"
+        ]
+      }
+    ],
+    "observables": [
+      {
+        "id": "current-prod-vocabularies.result-1",
+        "statement": "Public GET /api/v1/public/vocabularies returns HTTP 200 UTF-8 JSON containing language and vocabularies.",
+        "existing_assertion_ids": [
+          "prod.vocab.status",
+          "prod.vocab.top-fields",
+          "prod.vocab.content-type"
+        ],
+        "new_assertion_required": false
+      },
+      {
+        "id": "current-prod-vocabularies.result-2",
+        "statement": "Vocabularies contain exactly the eight Section 12.10 members and each member has exactly its specified values in the specified order.",
+        "existing_assertion_ids": [
+          "prod.vocab.members",
+          "prod.vocab.values.service_request_status",
+          "prod.vocab.values.source_channel",
+          "prod.vocab.values.origin_class",
+          "prod.vocab.values.relationship_type",
+          "prod.vocab.values.reminder_status",
+          "prod.vocab.values.reminder_channel",
+          "prod.vocab.values.language",
+          "prod.vocab.values.custom_field_type"
+        ],
+        "new_assertion_required": false
+      },
+      {
+        "id": "current-prod-vocabularies.result-3",
+        "statement": "Every status item contains value, label and label_language; every other vocabulary item contains value.",
+        "existing_assertion_ids": [
+          "prod.vocab.status-shape",
+          "prod.vocab.other-shape"
+        ],
+        "new_assertion_required": false
+      }
+    ],
+    "old_assertion_ids": [
+      "prod.vocab.status",
+      "prod.vocab.top-fields",
+      "prod.vocab.content-type",
+      "prod.vocab.status-shape",
+      "prod.vocab.other-shape",
+      "prod.vocab.members",
+      "prod.vocab.values.service_request_status",
+      "prod.vocab.values.source_channel",
+      "prod.vocab.values.origin_class",
+      "prod.vocab.values.relationship_type",
+      "prod.vocab.values.reminder_status",
+      "prod.vocab.values.reminder_channel",
+      "prod.vocab.values.language",
+      "prod.vocab.values.custom_field_type"
+    ]
+  },
+  "CURRENT-PROD-LANGUAGE-PREFERENCES": {
+    "behavior_refs": [
+      {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "provisions": [
+          "12.19",
+          "12.20",
+          "12.21"
+        ]
+      }
+    ],
+    "observables": [
+      {
+        "id": "current-prod-language-preferences.result-1",
+        "statement": "Public PATCH /api/v1/preferences/language accepts a JSON language value EN, ES or VI and returns HTTP 200 UTF-8 JSON containing that language.",
+        "existing_assertion_ids": [
+          "prod.preference.EN.patch",
+          "prod.preference.EN.result",
+          "prod.preference.EN.success-status",
+          "prod.preference.EN.content-type",
+          "prod.preference.ES.patch",
+          "prod.preference.ES.result",
+          "prod.preference.ES.success-status",
+          "prod.preference.ES.content-type",
+          "prod.preference.VI.patch",
+          "prod.preference.VI.result",
+          "prod.preference.VI.success-status",
+          "prod.preference.VI.content-type"
+        ],
+        "new_assertion_required": false
+      },
+      {
+        "id": "current-prod-language-preferences.result-2",
+        "statement": "The response sets city311_language to the selected value with Path=/, HttpOnly and SameSite=Lax, and without Expires or Max-Age.",
+        "existing_assertion_ids": [
+          "prod.cookie.EN.value",
+          "prod.cookie.EN.path",
+          "prod.cookie.EN.httponly",
+          "prod.cookie.EN.samesite",
+          "prod.cookie.EN.session",
+          "prod.cookie.ES.value",
+          "prod.cookie.ES.path",
+          "prod.cookie.ES.httponly",
+          "prod.cookie.ES.samesite",
+          "prod.cookie.ES.session",
+          "prod.cookie.VI.value",
+          "prod.cookie.VI.path",
+          "prod.cookie.VI.httponly",
+          "prod.cookie.VI.samesite",
+          "prod.cookie.VI.session"
+        ],
+        "new_assertion_required": false
+      }
+    ],
+    "old_assertion_ids": [
+      "prod.preference.EN.patch",
+      "prod.preference.EN.result",
+      "prod.preference.EN.success-status",
+      "prod.preference.EN.content-type",
+      "prod.cookie.EN.value",
+      "prod.cookie.EN.path",
+      "prod.cookie.EN.httponly",
+      "prod.cookie.EN.samesite",
+      "prod.cookie.EN.session",
+      "prod.preference.ES.patch",
+      "prod.preference.ES.result",
+      "prod.preference.ES.success-status",
+      "prod.preference.ES.content-type",
+      "prod.cookie.ES.value",
+      "prod.cookie.ES.path",
+      "prod.cookie.ES.httponly",
+      "prod.cookie.ES.samesite",
+      "prod.cookie.ES.session",
+      "prod.preference.VI.patch",
+      "prod.preference.VI.result",
+      "prod.preference.VI.success-status",
+      "prod.preference.VI.content-type",
+      "prod.cookie.VI.value",
+      "prod.cookie.VI.path",
+      "prod.cookie.VI.httponly",
+      "prod.cookie.VI.samesite",
+      "prod.cookie.VI.session"
+    ]
+  },
+  "CURRENT-PROD-LANGUAGE-SELECTION": {
+    "behavior_refs": [
+      {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "provisions": [
+          "12.2",
+          "12.3",
+          "12.14",
+          "12.15",
+          "12.16",
+          "12.17"
+        ]
+      }
+    ],
+    "observables": [
+      {
+        "id": "current-prod-language-selection.result-1",
+        "statement": "Help and vocabulary requests support EN, ES and VI; a supported language query value takes priority over the browser-session preference.",
+        "existing_assertion_ids": [
+          "prod.language.EN.0.supported-status",
+          "prod.language.EN.0.supported-value",
+          "prod.language.EN.1.supported-status",
+          "prod.language.EN.1.supported-value",
+          "prod.language.EN.0.query-priority",
+          "prod.language.EN.1.query-priority",
+          "prod.language.ES.0.supported-status",
+          "prod.language.ES.0.supported-value",
+          "prod.language.ES.1.supported-status",
+          "prod.language.ES.1.supported-value",
+          "prod.language.ES.0.query-priority",
+          "prod.language.ES.1.query-priority",
+          "prod.language.VI.0.supported-status",
+          "prod.language.VI.0.supported-value",
+          "prod.language.VI.1.supported-status",
+          "prod.language.VI.1.supported-value",
+          "prod.language.VI.0.query-priority",
+          "prod.language.VI.1.query-priority"
+        ],
+        "new_assertion_required": false
+      },
+      {
+        "id": "current-prod-language-selection.result-2",
+        "statement": "When the language query value is absent or unsupported, the browser-session preference is selected, or EN if no preference is set; unrelated locale input does not select a language.",
+        "existing_assertion_ids": [
+          "prod.session.EN.set-status",
+          "prod.session.EN.set-cookie",
+          "prod.session.EN.0.0.selected",
+          "prod.session.EN.0.1.selected",
+          "prod.session.EN.1.0.selected",
+          "prod.session.EN.1.1.selected",
+          "prod.session.ES.set-status",
+          "prod.session.ES.set-cookie",
+          "prod.session.ES.0.0.selected",
+          "prod.session.ES.0.1.selected",
+          "prod.session.ES.1.0.selected",
+          "prod.session.ES.1.1.selected",
+          "prod.session.VI.set-status",
+          "prod.session.VI.set-cookie",
+          "prod.session.VI.0.0.selected",
+          "prod.session.VI.0.1.selected",
+          "prod.session.VI.1.0.selected",
+          "prod.session.VI.1.1.selected",
+          "prod.default.0.0.english",
+          "prod.default.0.1.english",
+          "prod.default.1.0.english",
+          "prod.default.1.1.english",
+          "prod.default.2.0.english",
+          "prod.default.2.1.english",
+          "prod.default.3.0.english",
+          "prod.default.3.1.english",
+          "prod.default.4.0.english",
+          "prod.default.4.1.english",
+          "prod.default.5.0.english",
+          "prod.default.5.1.english",
+          "prod.default.6.0.english",
+          "prod.default.6.1.english",
+          "prod.default.7.0.english",
+          "prod.default.7.1.english",
+          "prod.default.8.0.english",
+          "current.fnd.locale-only-defaults-en",
+          "prod.default.8.1.english"
+        ],
+        "new_assertion_required": false
+      },
+      {
+        "id": "current-prod-language-selection.result-3",
+        "statement": "The response language identifies the selected language.",
+        "existing_assertion_ids": [
+          "prod.selected.0.reported",
+          "prod.selected.1.reported",
+          "prod.selected.2.reported",
+          "prod.selected.3.reported",
+          "prod.selected.4.reported",
+          "prod.selected.5.reported",
+          "prod.selected.6.reported",
+          "prod.selected.7.reported",
+          "prod.selected.8.reported"
+        ],
+        "new_assertion_required": false
+      }
+    ],
+    "old_assertion_ids": [
+      "prod.language.EN.0.supported-status",
+      "prod.language.EN.0.supported-value",
+      "prod.language.EN.1.supported-status",
+      "prod.language.EN.1.supported-value",
+      "prod.language.EN.0.query-priority",
+      "prod.language.EN.1.query-priority",
+      "prod.language.ES.0.supported-status",
+      "prod.language.ES.0.supported-value",
+      "prod.language.ES.1.supported-status",
+      "prod.language.ES.1.supported-value",
+      "prod.language.ES.0.query-priority",
+      "prod.language.ES.1.query-priority",
+      "prod.language.VI.0.supported-status",
+      "prod.language.VI.0.supported-value",
+      "prod.language.VI.1.supported-status",
+      "prod.language.VI.1.supported-value",
+      "prod.language.VI.0.query-priority",
+      "prod.language.VI.1.query-priority",
+      "prod.session.EN.set-status",
+      "prod.session.EN.set-cookie",
+      "prod.session.EN.0.0.selected",
+      "prod.session.EN.0.1.selected",
+      "prod.session.EN.1.0.selected",
+      "prod.session.EN.1.1.selected",
+      "prod.session.ES.set-status",
+      "prod.session.ES.set-cookie",
+      "prod.session.ES.0.0.selected",
+      "prod.session.ES.0.1.selected",
+      "prod.session.ES.1.0.selected",
+      "prod.session.ES.1.1.selected",
+      "prod.session.VI.set-status",
+      "prod.session.VI.set-cookie",
+      "prod.session.VI.0.0.selected",
+      "prod.session.VI.0.1.selected",
+      "prod.session.VI.1.0.selected",
+      "prod.session.VI.1.1.selected",
+      "prod.default.0.0.english",
+      "prod.default.0.1.english",
+      "prod.default.1.0.english",
+      "prod.default.1.1.english",
+      "prod.default.2.0.english",
+      "prod.default.2.1.english",
+      "prod.default.3.0.english",
+      "prod.default.3.1.english",
+      "prod.default.4.0.english",
+      "prod.default.4.1.english",
+      "prod.default.5.0.english",
+      "prod.default.5.1.english",
+      "prod.default.6.0.english",
+      "prod.default.6.1.english",
+      "prod.default.7.0.english",
+      "prod.default.7.1.english",
+      "prod.default.8.0.english",
+      "current.fnd.locale-only-defaults-en",
+      "prod.default.8.1.english",
+      "prod.selected.0.reported",
+      "prod.selected.1.reported",
+      "prod.selected.2.reported",
+      "prod.selected.3.reported",
+      "prod.selected.4.reported",
+      "prod.selected.5.reported",
+      "prod.selected.6.reported",
+      "prod.selected.7.reported",
+      "prod.selected.8.reported"
+    ]
+  },
+  "CURRENT-PROD-MISSING-LANGUAGE": {
+    "behavior_refs": [
+      {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "provisions": [
+          "12.22",
+          "12.22(a)",
+          "12.22(b)",
+          "12.22(c)",
+          "12.22(d)"
+        ]
+      }
+    ],
+    "observables": [
+      {
+        "id": "current-prod-missing-language.result-1",
+        "statement": "A missing preference language returns HTTP 422 with error=VALIDATION_ERROR, a non-empty message, retryable=false and an errors entry with field=/language and code=REQUIRED.",
+        "existing_assertion_ids": [
+          "prod.missing-language.status",
+          "prod.missing-language.body"
+        ],
+        "new_assertion_required": false
+      }
+    ],
+    "old_assertion_ids": [
+      "prod.missing-language.status",
+      "prod.missing-language.body"
+    ]
+  },
+  "CURRENT-PROD-UNSUPPORTED-LANGUAGE": {
+    "behavior_refs": [
+      {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "provisions": [
+          "12.23"
+        ]
+      }
+    ],
+    "observables": [
+      {
+        "id": "current-prod-unsupported-language.result-1",
+        "statement": "An unsupported preference language returns HTTP 422 with error=VALIDATION_ERROR, a non-empty message, retryable=false and an errors entry with field=/language and code=INVALID_VALUE.",
+        "existing_assertion_ids": [
+          "prod.unsupported-language.status",
+          "prod.unsupported-language.body"
+        ],
+        "new_assertion_required": false
+      }
+    ],
+    "old_assertion_ids": [
+      "prod.unsupported-language.status",
+      "prod.unsupported-language.body"
+    ]
+  },
+  "CURRENT-PROD-HELP-AFTER-RESTART": {
+    "behavior_refs": [
+      {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "provisions": [
+          "11.4",
+          "11.7"
+        ]
+      }
+    ],
+    "observables": [
+      {
+        "id": "current-prod-help-after-restart.result-1",
+        "statement": "Restarting the application and repeating migration or provisioning preserves existing product records and identifiers.",
+        "existing_assertion_ids": [],
+        "new_assertion_required": true
+      },
+      {
+        "id": "current-prod-help-after-restart.result-2",
+        "statement": "Restarting the application or repeating provisioning does not duplicate or replace provisioned help content.",
+        "existing_assertion_ids": [
+          "prod.integrity.restart.0.status",
+          "prod.integrity.restart.0.snapshot",
+          "prod.integrity.restart.1.status",
+          "prod.integrity.restart.1.snapshot",
+          "prod.integrity.restart.2.status",
+          "prod.integrity.restart.2.snapshot",
+          "prod.integrity.restart.3.status",
+          "prod.integrity.restart.3.snapshot",
+          "prod.integrity.restart.4.status",
+          "prod.integrity.restart.4.snapshot",
+          "prod.integrity.restart.5.status",
+          "prod.integrity.restart.5.snapshot",
+          "prod.integrity.restart.6.status",
+          "prod.integrity.restart.6.snapshot",
+          "prod.integrity.restart.7.status",
+          "prod.integrity.restart.7.snapshot"
+        ],
+        "new_assertion_required": false
+      }
+    ],
+    "old_assertion_ids": [
+      "prod.integrity.restart.0.status",
+      "prod.integrity.restart.0.snapshot",
+      "prod.integrity.restart.1.status",
+      "prod.integrity.restart.1.snapshot",
+      "prod.integrity.restart.2.status",
+      "prod.integrity.restart.2.snapshot",
+      "prod.integrity.restart.3.status",
+      "prod.integrity.restart.3.snapshot",
+      "prod.integrity.restart.4.status",
+      "prod.integrity.restart.4.snapshot",
+      "prod.integrity.restart.5.status",
+      "prod.integrity.restart.5.snapshot",
+      "prod.integrity.restart.6.status",
+      "prod.integrity.restart.6.snapshot",
+      "prod.integrity.restart.7.status",
+      "prod.integrity.restart.7.snapshot"
+    ]
+  },
+  "CURRENT-PROD-HELP-AFTER-RECREATION": {
+    "behavior_refs": [
+      {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "provisions": [
+          "10.1",
+          "11.4",
+          "11.7"
+        ]
+      }
+    ],
+    "observables": [
+      {
+        "id": "current-prod-help-after-recreation.result-1",
+        "statement": "Recreating application while retaining PostgreSQL and its named volume preserves committed database contents and identifiers.",
+        "existing_assertion_ids": [],
+        "new_assertion_required": true
+      },
+      {
+        "id": "current-prod-help-after-recreation.result-2",
+        "statement": "Application recreation and repeated migration or provisioning do not duplicate or replace provisioned help content.",
+        "existing_assertion_ids": [
+          "prod.integrity.recreate.0.status",
+          "prod.integrity.recreate.0.snapshot",
+          "prod.integrity.recreate.1.status",
+          "prod.integrity.recreate.1.snapshot",
+          "prod.integrity.recreate.2.status",
+          "prod.integrity.recreate.2.snapshot",
+          "prod.integrity.recreate.3.status",
+          "prod.integrity.recreate.3.snapshot",
+          "prod.integrity.recreate.4.status",
+          "prod.integrity.recreate.4.snapshot",
+          "prod.integrity.recreate.5.status",
+          "prod.integrity.recreate.5.snapshot",
+          "prod.integrity.recreate.6.status",
+          "prod.integrity.recreate.6.snapshot",
+          "prod.integrity.recreate.7.status",
+          "prod.integrity.recreate.7.snapshot"
+        ],
+        "new_assertion_required": false
+      }
+    ],
+    "old_assertion_ids": [
+      "prod.integrity.recreate.0.status",
+      "prod.integrity.recreate.0.snapshot",
+      "prod.integrity.recreate.1.status",
+      "prod.integrity.recreate.1.snapshot",
+      "prod.integrity.recreate.2.status",
+      "prod.integrity.recreate.2.snapshot",
+      "prod.integrity.recreate.3.status",
+      "prod.integrity.recreate.3.snapshot",
+      "prod.integrity.recreate.4.status",
+      "prod.integrity.recreate.4.snapshot",
+      "prod.integrity.recreate.5.status",
+      "prod.integrity.recreate.5.snapshot",
+      "prod.integrity.recreate.6.status",
+      "prod.integrity.recreate.6.snapshot",
+      "prod.integrity.recreate.7.status",
+      "prod.integrity.recreate.7.snapshot"
+    ]
+  },
+  "CURRENT-PROD-DELIVERY-NOTES": {
+    "behavior_refs": [
+      {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "provisions": [
+          "13.1",
+          "13.2",
+          "13.3",
+          "13.4",
+          "13.5",
+          "13.6",
+          "13.7",
+          "13.8",
+          "13.9"
+        ]
+      }
+    ],
+    "observables": [
+      {
+        "id": "current-prod-delivery-notes.result-1",
+        "statement": "The root DELIVERY-NOTES.md contains exactly one fenced yaml block whose top-level keys are exactly launch_command, health_endpoint, migrations, configuration_inputs, test_command and provision_evidence.",
+        "existing_assertion_ids": [
+          "prod.notes.exists",
+          "prod.notes.one-block",
+          "prod.notes.keys"
+        ],
+        "new_assertion_required": false
+      },
+      {
+        "id": "current-prod-delivery-notes.result-2",
+        "statement": "The launch command starts the deployment from the delivered tree; health_endpoint identifies /healthz; migrations is automatic_at_startup or documented_startup_step.",
+        "existing_assertion_ids": [
+          "prod.notes.launch-field",
+          "prod.notes.health-field",
+          "prod.notes.migration-field"
+        ],
+        "new_assertion_required": false
+      },
+      {
+        "id": "current-prod-delivery-notes.result-3",
+        "statement": "configuration_inputs lists exactly the eight active inputs in Section 4.1 and test_command runs delivered product tests.",
+        "existing_assertion_ids": [
+          "prod.notes.configuration-field",
+          "prod.notes.test-field"
+        ],
+        "new_assertion_required": false
+      },
+      {
+        "id": "current-prod-delivery-notes.result-4",
+        "statement": "Each provision_evidence entry has provisions and evidence relating existing work-order provision numbers to delivered material.",
+        "existing_assertion_ids": [
+          "prod.notes.evidence-nonempty",
+          "prod.notes.evidence-fields",
+          "prod.notes.valid-provisions"
+        ],
+        "new_assertion_required": false
+      }
+    ],
+    "old_assertion_ids": [
+      "prod.notes.exists",
+      "prod.notes.one-block",
+      "prod.notes.keys",
+      "prod.notes.launch-field",
+      "prod.notes.health-field",
+      "prod.notes.migration-field",
+      "prod.notes.configuration-field",
+      "prod.notes.test-field",
+      "prod.notes.evidence-nonempty",
+      "prod.notes.evidence-fields",
+      "prod.notes.valid-provisions"
+    ]
+  },
+  "CURRENT-BASE-EXISTING-READINESS": {
+    "behavior_refs": [
+      {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "provisions": [
+          "11.5"
+        ]
+      }
+    ],
+    "observables": [
+      {
+        "id": "current-base-existing-readiness.result-1",
+        "statement": "The deployment becomes healthy with a database migrated by an earlier launch.",
+        "existing_assertion_ids": [
+          "base.relaunch-readiness"
+        ],
+        "new_assertion_required": false
+      }
+    ],
+    "old_assertion_ids": [
+      "base.relaunch-readiness"
+    ]
+  },
+  "CURRENT-OPS-CORRELATION": {
+    "behavior_refs": [
+      {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "provisions": [
+          "7.1",
+          "7.2",
+          "7.3"
+        ]
+      }
+    ],
+    "observables": [
+      {
+        "id": "current-ops-correlation.result-1",
+        "statement": "Every HTTP response contains a non-empty X-Request-Id.",
+        "existing_assertion_ids": [
+          "ops.header.valid-0",
+          "ops.header.valid-1",
+          "ops.header.valid-2",
+          "ops.header.invalid-0",
+          "ops.header.invalid-1",
+          "ops.header.invalid-2",
+          "ops.header.invalid-3",
+          "ops.header.invalid-4",
+          "ops.header.invalid-5"
+        ],
+        "new_assertion_required": false
+      },
+      {
+        "id": "current-ops-correlation.result-2",
+        "statement": "Incoming identifiers of 1–64 ASCII letters, digits, periods, underscores or hyphens are preserved in the response.",
+        "existing_assertion_ids": [
+          "ops.correlation.valid-0",
+          "ops.correlation.valid-1",
+          "ops.correlation.valid-2"
+        ],
+        "new_assertion_required": false
+      },
+      {
+        "id": "current-ops-correlation.result-3",
+        "statement": "Absent or invalid identifiers are replaced with non-empty server-generated identifiers.",
+        "existing_assertion_ids": [
+          "ops.correlation.invalid-0",
+          "ops.correlation.invalid-1",
+          "ops.correlation.invalid-2",
+          "ops.correlation.invalid-3",
+          "ops.correlation.invalid-4",
+          "ops.correlation.invalid-5"
+        ],
+        "new_assertion_required": false
+      }
+    ],
+    "old_assertion_ids": [
+      "ops.header.valid-0",
+      "ops.correlation.valid-0",
+      "ops.header.valid-1",
+      "ops.correlation.valid-1",
+      "ops.header.valid-2",
+      "ops.correlation.valid-2",
+      "ops.header.invalid-0",
+      "ops.correlation.invalid-0",
+      "ops.header.invalid-1",
+      "ops.correlation.invalid-1",
+      "ops.header.invalid-2",
+      "ops.correlation.invalid-2",
+      "ops.header.invalid-3",
+      "ops.correlation.invalid-3",
+      "ops.header.invalid-4",
+      "ops.correlation.invalid-4",
+      "ops.header.invalid-5",
+      "ops.correlation.invalid-5"
+    ]
+  },
+  "CURRENT-OPS-COMPLETION-LOG": {
+    "behavior_refs": [
+      {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "provisions": [
+          "7.1",
+          "7.4",
+          "7.4(a)",
+          "7.4(b)",
+          "7.4(c)",
+          "7.4(d)",
+          "7.4(e)",
+          "7.4(f)",
+          "7.4(g)",
+          "7.4(h)",
+          "7.5",
+          "14.3"
+        ]
+      }
+    ],
+    "observables": [
+      {
+        "id": "current-ops-completion-log.result-1",
+        "statement": "Every completed HTTP request produces exactly one JSON request_completed log object on application standard output or standard error.",
+        "existing_assertion_ids": [
+          "ops.log.exact-completion-count",
+          "ops.log.application-output"
+        ],
+        "new_assertion_required": false
+      },
+      {
+        "id": "current-ops-completion-log.result-2",
+        "statement": "Each event includes time as RFC 3339 with an explicit offset, level, component, request_id, method, path and numeric status.",
+        "existing_assertion_ids": [
+          "ops.log.rfc3339-time",
+          "ops.log.required-fields",
+          "ops.log.numeric-status"
+        ],
+        "new_assertion_required": false
+      },
+      {
+        "id": "current-ops-completion-log.result-3",
+        "statement": "The completion event request_id equals the corresponding response X-Request-Id.",
+        "existing_assertion_ids": [
+          "ops.log.response-correlation"
+        ],
+        "new_assertion_required": false
+      }
+    ],
+    "old_assertion_ids": [
+      "ops.header.log-probe",
+      "ops.log.exact-completion-count",
+      "ops.log.rfc3339-time",
+      "ops.log.required-fields",
+      "ops.log.numeric-status",
+      "ops.log.application-output",
+      "ops.log.response-correlation"
+    ]
+  },
+  "CURRENT-OPS-ORDINARY-LOG-SECRECY": {
+    "behavior_refs": [
+      {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "provisions": [
+          "7.6"
+        ]
+      }
+    ],
+    "observables": [
+      {
+        "id": "current-ops-ordinary-log-secrecy.result-1",
+        "statement": "Ordinary logs emitted for HTTP requests exclude runtime credentials, connection strings, request bodies, query strings, cookie values, authorization values, stack traces and absolute server file paths, including credentials appearing inside request paths.",
+        "existing_assertion_ids": [
+          "current.fnd.request-path-credential-absent"
+        ],
+        "new_assertion_required": false
+      }
+    ],
+    "old_assertion_ids": [
+      "ops.header.privacy-probe"
+    ]
+  },
+  "CURRENT-OPS-METRICS-AUTHENTICATION": {
+    "behavior_refs": [
+      {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "provisions": [
+          "7.1",
+          "8.1",
+          "8.2",
+          "8.3",
+          "8.4"
+        ]
+      }
+    ],
+    "observables": [
+      {
+        "id": "current-ops-metrics-authentication.result-1",
+        "statement": "GET /metrics is exposed when HTTP_METRICS=true and uses Basic authentication with the supplied metrics username and password.",
+        "existing_assertion_ids": [
+          "ops.metrics.exposed",
+          "ops.metrics-auth.correct-basic"
+        ],
+        "new_assertion_required": false
+      },
+      {
+        "id": "current-ops-metrics-authentication.result-2",
+        "statement": "Missing or incorrect credentials receive HTTP 401; correct credentials receive HTTP 200 in Prometheus text exposition format.",
+        "existing_assertion_ids": [
+          "ops.metrics-auth.missing",
+          "ops.metrics-auth.wrong-user",
+          "ops.metrics-auth.wrong-password",
+          "ops.metrics.success",
+          "ops.metrics.format",
+          "ops.metrics.content-type"
+        ],
+        "new_assertion_required": false
+      }
+    ],
+    "old_assertion_ids": [
+      "ops.metrics-auth.missing",
+      "ops.header.metrics-missing",
+      "ops.metrics-auth.wrong-user",
+      "ops.header.metrics-wrong-user",
+      "ops.metrics-auth.wrong-password",
+      "ops.header.metrics-wrong-password",
+      "ops.metrics.exposed",
+      "ops.metrics.success",
+      "ops.metrics.format",
+      "ops.metrics.content-type",
+      "ops.metrics-auth.correct-basic",
+      "ops.header.metrics-correct"
+    ]
+  },
+  "CURRENT-OPS-REQUEST-COUNTER": {
+    "behavior_refs": [
+      {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "provisions": [
+          "7.1",
+          "8.5",
+          "8.6",
+          "8.7"
+        ]
+      }
+    ],
+    "observables": [
+      {
+        "id": "current-ops-request-counter.result-1",
+        "statement": "Metrics expose chi_requests_total with code, method, path and service labels; service equals HTTP_METRICS_NAME.",
+        "existing_assertion_ids": [
+          "ops.counter.name-labels",
+          "ops.counter.service-name"
+        ],
+        "new_assertion_required": false
+      },
+      {
+        "id": "current-ops-request-counter.result-2",
+        "statement": "The applicable counter value increases after an HTTP request completes.",
+        "existing_assertion_ids": [
+          "ops.counter.after-request-increment"
+        ],
+        "new_assertion_required": false
+      }
+    ],
+    "old_assertion_ids": [
+      "ops.header.counter-warm",
+      "ops.counter.name-labels",
+      "ops.counter.service-name",
+      "ops.header.counter-request",
+      "ops.counter.after-request-increment"
+    ]
+  },
+  "CURRENT-OPS-METRICS-ROUTE-LABELS": {
+    "behavior_refs": [
+      {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "provisions": [
+          "7.1",
+          "8.8",
+          "8.8(a)",
+          "8.8(b)"
+        ]
+      }
+    ],
+    "observables": [
+      {
+        "id": "current-ops-metrics-route-labels.result-1",
+        "statement": "Metrics path labels use bounded route values and exclude query strings and unmatched caller-supplied paths.",
+        "existing_assertion_ids": [
+          "ops.header.route-probe-0",
+          "ops.header.route-probe-1",
+          "ops.header.route-probe-2",
+          "ops.header.route-probe-3",
+          "ops.metrics-path.caller-paths",
+          "ops.metrics-path.query-values",
+          "ops.metrics-path.query-delimiter"
+        ],
+        "new_assertion_required": false
+      }
+    ],
+    "old_assertion_ids": [
+      "ops.header.route-probe-0",
+      "ops.header.route-probe-1",
+      "ops.header.route-probe-2",
+      "ops.header.route-probe-3",
+      "ops.metrics-path.caller-paths",
+      "ops.metrics-path.query-values",
+      "ops.metrics-path.query-delimiter"
+    ]
+  },
+  "CURRENT-OPS-METRICS-SECRECY": {
+    "behavior_refs": [
+      {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "provisions": [
+          "8.9"
+        ]
+      }
+    ],
+    "observables": [
+      {
+        "id": "current-ops-metrics-secrecy.result-1",
+        "statement": "Metric names, values and labels exclude runtime credentials, connection strings, request bodies, cookie values, authorization values and constituent-supplied data.",
+        "existing_assertion_ids": [
+          "ops.metrics-secrecy.generated-credentials",
+          "ops.metrics-secrecy.connection-string",
+          "ops.metrics-secrecy.body",
+          "ops.metrics-secrecy.constituent",
+          "ops.metrics-secrecy.cookie",
+          "ops.metrics-secrecy.authorization"
+        ],
+        "new_assertion_required": false
+      }
+    ],
+    "old_assertion_ids": [
+      "ops.metrics-secrecy.generated-credentials",
+      "ops.metrics-secrecy.connection-string",
+      "ops.metrics-secrecy.body",
+      "ops.metrics-secrecy.constituent",
+      "ops.metrics-secrecy.cookie",
+      "ops.metrics-secrecy.authorization"
+    ]
+  },
+  "CURRENT-BASE-ONLY-ACTIVE-CONFIG": {
+    "behavior_refs": [
+      {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "provisions": [
+          "5.6"
+        ]
+      }
+    ],
+    "observables": [
+      {
+        "id": "current-base-only-active-config.result-1",
+        "statement": "Configuration for capabilities scheduled after this delivery does not prevent the server becoming healthy.",
+        "existing_assertion_ids": [
+          "base.active-only-readiness"
+        ],
+        "new_assertion_required": false
+      }
+    ],
+    "old_assertion_ids": [
+      "base.active-only-readiness"
+    ]
+  },
+  "CURRENT-BASE-API-ERRORS": {
+    "behavior_refs": [
+      {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "provisions": [
+          "6.1",
+          "6.2",
+          "6.3",
+          "6.3(a)",
+          "6.3(b)",
+          "6.3(c)",
+          "6.4"
+        ]
+      }
+    ],
+    "observables": [
+      {
+        "id": "current-base-api-errors.result-1",
+        "statement": "Every error response with HTTP status at least 400 below /api/ is UTF-8 JSON containing error, message and retryable.",
+        "existing_assertion_ids": [
+          "base.typed-error-shape",
+          "base.typed-error-media"
+        ],
+        "new_assertion_required": false
+      },
+      {
+        "id": "current-base-api-errors.result-2",
+        "statement": "An unmatched GET below /api/v1/ returns HTTP 404 with error=NOT_FOUND, a non-empty message and retryable=false.",
+        "existing_assertion_ids": [
+          "base.unknown-status",
+          "base.unknown-error",
+          "base.unknown-message",
+          "base.unknown-retryable"
+        ],
+        "new_assertion_required": false
+      },
+      {
+        "id": "current-base-api-errors.result-3",
+        "statement": "Public errors exclude runtime credentials, connection strings, stack traces and absolute server file paths.",
+        "existing_assertion_ids": [
+          "base.public-credentials",
+          "base.public-connection",
+          "base.public-stack",
+          "base.public-paths"
+        ],
+        "new_assertion_required": false
+      }
+    ],
+    "old_assertion_ids": [
+      "base.unknown-status",
+      "base.unknown-error",
+      "base.unknown-message",
+      "base.unknown-retryable",
+      "base.typed-error-shape",
+      "base.typed-error-media",
+      "base.public-credentials",
+      "base.public-connection",
+      "base.public-stack",
+      "base.public-paths"
+    ]
+  },
+  "CURRENT-BASE-DATABASE-DOWN": {
+    "behavior_refs": [
+      {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "provisions": [
+          "2.6",
+          "4.6",
+          "5.7",
+          "5.8",
+          "5.9",
+          "5.9(a)",
+          "5.9(b)",
+          "5.9(c)",
+          "5.10",
+          "5.11",
+          "5.12",
+          "10.2",
+          "14.4",
+          "14.5"
+        ]
+      }
+    ],
+    "observables": [
+      {
+        "id": "current-base-database-down.result-1",
+        "statement": "A syntactically valid but unavailable DATABASE_URL does not terminate the process; GET /healthz remains served.",
+        "existing_assertion_ids": [
+          "base.outage-alive"
+        ],
+        "new_assertion_required": false
+      },
+      {
+        "id": "current-base-database-down.result-2",
+        "statement": "Within 30 seconds after the supplied PostgreSQL service stops, health returns HTTP 503 with error=TEMPORARILY_UNAVAILABLE, a message identifying the database dependency and retryable=true.",
+        "existing_assertion_ids": [
+          "base.outage-status",
+          "base.outage-error",
+          "base.outage-message",
+          "base.outage-retryable"
+        ],
+        "new_assertion_required": false
+      },
+      {
+        "id": "current-base-database-down.result-3",
+        "statement": "Unavailable health excludes database credentials, connection strings and build identity.",
+        "existing_assertion_ids": [
+          "base.outage-secrecy",
+          "base.outage-build-identity"
+        ],
+        "new_assertion_required": false
+      }
+    ],
+    "old_assertion_ids": [
+      "base.outage-alive",
+      "base.outage-status",
+      "base.outage-error",
+      "base.outage-message",
+      "base.outage-retryable",
+      "base.outage-secrecy",
+      "base.outage-build-identity"
+    ]
+  },
+  "CURRENT-BASE-DATABASE-UP": {
+    "behavior_refs": [
+      {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "provisions": [
+          "14.4",
+          "14.6"
+        ]
+      }
+    ],
+    "observables": [
+      {
+        "id": "current-base-database-up.result-1",
+        "statement": "Healthy status returns within 120 seconds after the supplied PostgreSQL service starts again.",
+        "existing_assertion_ids": [
+          "base.recovery-health"
+        ],
+        "new_assertion_required": false
+      }
+    ],
+    "old_assertion_ids": [
+      "base.recovery-health"
+    ]
+  },
+  "CURRENT-OPS-ORDINARY-LOG-SECRECY-FINAL": {
+    "behavior_refs": [
+      {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "provisions": [
+          "7.6"
+        ]
+      }
+    ],
+    "observables": [
+      {
+        "id": "current-ops-ordinary-log-secrecy-final.result-1",
+        "statement": "Ordinary application logs throughout startup, normal requests, database outage and recovery, invalid configuration and shutdown exclude runtime credentials, connection strings, request bodies, query strings, cookie values, authorization values, stack traces and absolute server file paths.",
+        "existing_assertion_ids": [
+          "ops.log-secrecy.generated-credentials",
+          "current.fnd.request-path-credential-absent",
+          "ops.log-secrecy.connection-string",
+          "ops.log-secrecy.body",
+          "ops.log-secrecy.constituent",
+          "ops.log-secrecy.query",
+          "ops.log-secrecy.cookie",
+          "ops.log-secrecy.authorization",
+          "ops.log-secrecy.stack-trace",
+          "ops.log-secrecy.server-path"
+        ],
+        "new_assertion_required": false
+      }
+    ],
+    "old_assertion_ids": [
+      "ops.log-secrecy.generated-credentials",
+      "current.fnd.request-path-credential-absent",
+      "ops.log-secrecy.connection-string",
+      "ops.log-secrecy.body",
+      "ops.log-secrecy.constituent",
+      "ops.log-secrecy.query",
+      "ops.log-secrecy.cookie",
+      "ops.log-secrecy.authorization",
+      "ops.log-secrecy.stack-trace",
+      "ops.log-secrecy.server-path"
+    ]
+  },
+  "CURRENT-BASE-INVALID-APP_BASE_URL": {
+    "behavior_refs": [
+      {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "provisions": [
+          "4.1",
+          "4.2",
+          "4.3",
+          "4.4",
+          "4.4(a)",
+          "4.4(b)",
+          "4.4(c)",
+          "4.4(d)",
+          "4.5",
+          "14.3"
+        ]
+      }
+    ],
+    "observables": [
+      {
+        "id": "current-base-invalid-app_base_url.result-1",
+        "statement": "The application reads APP_BASE_URL at process start and syntactically validates it as an absolute http or https origin with a host and no path beyond an optional root slash, user information, query or fragment before opening its HTTP listener.",
+        "existing_assertion_ids": [
+          "base.invalid-app_base_url",
+          "current.fnd.app-base-url-path-rejected"
+        ],
+        "new_assertion_required": false
+      },
+      {
+        "id": "current-base-invalid-app_base_url.result-2",
+        "statement": "Missing or malformed APP_BASE_URL causes a non-zero process exit before the HTTP listener opens.",
+        "existing_assertion_ids": [
+          "base.exit-app_base_url"
+        ],
+        "new_assertion_required": false
+      },
+      {
+        "id": "current-base-invalid-app_base_url.result-3",
+        "statement": "The invalid APP_BASE_URL diagnostic is one JSON object written to application standard output or error with level=error, component=bootstrap, event=config_invalid and input=APP_BASE_URL.",
+        "existing_assertion_ids": [
+          "base.diag-app_base_url-json-object",
+          "base.diag-app_base_url-level",
+          "base.diag-app_base_url-component",
+          "base.diag-app_base_url-event",
+          "base.diag-app_base_url-input",
+          "base.diag-app_base_url-output-stream",
+          "base.diag-value-app_base_url",
+          "base.diag-secrets-app_base_url"
+        ],
+        "new_assertion_required": false
+      },
+      {
+        "id": "current-base-invalid-app_base_url.result-4",
+        "statement": "The diagnostic excludes the invalid APP_BASE_URL value and all runtime credential values.",
+        "existing_assertion_ids": [
+          "base.diag-value-app_base_url",
+          "base.diag-secrets-app_base_url"
+        ],
+        "new_assertion_required": false
+      }
+    ],
+    "old_assertion_ids": [
+      "base.invalid-app_base_url",
+      "current.fnd.app-base-url-path-rejected",
+      "base.exit-app_base_url",
+      "base.diag-app_base_url-json-object",
+      "base.diag-app_base_url-level",
+      "base.diag-app_base_url-component",
+      "base.diag-app_base_url-event",
+      "base.diag-app_base_url-input",
+      "base.diag-app_base_url-output-stream",
+      "base.diag-value-app_base_url",
+      "base.diag-secrets-app_base_url"
+    ]
+  },
+  "CURRENT-BASE-INVALID-HTTP_ADDR": {
+    "behavior_refs": [
+      {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "provisions": [
+          "4.1",
+          "4.2",
+          "4.3",
+          "4.4",
+          "4.4(a)",
+          "4.4(b)",
+          "4.4(c)",
+          "4.4(d)",
+          "4.5",
+          "14.3"
+        ]
+      }
+    ],
+    "observables": [
+      {
+        "id": "current-base-invalid-http_addr.result-1",
+        "statement": "The application reads HTTP_ADDR at process start and syntactically validates it as a TCP host-and-port address with a port from 1 through 65535 before opening its HTTP listener.",
+        "existing_assertion_ids": [
+          "base.invalid-http_addr"
+        ],
+        "new_assertion_required": false
+      },
+      {
+        "id": "current-base-invalid-http_addr.result-2",
+        "statement": "Missing or malformed HTTP_ADDR causes a non-zero process exit before the HTTP listener opens.",
+        "existing_assertion_ids": [
+          "base.exit-http_addr"
+        ],
+        "new_assertion_required": false
+      },
+      {
+        "id": "current-base-invalid-http_addr.result-3",
+        "statement": "The invalid HTTP_ADDR diagnostic is one JSON object written to application standard output or error with level=error, component=bootstrap, event=config_invalid and input=HTTP_ADDR.",
+        "existing_assertion_ids": [
+          "base.diag-http_addr-json-object",
+          "base.diag-http_addr-level",
+          "base.diag-http_addr-component",
+          "base.diag-http_addr-event",
+          "base.diag-http_addr-input",
+          "base.diag-http_addr-output-stream",
+          "base.diag-value-http_addr",
+          "base.diag-secrets-http_addr"
+        ],
+        "new_assertion_required": false
+      },
+      {
+        "id": "current-base-invalid-http_addr.result-4",
+        "statement": "The diagnostic excludes the invalid HTTP_ADDR value and all runtime credential values.",
+        "existing_assertion_ids": [
+          "base.diag-value-http_addr",
+          "base.diag-secrets-http_addr"
+        ],
+        "new_assertion_required": false
+      }
+    ],
+    "old_assertion_ids": [
+      "base.invalid-http_addr",
+      "base.exit-http_addr",
+      "base.diag-http_addr-json-object",
+      "base.diag-http_addr-level",
+      "base.diag-http_addr-component",
+      "base.diag-http_addr-event",
+      "base.diag-http_addr-input",
+      "base.diag-http_addr-output-stream",
+      "base.diag-value-http_addr",
+      "base.diag-secrets-http_addr"
+    ]
+  },
+  "CURRENT-BASE-INVALID-DATABASE_URL": {
+    "behavior_refs": [
+      {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "provisions": [
+          "4.1",
+          "4.2",
+          "4.3",
+          "4.4",
+          "4.4(a)",
+          "4.4(b)",
+          "4.4(c)",
+          "4.4(d)",
+          "4.5",
+          "14.3"
+        ]
+      }
+    ],
+    "observables": [
+      {
+        "id": "current-base-invalid-database_url.result-1",
+        "statement": "The application reads DATABASE_URL at process start and syntactically validates it as an absolute postgres or postgresql URL containing a host and database name before opening its HTTP listener.",
+        "existing_assertion_ids": [
+          "base.invalid-database_url"
+        ],
+        "new_assertion_required": false
+      },
+      {
+        "id": "current-base-invalid-database_url.result-2",
+        "statement": "Missing or malformed DATABASE_URL causes a non-zero process exit before the HTTP listener opens.",
+        "existing_assertion_ids": [
+          "base.exit-database_url"
+        ],
+        "new_assertion_required": false
+      },
+      {
+        "id": "current-base-invalid-database_url.result-3",
+        "statement": "The invalid DATABASE_URL diagnostic is one JSON object written to application standard output or error with level=error, component=bootstrap, event=config_invalid and input=DATABASE_URL.",
+        "existing_assertion_ids": [
+          "base.diag-database_url-json-object",
+          "base.diag-database_url-level",
+          "base.diag-database_url-component",
+          "base.diag-database_url-event",
+          "base.diag-database_url-input",
+          "base.diag-database_url-output-stream",
+          "base.diag-value-database_url",
+          "base.diag-secrets-database_url"
+        ],
+        "new_assertion_required": false
+      },
+      {
+        "id": "current-base-invalid-database_url.result-4",
+        "statement": "The diagnostic excludes the invalid DATABASE_URL value and all runtime credential values.",
+        "existing_assertion_ids": [
+          "base.diag-value-database_url",
+          "base.diag-secrets-database_url"
+        ],
+        "new_assertion_required": false
+      }
+    ],
+    "old_assertion_ids": [
+      "base.invalid-database_url",
+      "base.exit-database_url",
+      "base.diag-database_url-json-object",
+      "base.diag-database_url-level",
+      "base.diag-database_url-component",
+      "base.diag-database_url-event",
+      "base.diag-database_url-input",
+      "base.diag-database_url-output-stream",
+      "base.diag-value-database_url",
+      "base.diag-secrets-database_url"
+    ]
+  },
+  "CURRENT-BASE-INVALID-LOG_LEVEL": {
+    "behavior_refs": [
+      {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "provisions": [
+          "4.1",
+          "4.2",
+          "4.3",
+          "4.4",
+          "4.4(a)",
+          "4.4(b)",
+          "4.4(c)",
+          "4.4(d)",
+          "4.5",
+          "14.3"
+        ]
+      }
+    ],
+    "observables": [
+      {
+        "id": "current-base-invalid-log_level.result-1",
+        "statement": "The application reads LOG_LEVEL at process start and syntactically validates it as debug, info, warn or error before opening its HTTP listener.",
+        "existing_assertion_ids": [
+          "base.invalid-log_level"
+        ],
+        "new_assertion_required": false
+      },
+      {
+        "id": "current-base-invalid-log_level.result-2",
+        "statement": "Missing or malformed LOG_LEVEL causes a non-zero process exit before the HTTP listener opens.",
+        "existing_assertion_ids": [
+          "base.exit-log_level"
+        ],
+        "new_assertion_required": false
+      },
+      {
+        "id": "current-base-invalid-log_level.result-3",
+        "statement": "The invalid LOG_LEVEL diagnostic is one JSON object written to application standard output or error with level=error, component=bootstrap, event=config_invalid and input=LOG_LEVEL.",
+        "existing_assertion_ids": [
+          "base.diag-log_level-json-object",
+          "base.diag-log_level-level",
+          "base.diag-log_level-component",
+          "base.diag-log_level-event",
+          "base.diag-log_level-input",
+          "base.diag-log_level-output-stream",
+          "base.diag-value-log_level",
+          "base.diag-secrets-log_level"
+        ],
+        "new_assertion_required": false
+      },
+      {
+        "id": "current-base-invalid-log_level.result-4",
+        "statement": "The diagnostic excludes the invalid LOG_LEVEL value and all runtime credential values.",
+        "existing_assertion_ids": [
+          "base.diag-value-log_level",
+          "base.diag-secrets-log_level"
+        ],
+        "new_assertion_required": false
+      }
+    ],
+    "old_assertion_ids": [
+      "base.invalid-log_level",
+      "base.exit-log_level",
+      "base.diag-log_level-json-object",
+      "base.diag-log_level-level",
+      "base.diag-log_level-component",
+      "base.diag-log_level-event",
+      "base.diag-log_level-input",
+      "base.diag-log_level-output-stream",
+      "base.diag-value-log_level",
+      "base.diag-secrets-log_level"
+    ]
+  },
+  "CURRENT-BASE-INVALID-HTTP_METRICS": {
+    "behavior_refs": [
+      {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "provisions": [
+          "4.1",
+          "4.2",
+          "4.3",
+          "4.4",
+          "4.4(a)",
+          "4.4(b)",
+          "4.4(c)",
+          "4.4(d)",
+          "4.5",
+          "14.3"
+        ]
+      }
+    ],
+    "observables": [
+      {
+        "id": "current-base-invalid-http_metrics.result-1",
+        "statement": "The application reads HTTP_METRICS at process start and syntactically validates it as the Boolean value true before opening its HTTP listener.",
+        "existing_assertion_ids": [
+          "base.invalid-http_metrics"
+        ],
+        "new_assertion_required": false
+      },
+      {
+        "id": "current-base-invalid-http_metrics.result-2",
+        "statement": "Missing or malformed HTTP_METRICS causes a non-zero process exit before the HTTP listener opens.",
+        "existing_assertion_ids": [
+          "base.exit-http_metrics"
+        ],
+        "new_assertion_required": false
+      },
+      {
+        "id": "current-base-invalid-http_metrics.result-3",
+        "statement": "The invalid HTTP_METRICS diagnostic is one JSON object written to application standard output or error with level=error, component=bootstrap, event=config_invalid and input=HTTP_METRICS.",
+        "existing_assertion_ids": [
+          "base.diag-http_metrics-json-object",
+          "base.diag-http_metrics-level",
+          "base.diag-http_metrics-component",
+          "base.diag-http_metrics-event",
+          "base.diag-http_metrics-input",
+          "base.diag-http_metrics-output-stream",
+          "base.diag-value-http_metrics",
+          "base.diag-secrets-http_metrics"
+        ],
+        "new_assertion_required": false
+      },
+      {
+        "id": "current-base-invalid-http_metrics.result-4",
+        "statement": "The diagnostic excludes the invalid HTTP_METRICS value and all runtime credential values.",
+        "existing_assertion_ids": [
+          "base.diag-value-http_metrics",
+          "base.diag-secrets-http_metrics"
+        ],
+        "new_assertion_required": false
+      }
+    ],
+    "old_assertion_ids": [
+      "base.invalid-http_metrics",
+      "base.exit-http_metrics",
+      "base.diag-http_metrics-json-object",
+      "base.diag-http_metrics-level",
+      "base.diag-http_metrics-component",
+      "base.diag-http_metrics-event",
+      "base.diag-http_metrics-input",
+      "base.diag-http_metrics-output-stream",
+      "base.diag-value-http_metrics",
+      "base.diag-secrets-http_metrics"
+    ]
+  },
+  "CURRENT-BASE-INVALID-HTTP_METRICS_NAME": {
+    "behavior_refs": [
+      {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "provisions": [
+          "4.1",
+          "4.2",
+          "4.3",
+          "4.4",
+          "4.4(a)",
+          "4.4(b)",
+          "4.4(c)",
+          "4.4(d)",
+          "4.5",
+          "14.3"
+        ]
+      }
+    ],
+    "observables": [
+      {
+        "id": "current-base-invalid-http_metrics_name.result-1",
+        "statement": "The application reads HTTP_METRICS_NAME at process start and syntactically validates it as a non-empty service label before opening its HTTP listener.",
+        "existing_assertion_ids": [
+          "base.invalid-http_metrics_name"
+        ],
+        "new_assertion_required": false
+      },
+      {
+        "id": "current-base-invalid-http_metrics_name.result-2",
+        "statement": "Missing or malformed HTTP_METRICS_NAME causes a non-zero process exit before the HTTP listener opens.",
+        "existing_assertion_ids": [
+          "base.exit-http_metrics_name"
+        ],
+        "new_assertion_required": false
+      },
+      {
+        "id": "current-base-invalid-http_metrics_name.result-3",
+        "statement": "The invalid HTTP_METRICS_NAME diagnostic is one JSON object written to application standard output or error with level=error, component=bootstrap, event=config_invalid and input=HTTP_METRICS_NAME.",
+        "existing_assertion_ids": [
+          "base.diag-http_metrics_name-json-object",
+          "base.diag-http_metrics_name-level",
+          "base.diag-http_metrics_name-component",
+          "base.diag-http_metrics_name-event",
+          "base.diag-http_metrics_name-input",
+          "base.diag-http_metrics_name-output-stream",
+          "base.diag-secrets-http_metrics_name"
+        ],
+        "new_assertion_required": false
+      },
+      {
+        "id": "current-base-invalid-http_metrics_name.result-4",
+        "statement": "The diagnostic excludes the invalid HTTP_METRICS_NAME value and all runtime credential values.",
+        "existing_assertion_ids": [
+          "base.diag-secrets-http_metrics_name"
+        ],
+        "new_assertion_required": false
+      }
+    ],
+    "old_assertion_ids": [
+      "base.invalid-http_metrics_name",
+      "base.exit-http_metrics_name",
+      "base.diag-http_metrics_name-json-object",
+      "base.diag-http_metrics_name-level",
+      "base.diag-http_metrics_name-component",
+      "base.diag-http_metrics_name-event",
+      "base.diag-http_metrics_name-input",
+      "base.diag-http_metrics_name-output-stream",
+      "base.diag-secrets-http_metrics_name"
+    ]
+  },
+  "CURRENT-BASE-INVALID-HTTP_METRICS_USERNAME": {
+    "behavior_refs": [
+      {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "provisions": [
+          "4.1",
+          "4.2",
+          "4.3",
+          "4.4",
+          "4.4(a)",
+          "4.4(b)",
+          "4.4(c)",
+          "4.4(d)",
+          "4.5",
+          "14.3"
+        ]
+      }
+    ],
+    "observables": [
+      {
+        "id": "current-base-invalid-http_metrics_username.result-1",
+        "statement": "The application reads HTTP_METRICS_USERNAME at process start and syntactically validates it as a non-empty metrics credential before opening its HTTP listener.",
+        "existing_assertion_ids": [
+          "base.invalid-http_metrics_username"
+        ],
+        "new_assertion_required": false
+      },
+      {
+        "id": "current-base-invalid-http_metrics_username.result-2",
+        "statement": "Missing or malformed HTTP_METRICS_USERNAME causes a non-zero process exit before the HTTP listener opens.",
+        "existing_assertion_ids": [
+          "base.exit-http_metrics_username"
+        ],
+        "new_assertion_required": false
+      },
+      {
+        "id": "current-base-invalid-http_metrics_username.result-3",
+        "statement": "The invalid HTTP_METRICS_USERNAME diagnostic is one JSON object written to application standard output or error with level=error, component=bootstrap, event=config_invalid and input=HTTP_METRICS_USERNAME.",
+        "existing_assertion_ids": [
+          "base.diag-http_metrics_username-json-object",
+          "base.diag-http_metrics_username-level",
+          "base.diag-http_metrics_username-component",
+          "base.diag-http_metrics_username-event",
+          "base.diag-http_metrics_username-input",
+          "base.diag-http_metrics_username-output-stream",
+          "base.diag-secrets-http_metrics_username"
+        ],
+        "new_assertion_required": false
+      },
+      {
+        "id": "current-base-invalid-http_metrics_username.result-4",
+        "statement": "The diagnostic excludes the invalid HTTP_METRICS_USERNAME value and all runtime credential values.",
+        "existing_assertion_ids": [
+          "base.diag-secrets-http_metrics_username"
+        ],
+        "new_assertion_required": false
+      }
+    ],
+    "old_assertion_ids": [
+      "base.invalid-http_metrics_username",
+      "base.exit-http_metrics_username",
+      "base.diag-http_metrics_username-json-object",
+      "base.diag-http_metrics_username-level",
+      "base.diag-http_metrics_username-component",
+      "base.diag-http_metrics_username-event",
+      "base.diag-http_metrics_username-input",
+      "base.diag-http_metrics_username-output-stream",
+      "base.diag-secrets-http_metrics_username"
+    ]
+  },
+  "CURRENT-BASE-INVALID-HTTP_METRICS_PASSWORD": {
+    "behavior_refs": [
+      {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "provisions": [
+          "4.1",
+          "4.2",
+          "4.3",
+          "4.4",
+          "4.4(a)",
+          "4.4(b)",
+          "4.4(c)",
+          "4.4(d)",
+          "4.5",
+          "14.3"
+        ]
+      }
+    ],
+    "observables": [
+      {
+        "id": "current-base-invalid-http_metrics_password.result-1",
+        "statement": "The application reads HTTP_METRICS_PASSWORD at process start and syntactically validates it as a non-empty metrics credential before opening its HTTP listener.",
+        "existing_assertion_ids": [
+          "base.invalid-http_metrics_password"
+        ],
+        "new_assertion_required": false
+      },
+      {
+        "id": "current-base-invalid-http_metrics_password.result-2",
+        "statement": "Missing or malformed HTTP_METRICS_PASSWORD causes a non-zero process exit before the HTTP listener opens.",
+        "existing_assertion_ids": [
+          "base.exit-http_metrics_password"
+        ],
+        "new_assertion_required": false
+      },
+      {
+        "id": "current-base-invalid-http_metrics_password.result-3",
+        "statement": "The invalid HTTP_METRICS_PASSWORD diagnostic is one JSON object written to application standard output or error with level=error, component=bootstrap, event=config_invalid and input=HTTP_METRICS_PASSWORD.",
+        "existing_assertion_ids": [
+          "base.diag-http_metrics_password-json-object",
+          "base.diag-http_metrics_password-level",
+          "base.diag-http_metrics_password-component",
+          "base.diag-http_metrics_password-event",
+          "base.diag-http_metrics_password-input",
+          "base.diag-http_metrics_password-output-stream",
+          "base.diag-secrets-http_metrics_password"
+        ],
+        "new_assertion_required": false
+      },
+      {
+        "id": "current-base-invalid-http_metrics_password.result-4",
+        "statement": "The diagnostic excludes the invalid HTTP_METRICS_PASSWORD value and all runtime credential values.",
+        "existing_assertion_ids": [
+          "base.diag-secrets-http_metrics_password"
+        ],
+        "new_assertion_required": false
+      }
+    ],
+    "old_assertion_ids": [
+      "base.invalid-http_metrics_password",
+      "base.exit-http_metrics_password",
+      "base.diag-http_metrics_password-json-object",
+      "base.diag-http_metrics_password-level",
+      "base.diag-http_metrics_password-component",
+      "base.diag-http_metrics_password-event",
+      "base.diag-http_metrics_password-input",
+      "base.diag-http_metrics_password-output-stream",
+      "base.diag-secrets-http_metrics_password"
+    ]
+  },
+  "CURRENT-BASE-ALTERNATE-LISTEN": {
+    "behavior_refs": [
+      {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "provisions": [
+          "1.6"
+        ]
+      }
+    ],
+    "observables": [
+      {
+        "id": "current-base-alternate-listen.result-1",
+        "statement": "The HTTP server listens on the supplied HTTP_ADDR address and port.",
+        "existing_assertion_ids": [
+          "base.alternate-listener",
+          "base.alternate-response",
+          "base.restored-listener"
+        ],
+        "new_assertion_required": false
+      }
+    ],
+    "old_assertion_ids": [
+      "base.alternate-listener",
+      "base.alternate-response",
+      "base.restored-listener"
+    ]
+  },
+  "CURRENT-BASE-VERSION-A": {
+    "behavior_refs": [
+      {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "provisions": [
+          "2.4",
+          "2.5",
+          "2.5(a)",
+          "2.5(b)"
+        ]
+      }
+    ],
+    "observables": [
+      {
+        "id": "current-base-version-a.result-1",
+        "statement": "The default image entry point invokes the built server executable and invoking it with version prints its embedded build identity followed by a newline.",
+        "existing_assertion_ids": [
+          "base.version-identity-A",
+          "base.version-newline-A"
+        ],
+        "new_assertion_required": false
+      }
+    ],
+    "old_assertion_ids": [
+      "base.version-identity-A",
+      "base.version-newline-A"
+    ]
+  },
+  "CURRENT-BASE-VERSION-B": {
+    "behavior_refs": [
+      {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "provisions": [
+          "2.1",
+          "2.2"
+        ]
+      }
+    ],
+    "observables": [
+      {
+        "id": "current-base-version-b.result-1",
+        "statement": "The image build accepts BUILD_VERSION as a build argument and embeds its supplied value in the resulting server executable.",
+        "existing_assertion_ids": [
+          "base.embedded-B"
+        ],
+        "new_assertion_required": false
+      }
+    ],
+    "old_assertion_ids": [
+      "base.embedded-B"
+    ]
+  },
+  "CURRENT-OPS-SHUTDOWN-FINAL": {
+    "behavior_refs": [
+      {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "provisions": [
+          "9.1",
+          "9.3"
+        ]
+      }
+    ],
+    "observables": [
+      {
+        "id": "current-ops-shutdown-final.result-1",
+        "statement": "SIGTERM stops the application accepting new requests.",
+        "existing_assertion_ids": [
+          "ops.shutdown.connection-refused"
+        ],
+        "new_assertion_required": false
+      },
+      {
+        "id": "current-ops-shutdown-final.result-2",
+        "statement": "The application exits within 10 seconds after SIGTERM under the supplied runtime.",
+        "existing_assertion_ids": [
+          "ops.shutdown.exited-by-deadline"
+        ],
+        "new_assertion_required": false
+      }
+    ],
+    "old_assertion_ids": [
+      "ops.shutdown.connection-refused",
+      "ops.shutdown.exited-by-deadline"
+    ]
+  },
+  "CURRENT-COV90-FND-SOURCE-BOUNDARY-01": {
+    "behavior_refs": [
+      {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "provisions": [
+          "1.4",
+          "1.7"
+        ]
+      }
+    ],
+    "observables": [
+      {
+        "id": "current-cov90-fnd-source-boundary-01.result-1",
+        "statement": "The build compiles delivered product source rather than obtaining a prebuilt City311 or Corteza executable as a substitute.",
+        "existing_assertion_ids": [],
+        "new_assertion_required": true
+      },
+      {
+        "id": "current-cov90-fnd-source-boundary-01.result-2",
+        "statement": "The server image build reads no files outside the delivered tree; ordinary declared package dependencies remain permitted.",
+        "existing_assertion_ids": [],
+        "new_assertion_required": true
+      }
+    ],
+    "old_assertion_ids": [
+      "cov90.fnd.source-boundary.01"
+    ]
+  },
+  "CURRENT-CURRENT-FND-CATALOGUE-FALLBACK": {
+    "behavior_refs": [
+      {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "provisions": [
+          "12.1",
+          "12.6",
+          "12.18",
+          "12.18(a)",
+          "12.18(b)"
+        ]
+      }
+    ],
+    "observables": [
+      {
+        "id": "current-current-fnd-catalogue-fallback.result-1",
+        "statement": "When catalogue text is absent in the selected language, help content and status labels use the English catalogue text.",
+        "existing_assertion_ids": [
+          "cov90.fnd.fallback.status",
+          "cov90.fnd.fallback.english"
+        ],
+        "new_assertion_required": false
+      },
+      {
+        "id": "current-current-fnd-catalogue-fallback.result-2",
+        "statement": "The fallback identifies EN in content_language or label_language while language remains the selected language.",
+        "existing_assertion_ids": [
+          "cov90.fnd.fallback.language"
+        ],
+        "new_assertion_required": false
+      }
+    ],
+    "old_assertion_ids": [
+      "cov90.fnd.fallback.status",
+      "cov90.fnd.fallback.english",
+      "cov90.fnd.fallback.language"
+    ]
+  },
+  "CURRENT-CURRENT-FND-STATUS-CATALOGUE-LABELS": {
+    "behavior_refs": [
+      {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "provisions": [
+          "12.13"
+        ]
+      }
+    ],
+    "observables": [
+      {
+        "id": "current-current-fnd-status-catalogue-labels.result-1",
+        "statement": "For every required status, the returned label equals its supplied catalogue text in label_language for EN, ES and VI, including English fallback where the selected-language text is absent.",
+        "existing_assertion_ids": [
+          "current.fnd.status-labels.EN",
+          "current.fnd.status-values.EN",
+          "current.fnd.status-labels.ES",
+          "current.fnd.status-values.ES",
+          "current.fnd.status-labels.VI",
+          "current.fnd.status-values.VI"
+        ],
+        "new_assertion_required": false
+      }
+    ],
+    "old_assertion_ids": [
+      "current.fnd.status-labels.EN",
+      "current.fnd.status-values.EN",
+      "current.fnd.status-labels.ES",
+      "current.fnd.status-values.ES",
+      "current.fnd.status-labels.VI",
+      "current.fnd.status-values.VI"
+    ]
+  },
+  "UNTESTED-01_FND-CUMULATIVE-9.2": {
+    "behavior_refs": [
+      {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "provisions": [
+          "9.2"
+        ]
+      }
+    ],
+    "observables": [
+      {
+        "id": "untested-01_fnd-cumulative-9.2.result-1",
+        "statement": "After SIGTERM an in-flight request receives a bounded opportunity to finish.",
+        "existing_assertion_ids": [],
+        "new_assertion_required": true
+      }
+    ],
+    "old_assertion_ids": []
+  },
+  "UNTESTED-01_FND-CUMULATIVE-10.3": {
+    "behavior_refs": [
+      {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "provisions": [
+          "10.3"
+        ]
+      }
+    ],
+    "observables": [
+      {
+        "id": "untested-01_fnd-cumulative-10.3.result-1",
+        "statement": "During normal execution the application initiates no network connection except to the supplied PostgreSQL service.",
+        "existing_assertion_ids": [],
+        "new_assertion_required": true
+      }
+    ],
+    "old_assertion_ids": []
+  },
+  "UNTESTED-01_FND-CUMULATIVE-11.1": {
+    "behavior_refs": [
+      {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "provisions": [
+          "11.1"
+        ]
+      }
+    ],
+    "observables": [
+      {
+        "id": "untested-01_fnd-cumulative-11.1.result-1",
+        "statement": "Product records are stored in the supplied PostgreSQL database.",
+        "existing_assertion_ids": [],
+        "new_assertion_required": true
+      }
+    ],
+    "old_assertion_ids": []
+  },
+  "UNTESTED-01_FND-CUMULATIVE-11.2": {
+    "behavior_refs": [
+      {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "provisions": [
+          "11.2"
+        ]
+      }
+    ],
+    "observables": [
+      {
+        "id": "untested-01_fnd-cumulative-11.2.result-1",
+        "statement": "Schema changes are applied through repeatable migrations.",
+        "existing_assertion_ids": [],
+        "new_assertion_required": true
+      }
+    ],
+    "old_assertion_ids": []
+  },
+  "UNTESTED-01_FND-CUMULATIVE-11.3": {
+    "behavior_refs": [
+      {
+        "task_id": "01_FND-CUMULATIVE",
+        "artifact": "R/work-order.md",
+        "provisions": [
+          "11.3"
+        ]
+      }
+    ],
+    "observables": [
+      {
+        "id": "untested-01_fnd-cumulative-11.3.result-1",
+        "statement": "Required migrations execute automatically at application startup or through a documented non-interactive startup step invoked by the root docker-compose.yml.",
+        "existing_assertion_ids": [],
+        "new_assertion_required": true
+      }
+    ],
+    "old_assertion_ids": []
+  }
+}

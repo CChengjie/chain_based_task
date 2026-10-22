@@ -1,0 +1,30 @@
+{
+  "schema": "late-public-observations-v1",
+  "scenario": "late-rpt-report-revocation",
+  "observations": [
+    {
+      "surface": "product",
+      "operation": "report_run",
+      "method": "GET",
+      "path": "/api/v1/staff/reports/affddc2f0598bd93191d1e2f00fc3607/run",
+      "status": 200,
+      "response_sha256": "02577059258422549cf74be713bd51c84ec803d7355b859ab7d2a69fab2b7a1c"
+    },
+    {
+      "surface": "product",
+      "operation": "report_revoke_authority",
+      "method": "POST",
+      "path": "/api/v1/system/roles/revoke",
+      "status": 200,
+      "response_sha256": "55d0fdd6399a7247ab41c687a27510184e55c3e091ab0952537da11ffdb19404"
+    },
+    {
+      "surface": "product",
+      "operation": "report_run",
+      "method": "GET",
+      "path": "/api/v1/staff/reports/affddc2f0598bd93191d1e2f00fc3607/run",
+      "status": 403,
+      "response_sha256": "c6dc5e328ff6c5f8c1e5542cb3c55dc59b8c312cd5aba183def309995af5d446"
+    }
+  ]
+}

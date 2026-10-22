@@ -1,0 +1,22 @@
+{
+  "patches": [
+    {
+      "path": "cmd/app/data_versions.go",
+      "before": "target, tracked := dataRequestResourceLocked(s, r, actor)",
+      "after": "target, tracked := dataRequestResourceLocked(s, r, actor)\n\t\tcalibrationPrior := s.data.Records[target.Model+\"/\"+target.Key]",
+      "expected_count": 1
+    },
+    {
+      "path": "cmd/app/data_versions.go",
+      "before": "record := s.data.Records[target.Model+\"/\"+target.Key]",
+      "after": "record := s.data.Records[target.Model+\"/\"+target.Key]\n\t\t\tif target.Model == \"publication\" && mutation && strings.HasSuffix(r.URL.Path, \"/publish\") { record.Version = calibrationPrior.Version; s.data.Records[target.Model+\"/\"+target.Key] = record }",
+      "expected_count": 1
+    },
+    {
+      "path": "cmd/app/sys_content.go",
+      "before": "\t\trecord.Version++\n\t\trecord.History = append",
+      "after": "\t\tif operation != \"publish\" { record.Version++ }\n\t\trecord.History = append",
+      "expected_count": 1
+    }
+  ]
+}

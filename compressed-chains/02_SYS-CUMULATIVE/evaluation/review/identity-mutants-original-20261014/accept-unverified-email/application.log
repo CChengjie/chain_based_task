@@ -1,0 +1,62 @@
+postgresql-1  | The files belonging to this database system will be owned by user "postgres".
+postgresql-1  | This user must also own the server process.
+postgresql-1  | 
+postgresql-1  | The database cluster will be initialized with locale "en_US.utf8".
+postgresql-1  | The default database encoding has accordingly been set to "UTF8".
+postgresql-1  | The default text search configuration will be set to "english".
+postgresql-1  | 
+postgresql-1  | Data page checksums are disabled.
+postgresql-1  | 
+postgresql-1  | fixing permissions on existing directory /var/lib/postgresql/data ... ok
+postgresql-1  | creating subdirectories ... ok
+postgresql-1  | selecting dynamic shared memory implementation ... posix
+postgresql-1  | selecting default max_connections ... 100
+postgresql-1  | selecting default shared_buffers ... 128MB
+postgresql-1  | selecting default time zone ... UTC
+postgresql-1  | creating configuration files ... ok
+postgresql-1  | running bootstrap script ... ok
+postgresql-1  | sh: locale: not found
+postgresql-1  | 2026-10-14 07:45:07.744 UTC [33] WARNING:  no usable system locales were found
+postgresql-1  | performing post-bootstrap initialization ... ok
+postgresql-1  | syncing data to disk ... ok
+postgresql-1  | initdb: warning: enabling "trust" authentication for local connections
+postgresql-1  | initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+postgresql-1  | 
+postgresql-1  | 
+postgresql-1  | Success. You can now start the database server using:
+postgresql-1  | 
+postgresql-1  |     pg_ctl -D /var/lib/postgresql/data -l logfile start
+postgresql-1  | 
+postgresql-1  | waiting for server to start....2026-10-14 07:45:08.055 UTC [39] LOG:  starting PostgreSQL 16.15 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+postgresql-1  | 2026-10-14 07:45:08.056 UTC [39] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+postgresql-1  | 2026-10-14 07:45:08.059 UTC [42] LOG:  database system was shut down at 2026-10-14 07:45:07 UTC
+postgresql-1  | 2026-10-14 07:45:08.061 UTC [39] LOG:  database system is ready to accept connections
+postgresql-1  |  done
+postgresql-1  | server started
+postgresql-1  | CREATE DATABASE
+postgresql-1  | 
+postgresql-1  | 
+postgresql-1  | /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+postgresql-1  | 
+postgresql-1  | waiting for server to shut down...2026-10-14 07:45:08.175 UTC [39] LOG:  received fast shutdown request
+postgresql-1  | .2026-10-14 07:45:08.176 UTC [39] LOG:  aborting any active transactions
+postgresql-1  | 2026-10-14 07:45:08.177 UTC [39] LOG:  background worker "logical replication launcher" (PID 45) exited with exit code 1
+postgresql-1  | 2026-10-14 07:45:08.177 UTC [40] LOG:  shutting down
+postgresql-1  | 2026-10-14 07:45:08.178 UTC [40] LOG:  checkpoint starting: shutdown immediate
+postgresql-1  | 2026-10-14 07:45:08.197 UTC [40] LOG:  checkpoint complete: wrote 926 buffers (5.7%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.005 s, sync=0.013 s, total=0.021 s; sync files=301, longest=0.003 s, average=0.001 s; distance=4283 kB, estimate=4283 kB; lsn=0/1925D10, redo lsn=0/1925D10
+postgresql-1  | 2026-10-14 07:45:08.199 UTC [39] LOG:  database system is shut down
+postgresql-1  |  done
+postgresql-1  | server stopped
+postgresql-1  | 
+postgresql-1  | PostgreSQL init process complete; ready for start up.
+postgresql-1  | 
+postgresql-1  | 2026-10-14 07:45:08.288 UTC [1] LOG:  starting PostgreSQL 16.15 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+postgresql-1  | 2026-10-14 07:45:08.288 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+postgresql-1  | 2026-10-14 07:45:08.288 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+postgresql-1   | 2026-10-14 07:45:08.290 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+postgresql-1   | 2026-10-14 07:45:08.292 UTC [55] LOG:  database system was shut down at 2026-10-14 07:45:08 UTC
+postgresql-1   | 2026-10-14 07:45:08.294 UTC [1] LOG:  database system is ready to accept connections
+application-1  | {"time":"2026-10-14T07:45:11.589855923Z","level":"info","msg":"request_completed","time":"2026-10-14T07:45:11Z","component":"http","event":"request_completed","request_id":"1419492a5c927cd14813e3edfd019277","method":"GET","path":"/healthz","status":200}
+application-1  | {"time":"2026-10-14T07:45:11.632385381Z","level":"info","msg":"request_completed","time":"2026-10-14T07:45:11Z","component":"http","event":"request_completed","request_id":"259197aa55919dc1684cb324836bc8da","method":"GET","path":"/api/v1/auth/oidc/start","status":302}
+application-1  | {"time":"2026-10-14T07:45:12.363198465Z","level":"info","msg":"request_completed","time":"2026-10-14T07:45:12Z","component":"http","event":"request_completed","request_id":"909dc05a9e25caec52910d9f587b1fb9","method":"GET","path":"/api/v1/auth/oidc/callback","status":401}
+application-1  | {"time":"2026-10-14T07:45:12.367868173Z","level":"info","msg":"request_completed","time":"2026-10-14T07:45:12Z","component":"http","event":"request_completed","request_id":"f3247f6ce4fe579c0676ac6d7e9f723c","method":"GET","path":"/api/v1/account/profile","status":401}

@@ -1,0 +1,438 @@
+The files belonging to this database system will be owned by user "postgres".
+This user must also own the server process.
+
+The database cluster will be initialized with locale "en_US.utf8".
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+fixing permissions on existing directory /var/lib/postgresql/data ... ok
+creating subdirectories ... ok
+selecting dynamic shared memory implementation ... posix
+selecting default max_connections ... 100
+selecting default shared_buffers ... 128MB
+selecting default time zone ... UTC
+creating configuration files ... ok
+running bootstrap script ... ok
+sh: locale: not found
+2026-10-22 06:47:09.128 UTC [33] WARNING:  no usable system locales were found
+performing post-bootstrap initialization ... ok
+initdb: warning: enabling "trust" authentication for local connections
+initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+syncing data to disk ... ok
+
+
+Success. You can now start the database server using:
+
+    pg_ctl -D /var/lib/postgresql/data -l logfile start
+
+waiting for server to start....2026-10-22 06:47:09.578 UTC [39] LOG:  starting PostgreSQL 16.15 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+2026-10-22 06:47:09.580 UTC [39] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-10-22 06:47:09.583 UTC [42] LOG:  database system was shut down at 2026-10-22 06:47:09 UTC
+2026-10-22 06:47:09.585 UTC [39] LOG:  database system is ready to accept connections
+ done
+server started
+CREATE DATABASE
+
+
+/usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+
+waiting for server to shut down...2026-10-22 06:47:09.734 UTC [39] LOG:  received fast shutdown request
+.2026-10-22 06:47:09.737 UTC [39] LOG:  aborting any active transactions
+2026-10-22 06:47:09.739 UTC [39] LOG:  background worker "logical replication launcher" (PID 45) exited with exit code 1
+2026-10-22 06:47:09.739 UTC [40] LOG:  shutting down
+2026-10-22 06:47:09.740 UTC [40] LOG:  checkpoint starting: shutdown immediate
+2026-10-22 06:47:09.781 UTC [40] LOG:  checkpoint complete: wrote 926 buffers (5.7%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.014 s, sync=0.023 s, total=0.042 s; sync files=301, longest=0.008 s, average=0.001 s; distance=4283 kB, estimate=4283 kB; lsn=0/1925D10, redo lsn=0/1925D10
+2026-10-22 06:47:09.783 UTC [39] LOG:  database system is shut down
+ done
+server stopped
+
+PostgreSQL init process complete; ready for start up.
+
+2026-10-22 06:47:09.852 UTC [1] LOG:  starting PostgreSQL 16.15 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+2026-10-22 06:47:09.852 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-10-22 06:47:09.852 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-10-22 06:47:09.859 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-10-22 06:47:09.863 UTC [55] LOG:  database system was shut down at 2026-10-22 06:47:09 UTC
+2026-10-22 06:47:09.868 UTC [1] LOG:  database system is ready to accept connections
+2026-10-22 06:47:31.436 UTC [1] LOG:  received fast shutdown request
+2026-10-22 06:47:31.437 UTC [1] LOG:  aborting any active transactions
+2026-10-22 06:47:31.437 UTC [66] FATAL:  terminating connection due to administrator command
+2026-10-22 06:47:31.437 UTC [65] FATAL:  terminating connection due to administrator command
+2026-10-22 06:47:31.442 UTC [1] LOG:  background worker "logical replication launcher" (PID 58) exited with exit code 1
+2026-10-22 06:47:31.442 UTC [53] LOG:  shutting down
+2026-10-22 06:47:31.443 UTC [53] LOG:  checkpoint starting: shutdown immediate
+2026-10-22 06:47:31.462 UTC [110] FATAL:  the database system is shutting down
+2026-10-22 06:47:31.471 UTC [53] LOG:  checkpoint complete: wrote 296 buffers (1.8%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.015 s, sync=0.009 s, total=0.030 s; sync files=106, longest=0.003 s, average=0.001 s; distance=2898 kB, estimate=2898 kB; lsn=0/1BFA7C8, redo lsn=0/1BFA7C8
+2026-10-22 06:47:31.473 UTC [1] LOG:  database system is shut down
+
+PostgreSQL Database directory appears to contain a database; Skipping initialization
+
+2026-10-22 06:47:34.978 UTC [1] LOG:  starting PostgreSQL 16.15 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+2026-10-22 06:47:34.978 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-10-22 06:47:34.978 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-10-22 06:47:34.983 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-10-22 06:47:34.986 UTC [29] LOG:  database system was shut down at 2026-10-22 06:47:31 UTC
+2026-10-22 06:47:34.990 UTC [1] LOG:  database system is ready to accept connections
+2026-10-22 06:47:58.924 UTC [486] ERROR:  canceling statement due to user request
+2026-10-22 06:47:58.924 UTC [486] STATEMENT:  CREATE TABLE IF NOT EXISTS data_models (model_key TEXT PRIMARY KEY, fields JSONB NOT NULL);
+	CREATE TABLE IF NOT EXISTS data_records (
+	 model_key TEXT NOT NULL REFERENCES data_models(model_key),
+	 id TEXT NOT NULL, payload JSONB NOT NULL,
+	 created_at TIMESTAMPTZ NOT NULL, updated_at TIMESTAMPTZ NOT NULL,
+	 version BIGINT NOT NULL CHECK(version>0), PRIMARY KEY(model_key,id)
+	);
+	CREATE INDEX IF NOT EXISTS data_records_updated ON data_records(model_key,updated_at,id);
+	ALTER TABLE sys_accounts ADD COLUMN IF NOT EXISTS updated_at TIMESTAMPTZ;
+	UPDATE sys_accounts SET updated_at=created_at WHERE updated_at IS NULL;
+	ALTER TABLE sys_records ADD COLUMN IF NOT EXISTS updated_at TIMESTAMPTZ;
+	UPDATE sys_records SET updated_at=created_at WHERE updated_at IS NULL;
+	ALTER TABLE sys_attachments ADD COLUMN IF NOT EXISTS updated_at TIMESTAMPTZ;
+	UPDATE sys_attachments SET updated_at=created_at WHERE updated_at IS NULL;
+	ALTER TABLE sys_audit ADD COLUMN IF NOT EXISTS updated_at TIMESTAMPTZ;
+	UPDATE sys_audit SET updated_at=created_at WHERE updated_at IS NULL;
+	INSERT INTO schema_migrations(version) VALUES ('005_data') ON CONFLICT DO NOTHING;
+	ALTER TABLE sys_sessions ADD COLUMN IF NOT EXISTS updated_at TIMESTAMPTZ;
+	UPDATE sys_sessions SET updated_at=created_at WHERE updated_at IS NULL;
+	ALTER TABLE sys_reset_tokens ADD COLUMN IF NOT EXISTS updated_at TIMESTAMPTZ;
+	UPDATE sys_reset_tokens SET updated_at=created_at WHERE updated_at IS NULL;
+	CREATE OR REPLACE FUNCTION city311_record_update_instant() RETURNS trigger AS $$
+	BEGIN
+	 IF NEW.payload IS DISTINCT FROM OLD.payload THEN NEW.updated_at=clock_timestamp(); END IF;
+	 RETURN NEW;
+	END;
+	$$ LANGUAGE plpgsql;
+	DO $$ DECLARE t text; BEGIN
+	 FOREACH t IN ARRAY ARRAY['sys_accounts','sys_attachments','sys_records','sys_sessions','sys_reset_tokens'] LOOP
+	  IF NOT EXISTS (SELECT 1 FROM pg_trigger WHERE tgname=t||'_update_instant' AND tgrelid=t::regclass) THEN
+	   EXECUTE format('CREATE TRIGGER %I BEFORE UPDATE ON %I FOR EACH ROW EXECUTE FUNCTION city311_record_update_instant()',t||'_update_instant',t);
+	  END IF;
+	 END LOOP;
+	END $$;
+	DO $$ DECLARE t text; BEGIN
+	 FOREACH t IN ARRAY ARRAY['sys_accounts','sys_attachments','sys_records','sys_sessions','sys_reset_tokens','sys_audit'] LOOP
+	  EXECUTE format('ALTER TABLE %I ALTER COLUMN updated_at SET DEFAULT now()',t);
+	  EXECUTE format('ALTER TABLE %I ALTER COLUMN updated_at SET NOT NULL',t);
+	 END LOOP;
+	END $$;
+	
+2026-10-22 06:47:58.961 UTC [486] LOG:  could not send data to client: Broken pipe
+2026-10-22 06:47:58.961 UTC [486] FATAL:  connection to client lost
+2026-10-22 06:48:06.360 UTC [686] ERROR:  canceling statement due to user request
+2026-10-22 06:48:06.360 UTC [686] STATEMENT:  CREATE TABLE IF NOT EXISTS schema_migrations (version TEXT PRIMARY KEY, applied_at TIMESTAMPTZ NOT NULL DEFAULT now());
+	CREATE TABLE IF NOT EXISTS runtime_sentinel (id INTEGER PRIMARY KEY CHECK (id=1), value TEXT NOT NULL, updated_at TIMESTAMPTZ NOT NULL DEFAULT now());
+	CREATE TABLE IF NOT EXISTS help_content (help_key TEXT PRIMARY KEY, context_key TEXT NOT NULL, content TEXT NOT NULL, version INTEGER NOT NULL DEFAULT 1, updated_at TIMESTAMPTZ NOT NULL DEFAULT now());
+	INSERT INTO schema_migrations(version) VALUES ('001_init') ON CONFLICT DO NOTHING;
+	
+2026-10-22 06:48:12.767 UTC [27] LOG:  checkpoint starting: immediate force wait
+2026-10-22 06:48:12.789 UTC [27] LOG:  checkpoint complete: wrote 427 buffers (2.6%); 0 WAL file(s) added, 0 removed, 1 recycled; write=0.013 s, sync=0.006 s, total=0.023 s; sync files=45, longest=0.003 s, average=0.001 s; distance=9201 kB, estimate=9201 kB; lsn=0/24F6F80, redo lsn=0/24F6F48
+2026-10-22 06:48:37.079 UTC [1071] FATAL:  password authentication failed for user "city311"
+2026-10-22 06:48:37.079 UTC [1071] DETAIL:  Connection matched file "/var/lib/postgresql/data/pg_hba.conf" line 128: "host all all all scram-sha-256"
+2026-10-22 06:51:23.305 UTC [1] LOG:  received fast shutdown request
+2026-10-22 06:51:23.306 UTC [1] LOG:  aborting any active transactions
+2026-10-22 06:51:23.306 UTC [1374] FATAL:  terminating connection due to administrator command
+2026-10-22 06:51:23.306 UTC [1375] FATAL:  terminating connection due to administrator command
+2026-10-22 06:51:23.307 UTC [1] LOG:  background worker "logical replication launcher" (PID 32) exited with exit code 1
+2026-10-22 06:51:23.308 UTC [27] LOG:  shutting down
+2026-10-22 06:51:23.309 UTC [27] LOG:  checkpoint starting: shutdown immediate
+2026-10-22 06:51:23.319 UTC [27] LOG:  checkpoint complete: wrote 159 buffers (1.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.005 s, sync=0.003 s, total=0.011 s; sync files=45, longest=0.002 s, average=0.001 s; distance=2845 kB, estimate=8566 kB; lsn=0/27BE448, redo lsn=0/27BE448
+2026-10-22 06:51:23.322 UTC [1] LOG:  database system is shut down
+
+PostgreSQL Database directory appears to contain a database; Skipping initialization
+
+2026-10-22 06:51:29.472 UTC [1] LOG:  starting PostgreSQL 16.15 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+2026-10-22 06:51:29.472 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-10-22 06:51:29.472 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-10-22 06:51:29.475 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-10-22 06:51:29.479 UTC [29] LOG:  database system was shut down at 2026-10-22 06:51:23 UTC
+2026-10-22 06:51:29.479 UTC [30] FATAL:  the database system is starting up
+2026-10-22 06:51:29.481 UTC [31] FATAL:  the database system is starting up
+2026-10-22 06:51:29.482 UTC [1] LOG:  database system is ready to accept connections
+2026-10-22 06:56:29.529 UTC [27] LOG:  checkpoint starting: time
+2026-10-22 06:56:39.620 UTC [27] LOG:  checkpoint complete: wrote 102 buffers (0.6%); 0 WAL file(s) added, 0 removed, 0 recycled; write=10.077 s, sync=0.006 s, total=10.091 s; sync files=36, longest=0.002 s, average=0.001 s; distance=2144 kB, estimate=2144 kB; lsn=0/2A06110, redo lsn=0/29D6518
+2026-10-22 06:57:04.271 UTC [856] LOG:  could not receive data from client: Connection reset by peer
+2026-10-22 07:01:29.630 UTC [27] LOG:  checkpoint starting: time
+2026-10-22 07:03:37.071 UTC [27] LOG:  checkpoint complete: wrote 1244 buffers (7.6%); 0 WAL file(s) added, 2 removed, 0 recycled; write=127.414 s, sync=0.018 s, total=127.442 s; sync files=44, longest=0.006 s, average=0.001 s; distance=37147 kB, estimate=37147 kB; lsn=0/F61AE20, redo lsn=0/4E1D1A8
+2026-10-22 07:04:52.839 UTC [27] LOG:  checkpoint starting: wal
+2026-10-22 07:05:49.910 UTC [27] LOG:  checkpoint complete: wrote 3282 buffers (20.0%); 0 WAL file(s) added, 0 removed, 33 recycled; write=56.936 s, sync=0.014 s, total=57.072 s; sync files=44, longest=0.011 s, average=0.001 s; distance=526504 kB, estimate=526504 kB; lsn=0/43293160, redo lsn=0/25047220
+2026-10-22 07:05:54.770 UTC [27] LOG:  checkpoint starting: wal
+2026-10-22 07:06:42.275 UTC [27] LOG:  checkpoint complete: wrote 158 buffers (1.0%); 0 WAL file(s) added, 0 removed, 33 recycled; write=47.322 s, sync=0.145 s, total=47.511 s; sync files=17, longest=0.140 s, average=0.009 s; distance=541564 kB, estimate=541564 kB; lsn=0/63DA4588, redo lsn=0/46126618
+2026-10-22 07:06:47.491 UTC [27] LOG:  checkpoint starting: wal
+2026-10-22 07:07:48.611 UTC [27] LOG:  checkpoint complete: wrote 539 buffers (3.3%); 0 WAL file(s) added, 0 removed, 33 recycled; write=60.948 s, sync=0.113 s, total=61.121 s; sync files=22, longest=0.108 s, average=0.006 s; distance=540800 kB, estimate=541488 kB; lsn=0/852FAD00, redo lsn=0/67146788
+2026-10-22 07:07:54.430 UTC [27] LOG:  checkpoint starting: wal
+2026-10-22 07:09:21.636 UTC [27] LOG:  checkpoint complete: wrote 146 buffers (0.9%); 0 WAL file(s) added, 0 removed, 33 recycled; write=87.119 s, sync=0.033 s, total=87.207 s; sync files=27, longest=0.025 s, average=0.002 s; distance=542272 kB, estimate=542272 kB; lsn=0/A656A0C0, redo lsn=0/882D6798
+2026-10-22 07:09:30.263 UTC [27] LOG:  checkpoint starting: wal
+2026-10-22 07:10:46.915 UTC [27] LOG:  checkpoint complete: wrote 1113 buffers (6.8%); 0 WAL file(s) added, 0 removed, 33 recycled; write=76.517 s, sync=0.105 s, total=76.654 s; sync files=24, longest=0.102 s, average=0.005 s; distance=538751 kB, estimate=541919 kB; lsn=0/C75AD3E0, redo lsn=0/A90F6410
+2026-10-22 07:10:52.248 UTC [27] LOG:  checkpoint starting: wal
+2026-10-22 07:12:17.506 UTC [27] LOG:  checkpoint complete: wrote 606 buffers (3.7%); 0 WAL file(s) added, 0 removed, 33 recycled; write=85.212 s, sync=0.019 s, total=85.259 s; sync files=26, longest=0.013 s, average=0.001 s; distance=543776 kB, estimate=543776 kB; lsn=0/E822EC28, redo lsn=0/CA3FE488
+2026-10-22 07:12:22.568 UTC [27] LOG:  checkpoint starting: wal
+2026-10-22 07:13:15.213 UTC [27] LOG:  checkpoint complete: wrote 157 buffers (1.0%); 0 WAL file(s) added, 0 removed, 33 recycled; write=52.433 s, sync=0.189 s, total=52.646 s; sync files=20, longest=0.182 s, average=0.010 s; distance=537086 kB, estimate=543107 kB; lsn=1/92033C0, redo lsn=0/EB07E028
+2026-10-22 07:13:30.939 UTC [27] LOG:  checkpoint starting: wal
+2026-10-22 07:14:46.687 UTC [27] LOG:  checkpoint complete: wrote 413 buffers (2.5%); 0 WAL file(s) added, 0 removed, 33 recycled; write=75.596 s, sync=0.131 s, total=75.750 s; sync files=24, longest=0.129 s, average=0.006 s; distance=540752 kB, estimate=542871 kB; lsn=1/2A05CAB8, redo lsn=1/C0922B8
+2026-10-22 07:14:56.342 UTC [27] LOG:  checkpoint starting: wal
+2026-10-22 07:16:19.568 UTC [27] LOG:  checkpoint complete: wrote 2125 buffers (13.0%); 0 WAL file(s) added, 0 removed, 33 recycled; write=83.172 s, sync=0.018 s, total=83.226 s; sync files=30, longest=0.012 s, average=0.001 s; distance=544259 kB, estimate=544259 kB; lsn=1/4B6F3358, redo lsn=1/2D413010
+2026-10-22 07:16:27.690 UTC [27] LOG:  checkpoint starting: wal
+2026-10-22 07:17:45.768 UTC [27] LOG:  checkpoint complete: wrote 789 buffers (4.8%); 0 WAL file(s) added, 0 removed, 33 recycled; write=77.912 s, sync=0.146 s, total=78.078 s; sync files=26, longest=0.137 s, average=0.006 s; distance=540774 kB, estimate=543910 kB; lsn=1/6BFCEB38, redo lsn=1/4E42CA90
+2026-10-22 07:17:53.129 UTC [27] LOG:  checkpoint starting: wal
+2026-10-22 07:20:09.836 UTC [27] LOG:  checkpoint complete: wrote 2176 buffers (13.3%); 0 WAL file(s) added, 0 removed, 33 recycled; write=136.673 s, sync=0.008 s, total=136.707 s; sync files=28, longest=0.003 s, average=0.001 s; distance=540524 kB, estimate=543572 kB; lsn=1/8D2972E8, redo lsn=1/6F407AB0
+2026-10-22 07:20:16.167 UTC [1] LOG:  received fast shutdown request
+2026-10-22 07:20:16.168 UTC [1] LOG:  aborting any active transactions
+2026-10-22 07:20:16.168 UTC [4119] FATAL:  terminating connection due to administrator command
+2026-10-22 07:20:16.172 UTC [1] LOG:  background worker "logical replication launcher" (PID 34) exited with exit code 1
+2026-10-22 07:20:16.184 UTC [4118] FATAL:  terminating connection due to administrator command
+2026-10-22 07:20:16.184 UTC [4118] STATEMENT:  SELECT payload->'data'->>'generation' FROM sys_records WHERE id='__metadata'
+2026-10-22 07:20:16.187 UTC [27] LOG:  shutting down
+2026-10-22 07:20:16.188 UTC [27] LOG:  checkpoint starting: shutdown immediate
+2026-10-22 07:20:16.234 UTC [4150] FATAL:  the database system is shutting down
+2026-10-22 07:20:16.331 UTC [4151] FATAL:  the database system is shutting down
+2026-10-22 07:20:16.332 UTC [4152] FATAL:  the database system is shutting down
+2026-10-22 07:20:16.433 UTC [4153] FATAL:  the database system is shutting down
+2026-10-22 07:20:16.442 UTC [27] LOG:  checkpoint complete: wrote 14916 buffers (91.0%); 0 WAL file(s) added, 0 removed, 32 recycled; write=0.204 s, sync=0.034 s, total=0.255 s; sync files=35, longest=0.023 s, average=0.001 s; distance=525837 kB, estimate=541798 kB; lsn=1/8F58B068, redo lsn=1/8F58B068
+2026-10-22 07:20:16.450 UTC [1] LOG:  database system is shut down
+
+PostgreSQL Database directory appears to contain a database; Skipping initialization
+
+2026-10-22 07:20:20.013 UTC [1] LOG:  starting PostgreSQL 16.15 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+2026-10-22 07:20:20.014 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-10-22 07:20:20.014 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-10-22 07:20:20.015 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-10-22 07:20:20.019 UTC [29] LOG:  database system was shut down at 2026-10-22 07:20:16 UTC
+2026-10-22 07:20:20.023 UTC [1] LOG:  database system is ready to accept connections
+2026-10-22 07:20:45.822 UTC [33] LOG:  could not receive data from client: Connection reset by peer
+2026-10-22 07:20:56.280 UTC [99] ERROR:  canceling statement due to user request
+2026-10-22 07:20:56.280 UTC [99] STATEMENT:  INSERT INTO sys_records (id,payload) VALUES($1,$2) ON CONFLICT(id) DO UPDATE SET payload=EXCLUDED.payload WHERE sys_records.payload IS DISTINCT FROM EXCLUDED.payload
+2026-10-22 07:20:56.286 UTC [99] LOG:  could not send data to client: Broken pipe
+2026-10-22 07:20:56.286 UTC [99] FATAL:  connection to client lost
+2026-10-22 07:21:19.552 UTC [98] ERROR:  canceling statement due to user request
+2026-10-22 07:21:19.552 UTC [98] STATEMENT:  SELECT pg_advisory_lock(31120265)
+2026-10-22 07:23:33.084 UTC [498] LOG:  could not receive data from client: Connection reset by peer
+2026-10-22 07:23:45.414 UTC [530] LOG:  could not receive data from client: Connection reset by peer
+2026-10-22 07:23:58.653 UTC [566] ERROR:  canceling statement due to user request
+2026-10-22 07:23:58.653 UTC [566] STATEMENT:  SELECT payload->'data'->>'generation' FROM sys_records WHERE id='__metadata'
+2026-10-22 07:23:58.653 UTC [566] LOG:  could not send data to client: Broken pipe
+2026-10-22 07:23:58.653 UTC [566] FATAL:  connection to client lost
+2026-10-22 07:24:23.705 UTC [626] LOG:  could not receive data from client: Connection reset by peer
+2026-10-22 07:24:58.863 UTC [712] ERROR:  canceling statement due to user request
+2026-10-22 07:24:58.863 UTC [712] STATEMENT:  SELECT payload->'data'->>'generation' FROM sys_records WHERE id='__metadata'
+2026-10-22 07:24:58.868 UTC [712] LOG:  could not receive data from client: Connection reset by peer
+2026-10-22 07:25:20.859 UTC [27] LOG:  checkpoint starting: time
+2026-10-22 07:26:44.664 UTC [981] LOG:  could not receive data from client: Connection reset by peer
+2026-10-22 07:27:26.151 UTC [1088] LOG:  could not receive data from client: Connection reset by peer
+2026-10-22 07:28:14.823 UTC [1212] LOG:  could not receive data from client: Connection reset by peer
+2026-10-22 07:28:35.657 UTC [1266] LOG:  could not receive data from client: Connection reset by peer
+2026-10-22 07:29:16.370 UTC [1368] LOG:  could not receive data from client: Connection reset by peer
+2026-10-22 07:29:50.076 UTC [27] LOG:  checkpoint complete: wrote 14919 buffers (91.1%); 0 WAL file(s) added, 12 removed, 12 recycled; write=269.142 s, sync=0.006 s, total=269.217 s; sync files=42, longest=0.003 s, average=0.001 s; distance=390679 kB, estimate=390679 kB; lsn=1/A761CFE0, redo lsn=1/A7310DD0
+2026-10-22 07:29:57.474 UTC [1476] LOG:  could not receive data from client: Connection reset by peer
+2026-10-22 07:30:07.445 UTC [1500] LOG:  could not receive data from client: Connection reset by peer
+2026-10-22 07:30:20.099 UTC [27] LOG:  checkpoint starting: time
+2026-10-22 07:30:38.786 UTC [1668] LOG:  could not receive data from client: Connection reset by peer
+2026-10-22 07:31:40.765 UTC [2181] ERROR:  canceling statement due to user request
+2026-10-22 07:31:40.765 UTC [2181] STATEMENT:  INSERT INTO data_records(model_key,id,payload,created_at,updated_at,version) SELECT model_key,id,payload,created_at,updated_at,version FROM jsonb_to_recordset($1::jsonb) AS x(model_key text,id text,payload jsonb,created_at timestamptz,updated_at timestamptz,version bigint) ON CONFLICT(model_key,id) DO UPDATE SET payload=EXCLUDED.payload,updated_at=EXCLUDED.updated_at,version=EXCLUDED.version WHERE data_records.payload IS DISTINCT FROM EXCLUDED.payload OR data_records.version<>EXCLUDED.version
+2026-10-22 07:31:55.092 UTC [2324] LOG:  could not receive data from client: Connection reset by peer
+2026-10-22 07:32:06.549 UTC [27] LOG:  checkpoint complete: wrote 2193 buffers (13.4%); 0 WAL file(s) added, 2 removed, 0 recycled; write=106.436 s, sync=0.005 s, total=106.450 s; sync files=37, longest=0.002 s, average=0.001 s; distance=37887 kB, estimate=355400 kB; lsn=1/C659A550, redo lsn=1/A9810C70
+2026-10-22 07:32:18.555 UTC [2403] ERROR:  canceling statement due to user request
+2026-10-22 07:32:18.555 UTC [2403] STATEMENT:  SELECT payload->'data'->>'generation' FROM sys_records WHERE id='__metadata'
+2026-10-22 07:32:18.555 UTC [2403] LOG:  could not send data to client: Broken pipe
+2026-10-22 07:32:18.555 UTC [2403] FATAL:  connection to client lost
+2026-10-22 07:32:23.609 UTC [2419] LOG:  could not receive data from client: Connection reset by peer
+2026-10-22 07:33:03.678 UTC [2524] LOG:  could not receive data from client: Connection reset by peer
+2026-10-22 07:33:39.006 UTC [2615] LOG:  could not receive data from client: Connection reset by peer
+2026-10-22 07:33:43.969 UTC [2632] LOG:  could not receive data from client: Connection reset by peer
+2026-10-22 07:33:50.244 UTC [2648] LOG:  could not receive data from client: Connection reset by peer
+2026-10-22 07:33:55.285 UTC [2663] LOG:  could not receive data from client: Connection reset by peer
+2026-10-22 07:34:01.681 UTC [2678] LOG:  could not receive data from client: Connection reset by peer
+2026-10-22 07:34:29.609 UTC [2747] LOG:  could not receive data from client: Connection reset by peer
+2026-10-22 07:34:40.823 UTC [2779] LOG:  could not receive data from client: Connection reset by peer
+2026-10-22 07:34:45.814 UTC [2789] LOG:  could not receive data from client: Connection reset by peer
+2026-10-22 07:35:03.137 UTC [2836] LOG:  could not receive data from client: Connection reset by peer
+2026-10-22 07:35:14.229 UTC [2869] LOG:  could not receive data from client: Connection reset by peer
+2026-10-22 07:35:19.226 UTC [2878] LOG:  could not receive data from client: Connection reset by peer
+2026-10-22 07:35:20.623 UTC [27] LOG:  checkpoint starting: time
+2026-10-22 07:35:59.174 UTC [2985] ERROR:  canceling statement due to user request
+2026-10-22 07:35:59.174 UTC [2985] STATEMENT:  SELECT payload->'data'->>'generation' FROM sys_records WHERE id='__metadata'
+2026-10-22 07:35:59.174 UTC [2985] LOG:  could not send data to client: Broken pipe
+2026-10-22 07:35:59.174 UTC [2985] FATAL:  connection to client lost
+2026-10-22 07:36:08.557 UTC [3017] LOG:  could not receive data from client: Connection reset by peer
+2026-10-22 07:36:22.943 UTC [3048] LOG:  could not receive data from client: Connection reset by peer
+2026-10-22 07:36:40.160 UTC [3097] LOG:  could not receive data from client: Connection reset by peer
+2026-10-22 07:36:49.700 UTC [3121] LOG:  could not receive data from client: Connection reset by peer
+2026-10-22 07:37:10.311 UTC [3178] LOG:  could not receive data from client: Connection reset by peer
+2026-10-22 07:37:37.918 UTC [3252] LOG:  could not receive data from client: Connection reset by peer
+2026-10-22 07:38:06.871 UTC [3326] LOG:  could not receive data from client: Connection reset by peer
+2026-10-22 07:38:18.383 UTC [3358] LOG:  could not receive data from client: Connection reset by peer
+2026-10-22 07:38:23.497 UTC [3374] LOG:  could not receive data from client: Connection reset by peer
+2026-10-22 07:38:59.420 UTC [3457] LOG:  could not receive data from client: Connection reset by peer
+2026-10-22 07:39:49.572 UTC [3585] LOG:  could not receive data from client: Connection reset by peer
+2026-10-22 07:39:50.034 UTC [27] LOG:  checkpoint complete: wrote 6618 buffers (40.4%); 0 WAL file(s) added, 0 removed, 29 recycled; write=269.386 s, sync=0.003 s, total=269.412 s; sync files=39, longest=0.001 s, average=0.001 s; distance=478525 kB, estimate=478525 kB; lsn=1/C6FA2DA8, redo lsn=1/C6B603E0
+2026-10-22 07:40:20.049 UTC [27] LOG:  checkpoint starting: time
+2026-10-22 07:40:25.209 UTC [3685] LOG:  could not receive data from client: Connection reset by peer
+2026-10-22 07:40:36.461 UTC [27] LOG:  checkpoint complete: wrote 162 buffers (1.0%); 0 WAL file(s) added, 0 removed, 1 recycled; write=16.403 s, sync=0.004 s, total=16.412 s; sync files=28, longest=0.002 s, average=0.001 s; distance=4791 kB, estimate=431152 kB; lsn=1/C711E098, redo lsn=1/C700E080
+2026-10-22 07:40:59.189 UTC [3770] LOG:  could not receive data from client: Connection reset by peer
+2026-10-22 07:42:00.962 UTC [3937] LOG:  could not receive data from client: Connection reset by peer
+2026-10-22 07:42:12.625 UTC [3961] LOG:  could not receive data from client: Connection reset by peer
+2026-10-22 07:42:24.858 UTC [3991] LOG:  could not receive data from client: Connection reset by peer
+2026-10-22 07:43:11.347 UTC [4119] LOG:  could not receive data from client: Connection reset by peer
+2026-10-22 07:44:01.963 UTC [4250] LOG:  could not receive data from client: Connection reset by peer
+2026-10-22 07:44:42.074 UTC [4348] ERROR:  canceling statement due to user request
+2026-10-22 07:44:42.074 UTC [4348] STATEMENT:  SELECT payload->'data'->>'generation' FROM sys_records WHERE id='__metadata'
+2026-10-22 07:44:42.074 UTC [4348] LOG:  could not send data to client: Broken pipe
+2026-10-22 07:44:42.074 UTC [4348] FATAL:  connection to client lost
+2026-10-22 07:44:59.863 UTC [4395] LOG:  could not receive data from client: Connection reset by peer
+2026-10-22 07:45:07.451 UTC [4419] LOG:  could not receive data from client: Connection reset by peer
+2026-10-22 07:45:12.964 UTC [4434] LOG:  could not receive data from client: Connection reset by peer
+2026-10-22 07:45:20.473 UTC [27] LOG:  checkpoint starting: time
+2026-10-22 07:45:35.648 UTC [27] LOG:  checkpoint complete: wrote 150 buffers (0.9%); 0 WAL file(s) added, 0 removed, 0 recycled; write=15.165 s, sync=0.005 s, total=15.175 s; sync files=24, longest=0.002 s, average=0.001 s; distance=4239 kB, estimate=388461 kB; lsn=1/C7530848, redo lsn=1/C7431DF8
+2026-10-22 07:46:13.573 UTC [4588] LOG:  could not receive data from client: Connection reset by peer
+2026-10-22 07:46:42.940 UTC [4669] LOG:  could not receive data from client: Connection reset by peer
+2026-10-22 07:46:50.081 UTC [4686] LOG:  could not receive data from client: Connection reset by peer
+2026-10-22 07:47:22.788 UTC [4772] LOG:  could not receive data from client: Connection reset by peer
+2026-10-22 07:48:24.937 UTC [4932] LOG:  could not receive data from client: Connection reset by peer
+2026-10-22 07:48:32.106 UTC [4956] LOG:  could not receive data from client: Connection reset by peer
+2026-10-22 07:48:37.447 UTC [4965] LOG:  could not receive data from client: Connection reset by peer
+2026-10-22 07:48:56.922 UTC [5022] LOG:  could not receive data from client: Connection reset by peer
+2026-10-22 07:49:09.390 UTC [5055] LOG:  could not receive data from client: Connection reset by peer
+2026-10-22 07:49:21.599 UTC [5087] LOG:  could not receive data from client: Connection reset by peer
+2026-10-22 07:49:27.415 UTC [5103] LOG:  could not receive data from client: Connection reset by peer
+2026-10-22 07:49:34.255 UTC [5119] LOG:  could not receive data from client: Connection reset by peer
+2026-10-22 07:50:20.772 UTC [27] LOG:  checkpoint starting: time
+2026-10-22 07:51:34.535 UTC [27] LOG:  checkpoint complete: wrote 259 buffers (1.6%); 0 WAL file(s) added, 0 removed, 16 recycled; write=73.622 s, sync=0.124 s, total=73.763 s; sync files=42, longest=0.119 s, average=0.003 s; distance=271187 kB, estimate=376733 kB; lsn=1/F5FC23F0, redo lsn=1/D7D06A48
+2026-10-22 07:51:38.867 UTC [27] LOG:  checkpoint starting: wal
+2026-10-22 07:52:02.632 UTC [5143] LOG:  could not receive data from client: Connection reset by peer
+2026-10-22 07:52:52.315 UTC [27] LOG:  checkpoint complete: wrote 744 buffers (4.5%); 0 WAL file(s) added, 0 removed, 33 recycled; write=73.304 s, sync=0.112 s, total=73.448 s; sync files=38, longest=0.054 s, average=0.003 s; distance=531028 kB, estimate=531028 kB; lsn=2/1654E2A8, redo lsn=1/F839BC30
+2026-10-22 07:53:16.540 UTC [27] LOG:  checkpoint starting: wal
+2026-10-22 07:54:27.640 UTC [27] LOG:  checkpoint complete: wrote 2234 buffers (13.6%); 0 WAL file(s) added, 0 removed, 33 recycled; write=70.986 s, sync=0.078 s, total=71.100 s; sync files=20, longest=0.063 s, average=0.004 s; distance=541230 kB, estimate=541230 kB; lsn=2/37E19838, redo lsn=2/19427570
+2026-10-22 07:54:33.562 UTC [27] LOG:  checkpoint starting: wal
+2026-10-22 07:55:25.372 UTC [27] LOG:  checkpoint complete: wrote 672 buffers (4.1%); 0 WAL file(s) added, 0 removed, 33 recycled; write=51.642 s, sync=0.138 s, total=51.811 s; sync files=14, longest=0.130 s, average=0.010 s; distance=536591 kB, estimate=540766 kB; lsn=2/583CE5A8, redo lsn=2/3A02B468
+2026-10-22 07:55:32.831 UTC [27] LOG:  checkpoint starting: wal
+2026-10-22 07:56:42.095 UTC [27] LOG:  checkpoint complete: wrote 319 buffers (1.9%); 0 WAL file(s) added, 0 removed, 33 recycled; write=69.163 s, sync=0.082 s, total=69.267 s; sync files=24, longest=0.076 s, average=0.004 s; distance=543668 kB, estimate=543668 kB; lsn=2/79FB28B8, redo lsn=2/5B318698
+2026-10-22 07:56:46.614 UTC [27] LOG:  checkpoint starting: wal
+2026-10-22 07:57:50.538 UTC [27] LOG:  checkpoint complete: wrote 511 buffers (3.1%); 0 WAL file(s) added, 0 removed, 33 recycled; write=63.816 s, sync=0.088 s, total=63.927 s; sync files=28, longest=0.085 s, average=0.004 s; distance=538313 kB, estimate=543133 kB; lsn=2/9A440E38, redo lsn=2/7C0CAB18
+2026-10-22 07:57:55.874 UTC [27] LOG:  checkpoint starting: wal
+2026-10-22 07:58:46.547 UTC [27] LOG:  checkpoint complete: wrote 3679 buffers (22.5%); 0 WAL file(s) added, 0 removed, 33 recycled; write=50.560 s, sync=0.097 s, total=50.674 s; sync files=21, longest=0.093 s, average=0.005 s; distance=544013 kB, estimate=544013 kB; lsn=2/BB3E1CB8, redo lsn=2/9D40E270
+2026-10-22 07:58:54.772 UTC [27] LOG:  checkpoint starting: wal
+2026-10-22 08:00:02.632 UTC [27] LOG:  checkpoint complete: wrote 251 buffers (1.5%); 0 WAL file(s) added, 0 removed, 33 recycled; write=67.822 s, sync=0.011 s, total=67.860 s; sync files=21, longest=0.007 s, average=0.001 s; distance=540621 kB, estimate=543674 kB; lsn=2/DCE651E0, redo lsn=2/BE401910
+2026-10-22 08:00:08.491 UTC [27] LOG:  checkpoint starting: wal
+2026-10-22 08:01:29.041 UTC [27] LOG:  checkpoint complete: wrote 2599 buffers (15.9%); 0 WAL file(s) added, 0 removed, 33 recycled; write=80.461 s, sync=0.072 s, total=80.550 s; sync files=23, longest=0.066 s, average=0.004 s; distance=538048 kB, estimate=543112 kB; lsn=2/FD764200, redo lsn=2/DF171BB0
+2026-10-22 08:01:36.520 UTC [27] LOG:  checkpoint starting: wal
+2026-10-22 08:01:57.370 UTC [5830] ERROR:  canceling statement due to user request
+2026-10-22 08:01:57.370 UTC [5830] STATEMENT:  INSERT INTO sys_records (id,payload) VALUES($1,$2) ON CONFLICT(id) DO UPDATE SET payload=EXCLUDED.payload WHERE sys_records.payload IS DISTINCT FROM EXCLUDED.payload
+2026-10-22 08:01:57.379 UTC [5830] LOG:  could not send data to client: Broken pipe
+2026-10-22 08:01:57.379 UTC [5830] FATAL:  connection to client lost
+2026-10-22 08:02:35.804 UTC [27] LOG:  checkpoint complete: wrote 174 buffers (1.1%); 0 WAL file(s) added, 0 removed, 33 recycled; write=59.207 s, sync=0.058 s, total=59.284 s; sync files=23, longest=0.055 s, average=0.003 s; distance=543293 kB, estimate=543293 kB; lsn=3/1E48F918, redo lsn=3/401220
+2026-10-22 08:02:41.390 UTC [27] LOG:  checkpoint starting: wal
+2026-10-22 08:03:38.965 UTC [27] LOG:  checkpoint complete: wrote 668 buffers (4.1%); 0 WAL file(s) added, 0 removed, 33 recycled; write=57.447 s, sync=0.110 s, total=57.577 s; sync files=19, longest=0.107 s, average=0.006 s; distance=538775 kB, estimate=542841 kB; lsn=3/3F1752D8, redo lsn=3/21226F78
+2026-10-22 08:03:46.412 UTC [27] LOG:  checkpoint starting: wal
+2026-10-22 08:04:55.734 UTC [27] LOG:  checkpoint complete: wrote 171 buffers (1.0%); 0 WAL file(s) added, 0 removed, 33 recycled; write=69.227 s, sync=0.075 s, total=69.323 s; sync files=24, longest=0.054 s, average=0.004 s; distance=539413 kB, estimate=542498 kB; lsn=3/60AA0168, redo lsn=3/420EC5F8
+2026-10-22 08:05:05.964 UTC [27] LOG:  checkpoint starting: wal
+2026-10-22 08:06:09.601 UTC [27] LOG:  checkpoint complete: wrote 3662 buffers (22.4%); 0 WAL file(s) added, 0 removed, 33 recycled; write=63.451 s, sync=0.164 s, total=63.637 s; sync files=22, longest=0.156 s, average=0.008 s; distance=543896 kB, estimate=543896 kB; lsn=3/81720668, redo lsn=3/634128E8
+2026-10-22 08:06:15.633 UTC [27] LOG:  checkpoint starting: wal
+2026-10-22 08:07:20.404 UTC [27] LOG:  checkpoint complete: wrote 152 buffers (0.9%); 0 WAL file(s) added, 0 removed, 33 recycled; write=64.581 s, sync=0.170 s, total=64.771 s; sync files=21, longest=0.164 s, average=0.009 s; distance=540599 kB, estimate=543567 kB; lsn=3/A2B791C0, redo lsn=3/84400698
+2026-10-22 08:07:24.877 UTC [27] LOG:  checkpoint starting: wal
+2026-10-22 08:08:35.491 UTC [27] LOG:  checkpoint complete: wrote 184 buffers (1.1%); 0 WAL file(s) added, 0 removed, 33 recycled; write=70.421 s, sync=0.167 s, total=70.614 s; sync files=20, longest=0.163 s, average=0.009 s; distance=536574 kB, estimate=542867 kB; lsn=3/C329DEC0, redo lsn=3/A5000170
+2026-10-22 08:08:59.551 UTC [27] LOG:  checkpoint starting: wal
+2026-10-22 08:10:32.585 UTC [5490] LOG:  could not receive data from client: Connection reset by peer
+2026-10-22 08:13:29.032 UTC [27] LOG:  checkpoint complete: wrote 4315 buffers (26.3%); 0 WAL file(s) added, 0 removed, 33 recycled; write=269.461 s, sync=0.005 s, total=269.482 s; sync files=22, longest=0.004 s, average=0.001 s; distance=542487 kB, estimate=542829 kB; lsn=3/E0519030, redo lsn=3/C61C6078
+2026-10-22 08:13:51.766 UTC [27] LOG:  checkpoint starting: wal
+2026-10-22 08:15:27.421 UTC [27] LOG:  checkpoint complete: wrote 1757 buffers (10.7%); 0 WAL file(s) added, 0 removed, 33 recycled; write=95.590 s, sync=0.047 s, total=95.656 s; sync files=32, longest=0.041 s, average=0.002 s; distance=542205 kB, estimate=542767 kB; lsn=4/5562A38, redo lsn=3/E7345708
+2026-10-22 08:15:33.450 UTC [27] LOG:  checkpoint starting: wal
+2026-10-22 08:16:29.432 UTC [27] LOG:  checkpoint complete: wrote 382 buffers (2.3%); 0 WAL file(s) added, 0 removed, 33 recycled; write=55.824 s, sync=0.140 s, total=55.985 s; sync files=16, longest=0.137 s, average=0.009 s; distance=541201 kB, estimate=542610 kB; lsn=4/26CD9500, redo lsn=4/83C9BE0
+2026-10-22 08:16:33.812 UTC [27] LOG:  checkpoint starting: wal
+2026-10-22 08:17:34.506 UTC [27] LOG:  checkpoint complete: wrote 183 buffers (1.1%); 0 WAL file(s) added, 0 removed, 33 recycled; write=60.521 s, sync=0.150 s, total=60.694 s; sync files=18, longest=0.148 s, average=0.009 s; distance=538162 kB, estimate=542165 kB; lsn=4/46F5C608, redo lsn=4/29156480
+2026-10-22 08:17:41.039 UTC [27] LOG:  checkpoint starting: wal
+2026-10-22 08:18:34.931 UTC [27] LOG:  checkpoint complete: wrote 350 buffers (2.1%); 0 WAL file(s) added, 0 removed, 33 recycled; write=53.779 s, sync=0.086 s, total=53.892 s; sync files=21, longest=0.083 s, average=0.005 s; distance=541174 kB, estimate=542066 kB; lsn=4/68933EC8, redo lsn=4/4A1D3E48
+2026-10-22 08:18:40.765 UTC [27] LOG:  checkpoint starting: wal
+2026-10-22 08:19:30.391 UTC [27] LOG:  checkpoint complete: wrote 188 buffers (1.1%); 0 WAL file(s) added, 0 removed, 33 recycled; write=49.435 s, sync=0.162 s, total=49.626 s; sync files=23, longest=0.157 s, average=0.008 s; distance=539836 kB, estimate=541843 kB; lsn=4/8940D878, redo lsn=4/6B102F90
+2026-10-22 08:19:35.749 UTC [27] LOG:  checkpoint starting: wal
+2026-10-22 08:20:25.554 UTC [27] LOG:  checkpoint complete: wrote 173 buffers (1.1%); 0 WAL file(s) added, 0 removed, 33 recycled; write=49.659 s, sync=0.126 s, total=49.806 s; sync files=26, longest=0.117 s, average=0.005 s; distance=543829 kB, estimate=543829 kB; lsn=4/AA1B7028, redo lsn=4/8C418650
+2026-10-22 08:20:32.176 UTC [27] LOG:  checkpoint starting: wal
+2026-10-22 08:21:29.966 UTC [27] LOG:  checkpoint complete: wrote 367 buffers (2.2%); 0 WAL file(s) added, 0 removed, 33 recycled; write=57.678 s, sync=0.094 s, total=57.792 s; sync files=21, longest=0.090 s, average=0.005 s; distance=537226 kB, estimate=543169 kB; lsn=4/CB03F6B8, redo lsn=4/AD0BB220
+2026-10-22 08:21:36.154 UTC [27] LOG:  checkpoint starting: wal
+2026-10-22 08:22:27.610 UTC [27] LOG:  checkpoint complete: wrote 684 buffers (4.2%); 0 WAL file(s) added, 0 removed, 33 recycled; write=51.323 s, sync=0.118 s, total=51.457 s; sync files=26, longest=0.114 s, average=0.005 s; distance=544062 kB, estimate=544062 kB; lsn=4/EBF36120, redo lsn=4/CE40AB88
+2026-10-22 08:22:32.534 UTC [27] LOG:  checkpoint starting: wal
+2026-10-22 08:23:17.433 UTC [27] LOG:  checkpoint complete: wrote 669 buffers (4.1%); 0 WAL file(s) added, 0 removed, 33 recycled; write=44.716 s, sync=0.165 s, total=44.901 s; sync files=23, longest=0.161 s, average=0.008 s; distance=537890 kB, estimate=543445 kB; lsn=5/CE312C0, redo lsn=4/EF1535F0
+2026-10-22 08:23:22.859 UTC [27] LOG:  checkpoint starting: wal
+2026-10-22 08:24:14.795 UTC [27] LOG:  checkpoint complete: wrote 1027 buffers (6.3%); 0 WAL file(s) added, 0 removed, 33 recycled; write=51.827 s, sync=0.080 s, total=51.939 s; sync files=24, longest=0.066 s, average=0.004 s; distance=542485 kB, estimate=543349 kB; lsn=5/2E4C4C10, redo lsn=5/10318D00
+2026-10-22 08:24:20.677 UTC [27] LOG:  checkpoint starting: wal
+2026-10-22 08:25:11.870 UTC [27] LOG:  checkpoint complete: wrote 332 buffers (2.0%); 0 WAL file(s) added, 0 removed, 33 recycled; write=51.092 s, sync=0.086 s, total=51.194 s; sync files=26, longest=0.082 s, average=0.004 s; distance=541644 kB, estimate=543178 kB; lsn=5/4F4AA458, redo lsn=5/3140BFE0
+2026-10-22 08:25:17.442 UTC [27] LOG:  checkpoint starting: wal
+2026-10-22 08:26:07.200 UTC [27] LOG:  checkpoint complete: wrote 612 buffers (3.7%); 0 WAL file(s) added, 0 removed, 33 recycled; write=49.598 s, sync=0.132 s, total=49.758 s; sync files=16, longest=0.121 s, average=0.009 s; distance=540724 kB, estimate=542933 kB; lsn=5/7062DB00, redo lsn=5/524192E0
+2026-10-22 08:26:12.768 UTC [27] LOG:  checkpoint starting: wal
+2026-10-22 08:27:04.018 UTC [27] LOG:  checkpoint complete: wrote 2483 buffers (15.2%); 0 WAL file(s) added, 0 removed, 33 recycled; write=51.190 s, sync=0.039 s, total=51.250 s; sync files=21, longest=0.034 s, average=0.002 s; distance=540595 kB, estimate=542699 kB; lsn=5/9154A8D8, redo lsn=5/73406190
+2026-10-22 08:27:11.790 UTC [27] LOG:  checkpoint starting: wal
+2026-10-22 08:28:08.003 UTC [27] LOG:  checkpoint complete: wrote 3632 buffers (22.2%); 0 WAL file(s) added, 0 removed, 33 recycled; write=56.077 s, sync=0.119 s, total=56.213 s; sync files=18, longest=0.116 s, average=0.007 s; distance=540730 kB, estimate=542502 kB; lsn=5/B248B6B0, redo lsn=5/94414B28
+2026-10-22 08:28:13.429 UTC [27] LOG:  checkpoint starting: wal
+2026-10-22 08:29:03.835 UTC [27] LOG:  checkpoint complete: wrote 542 buffers (3.3%); 0 WAL file(s) added, 0 removed, 33 recycled; write=50.235 s, sync=0.157 s, total=50.407 s; sync files=15, longest=0.152 s, average=0.011 s; distance=540618 kB, estimate=542314 kB; lsn=5/D349D950, redo lsn=5/B5407578
+2026-10-22 08:29:10.336 UTC [27] LOG:  checkpoint starting: wal
+2026-10-22 08:31:33.328 UTC [27] LOG:  checkpoint complete: wrote 2454 buffers (15.0%); 0 WAL file(s) added, 0 removed, 33 recycled; write=142.934 s, sync=0.036 s, total=142.993 s; sync files=24, longest=0.025 s, average=0.002 s; distance=540644 kB, estimate=542147 kB; lsn=5/F4A8D990, redo lsn=5/D64007C8
+2026-10-22 08:31:39.339 UTC [27] LOG:  checkpoint starting: wal
+2026-10-22 08:32:32.361 UTC [27] LOG:  checkpoint complete: wrote 250 buffers (1.5%); 0 WAL file(s) added, 0 removed, 33 recycled; write=52.887 s, sync=0.115 s, total=53.023 s; sync files=22, longest=0.109 s, average=0.006 s; distance=540728 kB, estimate=542005 kB; lsn=6/1592B258, redo lsn=5/F740E940
+2026-10-22 08:32:38.346 UTC [27] LOG:  checkpoint starting: wal
+2026-10-22 08:33:30.888 UTC [8194] LOG:  could not receive data from client: Connection reset by peer
+2026-10-22 08:34:06.535 UTC [27] LOG:  checkpoint complete: wrote 284 buffers (1.7%); 0 WAL file(s) added, 0 removed, 33 recycled; write=88.068 s, sync=0.095 s, total=88.190 s; sync files=33, longest=0.087 s, average=0.003 s; distance=538662 kB, estimate=541671 kB; lsn=6/3690A180, redo lsn=6/18218248
+2026-10-22 08:34:10.787 UTC [27] LOG:  checkpoint starting: wal
+2026-10-22 08:35:08.268 UTC [27] LOG:  checkpoint complete: wrote 500 buffers (3.1%); 0 WAL file(s) added, 0 removed, 33 recycled; write=57.336 s, sync=0.130 s, total=57.482 s; sync files=26, longest=0.121 s, average=0.005 s; distance=540602 kB, estimate=541564 kB; lsn=6/57D2F7D0, redo lsn=6/39206AE0
+2026-10-22 08:35:14.171 UTC [27] LOG:  checkpoint starting: wal
+2026-10-22 08:36:09.888 UTC [27] LOG:  checkpoint complete: wrote 871 buffers (5.3%); 0 WAL file(s) added, 0 removed, 33 recycled; write=55.624 s, sync=0.073 s, total=55.718 s; sync files=25, longest=0.065 s, average=0.003 s; distance=542715 kB, estimate=542715 kB; lsn=6/787A2628, redo lsn=6/5A405938
+2026-10-22 08:36:14.333 UTC [27] LOG:  checkpoint starting: wal
+2026-10-22 08:37:01.524 UTC [27] LOG:  checkpoint complete: wrote 196 buffers (1.2%); 0 WAL file(s) added, 0 removed, 33 recycled; write=47.062 s, sync=0.106 s, total=47.191 s; sync files=20, longest=0.103 s, average=0.006 s; distance=536870 kB, estimate=542131 kB; lsn=6/9969B2A8, redo lsn=6/7B04F168
+2026-10-22 08:37:07.852 UTC [27] LOG:  checkpoint starting: wal
+2026-10-22 08:37:56.379 UTC [27] LOG:  checkpoint complete: wrote 3665 buffers (22.4%); 0 WAL file(s) added, 0 removed, 33 recycled; write=48.402 s, sync=0.095 s, total=48.528 s; sync files=28, longest=0.091 s, average=0.004 s; distance=544624 kB, estimate=544624 kB; lsn=6/BA8E90E0, redo lsn=6/9C42B428
+2026-10-22 08:38:00.866 UTC [27] LOG:  checkpoint starting: wal
+2026-10-22 08:39:22.746 UTC [27] LOG:  checkpoint complete: wrote 4254 buffers (26.0%); 0 WAL file(s) added, 0 removed, 33 recycled; write=81.775 s, sync=0.086 s, total=81.880 s; sync files=22, longest=0.078 s, average=0.004 s; distance=537774 kB, estimate=543939 kB; lsn=6/DAC9C808, redo lsn=6/BD156DF0
+2026-10-22 08:39:30.042 UTC [27] LOG:  checkpoint starting: wal
+2026-10-22 08:40:19.479 UTC [27] LOG:  checkpoint complete: wrote 502 buffers (3.1%); 0 WAL file(s) added, 0 removed, 33 recycled; write=49.311 s, sync=0.093 s, total=49.437 s; sync files=26, longest=0.084 s, average=0.004 s; distance=543494 kB, estimate=543895 kB; lsn=6/FCF9AE70, redo lsn=6/DE4188E0
+2026-10-22 08:40:25.787 UTC [27] LOG:  checkpoint starting: wal
+2026-10-22 08:41:18.329 UTC [27] LOG:  checkpoint complete: wrote 4660 buffers (28.4%); 0 WAL file(s) added, 1 removed, 32 recycled; write=52.397 s, sync=0.109 s, total=52.542 s; sync files=26, longest=0.103 s, average=0.005 s; distance=540603 kB, estimate=543566 kB; lsn=7/1E0B7510, redo lsn=6/FF407780
+2026-10-22 08:41:23.031 UTC [27] LOG:  checkpoint starting: wal
+2026-10-22 08:42:06.552 UTC [11336] ERROR:  canceling statement due to user request
+2026-10-22 08:42:06.552 UTC [11336] STATEMENT:  SELECT payload->'data'->>'generation' FROM sys_records WHERE id='__metadata'
+2026-10-22 08:42:06.564 UTC [11336] LOG:  could not receive data from client: Connection reset by peer
+2026-10-22 08:42:24.213 UTC [27] LOG:  checkpoint complete: wrote 1674 buffers (10.2%); 0 WAL file(s) added, 0 removed, 33 recycled; write=61.013 s, sync=0.152 s, total=61.186 s; sync files=25, longest=0.147 s, average=0.007 s; distance=538639 kB, estimate=543073 kB; lsn=7/3DD37060, redo lsn=7/2020B570
+2026-10-22 08:42:30.409 UTC [27] LOG:  checkpoint starting: wal
+2026-10-22 08:44:24.353 UTC [12549] ERROR:  canceling statement due to user request
+2026-10-22 08:44:24.353 UTC [12549] STATEMENT:  SELECT pg_advisory_lock(31120265)
+2026-10-22 08:44:27.356 UTC [12860] ERROR:  canceling statement due to user request
+2026-10-22 08:44:27.356 UTC [12860] STATEMENT:  SELECT pg_advisory_lock(31120265)
+2026-10-22 08:44:30.357 UTC [12886] ERROR:  canceling statement due to user request
+2026-10-22 08:44:30.357 UTC [12886] STATEMENT:  SELECT pg_advisory_lock(31120265)
+2026-10-22 08:44:31.214 UTC [27] LOG:  checkpoint complete: wrote 1219 buffers (7.4%); 0 WAL file(s) added, 0 removed, 33 recycled; write=120.745 s, sync=0.021 s, total=120.806 s; sync files=37, longest=0.008 s, average=0.001 s; distance=542682 kB, estimate=543034 kB; lsn=7/5F990B30, redo lsn=7/41401E28
+2026-10-22 08:44:33.357 UTC [12889] ERROR:  canceling statement due to user request
+2026-10-22 08:44:33.357 UTC [12889] STATEMENT:  SELECT pg_advisory_lock(31120265)
+2026-10-22 08:44:36.359 UTC [12898] ERROR:  canceling statement due to user request
+2026-10-22 08:44:36.359 UTC [12898] STATEMENT:  SELECT pg_advisory_lock(31120265)
+2026-10-22 08:44:37.531 UTC [27] LOG:  checkpoint starting: wal
+2026-10-22 08:44:39.360 UTC [12907] ERROR:  canceling statement due to user request
+2026-10-22 08:44:39.360 UTC [12907] STATEMENT:  SELECT pg_advisory_lock(31120265)
+2026-10-22 08:44:42.363 UTC [12916] ERROR:  canceling statement due to user request
+2026-10-22 08:44:42.363 UTC [12916] STATEMENT:  SELECT pg_advisory_lock(31120265)
+2026-10-22 08:44:45.370 UTC [12926] ERROR:  canceling statement due to user request
+2026-10-22 08:44:45.370 UTC [12926] STATEMENT:  SELECT pg_advisory_lock(31120265)
+2026-10-22 08:44:53.776 UTC [12943] ERROR:  canceling statement due to user request
+2026-10-22 08:44:53.776 UTC [12943] STATEMENT:  INSERT INTO data_records(model_key,id,payload,created_at,updated_at,version) SELECT model_key,id,payload,created_at,updated_at,version FROM jsonb_to_recordset($1::jsonb) AS x(model_key text,id text,payload jsonb,created_at timestamptz,updated_at timestamptz,version bigint) ON CONFLICT(model_key,id) DO UPDATE SET payload=EXCLUDED.payload,updated_at=EXCLUDED.updated_at,version=EXCLUDED.version WHERE data_records.payload IS DISTINCT FROM EXCLUDED.payload OR data_records.version<>EXCLUDED.version
+2026-10-22 08:44:53.779 UTC [12943] LOG:  could not send data to client: Broken pipe
+2026-10-22 08:44:53.779 UTC [12943] FATAL:  connection to client lost
+2026-10-22 08:44:57.787 UTC [12935] ERROR:  canceling statement due to user request
+2026-10-22 08:44:57.787 UTC [12935] STATEMENT:  SELECT pg_advisory_lock(31120265)
+2026-10-22 08:45:20.542 UTC [12970] LOG:  could not receive data from client: Connection reset by peer
+2026-10-22 08:45:46.137 UTC [13083] LOG:  could not receive data from client: Connection reset by peer
+2026-10-22 08:46:54.744 UTC [13254] LOG:  could not receive data from client: Connection reset by peer
+2026-10-22 08:47:18.322 UTC [13316] LOG:  could not receive data from client: Connection reset by peer
+2026-10-22 08:47:39.043 UTC [13370] LOG:  could not receive data from client: Connection reset by peer
+2026-10-22 08:47:51.297 UTC [13401] LOG:  could not receive data from client: Connection reset by peer
+2026-10-22 08:47:58.675 UTC [13417] LOG:  could not receive data from client: Connection reset by peer
+2026-10-22 08:48:14.876 UTC [13457] LOG:  could not receive data from client: Connection reset by peer
+2026-10-22 08:48:40.139 UTC [13521] LOG:  could not receive data from client: Connection reset by peer
+2026-10-22 08:49:04.939 UTC [13591] LOG:  could not receive data from client: Connection reset by peer
+2026-10-22 08:49:07.084 UTC [27] LOG:  checkpoint complete: wrote 4779 buffers (29.2%); 0 WAL file(s) added, 0 removed, 33 recycled; write=269.515 s, sync=0.006 s, total=269.554 s; sync files=38, longest=0.001 s, average=0.001 s; distance=540667 kB, estimate=542797 kB; lsn=7/710D75F8, redo lsn=7/62400C40
+2026-10-22 08:49:17.322 UTC [13622] LOG:  could not receive data from client: Connection reset by peer
+2026-10-22 08:49:29.639 UTC [13653] LOG:  could not receive data from client: Connection reset by peer
+2026-10-22 08:49:37.117 UTC [27] LOG:  checkpoint starting: time
+2026-10-22 08:49:42.307 UTC [13682] LOG:  could not receive data from client: Connection reset by peer
+2026-10-22 08:50:19.197 UTC [13773] LOG:  could not receive data from client: Connection reset by peer
+2026-10-22 08:50:31.891 UTC [13803] LOG:  could not receive data from client: Connection reset by peer
+2026-10-22 08:50:55.391 UTC [13867] LOG:  could not receive data from client: Connection reset by peer
+2026-10-22 08:51:11.662 UTC [13908] ERROR:  canceling statement due to user request
+2026-10-22 08:51:11.662 UTC [13908] STATEMENT:  SELECT payload->'data'->>'generation' FROM sys_records WHERE id='__metadata'
+2026-10-22 08:51:11.662 UTC [13908] LOG:  could not send data to client: Broken pipe
+2026-10-22 08:51:11.662 UTC [13908] FATAL:  connection to client lost

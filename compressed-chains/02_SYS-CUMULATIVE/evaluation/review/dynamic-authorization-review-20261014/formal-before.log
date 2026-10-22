@@ -1,0 +1,105 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.review
+#1 transferring dockerfile: 348B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/golang:1.23-alpine
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [stage-0 1/6] FROM docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f
+#4 resolve docker.io/library/golang:1.23-alpine@sha256:383395b794dffa5b53012a212365d40c8e37109a626ca30d6151c8348d380b5f done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 102.05kB 0.0s done
+#5 DONE 0.0s
+
+#6 [stage-0 2/6] WORKDIR /src
+#6 CACHED
+
+#7 [stage-0 3/6] COPY go.mod go.sum ./
+#7 CACHED
+
+#8 [stage-0 4/6] RUN --mount=type=cache,target=/go/pkg/mod go mod download
+#8 CACHED
+
+#9 [stage-0 5/6] COPY . .
+#9 DONE 0.2s
+
+#10 [stage-0 6/6] RUN --mount=type=cache,target=/go/pkg/mod --mount=type=cache,target=/root/.cache/go-build GOMAXPROCS=2 go test ./cmd/app -run "^TestSYS(MailDirectRead|LegacySCIM)" -count=1 -v
+#10 1.086 === RUN   TestSYSMailDirectReadUsesCurrentRoleAndRecordScope
+#10 1.088 === RUN   TestSYSMailDirectReadUsesCurrentRoleAndRecordScope/same-scope
+#10 1.090 === RUN   TestSYSMailDirectReadUsesCurrentRoleAndRecordScope/other-department
+#10 1.090     sys_dynamic_authorization_test.go:65: mail read status=200 want=403 body={"attempts":0,"delivery_id":"01901c76c19411cd3cfa269316e471864b0697894d6dd13613796dacb996fe45","delivery_key":"01901c76c19411cd3cfa269316e471864b0697894d6dd13613796dacb996fe45","delivery_state":"PENDING","recipients":["private-recipient@example.test"]}
+#10 1.090     sys_dynamic_authorization_test.go:68: denied read disclosed recipient
+#10 1.090 === RUN   TestSYSMailDirectReadUsesCurrentRoleAndRecordScope/other-district
+#10 1.090     sys_dynamic_authorization_test.go:65: mail read status=200 want=403 body={"attempts":0,"delivery_id":"01901c76c19411cd3cfa269316e471864b0697894d6dd13613796dacb996fe45","delivery_key":"01901c76c19411cd3cfa269316e471864b0697894d6dd13613796dacb996fe45","delivery_state":"PENDING","recipients":["private-recipient@example.test"]}
+#10 1.090     sys_dynamic_authorization_test.go:68: denied read disclosed recipient
+#10 1.090 === RUN   TestSYSMailDirectReadUsesCurrentRoleAndRecordScope/supervisor
+#10 1.090 === RUN   TestSYSMailDirectReadUsesCurrentRoleAndRecordScope/supervisor-other-district
+#10 1.091     sys_dynamic_authorization_test.go:65: mail read status=200 want=403 body={"attempts":0,"delivery_id":"01901c76c19411cd3cfa269316e471864b0697894d6dd13613796dacb996fe45","delivery_key":"01901c76c19411cd3cfa269316e471864b0697894d6dd13613796dacb996fe45","delivery_state":"PENDING","recipients":["private-recipient@example.test"]}
+#10 1.091     sys_dynamic_authorization_test.go:68: denied read disclosed recipient
+#10 1.091 === RUN   TestSYSMailDirectReadUsesCurrentRoleAndRecordScope/manager-department-wide
+#10 1.091 === RUN   TestSYSMailDirectReadUsesCurrentRoleAndRecordScope/manager-other-department
+#10 1.091     sys_dynamic_authorization_test.go:65: mail read status=200 want=403 body={"attempts":0,"delivery_id":"01901c76c19411cd3cfa269316e471864b0697894d6dd13613796dacb996fe45","delivery_key":"01901c76c19411cd3cfa269316e471864b0697894d6dd13613796dacb996fe45","delivery_state":"PENDING","recipients":["private-recipient@example.test"]}
+#10 1.091     sys_dynamic_authorization_test.go:68: denied read disclosed recipient
+#10 1.091 === RUN   TestSYSMailDirectReadUsesCurrentRoleAndRecordScope/administrator
+#10 1.091 === RUN   TestSYSMailDirectReadUsesCurrentRoleAndRecordScope/designer
+#10 1.091 === RUN   TestSYSMailDirectReadUsesCurrentRoleAndRecordScope/designer-and-agent
+#10 1.091 === RUN   TestSYSMailDirectReadUsesCurrentRoleAndRecordScope/designer-and-agent-outside-scope
+#10 1.091     sys_dynamic_authorization_test.go:65: mail read status=200 want=403 body={"attempts":0,"delivery_id":"01901c76c19411cd3cfa269316e471864b0697894d6dd13613796dacb996fe45","delivery_key":"01901c76c19411cd3cfa269316e471864b0697894d6dd13613796dacb996fe45","delivery_state":"PENDING","recipients":["private-recipient@example.test"]}
+#10 1.091     sys_dynamic_authorization_test.go:68: denied read disclosed recipient
+#10 1.092 === NAME  TestSYSMailDirectReadUsesCurrentRoleAndRecordScope
+#10 1.092     sys_dynamic_authorization_test.go:89: existing-session mail read after {"district_codes":["SOUTH"]}: status=200 want=403
+#10 1.092     sys_dynamic_authorization_test.go:89: existing-session mail read after {"department_codes":["SANITATION"]}: status=200 want=403
+#10 1.094     sys_dynamic_authorization_test.go:98: historical record followed sender to another department: 200
+#10 1.094 --- FAIL: TestSYSMailDirectReadUsesCurrentRoleAndRecordScope (0.01s)
+#10 1.094     --- PASS: TestSYSMailDirectReadUsesCurrentRoleAndRecordScope/same-scope (0.00s)
+#10 1.094     --- FAIL: TestSYSMailDirectReadUsesCurrentRoleAndRecordScope/other-department (0.00s)
+#10 1.094     --- FAIL: TestSYSMailDirectReadUsesCurrentRoleAndRecordScope/other-district (0.00s)
+#10 1.094     --- PASS: TestSYSMailDirectReadUsesCurrentRoleAndRecordScope/supervisor (0.00s)
+#10 1.094     --- FAIL: TestSYSMailDirectReadUsesCurrentRoleAndRecordScope/supervisor-other-district (0.00s)
+#10 1.094     --- PASS: TestSYSMailDirectReadUsesCurrentRoleAndRecordScope/manager-department-wide (0.00s)
+#10 1.094     --- FAIL: TestSYSMailDirectReadUsesCurrentRoleAndRecordScope/manager-other-department (0.00s)
+#10 1.094     --- PASS: TestSYSMailDirectReadUsesCurrentRoleAndRecordScope/administrator (0.00s)
+#10 1.094     --- PASS: TestSYSMailDirectReadUsesCurrentRoleAndRecordScope/designer (0.00s)
+#10 1.094     --- PASS: TestSYSMailDirectReadUsesCurrentRoleAndRecordScope/designer-and-agent (0.00s)
+#10 1.094     --- FAIL: TestSYSMailDirectReadUsesCurrentRoleAndRecordScope/designer-and-agent-outside-scope (0.00s)
+#10 1.094 === RUN   TestSYSLegacySCIMAuthorizationOutcomes
+#10 1.094     sys_dynamic_authorization_test.go:121: role=constituent status=401 want=403 body={"error":"UNAUTHENTICATED","message":"Unauthorized","retryable":false}
+#10 1.094     sys_dynamic_authorization_test.go:124: authenticated denial did not identify FORBIDDEN
+#10 1.094     sys_dynamic_authorization_test.go:121: role=service_agent status=401 want=403 body={"error":"UNAUTHENTICATED","message":"Unauthorized","retryable":false}
+#10 1.094     sys_dynamic_authorization_test.go:124: authenticated denial did not identify FORBIDDEN
+#10 1.095     sys_dynamic_authorization_test.go:121: role=workflow_designer status=401 want=403 body={"error":"UNAUTHENTICATED","message":"Unauthorized","retryable":false}
+#10 1.095     sys_dynamic_authorization_test.go:124: authenticated denial did not identify FORBIDDEN
+#10 1.095 --- FAIL: TestSYSLegacySCIMAuthorizationOutcomes (0.00s)
+#10 1.095 FAIL
+#10 1.095 FAIL	c311-ref-stage/cmd/app	0.011s
+#10 1.096 FAIL
+#10 ERROR: process "/bin/sh -c GOMAXPROCS=2 go test ./cmd/app -run \"^TestSYS(MailDirectRead|LegacySCIM)\" -count=1 -v" did not complete successfully: exit code: 1
+------
+ > [stage-0 6/6] RUN --mount=type=cache,target=/go/pkg/mod --mount=type=cache,target=/root/.cache/go-build GOMAXPROCS=2 go test ./cmd/app -run "^TestSYS(MailDirectRead|LegacySCIM)" -count=1 -v:
+1.094     sys_dynamic_authorization_test.go:121: role=constituent status=401 want=403 body={"error":"UNAUTHENTICATED","message":"Unauthorized","retryable":false}
+1.094     sys_dynamic_authorization_test.go:124: authenticated denial did not identify FORBIDDEN
+1.094     sys_dynamic_authorization_test.go:121: role=service_agent status=401 want=403 body={"error":"UNAUTHENTICATED","message":"Unauthorized","retryable":false}
+1.094     sys_dynamic_authorization_test.go:124: authenticated denial did not identify FORBIDDEN
+1.095     sys_dynamic_authorization_test.go:121: role=workflow_designer status=401 want=403 body={"error":"UNAUTHENTICATED","message":"Unauthorized","retryable":false}
+1.095     sys_dynamic_authorization_test.go:124: authenticated denial did not identify FORBIDDEN
+1.095 --- FAIL: TestSYSLegacySCIMAuthorizationOutcomes (0.00s)
+1.095 FAIL
+1.095 FAIL	c311-ref-stage/cmd/app	0.011s
+1.096 FAIL
+------
+Dockerfile.review:6
+--------------------
+   4 |     RUN --mount=type=cache,target=/go/pkg/mod go mod download
+   5 |     COPY . .
+   6 | >>> RUN --mount=type=cache,target=/go/pkg/mod --mount=type=cache,target=/root/.cache/go-build GOMAXPROCS=2 go test ./cmd/app -run "^TestSYS(MailDirectRead|LegacySCIM)" -count=1 -v
+   7 |     
+--------------------
+ERROR: failed to build: failed to solve: process "/bin/sh -c GOMAXPROCS=2 go test ./cmd/app -run \"^TestSYS(MailDirectRead|LegacySCIM)\" -count=1 -v" did not complete successfully: exit code: 1

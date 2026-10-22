@@ -2,13 +2,11 @@ package main
 
 import (
 	"crypto/sha256"
-	"crypto/tls"
 	"encoding/hex"
 	"encoding/json"
 	"io"
-	"net"
 	"net/http"
-	"net/smtp"
+	"net/url"
 	"os"
 	"strings"
 	"time"
@@ -49,12 +47,8 @@ func registerSYSPasswordReset(s *state, mux *http.ServeMux) {
 		s.resetTokens[digest] = resetToken{Email: account.Email, ExpiresAt: time.Now().Add(15 * time.Minute)}
 		s.saveLocked()
 		s.mu.Unlock()
-		if err := s.deliverMail(account.Email, "City311 password reset", "Reset token: "+token); err != nil {
-			s.mu.Lock()
-			delete(s.resetTokens, digest)
-			s.saveLocked()
-			s.mu.Unlock()
-		}
+		link := strings.TrimRight(os.Getenv("APP_BASE_URL"), "/") + "/reset-password?token=" + url.QueryEscape(token)
+		_ = s.notifySecurity(account, "PASSWORD_RESET", link)
 		jsonResponse(w, http.StatusAccepted, response)
 	}
 	for _, path := range []string{"/api/v1/auth/password-reset/request", "/api/v1/auth/password/reset/request"} {
@@ -108,9 +102,9 @@ func registerSYSPasswordReset(s *state, mux *http.ServeMux) {
 				delete(s.sessionTimes, token)
 			}
 		}
-		s.recordLocked(account.Email, account.Email, "password.reset", nil)
+		s.recordLocked(account.Email, account.ID, "password.reset", nil)
 		s.mu.Unlock()
-		_ = s.deliverMail(account.Email, "City311 password changed", "Your City311 password was reset.")
+		_ = s.notifySecurity(account, "PASSWORD_RESET_COMPLETE", "")
 		jsonResponse(w, http.StatusOK, map[string]string{"status": "reset"})
 	}
 	for _, path := range []string{"/api/v1/auth/password-reset/confirm", "/api/v1/auth/password/reset/confirm"} {
@@ -121,52 +115,4 @@ func registerSYSPasswordReset(s *state, mux *http.ServeMux) {
 func resetTokenDigest(token string) string {
 	sum := sha256.Sum256([]byte(token))
 	return hex.EncodeToString(sum[:])
-}
-
-func (s *state) deliverMail(to, subject, body string) error {
-	if s.sendMail != nil {
-		return s.sendMail(to, subject, body)
-	}
-	return sendCityMail(to, subject, body)
-}
-
-func sendCityMail(to, subject, body string) error {
-	addr := os.Getenv("MAIL_SMTP_ADDR")
-	host, _, err := net.SplitHostPort(addr)
-	if err != nil {
-		return err
-	}
-	connection, err := net.DialTimeout("tcp", addr, 5*time.Second)
-	if err != nil {
-		return err
-	}
-	_ = connection.SetDeadline(time.Now().Add(10 * time.Second))
-	client, err := smtp.NewClient(connection, host)
-	if err != nil {
-		_ = connection.Close()
-		return err
-	}
-	defer client.Close()
-	if err := client.StartTLS(&tls.Config{ServerName: host, MinVersion: tls.VersionTLS12}); err != nil {
-		return err
-	}
-	if err := client.Auth(smtp.PlainAuth("", os.Getenv("MAIL_SMTP_USERNAME"), os.Getenv("MAIL_SMTP_PASSWORD"), host)); err != nil {
-		return err
-	}
-	from := os.Getenv("MAIL_SENDER")
-	if err := client.Mail(from); err != nil {
-		return err
-	}
-	if err := client.Rcpt(to); err != nil {
-		return err
-	}
-	writer, err := client.Data()
-	if err != nil {
-		return err
-	}
-	_, err = io.WriteString(writer, "From: "+from+"\r\nTo: "+to+"\r\nSubject: "+subject+"\r\n\r\n"+body+"\r\n")
-	if closeErr := writer.Close(); err == nil {
-		err = closeErr
-	}
-	return err
 }

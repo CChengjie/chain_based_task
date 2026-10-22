@@ -1,0 +1,132 @@
+{
+  "schema": "data-current-source-gap-review-v1",
+  "status": "SOURCE_REVIEW_NOT_CERTIFICATION",
+  "reviewed_at_utc": "2026-10-16T09:13:12.558941+00:00",
+  "scope": "Independent read-only transaction-baseline review and source-obligation gap classification, followed by specifically authorized external envelope observer extension. Includes current documentation status compatibility and inherited public calibration execution-source audit.",
+  "product_file_hashes": {
+    "ref-answer/customer-system/cmd/app/sys_storage.go": "5ef0fa013c4dc2c298582d7cea2ea1007d11cd33d947d22760029d9354ee58d3",
+    "ref-answer/customer-system/cmd/app/data_dal.go": "a419ed9b36bbc123002824eea44fc8860ed309434119eb18fd77c0d15a80a2a9",
+    "ref-answer/customer-system/cmd/app/main.go": "cf614cdb4ff2b143466b36d2c871f0baf9b8a917aaa8a07e2b70c80aa446b0b9",
+    "ref-answer/customer-system/cmd/app/data_imports.go": "de636430dbc72104c52cdbafb99bbe60ba4f7d656f856cf857f10bff2660b864",
+    "ref-answer/customer-system/cmd/app/data_import_validation.go": "9ae81e0403e5de3a3fc9701ba238c1f21f1e0e84727086949aefa0200f5ec2cd",
+    "ref-answer/customer-system/cmd/app/data_dal_test.go": "3866f5139518e193ca608ec512858b0e2bf7128a7ebcd9b92ebda7ce2c5afd8b",
+    "ref-answer/customer-system/cmd/app/data_legacy_versions_test.go": "b66824c3020dccc10b43a1590442bde812fbc5a26fe1fd1ca81e7c300a302045",
+    "ref-answer/customer-system/cmd/app/data_imports_test.go": "3294d27f8fd0d7cb9d4d88c18408494a66b52bcfe363a57dcfbf7f39bcf783f2"
+  },
+  "confirmed_transaction_invariants": [
+    "The committed DATA baseline advances only after successful SQL Commit or complete reload after the advisory lock.",
+    "Each preparation creates a new Records map. Unchanged account records are reused only when complete private-account/permission/identity-binding digest is equal; immutable domain events are reused by ID. No compiled operation directly mutates their Fields maps. Changed/new fields are deep copied.",
+    "Rollback restores the earlier business snapshot without advancing the committed baseline; the next transaction reloads under the shared PostgreSQL advisory lock.",
+    "Startup clears the comparison baseline and reconciles all typed records while retaining record identity and creation instant."
+  ],
+  "confirmed_defects": [
+    {
+      "contract_id": "DATA-IMPORT-AUDITING",
+      "source_clause": "R/work-order.md 14.8",
+      "defect": "Nonempty rejected envelopes could replace the submitted row count with validation early-return zero.",
+      "current_source_status": "REPAIRED_PENDING_CURRENT_EXTERNAL_CALIBRATION",
+      "repair": "Worker now retains the RecordCount persisted on acceptance instead of recalculating it from a failed decoder return.",
+      "observer": "Three invalid envelopes each submit two unique valid records; verify failed operation, actual error member, every account unchanged and exact terminal audit count.",
+      "controlled_product_mutation": "evaluation/review/data-probe-calibration-plan.json#import.envelope-submitted-count",
+      "unit_evidence": "evaluation/evidence/data-upgrade-20261016T131713+0800/semantic-envelope-observer-20261016T083053Z/result.json"
+    }
+  ],
+  "implementation_vs_evidence": {
+    "source_supported_but_not_certified": [
+      "Shared transaction boundary and rollback",
+      "Ten required model declarations, all eight type validators and shared discovery declarations",
+      "Same-session CSRF token derivation",
+      "Import initial credential absence in the reviewed user construction/login paths",
+      "Signed sink failed-result replay",
+      "Client register without a secret field",
+      "Current repaired generated documentation registry"
+    ],
+    "remaining_observation_gaps": [
+      "Every writable model/field/entry-point type-validation result and HTTP pointer",
+      "Full transaction concurrent visibility and all rejected-operation stored effects",
+      "Same-department/different-district authority cohort",
+      "Sink exact timestamp boundaries and all failed/changed-body replay effects",
+      "All secret classes and alternative stored representations",
+      "Every import envelope/transport/per-field requirement",
+      "Full CLI versus HTTP and actual documentation write/error agreement",
+      "Current inherited lifecycle, federation and real long-horizon evidence"
+    ],
+    "calibration_only_candidates": [
+      "DATA-IMPORT-LIST",
+      "DATA-DOMAIN-EVENT-READ",
+      "DATA-CLIENT-PROVISIONING",
+      "DATA-IMPORT-OPERATION"
+    ],
+    "calibration_candidate_caveat": "Candidates still require every owned current-source assertion, positive/negative evidence, prerequisite certification and cleanup; no state change is authorized by this list."
+  },
+  "old_review_limitation": "data-static-implementation-audit.json binds an older source checkpoint; its ROOT_REPAIR_IN_PROGRESS documentation note and former lack of an external same-account CSRF cohort must not be quoted as current missing implementations.",
+  "certification": false,
+  "docs_adapter_review": {
+    "fixed_and_regression_tested": [
+      "nullable must not bypass enum/const/composition constraints",
+      "unknown OpenAPI version or JSON schema dialect is an explicit observation gap",
+      "documentation media type matching is case-insensitive and conflicting normalized declarations are gaps",
+      "The gateway observed-statuses assertion now accepts OpenAPI exact status, status class (e.g. 2XX), and default responses."
+    ],
+    "confirmed": [
+      "additionalProperties defaults to true",
+      "oneOf requires exactly one matching branch",
+      "unknown schema constraints cannot emit PASS",
+      "sample responses are compared against the originally fetched API document",
+      "the profile-field-type source mutation is not overwritten by DATA/SYS schema enrichment"
+    ],
+    "formal_certification": false,
+    "source_file_hashes": {
+      "evaluation/runtime/data_extra_probe.py": "c2293450b3c66f3fee13288dfc7f1868fb327e8e120b9c89ac30d2644c1e06c6",
+      "evaluation/runtime/data_documentation_probe.py": "d411794b8add4e1691d03678475ae67a3636c7bf2b83bbc8a05ca428634f776f",
+      "evaluation/tools/test_data_extra_probe.py": "25ccf8f3fd80694e030080d09c3506981bb8ff0abe9ec88fb90cf80873459b6f",
+      "evaluation/tools/test_data_documentation_probe.py": "32d98ab3ffaabeb738ac76c228bce29a04318f4309fca3d4b610d6c77ff3d001"
+    }
+  },
+  "public_calibration_source_review": {
+    "source_file_hashes": {
+      "evaluation/tools/certify_public_api.py": "7a05e41f4842a24d743ddc60f7b2ec3d5983564458cd089a8fd2ba3f188ab9ba",
+      "evaluation/tools/certify_public_foundation.py": "dcc319ffc86c1275208f1adf28cd5c9f710e4daaa8009b1295e02a90967bce48",
+      "evaluation/tools/test_public_api_certification.py": "f76252bca17f17d6bfe23ee97398a005776c0ce13e39d7ff9f662c71ded23300",
+      "evaluation/tools/calibrate_public_api.py": "777a4683dbe93e2fe08a581f50e8a06ef604f86d3633fe7410b3a280579faaae",
+      "evaluation/tools/calibrate_public_foundation.py": "cbb2c40b2fd71d9fc7abf2faf65015ab14b5002c075adafa8ddfc99de532d505",
+      "evaluation/tools/calibrate_shutdown.py": "f51797380fefdf8e1a8fa9bda7c42d7eafc4e66646659a5d454f4d43620ce6fa",
+      "evaluation/runtime/semantic_matrix.py": "2ac921c99f807b6ed13aea94c3b80f5f80d33c8e819b60b39172584f3a4ca8a7",
+      "evaluation/runtime/data_http.py": "e1cacc44dd95fdec683614a73802193175f800d597dd1fd0a0aa1e97373a1c91"
+    },
+    "fixed": "Archived producer and harness hashes must agree with both execution metadata and current controlled execution source; allowed producer is selected by actual receipt mode and named variant. The foundation certifier imports this shared gate.",
+    "regression": "Six old producer/harness archive scenarios across API, foundation and shutdown first passed incorrectly and are now rejected. Matching current source remains accepted.",
+    "mutation_anchor_audit": {
+      "variant_count": 19,
+      "unique_anchors": 18,
+      "explicit_double_anchor": "unsupported-language-error-code"
+    },
+    "path_findings": [
+      "Public vocabulary and help variants affect their actual registered handlers.",
+      "The semantic client uses the same-session CSRF and current resource version adapter before authenticated preference mutations.",
+      "DATA error normalization preserves REQUIRED and INVALID_VALUE; DATA version wrapping preserves language and cookie changes.",
+      "Response request ID originates in the outer requestID middleware, so the three correlation mutations remain effective."
+    ],
+    "formal_certification": false,
+    "remaining_validation": "These are source and gate-unit checks only; current-source real positive and owned negative receipts are still required."
+  },
+  "field_error_order_review": {
+    "source_clause": "R/work-order.md 8.8–8.12",
+    "boundary": "Only returned field-validation entries must follow request field order. There is no requirement to return every invalid field or to choose the first invalid field for fail-fast validation.",
+    "repaired_observer": "Accept any nonempty, known, ordered subsequence of the supplied fields; reject reverse order and malformed/unknown pointers. Store sanitized status and field pointers.",
+    "product_change": "None; existing single-error fail-fast profile validation is permitted.",
+    "compatibility_plan": "evaluation/evidence/data-upgrade-20261016T131713+0800/validation-order-compatibility/producer.py",
+    "compatibility_producer_sha256": "b64029543e68af115ce959b6abae176fd8821de8062d1216d535813d2a25f7c4",
+    "planned_variants": [
+      "display-first single error PASS",
+      "preferred-first single error PASS",
+      "two errors reversed at the effective DATA normalization boundary FAIL"
+    ],
+    "source_file_hashes": {
+      "evaluation/runtime/data_extra_probe.py": "c2293450b3c66f3fee13288dfc7f1868fb327e8e120b9c89ac30d2644c1e06c6",
+      "evaluation/tools/test_data_extra_probe.py": "25ccf8f3fd80694e030080d09c3506981bb8ff0abe9ec88fb90cf80873459b6f"
+    },
+    "formal_certification": false,
+    "limitation": "This is a representative profile error-order probe, not complete evidence for every writable model and field."
+  }
+}

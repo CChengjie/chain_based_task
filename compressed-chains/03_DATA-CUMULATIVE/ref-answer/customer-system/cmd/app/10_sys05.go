@@ -25,7 +25,7 @@ func attachmentValidation(w http.ResponseWriter, field string) {
 	sysValidationError(w, field, "INVALID_VALUE")
 }
 
-func registerSYS05(s *state, mux *http.ServeMux) {
+func registerSYS05(s *state, mux routeRegistrar) {
 	s.stage = "C311-REF-SYS-05"
 	mux.HandleFunc("/api/v1/portal/attachments", func(w http.ResponseWriter, r *http.Request) {
 		// SYS work-order 17.1-17.8: validate the complete file before staging it.
@@ -67,10 +67,55 @@ func registerSYS05(s *state, mux *http.ServeMux) {
 		expires := time.Now().UTC().Add(time.Hour)
 		s.mu.Lock()
 		actor := actorFrom(r, s)
-		s.attachments[id] = attachment{ID: id, Name: name, Owner: actor, MediaType: mediaType, ContentBase64: base64.StdEncoding.EncodeToString(data)}
+		s.attachments[id] = attachment{ID: id, Name: name, Owner: actor, MediaType: mediaType, ContentBase64: base64.StdEncoding.EncodeToString(data), TokenDigest: resetTokenDigest(token), ExpiresAt: expires}
 		s.recordLocked(actor, id, "attachment.staged", nil)
 		s.mu.Unlock()
 		jsonResponse(w, http.StatusCreated, map[string]any{"attachment_token": token, "attachment_id": id, "filename": name, "media_type": mediaType, "size": len(data), "expires_at": expires.Format(time.RFC3339)})
+	})
+	mux.HandleFunc("/api/v1/portal/attachments/resolve", func(w http.ResponseWriter, r *http.Request) {
+		// Resolve a staging receipt without granting download authority or returning its secret.
+		if !requireMethod(w, r, http.MethodPost) {
+			return
+		}
+		var input struct {
+			Token string `json:"attachment_token"`
+		}
+		r.Body = http.MaxBytesReader(w, r.Body, 4096)
+		if json.NewDecoder(r.Body).Decode(&input) != nil || input.Token == "" {
+			attachmentValidation(w, "attachment_token")
+			return
+		}
+		digest := resetTokenDigest(input.Token)
+		s.mu.Lock()
+		actor := actorFrom(r, s)
+		var item attachment
+		for _, stored := range s.attachments {
+			if stored.TokenDigest == digest && time.Now().Before(stored.ExpiresAt) {
+				item = stored
+				break
+			}
+		}
+		s.mu.Unlock()
+		if item.ID == "" {
+			apiError(w, http.StatusNotFound, "NOT_FOUND", "attachment receipt not found", false)
+			return
+		}
+		if item.Owner != "" {
+			if actor == "" {
+				apiError(w, http.StatusUnauthorized, "UNAUTHENTICATED", "authentication required", false)
+				return
+			}
+			if actor != item.Owner {
+				forbidden(w)
+				return
+			}
+		}
+		body, err := base64.StdEncoding.DecodeString(item.ContentBase64)
+		if err != nil {
+			apiError(w, http.StatusServiceUnavailable, "TEMPORARILY_UNAVAILABLE", "attachment unavailable", true)
+			return
+		}
+		jsonResponse(w, http.StatusOK, map[string]any{"attachment_id": item.ID, "filename": item.Name, "media_type": item.MediaType, "size": len(body), "expires_at": item.ExpiresAt.Format(time.RFC3339)})
 	})
 	mux.HandleFunc("/api/v1/attachments/", func(w http.ResponseWriter, r *http.Request) {
 		// SYS work-order 17.12-17.20: a saved URL does not carry authority.
@@ -107,6 +152,8 @@ func registerSYS05(s *state, mux *http.ServeMux) {
 			jsonResponse(w, 422, map[string]string{"error": "VALIDATION_ERROR"})
 			return
 		}
+		// Legacy metadata writes cannot mint staging credentials or choose their lifetime.
+		input.TokenDigest, input.ExpiresAt = "", time.Time{}
 		cleanName := filepath.Base(input.Name)
 		if cleanName != input.Name || len(cleanName) < 1 || len(cleanName) > 120 {
 			jsonResponse(w, http.StatusUnprocessableEntity, map[string]string{"error": "VALIDATION_ERROR"})
@@ -162,7 +209,7 @@ func registerSYS05(s *state, mux *http.ServeMux) {
 			apiError(w, http.StatusNotFound, "NOT_FOUND", "attachment not found", false)
 			return
 		}
-		if actor != item.Owner && actor != "platform-admin" {
+		if actor != item.Owner {
 			forbidden(w)
 			return
 		}
@@ -186,8 +233,12 @@ func registerSYS05(s *state, mux *http.ServeMux) {
 		}
 		s.mu.Lock()
 		actor := actorFrom(r, s)
-		allowed := actor == "platform-admin" || s.permitted(actor, "system.reports.read")
+		allowed := s.permitted(actor, "system.reports.read")
 		s.mu.Unlock()
+		if actor == "" {
+			apiError(w, 401, "UNAUTHENTICATED", "authentication required", false)
+			return
+		}
 		if !allowed {
 			forbidden(w)
 			return

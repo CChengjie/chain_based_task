@@ -1,0 +1,35 @@
+{
+  "schema": "sys-quick-diagnosis-v1",
+  "evidence": "review/integrated-quick-final-20261014/20261014095905-57915-2597431083-candidate",
+  "exit_code": 30,
+  "applicable_assertions": 1685,
+  "passed_assertions": 1683,
+  "failed_assertions": 2,
+  "excluded_case": "complete-real-time-lifetimes",
+  "certifies_contracts": false,
+  "findings": [
+    {
+      "assertion_id": "complete-network-observation.1",
+      "status": "ERROR",
+      "reason": "controlled observation unavailable"
+    },
+    {
+      "assertion_id": "config-valid-mail-sender-quoted-local.accepted",
+      "status": "FAIL",
+      "reason": "no HTTP listener response was observed"
+    }
+  ],
+  "published_evidence_credential_hits": [
+    {
+      "source": "published_evidence",
+      "file": "manifest-and-policy.json",
+      "case_id": null,
+      "line": 54,
+      "location": "/manifest/runtime/env_defaults/MAIL_SMTP_USERNAME",
+      "secret_kind": "runtime.MAIL_SMTP_USERNAME",
+      "sentinel_sha256": "1e1994539e1ff00c4b58c92d0d349ee98c894c37c1490932188c3f5639cf2399"
+    }
+  ],
+  "product_credential_hits": 0,
+  "note": "Preserved original run; product/evaluator fixes require a fresh source freeze and current calibration. No real 8-hour test ran."
+}
